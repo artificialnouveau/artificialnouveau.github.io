@@ -77,7 +77,7 @@ FEED_REGIONS_EXCLUDED = {"Switzerland", "China-HK-Taiwan", "Africa", "Canada", "
 REGION_GROUPS = {
     "remote-worldwide": ["Remote", "Worldwide"],
 }
-REGION_LABELS = {"EU": "Europe", "remote-worldwide": "Remote & Worldwide", "China-HK-Taiwan": "China, Hong Kong & Taiwan"}
+REGION_LABELS = {"EU": "Europe", "NL": "Netherlands", "remote-worldwide": "Remote & Worldwide", "China-HK-Taiwan": "China, Hong Kong & Taiwan"}
 _GROUPED_REGION_MEMBERS = {m for ms in REGION_GROUPS.values() for m in ms}
 SYNDICATION_REGIONS = REGIONS + list(REGION_GROUPS)
 PICKER_REGIONS = [
