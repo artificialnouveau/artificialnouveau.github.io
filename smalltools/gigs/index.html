@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#F4ECDC">
+<title>The Gig Desk</title>
+<meta name="description" content="Paid roles in art and technology that are not grants: teaching, facilitation, contract work, commissions, research posts and jobs in AI, tech and digital and media arts.">
+<!-- Prototype: keep out of search results until the desk is ready to go public. -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'none'">
+<link rel="alternate" type="application/rss+xml" title="The Gig Desk RSS" href="feed.xml">
+<link href="/assets/fonts/google/space-grotesk_inter_dm-mono-25d2ec.css" rel="stylesheet">
+<style>
+@font-face {
+  font-family: 'Young Serif';
+  src: url('/assets/fonts/YoungSerif-Regular.woff2') format('woff2'),
+       url('/assets/fonts/YoungSerif-Regular.ttf') format('truetype');
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+:root {
+  --paper: #F4ECDC;
+  --paper-2: #ECE0C2;
+  --ink: #1F1B16;
+  --ink-soft: #4A413A;
+  --ink-mute: #7A6F63;
+  --line: #2A241D;
+  --manila: #F0D38A;
+  --hot: #D94B3C;
+  --rolling: #2E7D5B;
+  --sticky-yellow: #FFE066;
+  --serif: 'Young Serif', Georgia, 'Times New Roman', serif;
+  --mono: 'DM Mono', 'Courier New', Courier, monospace;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: var(--serif);
+  background: var(--paper);
+  color: var(--ink);
+  min-height: 100vh;
+  font-size: 15px;
+  line-height: 1.55;
+}
+a { color: var(--ink); }
+.skip-link { position: absolute; left: -9999px; }
+.skip-link:focus { left: 12px; top: 12px; background: var(--sticky-yellow); padding: 6px 10px; z-index: 10; }
+
+.top-strip {
+  border-bottom: 2px solid var(--line);
+  background: var(--paper-2);
+  padding: 10px 24px;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+  font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em;
+}
+.strip-meta { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+.pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  border: 1.5px solid var(--line); background: #fff; color: var(--ink);
+  padding: 4px 10px; border-radius: 999px; text-decoration: none; font-weight: 500;
+}
+.pill:hover { background: var(--sticky-yellow); }
+.pill .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--hot); display: inline-block; }
+.pill .dot.cal { background: var(--rolling); }
+
+main { max-width: 1040px; margin: 0 auto; padding: 32px 16px 64px; }
+h1 { font-size: clamp(34px, 6vw, 52px); font-weight: 400; line-height: 1.05; }
+.blurb { margin-top: 10px; max-width: 62ch; color: var(--ink-soft); }
+.blurb a { text-underline-offset: 3px; }
+
+.filters {
+  margin-top: 28px; padding: 16px;
+  border: 2px solid var(--line); background: var(--paper-2);
+  display: grid; gap: 14px;
+}
+.filter-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.filter-label {
+  font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em;
+  color: var(--ink-mute); min-width: 64px;
+}
+.chip {
+  font-family: var(--mono); font-size: 12px;
+  border: 1.5px solid var(--line); background: #fff; color: var(--ink);
+  padding: 5px 11px; border-radius: 999px; cursor: pointer;
+}
+.chip:hover { background: var(--sticky-yellow); }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.chip .n { opacity: 0.6; margin-left: 5px; }
+input[type="search"], select {
+  font-family: var(--mono); font-size: 13px; color: var(--ink);
+  border: 1.5px solid var(--line); background: #fff; padding: 7px 10px; border-radius: 4px;
+}
+input[type="search"] { flex: 1 1 220px; min-width: 0; }
+.check { font-family: var(--mono); font-size: 12px; display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--hot); outline-offset: 2px; }
+
+.count { margin: 22px 0 12px; font-family: var(--mono); font-size: 12px; color: var(--ink-mute); }
+
+.gig-list { list-style: none; display: grid; gap: 14px; }
+.gig {
+  border: 2px solid var(--line); background: #FFFDF6;
+  padding: 16px 18px; display: grid; gap: 8px;
+  box-shadow: 4px 4px 0 var(--line);
+}
+.gig.is-closed { opacity: 0.6; box-shadow: none; }
+.gig-top { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; }
+.badge { border: 1.5px solid var(--line); padding: 2px 8px; background: var(--manila); }
+.badge.plain { background: #fff; }
+.badge.soon { background: var(--hot); color: #fff; border-color: var(--hot); }
+.badge.rolling { background: var(--rolling); color: #fff; border-color: var(--rolling); }
+.badge.new { background: var(--sticky-yellow); }
+.gig h2 { font-size: 21px; font-weight: 400; line-height: 1.25; }
+.gig h2 a { text-decoration: none; }
+.gig h2 a:hover { background: var(--sticky-yellow); }
+.gig .org { color: var(--ink-soft); }
+.facts { display: grid; grid-template-columns: max-content 1fr; gap: 3px 14px; font-size: 14px; }
+.facts dt { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-mute); padding-top: 3px; }
+.facts dd { min-width: 0; overflow-wrap: anywhere; }
+.gig details { font-size: 14px; }
+.gig summary { cursor: pointer; font-family: var(--mono); font-size: 12px; }
+.gig details p { margin-top: 8px; color: var(--ink-soft); max-width: 75ch; }
+.apply {
+  justify-self: start; font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em;
+  border: 2px solid var(--line); background: var(--ink); color: var(--paper);
+  padding: 7px 14px; text-decoration: none;
+}
+.apply:hover { background: var(--hot); border-color: var(--hot); }
+.empty { border: 2px dashed var(--line); padding: 24px; font-family: var(--mono); font-size: 13px; }
+footer { margin-top: 48px; font-family: var(--mono); font-size: 12px; color: var(--ink-mute); }
+@media (max-width: 560px) {
+  .top-strip { padding: 10px 16px; }
+  .facts { grid-template-columns: 1fr; }
+  .facts dt { padding-top: 8px; }
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#gigs">Skip to the gigs</a>
+<div class="top-strip">
+  <div>the gig desk</div>
+  <div class="strip-meta">
+    <span id="today-date"></span>
+    <a class="pill" href="feed.xml"><span class="dot"></span> RSS</a>
+    <a class="pill" href="calendar.ics"><span class="dot cal"></span> Calendar</a>
+    <a class="pill" href="../grants/">Grant Desk</a>
+  </div>
+</div>
+
+<main>
+  <h1>The Gig Desk</h1>
+  <p class="blurb">Paid roles in art and technology that are not grants: teaching, facilitation, contract work, commissions, research posts and the occasional job. Every entry states that it pays. For grants, fellowships and residencies, see <a href="../grants/">The Grant Desk</a>.</p>
+
+  <section class="filters" aria-label="Filter the gigs">
+    <div class="filter-row">
+      <span class="filter-label" id="lbl-type">Type</span>
+      <div class="filter-row" id="type-chips" role="group" aria-labelledby="lbl-type"></div>
+    </div>
+    <div class="filter-row">
+      <label class="filter-label" for="f-region">Where</label>
+      <select id="f-region"><option value="">Anywhere</option></select>
+      <label class="filter-label" for="f-hours">Hours</label>
+      <select id="f-hours">
+        <option value="">Any</option>
+        <option value="part-time">Part-time</option>
+        <option value="freelance">Freelance</option>
+        <option value="full-time">Full-time</option>
+      </select>
+      <label class="check"><input type="checkbox" id="f-remote"> Remote or hybrid only</label>
+    </div>
+    <div class="filter-row">
+      <label class="filter-label" for="f-search">Search</label>
+      <input type="search" id="f-search" maxlength="80" placeholder="Title, organisation, tag" autocomplete="off">
+      <label class="check"><input type="checkbox" id="f-closed"> Show closed</label>
+    </div>
+  </section>
+
+  <p class="count" id="count" aria-live="polite">Loading gigs.</p>
+  <ul class="gig-list" id="gigs"></ul>
+  <noscript><p class="empty">This page needs JavaScript to list the gigs. The same entries are in the <a href="feed.xml">RSS feed</a>.</p></noscript>
+
+  <footer>
+    <p>Curated by Ahnjili ZhuParris. Deadlines are the organiser's; check the original posting before applying.</p>
+  </footer>
+</main>
+
+<script>
+(() => {
+  // Mirrored in generate_gigs.py (GIG_TYPES, HOURS, REGIONS): keep the two in step.
+  const GIG_TYPES = {
+    teaching: 'Teaching', facilitation: 'Facilitation', contract: 'Contract',
+    commission: 'Commission', research: 'Research post', job: 'Job',
+  };
+  const REGION_LABELS = { EU: 'Europe', NL: 'Netherlands', LatAm: 'Latin America' };
+  const HOURS_LABELS = { 'full-time': 'Full-time', 'part-time': 'Part-time', freelance: 'Freelance' };
+  const NEW_DAYS = 7;
+  const SOON_DAYS = 7;
+
+  const $ = (id) => document.getElementById(id);
+  const listEl = $('gigs'), countEl = $('count'), chipsEl = $('type-chips');
+  const regionEl = $('f-region'), hoursEl = $('f-hours'), remoteEl = $('f-remote');
+  const searchEl = $('f-search'), closedEl = $('f-closed');
+
+  // Local calendar day as YYYY-MM-DD, compared as strings against ISO dates.
+  const isoDay = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const now = new Date();
+  const today = isoDay(now);
+  const daysUntil = (iso) => Math.round((new Date(iso + 'T00:00:00') - new Date(today + 'T00:00:00')) / 86400000);
+  $('today-date').textContent = 'Today: ' + now.toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
+
+  // Only http(s) links from the data are ever used as hrefs. Mirrors with_utm() in generate_gigs.py.
+  const withUtm = (url) => {
+    try {
+      const u = new URL(url);
+      if (u.protocol !== 'https:' && u.protocol !== 'http:') return null;
+      [...u.searchParams.keys()].filter(k => k.toLowerCase().startsWith('utm_')).forEach(k => u.searchParams.delete(k));
+      u.searchParams.set('utm_source', 'artificialnouveaugigdesk');
+      u.searchParams.set('utm_medium', 'referral');
+      return u.toString();
+    } catch (_) { return null; }
+  };
+
+  // All data reaches the page through textContent, never innerHTML.
+  const el = (tag, cls, text) => {
+    const node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text != null) node.textContent = text;
+    return node;
+  };
+
+  const isOpen = (g) => !g.deadline || g.deadline >= today;
+  const deadlineText = (g) => {
+    if (!g.deadline) return 'Rolling, open until filled';
+    const d = new Date(g.deadline + 'T00:00:00');
+    let text = d.toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
+    if (g.deadlineTime) text += ', ' + g.deadlineTime + (g.deadlineTz ? ' (' + g.deadlineTz + ')' : '');
+    return text;
+  };
+
+  const state = { type: '', gigs: [] };
+
+  const renderGig = (g) => {
+    const li = el('li', 'gig' + (isOpen(g) ? '' : ' is-closed'));
+    li.id = g.id;
+    const top = el('div', 'gig-top');
+    top.appendChild(el('span', 'badge', GIG_TYPES[g.gigType] || 'Gig'));
+    if (HOURS_LABELS[g.hours]) top.appendChild(el('span', 'badge plain', HOURS_LABELS[g.hours]));
+    if (!isOpen(g)) top.appendChild(el('span', 'badge plain', 'Closed'));
+    else if (!g.deadline) top.appendChild(el('span', 'badge rolling', 'Rolling'));
+    else {
+      const left = daysUntil(g.deadline);
+      const label = left === 0 ? 'Closes today' : left === 1 ? 'Closes tomorrow' : `${left} days left`;
+      top.appendChild(el('span', 'badge ' + (left <= SOON_DAYS ? 'soon' : 'plain'), label));
+    }
+    if (isOpen(g) && g.addedDate && daysUntil(g.addedDate) > -NEW_DAYS) top.appendChild(el('span', 'badge new', 'New'));
+    li.appendChild(top);
+
+    const href = withUtm(g.url);
+    const h2 = el('h2');
+    if (href) {
+      const a = el('a', null, g.title);
+      a.href = href; a.target = '_blank'; a.rel = 'noopener';
+      h2.appendChild(a);
+    } else h2.textContent = g.title;
+    li.appendChild(h2);
+    if (g.organization) li.appendChild(el('p', 'org', g.organization));
+
+    const facts = el('dl', 'facts');
+    const fact = (k, v) => { if (v) { facts.appendChild(el('dt', null, k)); facts.appendChild(el('dd', null, v)); } };
+    fact('Pay', g.pay);
+    fact('Deadline', deadlineText(g));
+    fact('Where', g.location);
+    fact('Length', g.duration && g.duration !== 'Not stated' ? g.duration : null);
+    li.appendChild(facts);
+
+    if (g.description) {
+      const details = el('details');
+      details.appendChild(el('summary', null, 'Details'));
+      details.appendChild(el('p', null, g.description));
+      li.appendChild(details);
+    }
+    if (href && isOpen(g)) {
+      const apply = el('a', 'apply', 'View and apply');
+      apply.href = href; apply.target = '_blank'; apply.rel = 'noopener';
+      li.appendChild(apply);
+    }
+    return li;
+  };
+
+  const matches = (g) => {
+    if (!closedEl.checked && !isOpen(g)) return false;
+    if (state.type && g.gigType !== state.type) return false;
+    if (regionEl.value && g.region !== regionEl.value) return false;
+    if (hoursEl.value && g.hours !== hoursEl.value) return false;
+    if (remoteEl.checked && g.attendance !== 'remote' && g.attendance !== 'hybrid') return false;
+    const q = searchEl.value.trim().toLowerCase().slice(0, 80);
+    if (q) {
+      const hay = [g.title, g.organization, g.location, (g.tags || []).join(' '), (g.categories || []).join(' ')]
+        .join(' ').toLowerCase();
+      if (!q.split(/\s+/).every(word => hay.includes(word))) return false;
+    }
+    return true;
+  };
+
+  const render = () => {
+    // Open gigs first by deadline (rolling last), then closed ones, newest first.
+    const rank = (g) => isOpen(g) ? (g.deadline || '9999-99-99') : 'z' + (99999999 - Number(g.deadline.replace(/-/g, '')));
+    const shown = state.gigs.filter(matches).sort((a, b) => rank(a) < rank(b) ? -1 : rank(a) > rank(b) ? 1 : 0);
+    listEl.replaceChildren(...shown.map(renderGig));
+    const openCount = shown.filter(isOpen).length;
+    if (!shown.length) {
+      listEl.appendChild(el('li', 'empty', 'No gigs match those filters. Clear one to widen the list.'));
+      countEl.textContent = '0 gigs shown.';
+    } else {
+      countEl.textContent = `${openCount} open gig${openCount === 1 ? '' : 's'}` +
+        (shown.length > openCount ? `, ${shown.length - openCount} closed` : '') + '.';
+    }
+  };
+
+  const buildFilters = () => {
+    const open = state.gigs.filter(isOpen);
+    const chip = (value, label, n) => {
+      const b = el('button', 'chip', label);
+      b.type = 'button';
+      b.setAttribute('aria-pressed', String(state.type === value));
+      b.appendChild(el('span', 'n', String(n)));
+      b.addEventListener('click', () => {
+        state.type = value;
+        chipsEl.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', String(c === b)));
+        render();
+      });
+      return b;
+    };
+    chipsEl.appendChild(chip('', 'All', open.length));
+    Object.entries(GIG_TYPES).forEach(([value, label]) => {
+      const n = open.filter(g => g.gigType === value).length;
+      if (n) chipsEl.appendChild(chip(value, label, n));
+    });
+    [...new Set(state.gigs.map(g => g.region).filter(Boolean))].sort().forEach(r => {
+      const o = el('option', null, REGION_LABELS[r] || r);
+      o.value = r;
+      regionEl.appendChild(o);
+    });
+  };
+
+  [regionEl, hoursEl, remoteEl, closedEl].forEach(c => c.addEventListener('change', render));
+  searchEl.addEventListener('input', render);
+
+  fetch('gigs.json', { cache: 'no-cache' })
+    .then(r => { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
+    .then(data => {
+      state.gigs = (data.gigs || []).filter(g => g && g.id && g.title);
+      buildFilters();
+      render();
+    })
+    .catch(() => { countEl.textContent = 'The gig list could not be loaded. Try reloading the page.'; });
+})();
+</script>
+</body>
+</html>
