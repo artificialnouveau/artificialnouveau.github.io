@@ -5,10 +5,12 @@ from grants.json for The Grant Desk.
 Outputs:
 - feed-weekly.xml and feed-[cat-<category>]-[<region>]-[<type>]-weekly.xml:
   the combinations the subscribe picker offers
+- feed-daily.xml            (every grant, released daily; see DAILY_FEED)
 - calendar*.ics             (all grants with a deadline, per slice)
 
-All RSS output is the weekly digest; the per-grant daily feeds were retired
-on 6 September 2026 and their files deleted.
+The filtered RSS output is all weekly digests; the per-grant daily feeds were
+retired on 6 September 2026 and their files deleted. The one unfiltered daily
+feed came back on 30 November 2026.
 
 Run manually:
     python3 smalltools/grants/generate_feed.py
@@ -920,6 +922,139 @@ def write_feed_if_changed(path, xml):
             return False
     path.write_text(xml, encoding="utf-8")
     return True
+
+
+# The one daily feed (30 Nov 2026): everything, unfiltered, for readers who do
+# not want to wait for Sunday. A grant goes out on the day it was added: every
+# recording run (a local run after adding grants, or the daily publish
+# workflow) releases the feed-eligible grants added up to today that this feed
+# has not sent yet, each filed under its own addedDate, so a day's drop only
+# ever holds what was added that day. A grant committed without a generator
+# run is released by the next morning's publish, still under the day it was
+# added. One added so long ago that its day has left the DAILY_MAX_DAYS window
+# (a late-merged PR with an old addedDate) is marked sent without appearing.
+# It is independent of the weekly feeds: a grant appears here and, the Sunday
+# after, in the weekly drops.
+DAILY_FEED = "feed-daily.xml"
+# How many days of drops the file carries. Additions run at roughly 8 a day, so
+# two weeks is ~120 items; the weekly feeds are there for monthly readers.
+DAILY_MAX_DAYS = 14
+# How long the ledger keeps each day's ids (``sent`` is never pruned).
+DAILY_LEDGER_DAYS = 60
+
+
+def daily_stamp(day):
+    """Fallback pubDate for an item recorded without a stamp (seeded ones)."""
+    return datetime(day.year, day.month, day.day, DROP_HOUR_UTC, tzinfo=timezone.utc)
+
+
+def daily_entry(raw):
+    """Normalise the daily feed's ledger entry: {"days": {addedDate: [ids]},
+    "sent": [ids], "stamps": {id: ISO UTC time the item was released}}.
+    Returns (entry, seed); seed is True when the ledger has never seen the feed."""
+    if raw is None:
+        return {"days": {}, "sent": [], "stamps": {}}, True
+    return {
+        "days": {d: list(ids) for d, ids in (raw.get("days") or {}).items()},
+        "sent": list(raw.get("sent") or []),
+        "stamps": dict(raw.get("stamps") or {}),
+    }, False
+
+
+def build_daily_feed(grants, today, entry, by_id, seed=False):
+    """The unfiltered daily feed. ``entry`` (see daily_entry) is updated in place.
+
+    Seeding (the first run ever) lays the last DAILY_MAX_DAYS days out by
+    addedDate without stamps, so a new subscriber does not start on an empty
+    feed; everything older is marked sent so it never floods in later."""
+    now = datetime.now(timezone.utc)
+    days_l = entry["days"]
+    stamps = entry["stamps"]
+    sent = set(entry["sent"])
+    floor = today - timedelta(days=DAILY_MAX_DAYS)
+
+    if not READONLY:  # deploy builds replay the committed ledger, nothing more
+        stamp_now = now.strftime("%Y-%m-%dT%H:%M:%SZ")
+        for g in grants:
+            gid, day = g.get("id"), added_date(g)
+            if not gid or gid in sent or not day or day > today:
+                continue
+            # Closed calls are skipped but stay unsent: an extended deadline
+            # can still bring one out, as long as its day is in the window.
+            if not seed and not (open_for_drop(g, today) and open_at(g, now)):
+                continue
+            sent.add(gid)
+            if day > floor and (not seed or open_for_drop(g, day)):
+                days_l.setdefault(day.isoformat(), []).append(gid)
+                if not seed:
+                    # The real release moment is the pubDate (see DROP_HOUR_UTC).
+                    stamps[gid] = stamp_now
+        for ids in days_l.values():
+            ids.sort()
+    entry["sent"] = sorted(sent)
+    horizon = today - timedelta(days=DAILY_LEDGER_DAYS)
+    for day_iso in [d for d in days_l if date.fromisoformat(d) < horizon]:
+        del days_l[day_iso]
+    live = {i for ids in days_l.values() for i in ids}
+    for gid in [i for i in stamps if i not in live]:
+        del stamps[gid]
+    if not stamps:
+        del entry["stamps"]
+
+    def order(g):
+        return (DROP_GROUP_ORDER.index(feed_group(g)),
+                parse_date(g.get("deadline")) or date.max, str(g.get("id") or ""))
+
+    items = []
+    for day_iso in sorted(days_l, reverse=True):
+        day = date.fromisoformat(day_iso)
+        if day <= floor:
+            continue
+        # by_id holds only feed-eligible grants, so "feed": false (or deleting
+        # the grant) still removes an item that already went out.
+        batch = sorted((by_id[i] for i in days_l[day_iso] if i in by_id), key=order)
+        seen = {}  # release moment -> items so far, to keep group order per release
+        for g in batch:
+            raw = stamps.get(g["id"])
+            base = (datetime.strptime(raw, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+                    if raw else min(daily_stamp(day), now))
+            pos = seen[base] = seen.get(base, -1) + 1
+            # Same item shape as the grouped Sunday drops: type-prefixed title,
+            # deadline in the title, facts labelled against the item's own day
+            # so a frozen item never rewrites itself as the deadline passes.
+            gtitle, gurl, bits = weekly_grant_parts(g, day)
+            guid = f"{PAGE_URL}{DAILY_FEED}#day-{day_iso}-{g['id']}"
+            items.append(
+                "  <item>\n"
+                f"    <title>{DROP_GROUP_LABELS[feed_group(g)]}: {drop_title(g, gtitle, day)}</title>\n"
+                f"    <link>{gurl}</link>\n"
+                f'    <guid isPermaLink="false">{escape(guid)}</guid>\n'
+                f"    <pubDate>{rfc822(base - timedelta(seconds=pos))}</pubDate>\n"
+                + drop_categories(g, day) +
+                f"    <description><![CDATA[{drop_body(g, day, gurl, bits)}]]></description>\n"
+                "  </item>\n"
+            )
+
+    desc = (DESCRIPTION.split(" Updated")[0] + " Released daily: one entry per grant, on the "
+            "day it is added, across every category, region and type.")
+    return (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" '
+        'xmlns:sy="http://purl.org/rss/1.0/modules/syndication/">\n'
+        "<channel>\n"
+        f"  <title>{escape(TITLE)}: daily</title>\n"
+        f"  <link>{escape(PAGE_URL)}</link>\n"
+        f"  <description>{escape(desc)}</description>\n"
+        "  <language>en</language>\n"
+        "  <ttl>360</ttl>\n"
+        "  <sy:updatePeriod>daily</sy:updatePeriod>\n"
+        "  <sy:updateFrequency>1</sy:updateFrequency>\n"
+        f"  <lastBuildDate>{rfc822(now)}</lastBuildDate>\n"
+        f'  <atom:link href="{escape(PAGE_URL + DAILY_FEED)}" rel="self" type="application/rss+xml"/>\n'
+        + "".join(items)
+        + "</channel>\n"
+        "</rss>\n"
+    )
 
 
 def ics_escape(value):
@@ -2204,6 +2339,7 @@ Maintained by Ahnjili ZhuParris. Updated weekly. Almost every entry is funded; a
 
 - [The Grant Desk (interactive)]({base}): Filterable list of all active grants, fellowships and residencies.
 - [All grants RSS feed]({base}feed-weekly.xml): Weekly Sunday drop RSS feed, one item per grant.
+- [All grants daily RSS feed]({base}{DAILY_FEED}): Daily RSS feed, one item per grant, released the day it is added.
 - [All grants calendar (.ics)]({base}calendar.ics): ICS calendar of all upcoming deadlines.
 
 ## By category
@@ -2361,11 +2497,17 @@ def main():
     # Only picker-selectable feeds are built (4 Nov 2026); the orphan sweep
     # below deletes anything else.
 
+    # The unfiltered daily feed, with its own ledger entry (see DAILY_FEED).
+    d_entry, d_seed = daily_entry(ledger.get(DAILY_FEED))
+    daily_xml = build_daily_feed(feed_grants, today, d_entry, by_id, seed=d_seed)
+    new_ledger[DAILY_FEED] = d_entry
+    write_feed_if_changed(HERE / DAILY_FEED, daily_xml)
+
     # Orphan sweep. Narrowing the axes (or pruning an empty type slice) leaves
     # files on disk that nothing generates any more; without this they linger
     # forever, get served as stale feeds and bloat the repo. Only weekly files
     # are generated now, so this also clears the retired per-grant files.
-    current = {w for w, _ in written}
+    current = {w for w, _ in written} | {DAILY_FEED}
     orphans = sorted(
         f.name for f in HERE.glob("feed*.xml") if f.name not in current
     )
@@ -2373,8 +2515,9 @@ def main():
         (HERE / name).unlink()
     for entry in new_ledger.values():
         entry["sent"] = [i for i in entry["sent"] if i in all_ids]
-        for m in list(entry["weeks"]):
-            entry["weeks"][m] = [i for i in entry["weeks"][m] if i in all_ids]
+        slots = entry["days"] if "days" in entry else entry["weeks"]
+        for m in list(slots):
+            slots[m] = [i for i in slots[m] if i in all_ids]
     if READONLY:
         new_ledger = ledger  # read-only runs never change the ledger on disk
     # Retired feeds drop out of the ledger with their files. One feed per line
@@ -2466,6 +2609,8 @@ def main():
     print(f"Wrote {len(written)} weekly-digest RSS feeds (one Sunday drop per week):")
     for wname, count in written:
         print(f"  {wname}: {count} added-era grants in slice")
+    print(f"Wrote {DAILY_FEED}: {daily_xml.count('<item>')} items over the last "
+          f"{DAILY_MAX_DAYS} days (grants go out the day they are added).")
     print(f"Wrote feeds-manifest.json listing {len(typed_manifest)} type-filtered feeds "
           f"(empty type combinations pruned).")
     print(f"Wrote {len(cals_written)} calendars: {', '.join(cals_written)}")
