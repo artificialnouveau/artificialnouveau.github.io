@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-11-30",
+  "lastUpdated": "2026-12-02",
   "note": "Add new grants here. Dates are ISO format (YYYY-MM-DD). Set deadline to null for rolling/undated. Set addedDate to the date you added the entry (it controls RSS ordering and the 'new' badge). Categorisation in the page is automatic based on deadline. Field 'applicant' is one of 'individuals', 'organizations' or 'both' and drives the Who Can Apply filter; existing entries were seeded by a keyword heuristic that defaults to 'individuals' when ambiguous (this site is individual-focused), so correct it by hand when you know better. Optional field: 'suggestedBy' (string, e.g. '@handle' or a name) renders a small 'Suggested by ...' credit line on the card; only set this if the submitter opted in via the Suggest a grant form. Optional field: 'feed' set to false keeps the entry out of ALL RSS feeds while still showing it on the website, static SEO pages and calendars.",
   "grants": [
     {
@@ -45987,6 +45987,53 @@
         "international",
         "worldwide",
         "no-fee"
+      ]
+    },
+    {
+      "id": "smach-biennale-2027-open-call",
+      "title": "SMACH Biennale 2027 open call: Beyond the Blossom (public art in the Dolomites; EUR 2,500 per selected project)",
+      "organization": "SMACH (San Martin Art Culture History), Val Badia",
+      "location": "Val Badia, South Tyrol, Italy (UNESCO Dolomites). Ten alpine sites. On-site installation 6 to 12 June 2027 is compulsory. Open to any origin.",
+      "region": "EU",
+      "amount": "EUR 2,500 net for each of the 10 selected projects, which has to cover conception, production, materials, transport, installation and dismantling. SMACH also pays half-board accommodation for up to 4 nights (max 2 people per collective), insurance during installation and the landscape permits. No travel reimbursement. Application fee EUR 20 per proposal (EUR 40 for two).",
+      "duration": "Exhibition 10 July to 12 September 2027; installation 6 to 12 June 2027",
+      "startDate": "2027-06-06",
+      "deadline": "2027-02-28",
+      "deadlineTime": "23:59",
+      "deadlineTz": "Europe/Rome",
+      "addedDate": "2026-12-02",
+      "feedDate": null,
+      "category": "arts",
+      "categories": [
+        "arts"
+      ],
+      "applicant": "individuals",
+      "eligibility": "open",
+      "attendance": "onsite",
+      "career": "any",
+      "fee": true,
+      "featured": false,
+      "ageCap": null,
+      "description": "SMACH is a biennale of public art in nature, held since 2013 at alpine sites in Val Badia in the UNESCO Dolomites. The 8th edition asks for sculptural and installation proposals on the theme Beyond the Blossom: the edelweiss as a starting point for asking what happens after something becomes familiar and absorbed into culture and identity. WHO: individuals, collectives and informal groups of any origin, age and background. Up to two proposals per participant; only one can be selected. Works must be new and not previously exhibited. OFFER: ten projects are selected and each receives EUR 2,500 net. That sum has to cover conception, production, materials, transport, installation and dismantling, and no top-up can be requested, though outside sponsorship is allowed. SMACH also pays half-board accommodation for up to 5 days (4 nights) during installation, for at most two people per collective, plus insurance during installation and the landscape permits. Travel is not reimbursed. Selected projects are also shown in a pop-up exhibition at SMAC Venice, 8 to 16 May 2027, during the Venice Biennale opening. CONSTRAINTS: each proposal is designed for one of ten named sites. None of the sites has electricity, and works that need a mains connection or that generate their own power are not admissible. Artists transport and install their own work, and being on site for installation between 6 and 12 June 2027 is compulsory. Works stay outdoors and unguarded from July to September. SMACH has a right of first refusal to buy the work at the value the artist states; otherwise the artist dismantles it by 19 September 2027. APPLY: online form on the SMACH submission page with a project PDF. The application fee is EUR 20 per proposal (EUR 40 for two), by card or bank transfer. Winners are announced on 26 March 2027; the opening is on 10 July 2027. DEADLINE: 28 February 2027, 23:59.",
+      "url": "https://www.smach.it/biennale-2027-open-call",
+      "tags": [
+        "open-call",
+        "biennale",
+        "exhibition",
+        "production-budget",
+        "public-art",
+        "land-art",
+        "sculpture",
+        "installation",
+        "site-specific",
+        "outdoor",
+        "dolomites",
+        "south-tyrol",
+        "italy",
+        "eu",
+        "international",
+        "accommodation",
+        "application-fee"
       ]
     }
   ]
