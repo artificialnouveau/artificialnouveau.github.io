@@ -1984,6 +1984,33 @@ body::before, body::after { display: none; }
   .wf-grid { grid-template-columns: 1fr; }
 }
 
+/* Signaalwoorden */
+.sw-container { max-width: 1100px; margin: 0 auto; }
+.sw-intro { color: #555; font-size: 13px; margin-bottom: 12px; line-height: 1.5; }
+.sw-legend { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: baseline; margin-bottom: 16px; font-size: 11px; color: #555; }
+.sw-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px; }
+.sw-card { border: 3px solid var(--mondrian-black); background: #fff; overflow: hidden; }
+.sw-card-header {
+  padding: 10px 16px; font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 700;
+  color: #fff; display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
+}
+.sw-card-header small { font-size: 11px; font-weight: 400; opacity: 0.85; text-align: right; }
+.sw-row { padding: 8px 16px; border-bottom: 1px solid #f0f0f0; font-size: 12px; }
+.sw-row:last-child { border-bottom: none; }
+.sw-row:hover { background: #fffde6; }
+.sw-head { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.sw-nl { font-weight: 700; color: var(--mondrian-black); font-size: 13px; }
+.sw-en { color: #555; flex: 1; }
+.sw-wo { font-size: 9px; font-weight: 700; padding: 1px 5px; border: 1px solid; flex-shrink: 0; white-space: nowrap; }
+.sw-wo-sub { color: #D40920; border-color: #D40920; }
+.sw-wo-inv { color: #1356A2; border-color: #1356A2; }
+.sw-wo-co { color: #2d8a56; border-color: #2d8a56; }
+.sw-ex { margin-top: 3px; color: #222; font-style: italic; }
+.sw-ex-en { color: #999; font-size: 11px; }
+@media (max-width: 600px) {
+  .sw-grid { grid-template-columns: 1fr; }
+}
+
 @media (max-width: 600px) {
   .phrases-sub-nav { overflow-x: auto; flex-wrap: nowrap; }
   .phrases-cat-btn { white-space: nowrap; font-size: 10px; padding: 5px 10px; }
@@ -3961,6 +3988,7 @@ body::before, body::after { display: none; }
     <button class="subtab-btn" data-subtab="dehet" data-maintab="spiekbriefjes">De of Het?</button>
     <button class="subtab-btn" data-subtab="prepzoeker" data-maintab="spiekbriefjes">Voorzetsel Zoeker</button>
     <button class="subtab-btn" data-subtab="woordfamilies" data-maintab="spiekbriefjes">Woordfamilies</button>
+    <button class="subtab-btn" data-subtab="signaalwoorden" data-maintab="spiekbriefjes">Signaalwoorden</button>
   </div>
   <div class="spiek-nav-grid" id="spiekNavGrid">
     <div class="spiek-nav-tile active" onclick="switchSpiekNav('sheets')">
@@ -3997,6 +4025,11 @@ body::before, body::after { display: none; }
       <div class="spiek-nav-nl">Woordfamilies</div>
       <div class="spiek-nav-en">Word Families</div>
       <div class="spiek-nav-hint">stellen, kijken, geven, leggen, doen...</div>
+    </div>
+    <div class="spiek-nav-tile" onclick="switchSpiekNav('signaalwoorden')">
+      <div class="spiek-nav-nl">Signaalwoorden</div>
+      <div class="spiek-nav-en">Signal Words</div>
+      <div class="spiek-nav-hint">tijd, tegenstelling, oorzaak, conclusie...</div>
     </div>
   </div>
   <div style="text-align:center;margin-bottom:16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
@@ -4315,6 +4348,10 @@ body::before, body::after { display: none; }
   <div class="subtab-content" id="sub-woordfamilies">
     <div class="wf-container" id="woordfamiliesContainer"></div>
   </div><!-- /sub-woordfamilies -->
+
+  <div class="subtab-content" id="sub-signaalwoorden">
+    <div class="sw-container" id="signaalwoordenContainer"></div>
+  </div><!-- /sub-signaalwoorden -->
 
 </div><!-- /tab-spiekbriefjes -->
 
@@ -8296,6 +8333,7 @@ const SUBTAB_INIT = {
   dehet: initDeHet,
   prepzoeker: initPrepZoeker,
   woordfamilies: initWoordfamilies,
+  signaalwoorden: initSignaalwoorden,
   'vocab-matrix': initPrefixMatrix,
   'vocab-woordboom': initWoordboom,
   'vocab-flashcards': initSRS,
@@ -12938,6 +12976,24 @@ function searchSpiekbriefjes() {
     ).join('') + '</div>';
   }
 
+  // Signaalwoorden
+  const swMatches = [];
+  SIGNAALWOORDEN.forEach(g => g.words.forEach(w => {
+    if ((w.nl + ' ' + w.en + ' ' + g.group).toLowerCase().includes(query)) swMatches.push({ g, w });
+  }));
+  if (swMatches.length) {
+    html += '<div class="spiek-results-section-title">Signaalwoorden (' + swMatches.length + ')</div>';
+    html += '<div class="phrases-list">' + swMatches.map(m =>
+      '<div class="phrase-card" data-cat="connectors">'
+      + '<span class="phrase-cat-label">' + m.g.group + '</span>'
+      + '<div class="phrase-nl">' + m.w.nl + '</div>'
+      + '<div class="phrase-en">' + m.w.en + '</div>'
+      + '<div class="phrase-example">' + m.w.ex + '</div>'
+      + '<div class="phrase-example-en">' + m.w.exEn + '</div>'
+      + '</div>'
+    ).join('') + '</div>';
+  }
+
   if (!html) html = '<div class="spiek-no-results">Geen resultaten gevonden voor "' + query.replace(/</g,'&lt;') + '"</div>';
   resultsEl.innerHTML = html;
 }
@@ -14434,6 +14490,169 @@ function wtSelectWord(idx) {
     + (w.example ? '<div class="wt-detail-example">"' + w.example + '"</div>' : '')
     + '<div class="wt-detail-tags">' + w.tags.map(function(t) { return '<span class="wt-detail-tag" style="background:' + getTagColor(t) + '">' + t + '</span>'; }).join('') + '</div>';
   detail.classList.add('show');
+}
+
+// ==========================================
+// SIGNAALWOORDEN (bron: Luisteren op B2, Boom 2013)
+// wo: 'sub' = bijzin, werkwoord achteraan; 'inv' = aan het begin van de zin: inversie (ww direct erna);
+//     'co' = nevenschikkend, normale volgorde
+// ==========================================
+const SIGNAALWOORDEN = [
+  { group: 'tijd', en: 'time', color: '#1356A2', words: [
+    { nl: 'voordat', en: 'before', wo: 'sub', ex: 'Lees de vragen goed voordat je begint met luisteren.', exEn: 'Read the questions carefully before you start listening.' },
+    { nl: 'vroeger', en: 'in the past, formerly', wo: 'inv', ex: 'Vroeger woonde ik in Amsterdam, nu woon ik in Utrecht.', exEn: 'I used to live in Amsterdam; now I live in Utrecht.' },
+    { nl: 'aanvankelijk', en: 'initially, at first', wo: 'inv', ex: 'Aanvankelijk was hij tegen het plan, maar later veranderde hij van mening.', exEn: 'At first he was against the plan, but later he changed his mind.' },
+    { nl: 'eerst', en: 'first', wo: 'inv', ex: 'Eerst doe ik boodschappen, daarna ga ik koken.', exEn: 'First I do the shopping, then I cook.' },
+    { nl: 'eerder(e)', en: 'earlier, previous', ex: 'Het onderzoek bevestigt de resultaten van een eerdere studie.', exEn: 'The research confirms the results of a previous study.' },
+    { nl: 'nadat', en: 'after (+ clause)', wo: 'sub', ex: 'Nadat de vergadering was afgelopen, gingen we lunchen.', exEn: 'After the meeting had ended, we went to lunch.' },
+    { nl: 'daarna', en: 'after that, afterwards', wo: 'inv', ex: 'We aten samen. Daarna liepen we naar het station.', exEn: 'We ate together. Afterwards we walked to the station.' },
+    { nl: 'later(e)', en: 'later', ex: 'Later bleek dat de cijfers niet klopten.', exEn: 'Later it turned out that the figures were wrong.' },
+    { nl: 'wanneer', en: 'when, whenever', wo: 'sub', ex: 'Wanneer het regent, neem ik de bus.', exEn: 'When it rains, I take the bus.' },
+    { nl: 'intussen', en: 'meanwhile, in the meantime', wo: 'inv', ex: 'Intussen is de prijs van energie flink gestegen.', exEn: 'Meanwhile the price of energy has risen sharply.' },
+    { nl: 'tegelijkertijd', en: 'at the same time', wo: 'inv', ex: 'Ze werkt fulltime en tegelijkertijd volgt ze een opleiding.', exEn: 'She works full-time and at the same time she is doing a course.' },
+    { nl: 'tijdens', en: 'during (+ noun)', ex: 'Tijdens de les mag je je telefoon niet gebruiken.', exEn: 'You may not use your phone during the lesson.' },
+  ]},
+  { group: 'opsomming', en: 'listing, enumeration', color: '#2d8a56', words: [
+    { nl: 'en', en: 'and', wo: 'co', ex: 'Ik spreek Engels en ik leer Nederlands.', exEn: 'I speak English and I am learning Dutch.' },
+    { nl: 'ook', en: 'also, too', ex: 'Thuiswerken scheelt reistijd. Het is ook goed voor het milieu.', exEn: 'Working from home saves travel time. It is also good for the environment.' },
+    { nl: 'verder', en: 'furthermore, further', wo: 'inv', ex: 'Verder wil ik nog iets zeggen over de kosten.', exEn: 'Furthermore, I would like to say something about the costs.' },
+    { nl: 'ten eerste, ten tweede, ...', en: 'firstly, secondly, ...', wo: 'inv', ex: 'Ten eerste is het te duur. Ten tweede duurt het te lang.', exEn: 'Firstly, it is too expensive. Secondly, it takes too long.' },
+    { nl: 'in de eerste plaats, in de tweede plaats, ...', en: 'in the first place, in the second place, ...', wo: 'inv', ex: 'In de eerste plaats moeten we naar de veiligheid kijken.', exEn: 'In the first place we have to look at safety.' },
+    { nl: 'daarnaast', en: 'in addition, besides', wo: 'inv', ex: 'Ik werk drie dagen per week. Daarnaast doe ik vrijwilligerswerk.', exEn: 'I work three days a week. In addition, I do volunteer work.' },
+    { nl: 'bovendien', en: 'moreover, what is more', wo: 'inv', ex: 'De fiets is goedkoop. Bovendien is hij snel in de stad.', exEn: 'The bike is cheap. Moreover, it is fast in the city.' },
+    { nl: 'vervolgens', en: 'next, subsequently', wo: 'inv', ex: 'Vul eerst het formulier in. Vervolgens stuur je het naar de gemeente.', exEn: 'First fill in the form. Next, you send it to the municipality.' },
+    { nl: 'ten slotte', en: 'finally, lastly', wo: 'inv', ex: 'Ten slotte wil ik iedereen bedanken voor de hulp.', exEn: 'Finally, I would like to thank everyone for their help.' },
+    { nl: 'als laatste', en: 'lastly, as a final point', wo: 'inv', ex: 'Als laatste bespreken we de planning voor volgend jaar.', exEn: 'Lastly, we will discuss the planning for next year.' },
+    { nl: 'niet alleen ... maar ook', en: 'not only ... but also', ex: 'Sporten is niet alleen gezond, maar ook gezellig.', exEn: 'Exercise is not only healthy but also fun.' },
+    { nl: 'zowel ... als', en: 'both ... and', ex: 'Zowel jongeren als ouderen gebruiken sociale media.', exEn: 'Both young and older people use social media.' },
+    { nl: 'een ander argument', en: 'another argument', ex: 'Een ander argument is dat thuiswerken tijd bespaart.', exEn: 'Another argument is that working from home saves time.' },
+    { nl: 'er is nog een reden waarom', en: 'there is another reason why', ex: 'Er is nog een reden waarom ik tegen dit plan ben: het is te duur.', exEn: 'There is another reason why I am against this plan: it is too expensive.' },
+  ]},
+  { group: 'tegenstelling', en: 'contrast', color: '#D40920', words: [
+    { nl: 'maar', en: 'but', wo: 'co', ex: 'Het huis is mooi, maar het is te klein.', exEn: 'The house is nice, but it is too small.' },
+    { nl: 'echter', en: 'however', ex: 'Het plan is goed. Het is echter te duur.', exEn: 'The plan is good. However, it is too expensive.' },
+    { nl: 'toch', en: 'still, yet, nevertheless', wo: 'inv', ex: 'Het regende hard. Toch gingen we wandelen.', exEn: 'It was raining hard. Still, we went for a walk.' },
+    { nl: 'niettemin, desalniettemin', en: 'nevertheless, nonetheless', wo: 'inv', ex: 'De resultaten zijn teleurstellend. Desalniettemin gaan we door met het project.', exEn: 'The results are disappointing. Nonetheless, we will continue with the project.' },
+    { nl: 'desondanks', en: 'despite this, in spite of that', wo: 'inv', ex: 'Hij had weinig tijd. Desondanks heeft hij het examen gehaald.', exEn: 'He had little time. Despite this, he passed the exam.' },
+    { nl: 'daarentegen', en: 'on the other hand, by contrast', ex: 'Mijn broer houdt van sport; ik daarentegen lees liever een boek.', exEn: 'My brother loves sport; I, by contrast, prefer to read a book.' },
+    { nl: 'aan de ene kant, aan de andere kant', en: 'on the one hand, on the other hand', wo: 'inv', ex: 'Aan de ene kant is de stad gezellig, aan de andere kant is het er erg druk.', exEn: 'On the one hand the city is lively, on the other hand it is very busy.' },
+    { nl: 'enerzijds', en: 'on the one hand (formal)', wo: 'inv', ex: 'Enerzijds wil ik meer verdienen, anderzijds wil ik meer vrije tijd.', exEn: 'On the one hand I want to earn more, on the other I want more free time.' },
+    { nl: 'anderzijds', en: 'on the other hand (formal)', wo: 'inv', ex: 'Een auto is handig. Anderzijds kost hij veel geld.', exEn: 'A car is handy. On the other hand, it costs a lot of money.' },
+    { nl: 'hoewel', en: 'although', wo: 'sub', ex: 'Hoewel ze moe was, ging ze toch naar de les.', exEn: 'Although she was tired, she still went to class.' },
+    { nl: 'ofschoon', en: 'although (formal)', wo: 'sub', ex: 'Ofschoon de regering het probleem kent, gebeurt er weinig.', exEn: 'Although the government knows the problem, little is being done.' },
+    { nl: 'integendeel', en: 'on the contrary', ex: 'Het was niet saai, integendeel: ik vond het erg interessant.', exEn: 'It was not boring; on the contrary, I found it very interesting.' },
+    { nl: 'daar staat tegenover', en: 'on the other hand, set against that', ex: 'Het huis is klein. Daar staat tegenover dat de huur laag is.', exEn: 'The house is small. On the other hand, the rent is low.' },
+    { nl: 'behalve als', en: 'except when, unless', wo: 'sub', ex: 'Ik fiets altijd naar mijn werk, behalve als het hard regent.', exEn: 'I always cycle to work, except when it rains hard.' },
+    { nl: 'weliswaar ... maar', en: 'admittedly ... but, it is true that ... but', ex: 'Het is weliswaar een goede oplossing, maar hij is erg duur.', exEn: 'It is admittedly a good solution, but it is very expensive.' },
+  ]},
+  { group: 'overeenkomst, vergelijking', en: 'similarity, comparison', color: '#7b4fa0', words: [
+    { nl: 'net zoals', en: 'just like, just as', ex: 'Net zoals vorig jaar is het festival uitverkocht.', exEn: 'Just like last year, the festival is sold out.' },
+    { nl: 'hetzelfde als', en: 'the same as', ex: 'Mijn mening is hetzelfde als die van jou.', exEn: 'My opinion is the same as yours.' },
+    { nl: 'evenals', en: 'as well as, like (formal)', ex: 'Evenals andere grote steden heeft Rotterdam een tekort aan woningen.', exEn: 'Like other large cities, Rotterdam has a housing shortage.' },
+    { nl: 'evenzeer', en: 'equally, just as much', ex: 'Ouders zijn evenzeer verantwoordelijk als de school.', exEn: 'Parents are just as responsible as the school.' },
+    { nl: 'overeenkomstig', en: 'in accordance with, corresponding', ex: 'Overeenkomstig de afspraken betaalt de werkgever de reiskosten.', exEn: 'In accordance with the agreements, the employer pays the travel costs.' },
+    { nl: 'lijkt op', en: 'resembles, is similar to', ex: 'Het Nederlandse zorgsysteem lijkt op het Duitse.', exEn: 'The Dutch healthcare system is similar to the German one.' },
+    { nl: 'is vergelijkbaar met', en: 'is comparable to', ex: 'De huurprijzen in Utrecht zijn vergelijkbaar met die in Amsterdam.', exEn: 'Rents in Utrecht are comparable to those in Amsterdam.' },
+  ]},
+  { group: 'toelichting, voorbeeld', en: 'explanation, example', color: '#e67e22', words: [
+    { nl: 'bijvoorbeeld', en: 'for example', ex: 'Je kunt energie besparen door bijvoorbeeld de verwarming lager te zetten.', exEn: 'You can save energy by, for example, turning the heating down.' },
+    { nl: 'een voorbeeld (hiervan) is', en: 'an example (of this) is', ex: 'Een voorbeeld hiervan is de nieuwe fietsbrug in Utrecht.', exEn: 'An example of this is the new cycle bridge in Utrecht.' },
+    { nl: 'zo', en: 'thus, for instance', wo: 'inv', ex: 'Veel mensen werken thuis. Zo werkt mijn buurman al twee jaar alleen vanuit huis.', exEn: 'Many people work from home. For instance, my neighbour has worked only from home for two years.' },
+    { nl: 'ter illustratie', en: 'by way of illustration', ex: 'Ter illustratie laat ik u een paar cijfers zien.', exEn: 'By way of illustration, I will show you a few figures.' },
+    { nl: 'dat wil zeggen (d.w.z.)', en: 'that is to say, i.e.', ex: 'De winkel is doordeweeks open, dat wil zeggen van maandag tot en met vrijdag.', exEn: 'The shop is open on weekdays, that is to say Monday to Friday.' },
+    { nl: 'zoals', en: 'such as, like', ex: 'Ik eet veel groenten, zoals spinazie en broccoli.', exEn: 'I eat a lot of vegetables, such as spinach and broccoli.' },
+    { nl: 'onder andere (o.a.)', en: 'among other things, including', ex: 'De cursus behandelt onder andere grammatica en uitspraak.', exEn: 'The course covers, among other things, grammar and pronunciation.' },
+    { nl: 'te denken valt aan', en: 'examples include, think of', ex: 'Er zijn veel manieren om energie te besparen. Te denken valt aan isolatie en zonnepanelen.', exEn: 'There are many ways to save energy. Examples include insulation and solar panels.' },
+    { nl: 'je moet daarbij denken aan', en: 'what you should think of here is', ex: 'Het gaat om kleine aanpassingen; je moet daarbij denken aan een andere stoel of een lager bureau.', exEn: 'It is about small adjustments; think of a different chair or a lower desk.' },
+  ]},
+  { group: 'oorzaak, gevolg', en: 'cause, effect', color: '#c0392b', words: [
+    { nl: 'want', en: 'because, for', wo: 'co', ex: 'Ik blijf vandaag thuis, want ik ben ziek.', exEn: 'I am staying home today, because I am ill.' },
+    { nl: 'doordat', en: 'because, as a result of the fact that (cause)', wo: 'sub', ex: 'Doordat de trein vertraging had, kwam ik te laat.', exEn: 'Because the train was delayed, I was late.' },
+    { nl: 'daardoor', en: 'as a result, because of that', wo: 'inv', ex: 'De trein had vertraging. Daardoor kwam ik te laat.', exEn: 'The train was delayed. As a result, I was late.' },
+    { nl: 'waardoor', en: 'as a result of which', wo: 'sub', ex: 'De trein had vertraging, waardoor ik te laat kwam.', exEn: 'The train was delayed, which made me late.' },
+    { nl: 'dat komt door', en: 'that is due to, that is because of', ex: 'Ik ben moe. Dat komt door de drukte op mijn werk.', exEn: 'I am tired. That is because of how busy it is at work.' },
+    { nl: 'dat heeft alles te maken met', en: 'that has everything to do with', ex: 'De huren zijn hoog. Dat heeft alles te maken met het tekort aan woningen.', exEn: 'Rents are high. That has everything to do with the housing shortage.' },
+    { nl: 'door (dit alles)', en: 'because of (all this)', ex: 'Door dit alles is het vertrouwen in de politiek gedaald.', exEn: 'Because of all this, trust in politics has fallen.' },
+    { nl: 'op grond van', en: 'on the basis of, on the grounds of', ex: 'Op grond van deze resultaten concluderen de onderzoekers dat de maatregel werkt.', exEn: 'On the basis of these results, the researchers conclude that the measure works.' },
+    { nl: 'ten gevolge van', en: 'as a result of (formal)', ex: 'Ten gevolge van de storm vielen er veel bomen om.', exEn: 'As a result of the storm, many trees fell over.' },
+    { nl: 'als gevolg van', en: 'as a consequence of', ex: 'Als gevolg van de hoge prijzen kopen mensen minder.', exEn: 'As a consequence of the high prices, people are buying less.' },
+  ]},
+  { group: 'doel-middel', en: 'purpose, means', color: '#16a085', words: [
+    { nl: 'om te', en: 'in order to', ex: 'Ik leer Nederlands om hier beter te kunnen werken.', exEn: 'I am learning Dutch in order to be able to work better here.' },
+    { nl: 'opdat', en: 'so that (formal)', wo: 'sub', ex: 'De docent spreekt langzaam, opdat iedereen het begrijpt.', exEn: 'The teacher speaks slowly so that everyone understands.' },
+    { nl: 'door middel van', en: 'by means of', ex: 'Je kunt je aanmelden door middel van een online formulier.', exEn: 'You can register by means of an online form.' },
+    { nl: 'daarmee', en: 'with that, by doing so', wo: 'inv', ex: 'De gemeente bouwt nieuwe woningen. Daarmee wil ze de wachtlijst verkorten.', exEn: 'The municipality is building new homes. By doing so it wants to shorten the waiting list.' },
+    { nl: 'met de bedoeling (om)', en: 'with the intention (of)', ex: 'Hij belde haar met de bedoeling om het goed te maken.', exEn: 'He called her with the intention of making up.' },
+    { nl: 'is erop gericht (om)', en: 'is aimed at', ex: 'Het nieuwe beleid is erop gericht om het aantal verkeersdoden te verlagen.', exEn: 'The new policy is aimed at reducing the number of road deaths.' },
+    { nl: 'daartoe', en: 'to that end, for that purpose', wo: 'inv', ex: 'De school wil meer sport aanbieden. Daartoe wordt een nieuwe gymzaal gebouwd.', exEn: 'The school wants to offer more sport. To that end, a new gym is being built.' },
+  ]},
+  { group: 'reden, verklaring, argument', en: 'reason, explanation, argument', color: '#8e44ad', words: [
+    { nl: 'omdat', en: 'because', wo: 'sub', ex: 'Ik neem de fiets, omdat het sneller is dan de bus.', exEn: 'I take the bike because it is faster than the bus.' },
+    { nl: 'want', en: 'because, for', wo: 'co', ex: 'Ik ben voor dit voorstel, want het helpt jonge gezinnen.', exEn: 'I am in favour of this proposal, because it helps young families.' },
+    { nl: 'namelijk', en: 'namely, you see, because', ex: 'Ik kom vanavond niet. Ik moet namelijk werken.', exEn: 'I am not coming tonight. I have to work, you see.' },
+    { nl: 'daarom', en: 'therefore, that is why', wo: 'inv', ex: 'Het openbaar vervoer is duur. Daarom fietsen veel studenten.', exEn: 'Public transport is expensive. That is why many students cycle.' },
+    { nl: 'aangezien', en: 'since, given that', wo: 'sub', ex: 'Aangezien de vergadering is afgelast, kunnen we eerder naar huis.', exEn: 'Since the meeting has been cancelled, we can go home earlier.' },
+    { nl: 'op grond van', en: 'on the grounds of', ex: 'Op grond van zijn ervaring kreeg hij de baan.', exEn: 'He got the job on the grounds of his experience.' },
+    { nl: 'immers', en: 'after all', ex: 'We moeten zuinig zijn op het milieu; we hebben immers maar één aarde.', exEn: 'We must take care of the environment; after all, we only have one earth.' },
+    { nl: 'om die reden', en: 'for that reason', wo: 'inv', ex: 'De wegen waren glad. Om die reden bleven veel mensen thuis.', exEn: 'The roads were icy. For that reason many people stayed at home.' },
+  ]},
+  { group: 'voorwaarde', en: 'condition', color: '#2c3e50', words: [
+    { nl: 'als', en: 'if', wo: 'sub', ex: 'Als je vragen hebt, kun je me altijd mailen.', exEn: 'If you have questions, you can always email me.' },
+    { nl: 'indien', en: 'if, in case (formal)', wo: 'sub', ex: 'Indien u verhinderd bent, verzoeken wij u dit door te geven.', exEn: 'If you are unable to attend, please let us know.' },
+    { nl: 'tenzij (= niet als)', en: 'unless (= if not)', wo: 'sub', ex: 'We gaan morgen naar het strand, tenzij het regent.', exEn: 'We are going to the beach tomorrow, unless it rains.' },
+    { nl: 'mits (= alleen als)', en: 'provided that (= only if)', wo: 'sub', ex: 'Je mag de auto lenen, mits je hem morgen terugbrengt.', exEn: 'You may borrow the car, provided that you bring it back tomorrow.' },
+    { nl: 'aangenomen dat', en: 'assuming that', wo: 'sub', ex: 'Aangenomen dat alles goed gaat, zijn we om zes uur thuis.', exEn: 'Assuming that everything goes well, we will be home at six.' },
+    { nl: 'gesteld dat', en: 'supposing that, suppose', wo: 'sub', ex: 'Gesteld dat je de loterij wint, wat zou je dan doen?', exEn: 'Supposing you win the lottery, what would you do?' },
+  ]},
+  { group: 'samenvatting, herhaling', en: 'summary, repetition', color: '#7f8c8d', words: [
+    { nl: 'samengevat', en: 'in summary, to sum up', wo: 'inv', ex: 'Samengevat kunnen we zeggen dat het project geslaagd is.', exEn: 'To sum up, we can say that the project has succeeded.' },
+    { nl: 'kortom', en: 'in short', ex: 'Goedkoop, snel en gezond: kortom, de fiets is ideaal in de stad.', exEn: 'Cheap, fast and healthy: in short, the bike is ideal in the city.' },
+    { nl: 'al met al', en: 'all in all', wo: 'inv', ex: 'Al met al was het een geslaagde dag.', exEn: 'All in all, it was a successful day.' },
+    { nl: 'terugblikkend', en: 'looking back, in retrospect', wo: 'inv', ex: 'Terugblikkend ben ik blij dat ik naar Nederland ben verhuisd.', exEn: 'Looking back, I am glad I moved to the Netherlands.' },
+    { nl: 'zoals gezegd', en: 'as (already) said', wo: 'inv', ex: 'Zoals gezegd is de deadline volgende week vrijdag.', exEn: 'As I said, the deadline is next Friday.' },
+    { nl: 'ofwel / oftewel', en: 'in other words, i.e., or', ex: 'Je hebt een DigiD nodig, oftewel je digitale identiteit voor de overheid.', exEn: 'You need a DigiD, in other words your digital identity for the government.' },
+    { nl: 'anders gezegd', en: 'in other words, put differently', ex: 'Het aantal klanten is gehalveerd. Anders gezegd: we zijn de helft kwijt.', exEn: 'The number of customers has halved. In other words, we have lost half.' },
+    { nl: 'het komt erop neer dat', en: 'it comes down to (the fact that)', ex: 'Het komt erop neer dat we meer geld nodig hebben.', exEn: 'It comes down to the fact that we need more money.' },
+  ]},
+  { group: 'conclusie', en: 'conclusion', color: '#000', words: [
+    { nl: 'dus', en: 'so, therefore', ex: 'Het regent, dus ik neem een paraplu mee.', exEn: 'It is raining, so I am taking an umbrella.' },
+    { nl: 'concluderend', en: 'in conclusion', wo: 'inv', ex: 'Concluderend kan ik zeggen dat ik tegen dit voorstel ben.', exEn: 'In conclusion, I can say that I am against this proposal.' },
+    { nl: 'daardoor', en: 'as a result, because of that', wo: 'inv', ex: 'Er kwamen te weinig bezoekers. Daardoor moest het museum sluiten.', exEn: 'Too few visitors came. As a result, the museum had to close.' },
+    { nl: 'hieruit volgt (dat)', en: 'from this it follows (that)', ex: 'Hieruit volgt dat de maatregel niet werkt.', exEn: 'From this it follows that the measure does not work.' },
+    { nl: 'vandaar dat', en: 'hence, that is why', wo: 'sub', ex: 'Ik was ziek, vandaar dat ik niet op het feest was.', exEn: 'I was ill, which is why I was not at the party.' },
+    { nl: 'uit dit alles blijkt (dat)', en: 'all this shows (that)', ex: 'Uit dit alles blijkt dat thuiswerken populair blijft.', exEn: 'All this shows that working from home remains popular.' },
+  ]},
+];
+
+const SW_WO_LABEL = {
+  sub: { cls: 'sw-wo-sub', txt: 'bijzin: ww achteraan' },
+  inv: { cls: 'sw-wo-inv', txt: 'vooraan: inversie' },
+  co:  { cls: 'sw-wo-co',  txt: 'normale volgorde' },
+};
+
+function initSignaalwoorden() {
+  const container = document.getElementById('signaalwoordenContainer');
+  if (!container || container.children.length) return;
+  const badge = w => w.wo ? '<span class="sw-wo ' + SW_WO_LABEL[w.wo].cls + '">' + SW_WO_LABEL[w.wo].txt + '</span>' : '';
+  let html = '<p class="sw-intro">Signaalwoorden laten zien hoe zinnen en alinea\'s met elkaar verbonden zijn (het <em>tekstverband</em>). Bij luisteren en lezen helpen ze je voorspellen wat er komt; bij spreken en schrijven maken ze je tekst duidelijk. Bron: <em>Luisteren op B2</em> (Uitgeverij Boom, 2013).</p>';
+  html += '<div class="sw-legend">'
+    + '<span class="sw-wo sw-wo-sub">bijzin: ww achteraan</span><span>voegwoord, werkwoord naar het eind (... omdat het <b>regent</b>)</span>'
+    + '<span class="sw-wo sw-wo-inv">vooraan: inversie</span><span>aan het begin van de zin komt het werkwoord direct erna (Daarom <b>blijf</b> ik thuis)</span>'
+    + '<span class="sw-wo sw-wo-co">normale volgorde</span><span>(... want ik <b>ben</b> ziek)</span>'
+    + '</div>';
+  html += '<div class="sw-grid">';
+  SIGNAALWOORDEN.forEach(g => {
+    html += '<div class="sw-card"><div class="sw-card-header" style="background:' + g.color + '">'
+      + '<span>' + g.group + '</span><small>' + g.en + '</small></div><div>';
+    g.words.forEach(w => {
+      html += '<div class="sw-row"><div class="sw-head"><span class="sw-nl">' + w.nl + '</span>'
+        + '<span class="sw-en">' + w.en + '</span>' + badge(w) + '</div>'
+        + '<div class="sw-ex">' + w.ex + '</div><div class="sw-ex-en">' + w.exEn + '</div></div>';
+    });
+    html += '</div></div>';
+  });
+  html += '</div>';
+  container.innerHTML = html;
 }
 
 // ==========================================
