@@ -8288,11 +8288,14 @@ function vtThemeOf(w){ const t = w.tags || []; for (const th of VT_THEMES){ if (
 // Levels follow corpus frequency (wordfreq Zipf of the headword): B1 = top ~3.000 words, B2 = ~3.000-8.000, C1 = rarer.
 const VT_BANDS = {
   B1: '<b>B1</b>: de ongeveer 3.000 meest gebruikte woorden van het Nederlands.',
-  B2: '<b>B2</b>: de woorden op plek ~3.000 tot ~8.000 in frequentie.',
+  B2: '<b>B2</b>: de woorden op plek ~3.000 tot ~8.000 in frequentie, plus alle woorden uit <b>Op Niveau</b>.',
   C1: '<b>C1</b>: minder frequente woorden (voorbij de top ~8.000).'
 };
 let VT_LEVEL = (() => { try { const l = localStorage.getItem('nt2vocablevel_v1'); return VT_LVLS.includes(l) ? l : 'B1'; } catch(e){ return 'B1'; } })();
 function vtLevels(){ return [VT_LEVEL]; }
+// B2 also includes every Op Niveau word (tag op-niveau*), whatever its frequency level.
+function vtIsOpNiveau(w){ return (w.tags || []).some(t => t.indexOf('op-niveau') === 0); }
+function vtInLevel(w, lvl){ return w.level === lvl || (lvl === 'B2' && vtIsOpNiveau(w)); }
 function vtSetLevel(l){
   VT_LEVEL = VT_LVLS.includes(l) ? l : 'B1';
   try { localStorage.setItem('nt2vocablevel_v1', VT_LEVEL); } catch(e){}
@@ -8320,7 +8323,7 @@ function vtRender(){
   if (!levels.length){ area.innerHTML = '<div class="vt-empty">Kies minstens één niveau.</div>'; vtUpdateProgress([]); return; }
   let html = ''; const keys = []; let totalWords = 0;
   levels.forEach(lvl => {
-    let words = VT_VOCAB.filter(w => w.level === lvl && w.nl && w.en);
+    let words = VT_VOCAB.filter(w => vtInLevel(w, lvl) && w.nl && w.en);
     const seen = new Set();
     words = words.filter(w => { const k = w.nl.trim().toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; });
     const groups = {};
@@ -8382,7 +8385,7 @@ function vtPrint(){
   let body = '';
   let grand = 0;
   levels.forEach(lvl => {
-    let words = VT_VOCAB.filter(w => w.level === lvl && w.nl && w.en);
+    let words = VT_VOCAB.filter(w => vtInLevel(w, lvl) && w.nl && w.en);
     const seen = new Set();
     words = words.filter(w => { const k = w.nl.trim().toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; });
     const groups = {};
