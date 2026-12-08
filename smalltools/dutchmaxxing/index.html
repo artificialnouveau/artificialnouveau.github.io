@@ -2130,6 +2130,12 @@ body::before, body::after { display: none; }
 .prepq-feedback { margin-top:12px;padding:12px 16px;font-size:13px;line-height:1.6;border:2px solid; }
 
 /* ===== SUBTAB SYSTEM ===== */
+.exam-level-bar { display: flex; align-items: center; margin-bottom: 14px; }
+.exam-level-label { font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-right: 10px; }
+.exam-level-btn { font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 700; padding: 8px 22px; background: #fff; color: var(--mondrian-black); border: 2px solid var(--mondrian-black); cursor: pointer; }
+.exam-level-btn + .exam-level-btn { border-left: none; }
+.exam-level-btn.active { background: var(--mondrian-black); color: #fff; }
+
 .subtab-bar {
   display: flex;
   justify-content: center;
@@ -3837,11 +3843,8 @@ body::before, body::after { display: none; }
 <!-- Tabs -->
 <nav class="tab-bar">
   <button class="tab-btn active" data-tab="spiekbriefjes">Spiekbriefjes</button>
-  <button class="tab-btn" data-tab="news">Leeshoek</button>
-  <button class="tab-btn" data-tab="schrijven">Schrijven</button>
   <button class="tab-btn" data-tab="vocab">Vocabulaire</button>
-  <button class="tab-btn" data-tab="examen">NT2 B1 Oefenen</button>
-  <button class="tab-btn" data-tab="examen-b2">NT2 B2 Oefenen</button>
+  <button class="tab-btn" data-tab="examen">NT2 Oefenen</button>
   <button class="tab-btn" data-tab="opniveau">Op Niveau</button>
 </nav>
 
@@ -3862,115 +3865,6 @@ body::before, body::after { display: none; }
 
 <!-- MAIN TAB: SPEL -->
 <!-- MAIN TAB: SPEL (removed) -->
-
-<!-- MAIN TAB: LEESHOEK -->
-<div class="tab-content" id="tab-news">
-  <div class="subtab-bar">
-    <button class="subtab-btn active" data-subtab="news-nos" data-maintab="news">NOS Nieuws</button>
-    <button class="subtab-btn" data-subtab="news-algemeen" data-maintab="news">Algemeen</button>
-  </div>
-
-  <div class="subtab-content active" id="sub-news-nos">
-  <div class="news-container">
-    <div class="help-row" style="justify-content:center;margin-bottom:12px;">
-      <button class="help-btn" onclick="showHelp('news')" title="Hulp">?</button>
-    </div>
-    <div id="newsNOS">
-      <div class="nos-header">
-        <p class="nos-desc">Lees elke dag het laatste Nederlandse nieuws van NOS.nl. Woorden worden automatisch gemarkeerd op basis van je CEFR-niveau.</p>
-        <button class="export-btn" onclick="fetchNOSFeed()" id="nosRefreshBtn">Vernieuwen</button>
-      </div>
-      <div id="nosLoading" style="display:none;text-align:center;padding:40px;">
-        <div class="nos-spinner"></div>
-        <p style="margin-top:12px;color:#666;">Nieuws laden...</p>
-      </div>
-      <div id="nosFeed"></div>
-      <div id="nosError" style="display:none;" class="nos-error-box">
-        <p>Kon het NOS-nieuws niet laden. Controleer je internetverbinding en probeer het opnieuw.</p>
-      </div>
-    </div>
-
-    <!-- Saved Translations Panel -->
-    <div class="saved-translations-panel" id="savedTranslationsPanel">
-      <div class="saved-translations-header">
-        <span>Mijn Vertalingen</span>
-        <span class="saved-translations-count" id="savedTranslationsCount">0</span>
-      </div>
-      <div class="saved-translations-list" id="savedTranslationsList">
-        <div class="saved-translations-empty">Selecteer tekst in een artikel en klik "Vertalen" om vertalingen op te slaan.</div>
-      </div>
-      <div class="saved-translations-footer">
-        <button class="saved-translations-export" id="savedTranslationsExport" onclick="exportSavedTranslations()" disabled>Download PDF</button>
-      </div>
-    </div>
-  </div>
-  </div>
-
-  <div class="subtab-content" id="sub-news-algemeen">
-    <div id="algemeenContent"></div>
-  </div>
-</div>
-
-<!-- Translate Toolbar (floating, used for Leeshoek) -->
-<div class="translate-toolbar" id="translateToolbar">
-  <button class="translate-toolbar-btn" onclick="translateSelectedText()">Vertalen</button>
-</div>
-
-<!-- Translate Popup -->
-<div class="translate-popup" id="translatePopup">
-  <div class="translate-popup-accent"></div>
-  <button class="translate-popup-close" onclick="closeTranslatePopup()">&#215;</button>
-  <div class="translate-popup-body">
-    <div class="translate-popup-nl" id="translatePopupNL"></div>
-    <div class="translate-popup-en" id="translatePopupEN"></div>
-    <div class="translate-popup-actions">
-      <button class="translate-popup-save" onclick="saveCurrentTranslation()">Opslaan</button>
-    </div>
-  </div>
-</div>
-
-<!-- MAIN TAB: WOORDENSCHAT (removed) -->
-
-<!-- MAIN TAB: SPREKEN (removed) -->
-
-<!-- MAIN TAB: SCHRIJVEN -->
-<div class="tab-content" id="tab-schrijven">
-  <div class="subtab-bar">
-    <button class="subtab-btn active" data-subtab="whatsapp" data-maintab="schrijven">WhatsApp</button>
-    <button class="subtab-btn" data-subtab="formulieren" data-maintab="schrijven">Formulieren &amp; Brieven</button>
-    <button class="subtab-btn" data-subtab="reviews" data-maintab="schrijven">Reviews</button>
-  </div>
-
-  <div class="subtab-content active" id="sub-whatsapp">
-    <div class="exercise-container">
-      <div class="exercise-header">
-        <h2>WhatsApp Berichten</h2>
-        <p>Schrijf een realistisch berichtje. Bekijk daarna het modelantwoord.</p>
-      </div>
-      <div id="whatsappContent"></div>
-    </div>
-  </div>
-
-  <div class="subtab-content" id="sub-formulieren">
-    <div class="exercise-container">
-      <div class="exercise-header">
-        <h2>Formulieren &amp; Brieven</h2>
-        <p>Vul het formulier in of schrijf een formele brief. Leer bureaucratisch Nederlands.</p>
-      </div>
-      <div id="formulierenContent"></div>
-    </div>
-  </div>
-
-  <div class="subtab-content" id="sub-reviews">
-    <div class="exercise-container">
-      <div class="exercise-header">
-        <h2>Reviews Schrijven</h2>
-        <p>Schrijf een review over een restaurant, product of ervaring.</p>
-      </div>
-      <div id="reviewsContent"></div>
-    </div>
-  </div>
-</div>
 
 <!-- MAIN TAB: CULTUUR (removed) -->
 
@@ -4489,15 +4383,22 @@ body::before, body::after { display: none; }
 </div>
 
 <div class="tab-content" id="tab-examen">
+  <div class="exam-level-bar" role="tablist" aria-label="Examenniveau">
+    <span class="exam-level-label">Niveau:</span>
+    <button class="exam-level-btn active" data-level="b1" onclick="setExamLevel('b1')">B1</button>
+    <button class="exam-level-btn" data-level="b2" onclick="setExamLevel('b2')">B2</button>
+  </div>
+
+<div class="exam-level-panel" id="tab-examen-b1">
   <p style="font-family:'Inter',sans-serif;font-size:12px;color:#666;margin-bottom:12px;">Video's afkomstig van <a href="https://www.youtube.com/@AdAppeltaaltrainingen" target="_blank" rel="noopener" style="color:var(--mondrian-blue);">Ad Appel taaltrainingen</a></p>
   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
     <button class="mondrian-btn" onclick="exportB1GrammarCheatsheet()" style="font-size:12px;padding:8px 16px;background:#D40920;color:#fff;border:2px solid var(--mondrian-black);cursor:pointer;">Grammatica — examen cheatsheet</button>
     <button class="mondrian-btn" onclick="exportB1PhrasesCheatsheet()" style="font-size:12px;padding:8px 16px;background:#2d8a56;color:#fff;border:2px solid var(--mondrian-black);cursor:pointer;">Zinnen &amp; woordenschat — examen cheatsheet</button>
   </div>
   <div class="subtab-bar">
-    <button class="subtab-btn active" data-subtab="exam-spreken" data-maintab="examen">Spreken</button>
-    <button class="subtab-btn" data-subtab="exam-schrijven" data-maintab="examen">Schrijven</button>
-    <button class="subtab-btn" data-subtab="exam-woordenschat" data-maintab="examen">Woordenschat</button>
+    <button class="subtab-btn active" data-subtab="exam-spreken" data-maintab="examen-b1">Spreken</button>
+    <button class="subtab-btn" data-subtab="exam-schrijven" data-maintab="examen-b1">Schrijven</button>
+    <button class="subtab-btn" data-subtab="exam-woordenschat" data-maintab="examen-b1">Woordenschat</button>
   </div>
 
   <div class="subtab-content active" id="sub-exam-spreken">
@@ -4513,9 +4414,9 @@ body::before, body::after { display: none; }
   <div class="subtab-content" id="sub-exam-woordenschat">
     <div id="examWoorenschatContent"></div>
   </div>
-</div><!-- /tab-examen -->
+</div><!-- /tab-examen-b1 -->
 
-<div class="tab-content" id="tab-examen-b2">
+<div class="exam-level-panel" id="tab-examen-b2" style="display:none;">
   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
     <button class="mondrian-btn" onclick="exportB2GrammarCheatsheet()" style="font-size:12px;padding:8px 16px;background:#1356A2;color:#fff;border:2px solid var(--mondrian-black);cursor:pointer;">Grammatica — examen cheatsheet</button>
     <button class="mondrian-btn" onclick="exportB2PhrasesCheatsheet()" style="font-size:12px;padding:8px 16px;background:#6A1B9A;color:#fff;border:2px solid var(--mondrian-black);cursor:pointer;">Zinnen &amp; woordenschat — examen cheatsheet</button>
@@ -4527,6 +4428,7 @@ body::before, body::after { display: none; }
     <div id="examB2WoordenschatContent"></div>
   </div>
 </div><!-- /tab-examen-b2 -->
+</div><!-- /tab-examen -->
 
 <div class="tab-content" id="tab-opniveau">
   <div id="opNiveauContent"></div>
@@ -6160,62 +6062,6 @@ const WAT_IS_ER_GEBEURD = [
   { level:'B2', title:'Het sollicitatiegesprek', present:'Je had vorige week een belangrijk sollicitatiegesprek.', prompts:['Hoe heb je je voorbereid?','Hoe ging het gesprek?','Wat was het resultaat?'], model:'Ik had me grondig voorbereid. Ik had het bedrijf onderzocht en mogelijke vragen geoefend. Het gesprek begon goed — ik kon mijn ervaring helder uitleggen. Maar toen stelden ze een vraag over salarisonderhandeling waar ik niet op had gerekend. Ik denk dat ik te laag heb ingezet. Gisteren belden ze: ik ben aangenomen! Achteraf viel het dus mee.', grammar:{tense:'Plusquamperfectum, imperfectum, perfectum',keywords:['had me voorbereid, had onderzocht (plusquamperfectum — voorbereiding)','begon, kon uitleggen (imperfectum — verloop)','stelden, had gerekend (imperfectum + plusquamperfectum)','heb ingezet (perfectum — reflectie)','belden, ben aangenomen (imperfectum + perfectum — resultaat)'],tip:'Plusquamperfectum voor "voorbereiding vóór het verhaal". Imperfectum voor het verloop. Perfectum voor het resultaat nu.'} },
   { level:'B2', title:'De waterleiding gesprongen', present:'Er was een waterlek in je appartement.', prompts:['Hoe ontdekte je het?','Wat heb je gedaan?','Hoe is het opgelost?'], model:'Ik kwam thuis na het werk en de hele vloer stond onder water. Er was een leiding gesprongen in de badkamer. Ik heb meteen de hoofdkraan dichtgedraaid en de woningcorporatie gebeld. Ze konden pas de volgende ochtend iemand sturen. Ik heb de hele avond water opgedweild. De loodgieter heeft de leiding gerepareerd, maar de vloer moet nog vervangen worden. De verzekering dekt gelukkig de schade.', grammar:{tense:'Imperfectum, perfectum, plusquamperfectum',keywords:['kwam thuis, stond (imperfectum — ontdekking)','was gesprongen (plusquamperfectum — oorzaak)','heb dichtgedraaid, gebeld (perfectum — acties)','konden sturen (imperfectum — situatie)','heb opgedweild (perfectum — actie)','heeft gerepareerd (perfectum — resultaat)','moet vervangen worden (passief — huidig)'],tip:'Was gesprongen = het was al eerder gebeurd. Perfectum voor jouw acties. Imperfectum voor de situatie.'} },
   { level:'C1', title:'De rechtszaak', present:'Je was getuige bij een aanrijding.', prompts:['Wat heb je gezien?','Wat deed de politie?','Hoe verliep de rechtszaak?'], model:'Ik stond te wachten bij het stoplicht toen ik zag dat een auto door rood reed en een fietser raakte. Ik ben meteen naar het slachtoffer gerend en heb 112 gebeld. De politie nam mijn verklaring op en vroeg of ik bereid was om te getuigen. Drie maanden later werd ik opgeroepen voor de rechtbank. De bestuurder beweerde dat het licht oranje was geweest, maar ik had duidelijk gezien dat het rood was. Uiteindelijk is hij veroordeeld tot een taakstraf en een rijontzegging van zes maanden.', grammar:{tense:'Alle verleden tijden',keywords:['stond te wachten (imperfectum — achtergrond)','zag dat...reed en raakte (imperfectum — waarneming)','ben gerend, heb gebeld (perfectum — acute acties)','nam op, vroeg (imperfectum — procedures)','werd opgeroepen (passief imperfectum)','beweerde, was geweest (imperfectum + plusquamperfectum)','had gezien (plusquamperfectum — eerder feit)','is veroordeeld (perfectum — eindresultaat)'],tip:'Let op: beweerde dat het oranje was geweest (plusquamperfectum in indirecte rede voor iets vóór het beweren).'} }
-];
-
-// ==========================================
-// DATA: SCHRIJVEN — WhatsApp berichten
-// ==========================================
-
-const WHATSAPP_PROMPTS = [
-  { level:'A2', situation:'Afzeggen voor een feestje', context:'Je vriendin Lotte heeft je uitgenodigd voor haar verjaardag zaterdag, maar je bent ziek.', model:'Hoi Lotte! Gefeliciteerd alvast!  Helaas ben ik ziek, ik lig met griep op de bank  Ik kan zaterdag niet komen. Balen! Zullen we volgende week iets leuks doen? Xxx', tips:['Feliciteer altijd eerst!','Geef een reden','Stel een alternatief voor','Emoji\'s zijn normaal in WhatsApp'] },
-  { level:'A2', situation:'Eten bestellen via de groepsapp', context:'Je organiseert een filmavond en wilt bestellen bij de pizzeria.', model:'Hey allemaal!  Ik bestel zo pizza bij Luigi\'s. Wie wil er meedoen? Stuur even wat je wilt! Ik bestel om 19:00. Kosten delen we via Tikkie ', tips:['Houd het kort en duidelijk','Geef een tijdstip','Noem de betaalmethode'] },
-  { level:'B1', situation:'Marktplaats-advertentie beantwoorden', context:'Je zag een tweedehands bank voor €200 op Marktplaats.', model:'Hoi! Ik zag uw advertentie voor de bank. Is die nog beschikbaar? Ik heb een paar vragen: zijn er vlekken of beschadigingen? En zou ik hem dit weekend kunnen ophalen? Ik woon in Amsterdam-Zuid. Alvast bedankt!', tips:['Vraag of het nog beschikbaar is','Stel specifieke vragen','Noem je locatie (voor ophalen)','Blijf beleefd maar niet te formeel'] },
-  { level:'B1', situation:'Tikkie-herinnering sturen', context:'Je vriend Bas heeft de Tikkie van €34 voor het concert al drie weken niet betaald.', model:'Hé Bas! Alles goed? Ik zag dat de Tikkie van het concert nog openstaat (€34). Zou je die even kunnen betalen als je eraan denkt? Thanks! ', tips:['Begin met iets vriendelijks','Herinner nonchalant','Noem het bedrag','Niet te passief-agressief'] },
-  { level:'B1', situation:'Je buurman vraag om stilte', context:'Je buren hebben elke vrijdagavond een feestje tot 2 uur \'s nachts.', model:'Hoi buurman, ik wilde even iets bespreken. De laatste vrijdagen was er tot laat in de nacht veel geluid te horen. Ik begrijp dat het weekend is, maar ik word er wakker van. Zou het na 23:00 wat stiller kunnen? Dankjewel! Groetjes, [naam]', tips:['Wees vriendelijk maar duidelijk','Erken hun kant','Stel een concreet verzoek','23:00 is de gangbare grens in NL'] },
-  { level:'B2', situation:'Ziek melden bij je baas', context:'Je wordt wakker met koorts en keelpijn. Je moet je ziek melden.', model:'Goedemorgen [naam], helaas moet ik me vandaag ziek melden. Ik heb koorts en keelpijn. Ik hoop dat het snel overgaat. Mijn afspraak van 14:00 met de klant zou [collega] eventueel kunnen overnemen. Ik houd je op de hoogte. Groet, [naam]', tips:['Meld je vroeg in de ochtend','Geef kort je klachten','Draag lopende zaken over','Niet te veel details over je ziekte'] },
-  { level:'B2', situation:'Klacht over een pakketbezorging', context:'Je pakket is "bezorgd" volgens de track & trace, maar je hebt niets ontvangen. Geen briefje van de buren.', model:'Beste klantenservice, volgens de track & trace is mijn bestelling (ordernr. 847293) vandaag bezorgd, maar ik heb niets ontvangen. Er is ook geen afhaalbewijs achtergelaten. Kunt u nagaan waar het pakket is afgeleverd? Ik ben de hele dag thuis geweest. Graag hoor ik van u. Met vriendelijke groet, [naam]', tips:['Geef je ordernummer','Beschrijf het probleem feitelijk','Vraag om actie','Formeler dan een app-bericht aan een vriend'] },
-  { level:'C1', situation:'Bericht aan de VvE-groepsapp', context:'Iemand zet steeds de vuilnisbakken op de verkeerde plek. Je wilt het aankaarten zonder ruzie.', model:'Beste buren, even een vriendelijke herinnering: de containers horen na lediging terug op de plek achter het hek (zie huishoudelijk reglement §4.2). De laatste weken staan ze regelmatig op de stoep, wat klachten van de gemeente kan opleveren. Kunnen we hier samen op letten? Alvast bedankt! Groeten, [naam]', tips:['Verwijs naar de regels (niet persoonlijk)','Leg de consequentie uit','Maak het een gezamenlijk verzoek','Blijf neutraal van toon'] }
-];
-
-// ==========================================
-// DATA: SCHRIJVEN — Formulieren & Brieven
-// ==========================================
-
-const FORMULIEREN_BRIEVEN = [
-  { level:'B1', type:'brief', title:'Opzegging sportschool', situation:'Je wilt je abonnement bij de sportschool opzeggen per 1 april.', fields:null, model:'Geachte heer/mevrouw,\n\nHierbij zeg ik mijn abonnement op per 1 april 2026.\n\nMijn gegevens:\nNaam: [naam]\nLidnummer: [nummer]\nStartdatum: [datum]\n\nGraag ontvang ik een schriftelijke bevestiging van de opzegging.\n\nMet vriendelijke groet,\n[naam]', tips:['Altijd schriftelijk opzeggen','Noem de gewenste einddatum','Vermeld je lidnummer','Vraag om bevestiging','Let op de opzegtermijn (meestal 1 maand)'] },
-  { level:'B1', type:'formulier', title:'Verhuizing doorgeven', situation:'Je bent verhuisd van Leiden naar Amsterdam. Vul het formulier in.', fields:[
-    {label:'Achternaam', placeholder:'bijv. De Vries', example:'De Vries'},
-    {label:'Voorletters', placeholder:'bijv. J.A.', example:'J.A.'},
-    {label:'BSN-nummer', placeholder:'bijv. 123456789', example:'123456789'},
-    {label:'Oud adres', placeholder:'bijv. Rapenburg 12, 2311 EW Leiden', example:'Rapenburg 12, 2311 EW Leiden'},
-    {label:'Nieuw adres', placeholder:'bijv. Keizersgracht 100, 1015 AA Amsterdam', example:'Keizersgracht 100, 1015 AA Amsterdam'},
-    {label:'Datum verhuizing', placeholder:'bijv. 15-02-2026', example:'15-02-2026'},
-    {label:'Aantal verhuizende personen', placeholder:'bijv. 2', example:'2'}
-  ], model:null, tips:['Je moet je binnen 5 dagen na verhuizing inschrijven','Je hebt een identiteitsbewijs nodig','Dit kan ook online via MijnOverheid met DigiD','BSN = Burgerservicenummer (9 cijfers)'] },
-  { level:'B2', type:'brief', title:'Klachtenbrief aan energiebedrijf', situation:'Je jaarnota is €400 hoger dan vorig jaar, maar je verbruik is hetzelfde. Schrijf een klacht.', fields:null, model:'Geachte heer/mevrouw,\n\nOp [datum] ontving ik mijn jaarafrekening over 2025 (klantnummer: [nummer]). Tot mijn verbazing is het eindbedrag €1.640, terwijl mijn verbruik nagenoeg gelijk is gebleven ten opzichte van vorig jaar (€1.240).\n\nIk verzoek u vriendelijk om:\n1. Een specificatie van de tariefwijzigingen\n2. Een herberekening van mijn voorschot\n3. Een schriftelijke toelichting op het verschil\n\nIndien ik binnen twee weken geen reactie ontvang, zal ik een klacht indienen bij de Geschillencommissie Energie.\n\nMet vriendelijke groet,\n[naam]\n[adres]\n[klantnummer]', tips:['Noem altijd je klantnummer','Wees specifiek over het probleem','Noem een deadline','Verwijs naar de geschillencommissie als drukmiddel','Houd het zakelijk, niet emotioneel'] },
-  { level:'B2', type:'formulier', title:'Zorgverzekering aanvragen', situation:'Je bent net in Nederland en moet een basisverzekering kiezen. Vul het aanvraagformulier in.', fields:[
-    {label:'Achternaam', placeholder:'', example:'Bakker'},
-    {label:'Geboortedatum', placeholder:'DD-MM-JJJJ', example:'15-03-1990'},
-    {label:'BSN-nummer', placeholder:'9 cijfers', example:'987654321'},
-    {label:'IBAN-nummer', placeholder:'NL + 2 cijfers + 4 letters + 10 cijfers', example:'NL91 ABNA 0417 1643 00'},
-    {label:'Type verzekering', placeholder:'Basis / Aanvullend', example:'Basisverzekering + Aanvullend Tand'},
-    {label:'Ingangsdatum', placeholder:'DD-MM-JJJJ', example:'01-03-2026'},
-    {label:'Eigen risico', placeholder:'€385 (wettelijk minimum) / hoger', example:'€385 (wettelijk minimum)'}
-  ], model:null, tips:['Iedereen in NL MOET een basisverzekering hebben','Eigen risico = eigen bijdrage per jaar (min. €385)','Je hebt 4 maanden na inschrijving in NL om je te verzekeren','IBAN = je Nederlandse bankrekeningnummer','Tandartskosten zijn NIET in de basisverzekering'] },
-  { level:'C1', type:'brief', title:'Bezwaarschrift parkeerboete', situation:'Je kreeg een parkeerboete van €100, maar je had een geldig parkeerticket. Schrijf een bezwaarschrift.', fields:null, model:'Geachte heer/mevrouw,\n\nHierbij maak ik bezwaar tegen de aan mij opgelegde naheffingsaanslag parkeerbelasting d.d. [datum], kenmerk [nummer].\n\nOp [datum] was mijn voertuig (kenteken: [kenteken]) geparkeerd aan de [straat]. Ik beschikte over een geldig parkeerticket, dat ik via de ParkeerApp had betaald om [tijd] (betalingsbewijs bijgevoegd als bijlage 1).\n\nVermoedelijk heeft de controleur het ticket niet correct kunnen verifiëren vanwege een technische storing in het systeem, aangezien de betaling aantoonbaar is verricht.\n\nIk verzoek u de naheffingsaanslag te vernietigen en het bedrag van €100,00 te restitueren.\n\nBijlagen:\n1. Screenshot betaling ParkeerApp\n2. Bankafschrift\n\nHoogachtend,\n[naam]\n[adres]', tips:['Binnen 6 weken bezwaar maken','Altijd het kenmerknummer noemen','Voeg bewijsstukken toe als bijlage','Gebruik juridische termen: naheffingsaanslag, vernietigen, restitueren','De gemeente MOET binnen 12 weken reageren'] }
-];
-
-// ==========================================
-// DATA: SCHRIJVEN — Reviews
-// ==========================================
-
-const REVIEW_PROMPTS = [
-  { level:'A2', type:'Restaurant', place:'Pizzeria Napoli — Amsterdam', stars:4, context:'Goede pizza, gezellige sfeer, maar de service was langzaam.', model:'Lekkere pizza\'s en gezellige sfeer! We moesten wel lang wachten op onze bestelling (45 minuten). Maar de pizza margherita was het wachten waard. Aanrader als je geen haast hebt!', tips:['Begin positief','Noem iets specifieks (welk gerecht)','Wees eerlijk over minpunten','Eindig met een aanbeveling'] },
-  { level:'A2', type:'Bol.com product', place:'Draadloze koptelefoon — Bol.com', stars:3, context:'Goed geluid, maar niet comfortabel bij lang dragen.', model:'Het geluid is prima voor deze prijs. Bas is goed en muziek klinkt helder. Maar na een uur doen mijn oren pijn — de oorkussens zijn te hard. Zou ze aanraden voor kort gebruik, niet voor een hele werkdag.', tips:['Noem de prijs-kwaliteitverhouding','Wees specifiek (bas, comfort)','Geef aan voor wie het geschikt is'] },
-  { level:'B1', type:'Hotel', place:'Hotel De Gouden Leeuw — Leiden', stars:2, context:'Teleurstellend: kamer was vies, ontbijt was mager, maar de locatie was goed.', model:'Helaas viel dit hotel tegen. De kamer was niet schoon bij aankomst — er zaten haren in de douche en het beddengoed rook muf. Het ontbijt was karig: alleen witbrood en jam. Wel een prima locatie, vlak bij het station.\n\nIk heb de receptie aangesproken over de schoonmaak, maar ze reageerden onverschillig. Voor €120 per nacht verwacht je meer. Niet aanbevolen.', tips:['Wees specifiek over klachten','Noem wat je hebt ondernomen','Vermeld de prijs voor context','Noem ook positieve punten (locatie)'] },
-  { level:'B1', type:'Dienstverlening', place:'Loodgieter Van Dam — Utrecht', stars:5, context:'Snel, vriendelijk en eerlijke prijs voor het repareren van een lekkende kraan.', model:'Top service! Gebeld op maandagochtend, dinsdag al iemand aan de deur. De monteur was vriendelijk, legde uit wat het probleem was en had het binnen een uur opgelost. De factuur was €85 inclusief materiaal — heel redelijk.\n\nEindelijk een loodgieter die op tijd komt en geen onzin verkoopt. Zeker een aanrader!', tips:['Noem de reactietijd','Beschrijf de ervaring','Vermeld de kosten','Vergelijk met verwachtingen'] },
-  { level:'B2', type:'Sportschool', place:'FitForAll — Rotterdam', stars:2, context:'Goedkoop abonnement, maar altijd druk, apparaten kapot, en opzeggen is een nachtmerrie.', model:'De prijs is aantrekkelijk (€19,99/maand), maar daar houdt het positieve op. In de spits (17:00-20:00) moet je soms 15 minuten wachten op een apparaat. Twee loopbanden zijn al weken kapot zonder dat er iets aan gedaan wordt.\n\nHet ergste: opzeggen. Ik heb drie keer gebeld, twee e-mails gestuurd en uiteindelijk een aangetekende brief moeten sturen voordat mijn opzegging werd bevestigd. Dit voelt als een bewuste drempel.\n\nAdvies: lees de kleine lettertjes van het contract goed door voordat je lid wordt.', tips:['Onderbouw je klachten met voorbeelden','Noem specifieke bedragen/tijden','Geef advies aan toekomstige klanten','Gebruik zakelijke taal, niet emotioneel'] },
-  { level:'C1', type:'Zorginstelling', place:'Huisartsenpraktijk Centrum — Den Haag', stars:3, context:'Goede artsen maar bureaucratisch en moeilijk bereikbaar.', model:'Medisch inhoudelijk is deze praktijk uitstekend. De huisartsen zijn kundig, nemen de tijd en verwijzen door wanneer nodig.\n\nDe bereikbaarheid laat echter te wensen over. Telefonisch is de praktijk slechts bereikbaar tussen 8:00 en 10:00 — en dan sta je gemiddeld 20 minuten in de wacht. Online afspraken maken is alleen mogelijk voor "niet-urgente klachten", maar wie bepaalt wat urgent is?\n\nDaarnaast is het herhalingsreceptensysteem onnodig omslachtig: je moet drie werkdagen van tevoren bellen, terwijl andere praktijken dit via een app regelen.\n\nGoede zorg, frustrerende organisatie.', tips:['Scheid kwaliteit van service','Gebruik professioneel taalgebruik','Noem concrete verbeterpunten','Retorische vragen werken goed in reviews'] }
 ];
 
 // ==========================================
@@ -8296,17 +8142,16 @@ function refreshActiveTab() {
       else if (sub === 'daily') initDaily();
       else if (sub === 'reader') initReader();
     }
-  } else if (tab === 'news') { initNews(); }
+  }
   // else if (tab === 'vocab') { vocabInitialized = false; initVocab(); renderVocabList(); }
   // spreken tab removed
-  else if (tab === 'schrijven') { schrijvenInitialized = false; document.getElementById('whatsappContent').innerHTML = ''; document.getElementById('formulierenContent').innerHTML = ''; document.getElementById('reviewsContent').innerHTML = ''; const activeSub = document.querySelector('#tab-schrijven .subtab-btn.active'); if (activeSub) { const fn = SUBTAB_INIT[activeSub.dataset.subtab]; if (fn) fn(); } }
 }
 
 function updateCEFRBarVisibility() {
   const bar = document.getElementById('cefrBar');
   if (!bar) return;
   const activeBtn = document.querySelector('.tab-btn.active');
-  const hideOn = ['spiekbriefjes', 'cultuur', 'examen', 'examen-b2', 'vocab', 'opniveau'];
+  const hideOn = ['spiekbriefjes', 'cultuur', 'examen', 'vocab', 'opniveau'];
   bar.style.display = (activeBtn && hideOn.includes(activeBtn.dataset.tab)) ? 'none' : '';
 }
 
@@ -8327,9 +8172,6 @@ const SUBTAB_INIT = {
   uitspraak: () => { initSpreken(); renderUitspraak(); },
   watzegje: initWatZegJe,
   gebeurd: initGebeurd,
-  whatsapp: initWhatsApp,
-  formulieren: initFormulieren,
-  reviews: initReviews,
   dehet: initDeHet,
   prepzoeker: initPrepZoeker,
   woordfamilies: initWoordfamilies,
@@ -8341,8 +8183,6 @@ const SUBTAB_INIT = {
   'vocab-themas': initVocabThemas,
   'exam-spreken': initExamen,
   'exam-schrijven': initExamen,
-  'news-nos': initNews,
-  'news-algemeen': initAlgemeen,
   'exam-woordenschat': initExamWoordenschat,
   'exam-b2-woordenschat': initExamB2Woordenschat,
   etiquette: () => { initCultuur(); renderEtiquette(); },
@@ -8360,14 +8200,14 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
     const tabEl = document.getElementById('tab-' + btn.dataset.tab);
     tabEl.classList.add('active');
     // Init the active subtab within this main tab (if any)
-    const activeSubBtn = tabEl.querySelector('.subtab-btn.active');
+    const subScope = btn.dataset.tab === 'examen' ? document.getElementById('tab-examen-' + examLevel) : tabEl;
+    const activeSubBtn = subScope.querySelector('.subtab-btn.active');
     if (activeSubBtn) {
       const fn = SUBTAB_INIT[activeSubBtn.dataset.subtab];
       if (fn) fn();
     }
     // Direct init for tabs without subtabs
     if (btn.dataset.tab === 'vocab') initDagelijkse10();
-    if (btn.dataset.tab === 'news') initNews();
     if (btn.dataset.tab === 'examen') initExamen();
     if (btn.dataset.tab === 'opniveau') initOpNiveau();
     updateCEFRBarVisibility();
@@ -8376,6 +8216,21 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
 
 // Hide CEFR bar on initial load if needed
 updateCEFRBarVisibility();
+
+// NT2 Oefenen: B1 / B2 level switch (one tab, two panels)
+let examLevel = (() => { try { return localStorage.getItem('dutchmaxxing_exam_level') === 'b2' ? 'b2' : 'b1'; } catch (e) { return 'b1'; } })();
+function setExamLevel(level, skipInit) {
+  examLevel = level === 'b2' ? 'b2' : 'b1';
+  try { localStorage.setItem('dutchmaxxing_exam_level', examLevel); } catch (e) {}
+  document.querySelectorAll('.exam-level-btn').forEach(b => b.classList.toggle('active', b.dataset.level === examLevel));
+  ['b1', 'b2'].forEach(l => { const el = document.getElementById('tab-examen-' + l); if (el) el.style.display = l === examLevel ? '' : 'none'; });
+  if (skipInit) return;
+  const panel = document.getElementById('tab-examen-' + examLevel);
+  const activeSub = panel && panel.querySelector('.subtab-btn.active');
+  if (activeSub) switchSubtab('examen-' + examLevel, activeSub.dataset.subtab);
+  if (examLevel === 'b1') initExamen();
+}
+setExamLevel(examLevel, true);
 
 // Subtab switching
 function switchSubtab(mainTabId, subtabId) {
@@ -8679,94 +8534,6 @@ function initGebeurd() {
     html += '<div style="font-family:\'Space Grotesk\',sans-serif;font-size:12px;color:#1356A2;margin-top:8px;font-style:italic;">' + s.grammar.tip + '</div>';
     html += '</div></div>';
     html += '<button class="mondrian-btn" onclick="document.getElementById(\'gebeurd-model-' + si + '\').style.display=\'block\';this.style.display=\'none\'">Toon modelantwoord &amp; grammatica</button>';
-    html += '</div></div>';
-  });
-  container.innerHTML = html;
-}
-
-// ==========================================
-// TAB: SCHRIJVEN
-// ==========================================
-let schrijvenInitialized = false;
-
-function initSchrijven() {
-  if (schrijvenInitialized) return;
-  schrijvenInitialized = true;
-}
-
-function initWhatsApp() {
-  const container = document.getElementById('whatsappContent');
-  if (container.children.length > 0) return;
-  const filtered = WHATSAPP_PROMPTS.filter(p => isWithinCEFR(p.level));
-  if (filtered.length === 0) { container.innerHTML = '<p style="text-align:center;color:#666;padding:40px;">Geen berichten voor dit niveau.</p>'; return; }
-  let html = '';
-  filtered.forEach((p, i) => {
-    html += '<div class="gesprek-card"><div class="gesprek-header" style="background:#25D366;"><h3 style="color:#fff;">' + p.situation + '</h3><span class="gesprek-level">' + p.level + '</span></div>';
-    html += '<div class="gesprek-body">';
-    html += '<div class="email-situation">' + p.context + '</div>';
-    html += '<textarea class="dictee-input" style="width:100%;min-height:100px;resize:vertical;margin-bottom:12px;font-size:14px;" placeholder="Schrijf je bericht hier..."></textarea>';
-    html += '<div style="margin-bottom:12px;">';
-    p.tips.forEach(t => { html += '<div style="font-family:\'Space Grotesk\',sans-serif;font-size:12px;color:#666;padding:2px 0;"> ' + t + '</div>'; });
-    html += '</div>';
-    html += '<button class="mondrian-btn small" onclick="this.nextElementSibling.classList.toggle(\'visible\');this.textContent=this.textContent===\'Toon modelantwoord\'?\'Verberg\':\' Toon modelantwoord\'">Toon modelantwoord</button>';
-    html += '<div class="email-model" style="background:#dcf8c6;border-color:#25D366;">' + p.model + '</div>';
-    html += '</div></div>';
-  });
-  container.innerHTML = html;
-}
-
-function initFormulieren() {
-  const container = document.getElementById('formulierenContent');
-  if (container.children.length > 0) return;
-  const filtered = FORMULIEREN_BRIEVEN.filter(f => isWithinCEFR(f.level));
-  if (filtered.length === 0) { container.innerHTML = '<p style="text-align:center;color:#666;padding:40px;">Geen formulieren voor dit niveau.</p>'; return; }
-  let html = '';
-  filtered.forEach((f, i) => {
-    html += '<div class="email-card"><div class="email-card-header"><h3>' + f.title + '</h3><div class="email-type">' + f.level + ' — ' + f.type + '</div></div>';
-    html += '<div class="email-card-body">';
-    html += '<div class="email-situation">' + f.situation + '</div>';
-    if (f.fields) {
-      html += '<div style="margin-bottom:16px;">';
-      f.fields.forEach((field, fi) => {
-        html += '<div style="margin-bottom:8px;"><label style="font-family:\'Space Grotesk\',sans-serif;font-size:13px;font-weight:600;display:block;margin-bottom:3px;">' + field.label + '</label>';
-        html += '<input type="text" class="dictee-input" style="width:100%;" placeholder="' + field.placeholder + '" />';
-        html += '<div style="font-family:\'Space Grotesk\',sans-serif;font-size:11px;color:#999;margin-top:2px;">Voorbeeld: ' + field.example + '</div></div>';
-      });
-      html += '</div>';
-    } else {
-      html += '<textarea class="dictee-input" style="width:100%;min-height:200px;resize:vertical;margin-bottom:12px;font-size:14px;" placeholder="Schrijf je brief hier..."></textarea>';
-    }
-    html += '<div style="margin-bottom:12px;">';
-    f.tips.forEach(t => { html += '<div style="font-family:\'Space Grotesk\',sans-serif;font-size:12px;color:#666;padding:2px 0;"> ' + t + '</div>'; });
-    html += '</div>';
-    if (f.model) {
-      html += '<button class="mondrian-btn small" onclick="this.nextElementSibling.classList.toggle(\'visible\');this.textContent=this.textContent===\'Toon modelantwoord\'?\'Verberg\':\' Toon modelantwoord\'">Toon modelantwoord</button>';
-      html += '<div class="email-model">' + f.model + '</div>';
-    }
-    html += '</div></div>';
-  });
-  container.innerHTML = html;
-}
-
-function initReviews() {
-  const container = document.getElementById('reviewsContent');
-  if (container.children.length > 0) return;
-  const filtered = REVIEW_PROMPTS.filter(r => isWithinCEFR(r.level));
-  if (filtered.length === 0) { container.innerHTML = '<p style="text-align:center;color:#666;padding:40px;">Geen reviews voor dit niveau.</p>'; return; }
-  let html = '';
-  filtered.forEach((r, i) => {
-    const stars = '★'.repeat(r.stars) + '☆'.repeat(5 - r.stars);
-    html += '<div class="gesprek-card"><div class="gesprek-header"><h3>' + r.place + '</h3><span class="gesprek-level">' + r.level + '</span></div>';
-    html += '<div class="gesprek-body">';
-    html += '<div style="font-size:18px;margin-bottom:8px;">' + stars + '</div>';
-    html += '<div style="font-family:\'Space Grotesk\',sans-serif;font-size:13px;color:#666;margin-bottom:4px;">' + r.type + '</div>';
-    html += '<div class="email-situation">' + r.context + '</div>';
-    html += '<textarea class="dictee-input" style="width:100%;min-height:100px;resize:vertical;margin-bottom:12px;font-size:14px;" placeholder="Schrijf je review hier..."></textarea>';
-    html += '<div style="margin-bottom:12px;">';
-    r.tips.forEach(t => { html += '<div style="font-family:\'Space Grotesk\',sans-serif;font-size:12px;color:#666;padding:2px 0;"> ' + t + '</div>'; });
-    html += '</div>';
-    html += '<button class="mondrian-btn small" onclick="this.nextElementSibling.classList.toggle(\'visible\');this.textContent=this.textContent===\'Toon modelreview\'?\'Verberg\':\' Toon modelreview\'">Toon modelreview</button>';
-    html += '<div class="email-model">' + r.model + '</div>';
     html += '</div></div>';
   });
   container.innerHTML = html;
@@ -12996,163 +12763,6 @@ function searchSpiekbriefjes() {
 
   if (!html) html = '<div class="spiek-no-results">Geen resultaten gevonden voor "' + query.replace(/</g,'&lt;') + '"</div>';
   resultsEl.innerHTML = html;
-}
-
-// ==========================================
-// LEESHOEK: HIGHLIGHT + TRANSLATE + SAVE
-// ==========================================
-let savedTranslations = [];
-let currentTranslationText = '';
-let currentTranslationResult = '';
-
-// Load saved translations from localStorage
-(function loadSavedTranslations() {
-  try {
-    const saved = JSON.parse(localStorage.getItem('dutchquest_translations'));
-    if (Array.isArray(saved)) {
-      savedTranslations = saved;
-      renderSavedTranslations();
-    }
-  } catch(e) {}
-})();
-
-function saveSavedTranslations() {
-  try { localStorage.setItem('dutchquest_translations', JSON.stringify(savedTranslations)); } catch(e) {}
-}
-
-// Show translate toolbar on text selection within Leeshoek
-document.addEventListener('mouseup', (e) => {
-  setTimeout(() => showTranslateToolbar(e), 10);
-});
-document.addEventListener('touchend', (e) => {
-  setTimeout(() => showTranslateToolbar(e), 100);
-});
-
-function showTranslateToolbar(e) {
-  const toolbar = document.getElementById('translateToolbar');
-  const sel = window.getSelection();
-  const text = sel?.toString().trim();
-
-  if (!text || text.length < 2) {
-    toolbar.classList.remove('show');
-    return;
-  }
-
-  // Check if selection is within Leeshoek (tab-news)
-  const newsTab = document.getElementById('tab-news');
-  if (!newsTab?.classList.contains('active')) {
-    toolbar.classList.remove('show');
-    return;
-  }
-
-  // Check if selection is within news content areas
-  const anchorNode = sel.anchorNode;
-  const parentEl = anchorNode?.nodeType === 3 ? anchorNode.parentElement : anchorNode;
-  if (!parentEl) { toolbar.classList.remove('show'); return; }
-  const inNews = parentEl.closest('#tab-news');
-  if (!inNews) { toolbar.classList.remove('show'); return; }
-
-  currentTranslationText = text;
-  const range = sel.getRangeAt(0);
-  const rect = range.getBoundingClientRect();
-  toolbar.style.left = Math.max(10, rect.left) + 'px';
-  toolbar.style.top = (rect.top - 45 + window.scrollY) + 'px';
-  toolbar.classList.add('show');
-}
-
-// Hide toolbar when clicking elsewhere
-document.addEventListener('mousedown', (e) => {
-  const toolbar = document.getElementById('translateToolbar');
-  const popup = document.getElementById('translatePopup');
-  if (!toolbar.contains(e.target) && !popup.contains(e.target)) {
-    toolbar.classList.remove('show');
-  }
-});
-
-async function translateSelectedText() {
-  const toolbar = document.getElementById('translateToolbar');
-  toolbar.classList.remove('show');
-
-  if (!currentTranslationText) return;
-
-  const popup = document.getElementById('translatePopup');
-  const nlEl = document.getElementById('translatePopupNL');
-  const enEl = document.getElementById('translatePopupEN');
-
-  nlEl.textContent = currentTranslationText;
-  enEl.textContent = 'Vertalen...';
-  popup.style.top = '50%';
-  popup.style.left = '50%';
-  popup.style.transform = 'translate(-50%, -50%)';
-  popup.classList.add('show');
-
-  try {
-    const resp = await fetch('https://api.mymemory.translated.net/get?q=' + encodeURIComponent(currentTranslationText) + '&langpair=nl|en');
-    const data = await resp.json();
-    const translation = data.responseData?.translatedText || 'Vertaling niet gevonden';
-    currentTranslationResult = translation;
-    enEl.textContent = translation;
-  } catch (e) {
-    enEl.textContent = 'Fout bij vertalen. Probeer het opnieuw.';
-    currentTranslationResult = '';
-  }
-}
-
-function closeTranslatePopup() {
-  document.getElementById('translatePopup').classList.remove('show');
-}
-
-function saveCurrentTranslation() {
-  if (!currentTranslationText || !currentTranslationResult) return;
-
-  // Check if already saved
-  const exists = savedTranslations.find(t => t.nl === currentTranslationText);
-  if (!exists) {
-    savedTranslations.push({ nl: currentTranslationText, en: currentTranslationResult });
-    saveSavedTranslations();
-    renderSavedTranslations();
-  }
-  closeTranslatePopup();
-}
-
-function removeSavedTranslation(index) {
-  savedTranslations.splice(index, 1);
-  saveSavedTranslations();
-  renderSavedTranslations();
-}
-
-function renderSavedTranslations() {
-  const list = document.getElementById('savedTranslationsList');
-  const count = document.getElementById('savedTranslationsCount');
-  const exportBtn = document.getElementById('savedTranslationsExport');
-  if (!list) return;
-
-  count.textContent = savedTranslations.length;
-  exportBtn.disabled = savedTranslations.length === 0;
-
-  if (savedTranslations.length === 0) {
-    list.innerHTML = '<div class="saved-translations-empty">Selecteer tekst in een artikel en klik "Vertalen" om vertalingen op te slaan.</div>';
-    return;
-  }
-
-  list.innerHTML = savedTranslations.map((t, i) =>
-    '<div class="saved-translation-entry">'
-    + '<span class="saved-translation-nl">' + t.nl + '</span>'
-    + '<span class="saved-translation-en">' + t.en + '</span>'
-    + '<button class="saved-translation-remove" onclick="removeSavedTranslation(' + i + ')" title="Verwijderen">&#215;</button>'
-    + '</div>'
-  ).join('');
-}
-
-function exportSavedTranslations() {
-  if (savedTranslations.length === 0) return;
-  let rows = '<table><thead><tr><th>Nederlands</th><th>Engels</th></tr></thead><tbody>';
-  savedTranslations.forEach(t => {
-    rows += '<tr><td style="font-weight:700;color:#D40920">' + t.nl + '</td><td>' + t.en + '</td></tr>';
-  });
-  rows += '</tbody></table>';
-  rows += '<div class="tip">Totaal: ' + savedTranslations.length + ' vertalingen</div>';
-  generatePDFContent('Mijn Vertalingen — Leeshoek', rows);
 }
 
 // ==========================================
