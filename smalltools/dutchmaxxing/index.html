@@ -3902,7 +3902,7 @@ body::before, body::after { display: none; }
     <div class="spiek-nav-tile" onclick="switchSpiekNav('grammar')">
       <div class="spiek-nav-nl">Grammatica</div>
       <div class="spiek-nav-en">Grammar Cheat Sheets</div>
-      <div class="spiek-nav-hint">er, passief, woordvolgorde, spelling, de/het...</div>
+      <div class="spiek-nav-hint">fouten B1/B2, er, passief, woordvolgorde, de/het...</div>
     </div>
     <div class="spiek-nav-tile" onclick="switchSpiekNav('dehet')">
       <div class="spiek-nav-nl">De of Het?</div>
@@ -4069,6 +4069,7 @@ body::before, body::after { display: none; }
     <div class="help-row" style="margin-bottom:12px;">
       <div class="grammar-sub-nav" style="flex:1">
         <button class="grammar-cat-btn active" data-gcat="all" onclick="switchGrammarCat('all')">Alles</button>
+        <button class="grammar-cat-btn" data-gcat="fouten" onclick="switchGrammarCat('fouten')">Veelgemaakte Fouten <span style="font-weight:400;opacity:0.7;font-size:10px;">(B1/B2 mistakes)</span></button>
         <button class="grammar-cat-btn" data-gcat="verbs" onclick="switchGrammarCat('verbs')">Werkwoorden <span style="font-weight:400;opacity:0.7;font-size:10px;">(verbs)</span></button>
         <button class="grammar-cat-btn" data-gcat="spelling" onclick="switchGrammarCat('spelling')">Spelling</button>
         <button class="grammar-cat-btn" data-gcat="articles" onclick="switchGrammarCat('articles')">De / Het <span style="font-weight:400;opacity:0.7;font-size:10px;">(articles)</span></button>
@@ -9791,6 +9792,91 @@ function exportPhrases() {
 // TAB 10: GRAMMATICA
 // ==========================================
 const GRAMMAR_RULES = [
+  // === VEELGEMAAKTE FOUTEN (Common B1 -> B2 mistakes) ===
+  {
+    id: 'fouten_b1_b2_top10', cat: 'fouten',
+    title: 'Top 10 fouten: van B1 naar B2',
+    subtitle: 'De klassiekers die B1 van B2 scheiden',
+    accent: '#D40920',
+    body: '<div class="gr-mnemonic">Jouw focus nu: <strong>1</strong> (inversie), <strong>3</strong> (-e), <strong>7</strong> (valse vrienden)</div>'
+      + '<h4 style="margin:10px 0 4px;">1. Werkwoord op plek 2 (inversie) <span style="color:var(--mondrian-red);font-size:11px;">JOUW FOUT</span></h4>'
+      + '<div class="gr-rule">Begint de zin met een tijdwoord, signaalwoord of bijzin? Dan komt het werkwoord <strong>direct daarna</strong>, vóór het onderwerp.</div>'
+      + '<div class="gr-example"><span style="color:var(--mondrian-red)">X</span> <s>Daardoor sommige mannen voelen</s> &rarr; <span style="color:#2d8a56">V</span> Daardoor <strong>voelen</strong> sommige mannen...</div>'
+      + '<div class="gr-example"><span style="color:#2d8a56">V</span> Omdat ik ziek was, <strong>bleef</strong> ik thuis. (bijzin = plek 1)</div>'
+      + '<h4 style="margin:10px 0 4px;">2. Werkwoorden aan het eind van de bijzin</h4>'
+      + '<div class="gr-rule">Na <strong>omdat, dat, als, hoewel, terwijl</strong> (enz.) gaan alle werkwoorden naar het eind, ook clusters.</div>'
+      + '<div class="gr-example"><span style="color:var(--mondrian-red)">X</span> <s>omdat ik kan combineren mijn hobby\'s</s> &rarr; <span style="color:#2d8a56">V</span> omdat ik mijn hobby\'s <strong>kan combineren</strong></div>'
+      + '<div class="gr-example"><span style="color:#2d8a56">V</span> dat ik het <strong>heb kunnen doen</strong></div>'
+      + '<h4 style="margin:10px 0 4px;">3. Bijvoeglijk naamwoord: -e of niet? <span style="color:var(--mondrian-red);font-size:11px;">JOUW FOUT</span></h4>'
+      + '<div class="gr-rule">Altijd <strong>-e</strong>, behalve vóór een <strong>het-woord</strong> met <strong>een</strong> of zonder lidwoord (en niet na het werkwoord: "ik ben moe").</div>'
+      + '<div class="gr-example"><span style="color:#2d8a56">V</span> een beter<strong>e</strong> baan, ongezond<strong>e</strong> relaties, maar <strong>een beter lichaam</strong></div>'
+      + '<h4 style="margin:10px 0 4px;">4. De/het werkt door in die/dat en deze/dit</h4>'
+      + '<div class="gr-rule">Verkeerd lidwoord = ook verkeerd betrekkelijk en aanwijzend voornaamwoord.</div>'
+      + '<div class="gr-example"><span style="color:#2d8a56">V</span> de man <strong>die</strong>, het boek <strong>dat</strong>, <strong>deze</strong> baan, <strong>dit</strong> werk</div>'
+      + '<h4 style="margin:10px 0 4px;">5. Vaste voorzetsels</h4>'
+      + '<div class="gr-rule">Leer werkwoord + voorzetsel als één geheel.</div>'
+      + '<div class="gr-example">wachten <strong>op</strong>, denken <strong>aan</strong>, houden <strong>van</strong>, zich ergeren <strong>aan</strong>, afhangen <strong>van</strong></div>'
+      + '<h4 style="margin:10px 0 4px;">6. Er- en waar- + voorzetsel</h4>'
+      + '<div class="gr-rule">Verwijst het voorzetsel naar een <strong>ding</strong>? Dan wordt het/dat/wat &rarr; <strong>er/daar/waar</strong> + voorzetsel.</div>'
+      + '<div class="gr-example"><span style="color:var(--mondrian-red)">X</span> <s>Ik denk over het</s> &rarr; <span style="color:#2d8a56">V</span> Ik denk <strong>erover</strong> na.</div>'
+      + '<div class="gr-example"><span style="color:var(--mondrian-red)">X</span> <s>het project over wat ik schrijf</s> &rarr; <span style="color:#2d8a56">V</span> het project <strong>waarover</strong> ik schrijf</div>'
+      + '<h4 style="margin:10px 0 4px;">7. Valse vrienden <span style="color:var(--mondrian-red);font-size:11px;">JOUW FOUT</span></h4>'
+      + '<table><thead><tr><th>Nederlands</th><th>Betekent</th><th>Niet</th></tr></thead><tbody>'
+      + '<tr><td><strong>zelfbewust</strong></td><td>self-confident</td><td>self-conscious (= onzeker)</td></tr>'
+      + '<tr><td><strong>eventueel</strong></td><td>possibly, if needed</td><td>eventually (= uiteindelijk)</td></tr>'
+      + '<tr><td><strong>actueel</strong></td><td>current, topical</td><td>actual (= echt, werkelijk)</td></tr>'
+      + '<tr><td><strong>brutaal</strong></td><td>rude, cheeky</td><td>brutal (= wreed, meedogenloos)</td></tr>'
+      + '<tr><td><strong>zelfs</strong></td><td>even</td><td>self (= zelf)</td></tr></tbody></table>'
+      + '<h4 style="margin:10px 0 4px;">8. Engels woord-voor-woord vertaald</h4>'
+      + '<div class="gr-rule">Grammaticaal soms correct, maar een Nederlander zegt het niet.</div>'
+      + '<div class="gr-example"><span style="color:var(--mondrian-red)">X</span> <s>Het maakt zin</s> &rarr; <span style="color:#2d8a56">V</span> Het <strong>is logisch</strong> / Het <strong>slaat ergens op</strong></div>'
+      + '<div class="gr-example"><span style="color:var(--mondrian-red)">X</span> <s>Ik ben interessant in</s> &rarr; <span style="color:#2d8a56">V</span> Ik ben <strong>geïnteresseerd in</strong> / Ik <strong>interesseer me voor</strong></div>'
+      + '<h4 style="margin:10px 0 4px;">9. Te weinig signaalwoorden</h4>'
+      + '<div class="gr-rule">B1: <em>en, maar, omdat</em>. B2 gebruikt ook <strong>bovendien, daarom, hoewel, terwijl, doordat, toch</strong>. Telt mee voor samenhang (coherentie).</div>'
+      + '<h4 style="margin:10px 0 4px;">10. Te bij het tweede werkwoord</h4>'
+      + '<div class="gr-rule">Veel werkwoorden willen <strong>te</strong>; modale werkwoorden en <strong>gaan</strong> niet.</div>'
+      + '<div class="gr-example"><span style="color:#2d8a56">V</span> Ik probeer het <strong>te</strong> begrijpen. / Ik <strong>hoef</strong> niet <strong>te</strong> komen.</div>'
+      + '<div class="gr-example"><span style="color:#2d8a56">V</span> Ik <strong>moet</strong> het begrijpen. / Ik <strong>ga</strong> het proberen. (geen te)</div>'
+  },
+  {
+    id: 'fouten_b1_b2_meer', cat: 'fouten',
+    title: 'Nog 10 valkuilen (B1/B2)',
+    subtitle: 'Uit je eigen fouten en typische examenfouten',
+    accent: '#1356A2',
+    body: '<h4 style="margin:6px 0 4px;">11. Scheidbaar werkwoord in de bijzin</h4>'
+      + '<div class="gr-rule">Hoofdzin = scheiden. Bijzin = <strong>aan elkaar en vervoegd</strong> aan het eind.</div>'
+      + '<div class="gr-example"><span style="color:var(--mondrian-red)">X</span> <s>omdat ik vroeg op sta / opstaan</s> &rarr; <span style="color:#2d8a56">V</span> omdat ik vroeg <strong>opsta</strong></div>'
+      + '<h4 style="margin:10px 0 4px;">12. Voltooid deelwoord afmaken</h4>'
+      + '<div class="gr-rule">Na hebben/zijn/worden altijd het deelwoord, nooit de infinitief of de verleden tijd.</div>'
+      + '<div class="gr-example"><span style="color:var(--mondrian-red)">X</span> <s>Het is onderzoeken / werd gebouwden</s> &rarr; <span style="color:#2d8a56">V</span> Het is <strong>onderzocht</strong>. / Het werd <strong>gebouwd</strong>.</div>'
+      + '<h4 style="margin:10px 0 4px;">13. Passief: dader met door</h4>'
+      + '<div class="gr-example"><span style="color:var(--mondrian-red)">X</span> <s>gemaakt voor de gemeente</s> &rarr; <span style="color:#2d8a56">V</span> Het plan wordt <strong>door</strong> de gemeente gemaakt.</div>'
+      + '<h4 style="margin:10px 0 4px;">14. dt-regel</h4>'
+      + '<div class="gr-rule">jij/u/hij/zij/het = stam + <strong>t</strong> (ook als de stam al op d eindigt). Na inversie met jij: geen t.</div>'
+      + '<div class="gr-example"><span style="color:#2d8a56">V</span> hij <strong>wordt</strong>, zij <strong>vindt</strong>, maar: <strong>word</strong> jij? <strong>vind</strong> jij?</div>'
+      + '<h4 style="margin:10px 0 4px;">15. Toen / als / wanneer</h4>'
+      + '<div class="gr-rule">Eén keer in het verleden = <strong>toen</strong>. Heden, toekomst of steeds weer = <strong>als</strong> (of wanneer).</div>'
+      + '<div class="gr-example"><span style="color:var(--mondrian-red)">X</span> <s>Als ik klein was</s> &rarr; <span style="color:#2d8a56">V</span> <strong>Toen</strong> ik klein was, woonde ik in Utrecht.</div>'
+      + '<h4 style="margin:10px 0 4px;">16. Sinds = alleen tijd</h4>'
+      + '<div class="gr-example"><span style="color:var(--mondrian-red)">X</span> <s>Sinds het regent, blijf ik thuis</s> (= because) &rarr; <span style="color:#2d8a56">V</span> <strong>Omdat</strong> het regent... / Ik woon hier <strong>sinds</strong> 2020.</div>'
+      + '<h4 style="margin:10px 0 4px;">17. Vergelijken: dan, niet als</h4>'
+      + '<div class="gr-example"><span style="color:#2d8a56">V</span> groter <strong>dan</strong> ik, net zo groot <strong>als</strong> ik</div>'
+      + '<h4 style="margin:10px 0 4px;">18. Geen of niet?</h4>'
+      + '<div class="gr-rule"><strong>geen</strong> = vóór een zelfstandig naamwoord met <em>een</em> of zonder lidwoord. Anders <strong>niet</strong>, en niet staat meestal laat in de zin (vóór voorzetsel, bijv. nw. en eindwerkwoord).</div>'
+      + '<div class="gr-example"><span style="color:#2d8a56">V</span> Ik heb <strong>geen</strong> tijd. / Ik heb de film <strong>niet</strong> gezien. / Ik ben <strong>niet</strong> naar huis gegaan.</div>'
+      + '<h4 style="margin:10px 0 4px;">19. Hun, zij en alles wat</h4>'
+      + '<div class="gr-example"><span style="color:var(--mondrian-red)">X</span> <s>Hun hebben gelijk</s> &rarr; <span style="color:#2d8a56">V</span> <strong>Zij</strong> hebben gelijk. (onderwerp = zij/ze)</div>'
+      + '<div class="gr-example"><span style="color:var(--mondrian-red)">X</span> <s>alles dat ik weet</s> &rarr; <span style="color:#2d8a56">V</span> alles <strong>wat</strong> ik weet (ook na iets, niets, het enige, overtreffende trap)</div>'
+      + '<h4 style="margin:10px 0 4px;">20. Anglicismen en Engelse komma\'s</h4>'
+      + '<table><thead><tr><th>Niet</th><th>Wel</th></tr></thead><tbody>'
+      + '<tr><td><s>in mijn mening</s></td><td><strong>naar mijn mening</strong> / volgens mij</td></tr>'
+      + '<tr><td><s>aan de andere hand</s></td><td>aan de andere <strong>kant</strong></td></tr>'
+      + '<tr><td><s>al in al</s></td><td><strong>al met al</strong></td></tr>'
+      + '<tr><td><s>een foto nemen</s></td><td>een foto <strong>maken</strong></td></tr>'
+      + '<tr><td><s>Desondanks, gaan we...</s></td><td>Desondanks gaan we... (geen komma na het signaalwoord)</td></tr></tbody></table>'
+      + '<div class="tip"><strong>Check vóór je inlevert:</strong> staat het werkwoord op plek 2? Staan in elke bijzin alle werkwoorden achteraan? Heeft elk bijvoeglijk naamwoord de juiste -e? Klopt die/dat bij het lidwoord?</div>'
+  },
+
   // === WERKWOORDEN (Verbs) ===
   {
     id: 'soft_ketchup', cat: 'spelling',
@@ -10505,6 +10591,7 @@ const GRAMMAR_RULES = [
 ];
 
 const GRAMMAR_CAT_LABELS = {
+  fouten: 'Veelgemaakte Fouten',
   verbs: 'Werkwoorden', spelling: 'Spelling', articles: 'De / Het',
   wordorder: 'Woordvolgorde', pronouns: 'Voornaamwoorden',
   zinsbouw: 'Zinsbouw', woordjes: 'Kleine Woordjes', woordvorming: 'Woordvorming'
@@ -12545,6 +12632,7 @@ function initGrammar() {
 }
 
 const GRAMMAR_CAT_EN = {
+  fouten: 'Common B1/B2 Mistakes',
   verbs: 'Verbs', spelling: 'Spelling', articles: 'Articles',
   wordorder: 'Word Order', zinsbouw: 'Sentence Building',
   pronouns: 'Pronouns', woordjes: 'Small Words (er, prepositions)',
@@ -12552,7 +12640,7 @@ const GRAMMAR_CAT_EN = {
 };
 
 function renderGrammarDirectory() {
-  const catOrder = ['verbs','spelling','articles','wordorder','zinsbouw','pronouns','woordjes','woordvorming'];
+  const catOrder = ['fouten','verbs','spelling','articles','wordorder','zinsbouw','pronouns','woordjes','woordvorming'];
   const body = document.getElementById('grammarDirBody');
   let html = '';
   catOrder.forEach(cat => {
@@ -12610,7 +12698,7 @@ function renderGrammarCards() {
   let items = GRAMMAR_RULES;
   if (grammarCat !== 'all') items = items.filter(r => r.cat === grammarCat);
 
-  const catOrder = ['verbs','spelling','articles','wordorder','zinsbouw','pronouns','woordjes','woordvorming'];
+  const catOrder = ['fouten','verbs','spelling','articles','wordorder','zinsbouw','pronouns','woordjes','woordvorming'];
   if (grammarCat === 'all') items = catOrder.flatMap(cat => items.filter(r => r.cat === cat));
 
   const renderCard = r => '<div class="grammar-card" onclick="printGrammarCard(\'' + r.id + '\')">'
@@ -12646,7 +12734,7 @@ function printGrammarCard(id) {
 }
 
 function exportAllGrammar() {
-  const catOrder = ['verbs','spelling','articles','wordorder','zinsbouw','pronouns','woordjes','woordvorming'];
+  const catOrder = ['fouten','verbs','spelling','articles','wordorder','zinsbouw','pronouns','woordjes','woordvorming'];
   let rows = '<div style="text-align:center;margin-bottom:30px;"><h1 style="font-size:28px;margin:0;">Nederlandse Grammatica</h1>'
     + '<p style="color:#666;font-size:13px;">Alle spiekbriefjes — ' + GRAMMAR_RULES.length + ' kaarten</p></div>';
   // Table of contents
