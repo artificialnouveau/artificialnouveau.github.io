@@ -1248,22 +1248,13 @@ def build_calendar(grants, today, region=None, category=None, opp_type=None):
             # busy (free/busy lookups and booking tools would block the slot).
             "TRANSP:TRANSPARENT",
         ]
-        if moment:
-            # A stated time and zone becomes a timed event (in UTC, so no
-            # VTIMEZONE is needed) ending at the deadline, so every subscriber
-            # sees it in their own time zone.
-            close = moment[0].astimezone(timezone.utc)
-            event += [
-                f"DTSTART:{(close - timedelta(minutes=30)).strftime('%Y%m%dT%H%M%SZ')}",
-                f"DTEND:{close.strftime('%Y%m%dT%H%M%SZ')}",
-                f"SUMMARY:{ics_escape(f'Deadline {moment[1]}: ' + title)}",
-            ]
-        else:
-            event += [
-                f"DTSTART;VALUE=DATE:{deadline.strftime('%Y%m%d')}",
-                f"DTEND;VALUE=DATE:{end.strftime('%Y%m%d')}",
-                f"SUMMARY:{ics_escape('Deadline: ' + title)}",
-            ]
+        # Always an all-day event on the deadline date; a stated closing time
+        # goes in the description only.
+        event += [
+            f"DTSTART;VALUE=DATE:{deadline.strftime('%Y%m%d')}",
+            f"DTEND;VALUE=DATE:{end.strftime('%Y%m%d')}",
+            f"SUMMARY:{ics_escape('Deadline: ' + title)}",
+        ]
         event += [
             f"DESCRIPTION:{ics_escape(desc)}",
         ]

@@ -17369,9 +17369,9 @@ function deadlineMoment(grant) {
   }
 }
 
-// Build a Google Calendar "add event" URL for a grant's deadline: a timed event
-// ending at the stated closing time when there is one, else an all-day event on
-// the deadline date. Returns null for rolling/undated grants.
+// Build a Google Calendar "add event" URL for a grant's deadline: an all-day
+// event on the deadline date (a stated closing time goes in the details only).
+// Returns null for rolling/undated grants.
 function buildGcalUrl(grant) {
   const d = parseDate(grant.deadline);
   if (!d) return null;
@@ -17385,10 +17385,8 @@ function buildGcalUrl(grant) {
   ].filter(Boolean).join('\n\n');
   const params = new URLSearchParams({
     action: 'TEMPLATE',
-    text: (moment ? 'Deadline ' + moment.label + ': ' : 'Deadline: ') + (grant.title || 'Grant'),
-    dates: moment
-      ? icsTimestamp(new Date(moment.close.getTime() - 30 * 60000)) + '/' + icsTimestamp(moment.close)
-      : icsDate(d) + '/' + icsDate(end),
+    text: 'Deadline: ' + (grant.title || 'Grant'),
+    dates: icsDate(d) + '/' + icsDate(end),
     details: details
   });
   if (grant.location) params.set('location', grant.location);
@@ -18980,19 +18978,13 @@ function buildShortlistICS(grants) {
       // Never mark the subscriber busy (same as the generated calendars).
       'TRANSP:TRANSPARENT',
     );
-    if (moment) {
-      lines.push(
-        'DTSTART:' + icsTimestamp(new Date(moment.close.getTime() - 30 * 60000)),
-        'DTEND:' + icsTimestamp(moment.close),
-        'SUMMARY:' + icsEscape('Deadline ' + moment.label + ': ' + g.title),
-      );
-    } else {
-      lines.push(
-        'DTSTART;VALUE=DATE:' + icsDate(d),
-        'DTEND;VALUE=DATE:' + icsDate(end),
-        'SUMMARY:' + icsEscape('Deadline: ' + g.title),
-      );
-    }
+    // Always an all-day event on the deadline date; a stated closing time
+    // goes in the description only.
+    lines.push(
+      'DTSTART;VALUE=DATE:' + icsDate(d),
+      'DTEND;VALUE=DATE:' + icsDate(end),
+      'SUMMARY:' + icsEscape('Deadline: ' + g.title),
+    );
     lines.push('DESCRIPTION:' + icsEscape(desc));
     if (g.url) lines.push('URL:' + withUtm(g.url));
     if (g.location) lines.push('LOCATION:' + icsEscape(g.location));
