@@ -185,7 +185,7 @@ Enter your zip code and demographics below. The system will estimate your likeli
   var zipHint = document.getElementById('fw-zip-state-hint');
 
   // Load stats
-  fetch('/futurewake/mpv_stats.json').then(function(r) { return r.json(); }).then(function(d) {
+  fetch('/smalltools/futurewake/mpv_stats.json').then(function(r) { return r.json(); }).then(function(d) {
     stats = d;
   });
 

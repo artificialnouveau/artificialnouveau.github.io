@@ -222,27 +222,27 @@ After exhibiting this work for the first time, I came across a BBC report that I
       <p style="font-size: 0.6rem; color:var(--color-muted); text-transform: uppercase; letter-spacing:0.1em; margin-bottom: 0.75rem; text-align:center;">Cross-referencing against known fashion criminals...</p>
       <div class="fpd-suspects">
         <div style="text-align:center;">
-          <img src="/fashionpolluters/shein.jpeg" style="width:100%; aspect-ratio:1; object-fit:cover; border:2px solid var(--color-accent); filter: contrast(1.2);">
+          <img src="/smalltools/fashionpolluters/shein.jpeg" style="width:100%; aspect-ratio:1; object-fit:cover; border:2px solid var(--color-accent); filter: contrast(1.2);">
           <div style="font-size:0.55rem; color:var(--color-accent); margin-top:0.2rem;">SHEIN</div>
           <div style="font-size:0.5rem; color:var(--color-muted);">NO MATCH</div>
         </div>
         <div style="text-align:center;">
-          <img src="/fashionpolluters/zara.jpg" style="width:100%; aspect-ratio:1; object-fit:cover; border:2px solid var(--color-accent); filter: contrast(1.2);">
+          <img src="/smalltools/fashionpolluters/zara.jpg" style="width:100%; aspect-ratio:1; object-fit:cover; border:2px solid var(--color-accent); filter: contrast(1.2);">
           <div style="font-size:0.55rem; color:var(--color-accent); margin-top:0.2rem;">ZARA</div>
           <div style="font-size:0.5rem; color:var(--color-muted);">NO MATCH</div>
         </div>
         <div style="text-align:center;">
-          <img src="/fashionpolluters/hm.jpg" style="width:100%; aspect-ratio:1; object-fit:cover; border:2px solid var(--color-accent); filter: contrast(1.2);">
+          <img src="/smalltools/fashionpolluters/hm.jpg" style="width:100%; aspect-ratio:1; object-fit:cover; border:2px solid var(--color-accent); filter: contrast(1.2);">
           <div style="font-size:0.55rem; color:var(--color-accent); margin-top:0.2rem;">H&M</div>
           <div style="font-size:0.5rem; color:var(--color-muted);">NO MATCH</div>
         </div>
         <div style="text-align:center;">
-          <img src="/fashionpolluters/nike.jpg" style="width:100%; aspect-ratio:1; object-fit:cover; border:2px solid var(--color-accent); filter: contrast(1.2);">
+          <img src="/smalltools/fashionpolluters/nike.jpg" style="width:100%; aspect-ratio:1; object-fit:cover; border:2px solid var(--color-accent); filter: contrast(1.2);">
           <div style="font-size:0.55rem; color:var(--color-accent); margin-top:0.2rem;">NIKE</div>
           <div style="font-size:0.5rem; color:var(--color-muted);">NO MATCH</div>
         </div>
         <div style="text-align:center;">
-          <img src="/fashionpolluters/adidas.jpg" style="width:100%; aspect-ratio:1; object-fit:cover; border:2px solid var(--color-accent); filter: contrast(1.2);">
+          <img src="/smalltools/fashionpolluters/adidas.jpg" style="width:100%; aspect-ratio:1; object-fit:cover; border:2px solid var(--color-accent); filter: contrast(1.2);">
           <div style="font-size:0.55rem; color:var(--color-accent); margin-top:0.2rem;">ADIDAS</div>
           <div style="font-size:0.5rem; color:var(--color-muted);">NO MATCH</div>
         </div>
