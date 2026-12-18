@@ -100,7 +100,7 @@ async function snap(page, sel) {
 function pack(s) { if (!s) return null; const { text, styles, ...rest } = s; return { ...rest, ...textSig(text), styles: sha(styles) }; }
 
 // Visible text of a printable document, without on-screen-only controls.
-const BODY_TEXT = () => { document.querySelectorAll('script,style,.no-print,.print-bar,body > button').forEach(n => n.remove()); return document.body ? document.body.innerText : ''; };
+const BODY_TEXT = () => { document.querySelectorAll('script,.no-print,.print-bar,body > button').forEach(n => n.remove()); return document.body ? document.body.innerText : ''; };
 const settle = p => p.waitForTimeout(400);
 
 async function captureExports(browser, page, result, errors) {
@@ -125,6 +125,7 @@ async function captureExports(browser, page, result, errors) {
         await p2.goto(`http://${HOST}${BASE}_dev/blank.html`);
         await p2.setContent(c.html.replace(/<script[\s\S]*?<\/script>/gi, ''), { waitUntil: 'load' });
         const text = await p2.evaluate(BODY_TEXT);
+        if (process.env.DUMP) fs.writeFileSync(path.join(process.env.DUMP, sha(ex) + '.txt'), ex + '\n' + text);
         caps.push({ kind: 'html', ...textSig(text) });
         await ctx.close();
       } else if (c.url) {
@@ -132,6 +133,7 @@ async function captureExports(browser, page, result, errors) {
         const { ctx, page: p2 } = await newPage(browser, errors);
         await p2.goto(abs, { waitUntil: 'load' }); await settle(p2);
         const text = await p2.evaluate(BODY_TEXT);
+        if (process.env.DUMP) fs.writeFileSync(path.join(process.env.DUMP, sha(ex) + '.txt'), ex + '\n' + text);
         caps.push({ kind: 'url', url: c.url.replace(/^.*\/dutchmaxxing\//, ''), ...textSig(text) });
         await ctx.close();
       }
