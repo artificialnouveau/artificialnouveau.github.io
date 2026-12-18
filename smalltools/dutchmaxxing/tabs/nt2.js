@@ -253,13 +253,13 @@ async function initOpNiveau() {
         html += '<button class="mondrian-btn" onclick="startOpNiveauOefenen(' + c.ch + ')" style="font-size:11px;padding:6px 14px;background:var(--mondrian-yellow);color:#000;border:2px solid var(--mondrian-black);cursor:pointer;font-weight:700;">Oefenen (' + oefenCount + ' woorden)</button>';
       }
       if (c.ch === 1) {
-        html += '<button class="mondrian-btn" onclick="exportConjunctiesCheatsheet()" style="font-size:11px;padding:6px 14px;background:#D40920;color:#fff;border:2px solid var(--mondrian-black);cursor:pointer;">Verbindingswoorden — A4 cheatsheet</button>';
+        html += '<button class="mondrian-btn btn-export btn-export-xs btn-export-red" onclick="exportConjunctiesCheatsheet()">Verbindingswoorden — A4 cheatsheet</button>';
       }
       if (c.ch === 2) {
-        html += '<button class="mondrian-btn" onclick="exportPassiefErCheatsheet()" style="font-size:11px;padding:6px 14px;background:#D40920;color:#fff;border:2px solid var(--mondrian-black);cursor:pointer;">Passief &amp; Er — A4 cheatsheet</button>';
-        html += '<button class="mondrian-btn" onclick="exportCollocatiesCheatsheet()" style="font-size:11px;padding:6px 14px;background:#2d8a56;color:#fff;border:2px solid var(--mondrian-black);cursor:pointer;">Uitdrukkingen &amp; Collocaties — A4</button>';
+        html += '<button class="mondrian-btn btn-export btn-export-xs btn-export-red" onclick="exportPassiefErCheatsheet()">Passief &amp; Er — A4 cheatsheet</button>';
+        html += '<button class="mondrian-btn btn-export btn-export-xs btn-export-green" onclick="exportCollocatiesCheatsheet()">Uitdrukkingen &amp; Collocaties — A4</button>';
       }
-      html += '<button class="mondrian-btn" onclick="exportOpNiveauChapter(' + c.ch + ')" style="font-size:11px;padding:6px 14px;background:var(--mondrian-blue);color:#fff;border:2px solid var(--mondrian-black);cursor:pointer;">Download H' + c.ch + ' PDF</button>';
+      html += '<button class="mondrian-btn btn-export btn-export-xs btn-export-blue" onclick="exportOpNiveauChapter(' + c.ch + ')">Download H' + c.ch + ' PDF</button>';
       html += '</div>';
 
       html += '</div></div>';
@@ -267,7 +267,7 @@ async function initOpNiveau() {
     html += '</div>';
     html += '<div id="onv-no-results" style="display:none;text-align:center;padding:30px;color:#666;font-family:\'Inter\',sans-serif;font-size:14px;">Geen resultaten gevonden voor je zoekopdracht.</div>';
     // Download all button
-    html += '<div style="margin-top:20px;text-align:center;padding-top:16px;border-top:3px solid var(--mondrian-black);"><button class="mondrian-btn" onclick="exportOpNiveauAll()" style="font-size:13px;padding:10px 22px;background:var(--mondrian-blue);color:#fff;border:2px solid var(--mondrian-black);cursor:pointer;">Download alle hoofdstukken als PDF</button></div>';
+    html += '<div class="nt2-download-bar"><button class="mondrian-btn btn-export btn-export-blue" onclick="exportOpNiveauAll()">Download alle hoofdstukken als PDF</button></div>';
     return html;
   }
 

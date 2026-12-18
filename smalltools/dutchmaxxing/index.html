@@ -113,9 +113,9 @@
     </div>
   </div>
   <div style="text-align:center;margin-bottom:16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
-    <button class="mondrian-btn" onclick="exportUltimateCheatsheet()" style="font-size:13px;padding:10px 22px;background:var(--mondrian-blue);color:#fff;border:2px solid var(--mondrian-black);">Download 2-pagina cheatsheet (grammatica + vocab)</button>
-    <button class="mondrian-btn" onclick="exportPassiefErCheatsheet()" style="font-size:13px;padding:10px 22px;background:#D40920;color:#fff;border:2px solid var(--mondrian-black);">Passief &amp; Er — A4 cheatsheet</button>
-    <button class="mondrian-btn" onclick="exportCollocatiesCheatsheet()" style="font-size:13px;padding:10px 22px;background:#2d8a56;color:#fff;border:2px solid var(--mondrian-black);">Uitdrukkingen &amp; Collocaties — A4</button>
+    <button class="mondrian-btn btn-export btn-export-blue" onclick="exportUltimateCheatsheet()">Download 2-pagina cheatsheet (grammatica + vocab)</button>
+    <button class="mondrian-btn btn-export btn-export-red" onclick="exportPassiefErCheatsheet()">Passief &amp; Er — A4 cheatsheet</button>
+    <button class="mondrian-btn btn-export btn-export-green" onclick="exportCollocatiesCheatsheet()">Uitdrukkingen &amp; Collocaties — A4</button>
   </div>
   <div class="spiek-search-results" id="spiekSearchResults"></div>
 
@@ -256,15 +256,15 @@
     <div class="help-row" style="margin-bottom:12px;">
       <div class="grammar-sub-nav" style="flex:1">
         <button class="grammar-cat-btn active" data-gcat="all" onclick="switchGrammarCat('all')">Alles</button>
-        <button class="grammar-cat-btn" data-gcat="fouten" onclick="switchGrammarCat('fouten')">Veelgemaakte Fouten <span style="font-weight:400;opacity:0.7;font-size:10px;">(B1/B2 mistakes)</span></button>
-        <button class="grammar-cat-btn" data-gcat="verbs" onclick="switchGrammarCat('verbs')">Werkwoorden <span style="font-weight:400;opacity:0.7;font-size:10px;">(verbs)</span></button>
+        <button class="grammar-cat-btn" data-gcat="fouten" onclick="switchGrammarCat('fouten')">Veelgemaakte Fouten <span class="ref-th-sub">(B1/B2 mistakes)</span></button>
+        <button class="grammar-cat-btn" data-gcat="verbs" onclick="switchGrammarCat('verbs')">Werkwoorden <span class="ref-th-sub">(verbs)</span></button>
         <button class="grammar-cat-btn" data-gcat="spelling" onclick="switchGrammarCat('spelling')">Spelling</button>
-        <button class="grammar-cat-btn" data-gcat="articles" onclick="switchGrammarCat('articles')">De / Het <span style="font-weight:400;opacity:0.7;font-size:10px;">(articles)</span></button>
-        <button class="grammar-cat-btn" data-gcat="wordorder" onclick="switchGrammarCat('wordorder')">Woordvolgorde <span style="font-weight:400;opacity:0.7;font-size:10px;">(word order)</span></button>
-        <button class="grammar-cat-btn" data-gcat="zinsbouw" onclick="switchGrammarCat('zinsbouw')">Zinsbouw <span style="font-weight:400;opacity:0.7;font-size:10px;">(sentence building)</span></button>
-        <button class="grammar-cat-btn" data-gcat="pronouns" onclick="switchGrammarCat('pronouns')">Voornaamwoorden <span style="font-weight:400;opacity:0.7;font-size:10px;">(pronouns)</span></button>
-        <button class="grammar-cat-btn" data-gcat="woordjes" onclick="switchGrammarCat('woordjes')">Kleine Woordjes <span style="font-weight:400;opacity:0.7;font-size:10px;">(er, prepositions...)</span></button>
-        <button class="grammar-cat-btn" data-gcat="woordvorming" onclick="switchGrammarCat('woordvorming')">Woordvorming <span style="font-weight:400;opacity:0.7;font-size:10px;">(word building)</span></button>
+        <button class="grammar-cat-btn" data-gcat="articles" onclick="switchGrammarCat('articles')">De / Het <span class="ref-th-sub">(articles)</span></button>
+        <button class="grammar-cat-btn" data-gcat="wordorder" onclick="switchGrammarCat('wordorder')">Woordvolgorde <span class="ref-th-sub">(word order)</span></button>
+        <button class="grammar-cat-btn" data-gcat="zinsbouw" onclick="switchGrammarCat('zinsbouw')">Zinsbouw <span class="ref-th-sub">(sentence building)</span></button>
+        <button class="grammar-cat-btn" data-gcat="pronouns" onclick="switchGrammarCat('pronouns')">Voornaamwoorden <span class="ref-th-sub">(pronouns)</span></button>
+        <button class="grammar-cat-btn" data-gcat="woordjes" onclick="switchGrammarCat('woordjes')">Kleine Woordjes <span class="ref-th-sub">(er, prepositions...)</span></button>
+        <button class="grammar-cat-btn" data-gcat="woordvorming" onclick="switchGrammarCat('woordvorming')">Woordvorming <span class="ref-th-sub">(word building)</span></button>
       </div>
       <button class="help-btn" onclick="showHelp('grammar')" title="Hulp">?</button>
     </div>
@@ -353,22 +353,22 @@
         <div class="card-header">Waar + Voorzetsel (dingen)</div>
         <div class="card-body" style="font-size:13px;">
           <p style="color:#666;margin-bottom:10px;">Gebruik <strong>waar + voorzetsel</strong> als je naar een <strong>ding/zaak</strong> verwijst in een vraag of relatieve bijzin.</p>
-          <table style="width:100%;border-collapse:collapse;">
-            <thead><tr><th style="text-align:left;padding:6px 10px;border-bottom:2px solid #000;font-size:12px;">Vorm</th><th style="text-align:left;padding:6px 10px;border-bottom:2px solid #000;font-size:12px;">Voorzetsel</th><th style="text-align:left;padding:6px 10px;border-bottom:2px solid #000;font-size:12px;">Voorbeeld (vraag)</th><th style="text-align:left;padding:6px 10px;border-bottom:2px solid #000;font-size:12px;">Voorbeeld (relatieve bijzin)</th></tr></thead>
+          <table class="ref-table">
+            <thead><tr><th class="ref-th">Vorm</th><th class="ref-th">Voorzetsel</th><th class="ref-th">Voorbeeld (vraag)</th><th class="ref-th">Voorbeeld (relatieve bijzin)</th></tr></thead>
             <tbody>
-              <tr><td style="padding:6px 10px;border-bottom:1px solid #eee;"><strong>waarin</strong></td><td style="padding:6px 10px;border-bottom:1px solid #eee;">in</td><td style="padding:6px 10px;border-bottom:1px solid #eee;"><em>Waarin</em> geloof je?</td><td style="padding:6px 10px;border-bottom:1px solid #eee;">Het huis <em>waarin</em> ik woon</td></tr>
-              <tr><td style="padding:6px 10px;border-bottom:1px solid #eee;"><strong>waarop</strong></td><td style="padding:6px 10px;border-bottom:1px solid #eee;">op</td><td style="padding:6px 10px;border-bottom:1px solid #eee;"><em>Waarop</em> wacht je?</td><td style="padding:6px 10px;border-bottom:1px solid #eee;">De stoel <em>waarop</em> je zit</td></tr>
-              <tr><td style="padding:6px 10px;border-bottom:1px solid #eee;"><strong>waarmee</strong></td><td style="padding:6px 10px;border-bottom:1px solid #eee;">met</td><td style="padding:6px 10px;border-bottom:1px solid #eee;"><em>Waarmee</em> ben je bezig?</td><td style="padding:6px 10px;border-bottom:1px solid #eee;">De pen <em>waarmee</em> ik schrijf</td></tr>
-              <tr><td style="padding:6px 10px;border-bottom:1px solid #eee;"><strong>waarvan</strong></td><td style="padding:6px 10px;border-bottom:1px solid #eee;">van</td><td style="padding:6px 10px;border-bottom:1px solid #eee;"><em>Waarvan</em> droom je?</td><td style="padding:6px 10px;border-bottom:1px solid #eee;">Het boek <em>waarvan</em> ik hou</td></tr>
-              <tr><td style="padding:6px 10px;border-bottom:1px solid #eee;"><strong>waarover</strong></td><td style="padding:6px 10px;border-bottom:1px solid #eee;">over</td><td style="padding:6px 10px;border-bottom:1px solid #eee;"><em>Waarover</em> praat je?</td><td style="padding:6px 10px;border-bottom:1px solid #eee;">Het onderwerp <em>waarover</em> we praten</td></tr>
-              <tr><td style="padding:6px 10px;border-bottom:1px solid #eee;"><strong>waarvoor</strong></td><td style="padding:6px 10px;border-bottom:1px solid #eee;">voor</td><td style="padding:6px 10px;border-bottom:1px solid #eee;"><em>Waarvoor</em> ben je bang?</td><td style="padding:6px 10px;border-bottom:1px solid #eee;">Het doel <em>waarvoor</em> ik werk</td></tr>
-              <tr><td style="padding:6px 10px;border-bottom:1px solid #eee;"><strong>waaraan</strong></td><td style="padding:6px 10px;border-bottom:1px solid #eee;">aan</td><td style="padding:6px 10px;border-bottom:1px solid #eee;"><em>Waaraan</em> denk je?</td><td style="padding:6px 10px;border-bottom:1px solid #eee;">De tafel <em>waaraan</em> we zitten</td></tr>
-              <tr><td style="padding:6px 10px;border-bottom:1px solid #eee;"><strong>waarnaar</strong></td><td style="padding:6px 10px;border-bottom:1px solid #eee;">naar</td><td style="padding:6px 10px;border-bottom:1px solid #eee;"><em>Waarnaar</em> kijk je?</td><td style="padding:6px 10px;border-bottom:1px solid #eee;">De film <em>waarnaar</em> ik kijk</td></tr>
-              <tr><td style="padding:6px 10px;border-bottom:1px solid #eee;"><strong>waaruit</strong></td><td style="padding:6px 10px;border-bottom:1px solid #eee;">uit</td><td style="padding:6px 10px;border-bottom:1px solid #eee;"><em>Waaruit</em> bestaat het?</td><td style="padding:6px 10px;border-bottom:1px solid #eee;">Het glas <em>waaruit</em> ik drink</td></tr>
-              <tr><td style="padding:6px 10px;border-bottom:1px solid #eee;"><strong>waartegen</strong></td><td style="padding:6px 10px;border-bottom:1px solid #eee;">tegen</td><td style="padding:6px 10px;border-bottom:1px solid #eee;"><em>Waartegen</em> vecht je?</td><td style="padding:6px 10px;border-bottom:1px solid #eee;">Het beleid <em>waartegen</em> ze protesteren</td></tr>
-              <tr><td style="padding:6px 10px;border-bottom:1px solid #eee;"><strong>waartoe</strong></td><td style="padding:6px 10px;border-bottom:1px solid #eee;">tot</td><td style="padding:6px 10px;border-bottom:1px solid #eee;"><em>Waartoe</em> leidt dit?</td><td style="padding:6px 10px;border-bottom:1px solid #eee;">De groep <em>waartoe</em> hij behoort</td></tr>
-              <tr><td style="padding:6px 10px;border-bottom:1px solid #eee;"><strong>waarbij</strong></td><td style="padding:6px 10px;border-bottom:1px solid #eee;">bij</td><td style="padding:6px 10px;border-bottom:1px solid #eee;"><em>Waarbij</em> hoort dit?</td><td style="padding:6px 10px;border-bottom:1px solid #eee;">De club <em>waarbij</em> ik zit</td></tr>
-              <tr><td style="padding:6px 10px;"><strong>waarom</strong></td><td style="padding:6px 10px;">om</td><td style="padding:6px 10px;"><em>Waarom</em> lach je?</td><td style="padding:6px 10px;">De reden <em>waarom</em> ik lach</td></tr>
+              <tr><td class="ref-td"><strong>waarin</strong></td><td class="ref-td">in</td><td class="ref-td"><em>Waarin</em> geloof je?</td><td class="ref-td">Het huis <em>waarin</em> ik woon</td></tr>
+              <tr><td class="ref-td"><strong>waarop</strong></td><td class="ref-td">op</td><td class="ref-td"><em>Waarop</em> wacht je?</td><td class="ref-td">De stoel <em>waarop</em> je zit</td></tr>
+              <tr><td class="ref-td"><strong>waarmee</strong></td><td class="ref-td">met</td><td class="ref-td"><em>Waarmee</em> ben je bezig?</td><td class="ref-td">De pen <em>waarmee</em> ik schrijf</td></tr>
+              <tr><td class="ref-td"><strong>waarvan</strong></td><td class="ref-td">van</td><td class="ref-td"><em>Waarvan</em> droom je?</td><td class="ref-td">Het boek <em>waarvan</em> ik hou</td></tr>
+              <tr><td class="ref-td"><strong>waarover</strong></td><td class="ref-td">over</td><td class="ref-td"><em>Waarover</em> praat je?</td><td class="ref-td">Het onderwerp <em>waarover</em> we praten</td></tr>
+              <tr><td class="ref-td"><strong>waarvoor</strong></td><td class="ref-td">voor</td><td class="ref-td"><em>Waarvoor</em> ben je bang?</td><td class="ref-td">Het doel <em>waarvoor</em> ik werk</td></tr>
+              <tr><td class="ref-td"><strong>waaraan</strong></td><td class="ref-td">aan</td><td class="ref-td"><em>Waaraan</em> denk je?</td><td class="ref-td">De tafel <em>waaraan</em> we zitten</td></tr>
+              <tr><td class="ref-td"><strong>waarnaar</strong></td><td class="ref-td">naar</td><td class="ref-td"><em>Waarnaar</em> kijk je?</td><td class="ref-td">De film <em>waarnaar</em> ik kijk</td></tr>
+              <tr><td class="ref-td"><strong>waaruit</strong></td><td class="ref-td">uit</td><td class="ref-td"><em>Waaruit</em> bestaat het?</td><td class="ref-td">Het glas <em>waaruit</em> ik drink</td></tr>
+              <tr><td class="ref-td"><strong>waartegen</strong></td><td class="ref-td">tegen</td><td class="ref-td"><em>Waartegen</em> vecht je?</td><td class="ref-td">Het beleid <em>waartegen</em> ze protesteren</td></tr>
+              <tr><td class="ref-td"><strong>waartoe</strong></td><td class="ref-td">tot</td><td class="ref-td"><em>Waartoe</em> leidt dit?</td><td class="ref-td">De groep <em>waartoe</em> hij behoort</td></tr>
+              <tr><td class="ref-td"><strong>waarbij</strong></td><td class="ref-td">bij</td><td class="ref-td"><em>Waarbij</em> hoort dit?</td><td class="ref-td">De club <em>waarbij</em> ik zit</td></tr>
+              <tr><td class="ref-td-plain"><strong>waarom</strong></td><td class="ref-td-plain">om</td><td class="ref-td-plain"><em>Waarom</em> lach je?</td><td class="ref-td-plain">De reden <em>waarom</em> ik lach</td></tr>
             </tbody>
           </table>
           <div style="background:var(--mondrian-yellow);border:2px solid var(--mondrian-black);padding:10px 14px;margin-top:12px;font-size:12px;">
@@ -383,19 +383,19 @@
         <div class="card-header">Voorzetsel + Wie (personen)</div>
         <div class="card-body" style="font-size:13px;">
           <p style="color:#666;margin-bottom:10px;">Gebruik <strong>voorzetsel + wie</strong> als je naar een <strong>persoon</strong> verwijst in een vraag of relatieve bijzin.</p>
-          <table style="width:100%;border-collapse:collapse;">
-            <thead><tr><th style="text-align:left;padding:6px 10px;border-bottom:2px solid #000;font-size:12px;">Vorm</th><th style="text-align:left;padding:6px 10px;border-bottom:2px solid #000;font-size:12px;">Voorbeeld (vraag)</th><th style="text-align:left;padding:6px 10px;border-bottom:2px solid #000;font-size:12px;">Voorbeeld (relatieve bijzin)</th></tr></thead>
+          <table class="ref-table">
+            <thead><tr><th class="ref-th">Vorm</th><th class="ref-th">Voorbeeld (vraag)</th><th class="ref-th">Voorbeeld (relatieve bijzin)</th></tr></thead>
             <tbody>
-              <tr><td style="padding:6px 10px;border-bottom:1px solid #eee;"><strong>met wie</strong></td><td style="padding:6px 10px;border-bottom:1px solid #eee;"><em>Met wie</em> praat je?</td><td style="padding:6px 10px;border-bottom:1px solid #eee;">De man <em>met wie</em> ik praat</td></tr>
-              <tr><td style="padding:6px 10px;border-bottom:1px solid #eee;"><strong>op wie</strong></td><td style="padding:6px 10px;border-bottom:1px solid #eee;"><em>Op wie</em> wacht je?</td><td style="padding:6px 10px;border-bottom:1px solid #eee;">De vriend <em>op wie</em> ik wacht</td></tr>
-              <tr><td style="padding:6px 10px;border-bottom:1px solid #eee;"><strong>van wie</strong></td><td style="padding:6px 10px;border-bottom:1px solid #eee;"><em>Van wie</em> hou je?</td><td style="padding:6px 10px;border-bottom:1px solid #eee;">De vrouw <em>van wie</em> ik hou</td></tr>
-              <tr><td style="padding:6px 10px;border-bottom:1px solid #eee;"><strong>voor wie</strong></td><td style="padding:6px 10px;border-bottom:1px solid #eee;"><em>Voor wie</em> werk je?</td><td style="padding:6px 10px;border-bottom:1px solid #eee;">De baas <em>voor wie</em> ik werk</td></tr>
-              <tr><td style="padding:6px 10px;border-bottom:1px solid #eee;"><strong>over wie</strong></td><td style="padding:6px 10px;border-bottom:1px solid #eee;"><em>Over wie</em> praat je?</td><td style="padding:6px 10px;border-bottom:1px solid #eee;">De schrijver <em>over wie</em> we praten</td></tr>
-              <tr><td style="padding:6px 10px;border-bottom:1px solid #eee;"><strong>aan wie</strong></td><td style="padding:6px 10px;border-bottom:1px solid #eee;"><em>Aan wie</em> denk je?</td><td style="padding:6px 10px;border-bottom:1px solid #eee;">De collega <em>aan wie</em> ik het vroeg</td></tr>
-              <tr><td style="padding:6px 10px;border-bottom:1px solid #eee;"><strong>naar wie</strong></td><td style="padding:6px 10px;border-bottom:1px solid #eee;"><em>Naar wie</em> luister je?</td><td style="padding:6px 10px;border-bottom:1px solid #eee;">De docent <em>naar wie</em> ik luister</td></tr>
-              <tr><td style="padding:6px 10px;border-bottom:1px solid #eee;"><strong>bij wie</strong></td><td style="padding:6px 10px;border-bottom:1px solid #eee;"><em>Bij wie</em> logeer je?</td><td style="padding:6px 10px;border-bottom:1px solid #eee;">De vriend <em>bij wie</em> ik logeer</td></tr>
-              <tr><td style="padding:6px 10px;border-bottom:1px solid #eee;"><strong>tegen wie</strong></td><td style="padding:6px 10px;border-bottom:1px solid #eee;"><em>Tegen wie</em> zei je dat?</td><td style="padding:6px 10px;border-bottom:1px solid #eee;">De persoon <em>tegen wie</em> ik het zei</td></tr>
-              <tr><td style="padding:6px 10px;"><strong>om wie</strong></td><td style="padding:6px 10px;"><em>Om wie</em> geef je?</td><td style="padding:6px 10px;">De mensen <em>om wie</em> ik geef</td></tr>
+              <tr><td class="ref-td"><strong>met wie</strong></td><td class="ref-td"><em>Met wie</em> praat je?</td><td class="ref-td">De man <em>met wie</em> ik praat</td></tr>
+              <tr><td class="ref-td"><strong>op wie</strong></td><td class="ref-td"><em>Op wie</em> wacht je?</td><td class="ref-td">De vriend <em>op wie</em> ik wacht</td></tr>
+              <tr><td class="ref-td"><strong>van wie</strong></td><td class="ref-td"><em>Van wie</em> hou je?</td><td class="ref-td">De vrouw <em>van wie</em> ik hou</td></tr>
+              <tr><td class="ref-td"><strong>voor wie</strong></td><td class="ref-td"><em>Voor wie</em> werk je?</td><td class="ref-td">De baas <em>voor wie</em> ik werk</td></tr>
+              <tr><td class="ref-td"><strong>over wie</strong></td><td class="ref-td"><em>Over wie</em> praat je?</td><td class="ref-td">De schrijver <em>over wie</em> we praten</td></tr>
+              <tr><td class="ref-td"><strong>aan wie</strong></td><td class="ref-td"><em>Aan wie</em> denk je?</td><td class="ref-td">De collega <em>aan wie</em> ik het vroeg</td></tr>
+              <tr><td class="ref-td"><strong>naar wie</strong></td><td class="ref-td"><em>Naar wie</em> luister je?</td><td class="ref-td">De docent <em>naar wie</em> ik luister</td></tr>
+              <tr><td class="ref-td"><strong>bij wie</strong></td><td class="ref-td"><em>Bij wie</em> logeer je?</td><td class="ref-td">De vriend <em>bij wie</em> ik logeer</td></tr>
+              <tr><td class="ref-td"><strong>tegen wie</strong></td><td class="ref-td"><em>Tegen wie</em> zei je dat?</td><td class="ref-td">De persoon <em>tegen wie</em> ik het zei</td></tr>
+              <tr><td class="ref-td-plain"><strong>om wie</strong></td><td class="ref-td-plain"><em>Om wie</em> geef je?</td><td class="ref-td-plain">De mensen <em>om wie</em> ik geef</td></tr>
             </tbody>
           </table>
           <div style="background:#ffe0e0;border:2px solid var(--mondrian-red);padding:10px 14px;margin-top:12px;font-size:12px;">
@@ -450,7 +450,7 @@
   <div class="subtab-content" id="sub-vocab-matrix">
     <div class="pm-container" id="pmContainer">
       <div class="pm-toolbar">
-        <button class="mondrian-btn" onclick="exportMatrixPDF()" style="font-size:12px;padding:8px 16px;background:var(--mondrian-blue);color:#fff;border:2px solid var(--mondrian-black);">Download Matrix PDF</button>
+        <button class="mondrian-btn btn-export btn-export-sm btn-export-blue" onclick="exportMatrixPDF()">Download Matrix PDF</button>
       </div>
       <div class="pm-legend" id="pmLegend"></div>
       <div class="pm-scroll" id="pmScroll"></div>
@@ -466,8 +466,8 @@
           <option value="">-- Kies een woordfamilie --</option>
         </select>
         <div class="wt-legend" id="wtLegend"></div>
-        <button class="mondrian-btn" onclick="exportOpNiveauPDF()" style="font-size:12px;padding:8px 16px;background:#1a237e;color:#fff;border:2px solid var(--mondrian-black);">Op Niveau PDF</button>
-        <button class="mondrian-btn" onclick="showWoordboomExport()" style="font-size:12px;padding:8px 16px;background:var(--mondrian-blue);color:#fff;border:2px solid var(--mondrian-black);margin-left:auto;">Download Woordboom PDF</button>
+        <button class="mondrian-btn btn-export btn-export-sm btn-export-navy" onclick="exportOpNiveauPDF()">Op Niveau PDF</button>
+        <button class="mondrian-btn btn-export btn-export-sm btn-export-blue" onclick="showWoordboomExport()" style="margin-left:auto;">Download Woordboom PDF</button>
       </div>
       <div class="wt-export-panel" id="wtExportPanel" style="display:none;">
         <div class="wt-export-header">
@@ -492,7 +492,7 @@
           <div class="wt-export-cards" id="wtExportCards"></div>
         </div>
         <div style="text-align:center;margin-top:12px;">
-          <button class="mondrian-btn" onclick="exportWoordboomPDF()" style="font-size:13px;padding:10px 24px;background:var(--mondrian-blue);color:#fff;border:2px solid var(--mondrian-black);">Genereer PDF</button>
+          <button class="mondrian-btn btn-export btn-export-blue" onclick="exportWoordboomPDF()" style="padding:10px 24px;">Genereer PDF</button>
         </div>
       </div>
       <div class="wt-tree-area" id="wtTreeArea">
@@ -551,8 +551,8 @@
 <div class="exam-level-panel" id="tab-examen-b1">
   <p style="font-family:'Inter',sans-serif;font-size:12px;color:#666;margin-bottom:12px;">Video's afkomstig van <a href="https://www.youtube.com/@AdAppeltaaltrainingen" target="_blank" rel="noopener" style="color:var(--mondrian-blue);">Ad Appel taaltrainingen</a></p>
   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
-    <button class="mondrian-btn" onclick="exportB1GrammarCheatsheet()" style="font-size:12px;padding:8px 16px;background:#D40920;color:#fff;border:2px solid var(--mondrian-black);cursor:pointer;">Grammatica — examen cheatsheet</button>
-    <button class="mondrian-btn" onclick="exportB1PhrasesCheatsheet()" style="font-size:12px;padding:8px 16px;background:#2d8a56;color:#fff;border:2px solid var(--mondrian-black);cursor:pointer;">Zinnen &amp; woordenschat — examen cheatsheet</button>
+    <button class="mondrian-btn btn-export btn-export-sm btn-export-red" onclick="exportB1GrammarCheatsheet()">Grammatica — examen cheatsheet</button>
+    <button class="mondrian-btn btn-export btn-export-sm btn-export-green" onclick="exportB1PhrasesCheatsheet()">Zinnen &amp; woordenschat — examen cheatsheet</button>
   </div>
   <div class="subtab-bar">
     <button class="subtab-btn active" data-subtab="exam-spreken" data-maintab="examen-b1">Spreken</button>
@@ -577,8 +577,8 @@
 
 <div class="exam-level-panel" id="tab-examen-b2" style="display:none;">
   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
-    <button class="mondrian-btn" onclick="exportB2GrammarCheatsheet()" style="font-size:12px;padding:8px 16px;background:#1356A2;color:#fff;border:2px solid var(--mondrian-black);cursor:pointer;">Grammatica — examen cheatsheet</button>
-    <button class="mondrian-btn" onclick="exportB2PhrasesCheatsheet()" style="font-size:12px;padding:8px 16px;background:#6A1B9A;color:#fff;border:2px solid var(--mondrian-black);cursor:pointer;">Zinnen &amp; woordenschat — examen cheatsheet</button>
+    <button class="mondrian-btn btn-export btn-export-sm btn-export-blue" onclick="exportB2GrammarCheatsheet()">Grammatica — examen cheatsheet</button>
+    <button class="mondrian-btn btn-export btn-export-sm btn-export-purple" onclick="exportB2PhrasesCheatsheet()">Zinnen &amp; woordenschat — examen cheatsheet</button>
   </div>
   <div class="subtab-bar">
     <button class="subtab-btn active" data-subtab="exam-b2-woordenschat" data-maintab="examen-b2">Woordenschat</button>

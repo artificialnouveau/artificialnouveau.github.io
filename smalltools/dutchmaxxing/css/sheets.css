@@ -864,3 +864,14 @@
 .mondrian-btn.btn-export-blue { background: var(--mondrian-blue); }
 .mondrian-btn.btn-export-red { background: var(--mondrian-red); }
 .mondrian-btn.btn-export-green { background: var(--mondrian-green); }
+.mondrian-btn.btn-export-purple { background: #6A1B9A; }
+.mondrian-btn.btn-export-navy { background: #1a237e; }
+.mondrian-btn.btn-export.btn-export-sm { font-size: 12px; padding: 8px 16px; }
+.mondrian-btn.btn-export.btn-export-xs { font-size: 11px; padding: 6px 14px; }
+
+/* Reference tables in the Spiekbriefjes markup (were inline styles). */
+.ref-table.ref-table { width: 100%; border-collapse: collapse; }
+.ref-th.ref-th { text-align: left; padding: 6px 10px; border-bottom: 2px solid #000; font-size: 12px; }
+.ref-th-sub.ref-th-sub { font-weight: 400; opacity: 0.7; font-size: 10px; }
+.ref-td.ref-td { padding: 6px 10px; border-bottom: 1px solid #eee; }
+.ref-td-plain.ref-td-plain { padding: 6px 10px; }
