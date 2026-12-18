@@ -571,8 +571,11 @@ const B1TASKS={
 
 let VOCAB=null, EXDATA=null;
 function loadExData(){
-  fetch('vocabulary.json').then(r=>r.json()).then(v=>{VOCAB=v; dataArrived();}).catch(()=>{});
-  fetch('nt2_exercises.json').then(r=>r.json()).then(v=>{EXDATA=v; dataArrived();}).catch(()=>{});
+  // A failed load shows a banner (core/util.js) instead of a silently empty quiz.
+  const get=f=>fetch(f).then(r=>{ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+    .catch(err=>{ err.file=f; showDataError(err); throw err; });
+  get('vocabulary.json').then(v=>{VOCAB=v; dataArrived();}).catch(()=>{});
+  get('nt2_exercises.json').then(v=>{EXDATA=v; dataArrived();}).catch(()=>{});
 }
 function dataArrived(){
   if(!VOCAB||!EXDATA) return;            // wacht tot beide bestanden binnen zijn
