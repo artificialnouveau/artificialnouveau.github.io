@@ -78,7 +78,7 @@ async function snap(page, sel) {
   return page.evaluate(sel => {
     const el = document.querySelector(sel);
     if (!el) return null;
-    const all = el.querySelectorAll('*');
+    const all = [...el.querySelectorAll('*')].filter(n => n.tagName !== 'STYLE' && n.tagName !== 'SCRIPT');
     return {
       text: el.innerText,
       els: all.length,

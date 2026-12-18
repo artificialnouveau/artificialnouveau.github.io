@@ -1,0 +1,12 @@
+/* Dutchmaxxing design tokens, shared by every page in this folder.
+   Use these in CSS (var(--mondrian-blue)) and in JS via the matching
+   CSS classes; avoid hardcoding the hex values. */
+:root {
+  --mondrian-red: #D40920;
+  --mondrian-blue: #1356A2;
+  --mondrian-yellow: #F7D842;
+  --mondrian-black: #000;
+  --mondrian-white: #fff;
+  --muted: #666;
+  --mondrian-green: #2d8a56;
+}
