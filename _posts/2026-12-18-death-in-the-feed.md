@@ -18,4 +18,4 @@ Part two is a VR installation in which a visitor consents, the system declares t
 
 The video essay will premiere in a talk and screening at The Hmm in Amsterdam, and the VR installation will be exhibited at NGO DEI in The Hague. Both parts are built from my research article on these six cases, turned into a film for screening and online release, and a VR work each visitor experiences firsthand.
 
-In collaboration with [Flora Reznik](https://florareznik.com/) and Mohsen Hazrati.
+In collaboration with [Flora Reznik](https://florareznik.com/) and [Mohsen Hazrati](https://mohsenhazrati.com/).
