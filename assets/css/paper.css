@@ -1,45 +1,28 @@
+---
+# Liquid pulls in the shared tokens below.
+---
 /* ============================================================
-   Paper theme
+   Paper theme, legacy edition (frozen)
 
-   The single stylesheet for every Jekyll-rendered page (loaded
-   from _includes/head.html). It replaces the former three-layer
-   cascade of styles.css + custom-theme.css + print-object.css.
+   Loaded only by pages under /smalltools/: the standalone tool pages
+   link it directly and _config.yml points smalltools/index.html at it.
+   Those pages still carry old vaporwave styling in their own <style>
+   blocks (cyan/magenta variables, scanlines, glow, prompt glyphs), so
+   this sheet keeps the legacy neutralizers, the --color-* aliases and
+   the !important overrides that hold them on paper.
 
-   The design system is the print-object world: paper stock, ink,
-   one spot colour, Helvetica for display, Young Serif for prose,
-   JetBrains Mono for chrome. The homepage (index.html) carries
-   its own inline copy of the token values; if a token changes,
-   change it in both places.
-
-   The standalone subsites (smalltools/*, publications/, cv/, ...)
-   link this file directly; the old theme files are gone. The
-   legacy-neutralizer rules below exist because those pages still
-   carry old-theme styling in their own <style> blocks.
+   Everything else on the site loads /assets/css/site.css instead
+   (_includes/css/tokens.css + _includes/css/theme.css), which has none
+   of this. Do not add new rules here: restyle a smalltools page onto
+   site.css, and delete this file once none of them link it.
    ============================================================ */
 
-@font-face {
-    font-family: 'Young Serif';
-    src: url('/assets/fonts/YoungSerif-Regular.woff2') format('woff2'),
-         url('/assets/fonts/YoungSerif-Regular.ttf') format('truetype');
-    font-weight: 400;
-    font-display: swap;
-}
+{% include css/tokens.css %}
 
 :root {
-    --po-paper: #efe9dc;
-    --po-ink: #14100c;
-    --po-soft: #4a4238;
-    --po-spot: #c0330f;
-    --po-card: #e7e0d0;
-    --po-serif: "Young Serif", Georgia, serif;
-    --po-grotesk: "Helvetica Neue", Helvetica, Arial, sans-serif;
-    --po-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
-    --po-rule: 2px solid #14100c;
-    --po-hair: 1px solid #14100c;
-
-    /* Legacy aliases: inline <style> blocks on talks/, press/ and some
-       posts reference the old vaporwave token names. Pointing them at
-       paper values retones those pages without touching their markup. */
+    /* Legacy aliases: the smalltools pages reference the old vaporwave
+       token names. Pointing them at paper values retones those pages
+       without touching their markup. */
     --color-bg: #efe9dc;
     --color-text: #14100c;
     --color-accent: #c0330f;
@@ -52,6 +35,7 @@
     --font-display: "Helvetica Neue", Helvetica, Arial, sans-serif;
     --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
 }
+
 
 /* ---------- Base ---------- */
 
