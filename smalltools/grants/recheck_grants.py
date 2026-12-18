@@ -37,7 +37,8 @@ from taxonomy import CATEGORIES, PRIMARY_REGIONS
 
 HERE = Path(__file__).parent
 GRANTS_FILE = HERE / "grants.json"
-INDEX_FILE = HERE / "index.html"
+# The desk page template, which holds the Watch for next round drawer.
+INDEX_FILE = HERE / "_index.src.html"
 STATE_FILE = HERE / ".recheck_state.json"
 PR_BODY_FILE = Path("/tmp/recheck_pr_body.md")
 
@@ -207,7 +208,7 @@ def build_entry(old: dict, ex: dict, today: date, existing_ids: set[str]) -> dic
 
 
 def parse_watchlist(html: str) -> list[dict]:
-    """Parse the Watch for next round drawer items out of index.html."""
+    """Parse the Watch for next round drawer items out of the desk page template."""
     m = re.search(r'<ul class="watchlist-list" id="watchlist-list">.*?</ul>', html, re.DOTALL)
     if not m:
         return []

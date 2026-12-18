@@ -10,7 +10,6 @@ on:
 permissions:
   contents: write
 
-
 # All grant workflows write to master; serialise them so they never race.
 concurrency:
   group: grants-master-writer
@@ -26,50 +25,44 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
+          python-version: '3.12'
 
       - name: Prune grants closed > 365 days ago
         run: python3 smalltools/grants/prune_grants.py --apply --auto
 
-      - name: Regenerate feeds and calendars
+      # The deploy (jekyll.yml, run after this workflow) rebuilds feeds and
+      # pages; only source state is committed here.
+      - name: Record drops on the pruned data
         run: python3 smalltools/grants/generate_feed.py
 
       - name: Commit changes (if any)
         run: |
-          # Ignore run-timestamp churn (RSS lastBuildDate, ICS DTSTAMP) so a
-          # no-op prune doesn't produce a mislabeled monthly commit.
-          if git diff -I'<lastBuildDate>' -I'^DTSTAMP:' -I'<lastmod>' --quiet \
-             && [[ -z "$(git ls-files --others --exclude-standard)" ]]; then
+          STATE="smalltools/grants/grants.json smalltools/grants/feed-drop-ledger.json smalltools/grants/published.json"
+          MSG="Auto-prune: remove grants closed > 365 days ago"
+          if git diff --quiet -- $STATE; then
             echo "Nothing to prune this month. Exiting clean."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          MSG="Auto-prune: remove grants closed > 365 days ago"
-          git add smalltools/grants/ sitemap.xml robots.txt llms.txt
+          git add $STATE
           git commit -m "$MSG"
-          # Retry around pushes racing a human push. Regenerated files conflict on
-          # rebase, so reset to origin and regenerate instead of merging.
+          # Retry around pushes racing another push: reset to origin and redo
+          # the prune and the recording instead of merging.
           for i in 1 2 3; do
             git push && exit 0
             git fetch origin master
             git reset --hard origin/master
-            # Also drop files the rejected attempt created: a leftover new feed
-            # or calendar would otherwise look "already published" and be kept.
-            git clean -fdq -- smalltools/grants
             # Separate lines, not &&: under bash -e a failure on the left of
             # && does not stop the step, so a failed prune would pass silently.
             python3 smalltools/grants/prune_grants.py --apply --auto
             python3 smalltools/grants/generate_feed.py
-            # Regeneration always rewrites timestamps, so check for a real
-            # change again before committing on top of origin.
-            if git diff -I'<lastBuildDate>' -I'^DTSTAMP:' -I'<lastmod>' --quiet \
-               && [[ -z "$(git ls-files --others --exclude-standard)" ]]; then
+            if git diff --quiet -- $STATE; then
               echo "Nothing left to commit on top of origin. Exiting clean."
               exit 0
             fi
-            git add smalltools/grants/ sitemap.xml robots.txt llms.txt
-            git commit -m "$MSG" || exit 0
+            git add $STATE
+            git commit -m "$MSG"
           done
           echo "::error::Push failed after 3 attempts."
           exit 1

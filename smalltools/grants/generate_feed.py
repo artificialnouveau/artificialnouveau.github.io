@@ -30,7 +30,8 @@ from xml.sax.saxutils import escape
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # smalltools/, for _desk_common
 
-from _desk_common import GRANT_DESK_UTM_SOURCE, deadline_moment, ics_escape, ics_fold, parse_date, rfc822
+from _desk_common import (GRANT_DESK_UTM_SOURCE, deadline_moment, ics_escape, ics_fold, ics_stamp,
+                          parse_date, rfc822)
 from _desk_common import with_utm as _with_utm
 from taxonomy import (CATEGORIES, CATEGORY_GROUPS, CATEGORY_LABELS, CATEGORY_TITLE_PHRASE,
                       CURATOR_TAG_RE, CURATOR_TITLE_RE, FEED_REGIONS_EXCLUDED, FEED_TYPE_RES,
@@ -239,6 +240,13 @@ HISTORY_FLOOR = date(2026, 6, 22)
 # Never regenerate it from scratch. The daily publish workflow commits it.
 DROP_LEDGER = "feed-drop-ledger.json"
 
+# Typed feeds and calendars that have ever been published. A typed slice is only
+# created once it has something in it, but once published it keeps being
+# written even when it goes quiet, so subscribers never hit a 404. Generated
+# files are not committed, so that fact lives here; recording runs add to it
+# and the daily publish workflow commits it with the ledger.
+PUBLISHED_STATE = "published.json"
+
 
 def week_start(d):
     """Monday of the ISO week containing ``d``."""
@@ -393,11 +401,6 @@ def needs_recording(entry, last_released):
 def bucket_date(g):
     """Monday of the week whose Sunday drop carries an added-era grant."""
     return added_week(added_date(g))
-
-
-# Marker present in every generated static SEO page; the stale-page sweep only
-# ever deletes directories whose page carries it.
-STATIC_PAGE_MARKER = "canary:GD-7F3Q"
 
 
 def weekly_grant_parts(g, today):
@@ -772,7 +775,9 @@ def build_weekly_feed(grants, region, today, category=None, opp_type=None,
                           stamp=stamps.get(w.isoformat()))
         for w in weeks
     )
-    build_date = rfc822(datetime.now(timezone.utc))
+    # The newest item's pubDate, else the latest released drop: a function of
+    # the data and the drop calendar, so an unchanged feed rebuilds identically.
+    build_date = newest_pub_date(items) or rfc822(drop_stamp(last_released + timedelta(days=6)))
 
     xml = (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -795,21 +800,14 @@ def build_weekly_feed(grants, region, today, category=None, opp_type=None,
     return xml, pending
 
 
-_BUILD_DATE_LINE = re.compile(r"  <lastBuildDate>[^<]*</lastBuildDate>\n")
+_PUB_DATE_RE = re.compile(r"<pubDate>([^<]+)</pubDate>")
 
 
-def write_feed_if_changed(path, xml):
-    """Write a feed only when something other than its lastBuildDate changed.
-    Without this every run rewrote ~150 files for the timestamp alone: noisy
-    commits, more bot push races, and readers re-downloading unchanged feeds.
-    An untouched file keeps the lastBuildDate of its last real change, which is
-    what the element means. Returns True when the file was written."""
-    if path.exists():
-        old = path.read_text(encoding="utf-8")
-        if _BUILD_DATE_LINE.sub("", old) == _BUILD_DATE_LINE.sub("", xml):
-            return False
-    path.write_text(xml, encoding="utf-8")
-    return True
+def newest_pub_date(items_xml):
+    """The latest <pubDate> in rendered items, as written, or None."""
+    from email.utils import parsedate_to_datetime
+    pubs = _PUB_DATE_RE.findall(items_xml)
+    return max(pubs, key=parsedate_to_datetime) if pubs else None
 
 
 # The one daily feed (30 Nov 2026): everything, unfiltered, for readers who do
@@ -937,7 +935,7 @@ def build_daily_feed(grants, today, entry, by_id, seed=False):
         "  <ttl>360</ttl>\n"
         "  <sy:updatePeriod>daily</sy:updatePeriod>\n"
         "  <sy:updateFrequency>1</sy:updateFrequency>\n"
-        f"  <lastBuildDate>{rfc822(now)}</lastBuildDate>\n"
+        f"  <lastBuildDate>{newest_pub_date(''.join(items)) or rfc822(today)}</lastBuildDate>\n"
         f'  <atom:link href="{escape(PAGE_URL + DAILY_FEED)}" rel="self" type="application/rss+xml"/>\n'
         + "".join(items)
         + "</channel>\n"
@@ -1002,7 +1000,6 @@ EMPTY_CALENDAR_COMPONENT = [
 
 
 def build_calendar(grants, today, region=None, category=None, opp_type=None):
-    now_stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     suffix_parts = []
     if opp_type:
         suffix_parts.append(OPPORTUNITY_TYPE_TITLE_PHRASE.get(opp_type, opp_type))
@@ -1063,7 +1060,9 @@ def build_calendar(grants, today, region=None, category=None, opp_type=None):
         event = [
             "BEGIN:VEVENT",
             f"UID:{uid}",
-            f"DTSTAMP:{now_stamp}",
+            # The day the grant joined the desk, not the build time, so an
+            # unchanged calendar rebuilds byte for byte.
+            f"DTSTAMP:{ics_stamp(added_date(grant) or deadline)}",
             # A deadline is a reminder, not a meeting: never mark the subscriber
             # busy (free/busy lookups and booking tools would block the slot).
             "TRANSP:TRANSPARENT",
@@ -1789,9 +1788,15 @@ def build_overlap_note(grants):
     )
 
 
+# The desk page is rendered from a hand-edited template: everything except the
+# marked blocks below (JSON-LD, the overlap note and the inlined taxonomy) is
+# edited in _index.src.html, never in the generated index.html.
+INDEX_TEMPLATE = "_index.src.html"
+
+
 def inject_into_main_index(grants, today):
     index_path = HERE / "index.html"
-    text = index_path.read_text(encoding="utf-8")
+    text = (HERE / INDEX_TEMPLATE).read_text(encoding="utf-8")
 
     active = sort_by_deadline(filter_active(grants, today))
     page_url = SITE_ROOT_URL + GRANTS_BASE_PATH
@@ -2127,6 +2132,11 @@ def main():
     # the ledger does not grow forever.
     all_ids = {g["id"] for g in grants if g.get("id")}
     new_ledger = {}
+    published_path = HERE / PUBLISHED_STATE
+    published_state = (json.loads(published_path.read_text(encoding="utf-8"))
+                       if published_path.exists() else {"feeds": [], "calendars": []})
+    published_feeds = set(published_state["feeds"])
+    published_cals = set(published_state["calendars"])
 
     region_options = [None] + PICKER_REGIONS
 
@@ -2147,7 +2157,7 @@ def main():
         """
         filtered = filter_grants(feed_grants, region, category=category, opp_type=opp_type)
         wname = feed_filename(region, category=category, weekly=True, opp_type=opp_type)
-        published = (HERE / wname).exists()
+        published = wname in published_feeds
         # A slice the ledger has never seen starts empty and is seeded from addedDate.
         entry = ledger_entry(ledger.get(wname))
         seed = entry is None
@@ -2174,8 +2184,10 @@ def main():
         live = "<item>" in xml or pending
         if opp_type and not live and not published:
             return
-        write_feed_if_changed(HERE / wname, xml)
+        (HERE / wname).write_text(xml, encoding="utf-8")
         written.append((wname, len(filtered)))
+        if opp_type:
+            published_feeds.add(wname)
         if opp_type and live:
             # The manifest keys on the BARE slice name (no -weekly suffix): the
             # picker strips the suffix before its lookup.
@@ -2193,25 +2205,14 @@ def main():
             for region in region_options:
                 emit(region, category=category, opp_type=opp_type)
 
-    # Only picker-selectable feeds are built (4 Nov 2026); the orphan sweep
-    # below deletes anything else.
+    # Only picker-selectable feeds are built (4 Nov 2026).
 
     # The unfiltered daily feed, with its own ledger entry (see DAILY_FEED).
     d_entry, d_seed = daily_entry(ledger.get(DAILY_FEED))
     daily_xml = build_daily_feed(feed_grants, today, d_entry, by_id, seed=d_seed)
     new_ledger[DAILY_FEED] = d_entry
-    write_feed_if_changed(HERE / DAILY_FEED, daily_xml)
+    (HERE / DAILY_FEED).write_text(daily_xml, encoding="utf-8")
 
-    # Orphan sweep. Narrowing the axes (or pruning an empty type slice) leaves
-    # files on disk that nothing generates any more; without this they linger
-    # forever, get served as stale feeds and bloat the repo. Only weekly files
-    # are generated now, so this also clears the retired per-grant files.
-    current = {w for w, _ in written} | {DAILY_FEED}
-    orphans = sorted(
-        f.name for f in HERE.glob("feed*.xml") if f.name not in current
-    )
-    for name in orphans:
-        (HERE / name).unlink()
     for entry in new_ledger.values():
         entry["sent"] = [i for i in entry["sent"] if i in all_ids]
         slots = entry["days"] if "days" in entry else entry["weeks"]
@@ -2230,8 +2231,6 @@ def main():
             encoding="utf-8",
         )
         print(f"Updated {DROP_LEDGER} ({len(new_ledger)} feeds).")
-    if orphans:
-        print(f"Removed {len(orphans)} stale feed file(s) no longer generated.")
 
     cals_written = []
     typed_cal_manifest = []
@@ -2256,20 +2255,22 @@ def main():
             return bool(d) and d >= today
 
         upcoming = any(still_open(g) for g in sliced)
-        if opp_type and not cal_events(sliced, today) and not (HERE / name).exists():
+        if opp_type and not cal_events(sliced, today) and name not in published_cals:
             return
         (HERE / name).write_text(
             build_calendar(grants, today, region=region, category=category, opp_type=opp_type),
             encoding="utf-8",
         )
         cals_written.append(name)
+        if opp_type:
+            published_cals.add(name)
         if opp_type and upcoming:
             typed_cal_manifest.append(name)
         if not upcoming:
             empty_cals.append(name)
 
     # Only the calendar picker's combinations, the same slices as the RSS
-    # feeds. Everything else is swept below.
+    # feeds.
     for opp_type in [None] + FEED_TYPES:
         for category in [None] + PICKER_CATEGORIES:
             for region in [None] + CAL_PICKER_REGIONS:
@@ -2290,13 +2291,24 @@ def main():
     LIVE_TYPED_FEEDS.update(typed_manifest)
     LIVE_TYPED_CALENDARS.update(typed_cal_manifest)
 
-    stale_cals = sorted(
-        f.name for f in HERE.glob("calendar*.ics") if f.name not in set(cals_written)
-    )
-    for nm in stale_cals:
-        (HERE / nm).unlink()
-    if stale_cals:
-        print(f"Removed {len(stale_cals)} stale calendar file(s) no longer generated.")
+    # Remember every typed slice published so far (see PUBLISHED_STATE). Only
+    # names this run can still generate are kept, so retired slices drop out.
+    if not READONLY:
+        possible_feeds = {feed_filename(r, category=c, weekly=True, opp_type=t)
+                          for t in FEED_TYPES for c in [None] + PICKER_CATEGORIES
+                          for r in region_options}
+        possible_cals = {calendar_filename(r, category=c, opp_type=t)
+                         for t in FEED_TYPES for c in [None] + PICKER_CATEGORIES
+                         for r in [None] + CAL_PICKER_REGIONS}
+        new_state = {"feeds": sorted(published_feeds & possible_feeds),
+                     "calendars": sorted(published_cals & possible_cals)}
+        if new_state != published_state:
+            published_path.write_text(
+                "{\n" + ",\n".join(f"{json.dumps(k)}: [\n  "
+                                    + ",\n  ".join(json.dumps(n) for n in v) + "\n]"
+                                    for k, v in new_state.items()) + "\n}\n",
+                encoding="utf-8")
+            print(f"Updated {PUBLISHED_STATE}.")
 
     print(f"Wrote {len(written)} weekly-digest RSS feeds (one Sunday drop per week):")
     for wname, count in written:
@@ -2370,21 +2382,6 @@ def main():
 
     print(f"Wrote {len(static_paths_written)} static SEO pages: {', '.join(static_paths_written)}")
 
-    # Sweep generated pages whose slice fell below its threshold. Left in place
-    # they stay indexable while listing closed calls; a 404 lets search engines
-    # drop them. Only directories holding nothing but a generated page go.
-    swept = []
-    for d in sorted(HERE.iterdir()):
-        idx = d / "index.html"
-        if (d.is_dir() and d.name not in available_slugs and idx.exists()
-                and [p.name for p in d.iterdir()] == ["index.html"]
-                and STATIC_PAGE_MARKER in idx.read_text(encoding="utf-8")):
-            idx.unlink()
-            d.rmdir()
-            swept.append(d.name)
-    if swept:
-        print(f"Removed {len(swept)} stale static pages: {', '.join(swept)}")
-
     # --- embed.json (data source for the embed.js widget) ---
     embed_path = HERE / "embed.json"
     embed_path.write_text(build_embed_json(grants, today), encoding="utf-8")
@@ -2392,7 +2389,7 @@ def main():
 
     # --- Inject JSON-LD into main index.html ---
     inject_into_main_index(grants, today)
-    print("Injected JSON-LD into smalltools/grants/index.html")
+    print(f"Rendered smalltools/grants/index.html from {INDEX_TEMPLATE}")
 
     # --- Sitemap, robots.txt, llms.txt at site root ---
     repo_root = HERE.parent.parent
