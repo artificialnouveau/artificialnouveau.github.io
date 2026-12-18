@@ -6,10 +6,11 @@
 <meta name="robots" content="noindex, nofollow">
 <title>NT2 Studieplan — 2 weken naar B1 + B2</title>
 <link href="/assets/fonts/google/space-grotesk_syne_inter-a24ac2.css" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
 <style>
 :root{
-  --red:#D40920; --blue:#1356A2; --yellow:#F7D842; --black:#000; --white:#fff;
-  --muted:#666; --green:#0a8754; --bg:#FAFAFA;
+  --red:var(--mondrian-red); --blue:var(--mondrian-blue); --yellow:var(--mondrian-yellow); --black:var(--mondrian-black); --white:var(--mondrian-white);
+  --green:#0a8754; --bg:#FAFAFA;
 }
 *{margin:0;padding:0;box-sizing:border-box;}
 body{font-family:'Inter',sans-serif;background:var(--bg);color:#111;line-height:1.5;}
@@ -294,6 +295,10 @@ header a:hover{text-decoration:underline;}
 
 <div class="toast" id="toast"></div>
 
+<script src="core/store.js"></script>
+<script src="core/util.js"></script>
+<script src="core/data.js"></script>
+<script src="core/answer.js"></script>
 <script>
 // ---------- REFERENCE CONTENT ----------
 const REF = `
@@ -567,8 +572,9 @@ const B1TASKS={
 
 let VOCAB=null, EXDATA=null;
 function loadExData(){
-  fetch('vocabulary.json').then(r=>r.json()).then(v=>{VOCAB=v; dataArrived();}).catch(()=>{});
-  fetch('nt2_exercises.json').then(r=>r.json()).then(v=>{EXDATA=v; dataArrived();}).catch(()=>{});
+  // A failed load shows a banner (core/util.js) instead of a silently empty quiz.
+  getVocab().then(v=>{VOCAB=v; dataArrived();}).catch(showDataError);
+  fetchJSON('nt2_exercises.json').then(v=>{EXDATA=v; dataArrived();}).catch(showDataError);
 }
 function dataArrived(){
   if(!VOCAB||!EXDATA) return;            // wacht tot beide bestanden binnen zijn
@@ -578,9 +584,9 @@ function dataArrived(){
   exBuild();
 }
 
-function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function sample(a,n){return shuffle(a).slice(0,n);}
-function norm(s){return (s||'').toLowerCase().trim().replace(/[.!?,;:]+$/,'').replace(/\s+/g,' ');}
+// Answer normalisation/grading lives in core/answer.js (case, spaces, trailing punctuation).
+function norm(s){return normalizeAnswer(s);}
 function ansArr(a){return Array.isArray(a)?a:[a];}
 function vocabAnswers(nl){
   const b=nl.trim(); const s=new Set([b]);
@@ -660,12 +666,11 @@ function buildExercise(level,cat,fresh){
 // Bewaart de gegenereerde vragen EN je antwoorden, zodat een refresh je
 // oefening niet wist. Een nieuwe set komt alleen bij 'opnieuw' / '+ meer'
 // of als je van niveau/onderdeel wisselt.
-const QKEY="nt2quiz_v1";
 let ANS={}, quizRestored=false, pendingBuild=false;
 function saveQuiz(){
-  try{ localStorage.setItem(QKEY,JSON.stringify({level:EXLEVEL,cat:EXCAT,qs:QBUILT['hub']||[],ans:ANS})); }catch(e){}
+  store.set('studieplanQuiz',{level:EXLEVEL,cat:EXCAT,qs:QBUILT['hub']||[],ans:ANS});
 }
-function loadQuiz(){ try{ return JSON.parse(localStorage.getItem(QKEY)||"null"); }catch(e){ return null; } }
+function loadQuiz(){ return store.get('studieplanQuiz',null); }
 function applyAns(i){
   const a=ANS[i]; if(!a) return; const q=(QBUILT['hub']||[])[i]; if(!q) return;
   if(q.t==='fill'){
@@ -738,7 +743,7 @@ function showFb(id,i,ok,q){
 function checkFill(id,i){
   const q=QBUILT[id][i], inp=document.getElementById(`fi-${id}-${i}`);
   const val=norm(inp.value); if(!val) return;
-  const ok=ansArr(q.a).map(norm).includes(val);
+  const ok=grade(inp.value,ansArr(q.a));
   inp.classList.toggle('ok',ok); inp.classList.toggle('bad',!ok);
   showFb(id,i,ok,q);
   if(id==='hub'){ ANS[i]={done:1,ok,val:inp.value}; saveQuiz(); }
@@ -761,7 +766,6 @@ function updateScore(id){
 }
 
 // ---------- DAGELIJKSE OEFENRONDE ----------
-const ROUNDKEY="nt2round_v1";
 const ROUND_CATS=[
   {c:'gemengd',label:'Gemengd'},{c:'lezen',label:'Lezen'},{c:'spreken',label:'Spreken'},
   {c:'schrijven',label:'Schrijven'},{c:'woord',label:'Woordenschat'},{c:'grammatica',label:'Grammatica'}
@@ -772,12 +776,12 @@ function todayStr(){ return dstr(new Date()); }
 function yesterdayStr(){ const d=new Date(); d.setDate(d.getDate()-1); return dstr(d); }
 let round=loadRound();
 function loadRound(){
-  let r; try{ r=JSON.parse(localStorage.getItem(ROUNDKEY)||"null"); }catch(e){ r=null; }
+  let r=store.get('studieplanRound',null);
   if(!r||typeof r!=='object') r={date:'',done:{},streak:0,lastFull:''};
   if(r.date!==todayStr()){ r.done={}; r.date=todayStr(); }   // nieuwe dag -> afvinkjes resetten
   return r;
 }
-function saveRound(){ try{ localStorage.setItem(ROUNDKEY,JSON.stringify(round)); }catch(e){} }
+function saveRound(){ store.set('studieplanRound',round); }
 function rKey(lvl,cat){ return lvl+'|'+cat; }
 function roundTotal(){ return ROUND_LEVELS.length*ROUND_CATS.length; }
 function roundDone(){ return Object.keys(round.done).filter(k=>round.done[k]).length; }
