@@ -1,8 +1,8 @@
-"""Helpers shared by The Grant Desk (smalltools/grants) and The Gig Desk
-(smalltools/gigs) scripts. Stdlib only.
+"""Helpers shared by The Grant Desk scripts (smalltools/grants): the feed
+generator, the bots and the maintenance tools. Stdlib only.
 
-The leading underscore keeps Jekyll from publishing this file. Scripts in the
-desk folders import it after putting smalltools/ on sys.path.
+The leading underscore keeps Jekyll from publishing this file. Scripts import
+it after putting smalltools/ on sys.path.
 """
 from __future__ import annotations
 
@@ -14,7 +14,6 @@ from pathlib import Path
 from urllib.parse import unquote_plus
 
 GRANT_DESK_UTM_SOURCE = "artificialnouveaugrantdesk"
-GIG_DESK_UTM_SOURCE = "artificialnouveaugigdesk"
 
 _HTTP_RE = re.compile(r"https?://", re.I)
 

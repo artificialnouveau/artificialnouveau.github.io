@@ -1,4 +1,4 @@
-// UTM attribution for outbound links on The Grant Desk and The Gig Desk.
+// UTM attribution for outbound links on The Grant Desk.
 //
 // withUtm(url, source) returns an http(s) URL tagged with utm_source=<source>
 // and utm_medium=referral, after dropping any utm_* params already on it.
