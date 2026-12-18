@@ -312,6 +312,7 @@ header a:hover { text-decoration: underline; }
 </div>
 
 <script src="core/util.js"></script>
+<script src="core/data.js"></script>
 <script src="core/answer.js"></script>
 <script src="core/exam.js"></script>
 <script>
@@ -726,8 +727,8 @@ function onWriteReveal() {
 
 // Init
 initExamPractice('');
-fetch('vocabulary.json').then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-  .catch(err => { err.file = 'vocabulary.json'; showDataError(err); return []; })
+getVocab()
+  .catch(err => { showDataError(err); return []; })
   .then(vocab => {
     onVocab = Array.isArray(vocab) ? vocab : [];
     onRenderSetup();

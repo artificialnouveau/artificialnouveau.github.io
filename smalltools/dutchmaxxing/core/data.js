@@ -1,6 +1,6 @@
 // Lazy JSON data loader. Each dataset is fetched once (memoized) and exposed as
 // a global (window.VERBS etc.) so tab code can keep using the bare names.
-// Paths are relative to the page that loads this script (index.html).
+// Paths are relative to the page that loads this script (pages in this folder).
 const DATA_FILES = {
   VERBS: 'data/verbs.json',
   PREPOSITION_VERBS: 'data/preposition-verbs.json',
@@ -32,7 +32,7 @@ function loadData(names) {
 }
 
 // vocabulary.json: one shared, memoized load for every tab (it used to be
-// fetched separately by four code paths).
+// fetched separately by four code paths; studieplan and nt2-oefenen use it too).
 let _vocabPromise = null;
 function getVocab() {
   if (!_vocabPromise) {

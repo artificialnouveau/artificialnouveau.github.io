@@ -297,6 +297,7 @@ header a:hover{text-decoration:underline;}
 
 <script src="core/store.js"></script>
 <script src="core/util.js"></script>
+<script src="core/data.js"></script>
 <script src="core/answer.js"></script>
 <script>
 // ---------- REFERENCE CONTENT ----------
@@ -572,10 +573,8 @@ const B1TASKS={
 let VOCAB=null, EXDATA=null;
 function loadExData(){
   // A failed load shows a banner (core/util.js) instead of a silently empty quiz.
-  const get=f=>fetch(f).then(r=>{ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
-    .catch(err=>{ err.file=f; showDataError(err); throw err; });
-  get('vocabulary.json').then(v=>{VOCAB=v; dataArrived();}).catch(()=>{});
-  get('nt2_exercises.json').then(v=>{EXDATA=v; dataArrived();}).catch(()=>{});
+  getVocab().then(v=>{VOCAB=v; dataArrived();}).catch(showDataError);
+  fetchJSON('nt2_exercises.json').then(v=>{EXDATA=v; dataArrived();}).catch(showDataError);
 }
 function dataArrived(){
   if(!VOCAB||!EXDATA) return;            // wacht tot beide bestanden binnen zijn
