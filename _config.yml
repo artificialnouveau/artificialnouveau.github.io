@@ -42,6 +42,7 @@ exclude:
   - Gemfile.lock
   - .jekyll-cache
   - voice_mixer                       # local Gradio app, not a web page
+  - scripts                           # deploy-time generators (build_site_index.py), not published
   - "smalltools/futurewake/Mapping Police Violence.csv"   # 17 MB source data; the page reads mpv_stats.json
 
 # Plugins
