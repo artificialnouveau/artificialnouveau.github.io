@@ -499,6 +499,3 @@ body::before, body::after { display: none; }
   .vocab-filter-bar { flex-direction: column; }
   .vocab-search { min-width: 100%; }
 }
-
-/* Data load error banner (core/util.js showDataError) */
-.dm-data-error { background: var(--mondrian-red); color: #fff; font-family: 'Space Grotesk', sans-serif; font-weight: 600; padding: 10px 16px; border-bottom: 3px solid var(--mondrian-black); }

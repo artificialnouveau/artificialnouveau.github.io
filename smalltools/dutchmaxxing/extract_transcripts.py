@@ -183,6 +183,10 @@ def main():
 
     output = stringify_keys(all_data)
 
+    # Categories are computed here (not in the browser); see classify_exercises.py
+    from classify_exercises import add_categories
+    add_categories(output)
+
     output_path = base_dir / "exercise_transcripts.json"
     with open(output_path, 'w', encoding='utf-8') as f:
         json.dump(output, f, ensure_ascii=False, indent=2)

@@ -97,7 +97,13 @@ async function snap(page, sel) {
     };
   }, sel);
 }
-function pack(s) { if (!s) return null; const { text, styles, ...rest } = s; return { ...rest, ...textSig(text), styles: sha(styles) }; }
+let packN = 0;
+function pack(s) {
+  if (!s) return null;
+  const { text, styles, ...rest } = s;
+  if (process.env.DUMP) fs.writeFileSync(path.join(process.env.DUMP, 'snap' + String(++packN).padStart(3, '0') + '.txt'), text + '\n-----\n' + styles);
+  return { ...rest, ...textSig(text), styles: sha(styles) };
+}
 
 // Visible text of a printable document, without on-screen-only controls.
 const BODY_TEXT = () => { document.querySelectorAll('script,.no-print,.print-bar,body > button').forEach(n => n.remove()); return document.body ? document.body.innerText : ''; };
