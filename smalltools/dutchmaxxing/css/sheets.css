@@ -853,3 +853,14 @@
 
 .flashcard.flipped { border-color:#1356A2; }
 .flashcard::after { content:'klik om te draaien'; position:absolute; bottom:8px; right:12px; font-family:'Space Grotesk',sans-serif; font-size:10px; color:#ccc; }
+
+/* NT2 woordenschat scenario tabs */
+.nt2-intro { font-family: 'Inter', sans-serif; font-size: 13px; color: #666; margin-bottom: 16px; line-height: 1.6; }
+.nt2-download-bar { margin-top: 20px; text-align: center; padding-top: 16px; border-top: 3px solid var(--mondrian-black); }
+
+/* Export / print buttons (were inline styles). Two classes so the colour also
+   wins over .mondrian-btn:hover, as the inline style did. */
+.mondrian-btn.btn-export { font-size: 13px; padding: 10px 22px; color: #fff; border: 2px solid var(--mondrian-black); }
+.mondrian-btn.btn-export-blue { background: var(--mondrian-blue); }
+.mondrian-btn.btn-export-red { background: var(--mondrian-red); }
+.mondrian-btn.btn-export-green { background: var(--mondrian-green); }

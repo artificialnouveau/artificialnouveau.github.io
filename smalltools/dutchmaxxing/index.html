@@ -819,8 +819,8 @@ const TAB_INIT = {
   // NT2 Oefenen subtabs
   'exam-spreken': { init: once(initExamen) },
   'exam-schrijven': { init: once(initExamen) },
-  'exam-woordenschat': { data: ['NT2_SCENARIOS'], init: once(initExamWoordenschat) },
-  'exam-b2-woordenschat': { data: ['NT2_B2_SCENARIOS'], init: once(initExamB2Woordenschat) },
+  'exam-woordenschat': { data: ['NT2_SCENARIOS'], init: once(() => renderScenarioWoordenschat('b1')) },
+  'exam-b2-woordenschat': { data: ['NT2_B2_SCENARIOS'], init: once(() => renderScenarioWoordenschat('b2')) },
 };
 // exam-spreken/-schrijven and the examen main tab share one initExamen run.
 TAB_INIT['exam-spreken'].init = TAB_INIT['exam-schrijven'].init = TAB_INIT.examen.init;
@@ -3601,41 +3601,54 @@ runTabInit('sheets');
 // NT2 B1 Woordenschat — Scenario Practice Cards
 // ==========================================
 
-function initExamWoordenschat() {
-  const container = document.getElementById('examWoorenschatContent');
-  let html = '<p style="font-family:\'Inter\',sans-serif;font-size:13px;color:#666;margin-bottom:16px;line-height:1.6;">Veelvoorkomende scenario\'s in NT2 B1 spreek- en schrijfopdrachten. Leer de woordenschat en standaardzinnen per situatie.</p>';
+// NT2 B1/B2 Woordenschat: scenario cards (vocab + standard phrases) per level.
+const NT2_WOORDENSCHAT = {
+  b1: {
+    scenarios: () => NT2_SCENARIOS,
+    container: 'examWoorenschatContent',
+    intro: 'Veelvoorkomende scenario\'s in NT2 B1 spreek- en schrijfopdrachten. Leer de woordenschat en standaardzinnen per situatie.',
+    printTitle: 'NT2 B1 Woordenschat per Scenario',
+  },
+  b2: {
+    scenarios: () => NT2_B2_SCENARIOS,
+    container: 'examB2WoordenschatContent',
+    intro: 'Gevorderde scenario\'s voor NT2 B2. Professionele, academische en maatschappelijke contexten met formeler taalgebruik.',
+    printTitle: 'NT2 B2 Woordenschat per Scenario',
+  },
+};
+
+function renderScenarioWoordenschat(level) {
+  const cfg = NT2_WOORDENSCHAT[level];
+  let html = '<p class="nt2-intro">' + cfg.intro + '</p>';
   html += '<div class="nt2-scenario-grid">';
-  NT2_SCENARIOS.forEach(s => {
+  cfg.scenarios().forEach(s => {
     html += '<div class="nt2-scenario-card" data-scenario="' + s.id + '">';
     html += '<div class="nt2-scenario-header"><span class="nt2-icon">' + s.icon + '</span>' + s.title + '</div>';
     html += '<div class="nt2-scenario-body">';
     html += '<div class="nt2-scenario-desc">' + s.desc + '</div>';
-    // Vocab section
     html += '<div class="nt2-vocab-section"><div class="nt2-vocab-section-title">Woordenschat</div>';
     s.vocab.forEach(v => {
       html += '<div class="nt2-vocab-item"><span class="nt2-vocab-nl">' + v.nl + '</span><span class="nt2-vocab-en">' + v.en + '</span></div>';
     });
     html += '</div>';
-    // Phrases section
     html += '<div class="nt2-vocab-section"><div class="nt2-vocab-section-title">Standaardzinnen</div>';
     s.phrases.forEach(p => {
       html += '<div class="nt2-phrase-item"><div class="nt2-phrase-nl">' + p.nl + '</div><div class="nt2-phrase-en">' + p.en + '</div></div>';
     });
     html += '</div>';
-    // Tip
-    if (s.tip) {
-      html += '<div class="nt2-tip-box"><strong>Tip:</strong> ' + s.tip + '</div>';
-    }
+    if (s.tip) html += '<div class="nt2-tip-box"><strong>Tip:</strong> ' + s.tip + '</div>';
     html += '</div></div>';
   });
   html += '</div>';
-  html += '<div style="margin-top:20px;text-align:center;padding-top:16px;border-top:3px solid var(--mondrian-black);"><button class="mondrian-btn" onclick="exportNT2Woordenschat()" style="font-size:13px;padding:10px 22px;background:var(--mondrian-blue);color:#fff;border:2px solid var(--mondrian-black);">Download Woordenschat PDF</button></div>';
-  container.innerHTML = html;
+  html += '<div class="nt2-download-bar"><button class="mondrian-btn btn-export btn-export-blue" onclick="exportScenarioWoordenschat(\'' + level + '\')">Download Woordenschat PDF</button></div>';
+  document.getElementById(cfg.container).innerHTML = html;
 }
 
-function exportNT2Woordenschat() {
+function exportScenarioWoordenschat(level) {
+  const cfg = NT2_WOORDENSCHAT[level];
+  const scenarios = cfg.scenarios();
   let rows = '';
-  NT2_SCENARIOS.forEach(s => {
+  scenarios.forEach(s => {
     rows += '<h2 style="color:#1356A2;margin-top:24px;">' + s.icon + ' ' + s.title + '</h2>';
     rows += '<p style="font-size:11px;color:#666;margin-bottom:8px;">' + s.desc + '</p>';
     rows += '<table><thead><tr><th style="width:40%">Nederlands</th><th style="width:40%">Engels</th></tr></thead><tbody>';
@@ -3649,14 +3662,14 @@ function exportNT2Woordenschat() {
       rows += '<tr><td><strong>' + p.nl + '</strong></td><td style="font-size:11px;">' + p.en + '</td></tr>';
     });
     rows += '</tbody></table>';
-    if (s.tip) {
-      rows += '<div class="tip"><strong>Tip:</strong> ' + s.tip + '</div>';
-    }
+    if (s.tip) rows += '<div class="tip"><strong>Tip:</strong> ' + s.tip + '</div>';
   });
-  let total = NT2_SCENARIOS.reduce((n, s) => n + s.vocab.length + s.phrases.length, 0);
-  rows += '<div class="tip">Totaal: ' + NT2_SCENARIOS.length + ' scenario\'s, ' + total + ' items</div>';
-  generatePDFContent('NT2 B1 Woordenschat per Scenario', rows);
+  const total = scenarios.reduce((n, s) => n + s.vocab.length + s.phrases.length, 0);
+  rows += '<div class="tip">Totaal: ' + scenarios.length + ' scenario\'s, ' + total + ' items</div>';
+  generatePDFContent(cfg.printTitle, rows);
 }
+
+
 
 // ==========================================
 // OP NIVEAU B1-B2 Chapter Tracker
@@ -4041,59 +4054,7 @@ async function initOpNiveau() {
 // NT2 B2 Woordenschat — Scenario Practice Cards
 // ==========================================
 
-function initExamB2Woordenschat() {
-  const container = document.getElementById('examB2WoordenschatContent');
-  let html = '<p style="font-family:\'Inter\',sans-serif;font-size:13px;color:#666;margin-bottom:16px;line-height:1.6;">Gevorderde scenario\'s voor NT2 B2. Professionele, academische en maatschappelijke contexten met formeler taalgebruik.</p>';
-  html += '<div class="nt2-scenario-grid">';
-  NT2_B2_SCENARIOS.forEach(s => {
-    html += '<div class="nt2-scenario-card" data-scenario="' + s.id + '">';
-    html += '<div class="nt2-scenario-header"><span class="nt2-icon">' + s.icon + '</span>' + s.title + '</div>';
-    html += '<div class="nt2-scenario-body">';
-    html += '<div class="nt2-scenario-desc">' + s.desc + '</div>';
-    html += '<div class="nt2-vocab-section"><div class="nt2-vocab-section-title">Woordenschat</div>';
-    s.vocab.forEach(v => {
-      html += '<div class="nt2-vocab-item"><span class="nt2-vocab-nl">' + v.nl + '</span><span class="nt2-vocab-en">' + v.en + '</span></div>';
-    });
-    html += '</div>';
-    html += '<div class="nt2-vocab-section"><div class="nt2-vocab-section-title">Standaardzinnen</div>';
-    s.phrases.forEach(p => {
-      html += '<div class="nt2-phrase-item"><div class="nt2-phrase-nl">' + p.nl + '</div><div class="nt2-phrase-en">' + p.en + '</div></div>';
-    });
-    html += '</div>';
-    if (s.tip) {
-      html += '<div class="nt2-tip-box"><strong>Tip:</strong> ' + s.tip + '</div>';
-    }
-    html += '</div></div>';
-  });
-  html += '</div>';
-  html += '<div style="margin-top:20px;text-align:center;padding-top:16px;border-top:3px solid var(--mondrian-black);"><button class="mondrian-btn" onclick="exportNT2B2Woordenschat()" style="font-size:13px;padding:10px 22px;background:var(--mondrian-blue);color:#fff;border:2px solid var(--mondrian-black);">Download Woordenschat PDF</button></div>';
-  container.innerHTML = html;
-}
 
-function exportNT2B2Woordenschat() {
-  let rows = '';
-  NT2_B2_SCENARIOS.forEach(s => {
-    rows += '<h2 style="color:#1356A2;margin-top:24px;">' + s.icon + ' ' + s.title + '</h2>';
-    rows += '<p style="font-size:11px;color:#666;margin-bottom:8px;">' + s.desc + '</p>';
-    rows += '<table><thead><tr><th style="width:40%">Nederlands</th><th style="width:40%">Engels</th></tr></thead><tbody>';
-    s.vocab.forEach(v => {
-      rows += '<tr><td><strong>' + v.nl + '</strong></td><td>' + v.en + '</td></tr>';
-    });
-    rows += '</tbody></table>';
-    rows += '<h3 style="font-size:13px;color:#333;margin:10px 0 4px;">Standaardzinnen</h3>';
-    rows += '<table><thead><tr><th style="width:50%">Nederlands</th><th style="width:50%">Engels</th></tr></thead><tbody>';
-    s.phrases.forEach(p => {
-      rows += '<tr><td><strong>' + p.nl + '</strong></td><td style="font-size:11px;">' + p.en + '</td></tr>';
-    });
-    rows += '</tbody></table>';
-    if (s.tip) {
-      rows += '<div class="tip"><strong>Tip:</strong> ' + s.tip + '</div>';
-    }
-  });
-  let total = NT2_B2_SCENARIOS.reduce((n, s) => n + s.vocab.length + s.phrases.length, 0);
-  rows += '<div class="tip">Totaal: ' + NT2_B2_SCENARIOS.length + ' scenario\'s, ' + total + ' items</div>';
-  generatePDFContent('NT2 B2 Woordenschat per Scenario', rows);
-}
 
 // Spreken/Schrijven video sets: engine in core/exam.js (shared with nt2-oefenen.html)
 function initExamen() { return initExamPractice(''); }
