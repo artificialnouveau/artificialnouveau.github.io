@@ -1,0 +1,132 @@
+---
+layout: null  # Liquid pulls in the shared tokens
+---
+/* Artist profiles (/artist-profile-pdf.html, /artist-profile-condensed.html):
+   A4 documents for curators, printed or saved as PDF. Paper tokens on a
+   white sheet so they print cleanly; body.condensed is the one-page cut. */
+
+{% include css/tokens.css %}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+@page { size: A4 portrait; margin: 1.5cm; }
+
+body {
+    background: #ffffff;
+    color: var(--po-ink);
+    font-family: var(--po-serif);
+    font-size: 9pt;
+    line-height: 1.5;
+    max-width: 21cm;
+    margin: 0 auto;
+    padding: 1.5cm;
+}
+
+a { color: var(--po-spot); text-decoration: underline; text-underline-offset: 2px; }
+
+/* Header */
+.header {
+    text-align: center;
+    padding-bottom: 14pt;
+    margin-bottom: 18pt;
+    border-bottom: var(--po-rule);
+}
+.eyebrow {
+    font-family: var(--po-mono);
+    font-size: 7.5pt;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--po-spot);
+    margin-bottom: 6pt;
+}
+h1 {
+    font-family: var(--po-grotesk);
+    font-size: 22pt;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+    text-transform: uppercase;
+}
+.subtitle { color: var(--po-soft); margin-top: 6pt; }
+.contact-info { font-family: var(--po-mono); font-size: 8pt; margin-top: 8pt; }
+.contact-info span { margin: 0 6pt; color: var(--po-soft); }
+
+/* Sections */
+section { margin-bottom: 16pt; }
+h2 {
+    font-family: var(--po-grotesk);
+    font-size: 11pt;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding-bottom: 3pt;
+    margin: 16pt 0 8pt;
+    border-bottom: var(--po-hair);
+}
+h3 {
+    font-family: var(--po-grotesk);
+    font-size: 9.5pt;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 2pt;
+}
+p { margin-bottom: 5pt; }
+
+.year-label {
+    font-family: var(--po-mono);
+    font-weight: 400;
+    color: var(--po-spot);
+    white-space: nowrap;
+    margin-right: 6pt;
+}
+
+.content-block {
+    padding: 0 0 0 10pt;
+    margin-bottom: 10pt;
+    border-left: 2px solid rgba(20, 16, 12, 0.15);
+}
+.location {
+    font-family: var(--po-mono);
+    font-size: 7.5pt;
+    color: var(--po-soft);
+    margin-bottom: 3pt;
+}
+
+table { width: 100%; border-collapse: collapse; }
+td { padding: 4pt 0; vertical-align: top; border-bottom: 1px solid rgba(20, 16, 12, 0.12); }
+td:first-child { width: 28%; }
+
+ul { margin: 2pt 0 4pt 14pt; }
+li { margin-bottom: 2pt; }
+
+.footer {
+    margin-top: 20pt;
+    padding-top: 8pt;
+    border-top: var(--po-hair);
+    text-align: center;
+    font-family: var(--po-mono);
+    font-size: 7.5pt;
+    color: var(--po-soft);
+}
+
+/* Condensed one-pager */
+body.condensed { font-size: 8.5pt; line-height: 1.4; }
+body.condensed .header { padding-bottom: 10pt; margin-bottom: 10pt; }
+body.condensed h2 { margin: 10pt 0 5pt; }
+body.condensed .content-block { margin-bottom: 6pt; }
+body.condensed td { padding: 2pt 0; }
+
+/* Screen: show the sheet as paper on the desk */
+@media screen {
+    html { background: var(--po-paper); }
+    body { margin: 24px auto; box-shadow: 0 1px 0 rgba(20, 16, 12, 0.2), 0 6px 24px rgba(20, 16, 12, 0.12); }
+}
+
+@media print {
+    html, body { background: #ffffff; }
+    body { padding: 0; max-width: 100%; margin: 0; box-shadow: none; }
+    .page-break { break-before: page; page-break-before: always; }
+    h1, h2, h3 { break-after: avoid; page-break-after: avoid; }
+    table, .content-block { break-inside: avoid; page-break-inside: avoid; }
+    a { color: var(--po-ink); text-decoration: none; }
+}
