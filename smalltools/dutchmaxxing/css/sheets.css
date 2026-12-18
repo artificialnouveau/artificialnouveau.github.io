@@ -831,15 +831,6 @@
 }
 
 /* CEFR Level Selector */
-.cefr-bar { display:flex; justify-content:center; align-items:center; gap:0; padding:6px 18px; background:#fff; border-bottom:3px solid #000; flex-wrap:wrap; }
-.cefr-label { font-family:'Space Grotesk',sans-serif; font-size:12px; font-weight:600; color:#666; margin-right:10px; text-transform:uppercase; letter-spacing:0.5px; }
-.cefr-btn { font-family:'Space Grotesk',sans-serif; font-size:12px; font-weight:700; padding:4px 14px; background:#fff; border:2px solid #000; border-right:none; cursor:pointer; transition:all 0.2s; }
-.cefr-btn:last-of-type { border-right:2px solid #000; }
-.cefr-btn:hover { background:#F7D842; }
-.cefr-btn.active { background:#D40920; color:#fff; }
-.cefr-toggle { display:flex; align-items:center; gap:5px; margin-left:16px; cursor:pointer; font-family:'Space Grotesk',sans-serif; font-size:11px; color:#666; }
-.cefr-toggle input { cursor:pointer; }
-.cefr-toggle-label { user-select:none; }
 
 /* Shared exercise container */
 
