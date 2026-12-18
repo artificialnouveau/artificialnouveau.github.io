@@ -54,7 +54,12 @@ jobs:
       - name: Setup Pages
         id: pages
         uses: actions/configure-pages@v4
-      - name: Regenerate Grant Desk RSS feed
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build the Grant Desk (feeds, calendars, pages, index.html)
+        # None of this output is committed; it is built here on every deploy.
         # Read-only: this job cannot commit, so it must not release a Sunday
         # drop the committed ledger has not recorded (publish-grants does that).
         run: python3 smalltools/grants/generate_feed.py

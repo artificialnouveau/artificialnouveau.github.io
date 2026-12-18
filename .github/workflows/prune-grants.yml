@@ -36,33 +36,11 @@ jobs:
         run: python3 smalltools/grants/generate_feed.py
 
       - name: Commit changes (if any)
-        run: |
-          STATE="smalltools/grants/grants.json smalltools/grants/feed-drop-ledger.json smalltools/grants/published.json"
-          MSG="Auto-prune: remove grants closed > 365 days ago"
-          if git diff --quiet -- $STATE; then
-            echo "Nothing to prune this month. Exiting clean."
-            exit 0
-          fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add $STATE
-          git commit -m "$MSG"
-          # Retry around pushes racing another push: reset to origin and redo
-          # the prune and the recording instead of merging.
-          for i in 1 2 3; do
-            git push && exit 0
-            git fetch origin master
-            git reset --hard origin/master
-            # Separate lines, not &&: under bash -e a failure on the left of
-            # && does not stop the step, so a failed prune would pass silently.
+        uses: ./.github/actions/commit-grant-state
+        with:
+          paths: smalltools/grants/grants.json smalltools/grants/feed-drop-ledger.json smalltools/grants/published.json
+          message: "Auto-prune: remove grants closed > 365 days ago"
+          nothing-message: "Nothing to prune this month. Exiting clean."
+          redo: |
             python3 smalltools/grants/prune_grants.py --apply --auto
             python3 smalltools/grants/generate_feed.py
-            if git diff --quiet -- $STATE; then
-              echo "Nothing left to commit on top of origin. Exiting clean."
-              exit 0
-            fi
-            git add $STATE
-            git commit -m "$MSG"
-          done
-          echo "::error::Push failed after 3 attempts."
-          exit 1
