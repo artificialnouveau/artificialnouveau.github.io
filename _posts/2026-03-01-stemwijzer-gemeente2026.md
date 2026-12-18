@@ -6,6 +6,8 @@ hidden_from_gallery: true
 category: "Civic tool"
 ---
 
+**Archived.** Built for the municipal elections of 18 March 2026. The game still works, but the statements and party positions are not updated.
+
 StemWijzer Gemeente 2026 is an interactive isometric quiz game inspired by the Dutch StemWijzer voting guide, built for the 2026 municipal elections (Gemeenteraadsverkiezingen). Instead of a standard questionnaire, players explore a stylized city, rendered in a Patrick Caulfield-inspired flat pop-art aesthetic, walking between themed zones and interacting with NPCs to answer policy statements.
 
 ## How It Works
