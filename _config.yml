@@ -41,6 +41,9 @@ exclude:
   - Gemfile
   - Gemfile.lock
   - .jekyll-cache
+  - voice_mixer                       # local Gradio app, not a web page
+  - scripts                           # deploy-time generators (build_site_index.py), not published
+  - "smalltools/futurewake/Mapping Police Violence.csv"   # 17 MB source data; the page reads mpv_stats.json
 
 # Plugins
 plugins:
@@ -53,7 +56,7 @@ defaults:
       path: ""
       type: "pages"
     values:
-      layout: "page"
+      layout: "default"
   - # Post settings
     scope:
       path: ""
@@ -74,6 +77,12 @@ defaults:
       path: ""
     values:
       image: '/assets/images/og-home.jpg'
+  - # Pages under /smalltools/ still carry old-theme styling, so the ones
+    # built with a layout get the frozen legacy sheet instead of site.css.
+    scope:
+      path: "smalltools"
+    values:
+      stylesheet: paper
 
 # Gem settings (jekyll-seo-tag)
 pinned       : false   # jekyll-seo-tag > pin the post to the top of the list

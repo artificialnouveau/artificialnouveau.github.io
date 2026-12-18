@@ -1,0 +1,26 @@
+/* Design tokens: the one source for colour, type and rule values.
+   Included into assets/css/site.css, assets/css/paper.css and the inline
+   critical CSS of pages that do not load site.css (see _includes/head.html).
+   Change a value here and every page follows. */
+
+@font-face {
+  font-family: 'Young Serif';
+  src: url('/assets/fonts/YoungSerif-Regular.woff2') format('woff2'),
+       url('/assets/fonts/YoungSerif-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --po-paper: #efe9dc;
+  --po-ink: #14100c;
+  --po-soft: #4a4238;
+  --po-spot: #c0330f;
+  --po-card: #e7e0d0;
+  --po-serif: "Young Serif", Georgia, serif;
+  --po-grotesk: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --po-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --po-rule: 2px solid var(--po-ink);
+  --po-hair: 1px solid var(--po-ink);
+}

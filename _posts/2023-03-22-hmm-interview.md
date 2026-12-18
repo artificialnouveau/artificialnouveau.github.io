@@ -11,18 +11,7 @@ What data is being used to train ChatGPT? Is AI really coming for your job? And 
 
 Speakers: Eva Torenent, Derek Lomas, Ahnjili ZhuParris
 
-<style>
-  .video-container {
-  width: 100%;
-  margin: 0 auto; /* Center the video horizontally (optional) */
-}
-
-video {
-width:100%;
-}
-
-</style>
 <div class="video-container">
-  <video controls="" autoplay="" name="media"><source src="../../../assets/portfolio/hmminterview.mp4" type="video/mp4"></video>
+  <video controls="" autoplay="" name="media"><source src="/assets/portfolio/hmminterview.mp4" type="video/mp4"></video>
 
 </div>

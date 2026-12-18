@@ -1,0 +1,84 @@
+/* Public AI Creative Fellowship (/public-ai/), on top of site.css */
+
+.page-header {
+    padding: 3rem 0 2rem;
+    border-bottom: 1px solid rgba(20, 16, 12, 0.15);
+    margin-bottom: 2.5rem;
+}
+.page-header h1 {
+    font-size: 2.2rem;
+    letter-spacing: 0.05em;
+    line-height: 1.03;
+}
+.page-header .subtitle { margin-top: 0.75rem; font-size: 1.15rem; line-height: 1.6; }
+.back-link { margin-bottom: 1rem; font-size: 0.9rem; letter-spacing: 0.01em; line-height: 1.5; }
+
+.about-section { margin-bottom: 3rem; }
+.about-section p {
+    font-size: 1.25rem;
+    line-height: 1.95;
+    letter-spacing: 0.01em;
+    margin-bottom: 1.5rem;
+}
+
+.page-content .section-title {
+    font-size: 1.2rem;
+    letter-spacing: 0.1em;
+    line-height: 1.03;
+    margin-bottom: 1.5rem;
+}
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
+    gap: 1.5rem;
+}
+.project-card {
+    display: block;
+    padding: 2rem;
+    border: var(--po-hair);
+    background: var(--po-paper);
+    color: var(--po-spot);
+    text-decoration: none;
+}
+.project-card h2 {
+    font-size: 1.25rem;
+    letter-spacing: 0.03em;
+    line-height: 1.03;
+    margin-bottom: 0.75rem;
+}
+.project-card p {
+    font-size: 1.15rem;
+    line-height: 1.9;
+    letter-spacing: 0.01em;
+    margin-bottom: 1rem;
+}
+
+.project-tag {
+    display: inline-block;
+    font-family: var(--po-mono);
+    font-size: 0.8rem;
+    padding: 3px 10px;
+    border: 1px solid rgba(192, 51, 15, 0.4);
+    color: var(--po-spot);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-right: 4px;
+}
+
+.repo-link {
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(20, 16, 12, 0.15);
+}
+.repo-link a {
+    font-family: var(--po-mono);
+    text-decoration: none;
+}
+
+.page-content { padding: 0 0 4rem; }
+
+@media (max-width: 768px) {
+    .project-grid { grid-template-columns: 1fr; }
+    .project-card { padding: 1.25rem; }
+}

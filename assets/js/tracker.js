@@ -122,7 +122,7 @@
                 <span class="sv-eye">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
                 </span>
-                <span class="sv-info">You're still browsing artificialnouveau.com — this page knows you're on ${browserStr} (${deviceStr}) at ${timeStr}.</span>
+                <span class="sv-info">You're still browsing artificialnouveau.com; this page knows you're on ${browserStr} (${deviceStr}) at ${timeStr}.</span>
                 <button class="sv-toggle" aria-label="Expand details">Mini tracking report</button>
                 <a href="/smalltools/your-history/" class="sv-link" id="sv-full-link">Full report &rarr;</a>
                 <button class="sv-close" aria-label="Dismiss">&times;</button>
@@ -140,10 +140,8 @@
                 bottom: 0;
                 left: 0;
                 right: 0;
-                background: rgba(10, 0, 20, 0.94);
-                backdrop-filter: blur(10px);
-                -webkit-backdrop-filter: blur(10px);
-                border-top: 1px solid rgba(0, 240, 255, 0.15);
+                background: var(--po-paper, #efe9dc);
+                border-top: 2px solid var(--po-ink, #14100c);
                 font-family: 'JetBrains Mono', 'SF Mono', 'Fira Code', monospace;
                 font-size: 11px;
                 color: rgb(74, 66, 56);
@@ -160,15 +158,15 @@
                 padding: 8px 14px;
             }
             .sv-eye {
-                color: rgba(0, 240, 255, 0.5);
+                color: rgb(74, 66, 56);
                 display: flex;
                 align-items: center;
                 flex-shrink: 0;
             }
             .sv-info { flex: 1; min-width: 0; }
             .sv-link {
-                color: rgba(0, 240, 255, 0.7);
-                border: 1px solid rgba(0, 240, 255, 0.3);
+                color: var(--po-spot, #c0330f);
+                border: 1px solid rgba(192, 51, 15, 0.5);
                 font-size: 9px;
                 text-decoration: none;
                 text-transform: uppercase;
@@ -178,12 +176,15 @@
                 white-space: nowrap;
                 flex-shrink: 0;
             }
-            .sv-link:hover { color: #00f0ff; border-color: rgba(0, 240, 255, 0.6); text-decoration: none; }
+            .sv-link:hover { color: var(--po-ink, #14100c); border-color: var(--po-ink, #14100c); text-decoration: none; }
             .sv-toggle {
-                background: none;
-                border: 1px solid rgba(0, 240, 255, 0.3);
-                color: rgba(0, 240, 255, 0.6);
-                font-family: 'JetBrains Mono', 'SF Mono', 'Fira Code', monospace;
+                background: transparent;
+                border: 2px solid var(--po-ink, #14100c);
+                border-radius: 0;
+                box-shadow: none;
+                color: var(--po-ink, #14100c);
+                font-family: var(--po-grotesk, "Helvetica Neue", Helvetica, Arial, sans-serif);
+                font-weight: 700;
                 font-size: 9px;
                 cursor: pointer;
                 padding: 3px 8px;
@@ -193,13 +194,13 @@
                 letter-spacing: 0.05em;
                 white-space: nowrap;
             }
-            .sv-toggle:hover { color: #00f0ff; border-color: rgba(0, 240, 255, 0.6); }
-            .sv-toggle.open { color: rgba(255, 16, 240, 0.8); border-color: rgba(255, 16, 240, 0.4); }
+            .sv-toggle:hover, .sv-close:hover { background: var(--po-ink, #14100c); color: var(--po-paper, #efe9dc); }
             .sv-close {
-                background: none;
-                border: none;
-                border-left: 1px solid rgba(0, 240, 255, 0.15);
-                color: rgb(74, 66, 56);
+                background: transparent;
+                border: 2px solid var(--po-ink, #14100c);
+                border-radius: 0;
+                box-shadow: none;
+                color: var(--po-ink, #14100c);
                 font-size: 14px;
                 cursor: pointer;
                 padding: 2px 4px 2px 10px;
@@ -207,9 +208,11 @@
                 line-height: 1;
                 flex-shrink: 0;
             }
-            .sv-close:hover { color: rgba(255, 16, 240, 0.8); }
 
             .sv-details {
+                background: var(--po-paper, #efe9dc);
+                border-top: 1px solid var(--po-ink, #14100c);
+                color: rgb(74, 66, 56);
                 max-height: 0;
                 overflow: hidden;
                 transition: max-height 0.4s ease, padding 0.4s ease;
@@ -221,6 +224,8 @@
                 overflow-y: auto;
             }
             .sv-details-inner {
+                background: var(--po-paper, #efe9dc);
+                border-top: 1px solid var(--po-ink, #14100c);
                 display: grid;
                 grid-template-columns: 1fr 1fr;
                 gap: 3px 16px;
@@ -228,19 +233,21 @@
                 line-height: 1.7;
             }
             .sv-details .sv-dl { color: rgb(74, 66, 56); }
-            .sv-details .sv-dv { color: #00f0ff; }
-            .sv-details .sv-dw { color: #ffaa00; }
+            .sv-details .sv-dv { color: var(--po-ink, #14100c); }
+            .sv-details .sv-dw { color: rgb(74, 66, 56); }
             .sv-details .sv-section {
                 grid-column: 1 / -1;
-                color: rgba(255, 16, 240, 0.5);
+                color: rgb(74, 66, 56);
                 font-size: 9px;
                 text-transform: uppercase;
                 letter-spacing: 0.1em;
                 margin-top: 6px;
                 padding-top: 6px;
-                border-top: 1px solid rgba(0, 240, 255, 0.08);
+                border-top: 1px solid rgba(20, 16, 12, 0.15);
             }
             .sv-details .sv-full { grid-column: 1 / -1; }
+            #sv-bar a { color: var(--po-spot, #c0330f); }
+            #sv-bar a:hover { color: var(--po-ink, #14100c); }
             .sv-local {
                 font-size: 8px;
                 opacity: 0.3;
@@ -361,7 +368,7 @@
         }
 
         // Full report link at bottom of details
-        html += `<div class="sv-full" style="text-align:center; margin-top:8px; padding-top:6px; border-top:1px solid rgba(0,240,255,0.08);"><a href="/smalltools/your-history/" style="color:#00f0ff; text-decoration:none; font-size:10px;">See the full report &rarr;</a></div>`;
+        html += `<div class="sv-full" style="text-align:center; margin-top:8px; padding-top:6px; border-top:1px solid rgba(20,16,12,0.15);"><a href="/smalltools/your-history/" style="text-decoration:none; font-size:10px;">See the full report &rarr;</a></div>`;
 
         inner.innerHTML = html;
     }

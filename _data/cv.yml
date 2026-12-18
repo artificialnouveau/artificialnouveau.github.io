@@ -1,0 +1,288 @@
+# CV facts: the one list behind the homepage, /cv/, /press/ and the two
+# artist profiles. Edit here; every view updates on the next build.
+#
+# Entry fields (all optional except years and title):
+#   years   display label, newest first ("2026", "2022 - 2024", "2024 - Current")
+#   title   name of the award, show or residency
+#   org     funder, venue or host
+#   place   city and/or country, written out in full
+#   amount  grant amount, shown on /cv/ and /press/
+#   link    internal project page; url is the external page (title links to
+#           link first, then url)
+#   work    the work shown, for one-line lists ("VOICES")
+#   kind    exhibitions: exhibition | commission
+#           residencies: residency | collaboration | mentorship
+#   desc    a paragraph for /cv/ and the PDF artist profile
+#   more    [label, url] for a "more info" link under desc on /cv/
+
+updated: December 2026
+
+education:
+  - years: 2020 - 2024
+    title: PhD in Medicine
+    org: Leiden University
+    place: Netherlands
+  - years: 2016 - 2018
+    title: MSc in Cognitive Neuroscience
+    org: Radboud University
+    place: Netherlands
+  - years: 2012 - 2016
+    title: BSc in Biomedical Sciences (with Honours)
+    org: University of Edinburgh
+    place: United Kingdom
+
+languages:
+  - level: Native
+    name: English
+  - level: B2
+    name: Mandarin
+  - level: B1
+    name: Dutch
+
+awards:
+  - years: "2025"
+    title: Public AI Creative Fellowship
+    org: MetaGov
+    place: USA
+    link: /public-ai/
+    desc: >-
+      A six-month fellowship developing cultural narratives around public AI: systems that are
+      open, democratically governed, and accountable to the communities they affect. As the
+      Creative Technologist fellow, I built interactive digital experiences exploring AI as public
+      infrastructure.
+    more: [View Public AI projects, /public-ai/]
+  - years: "2024"
+    title: Screen-to-Soundscape
+    org: SIDN fonds
+    place: Netherlands
+    url: https://www.sidnfonds.nl/projecten/project-screen-to-soundscape
+  - years: "2024"
+    title: Digitale Cultuur
+    org: Stimuleringsfonds Creatieve Industrie
+    place: Netherlands
+    amount: "&euro;7,500"
+    url: https://www.stimuleringsfonds.nl/toegekende-subsidies/digitale-cultuur-34-projecten-geselecteerd
+    desc: >-
+      Project grant for <em>DEEPFAKE: a video essay and interactive installation</em>, which
+      examines the impact of deepfake technology and builds public awareness of its ethical and
+      societal challenges. The work weaves participants' face and voice data into a personalized
+      narrative, and was presented in 2025 at Noorderlicht (NL) and Identity 2.0 (UK).
+  - years: "2024"
+    title: Fresh Perspective
+    org: Stimuleringsfonds Creatieve Industrie
+    place: Netherlands
+    url: https://www.stimuleringsfonds.nl/en/awarded-grants/fresh-perspectives-10-projects-selected-2
+    desc: >-
+      Grant supporting <a href="/gallery/screen-to-soundscape/">Screen-to-Soundscape</a>, awarded
+      under a programme for cross-sector collaborations that offer new perspectives on current
+      crises, including discrimination and social inequality.
+  - years: "2024"
+    title: Processing Foundation Fellowship
+    org: Processing Foundation
+    place: USA
+    url: https://processingfoundation.org/fellowships/fellowships-2024
+    desc: >-
+      Fellowship supporting the development of
+      <a href="/gallery/screen-to-soundscape/">Screen-to-Soundscape</a> as free and open-source
+      software within the Processing Foundation's community.
+  - years: "2023"
+    title: European Festivals Fund for Emerging Artists
+    org: EFFEA
+    place: Europe
+    url: https://www.effea.eu/news/item/2024/08/02/effea-story-voices-collective?originNode=628
+    work: VOICES
+    desc: >-
+      Awarded to the VOICES Collective to develop <a href="/gallery/voices-ars/">VOICES</a>, an
+      interactive installation that exposes the inner workings of machine listening. Together with
+      support from IMPAKT, the grant funded the installation's premiere at Ars Electronica 2023.
+  - years: "2021"
+    title: Mozilla Creative Media Award
+    org: Mozilla Foundation
+    place: USA
+    url: http://www.futurewake.com
+    work: Future Wake
+    desc: >-
+      <a href="/gallery/futurewake/">Future Wake</a>
+      (<a href="https://www.futurewake.com">futurewake.com</a>) turns predictive policing upside
+      down: instead of predicting crime, it lets citizens predict police brutality. We used machine
+      learning to predict who, when, and how the next victim would die, and deepfake algorithms to
+      give the predicted victims a face.
+
+exhibitions:
+  - years: "2026"
+    title: Close Enough
+    work: Close Enough
+    org: GOGBOT Festival
+    place: Enschede, Netherlands
+    link: /gallery/close-enough/
+    kind: exhibition
+    desc: >-
+      Premiere of <a href="/gallery/close-enough/">Close Enough</a> in September 2026, a live
+      performance and interactive installation about the strange intimacy of drone surveillance.
+      Autonomous drones, computer vision, and the visual language of military intelligence place
+      the audience on both sides of the apparatus at once.
+    more: [More info on the GOGBOT website, https://gogbot.nl/]
+  - years: "2026"
+    title: Believe the Feed
+    work: "Believe the Feed: The Deepfake Archive"
+    org: Mozilla Festival
+    place: Barcelona, Spain
+    link: /gallery/deepfake-archive/
+    kind: exhibition
+    desc: >-
+      Premiere of <a href="/gallery/deepfake-archive/">Believe the Feed</a> at MozFest 2026, an
+      active archive of deepfakes and synthetic media, from scams and grief to advertising, satire
+      and the courtroom.
+  - years: "2026"
+    title: Fashion Police Drones
+    work: Fashion Police Drones
+    org: Peckham Digital Festival
+    place: London, United Kingdom
+    link: /gallery/fashion_police_drones/
+    kind: exhibition
+    desc: >-
+      From 22 to 25 October 2026, <a href="/gallery/fashion_police_drones/">Fashion Police
+      Drones</a> was shown at Peckham Digital Festival in London, as part of the group exhibition
+      Mediating Behaviours at Copeland Gallery.
+  - years: "2025"
+    title: "DEEPFAKE: A Video Essay"
+    work: "DEEPFAKE: A Video Essay"
+    org: Peckham Digital
+    place: London, United Kingdom
+    link: /gallery/deepfake/
+    kind: exhibition
+    desc: >-
+      <a href="/gallery/deepfake/">DEEPFAKE: A Video Essay</a> was showcased at Peckham Digital
+      2025, a festival celebrating digital art and creative technology in South London.
+  - years: "2024"
+    title: New Media Art Conference
+    work: Fashion Police Drones
+    org: CICA Museum
+    place: Seoul, Republic of Korea
+    link: /gallery/fashion_police_drones/
+    kind: exhibition
+    desc: >-
+      <a href="/gallery/fashion_police_drones/">Fashion Police Drones</a> was presented at the New
+      Media Art Conference. Drones armed with custom fashion-recognition algorithms tracked visitors
+      and sentenced them for "fashion crimes", from fast fashion labels to hijab violations, probing
+      the boundaries of surveillance, automation in law enforcement, and cultural profiling.
+  - years: "2024"
+    title: Screen-to-Soundscape / Techno Disobedience
+    work: Screen-to-Soundscape
+    org: Constant, Processing Foundation, Stimuleringsfonds Creatieve Industrie, SIDN
+    place: Belgium, USA, Netherlands
+    link: /gallery/screen-to-soundscape/
+    kind: commission
+    desc: >-
+      Commission developing <a href="/gallery/screen-to-soundscape/">Screen-to-Soundscape</a>, a
+      speculative prototype that turns the browser into an immersive soundscape: layered voices
+      read on-screen text in unison, and spatial audio places each passage where it sits on the
+      page, reimagining navigation for blind and visually impaired users.
+  - years: "2023"
+    title: VOICES at Ars Electronica
+    work: VOICES
+    org: Ars Electronica
+    place: Linz, Austria
+    link: /gallery/voices-ars/
+    kind: exhibition
+    desc: >-
+      Premiere of <a href="/gallery/voices-ars/">VOICES</a>. Participants record a secret, follow
+      their voice through the machine-listening pipeline that analyzes and clones it, and finally
+      hear their own voice narrate the secrets of others. Supported by the European Festivals Fund
+      for Emerging Artists and IMPAKT.
+  - years: "2023"
+    title: VOICES at IMPAKT Festival
+    work: VOICES
+    org: IMPAKT Festival
+    place: Utrecht, Netherlands
+    link: /gallery/voices-ars/
+    kind: exhibition
+    desc: >-
+      Following its Ars Electronica premiere, VOICES was presented at the IMPAKT Festival in
+      Utrecht as part of the CODE exhibition.
+    more: [More info on the IMPAKT website, https://impakt.nl/events/2023/exhibition/code-ars-electronica-2023/]
+  - years: "2023"
+    title: Articulating Data
+    work: Babble-on
+    org: Articulating Data
+    place: Edinburgh, United Kingdom
+    url: http://articulatingdata.com/
+    kind: exhibition
+    desc: >-
+      <a href="/gallery/babble/">Babble-on</a>, a web installation, lets visitors record a few
+      sentences and receive a personalized "babble tape": their voice sliced and remixed into
+      indistinct chatter they can download to disguise conversations from audio surveillance.
+  - years: "2021"
+    title: This Machine Is Black
+    work: This Machine Is Black
+    org: Identity 2.0
+    place: London, United Kingdom
+    url: http://www.identity20.org/thismachineisblack/
+    kind: exhibition
+    desc: >-
+      An exhibition exploring how Afrofuturism can alleviate the normative pressure that AI puts on
+      non-normative bodies. With few exceptions, the Black experience has largely been invisible in
+      AI datasets; I trained a series of generative AI algorithms on Afrofuturist datasets to
+      envision the future of the Afrofuturist aesthetic.
+    more: [More information on the Identity 2.0 website, https://www.identity20.org/thismachineisblack/]
+
+residencies:
+  - years: 2024 - Current
+    title: "Mentor for CODE: Reclaiming Digital Rights"
+    org: IMPAKT
+    place: Netherlands
+    kind: mentorship
+  - years: 2022 - 2024
+    title: "Shibboleth: Creation of a Hybrid Voice"
+    org: Effi &amp; Amir
+    place: Brussels, Belgium
+    url: https://effiandamir.net/index.php?id=538
+    kind: collaboration
+    desc: >-
+      We produced a "dual voice" that transforms fluidly from one recognizable speaker into another
+      mid-speech, switching at points of sonic uncertainty where an articulation or tonal quality
+      could belong to either voice. The algorithm was used in Effi &amp; Amir's theater performance
+      <em>The 8th Letter</em>.
+    more: [More info on Effi and Amir's website, https://effiandamir.net/index.php?id=538]
+  - years: "2023"
+    title: Deepest Darkest Unknown
+    org: Kurina Sohn
+    place: Netherlands
+    url: https://kurinasohn.com/deepest-unknown-v1.html
+    kind: collaboration
+    desc: >-
+      <em>Deepest Unknown v.1</em> is an artistic collaboration with AI, generating speculative
+      stories and images that illuminate the mysteries and potential losses of remote underwater
+      environments. The installation combined video of creatures generated with a customized Stable
+      Diffusion model (trained on deep-sea and marine-debris imagery), GPT-2 dialogue, and deep-sea
+      soundscapes, inviting viewers to reassess our relationship with water and technology's impact
+      on how we perceive nature. My contribution: customizing the Stable Diffusion pipeline.
+    more: [Full credits on Kurina Sohn's website, https://kurinasohn.com/deepest-unknown-v1.html]
+  - years: "2023"
+    title: "CODE: Reclaiming Digital Rights"
+    org: IMPAKT
+    place: Utrecht, Netherlands
+    url: http://www.impakt.nl/nl/residencies-projects/2023/code-programme-2023-41799/
+    kind: residency
+    desc: >-
+      Residency in IMPAKT's CODE programme, during which VOICES was researched and developed ahead
+      of its Ars Electronica premiere.
+    more: [More information on the IMPAKT website, https://www.impakt.nl/nl/residencies-projects/2023/code-programme-2023-41799/]
+  - years: "2022"
+    title: "Ana&iuml;s Berck: An Algoliterary Publishing House"
+    org: Ana&iuml;s Berck
+    place: Brussels, Belgium
+    url: http://www.algoliterarypublishing.net/
+    kind: residency
+    desc: >-
+      During this residency we developed algoliterary publications: publishing experiments with
+      algorithms and literary, scientific, and activist datasets about trees and nature. Asking who
+      and what is excluded, made invisible, or exploited in existing representations, we used
+      decision-tree algorithms to sort the histories of tree nomenclature.
+    more: [More information on the Algoliterary Publishing website, https://www.algoliterarypublishing.net/]
+
+collections:
+  - years: "2021"
+    title: This Machine Is Black
+    org: Identity 2.0
+    place: London, United Kingdom

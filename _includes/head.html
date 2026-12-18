@@ -1,30 +1,47 @@
-<!-- Metadata -->
+{%- comment -%}
+  The one <head> for every page built with a layout.
+
+  Front matter it reads:
+    head_meta    hand-written title/description/OG/JSON-LD block; replaces
+                 jekyll-seo-tag for pages whose copy is tuned by hand
+    indexing     false adds a robots noindex (robots: overrides the value)
+    theme_color  defaults to the paper colour
+    stylesheet   site (default), paper (frozen legacy sheet for
+                 /smalltools/) or none (the page brings its own base CSS)
+    css          list of page stylesheets in assets/css/, loaded last
+    head_style   name of an _includes/css/ file inlined as critical CSS
+{%- endcomment -%}
 <meta charset="{{ site.encoding | default: 'utf-8' }}">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#efe9dc">
-<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="theme-color" content="{{ page.theme_color | default: '#efe9dc' }}">
 <!-- Favicons -->
 {% include site-favicons.html %}
-
-
 {% if page.indexing == false %}
-<meta name="robots" content="noindex">
+<meta name="robots" content="{{ page.robots | default: 'noindex' }}">
 {% endif %}
-
+{% if page.head_meta %}
+{{ page.head_meta }}
+{% else %}
 {% seo %}
-
-<!-- FontAwesome (CSS build: far lighter than the JS bundle it replaces) -->
-<link rel="stylesheet" href="{{ '/assets/plugins/fontawesome-6.5.1/css/all.min.css' | relative_url }}">
-
+{% endif %}
 <!-- Fonts: JetBrains Mono and Young Serif, both self-hosted -->
 <link href="/assets/fonts/google/jetbrains-mono-d4b4c1.css" rel="stylesheet">
-
-<!-- CSS: the paper theme, one consolidated stylesheet shared with the
-     standalone subsites. -->
-<link id="theme-style" rel="stylesheet" href="{{ '/assets/css/paper.css' | relative_url }}">
-
+{% case page.stylesheet %}
+{% when 'none' %}
+{% when 'paper' %}
+<link rel="stylesheet" href="{{ '/assets/css/paper.css' | relative_url }}">
+{% else %}
+<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+{% endcase %}
+{% for sheet in page.css %}
+<link rel="stylesheet" href="{{ '/assets/css/' | append: sheet | append: '.css' | relative_url }}">
+{% endfor %}
+{% if page.head_style %}
+<style>
+{% include css/tokens.css %}
+{% include css/{{ page.head_style }} %}
+</style>
+{% endif %}
 <!-- GoatCounter analytics -->
 <script data-goatcounter="https://artnou.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
-
-<!-- End of _includes/head.html -->

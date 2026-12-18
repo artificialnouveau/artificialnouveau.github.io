@@ -1,0 +1,17 @@
+{%- comment -%}
+  Shared <head> and footer, no page chrome: for pages that draw their own
+  header and main (the homepage, portfolio, CV, publications, profiles).
+  footer: false drops the copyright footer, tracker: true adds the
+  surveillance tracker bar.
+{%- endcomment -%}
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: 'en' }}">
+<head>
+{% include head.html %}
+</head>
+<body{% if page.body_class %} class="{{ page.body_class }}"{% endif %}>
+{{ content }}
+{% unless page.footer == false %}{% include footer.html %}{% endunless %}
+{% if page.tracker %}<script src="{{ '/assets/js/tracker.js' | relative_url }}" defer></script>{% endif %}
+</body>
+</html>

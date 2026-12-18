@@ -34,10 +34,10 @@ I hope the archive is useful to researchers and legislators trying to understand
   .btf-embed { position: relative; width: 100%; aspect-ratio: 16 / 10; margin: 2rem 0 0.75rem; background: #0a0a0f; border: 1px solid #2a2a35; }
   .btf-embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
   .btf-clip { max-width: 460px; margin: 2rem auto; }
-  .project-content .btf-clip video { width: 100%; max-width: none; display: block; margin: 0; border: none; background: #000; }
-  .btf-clip figcaption { font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; line-height: 1.5; letter-spacing: 0.04em; color: var(--color-muted); margin-top: 0.5rem; }
+  .project-content .btf-clip video { width: 100%; max-width: none; display: block; margin: 0; border: none; background: #0b0b0b; }
+  .btf-clip figcaption { font-family: var(--po-mono); font-size: 0.62rem; line-height: 1.5; letter-spacing: 0.04em; color: var(--po-soft); margin-top: 0.5rem; }
   .btf-actions { display: flex; gap: 1.25rem; align-items: center; font-size: 0.85rem; }
-  .btf-actions button { font: inherit; padding: 0.4rem 0.8rem; border: 1px solid currentColor; background: transparent; color: inherit; cursor: pointer; }
+  .btf-actions button { font-size: inherit; line-height: inherit; }
   @media (max-width: 640px) { .btf-embed { aspect-ratio: 3 / 4; } }
 </style>
 

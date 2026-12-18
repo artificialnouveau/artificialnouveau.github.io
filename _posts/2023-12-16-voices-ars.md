@@ -8,18 +8,7 @@ VOICES is an interactive installation where participants build a sound-art compo
 
 VOICES COLLECTIVE has been granted “the European Festivals Fund for Emerging Artists”. This grant, coupled with the support from IMPAKT, has enabled to bring the VOICES installation to life with an exhibition at ARS ELECTRONICA 2023.
 
-<style>
-  .video-container {
-  width: 100%;
-  margin: 0 auto; /* Center the video horizontally (optional) */
-}
-
-video {
-width:100%;
-}
-
-</style>
 <div class="video-container">
-  <video controls="" autoplay="" name="media"><source src="../../../assets/portfolio/voicesars.mp4" type="video/mp4"></video>
+  <video controls="" autoplay="" name="media"><source src="/assets/portfolio/voicesars.mp4" type="video/mp4"></video>
 
 </div>

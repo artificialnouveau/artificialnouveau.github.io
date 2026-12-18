@@ -1,0 +1,11 @@
+{%- comment -%} One /cv/ entry as a content block. include.e is a _data/cv.yml entry. {%- endcomment -%}
+<div class="content-block">
+    <h3><span class="year-label">{{ include.e.years }}</span> {{ include.e.title }}</h3>
+    <p class="location">{{ include.e.org }}{% if include.e.place %} &bull; {{ include.e.place }}{% endif %}{% if include.e.amount %} &bull; {{ include.e.amount }}{% endif %}</p>
+    {%- if include.e.desc %}
+    <p>{{ include.e.desc }}</p>
+    {%- endif %}
+    {%- if include.e.more %}
+    <p><a href="{{ include.e.more[1] }}">{{ include.e.more[0] }}</a></p>
+    {%- endif %}
+</div>

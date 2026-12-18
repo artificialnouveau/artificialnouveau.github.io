@@ -1,0 +1,18 @@
+{%- comment -%}
+  Homepage list grouped by year label: the year sits in the 118px gutter
+  beside the entries it covers. include.items is a list from _data/cv.yml.
+{%- endcomment -%}
+<div class="entries-groups">
+{%- assign groups = include.items | group_by: "years" -%}
+{%- for g in groups %}
+  <div class="pub-group">
+  <div class="pub-year">{{ g.name | replace: ' - ', ' &ndash; ' }}</div>
+  <ul class="entries">
+    {%- for e in g.items -%}
+    {%- assign href = e.link | default: e.url %}
+    <li><span><span class="e-t">{% if href %}<a href="{{ href }}">{{ e.title }}</a>{% else %}{{ e.title }}{% endif %}</span><span class="e-loc">{{ e.org }}{% if e.place %}{% if e.kind == 'exhibition' %}, {% else %} &bull; {% endif %}{{ e.place }}{% endif %}</span></span></li>
+    {%- endfor %}
+  </ul>
+  </div>
+{%- endfor %}
+</div>

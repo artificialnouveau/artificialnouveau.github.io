@@ -1,0 +1,24 @@
+{%- comment -%}
+  Redirect stub for a moved URL. Use from a page with only front matter:
+    layout: redirect
+    redirect_to: /new/path/
+    title: Optional name of the destination
+  The meta refresh covers no-JS clients; the script keeps any query string
+  and hash. The canonical points at the destination so search engines fold
+  the old URL into the new one.
+{%- endcomment -%}
+{%- assign target = page.redirect_to | relative_url -%}
+{%- if page.redirect_to contains '://' -%}{%- assign target = page.redirect_to -%}{%- endif -%}
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: 'en' }}">
+<head>
+<meta charset="utf-8">
+<title>Redirecting{% if page.title %} to {{ page.title }}{% endif %}</title>
+<meta http-equiv="refresh" content="0; url={{ target }}">
+<link rel="canonical" href="{{ target | absolute_url }}">
+<script>location.replace({{ target | jsonify }} + location.search + location.hash);</script>
+</head>
+<body>
+<p>This page has moved to <a href="{{ target }}">{{ target | absolute_url }}</a>.</p>
+</body>
+</html>

@@ -13,18 +13,7 @@ Participant Requirements
     Basic computer skills are required such as downloading, installing, and launching applications, as well as familiarity with your operating system.
     Must bring own laptop
 
-<style>
-  .video-container {
-  width: 100%;
-  margin: 0 auto; /* Center the video horizontally (optional) */
-}
-
-video {
-width:100%;
-}
-
-</style>
 <div class="video-container">
-  <video controls="" autoplay="" name="media"><source src="../../../assets/portfolio/voiceclone.mp4" type="video/mp4"></video>
+  <video controls="" autoplay="" name="media"><source src="/assets/portfolio/voiceclone.mp4" type="video/mp4"></video>
 
 </div>

@@ -1,0 +1,144 @@
+/* Talks & Workshops (/talks/) */
+
+.section-title {
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.5rem;
+    text-align: center;
+}
+.section-title--spaced { margin-top: 4rem; }
+
+.section-subtitle {
+    font-size: 0.85rem;
+    margin-bottom: 2rem;
+}
+
+.tools-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 2rem;
+}
+
+.tool-card {
+    display: flex;
+    gap: 1rem;
+    padding: 1.5rem;
+    background: var(--po-card);
+    border: var(--po-hair);
+    color: var(--po-ink);
+    transition: border-color 0.2s ease, transform 0.2s ease;
+    position: relative;
+    overflow: hidden;
+}
+.tool-card:hover {
+    border-color: var(--po-spot);
+    transform: translateY(-2px);
+}
+.bespoke-card { border-color: var(--po-spot); }
+
+.tool-info { flex: 1; min-width: 0; }
+
+.tool-info h2 {
+    font-size: 1rem;
+    margin-bottom: 0.6rem;
+    letter-spacing: 0.05em;
+}
+
+.tool-desc {
+    font-family: var(--po-mono);
+    font-size: 0.88rem;
+    line-height: 1.7;
+    margin-bottom: 0.8rem;
+    padding-left: 1.2rem;
+    list-style: disc;
+}
+.tool-desc li { margin-bottom: 0.3rem; }
+
+.tool-tag {
+    display: inline-block;
+    font-family: var(--po-mono);
+    font-size: 11px;
+    padding: 2px 8px;
+    border: 1px solid rgba(192, 51, 15, 0.5);
+    color: var(--po-spot);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-right: 4px;
+    margin-bottom: 4px;
+}
+
+.tool-venues {
+    font-family: var(--po-mono);
+    font-size: 0.7rem;
+    color: var(--po-soft);
+    margin-top: 8px;
+    font-style: italic;
+}
+.tool-venues a { text-decoration: none; }
+
+/* Contact */
+.contact-section {
+    margin-top: 4rem;
+    padding-top: 3rem;
+    border-top: 1px solid rgba(20, 16, 12, 0.15);
+}
+
+.contact-card {
+    max-width: 600px;
+    margin: 1.5rem auto 0;
+    padding: 1.75rem;
+    border: 1px solid var(--po-spot);
+    text-align: center;
+}
+
+.contact-label {
+    display: block;
+    font-family: var(--po-mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.contact-address {
+    font-size: 1.05rem;
+    letter-spacing: 0.02em;
+    margin: 0.6rem 0 1.25rem;
+    word-break: break-word;
+}
+
+.contact-checklist-title {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin: 2rem 0 0.6rem;
+}
+
+.contact-checklist {
+    padding-left: 1.5em;
+    margin: 0;
+    text-align: left;
+    font-size: 0.82rem;
+    line-height: 1.7;
+}
+.contact-checklist li { margin-bottom: 0.35rem; }
+
+.form-submit {
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.form-status {
+    font-family: var(--po-mono);
+    font-size: 0.78rem;
+    margin-top: 1rem;
+}
+.form-status.success { color: #2f6f43; }
+.form-status.error { color: var(--po-spot); }
+
+@media (max-width: 768px) {
+    .tools-grid { grid-template-columns: 1fr; gap: 1.25rem; }
+    .tool-card { padding: 1rem; }
+    .tool-info h2 { font-size: 0.9rem; }
+}

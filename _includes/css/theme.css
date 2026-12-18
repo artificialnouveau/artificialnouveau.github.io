@@ -1,0 +1,550 @@
+/* ============================================================
+   Paper theme: the shared rules
+
+   Served as /assets/css/site.css (tokens + this file) to every page
+   built from _layouts/default.html or _layouts/bare.html, and folded
+   into /assets/css/paper.css for the standalone smalltools pages.
+   Page-specific CSS lives in assets/css/<page>.css and loads after
+   this, so ordinary cascade order is enough: !important is kept only
+   for the registration-mark cursor, which has to win over component
+   cursors.
+   ============================================================ */
+
+/* ---------- Base ---------- */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { background: var(--po-paper); }
+
+body {
+    margin: 0;
+    background-color: var(--po-paper);
+    color: var(--po-ink);
+    font-family: var(--po-grotesk);
+    font-size: 16px;
+    line-height: 1.5;
+    background-image:
+        radial-gradient(circle at 20% 30%, rgba(0,0,0,0.018) 0 1px, transparent 1px),
+        radial-gradient(circle at 70% 65%, rgba(0,0,0,0.015) 0 1px, transparent 1px);
+    background-size: 7px 7px, 11px 11px;
+}
+
+/* Browser surfaces carry the design too */
+::selection { background: var(--po-ink); color: var(--po-paper); }
+input, textarea { caret-color: var(--po-spot); }
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--po-grotesk);
+    color: var(--po-ink);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: -0.025em;
+    line-height: 1.03;
+    margin: 2rem 0 1rem;
+}
+h1:first-child, h2:first-child, h3:first-child { margin-top: 0; }
+h1 { font-size: clamp(2.2rem, 6vw, 4rem); }
+h2 { font-size: clamp(1.5rem, 3.6vw, 2.3rem); }
+h3 { font-size: clamp(1.15rem, 2.2vw, 1.4rem); }
+h4 { font-size: 1.05rem; }
+
+/* Real section headings get the heavy rule; card titles (also h2 in the
+   gallery markup) do not. */
+h2:not(.gallery-title):not(.card-title) {
+    padding-bottom: 10px;
+    border-bottom: 6px solid var(--po-ink);
+    display: block;
+}
+
+p, li, dd, blockquote, .gallery-excerpt {
+    font-family: var(--po-serif);
+    color: var(--po-ink);
+    line-height: 1.6;
+}
+p { margin: 0 0 1.1rem; }
+
+a { color: var(--po-spot); text-underline-offset: 3px; }
+a:hover { color: var(--po-ink); }
+
+ul, ol { padding-left: 1.5em; margin: 0 0 1.1rem; }
+li { margin-bottom: 0.55rem; }
+li > p { margin: 0; }
+li > p + p { margin-top: 0.5rem; }
+
+hr {
+    border: none;
+    height: 1px;
+    background: var(--po-ink);
+    opacity: 0.35;
+    margin: 2.5rem 0;
+}
+
+img, video { max-width: 100%; height: auto; }
+iframe { max-width: 100%; border: 0; }
+
+code, pre, kbd, samp {
+    font-family: var(--po-mono);
+    font-size: 0.88em;
+    color: var(--po-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+}
+code { background: rgba(20, 16, 12, 0.06); padding: 0.15em 0.4em; }
+pre {
+    background: rgba(20, 16, 12, 0.05);
+    border: var(--po-hair);
+    padding: 1rem 1.25rem;
+    overflow-x: auto;
+}
+pre code { background: none; padding: 0; }
+
+blockquote {
+    margin: 1.5rem 0;
+    padding-left: 1.25rem;
+    border-left: var(--po-rule);
+}
+
+/* Short mono labels: years, venues, kickers */
+.mono, .location, .year-label {
+    font-family: var(--po-mono);
+    color: var(--po-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+}
+.year-label { margin-right: 0.75em; }
+
+/* ---------- Layout ---------- */
+
+.container {
+    width: 100%;
+    padding-right: 15px;
+    padding-left: 15px;
+    margin-right: auto;
+    margin-left: auto;
+}
+@media (min-width: 576px)  { .container { max-width: 540px; } }
+@media (min-width: 768px)  { .container { max-width: 720px; } }
+@media (min-width: 992px)  { .container { max-width: 960px; } }
+@media (min-width: 1200px) { .container { max-width: 1140px; } }
+
+section { padding: 3rem 0; position: relative; }
+
+/* ---------- Skip link ---------- */
+
+.skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    z-index: 100;
+    background: var(--po-ink);
+    color: var(--po-paper);
+    padding: 12px 18px;
+    font-weight: 700;
+    font-family: var(--po-grotesk);
+    text-decoration: none;
+}
+.skip-link:hover { color: var(--po-paper); }
+.skip-link:focus {
+    left: 8px;
+    top: 8px;
+}
+
+/* ---------- Buttons ---------- */
+/* Letterpress: solid ink block, label knocked out in paper, a hairline
+   highlight along the top edge and a shadow along the bottom so it reads
+   as pressed into the stock rather than floating above it. */
+
+.btn, .back-link, button {
+    background: var(--po-ink);
+    border: none;
+    color: var(--po-paper);
+    font-family: var(--po-grotesk);
+    font-weight: 700;
+    border-radius: 0;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14),
+                inset 0 -1px 0 rgba(0, 0, 0, 0.5);
+}
+.btn, .back-link {
+    text-transform: none;
+    letter-spacing: 0.01em;
+    padding: 12px 20px;
+    min-height: 46px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    transition: background-color 0.12s ease, box-shadow 0.12s ease;
+}
+button:not(.btn) {
+    min-height: 38px;
+    padding: 8px 14px;
+}
+.btn:hover, .back-link:hover, button:hover,
+.btn:focus-visible, .back-link:focus-visible {
+    background: var(--po-spot);
+    color: var(--po-paper);
+}
+.btn:hover, .back-link:hover,
+.btn:focus-visible, .back-link:focus-visible {
+    box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.45),
+                inset 0 -1px 0 rgba(255, 255, 255, 0.12);
+}
+
+/* ---------- Page headers ---------- */
+
+.gallery-header {
+    padding: 3rem 0 2.5rem;
+    text-align: center;
+    margin-bottom: 2.5rem;
+    border-bottom: var(--po-rule);
+}
+.gallery-header h1 {
+    margin: 1.25rem 0 0.5rem;
+    border: none;
+}
+.gallery-header .back-link { margin-bottom: 0; }
+/* the one-paragraph standfirst under a page title */
+.page-lede {
+    font-family: var(--po-serif);
+    color: var(--po-ink);
+    font-size: 0.9rem;
+    margin: 0.5rem auto 1.1rem;
+    max-width: 640px;
+}
+
+.gallery-section { padding: 0 0 4rem; }
+
+.project-post-header {
+    padding: 3rem 0;
+    text-align: center;
+    margin-bottom: 2.5rem;
+    position: relative;
+    border-bottom: var(--po-rule);
+}
+.project-post-header .back-link {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 1;
+}
+.project-post-header h1 {
+    margin: 1.5rem 0 0;
+    padding-bottom: 0.85rem;
+    border-bottom: none;
+}
+.project-post-header .year-badge {
+    display: block;
+    margin: 0.8rem 0 0;
+    padding: 0;
+    border: none;
+    font-family: var(--po-mono);
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--po-soft);
+}
+
+.section-title { text-align: center; }
+.section-subtitle {
+    font-family: var(--po-serif);
+    color: var(--po-soft);
+    line-height: 1.6;
+    margin: 0 auto 2rem;
+    max-width: 640px;
+    text-align: center;
+}
+
+/* ---------- Plates gallery (the /gallery/ post list) ----------
+   Unboxed: no card border, rounding or shadow. Every image fills the same
+   4:3 frame (cropped, never letterboxed) so captions line up in rows.
+   A post can move the crop with `thumbnail_position: top` (or any
+   object-position value) in its frontmatter. */
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-items: start;
+    column-gap: 2rem;
+    row-gap: 3rem;
+    margin-bottom: 3rem;
+}
+
+.gallery-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+}
+
+.gallery-image {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    height: auto;
+    object-fit: cover;
+    object-position: center;
+    background: var(--po-card);
+    display: block;
+    transition: opacity 0.2s ease;
+}
+.gallery-card:hover .gallery-image { opacity: 0.88; }
+
+.gallery-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 0.8rem 0 0;
+    margin-top: 0.8rem;
+    border-top: var(--po-hair);
+    gap: 0.4rem;
+}
+
+.gallery-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin: 0;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    text-transform: none;
+    color: var(--po-ink);
+    border: none;
+    padding: 0;
+    transition: color 0.12s ease;
+}
+.gallery-card:hover .gallery-title { color: var(--po-spot); }
+
+.gallery-excerpt {
+    color: var(--po-soft);
+    line-height: 1.6;
+    font-size: 0.845rem;
+    margin: 0;
+}
+
+.year-badge {
+    font-family: var(--po-mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--po-soft);
+    margin-top: auto;
+    padding-top: 0.35rem;
+    display: inline-block;
+}
+
+@media (max-width: 1100px) {
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 768px) {
+    .gallery-grid { grid-template-columns: 1fr; row-gap: 2.5rem; }
+}
+
+/* ---------- Project posts ---------- */
+
+.project-content {
+    margin: 0 auto 2rem;
+    max-width: 68rem;
+    position: relative;
+}
+.project-content p {
+    margin-bottom: 1.5rem;
+    font-size: 1rem;
+    line-height: 1.8;
+}
+.project-content img { margin: 2rem 0; display: block; }
+.project-content video {
+    width: 100%;
+    max-width: 800px;
+    margin: 2rem auto;
+    display: block;
+}
+.project-content ul { margin-bottom: 1.5rem; }
+.project-content li::marker { color: var(--po-spot); }
+
+/* Note / callout blocks: a light ink wash, never a dark panel */
+.spatial-block {
+    background: rgba(20, 16, 12, 0.05);
+    border: var(--po-hair);
+    color: var(--po-ink);
+}
+
+/* ---------- Post widgets ----------
+   Shared by the interactive project posts (Future Wake, Babble-on,
+   Screen-to-Soundscape, Fashion Police Drones) and their press lists. */
+
+.tool-panel {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    background: rgba(20, 16, 12, 0.03);
+    border: 1px solid rgba(20, 16, 12, 0.2);
+}
+.tool-panel > h2 { text-align: center; margin-top: 0; }
+.project-content .tool-intro { text-align: center; font-size: 0.8rem; }
+.tool-btn { letter-spacing: 0.1em; text-transform: uppercase; }
+.tool-log {
+    font-family: var(--po-mono);
+    font-size: 0.6rem;
+    color: var(--po-ink);
+    line-height: 1.8;
+    max-height: 200px;
+    overflow-y: auto;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 0.75rem;
+    border: 1px solid rgba(20, 16, 12, 0.15);
+}
+
+.press-card {
+    margin: 1.5rem 0;
+    padding: 1.5rem;
+    background: rgba(20, 16, 12, 0.03);
+    border-left: 3px solid var(--po-ink);
+}
+.press-card--spot { border-left-color: var(--po-spot); }
+.press-card h4 { margin-top: 0; }
+.press-card .press-year { color: var(--po-spot); }
+.project-content .press-card p { font-size: 0.8rem; }
+.project-content .press-card .press-venue { margin-bottom: 0.5rem; }
+.project-content .press-card .press-link { font-size: 0.75rem; }
+
+/* ---------- Details / accordions ---------- */
+
+details { border-top: var(--po-hair); }
+details summary {
+    color: var(--po-ink);
+    cursor: pointer;
+}
+details summary:hover { background: rgba(0, 0, 0, 0.04); }
+details[open] summary { border-bottom: var(--po-hair); }
+
+/* ---------- Tables ---------- */
+
+table { border-collapse: collapse; width: 100%; margin: 1.5rem 0; }
+th {
+    font-family: var(--po-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-size: 11px;
+    color: var(--po-soft);
+    border-bottom: var(--po-rule);
+    text-align: left;
+    padding: 0.6rem 1rem 0.6rem 0;
+}
+td {
+    border-bottom: var(--po-hair);
+    font-family: var(--po-serif);
+    padding: 0.6rem 1rem 0.6rem 0;
+}
+table tr:hover { background: rgba(0, 0, 0, 0.03); }
+
+/* ---------- Muted text ---------- */
+
+.muted, small, .caption { color: var(--po-soft); }
+
+/* ---------- Post utilities ----------
+   Older posts use a handful of Bootstrap utility classes that used to
+   come from styles.css; only the ones present in _posts are defined. */
+
+.row { display: flex; flex-wrap: wrap; margin: 0 -15px; }
+.justify-content-center { justify-content: center; }
+.col-8 { flex: 0 0 66.666667%; max-width: 66.666667%; padding: 0 15px; }
+.text-center { text-align: center; }
+.d-block { display: block; }
+.mx-auto { margin-left: auto; margin-right: auto; }
+.mt-2 { margin-top: 0.5rem; }
+.img-fluid { max-width: 100%; height: auto; }
+.rounded, .rounded-left, .rounded-right { border-radius: 4px; }
+.image-caption {
+    font-family: var(--po-mono);
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    color: var(--po-soft);
+    text-align: center;
+    margin-top: 0.5rem;
+}
+
+@media (max-width: 768px) {
+    .col-8 { flex: 0 0 100%; max-width: 100%; }
+}
+
+/* ---------- Footer ---------- */
+
+.site-copyright {
+    border-top: var(--po-rule);
+    color: var(--po-soft);
+    font-family: var(--po-mono);
+    letter-spacing: 0.02em;
+    text-align: center;
+    padding: 24px 16px;
+    font-size: 12px;
+    margin-top: 3rem;
+}
+.site-copyright p { font-family: inherit; color: inherit; margin: 0; }
+.site-copyright a { color: var(--po-spot); }
+
+/* ---------- Media and controls ----------
+   Media surfaces stay dark so output is not washed out; controls use
+   the UI face, not the prose serif. */
+
+canvas, video { background: #0b0b0b; }
+
+input, select, button, textarea, label, option {
+    font-family: var(--po-grotesk);
+}
+input, select, textarea, label, option { color: var(--po-ink); }
+input, select, textarea {
+    background: var(--po-paper);
+    border: var(--po-hair);
+    border-radius: 0;
+    min-height: 38px;
+}
+
+::placeholder { color: rgba(74, 66, 56, 0.75); opacity: 1; }
+
+/* ---------- Cursor ----------
+   A printer's registration mark, the target used to align colour plates
+   on press. Drawn twice: a thick paper stroke underneath and a thin ink
+   stroke on top, so it stays legible on paper, photographs and dark
+   canvases. !important so component rules (cursor: pointer on a card)
+   cannot swap in the system cursor. */
+
+body, div, section, article, main, header, footer, p, span, li, td, th,
+h1, h2, h3, h4, h5, h6, img, canvas, video {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cg fill='none' stroke='%23efe9dc' stroke-width='3.5' stroke-linecap='round'%3E%3Ccircle cx='13' cy='13' r='6'/%3E%3Cpath d='M13 1.5v4.5M13 20v4.5M1.5 13h4.5M20 13h4.5'/%3E%3C/g%3E%3Cg fill='none' stroke='%2314100c' stroke-width='1.3' stroke-linecap='round'%3E%3Ccircle cx='13' cy='13' r='6'/%3E%3Cpath d='M13 1.5v4.5M13 20v4.5M1.5 13h4.5M20 13h4.5'/%3E%3C/g%3E%3C/svg%3E") 13 13, auto !important;
+}
+
+/* Interactive: the mark closes up and inks in, in the spot colour */
+a, button, summary, label, .btn, [role="button"],
+input[type="submit"], input[type="button"], input[type="checkbox"],
+input[type="radio"], select, details summary {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cg fill='none' stroke='%23efe9dc' stroke-width='3.5' stroke-linecap='round'%3E%3Ccircle cx='13' cy='13' r='7.5'/%3E%3Cpath d='M13 1v4M13 21v4M1 13h4M21 13h4'/%3E%3C/g%3E%3Cg fill='none' stroke='%23c0330f' stroke-width='1.6' stroke-linecap='round'%3E%3Ccircle cx='13' cy='13' r='7.5'/%3E%3Cpath d='M13 1v4M13 21v4M1 13h4M21 13h4'/%3E%3C/g%3E%3Ccircle cx='13' cy='13' r='2.6' fill='%23c0330f'/%3E%3C/svg%3E") 13 13, pointer !important;
+}
+
+/* Text entry keeps a real caret; a target mark there would be misleading */
+input:not([type="submit"]):not([type="button"]):not([type="checkbox"]):not([type="radio"]),
+textarea {
+    cursor: text !important;
+}
+
+/* ---------- Focus ---------- */
+
+a:focus-visible, button:focus-visible, summary:focus-visible,
+input:focus-visible, select:focus-visible, textarea:focus-visible,
+[tabindex]:focus-visible, .skip-link:focus {
+    outline: 3px solid var(--po-spot);
+    outline-offset: 2px;
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+    .gallery-image, .gallery-title { transition: none; }
+}
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 768px) {
+    .gallery-section { padding: 0 0 2.5rem; }
+    .gallery-header, .project-post-header { padding: 2rem 0.75rem; }
+    /* The absolute back-link overlaps the centered title on narrow
+       screens, so it rejoins the flow above it. */
+    .project-post-header .back-link { position: static; margin-bottom: 0.5rem; }
+    .project-post-header h1 { font-size: 1.8rem; margin-top: 0.75rem; }
+    .project-content ul { padding-left: 1.1em; }
+}

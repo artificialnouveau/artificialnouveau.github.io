@@ -1,0 +1,18 @@
+{%- comment -%}
+  Artist profile content blocks from a _data/cv.yml list.
+  include.items: the list; include.kinds: optional comma list of kinds to keep.
+{%- endcomment -%}
+{%- assign kinds = include.kinds | split: "," -%}
+{%- for e in include.items -%}
+{%- assign keep = true -%}
+{%- if include.kinds -%}{%- unless kinds contains e.kind -%}{%- assign keep = false -%}{%- endunless -%}{%- endif -%}
+{%- if keep %}
+        <div class="content-block">
+            <h3><span class="year-label">{{ e.years }}</span> {{ e.title }}</h3>
+            <p class="location">{{ e.org }}{% if e.place %} &bull; {{ e.place }}{% endif %}</p>
+            {%- if e.desc %}
+            <p>{{ e.desc }}</p>
+            {%- endif %}
+        </div>
+{%- endif -%}
+{%- endfor %}

@@ -1,0 +1,46 @@
+/* Curriculum Vitae (/cv/), on top of site.css */
+
+body { font-family: var(--po-serif); }
+
+.back-home {
+    position: fixed;
+    top: 16px;
+    left: 16px;
+    z-index: 1000;
+    font-family: var(--po-grotesk);
+    font-size: 0.85rem;
+    text-decoration: none;
+    opacity: 0.7;
+    transition: opacity 0.3s;
+}
+.back-home:hover { opacity: 1; }
+
+.cv { padding-top: 60px; padding-bottom: 40px; }
+
+.cv .page-intro { margin-bottom: 3rem; }
+.resume-links { margin-bottom: 2rem; }
+.resume-links .btn { margin: 0.4rem 0.5rem 0.4rem 0; font-size: 0.85rem; }
+
+.cv a:not(.btn):not(.back-home) {
+    text-decoration-style: dotted;
+    transition: color 0.2s ease, background-color 0.2s ease;
+}
+.cv a:not(.btn):not(.back-home):hover { background: rgba(192, 51, 15, 0.1); }
+
+.content-block {
+    margin: 2rem 0;
+    padding: 1.5rem;
+    background: var(--po-paper);
+    border: var(--po-hair);
+}
+.content-block .year-label { font-weight: 700; }
+.content-block .year-label::before { content: '[ '; }
+.content-block .year-label::after { content: ' ]'; }
+.content-block .location { font-size: 0.95rem; margin-bottom: 1rem; }
+
+.cv-see-also { margin-top: 3rem; }
+
+@media (max-width: 768px) {
+    .cv { padding-bottom: 32px; }
+    .content-block { padding: 1rem; margin: 1.5rem 0; }
+}

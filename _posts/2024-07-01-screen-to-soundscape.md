@@ -16,52 +16,52 @@ Read more about Screen-to-Soundscape on [www.screentosoundscape.com](https://www
 
 ---
 
-<div id="hear-this-page" style="margin-top: 2rem; padding: 1.5rem; background: rgba(20, 16, 12, 0.03); border: 1px solid rgba(20, 16, 12, 0.2);">
+<div id="hear-this-page" class="tool-panel">
 
-<h2 style="text-align:center; margin-top:0;">Try It: Hear This Page</h2>
+<h2>Try It: Hear This Page</h2>
 
-<p style="text-align:center; color:var(--color-muted); font-size: 0.8rem;">
+<p class="tool-intro">
 Enable spatial audio, then hover over any text block below. You'll hear a tone placed at the block's position in 3D space, followed by the text read aloud. Left blocks sound from your left ear, right from your right; top blocks are farther away, bottom blocks are closer. Pick any voice your system has installed. The browser's speech engine plays straight to the output and cannot be routed through the 3D panner, so the voice carries distance as volume while the tone carries the direction. The prototype further down does spatialise the speech itself, by synthesising it as audio data first.
 </p>
 
-<div style="text-align:center; margin: 1rem 0;">
-  <button id="spatial-toggle" style="background:var(--color-card-bg); border:2px solid var(--color-accent-cyan); color:var(--color-accent-cyan); font-family:'JetBrains Mono',monospace; font-size:0.8rem; letter-spacing:0.1em; text-transform:uppercase; padding:0.6rem 1.2rem; cursor:pointer;">[ Enable Spatial Audio ]</button>
-  <label for="voice-pick" style="display:inline-block; margin-left:1rem; font-family:'JetBrains Mono',monospace; font-size:0.6rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--color-muted);">Voice</label>
-  <select id="voice-pick" style="margin-left:0.4rem; background:var(--color-card-bg); border:1px solid rgba(20,16,12,0.3); color:inherit; font-family:'JetBrains Mono',monospace; font-size:0.7rem; padding:0.35rem 0.5rem; max-width:16rem;"></select>
+<div style="text-align:center; margin:1rem 0;">
+  <button id="spatial-toggle" class="tool-btn" style="font-size:0.8rem;">[ Enable Spatial Audio ]</button>
+  <label for="voice-pick" style="display:inline-block; margin-left:1rem; font-size:0.6rem; letter-spacing:0.14em; text-transform:uppercase;">Voice</label>
+  <select id="voice-pick" style="margin-left:0.4rem; font-size:0.7rem; padding:0.35rem 0.5rem; max-width:16rem;"></select>
 </div>
 
-<div id="spatial-status" style="text-align:center; font-size:0.65rem; color:var(--color-muted); margin-bottom:1.5rem;"></div>
+<div id="spatial-status" style="text-align:center; font-size:0.65rem; color:var(--po-soft); margin-bottom:1.5rem;"></div>
 
-<div id="soundscape-demo" style="display:grid; grid-template-columns: 1fr 1fr; gap: 1rem; opacity: 0.5; pointer-events: none;">
+<div id="soundscape-demo" style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; pointer-events:none;">
 
-  <div class="spatial-block" data-freq="330" style="grid-column: 1; padding:1rem; border:1px solid rgba(20, 16, 12, 0.15); background:rgba(0,0,0,0.3); cursor:pointer; transition: all 0.2s;">
-    <div style="font-size:0.6rem; color:var(--color-accent); text-transform:uppercase; letter-spacing:0.1em; margin-bottom:0.3rem;">Top Left</div>
+  <div class="spatial-block" data-freq="330" style="grid-column:1; padding:1rem; cursor:pointer; transition:all 0.2s;">
+    <div style="font-size:0.6rem; color:var(--po-spot); text-transform:uppercase; letter-spacing:0.1em; margin-bottom:0.3rem;">Top Left</div>
     <p style="font-size:0.75rem; margin:0;" data-speak="Screen readers often skip images, videos, and maps, leaving blind users with an incomplete picture of digital content.">Screen readers often skip images, videos, and maps, leaving blind users with an incomplete picture of digital content.</p>
   </div>
 
-  <div class="spatial-block" data-freq="392" style="grid-column: 2; padding:1rem; border:1px solid rgba(20, 16, 12, 0.15); background:rgba(0,0,0,0.3); cursor:pointer; transition: all 0.2s;">
-    <div style="font-size:0.6rem; color:var(--color-accent); text-transform:uppercase; letter-spacing:0.1em; margin-bottom:0.3rem;">Top Right</div>
+  <div class="spatial-block" data-freq="392" style="grid-column:2; padding:1rem; cursor:pointer; transition:all 0.2s;">
+    <div style="font-size:0.6rem; color:var(--po-spot); text-transform:uppercase; letter-spacing:0.1em; margin-bottom:0.3rem;">Top Right</div>
     <p style="font-size:0.75rem; margin:0;" data-speak="Our tool uses computer vision to generate rich, descriptive alt-text for images, making visual content accessible through sound.">Our tool uses computer vision to generate rich, descriptive alt-text for images, making visual content accessible through sound.</p>
   </div>
 
-  <div class="spatial-block" data-freq="262" style="grid-column: 1 / -1; padding:1rem; border:1px solid rgba(20, 16, 12, 0.15); background:rgba(0,0,0,0.3); cursor:pointer; transition: all 0.2s;">
-    <div style="font-size:0.6rem; color:var(--color-accent); text-transform:uppercase; letter-spacing:0.1em; margin-bottom:0.3rem;">Center</div>
+  <div class="spatial-block" data-freq="262" style="grid-column:1 / -1; padding:1rem; cursor:pointer; transition:all 0.2s;">
+    <div style="font-size:0.6rem; color:var(--po-spot); text-transform:uppercase; letter-spacing:0.1em; margin-bottom:0.3rem;">Center</div>
     <p style="font-size:0.75rem; margin:0;" data-speak="Spatial audio uses multiple layered voices positioned in three-dimensional space, so content on the left of the screen sounds like it comes from your left ear.">Spatial audio uses multiple layered voices positioned in 3D space, so content on the left of the screen sounds like it comes from your left ear.</p>
   </div>
 
-  <div class="spatial-block" data-freq="440" style="grid-column: 1; padding:1rem; border:1px solid rgba(20, 16, 12, 0.15); background:rgba(0,0,0,0.3); cursor:pointer; transition: all 0.2s;">
-    <div style="font-size:0.6rem; color:var(--color-accent); text-transform:uppercase; letter-spacing:0.1em; margin-bottom:0.3rem;">Bottom Left</div>
+  <div class="spatial-block" data-freq="440" style="grid-column:1; padding:1rem; cursor:pointer; transition:all 0.2s;">
+    <div style="font-size:0.6rem; color:var(--po-spot); text-transform:uppercase; letter-spacing:0.1em; margin-bottom:0.3rem;">Bottom Left</div>
     <p style="font-size:0.75rem; margin:0;" data-speak="Traditional screen readers offer a single monotone voice. We provide diverse voice options and customizable narration styles.">Traditional screen readers offer a single monotone voice. We provide diverse voice options and customizable narration styles.</p>
   </div>
 
-  <div class="spatial-block" data-freq="523" style="grid-column: 2; padding:1rem; border:1px solid rgba(20, 16, 12, 0.15); background:rgba(0,0,0,0.3); cursor:pointer; transition: all 0.2s;">
-    <div style="font-size:0.6rem; color:var(--color-accent); text-transform:uppercase; letter-spacing:0.1em; margin-bottom:0.3rem;">Bottom Right</div>
+  <div class="spatial-block" data-freq="523" style="grid-column:2; padding:1rem; cursor:pointer; transition:all 0.2s;">
+    <div style="font-size:0.6rem; color:var(--po-spot); text-transform:uppercase; letter-spacing:0.1em; margin-bottom:0.3rem;">Bottom Right</div>
     <p style="font-size:0.75rem; margin:0;" data-speak="Screen-to-Soundscape is free and open-source, supported by Constant, The Processing Foundation, and the Stimuleringsfonds.">Screen-to-Soundscape is free and open-source, supported by Constant, The Processing Foundation, and the Stimuleringsfonds.</p>
   </div>
 
 </div>
 
-<p style="text-align:center; font-size:0.6rem; color:var(--color-muted); opacity:0.6; margin-top:1rem;">Best experienced with headphones. Each block has its own tone, positioned in 3D; the voice follows with the block's distance as volume.</p>
+<p style="text-align:center; font-size:0.6rem; margin-top:1rem;">Best experienced with headphones. Each block has its own tone, positioned in 3D; the voice follows with the block's distance as volume.</p>
 
 </div>
 
@@ -105,19 +105,19 @@ Enable spatial audio, then hover over any text block below. You'll hear a tone p
       audioCtx = new (window.AudioContext || window.webkitAudioContext)();
       spatialEnabled = true;
       toggle.textContent = '[ Disable Spatial Audio ]';
-      toggle.style.borderColor = 'var(--color-accent)';
-      toggle.style.color = 'var(--color-accent)';
+      toggle.style.borderColor = 'var(--po-spot)';
+      toggle.style.color = 'var(--po-spot)';
       demo.style.opacity = '1';
       demo.style.pointerEvents = 'auto';
       status.textContent = '> SPATIAL AUDIO ACTIVE. Hover over text blocks to hear them';
-      status.style.color = 'var(--color-accent-cyan)';
+      status.style.color = 'var(--po-ink)';
     } else {
       spatialEnabled = false;
       stopSpatialAudio();
       speechSynthesis.cancel();
       toggle.textContent = '[ Enable Spatial Audio ]';
-      toggle.style.borderColor = 'var(--color-accent-cyan)';
-      toggle.style.color = 'var(--color-accent-cyan)';
+      toggle.style.borderColor = 'var(--po-ink)';
+      toggle.style.color = 'var(--po-ink)';
       demo.style.opacity = '0.5';
       demo.style.pointerEvents = 'none';
       status.textContent = '';
@@ -265,7 +265,7 @@ Enable spatial audio, then hover over any text block below. You'll hear a tone p
       var text = textEl.getAttribute('data-speak');
 
       // Visual feedback
-      block.style.borderColor = 'var(--color-accent)';
+      block.style.borderColor = 'var(--po-spot)';
       block.style.boxShadow = '0 0 15px rgba(192, 51, 15, 0.3)';
       block.style.background = 'rgba(192, 51, 15, 0.05)';
 
@@ -320,11 +320,11 @@ Enable spatial audio, then hover over any text block below. You'll hear a tone p
 
 ---
 
-<div style="margin-top: 2rem; padding: 1.5rem; background: rgba(20, 16, 12, 0.03); border: 1px solid rgba(20, 16, 12, 0.2);">
+<div class="tool-panel">
 
-<h2 style="text-align:center; margin-top:0;">Phase 1B Prototype: Wikipedia Soundscape Generator</h2>
+<h2>Phase 1B Prototype: Wikipedia Soundscape Generator</h2>
 
-<p style="text-align:center; color:var(--color-muted); font-size: 0.8rem;">
+<p class="tool-intro">
 Enter a Wikipedia article to explore it as a 3D soundscape. Walk through sections with arrow keys, hear singing bowl beacons from each element's position, and listen to spatial text-to-speech. Best with headphones.
 </p>
 
@@ -337,8 +337,8 @@ Enter a Wikipedia article to explore it as a 3D soundscape. Walk through section
 </iframe>
 </div>
 
-<p style="text-align:center; font-size:0.6rem; color:var(--color-muted); opacity:0.6; margin-top:0.5rem;">
-<a href="https://www.screentosoundscape.com/scripts/phase1bprototype.html" target="_blank" style="color:var(--color-accent-cyan);">Open full-screen</a> for the best experience.
+<p style="text-align:center; font-size:0.6rem; margin-top:0.5rem;">
+<a href="https://www.screentosoundscape.com/scripts/phase1bprototype.html" target="_blank">Open full-screen</a> for the best experience.
 </p>
 
 </div>

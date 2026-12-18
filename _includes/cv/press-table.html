@@ -1,0 +1,11 @@
+{%- comment -%}
+  /press/ chronology table. include.items: a _data/cv.yml list;
+  include.label: aria-label.
+{%- endcomment -%}
+<table class="press-table" aria-label="{{ include.label }}">
+{%- for e in include.items %}
+{%- assign show_title = true -%}
+{%- if e.work -%}{%- if e.title contains e.work or e.work contains e.title -%}{%- assign show_title = false -%}{%- endif -%}{%- endif %}
+    <tr><td><strong>{{ e.years }}</strong></td><td><strong>{{ e.work | default: e.title }}</strong>{% if e.work and show_title %}, {{ e.title }}{% endif %}{% if e.org != e.title %}, {{ e.org }}{% endif %}{% if e.place %}, {{ e.place }}{% endif %}{% if e.amount %}, {{ e.amount }}{% endif %}</td></tr>
+{%- endfor %}
+</table>
