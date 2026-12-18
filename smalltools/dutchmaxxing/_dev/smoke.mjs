@@ -141,7 +141,7 @@ async function captureExports(browser, page, result, errors) {
         await p2.goto(abs, { waitUntil: 'load' }); await settle(p2);
         const styles = (await snap(p2, 'body')).styles;
         const text = await p2.evaluate(BODY_TEXT);
-        if (process.env.DUMP) fs.writeFileSync(path.join(process.env.DUMP, sha(ex) + '.txt'), ex + '\n' + text);
+        if (process.env.DUMP) fs.writeFileSync(path.join(process.env.DUMP, sha(ex) + '.txt'), ex + '\n' + text + '\n-----\n' + styles);
         caps.push({ kind: 'url', url: c.url.replace(/^.*\/dutchmaxxing\//, ''), ...textSig(text), styles: sha(styles) });
         await ctx.close();
       }
