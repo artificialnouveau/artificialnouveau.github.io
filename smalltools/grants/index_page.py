@@ -3,6 +3,7 @@ filling in the JSON-LD, the overlap note and the inlined taxonomy.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 from datetime import date, timedelta
@@ -128,6 +129,21 @@ def build_overlap_note(grants):
 INDEX_TEMPLATE = "_index.src.html"
 
 
+_ASSET_RE = re.compile(r'((?:src|href)="(/(?:smalltools/grants/(?:js|css)|assets/js)/[\w.-]+\.(?:js|css)))"')
+
+
+def version_assets(html):
+    """Append ?v=<content hash> to the desk's own scripts and stylesheet, so a
+    deploy never pairs fresh HTML with a browser's cached older scripts."""
+    def tag(m):
+        path = HERE.parent.parent / m.group(2).lstrip("/")
+        if not path.exists():
+            return m.group(0)
+        digest = hashlib.sha256(path.read_bytes()).hexdigest()[:10]
+        return f'{m.group(1)}?v={digest}"'
+    return _ASSET_RE.sub(tag, html)
+
+
 def inject_into_main_index(grants, today):
     index_path = HERE / "index.html"
     text = (HERE / INDEX_TEMPLATE).read_text(encoding="utf-8")
@@ -170,4 +186,4 @@ def inject_into_main_index(grants, today):
         flags=re.DOTALL,
     )
 
-    index_path.write_text(text, encoding="utf-8")
+    index_path.write_text(version_assets(text), encoding="utf-8")
