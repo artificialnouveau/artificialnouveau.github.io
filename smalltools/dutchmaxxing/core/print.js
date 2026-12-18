@@ -8,6 +8,7 @@
 //                       core/print-page.js, which adds the floating print button.
 //   opts.css          page-specific CSS string
 //   opts.sheet        name of a shared stylesheet in css/ (e.g. 'print-doc')
+//   opts.head         extra HTML for <head> (e.g. a font stylesheet link)
 //   opts.accent       print button colour (default mondrian blue)
 //   opts.buttonLabel  print button text
 //   opts.button       false = no floating button (page has its own)
@@ -27,10 +28,10 @@ function openPrintDoc(title, bodyHtml, opts) {
   const html = '<!DOCTYPE html><html lang="nl"><head><meta charset="UTF-8"><meta name="color-scheme" content="light">'
     + '<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">'
     + '<title>' + title + '</title>'
-    + (opts.fonts ? '<link href="/assets/fonts/google/space-grotesk_syne_inter-8e9019.css" rel="stylesheet">' : '')
     + '<link rel="stylesheet" href="' + printAssetUrl('css/print.css') + '">'
     + (opts.sheet ? '<link rel="stylesheet" href="' + printAssetUrl('css/' + opts.sheet + '.css') + '">' : '')
     + (opts.css ? '<style>' + opts.css + '</style>' : '')
+    + (opts.head || '')
     + '</head><body data-accent="' + printAttr(opts.accent || '#1356A2') + '"'
     + (opts.buttonLabel ? ' data-button-label="' + printAttr(opts.buttonLabel) + '"' : '')
     + (opts.button === false ? ' data-no-button="1"' : '') + '>'

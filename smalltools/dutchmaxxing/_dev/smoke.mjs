@@ -271,7 +271,16 @@ try {
   await runSimple(browser, out, 'nt2-oefenen.html', examPageInteractions);
   await runSimple(browser, out, 'nt2b1/index.html', examPageInteractions);
   await runSimple(browser, out, 'studieplan.html');
-  await runSimple(browser, out, 'reader.html');
+  await runSimple(browser, out, 'reader.html', async (page, r) => {
+    // Render a fixed article (no network) and save two words, then print.
+    await page.evaluate(() => renderArticle('Testartikel', 'https://nos.nl/artikel/1', ['Gisteren schreef ik een lange brief aan mijn moeder over de reis.', 'Wij hebben veel gegeten en daarna zijn we naar huis gegaan.']));
+    await settle(page);
+    r.interactions.article = pack(await snap(page, '#articleArea'));
+    r.interactions.verbForms = await page.$$eval('#articleArea .verb-form', els => els.map(e => e.textContent));
+    const words = await page.$$('#articleArea .word');
+    for (const i of [1, 2]) { await words[i].click(); await page.waitForTimeout(200); }
+    r.interactions.sidebar = pack(await snap(page, '#sidebar'));
+  });
   for (const f of ['studieplan-print.html', 'spreken-b1-formules.html', 'spreken-b2-formules.html', 'marga-klompe.html']) await runSimple(browser, out, f);
 } finally {
   await browser.close(); srv.close();
