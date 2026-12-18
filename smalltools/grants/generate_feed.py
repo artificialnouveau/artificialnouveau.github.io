@@ -84,11 +84,8 @@ PICKER_REGIONS = [
 # The calendar picker offers exactly the RSS picker's slices (5 Nov 2026):
 # the Africa, Canada, Australia and Latin America calendars, the bare
 # Remote/Worldwide/Switzerland/China-HK-Taiwan calendars and the single-category
-# ones were retired. Until CAL_RETIRE_UNTIL a retired calendar is still served,
-# with no events, so subscribers' copies clear out instead of freezing with old
-# deadlines; from that date the stale-calendar sweep deletes it.
+# ones were retired (served empty until 5 Dec 2026, then deleted).
 CAL_PICKER_REGIONS = PICKER_REGIONS
-CAL_RETIRE_UNTIL = date(2026, 12, 5)
 # "curator" was a category until 19 Nov 2026; it is now an opportunity type
 # (see OPPORTUNITY_TYPES), because curating is a kind of call, not a discipline.
 
@@ -1093,26 +1090,6 @@ def build_calendar(grants, today, region=None, category=None, opp_type=None):
         # UTC time zone rather than a placeholder event subscribers would see.
         lines += EMPTY_CALENDAR_COMPONENT
     lines.append("END:VCALENDAR")
-    return "\r\n".join(ics_fold(line) for line in lines) + "\r\n"
-
-
-def retired_calendar():
-    """A retired calendar: no events, and a name and description that point
-    subscribers to the picker, so their copy empties instead of going stale."""
-    lines = [
-        "BEGIN:VCALENDAR",
-        "VERSION:2.0",
-        "PRODID:-//The Grant Desk//Calendar//EN",
-        "CALSCALE:GREGORIAN",
-        "METHOD:PUBLISH",
-        f"NAME:{ics_escape(TITLE + ' deadlines (retired)')}",
-        f"X-WR-CALNAME:{ics_escape(TITLE + ' deadlines (retired)')}",
-        "X-WR-CALDESC:" + ics_escape(
-            "This calendar has been retired and no longer lists deadlines. Subscribe "
-            f"to a current Grant Desk calendar at {PAGE_URL} instead."),
-        "REFRESH-INTERVAL;VALUE=DURATION:PT12H",
-        "X-PUBLISHED-TTL:PT12H",
-    ] + EMPTY_CALENDAR_COMPONENT + ["END:VCALENDAR"]
     return "\r\n".join(ics_fold(line) for line in lines) + "\r\n"
 
 
@@ -2292,7 +2269,7 @@ def main():
             empty_cals.append(name)
 
     # Only the calendar picker's combinations, the same slices as the RSS
-    # feeds. Everything else is retired (served empty, then swept) below.
+    # feeds. Everything else is swept below.
     for opp_type in [None] + FEED_TYPES:
         for category in [None] + PICKER_CATEGORIES:
             for region in [None] + CAL_PICKER_REGIONS:
@@ -2316,17 +2293,10 @@ def main():
     stale_cals = sorted(
         f.name for f in HERE.glob("calendar*.ics") if f.name not in set(cals_written)
     )
-    if today < CAL_RETIRE_UNTIL:
-        for nm in stale_cals:
-            (HERE / nm).write_text(retired_calendar(), encoding="utf-8")
-        if stale_cals:
-            print(f"Served {len(stale_cals)} retired calendar(s) empty until "
-                  f"{CAL_RETIRE_UNTIL.isoformat()}.")
-    else:
-        for nm in stale_cals:
-            (HERE / nm).unlink()
-        if stale_cals:
-            print(f"Removed {len(stale_cals)} stale calendar file(s) no longer generated.")
+    for nm in stale_cals:
+        (HERE / nm).unlink()
+    if stale_cals:
+        print(f"Removed {len(stale_cals)} stale calendar file(s) no longer generated.")
 
     print(f"Wrote {len(written)} weekly-digest RSS feeds (one Sunday drop per week):")
     for wname, count in written:
