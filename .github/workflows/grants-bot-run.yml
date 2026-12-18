@@ -1,0 +1,133 @@
+name: Grant Desk bot run (reusable)
+
+# Shared body of grants-bot.yml and recheck-grants.yml: run one bot script,
+# push its state file straight to master, and open a draft PR with any
+# candidate edits (grants.json, the page template's watchlist). The callers
+# own the schedule, the permissions and the concurrency group.
+on:
+  workflow_call:
+    inputs:
+      script:
+        description: Bot script under smalltools/grants/.
+        required: true
+        type: string
+      state-file:
+        description: The bot's state file, committed to master on every run.
+        required: true
+        type: string
+      bot-name:
+        description: Git author name and commit message prefix, e.g. "Grants bot".
+        required: true
+        type: string
+      branch-prefix:
+        description: Prefix of the draft PR branch.
+        required: true
+        type: string
+      pr-noun:
+        description: What the PR title counts, e.g. "candidate(s)".
+        required: true
+        type: string
+      pr-body-file:
+        description: Markdown file the script writes the PR body to.
+        required: true
+        type: string
+    # Secrets come from the caller (secrets: inherit): ANTHROPIC_API_KEY, and
+    # GH_PAT when set.
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          # A PAT with `workflow` scope can push branches that contain workflow
+          # files (the default GITHUB_TOKEN can't, even when those files are
+          # not modified). Falls back to GITHUB_TOKEN; the PR step then skips.
+          token: ${{ secrets.GH_PAT || secrets.GITHUB_TOKEN }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: pip install --quiet 'anthropic>=0.40' 'requests>=2.31' 'feedparser>=6.0'
+
+      - name: Detect GH_PAT presence
+        id: pat
+        env:
+          PAT: ${{ secrets.GH_PAT }}
+        run: |
+          if [ -n "$PAT" ]; then
+            echo "set=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "set=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Run ${{ inputs.bot-name }}
+        id: bot
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python3 smalltools/grants/${{ inputs.script }}
+
+      # State must reach master even when no PR is opened (or a PR is closed
+      # unmerged); otherwise rejected items are re-fetched every run and old
+      # candidates resurface as duplicates.
+      - name: Commit state to master
+        env:
+          STATE: smalltools/grants/${{ inputs.state-file }}
+          BOT: ${{ inputs.bot-name }}
+        run: |
+          set -euo pipefail
+          git config user.name "$(echo "$BOT" | tr 'A-Z ' 'a-z-')"
+          git config user.email "$(echo "$BOT" | tr 'A-Z ' 'a-z-')@users.noreply.github.com"
+          git add "$STATE"
+          if git diff --cached --quiet; then
+            echo "State unchanged."
+          else
+            git commit -m "$BOT: update state ($(date -u +%Y-%m-%d))"
+            # --autostash: grants.json or the page template may carry
+            # uncommitted candidate edits at this point.
+            git pull --rebase --autostash origin master
+            # --autostash exits 0 even when re-applying the stash conflicts,
+            # leaving markers behind; stop before they can be committed.
+            if git diff --name-only --diff-filter=U | grep -q .; then
+              echo "::error::Autostash conflict after pulling master."; exit 1
+            fi
+            python3 -c 'import json; json.load(open("smalltools/grants/grants.json"))'
+            git push origin HEAD:master
+          fi
+
+      - name: Open draft PR
+        if: ${{ steps.bot.outputs.has_candidates == 'true' && steps.pat.outputs.set == 'true' }}
+        env:
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+          BOT: ${{ inputs.bot-name }}
+          PREFIX: ${{ inputs.branch-prefix }}
+          NOUN: ${{ inputs.pr-noun }}
+          COUNT: ${{ steps.bot.outputs.count }}
+          BODY: ${{ inputs.pr-body-file }}
+        run: |
+          set -euo pipefail
+          DATE=$(date -u +%Y-%m-%d)
+          # Run id suffix avoids branch collisions on same-day reruns.
+          BRANCH="${PREFIX}/${DATE}-${GITHUB_RUN_ID}"
+          TITLE="${BOT}: ${COUNT} ${NOUN} (${DATE})"
+          git checkout -b "$BRANCH"
+          # Only the bot's own source edits: generated files are gitignored
+          # and built by the deploy after the merge.
+          git add -A
+          git commit -m "$TITLE"
+          git push -u origin "$BRANCH"
+          gh pr create --draft --title "$TITLE" --body-file "$BODY"
+
+      - name: No candidates
+        if: steps.bot.outputs.has_candidates != 'true'
+        run: echo "No candidates this run; skipping PR."
+
+      - name: PAT missing (candidates found but cannot open PR)
+        if: ${{ steps.bot.outputs.has_candidates == 'true' && steps.pat.outputs.set == 'false' }}
+        run: |
+          echo "::warning::Found candidates but GH_PAT secret is not set."
+          echo "The candidates are listed above (search for 'PR BODY' in this log)."
+          echo "Add a Personal Access Token with 'workflow' scope as repo secret 'GH_PAT' to enable the draft PR step."

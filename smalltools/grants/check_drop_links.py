@@ -6,7 +6,7 @@ Report only: nothing is edited or removed. Run on Saturdays by
 (or the grant taken out) before the drop goes out.
 
 Which grants: the ones the next drop will carry, worked out the same way
-generate_feed.py does (added-era, not opted out of feeds, not yet sent in the
+feeds.py does (added-era, not opted out of feeds, not yet sent in the
 main feed according to feed-drop-ledger.json, due by that drop, and still open
 after its Sunday).
 
@@ -36,7 +36,7 @@ HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE))
 
 import check_rolling as cr  # noqa: E402
-import generate_feed as gf  # noqa: E402
+import feeds as gf  # noqa: E402
 
 # Drop grants are calls, not job ads: leave out check_rolling's job-listing
 # phrases ("role is filled", "closed vacancy", "job board ... no longer

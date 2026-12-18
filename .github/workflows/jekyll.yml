@@ -45,6 +45,12 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          # Full history, so sitemap lastmod dates come from each page's last
+          # commit. blob:none keeps it cheap: only trees and commits for the
+          # history, file contents for the checked-out tree.
+          fetch-depth: 0
+          filter: blob:none
       - name: Setup Ruby
         uses: ruby/setup-ruby@v1
         with:
@@ -54,12 +60,19 @@ jobs:
       - name: Setup Pages
         id: pages
         uses: actions/configure-pages@v4
-      - name: Regenerate Grant Desk RSS feed
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build the Grant Desk (feeds, calendars, pages, index.html)
+        # None of this output is committed; it is built here on every deploy.
         # Read-only: this job cannot commit, so it must not release a Sunday
         # drop the committed ledger has not recorded (publish-grants does that).
         run: python3 smalltools/grants/generate_feed.py
         env:
           GRANT_DESK_READONLY: "1"
+      - name: Build sitemap.xml, robots.txt and llms.txt
+        run: python3 scripts/build_site_index.py
       - name: Build with Jekyll
         # Outputs to the './_site' directory by default
         run: bundle exec jekyll build --baseurl "${{ steps.pages.outputs.base_path }}"

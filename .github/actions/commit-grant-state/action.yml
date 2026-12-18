@@ -1,0 +1,52 @@
+name: Commit Grant Desk state
+description: >
+  Commit the given source-state files (grants.json, feed-drop-ledger.json,
+  published.json) to master if they changed, retrying around rejected pushes.
+  On a rejected push it resets to origin/master and runs `redo` again, so the
+  state is always recomputed on top of the latest master instead of merged.
+inputs:
+  paths:
+    description: Space-separated files to commit.
+    required: true
+  message:
+    description: Commit message.
+    required: true
+  redo:
+    description: Shell commands that recompute the state after a reset to origin/master.
+    required: true
+  nothing-message:
+    description: Printed when there is nothing to commit.
+    default: Nothing to commit.
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        STATE: ${{ inputs.paths }}
+        MSG: ${{ inputs.message }}
+        REDO: ${{ inputs.redo }}
+        NOTHING: ${{ inputs.nothing-message }}
+      run: |
+        set -euo pipefail
+        if git diff --quiet -- $STATE; then
+          echo "$NOTHING"
+          exit 0
+        fi
+        git config user.name "github-actions[bot]"
+        git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+        git add $STATE
+        git commit -m "$MSG"
+        for i in 1 2 3; do
+          if git push; then exit 0; fi
+          git fetch origin master
+          git reset --hard origin/master
+          bash -euo pipefail -c "$REDO"
+          if git diff --quiet -- $STATE; then
+            echo "Nothing left to commit on top of origin. Exiting clean."
+            exit 0
+          fi
+          git add $STATE
+          git commit -m "$MSG"
+        done
+        echo "::error::Push failed after 3 attempts."
+        exit 1

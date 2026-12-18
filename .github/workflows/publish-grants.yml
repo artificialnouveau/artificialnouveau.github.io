@@ -10,12 +10,6 @@ on:
 permissions:
   contents: write
 
-# Every regenerate here records drops, so all of them run strict: fail (before
-# writing anything) if index.html and generate_feed.py disagree on type or
-# region rules, instead of recording a drop built from drifted rules.
-env:
-  GRANT_DESK_STRICT: "1"
-
 # All grant workflows write to master; serialise them so they never race.
 concurrency:
   group: grants-master-writer
@@ -31,46 +25,20 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
+          python-version: '3.12'
 
-      - name: Regenerate feeds, calendars and pages
+      # Generated feeds, calendars and pages are built by the deploy
+      # (jekyll.yml, which runs after this workflow) and never committed. This
+      # run records the drops that came due and commits only that state: the
+      # drop ledger and the list of published typed feeds and calendars.
+      - name: Record due drops
         run: python3 smalltools/grants/generate_feed.py
 
-      - name: Commit changes (if any)
-        run: |
-          # Every regen rewrites run timestamps (RSS lastBuildDate, ICS
-          # DTSTAMP), so a plain status check always sees changes. Ignore
-          # those lines; only commit when something real changed (or a new
-          # untracked file appeared).
-          if git diff -I'<lastBuildDate>' -I'^DTSTAMP:' -I'<lastmod>' --quiet \
-             && [[ -z "$(git ls-files --others --exclude-standard)" ]]; then
-            echo "No grants came due today. Exiting clean."
-            exit 0
-          fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          MSG="Auto-publish: release grants whose addedDate came due"
-          git add smalltools/grants/ sitemap.xml robots.txt llms.txt
-          git commit -m "$MSG"
-          # Retry around pushes racing a human push. Regenerated files conflict on
-          # rebase, so reset to origin and regenerate instead of merging.
-          for i in 1 2 3; do
-            git push && exit 0
-            git fetch origin master
-            git reset --hard origin/master
-            # Also drop files the rejected attempt created: a leftover new feed
-            # or calendar would otherwise look "already published" and be kept.
-            git clean -fdq -- smalltools/grants
+      - name: Commit recorded state (if any)
+        uses: ./.github/actions/commit-grant-state
+        with:
+          paths: smalltools/grants/feed-drop-ledger.json smalltools/grants/published.json
+          message: "Auto-publish: record the drops that came due"
+          nothing-message: "No drop came due today. Exiting clean."
+          redo: |
             python3 smalltools/grants/generate_feed.py
-            # Regeneration always rewrites timestamps, so check for a real
-            # change again before committing on top of origin.
-            if git diff -I'<lastBuildDate>' -I'^DTSTAMP:' -I'<lastmod>' --quiet \
-               && [[ -z "$(git ls-files --others --exclude-standard)" ]]; then
-              echo "Nothing left to commit on top of origin. Exiting clean."
-              exit 0
-            fi
-            git add smalltools/grants/ sitemap.xml robots.txt llms.txt
-            git commit -m "$MSG" || exit 0
-          done
-          echo "::error::Push failed after 3 attempts."
-          exit 1

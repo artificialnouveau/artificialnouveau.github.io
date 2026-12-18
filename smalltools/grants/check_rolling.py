@@ -26,12 +26,11 @@ Run locally:
     python3 smalltools/grants/check_rolling.py --apply        # remove DEAD, asks first
     python3 smalltools/grants/check_rolling.py --apply --auto # no prompt (CI)
 
-After --apply, run generate_feed.py and commit, exactly as for prune_grants.py.
+After --apply, commit grants.json, exactly as for prune_grants.py.
 """
 from __future__ import annotations
 
 import json
-import os
 import re
 import ssl
 import sys
@@ -40,6 +39,9 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # smalltools/, for _desk_common
+from _desk_common import set_output  # noqa: E402
 
 HERE = Path(__file__).parent
 GRANTS_FILE = HERE / "grants.json"
@@ -243,14 +245,6 @@ def render_report(rows: list[dict]) -> str:
     return "\n".join(out)
 
 
-def set_output(name: str, value: str) -> None:
-    out_path = os.environ.get("GITHUB_OUTPUT")
-    if not out_path:
-        return
-    with open(out_path, "a") as f:
-        f.write(f"{name}={value}\n")
-
-
 def main() -> int:
     argv = sys.argv[1:]
     apply_changes = "--apply" in argv
@@ -323,7 +317,7 @@ def main() -> int:
 
     remaining = json.loads(src).get("grants", [])
     print(f"\nWrote grants.json with {len(remaining)} grants ({removed} removed).")
-    print("Now run: python3 smalltools/grants/generate_feed.py")
+    print("Now commit grants.json; the deploy rebuilds the feeds and pages.")
     return 0
 
 

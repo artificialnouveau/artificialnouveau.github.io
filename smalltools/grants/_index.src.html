@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#F4ECDC">
+<title>The Grant Desk</title>
+<meta name="description" content="A curated database of paid grants, fellowships and residencies for artists, researchers and technologists working in AI, digital and mixed-media arts, film, research, journalism and cross-disciplinary practice. Filter by region and deadline. RSS and calendar feeds.">
+<link rel="canonical" href="https://www.artificialnouveau.com/smalltools/grants/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI, Arts & Tech Grants, Fellowships and Residencies | The Grant Desk">
+<meta property="og:description" content="A curated database of paid grants, fellowships and residencies for artists, researchers and technologists in AI, arts, film, journalism and research. Filter by region and deadline. RSS and calendar feeds.">
+<meta property="og:url" content="https://www.artificialnouveau.com/smalltools/grants/">
+<meta property="og:image" content="https://www.artificialnouveau.com/smalltools/grants/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Grant Desk: paid grants, fellowships and residencies in AI, tech, research, film, journalism and digital and mixed-media arts">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI, Arts & Tech Grants, Fellowships and Residencies | The Grant Desk">
+<meta name="twitter:description" content="Paid grants, fellowships and residencies in AI, tech, research, film, journalism and digital and mixed-media arts. Filter by region. RSS and calendar feeds.">
+<meta name="twitter:image" content="https://www.artificialnouveau.com/smalltools/grants/og-image.png">
+<link rel="alternate" type="application/rss+xml" title="The Grant Desk RSS (weekly digest)" href="feed-weekly.xml">
+<link rel="alternate" type="application/rss+xml" title="The Grant Desk RSS (daily, everything)" href="feed-daily.xml">
+<link href="/assets/fonts/google/space-grotesk_inter_dm-mono-25d2ec.css" rel="stylesheet">
+<link rel="stylesheet" href="/smalltools/grants/css/desk.css">
+<!-- Young Serif site-wide (self-hosted, SIL OFL 1.1) -->
+<style id="young-serif-override">
+@font-face {
+  font-family: 'Young Serif';
+  src: url('/assets/fonts/YoungSerif-Regular.woff2') format('woff2'),
+       url('/assets/fonts/YoungSerif-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+html, body, h1, h2, h3, h4, h5, h6, p, a, li, span, div, section, article, header, footer, main, aside, nav, button, input, textarea, select, label, blockquote, figcaption, summary, details, dl, dt, dd, table, th, td {
+  font-family: 'Young Serif', Georgia, 'Times New Roman', serif !important;
+}
+code, pre, kbd, samp, tt, var,
+.mono, [class*="mono"], [class*="-mono"],
+code *, pre *, kbd *, samp * {
+  font-family: 'DM Mono', 'JetBrains Mono', 'Courier New', Courier, monospace !important;
+}
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#sections">Skip to main content</a>
+<div class="top-strip">
+  <div>the grant desk</div>
+  <div class="strip-meta">
+    <span id="today-date">Today: --</span>
+    <div class="pop-host">
+      <button class="strip-rss strip-pill" type="button" data-pop="pop-rss" aria-haspopup="true" aria-expanded="false">
+        <span class="dot"></span> RSS
+      </button>
+      <div class="strip-pop" id="pop-rss" hidden>
+        <div class="sub-note rss-note" role="region" aria-label="Subscribe via RSS">
+          <span class="pin" aria-hidden="true"></span>
+          <h4>Subscribe by RSS</h4>
+          <p class="blurb">A ping in your reader whenever a new call lands on the desk. Pick a slice if you want a focused feed.</p>
+<p class="coverage-note"><strong>Filtered feeds do not carry everything.</strong> The picker offers fewer options than the desk tracks, so some calls fall outside every option on an axis. Keep All grants ticked for the unfiltered feed, the only one that carries every call.</p>
+          <div class="feed-options">
+            <fieldset class="cat-checks" id="feed-categories">
+              <legend>Categories</legend>
+              <div class="check-list">
+                <label><input type="checkbox" value="" checked data-all="1"> All grants</label>
+                <label><input type="checkbox" value="ai-tech-research"> AI, Tech &amp; Research</label>
+                <label><input type="checkbox" value="cross"> Cross-disciplinary &amp; Social Impact</label>
+                <label><input type="checkbox" value="media-arts"> Media Arts, Film &amp; Sound</label>
+                <label><input type="checkbox" value="writers"> Journalism &amp; Writers</label>
+              </div>
+            </fieldset>
+            <fieldset class="cat-checks" id="feed-regions">
+              <legend>Regions <span class="legend-note">(only regions averaging 2+ new calls a week)</span></legend>
+              <div class="check-list check-list--grid">
+                <label><input type="checkbox" value="asia"> Asia</label>
+                <label><input type="checkbox" value="eu"> Europe</label>
+                <label><input type="checkbox" value="nl"> Netherlands</label>
+                <label><input type="checkbox" value="remote-worldwide"> Remote &amp; Worldwide</label>
+                <label><input type="checkbox" value="uk"> UK</label>
+                <label><input type="checkbox" value="us"> US</label>
+              </div>
+            </fieldset>
+            <fieldset class="cat-checks" id="feed-types">
+              <legend>Types</legend>
+              <div class="check-list check-list--grid">
+                <label><input type="checkbox" value="" checked data-all="1"> All types</label>
+                <label><input type="checkbox" value="fellowships"> Fellowships</label>
+                <label><input type="checkbox" value="grants"> Grants</label>
+                <label><input type="checkbox" value="residencies"> Residencies</label>
+              </div>
+            </fieldset>
+          </div>
+          <div class="feed-url-list" id="feed-url-list">
+            <a class="feed-url" id="feed-url-text" href="feed-weekly.xml">feed-weekly.xml</a>
+          </div>
+          <p class="feed-note" id="feed-note" hidden></p>
+<!-- BEGIN_OVERLAP_NOTE --><!-- END_OVERLAP_NOTE -->
+          <p class="feed-note" id="feed-next-drop">Next drop: Sunday.</p>
+          <div class="row">
+            <button type="button" id="copy-feed">Copy URL</button>
+            <a class="btn" id="feed-open-btn" href="feed-weekly.xml" target="_blank" rel="noopener">Open feed</a>
+            <a class="btn" id="feed-opml-btn" href="#" download="grant-desk-feeds.opml" hidden>Download OPML</a>
+          </div>
+          <p class="feed-note" id="feed-daily-note"><strong>Prefer daily?</strong> One feed carries everything, unfiltered: each grant goes out the day it is added to the desk. The same calls still arrive in Sunday's weekly drops, so pick one or the other.</p>
+          <a class="feed-url" id="feed-daily-url" href="feed-daily.xml" style="margin-top:6px">https://www.artificialnouveau.com/smalltools/grants/feed-daily.xml</a>
+          <details>
+            <summary>How to subscribe (RSS reader or email)</summary>
+            <ol>
+              <li>Keep All grants ticked for everything, or narrow the feed with the checkboxes. Every feed in the picker releases weekly: each Sunday brings one entry per grant added that week (Sunday to Saturday). Calls that close before their drop goes out are not sent, so check the site for last-minute deadlines.</li>
+              <li>Ticking several boxes gives one feed URL each; Copy URL grabs them all, and Download OPML gives one file most readers (Feedly, Inoreader, NetNewsWire, Thunderbird) can import to subscribe to all of them at once. Put them in one folder in your reader to read them as a single stream. A grant that fits two of your feeds appears in both, though readers with a duplicate filter (Inoreader has one built in) collapse it to a single entry.</li>
+              <li>Paste the URL into an RSS reader (Feedly, NetNewsWire, Inoreader, Reeder, Thunderbird), or into a free RSS-to-email service such as <a href="https://kill-the-newsletter.com/" target="_blank" rel="noopener">Kill the Newsletter</a>, <a href="https://blogtrottr.com/" target="_blank" rel="noopener">Blogtrottr</a> or <a href="https://feedrabbit.com/" target="_blank" rel="noopener">Feedrabbit</a> for roughly one email a week.</li>
+            </ol>
+          </details>
+        </div>
+      </div>
+    </div>
+    <div class="pop-host">
+      <button class="strip-rss strip-cal strip-pill" type="button" data-pop="pop-cal" aria-haspopup="true" aria-expanded="false">
+        <span class="dot"></span> Calendar
+      </button>
+      <div class="strip-pop" id="pop-cal" hidden>
+        <div class="sub-note cal-note" role="region" aria-label="Subscribe to calendar">
+          <span class="pin" aria-hidden="true"></span>
+          <h4>Add deadlines to your calendar</h4>
+          <p class="blurb">A live calendar of upcoming deadlines. Stays in sync as new calls land or details change.</p>
+          <p class="coverage-note"><strong>Rolling and undated calls never appear here</strong>, because a calendar entry needs a date. Deadlines with a stated time show at that time in your own time zone; the rest are all-day entries. Closed deadlines drop off after 14 days. Subscribing to several calendars can show the same call once per calendar.</p>
+          <div class="feed-options">
+            <fieldset class="cat-checks" id="cal-categories">
+              <legend>Categories</legend>
+              <div class="check-list">
+                <label><input type="checkbox" value="" checked data-all="1"> All categories</label>
+                <label><input type="checkbox" value="ai-tech-research"> AI, Tech &amp; Research</label>
+                <label><input type="checkbox" value="cross"> Cross-disciplinary &amp; Social Impact</label>
+                <label><input type="checkbox" value="media-arts"> Media Arts, Film &amp; Sound</label>
+                <label><input type="checkbox" value="writers"> Journalism &amp; Writers</label>
+              </div>
+            </fieldset>
+            <label>
+              <span>Region</span>
+              <select id="cal-region">
+                <option value="">All regions</option>
+                <option value="asia">Asia</option>
+                <option value="eu">Europe</option>
+                <option value="nl">Netherlands</option>
+                <option value="remote-worldwide">Remote &amp; Worldwide</option>
+                <option value="uk">UK</option>
+                <option value="us">US</option>
+              </select>
+            </label>
+            <fieldset class="cat-checks" id="cal-types">
+              <legend>Types</legend>
+              <div class="check-list check-list--grid">
+                <label><input type="checkbox" value="" checked data-all="1"> All types</label>
+                <label><input type="checkbox" value="fellowships"> Fellowships</label>
+                <label><input type="checkbox" value="grants"> Grants</label>
+                <label><input type="checkbox" value="residencies"> Residencies</label>
+              </div>
+            </fieldset>
+          </div>
+          <p class="feed-note" id="cal-note" hidden></p>
+          <div class="feed-url-list" id="cal-url-list">
+            <a class="feed-url" id="cal-url-text" href="calendar.ics">calendar.ics</a>
+          </div>
+          <div class="row">
+            <button type="button" id="copy-cal">Copy URL</button>
+            <a class="btn" id="cal-open-btn" href="calendar.ics" target="_blank" rel="noopener">Download once</a>
+          </div>
+          <details>
+            <summary>How to subscribe</summary>
+            <ol>
+              <li>Optionally tick Categories or Types and/or pick a Region to narrow the calendar. Ticking several categories or types gives one .ics URL per combination; subscribe to each separately.</li>
+              <li>Copy the calendar URL.</li>
+              <li><strong>Google Calendar:</strong> "Other calendars" &rarr; "+" &rarr; "From URL", paste, Add.</li>
+              <li><strong>Apple Calendar:</strong> "File" &rarr; "New Calendar Subscription", paste, OK.</li>
+              <li><strong>Outlook:</strong> "Add calendar" &rarr; "Subscribe from web", paste.</li>
+              <li>New grants and changes flow in automatically. How often depends on your app: Apple and Outlook check every few hours, Google Calendar can take a day or more.</li>
+            </ol>
+          </details>
+        </div>
+      </div>
+    </div>
+    <div class="pop-host">
+      <button class="strip-rss strip-share strip-pill" type="button" data-pop="pop-share" aria-haspopup="true" aria-expanded="false">
+        <span class="dot"></span> Share
+      </button>
+      <div class="strip-pop" id="pop-share" hidden>
+        <div class="sub-note share-note" role="region" aria-label="Share The Grant Desk">
+          <span class="pin" aria-hidden="true"></span>
+          <h4>Share the desk</h4>
+          <p class="blurb">Pass it along. Short link or QR, whichever fits.</p>
+          <a class="feed-url" id="share-url-text" href="https://tinyurl.com/artnougrants" target="_blank" rel="noopener">https://tinyurl.com/artnougrants</a>
+          <div class="row">
+            <button type="button" id="copy-share">Copy link</button>
+            <button type="button" id="native-share" hidden>Share...</button>
+          </div>
+          <div class="qr-tile">
+            <img src="share-qr.svg" alt="QR code for https://tinyurl.com/artnougrants" width="160" height="160">
+            <span class="qr-label">Scan to open</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <a class="strip-rss strip-suggest" href="https://tally.so/r/BzLb4K" target="_blank" rel="noopener">
+      <span class="dot"></span> Suggest a grant
+    </a>
+    <a class="strip-rss strip-coffee" href="https://buymeacoffee.com/artnou" target="_blank" rel="noopener">
+      <span class="dot"></span> Buy me a coffee
+    </a>
+    <a class="strip-rss strip-home" href="/">&larr; Back to Homepage</a>
+  </div>
+</div>
+
+<header class="page-header">
+  <h1>
+    <span class="h1-brand">The <span class="underline">Grant</span> Desk</span>
+  </h1>
+  <p class="lede"><strong id="active-count" role="status" aria-live="polite" aria-atomic="true">--</strong> active grants on the desk right now. <strong>The Grant Desk is a free tool. No account, paywall or subscription required.</strong> The site consists of a hand-picked selection of <strong>paid</strong> open calls, fellowships and residencies for artists, journalists, writers, researchers and technologists working in the realm of digital media, AI, and technology and society, with a few notable unpaid open calls and festival submissions included as clearly flagged exceptions.</p>
+  <p class="lede subtle">Subscribe via RSS or add deadlines to your calendar so you do not miss a thing.</p>
+</header>
+
+<!-- BEGIN_JSONLD --><!-- END_JSONLD -->
+
+
+<section class="filters" id="filters" aria-label="Filter grants">
+  <div class="filters-inner">
+  <div class="facet-bar-label">Search</div>
+  <div class="filters-head">
+    <div class="search-wrap">
+      <input type="search" id="filter-search" placeholder="Search title, org, location, description..." aria-label="Search grants">
+      <button type="button" id="filter-search-clear" aria-label="Clear search" hidden>&times;</button>
+    </div>
+  </div>
+  <div class="facet-bar-label">Filters (Auto-classified from the call text; always verify on the official page)</div>
+  <div class="facet-bar" id="facet-bar">
+    <div class="facet" data-facet-label="Category">
+      <button type="button" class="facet-btn" aria-expanded="false" aria-haspopup="true">Category</button>
+      <div class="facet-panel" hidden>
+        <div class="filter-group" data-filter="category" id="filter-category">
+          <button class="chip is-active" type="button" data-value="">All</button>
+        </div>
+      </div>
+    </div>
+    <div class="facet" data-facet-label="Type">
+      <button type="button" class="facet-btn" aria-expanded="false" aria-haspopup="true">Type</button>
+      <div class="facet-panel" hidden>
+        <div class="filter-group" data-filter="type" id="filter-type">
+          <button class="chip is-active" type="button" data-value="">All</button>
+        </div>
+      </div>
+    </div>
+    <div class="facet" data-facet-label="Region">
+      <button type="button" class="facet-btn" aria-expanded="false" aria-haspopup="true">Region</button>
+      <div class="facet-panel" hidden>
+        <div class="filter-group" data-filter="region" id="filter-region">
+          <button class="chip is-active" type="button" data-value="">All</button>
+        </div>
+      </div>
+    </div>
+    <div class="facet" data-facet-label="Who can apply">
+      <button type="button" class="facet-btn" aria-expanded="false" aria-haspopup="true">Who can apply</button>
+      <div class="facet-panel" hidden>
+        <div class="filter-group" data-filter="applicant" id="filter-applicant">
+          <button class="chip is-active" type="button" data-value="">All</button>
+          <button class="chip" type="button" data-value="individuals" title="Individual artists, plus collectives, duos and unincorporated groups applying under their own names">Individuals or collectives</button>
+          <button class="chip" type="button" data-value="organizations" title="Registered legal entities only: incorporated non-profits, companies, charities, foundations, institutions">Organizations (legal entities)</button>
+        </div>
+      </div>
+    </div>
+    <div class="facet" data-facet-label="Amount">
+      <button type="button" class="facet-btn" aria-expanded="false" aria-haspopup="true">Amount</button>
+      <div class="facet-panel" hidden>
+        <span class="filter-note">*This is based on local currency</span>
+        <div class="filter-group" data-filter="amount" id="filter-amount">
+          <button class="chip is-active" type="button" data-value="">All</button>
+          <button class="chip" type="button" data-value="under-5k">Under $5K</button>
+          <button class="chip" type="button" data-value="5k-25k">$5K to $25K</button>
+          <button class="chip" type="button" data-value="25k-100k">$25K to $100K</button>
+          <button class="chip" type="button" data-value="100k-1m">$100K to $1M</button>
+          <button class="chip" type="button" data-value="1m-plus">$1M+</button>
+          <button class="chip" type="button" data-value="in-kind">Funded / in-kind</button>
+        </div>
+      </div>
+    </div>
+    <div class="facet" data-facet-label="Entry fee">
+      <button type="button" class="facet-btn" aria-expanded="false" aria-haspopup="true">Entry fee</button>
+      <div class="facet-panel" hidden>
+        <div class="filter-group" data-filter="fee" id="filter-fee">
+          <button class="chip is-active" type="button" data-value="">All</button>
+          <button class="chip" type="button" data-value="false" title="The call states there is no application or entry fee">No entry fee</button>
+          <button class="chip" type="button" data-value="true" title="An application, entry or submission fee applies">Fee required</button>
+          <button class="chip" type="button" data-value="unknown" title="The call does not say either way">Unknown</button>
+        </div>
+      </div>
+    </div>
+    <div class="facet" data-facet-label="Eligibility">
+      <button type="button" class="facet-btn" aria-expanded="false" aria-haspopup="true">Eligibility</button>
+      <div class="facet-panel" hidden>
+        <div class="filter-group" data-filter="eligibility" id="filter-eligibility">
+          <button class="chip is-active" type="button" data-value="">All</button>
+          <button class="chip" type="button" data-value="open" title="Anyone worldwide may apply">Open internationally</button>
+          <button class="chip" type="button" data-value="residents" title="Restricted by where you live: a country, region or city">Residence-restricted</button>
+          <button class="chip" type="button" data-value="nationals" title="Restricted by citizenship or nationality">Nationality-restricted</button>
+          <button class="chip" type="button" data-value="unknown" title="The call text does not state it clearly">Unknown</button>
+        </div>
+      </div>
+    </div>
+    <div class="facet" data-facet-label="Attendance">
+      <button type="button" class="facet-btn" aria-expanded="false" aria-haspopup="true">Attendance</button>
+      <div class="facet-panel" hidden>
+        <div class="filter-group" data-filter="attendance" id="filter-attendance">
+          <button class="chip is-active" type="button" data-value="">All</button>
+          <button class="chip" type="button" data-value="remote" title="Can be done from where you live">Remote-friendly</button>
+          <button class="chip" type="button" data-value="hybrid" title="A mix of online and in-person moments">Hybrid</button>
+          <button class="chip" type="button" data-value="onsite" title="Requires being on site, e.g. an in-person residency">On-site</button>
+          <button class="chip" type="button" data-value="unknown" title="The call text does not state it clearly">Unknown</button>
+        </div>
+      </div>
+    </div>
+    <div class="facet" data-facet-label="Career stage">
+      <button type="button" class="facet-btn" aria-expanded="false" aria-haspopup="true">Career stage</button>
+      <div class="facet-panel" hidden>
+        <div class="filter-group" data-filter="career" id="filter-career">
+          <button class="chip is-active" type="button" data-value="">All</button>
+          <button class="chip" type="button" data-value="any" title="The call states all career stages are welcome">Open to all stages</button>
+          <button class="chip" type="button" data-value="emerging" title="Aimed at emerging or early-career applicants">Emerging-focused</button>
+          <button class="chip" type="button" data-value="established" title="Aimed at mid-career or established applicants">Established-focused</button>
+          <button class="chip" type="button" data-value="age-capped" title="Has a maximum age for applicants">Has age cap</button>
+          <button class="chip" type="button" data-value="unknown" title="The call text does not state it clearly">Unknown</button>
+        </div>
+      </div>
+    </div>
+    <div class="facet" data-facet-label="Duration">
+      <button type="button" class="facet-btn" aria-expanded="false" aria-haspopup="true">Duration</button>
+      <div class="facet-panel" hidden>
+        <div class="filter-group" data-filter="duration" id="filter-duration">
+          <button class="chip is-active" type="button" data-value="">All</button>
+          <button class="chip" type="button" data-value="short">Under 1 month</button>
+          <button class="chip" type="button" data-value="medium">1 to 3 months</button>
+          <button class="chip" type="button" data-value="long">3 to 12 months</button>
+          <button class="chip" type="button" data-value="multiyear">A year or more</button>
+          <button class="chip" type="button" data-value="unknown" title="Project-based, varies, or not stated">Unknown / project-based</button>
+        </div>
+      </div>
+    </div>
+    <div class="facet" data-facet-label="Added">
+      <button type="button" class="facet-btn" aria-expanded="false" aria-haspopup="true">Added</button>
+      <div class="facet-panel" hidden>
+        <div class="filter-group" data-filter="added" id="filter-added">
+          <button class="chip is-active" type="button" data-value="">All time</button>
+          <button class="chip" type="button" data-value="48h">Last 48h</button>
+          <button class="chip" type="button" data-value="7d">This week</button>
+          <button class="chip" type="button" data-value="30d">This month</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="active-filters" id="active-filters" hidden></div>
+  </div>
+</section>
+
+<section class="shortlist-bar" id="shortlist-bar" aria-label="My shortlist">
+  <span class="sl-label">My shortlist:</span>
+  <button type="button" id="sl-toggle" aria-pressed="false">Show only my picks (<span id="sl-count">0</span>)*</button>
+  <button type="button" id="sl-share" disabled>Share picks</button>
+  <button type="button" id="sl-ics" disabled>Download .ics</button>
+  <button type="button" id="sl-clear" disabled>Clear</button>
+  <small class="sl-note">* counts currently listed grants only. Picks that get filed away drop out of the count, shares, .ics and exports, but still show up in the Filed Away drawer when viewing your picks.</small>
+</section>
+
+<section class="shortlist-bar export-bar" aria-label="Export for LLM">
+  <span class="sl-label">Export:</span>
+  <button type="button" id="sl-export" aria-expanded="false" aria-controls="export-panel">Export for LLM</button>
+</section>
+
+<section class="export-panel" id="export-panel" hidden aria-label="Export grants">
+  <div class="ex-row">
+    <span class="ex-label">Export</span>
+    <div class="ex-group" id="ex-scope" role="group" aria-label="What to export">
+      <button type="button" class="is-active" data-value="visible">Filtered view (<span id="ex-count-visible">0</span>)</button>
+      <button type="button" data-value="picks">My shortlist (<span id="ex-count-picks">0</span>)*</button>
+    </div>
+  </div>
+  <div class="ex-row">
+    <span class="ex-label">Format</span>
+    <div class="ex-group" id="ex-format" role="group" aria-label="Export format">
+      <button type="button" class="is-active" data-value="md">Markdown</button>
+      <button type="button" data-value="json">JSON</button>
+      <button type="button" data-value="csv">CSV</button>
+    </div>
+  </div>
+  <div class="ex-row">
+    <span class="ex-label">Detail</span>
+    <div class="ex-group" id="ex-detail" role="group" aria-label="Level of detail">
+      <button type="button" class="is-active" data-value="full">Full descriptions</button>
+      <button type="button" data-value="short">Summary only</button>
+    </div>
+  </div>
+  <div class="ex-row ex-actions">
+    <button type="button" id="ex-copy">Copy to clipboard</button>
+    <button type="button" id="ex-download">Download file</button>
+    <button type="button" id="ex-close">Close</button>
+    <span class="ex-size" id="ex-size"></span>
+  </div>
+  <p class="ex-help"><strong>Markdown</strong> is the best default for pasting into an LLM: one heading per opportunity, labelled fields, and a header noting which filters were applied. Use <strong>JSON</strong> if you want the model to sort, score or re-rank entries programmatically, and <strong>CSV</strong> for a spreadsheet. <strong>Summary only</strong> trims each description to its opening paragraph, which keeps a large export inside a smaller context window. <strong>My shortlist</strong> exports currently listed grants only; picks that have been filed away or removed are excluded. Everything is generated in your browser; nothing is uploaded.</p>
+</section>
+
+<div class="new-banner" id="new-banner">
+  <div class="inner">
+    <span id="new-status">All caught up. Nothing new since your last visit.</span>
+    <button type="button" id="new-toggle" aria-pressed="false">Show only new</button>
+    <button type="button" class="dismiss-btn" id="new-dismiss">Mark as seen</button>
+    <small class="banner-help">A grant stays marked NEW until 6 hours after you first see it, so you can come back later the same day without losing track. <strong>Show only new</strong> filters the page to those grants. <strong>Mark as seen</strong> clears the NEW badges and banner right away. Your history is saved only in this browser on this device, so it will not transfer to other devices or other browsers, and it gets erased if you clear your cookies or site data.</small>
+  </div>
+</div>
+
+<main class="sections" id="sections">
+  <div class="filter-result-count" id="filter-result-count" aria-live="polite"></div>
+  <section class="section" id="section-hot" data-collapsed="true">
+    <div class="section-head">
+      <div class="section-title">
+        <h2>Deadlines Within 30 Days</h2>
+        <span class="meta" id="meta-hot"></span>
+        <button class="section-collapse" type="button" aria-expanded="false" aria-controls="grid-hot" aria-label="Expand Deadlines Within 30 Days">&#9662;</button>
+      </div>
+    </div>
+    <div class="folder-grid" id="grid-hot"></div>
+  </section>
+
+  <section class="section" id="section-new" data-collapsed="true">
+    <div class="section-head">
+      <div class="section-title">
+        <h2>Deadlines 30 to 90 Days Out</h2>
+        <span class="meta" id="meta-new"></span>
+        <button class="section-collapse" type="button" aria-expanded="false" aria-controls="grid-new" aria-label="Expand Deadlines 30 to 90 Days Out">&#9662;</button>
+      </div>
+    </div>
+    <div class="folder-grid" id="grid-new"></div>
+  </section>
+
+  <section class="section" id="section-long" data-collapsed="true">
+    <div class="section-head">
+      <div class="section-title">
+        <h2>Deadlines Beyond 90 Days</h2>
+        <span class="meta" id="meta-long"></span>
+        <button class="section-collapse" type="button" aria-expanded="false" aria-controls="grid-long" aria-label="Expand Deadlines Beyond 90 Days">&#9662;</button>
+      </div>
+    </div>
+    <div class="folder-grid" id="grid-long"></div>
+  </section>
+
+  <section class="section" id="section-rolling" data-collapsed="true">
+    <div class="section-head">
+      <div class="section-title">
+        <h2>Rolling or Continuous Calls</h2>
+        <span class="meta" id="meta-rolling"></span>
+        <button class="section-collapse" type="button" aria-expanded="false" aria-controls="grid-rolling" aria-label="Expand Rolling or Continuous Calls">&#9662;</button>
+      </div>
+      <span class="section-help">No fixed deadline. Apply whenever you are ready.</span>
+    </div>
+    <div class="folder-grid" id="grid-rolling"></div>
+  </section>
+
+  <section class="section" id="section-archive" data-open="false">
+    <div class="section-head">
+      <div class="section-title">
+        <h2>Filed Away (for 1 year)</h2>
+        <span class="meta" id="meta-archive"></span>
+      </div>
+      <button class="archive-toggle" id="archive-toggle" type="button">Open drawer</button>
+    </div>
+    <div class="folder-grid" id="grid-archive"></div>
+  </section>
+
+  <section class="section" id="section-watchlist" data-open="false">
+    <div class="section-head">
+      <div class="section-title">
+        <h2>Watch for next round</h2>
+        <span class="meta" id="meta-watchlist"></span>
+      </div>
+      <button class="watchlist-toggle" id="watchlist-toggle" type="button">Open drawer</button>
+    </div>
+    <p class="watchlist-intro">Funders whose current cycle is closed but whose next call is expected. Not counted in the active grants tally. Entries are auto-removed once their expected window has passed; check the funder page directly for confirmed dates.</p>
+    <ul class="watchlist-list" id="watchlist-list">
+      <li data-watchlist-until="2027-11-30">
+        <a href="https://www.somersethouse.org.uk/somerset-house-studios/residencies-and-opportunities/goethe-institut-x-somerset-house-studios-residency" target="_blank" rel="noopener"><strong>Goethe-Institut x Somerset House Studios Residency (London residency with CTM Festival Berlin for a German or Germany-based female or non-binary artist working across music, art and technology; fee, production budget, producer support and accommodation at Goethe-Institut London; no open call or dates posted)</strong></a>
+        . Last checked 23 November 2026.
+      </li>
+      <li data-watchlist-until="2027-04-30">
+        <a href="https://www.eu-japanfest.org/en/support/apply-mobility-support-program2026/" target="_blank" rel="noopener"><strong>EU-Japan Fest Mobility Support (travel grants of JPY 50,000-150,000 for artists, organisers and researchers building projects between Japan and European Capitals of Culture; second term for travel to March 2027 closed early once the planned number was reached; dates for travel from April 2027 to be announced in February 2027)</strong></a>
+        . Last checked 18 December 2026.
+      </li>
+      <li data-watchlist-until="2027-06-30">
+        <a href="https://prism-research.org/" target="_blank" rel="noopener"><strong>Women Who Do Data / PRISM AI safety residency pilot (four-month paid residency for mid- to senior-career communications, programme, events and operations professionals moving into AI safety; placement in an AI safety organisation, monthly stipend, mentorship; gauging interest, application dates not yet posted)</strong></a>
+        . Last checked 23 November 2026.
+      </li>
+      <li data-watchlist-until="2027-01-31">
+        <a href="https://www.catchlight.io/how-to-apply-global-fellowship" target="_blank" rel="noopener"><strong>CatchLight Global Fellowship 2027 (visual storytellers worldwide; USD 30,000 in the 2025 cycle, no fee; programme is being revamped and the next call opens in 2027, dates not yet posted)</strong></a>
+        . Last checked 18 December 2026.
+      </li>
+      <li data-watchlist-until="2027-03-15">
+        <a href="https://unity.com/unity-humanity" target="_blank" rel="noopener"><strong>Unity for Humanity Grant 2027 (Unity Charitable Fund; USD 600,000 pool in 2026, social-impact games and XR incl. accessibility; page says applications open again in 2027, no dates yet; last round ran 7 January to 20 February)</strong></a>
+        . Last checked 18 December 2026.
+      </li>
+      <li data-watchlist-until="2027-08-31">
+        <a href="https://www.artscouncil.org.uk/dycp" target="_blank" rel="noopener"><strong>Arts Council England: Developing your Creative Practice, round 25 (England-based; earlier rounds GBP 2,000-12,000; round 25 reportedly opens summer 2027, details due by March 2027)</strong></a>
+        . Last checked 9 November 2026.
+      </li>
+      <li data-watchlist-until="2027-01-15">
+        <a href="https://laundromatproject.org/" target="_blank" rel="noopener"><strong>The Laundromat Project: Create Change Fellowship and Residencies 2027 (NYC)</strong></a>
+        . Last checked 18 December 2026.
+      </li>
+      <li data-watchlist-until="2027-12-31">
+        <a href="https://cifar.ca/cifar-global-scholars/" target="_blank" rel="noopener"><strong>CIFAR Azrieli Global Scholars: next call (CAD 100,000 unrestricted research support over two years for early-career researchers, incl. AI and society programs; 2026-2028 cohort announced, next call dates not yet posted)</strong></a>
+        . Last checked 23 November 2026.
+      </li>
+      <li data-watchlist-until="2027-09-30">
+        <a href="https://akimbo.ca/listings/call-for-submissions-2026-emerging-digital-artists-award/" target="_blank" rel="noopener"><strong>Emerging Digital Artists Award (EDAA), Canada: 2027 call (five CAD 5,000 awards for emerging digital media artists; 2026 call closed 15 September, next dates not yet posted)</strong></a>
+        . Last checked 23 November 2026.
+      </li>
+      <li data-watchlist-until="2027-10-31">
+        <a href="https://www.ocadu.ca/news/call-proposals-iarts-residency-program" target="_blank" rel="noopener"><strong>OCAD University iArts Residency, Toronto: next call (CAD 5,000 artist fee plus materials and a paid apartment for six weeks; 2027 residency call closed October 2026)</strong></a>
+        . Last checked 23 November 2026.
+      </li>
+      <li data-watchlist-until="2027-04-30">
+        <a href="https://akimbo.ca/listings/call-for-applications-the-queer-and-trans-research-lab-artist-in-residence-2026-2027/" target="_blank" rel="noopener"><strong>University of Toronto Queer and Trans Research Lab Artist-in-Residence 2027-28 (CAD 20,000 stipend; last call closed 6 April 2026, next dates not yet posted)</strong></a>
+        . Last checked 23 November 2026.
+      </li>
+      <li data-watchlist-until="2027-03-31">
+        <a href="https://www.toronto.ca/explore-enjoy/festivals-events/nuitblanche/call-for-proposals/" target="_blank" rel="noopener"><strong>Nuit Blanche Toronto 2027: Open Call (up to CAD 20,000 per project, Canadian and international artists) and Independent Projects (up to CAD 1,750 stipend, Toronto-based); applications currently closed, last deadline was 9 January 2026</strong></a>
+        . Last checked 29 November 2026.
+      </li>
+      <li data-watchlist-until="2027-12-31">
+        <a href="https://www.digitalmuseums.ca/funding/digital-projects/" target="_blank" rel="noopener"><strong>Digital Museums Canada: 2027 Call for Proposals (Community Stories CAD 25,000, Digital Projects up to CAD 250,000; Canadian museums, heritage, cultural and Indigenous organizations; past calls ran 15 June to 1 December, 2027 dates not yet published)</strong></a>
+        . Last checked 23 November 2026.
+      </li>
+      <li data-watchlist-until="2027-03-31">
+        <a href="https://cosmos-institute.org/grants" target="_blank" rel="noopener"><strong>Cosmos Institute: fast grants for AI prototypes, next round (remote; USD 1,000-10,000 for a 90-day prototype; latest round closed 26 July 2026, express interest for future rounds)</strong></a>
+        . Last checked 23 November 2026.
+      </li>
+      <li data-watchlist-until="2027-01-31">
+        <a href="https://berthafoundation.org/" target="_blank" rel="noopener"><strong>Bertha Challenge 2028 (worldwide, activists x investigative journalists)</strong></a>
+        . Last checked 18 December 2026.
+      </li>
+      <li data-watchlist-until="2026-12-31">
+        <a href="https://disruption.institute/fellows" target="_blank" rel="noopener"><strong>Disruption Network Institute Fellowships, round three (Berlin, largely remote; no third round announced yet)</strong></a>
+        . Last checked 18 December 2026.
+      </li>
+      <li data-watchlist-until="2027-06-30">
+        <a href="https://eaisf.leapness.com/who-we-fund/" target="_blank" rel="noopener"><strong>European AI &amp; Society Fund (Europe; not currently accepting requests for funding, no calls scheduled)</strong></a>
+        . Last checked 23 November 2026.
+      </li>
+      <li data-watchlist-until="2027-08-31">
+        <a href="https://wrocenter.pl/en/" target="_blank" rel="noopener"><strong>WRO Media Art Biennale (Wroclaw, Poland)</strong></a>
+        . Last checked 23 November 2026.
+      </li>
+      <li data-watchlist-until="2027-02-28">
+        <a href="https://forecast-platform.com/" target="_blank" rel="noopener"><strong>Forecast mentorship program (Skills e.V., Radialsystem Berlin; Forecast 12 open call announced for 14 January 2027)</strong></a>
+        . Last checked 18 December 2026.
+      </li>
+      <li data-watchlist-until="2027-10-31">
+        <a href="https://commonwealthfoundation.com/grants/annual/" target="_blank" rel="noopener"><strong>Commonwealth Foundation Annual Grants Call (civil society in Commonwealth countries; collective action grants for networks and coalitions added this cycle; 2026 call closed 26 October 2026, next call expected 2027)</strong></a>
+        . Last checked 23 November 2026.
+      </li>
+      <li data-watchlist-until="2027-06-30">
+        <a href="https://www.cip.org/research-fellowship" target="_blank" rel="noopener"><strong>Collective Intelligence Project Research Fellowship (remote, stipended six-month fellowship for late-stage PhD candidates and early-career postdocs; 2026 pilot cohort closed 15 May 2026, no 2027 call yet)</strong></a>
+        . Last checked 23 November 2026.
+      </li>
+      <li data-watchlist-until="2027-12-31">
+        <a href="https://surveillance-studies.net/" target="_blank" rel="noopener"><strong>Surveillance Studies Network Arts Prize (last nominations call posted July 2025; no 2027 call yet)</strong></a>
+        . Last checked 23 November 2026.
+      </li>
+      <li data-watchlist-until="2027-12-31">
+        <a href="https://stopspyware.fund/apply/" target="_blank" rel="noopener"><strong>Spyware Accountability Initiative grants (spyware and digital surveillance accountability; USD 25,000-100,000 new grants, up to USD 300,000 renewals; individuals and organisations worldwide; 2026 call closed, next call expected 2027)</strong></a>
+        . Last checked 23 November 2026.
+      </li>
+      <li data-watchlist-until="2027-03-31">
+        <a href="https://www.creativescotland.com/funding/funding-programmes/targeted-funding/four-nations-international-fund" target="_blank" rel="noopener"><strong>Four Nations International Fund (UK arts councils; up to GBP 7,500 for international collaboration; round 3 closed 25 February 2026, next round not yet announced)</strong></a>
+        . Last checked 18 December 2026.
+      </li>
+      <li data-watchlist-until="2027-04-15">
+        <a href="https://www.unrealengine.com/megagrants" target="_blank" rel="noopener"><strong>Epic MegaGrants, cycle 1 2027 (non-dilutive USD 5,000-500,000 for Unreal and open tooling incl. accessibility; 2026 cycles closed, next expected ~mid-January)</strong></a>
+        . Last checked 18 December 2026.
+      </li>
+      <li data-watchlist-until="2027-03-15">
+        <a href="https://ars.electronica.art/prix/" target="_blank" rel="noopener"><strong>Prix Ars Electronica 2027 (Linz; free entry, up to EUR 10,000 per category plus the Golden Nica and a festival presentation; submissions confirmed to open January 2027, deadline usually early March)</strong></a>
+        . Last checked 25 November 2026.
+      </li>
+      <li data-watchlist-until="2027-01-31">
+        <a href="https://mophradat.org/en/" target="_blank" rel="noopener"><strong>Mophradat: Grants for Artists' Practice (Arab world; the programme page now returns 404 and no autumn 2026 call appeared, so it may be discontinued)</strong></a>
+        . Last checked 18 December 2026.
+      </li>
+      <li data-watchlist-until="2027-01-31">
+        <a href="https://bfmaf.org/" target="_blank" rel="noopener"><strong>Berwick Film & Media Arts Festival 2027 (England/Scotland border; open call was paused for 2026, no 2027 dates yet)</strong></a>
+        . Last checked 18 December 2026.
+      </li>
+      <li data-watchlist-until="2027-03-31">
+        <a href="https://reutersinstitute.politics.ox.ac.uk/fellowships" target="_blank" rel="noopener"><strong>Reuters Institute Journalist Fellowship 2027-28 (Oxford; applications open January 2027)</strong></a>
+        . Last checked 18 December 2026.
+      </li>
+      <li data-watchlist-until="2027-05-31">
+        <a href="https://creative-capital.org/creative-capital-award/award-application/" target="_blank" rel="noopener"><strong>Creative Capital Award 2028 (US)</strong></a>
+        . Last checked 23 November 2026.
+      </li>
+      <li data-watchlist-until="2027-06-30">
+        <a href="https://www.sovereign.tech/programs" target="_blank" rel="noopener"><strong>Sovereign Tech Fellowship (paid open-source maintainer fellowship; 2026 round closed 6 April, expect ~Q1 2027; the rolling Sovereign Tech Fund is already on the desk)</strong></a>
+        . Last checked 23 November 2026.
+      </li>
+      <li data-watchlist-until="2027-06-15">
+        <a href="https://inevitable.foundation/accelerate" target="_blank" rel="noopener"><strong>Inevitable Foundation: Accelerate Fellowship (USD 30,000 unrestricted, disabled film/TV writers, worldwide on US Pacific hours; 2026 window was late May to mid June)</strong></a>
+        . Last checked 23 November 2026.
+      </li>
+      <li data-watchlist-until="2027-08-15">
+        <a href="https://axsfilmfundapply.smapply.us/" target="_blank" rel="noopener"><strong>AXS Film Fund (up to USD 10,000 x 5; creators of color with disabilities, documentary/nonfiction/new media; annual window ~June-July)</strong></a>
+        . Last checked 23 November 2026.
+      </li>
+      <li data-watchlist-until="2027-03-15">
+        <a href="https://wid.org/global-heumann-fellowship/" target="_blank" rel="noopener"><strong>Global Heumann Fellowship (World Institute on Disability; ~USD 30,000, remote part-time, disabled leaders worldwide incl. accessible AI; WID reports the fellowship is being reworked, no 2027 call yet)</strong></a>
+        . Last checked 18 December 2026.
+      </li>
+      <li data-watchlist-until="2027-07-15">
+        <a href="https://www.arts.on.ca/grants/deaf-and-disability-arts-projects" target="_blank" rel="noopener"><strong>Ontario Arts Council: Deaf and Disability Arts Projects (up to CAD 10,000, Ontario-based; annual deadline ~mid June)</strong></a>
+        . Last checked 23 November 2026.
+      </li>
+      <li data-watchlist-until="2027-09-15">
+        <a href="https://www.drakemusic.org/news/new-funding-for-accessible-instruments/" target="_blank" rel="noopener"><strong>Drake Music: Accessible Instrument Development Fund (England; 2 x GBP 1,000 seed grants for accessible music tech; round 4 closed 14 October 2026, next round ~September 2027)</strong></a>
+        . Last checked 23 November 2026.
+      </li>
+      <li data-watchlist-until="2027-04-15">
+        <a href="https://universityofatypical.org/" target="_blank" rel="noopener"><strong>University of Atypical: Generation Fund (Northern Ireland; GBP 1,000 x 20 for D/deaf, disabled and neurodivergent artists; expected ~March 2027)</strong></a>
+        . Last checked 23 November 2026.
+      </li>
+      <li data-watchlist-until="2027-09-30">
+        <a href="https://www.deafspotlight.org/grants/bipoc" target="_blank" rel="noopener"><strong>Deaf Spotlight: BIPOC Deaf Arts Grant (US; USD 1,000 x 5; annual, expected summer 2027)</strong></a>
+        . Last checked 23 November 2026.
+      </li>
+      <li data-watchlist-until="2027-03-15">
+        <a href="https://on-the-move.org/news/kuonyesha-art-fund-20262027-artists-africa" target="_blank" rel="noopener"><strong>Kuonyesha Art Fund (African artists, socially engaged projects; up to USD 5,000; 2026/27 round closed 28 February 2026, next expected early 2027)</strong></a>
+        . Last checked 18 December 2026.
+      </li>
+      <li data-watchlist-until="2027-07-01">
+        <a href="https://eriac.org/open-call-roma-holocaust-voices-fellowship-2026/" target="_blank" rel="noopener"><strong>ERIAC x Fortunoff Archive: Roma Holocaust Voices Fellowship (Roma creators; EUR 4,000; digital storytelling, multimedia, VR/AR from survivor testimonies; 2026 round closed 15 June)</strong></a>
+        . Last checked 23 November 2026.
+      </li>
+      <li data-watchlist-until="2027-04-15">
+        <a href="https://creativitacontemporanea.cultura.gov.it/italiancouncil/" target="_blank" rel="noopener"><strong>Italian Council, edition 16 (Italy, artists via institutions; EUR 15,000 individual residency grants; edition 15 closed 31 March 2026, edition 16 not yet announced)</strong></a>
+        . Last checked 18 December 2026.
+      </li>
+      <li data-watchlist-until="2027-06-01">
+        <a href="https://bilbaoarte.eus/" target="_blank" rel="noopener"><strong>BilbaoArte production grants 2027-28 (Bilbao; EUR 1,350/month plus studio)</strong></a>
+        . Last checked 23 November 2026.
+      </li>
+      <li data-watchlist-until="2027-06-01">
+        <a href="https://www.tabakalera.eus/en/" target="_blank" rel="noopener"><strong>Tabakalera residency lines 2027-28 (San Sebastian: artists' space, ASTS, Chillida Leku, Ikusmira Berriak)</strong></a>
+        . Last checked 23 November 2026.
+      </li>
+      <li data-watchlist-until="2027-03-15">
+        <a href="https://gulbenkian.pt/" target="_blank" rel="noopener"><strong>Gulbenkian: Apoio a Criacao Artistica and Internacionalizacao 2027 (Portugal)</strong></a>
+        . Last checked 18 December 2026.
+      </li>
+      <li data-watchlist-until="2027-02-28">
+        <a href="https://www.dgartes.gov.pt/" target="_blank" rel="noopener"><strong>DGARTES: Programa de Apoio a Projetos 2027 (Portugal; DGARTES said on 7 December 2026 the project-support calls open soon, dates not yet given)</strong></a>
+        . Last checked 18 December 2026.
+      </li>
+      <li data-watchlist-until="2027-10-15">
+        <a href="https://kulturdirektoratet.no/" target="_blank" rel="noopener"><strong>Statens kunstnerstipend (Norway, state artist grants)</strong></a>
+        . Last checked 23 November 2026.
+      </li>
+      <li data-watchlist-until="2027-07-01">
+        <a href="https://www.wien.gv.at/kultur/abteilung/foerderungen/" target="_blank" rel="noopener"><strong>Stadt Wien: Arbeitsstipendien bildende Kunst und Medienkunst 2028</strong></a>
+        . Last checked 23 November 2026.
+      </li>
+      <li data-watchlist-until="2027-06-01">
+        <a href="https://www.bmwkms.gv.at/themen/kunst-und-kultur.html" target="_blank" rel="noopener"><strong>BMWKMS Staats- und Startstipendien Medienkunst 2028 (Austria)</strong></a>
+        . Last checked 23 November 2026.
+      </li>
+      <li data-watchlist-until="2027-10-15">
+        <a href="https://www.bmwkms.gv.at/themen/kunst-und-kultur.html" target="_blank" rel="noopener"><strong>BMWKMS Auslandsatelierstipendien 2029 (Austrian artists abroad)</strong></a>
+        . Last checked 23 November 2026.
+      </li>
+      <li data-watchlist-until="2027-05-15">
+        <a href="https://www.artscouncil.ie/available-funding/" target="_blank" rel="noopener"><strong>Arts Council Ireland: Agility Award 2027</strong></a>
+        . Last checked 23 November 2026.
+      </li>
+      <li data-watchlist-until="2027-07-01">
+        <a href="https://www.centreculturelirlandais.com/en/stay-create/creating-at-the-cci/artist-residency-programme" target="_blank" rel="noopener"><strong>Centre Culturel Irlandais Paris: residencies 2028 (Irish artists)</strong></a>
+        . Last checked 23 November 2026.
+      </li>
+      <li data-watchlist-until="2027-05-01">
+        <a href="https://villakujoyama.jp/" target="_blank" rel="noopener"><strong>Villa Kujoyama 2028 (Kyoto, France-based artists)</strong></a>
+        . Last checked 23 November 2026.
+      </li>
+      <li data-watchlist-until="2027-04-15">
+        <a href="https://www.ircam.fr/creation/residence-en-recherche-artistique" target="_blank" rel="noopener"><strong>IRCAM Artistic Research Residency 2027-28 (Paris, with ZKM and SAT)</strong></a>
+        . Last checked 23 November 2026.
+      </li>
+      <li data-watchlist-until="2027-10-15">
+        <a href="https://www.cnc.fr/professionnels/aides-et-financements/creation-numerique/fonds-daide-a-la-creation-immersive_1725797" target="_blank" rel="noopener"><strong>CNC Fonds d'aide a la creation immersive, successor to DICReAM (France; French-language immersive works, writing aid for authors and production aid for France-based companies; 2027 commissions meet 11 January, 12 April, 5 July and 11 October, filing deadlines given by month only)</strong></a>
+        . Last checked 18 December 2026.
+      </li>
+      <li data-watchlist-until="2027-10-15">
+        <a href="https://welcometolace.org/" target="_blank" rel="noopener"><strong>LACE Lightning Fund 2028 (Los Angeles County)</strong></a>
+        . Last checked 23 November 2026.
+      </li>
+      <li data-watchlist-until="2027-08-31">
+        <a href="https://mikekelleyfoundation.org/grants/overview" target="_blank" rel="noopener"><strong>Mike Kelley Foundation: Infinite Expansion Grants 2028 (Los Angeles County)</strong></a>
+        . Last checked 23 November 2026.
+      </li>
+      <li data-watchlist-until="2027-04-01">
+        <a href="https://www.onassis.org/initiatives/onassis-air" target="_blank" rel="noopener"><strong>Onassis AiR Open Call 2027/28 (Athens; next call reported for early 2027, last cycle ran 26 January to 3 March 2026)</strong></a>
+        . Last checked 18 December 2026.
+      </li>
+      <li data-watchlist-until="2027-06-01">
+        <a href="https://art-works.gr/en/programs/grants/" target="_blank" rel="noopener"><strong>ARTWORKS (SNF) Grants and Artist Fellowship Program 2027 (Greece)</strong></a>
+        . Last checked 23 November 2026.
+      </li>
+      <li data-watchlist-until="2027-04-30">
+        <a href="https://www.emst.gr/en/" target="_blank" rel="noopener"><strong>EMST x WIELS Residency 2027 (artists from Greece, Brussels-based)</strong></a>
+        . Last checked 23 November 2026.
+      </li>
+      <li data-watchlist-until="2027-06-15">
+        <a href="https://wiels.org/en" target="_blank" rel="noopener"><strong>WIELS residency: Belgium-based artists round 2028</strong></a>
+        . Last checked 23 November 2026.
+      </li>
+      <li data-watchlist-until="2027-10-01">
+        <a href="https://www.q-o2.be/en/" target="_blank" rel="noopener"><strong>Q-O2 residencies 2028 (experimental music and sound art, Brussels)</strong></a>
+        . Last checked 23 November 2026.
+      </li>
+      <li data-watchlist-until="2027-07-01">
+        <a href="https://www.tokyoartsandspace.jp/en/application/about_opencall.html" target="_blank" rel="noopener"><strong>Tokyo Arts and Space (TOKAS) residency programs 2028</strong></a>
+        . Last checked 23 November 2026.
+      </li>
+      <li data-watchlist-until="2027-05-31">
+        <a href="https://www.schermodellarte.org/" target="_blank" rel="noopener"><strong>VISIO: Lo Schermo dell'Arte production fund (Florence, Italy)</strong></a>
+        . Last checked 23 November 2026.
+      </li>
+      <li data-watchlist-until="2027-07-31">
+        <a href="https://overtoon.org/" target="_blank" rel="noopener"><strong>Overtoon: sound art production residencies (Brussels)</strong></a>
+        . Last checked 23 November 2026.
+      </li>
+      <li data-watchlist-until="2027-10-31">
+        <a href="https://www.afcn-proiecte.ro/apel-finantare.html" target="_blank" rel="noopener"><strong>AFCN: Administration of the National Cultural Fund, Session II/2027 (Romania; Session I/2027 closed 30 September 2026, Session II expected spring 2027)</strong></a>
+        . Last checked 23 November 2026.
+      </li>
+      <li data-watchlist-until="2027-03-31">
+        <a href="https://daimon.qc.ca/fr/residences-et-soutien/" target="_blank" rel="noopener"><strong>Daimon: production residencies (Gatineau, Canada; Artist in Residence CAD 3,000 for 4 weeks plus travel, open worldwide; next deadline ~late March 2027)</strong></a>
+        . Last checked 18 December 2026.
+      </li>
+      <li data-watchlist-until="2028-06-30">
+        <a href="https://www.lacma.org/art/lab/grants" target="_blank" rel="noopener"><strong>LACMA Art + Technology Lab grants (Los Angeles; now biennial, next cycle ~late 2027 or 2028)</strong></a>
+        . Last checked 23 November 2026.
+      </li>
+      <li data-watchlist-until="2027-06-30">
+        <a href="https://starterfund.ukgamesfund.com/" target="_blank" rel="noopener"><strong>UK Games Fund: Starter Fund (successor to Tranzfuser; UK-registered companies; up to GBP 20,000; last window ran in May 2026 and is closed, next round not announced)</strong></a>
+        . Last checked 29 November 2026.
+      </li>
+      <li data-watchlist-until="2027-05-15">
+        <a href="https://www.nfi.no/en/funding-schemes/utvikling/development-of-video-games-based-on-market-assessment" target="_blank" rel="noopener"><strong>Norwegian Film Institute: games development and launch funding 2027</strong></a>
+        . Last checked 23 November 2026.
+      </li>
+      <li data-watchlist-until="2027-03-31">
+        <a href="https://www.edfringe.com/take-part/artists/support-for-artists/apply-for-keep-it-fringe-funding/" target="_blank" rel="noopener"><strong>Keep it Fringe Fund 2027 (Edinburgh Festival Fringe; UK-based artists with a registered 2027 Fringe show; 2027 fund confirmed with GBP 80,000 from Arts Council England, launch due January 2027; past awards GBP 2,500)</strong></a>
+        . Last checked 18 December 2026.
+      </li>
+      <li data-watchlist-until="2027-10-15">
+        <a href="https://www.mmca.go.kr/eng/artStudio/artStudioMain.do" target="_blank" rel="noopener"><strong>MMCA International Artist/Researcher Residency 2028 (Seoul)</strong></a>
+        . Last checked 23 November 2026.
+      </li>
+      <li data-watchlist-until="2027-09-30">
+        <a href="https://www.opendemocracy.net/en/job-opportunity-tech-reporting-fellowship/" target="_blank" rel="noopener"><strong>openDemocracy x Tech Policy Press Tech Reporting Fellowship</strong></a>
+        . Last checked 23 November 2026.
+      </li>
+      <li data-watchlist-until="2027-08-31">
+        <a href="https://imagesfestival.com/opportunities/" target="_blank" rel="noopener"><strong>Images Festival 2028 (Toronto)</strong></a>
+        . Last checked 23 November 2026.
+      </li>
+      <li data-watchlist-until="2027-09-15">
+        <a href="https://iffr.com/en/blog-rtm-pitch" target="_blank" rel="noopener"><strong>IFFR RTM Pitch (Rotterdam-based filmmakers)</strong></a>
+        . Last checked 23 November 2026.
+      </li>
+      <li data-watchlist-until="2027-04-30">
+        <a href="https://impakt.nl/" target="_blank" rel="noopener"><strong>IMPAKT CODE programme (Utrecht)</strong></a>
+        . Last checked 23 November 2026.
+      </li>
+      <li data-watchlist-until="2027-03-31">
+        <a href="https://www.netflixdocfund.co.uk/" target="_blank" rel="noopener"><strong>Netflix Documentary Talent Fund (UK and Ireland)</strong></a>
+        . Last checked 23 November 2026.
+      </li>
+      <li data-watchlist-until="2027-03-31">
+        <a href="https://newfest.org/new-voices-filmmaker-grant/" target="_blank" rel="noopener"><strong>NewFest x Netflix: New Voices Filmmaker Grant (US, LGBTQ+ filmmakers)</strong></a>
+        . Last checked 23 November 2026.
+      </li>
+      <li data-watchlist-until="2027-08-31">
+        <a href="https://tasveer.org/tasveer-film-fund/" target="_blank" rel="noopener"><strong>Tasveer Film Fund with Netflix (North America, South Asian stories; 2026 window ran 22 June to 25 July)</strong></a>
+        . Last checked 29 November 2026.
+      </li>
+      <li data-watchlist-until="2027-06-30">
+        <a href="https://pocaccelerator.org/" target="_blank" rel="noopener"><strong>Proof of Concept accelerator (US, women, trans and non-binary perspectives)</strong></a>
+        . Last checked 23 November 2026.
+      </li>
+      <li data-watchlist-until="2027-06-30">
+        <a href="https://africanofilter.org/what-we-do/community/last-mile-film-fund/" target="_blank" rel="noopener"><strong>Africa No Filter: Last Mile Film Fund (Africa and diaspora)</strong></a>
+        . Last checked 23 November 2026.
+      </li>
+      <li data-watchlist-until="2027-06-30">
+        <a href="https://africanofilter.org/what-we-do/community/work-reimagined-storylab/" target="_blank" rel="noopener"><strong>Africa No Filter: Work Reimagined StoryLab (Africa and diaspora)</strong></a>
+        . Last checked 23 November 2026.
+      </li>
+      <li data-watchlist-until="2027-06-30">
+        <a href="https://culture.ec.europa.eu/funding/calls" target="_blank" rel="noopener"><strong>Creative Europe Culture strand (EU and associated countries)</strong></a>
+        . Last checked 23 November 2026.
+      </li>
+      <li data-watchlist-until="2027-06-30">
+        <a href="https://www.imal.org/en/fellowship-programme" target="_blank" rel="noopener"><strong>iMAL Fellowship Programme (Brussels, Belgium)</strong></a>
+        . Last checked 23 November 2026.
+      </li>
+      <li data-watchlist-until="2027-06-30">
+        <a href="https://saltonline.org/en/2702/salt-artistic-research-and-production-grant-program" target="_blank" rel="noopener"><strong>Salt Artistic Research and Production Grant (Istanbul, Turkey)</strong></a>
+        . Last checked 23 November 2026.
+      </li>
+      <li data-watchlist-until="2027-04-30">
+        <a href="https://www.iksv.org/en/sade-artist-support-fund/about" target="_blank" rel="noopener"><strong>SaDe Artist Support Fund (IKSV, Turkey)</strong></a>
+        . Last checked 23 November 2026.
+      </li>
+      <li data-watchlist-until="2027-06-30">
+        <a href="https://www.ticahealth.org/resources/braidfund" target="_blank" rel="noopener"><strong>Braid Arts and Culture Fund (Kenya, Uganda, Tanzania)</strong></a>
+        . Last checked 23 November 2026.
+      </li>
+      <li data-watchlist-until="2027-06-30">
+        <a href="https://africanofilter.org/our-grants" target="_blank" rel="noopener"><strong>Africa No Filter grants (Africa and diaspora)</strong></a>
+        . Last checked 23 November 2026.
+      </li>
+      <li data-watchlist-until="2027-06-30">
+        <a href="https://mydocubox.org/programs.html" target="_blank" rel="noopener"><strong>Docubox, the East African Documentary Film Fund (Nairobi, Kenya)</strong></a>
+        . Last checked 23 November 2026.
+      </li>
+      <li data-watchlist-until="2027-06-30">
+        <a href="https://on-the-move.org/news/wits-innovation-centre-artist-lab-residency-sydney-brenner-institute-molecular-bioscience" target="_blank" rel="noopener"><strong>Wits Innovation Centre Artist-in-Lab Residency (Johannesburg, South Africa)</strong></a>
+        . Last checked 23 November 2026.
+      </li>
+      <li data-watchlist-until="2027-06-30">
+        <a href="https://www.mondriaanfonds.nl/en/apply-for-a-grant/grants/residency/u-jazdowski-castle-warsaw-poland/" target="_blank" rel="noopener"><strong>U-jazdowski Residencies (Ujazdowski Castle Centre for Contemporary Art, Warsaw)</strong></a>
+        . Last checked 23 November 2026.
+      </li>
+      <li data-watchlist-until="2027-10-31">
+        <a href="https://www.bloomberg.com/company/values/tech-at-bloomberg/data-science/academic-engagement-programs/data-science-ph-d-fellowship/" target="_blank" rel="noopener"><strong>Bloomberg Data Science Ph.D. Fellowship 2028-29 (2027-28 cycle closed 25 September 2026; next ~August-September 2027)</strong></a>
+        . Last checked 9 November 2026.
+      </li>
+      <li data-watchlist-until="2027-12-15">
+        <a href="https://fccwla.org/air-proposals-2028/" target="_blank" rel="noopener"><strong>Feminist Center for Creative Work: Artist in Residence (LA; 2028 call closed 8 November 2026, next ~November 2027)</strong></a>
+        . Last checked 23 November 2026.
+      </li>
+      <li data-watchlist-until="2027-08-31">
+        <a href="https://ficg.mx/en/convocatorias/" target="_blank" rel="noopener"><strong>FICG 43: Guadalajara International Film Festival, 2028 edition (the call for FICG 42, 6 to 13 March 2027, closed 31 October 2026; last call opened 20 July)</strong></a>
+        . Last checked 29 November 2026.
+      </li>
+      <li data-watchlist-until="2027-09-30">
+        <a href="https://site.ficcifestival.com/convocatorias/" target="_blank" rel="noopener"><strong>FICCI 67: Cartagena International Film Festival, 2028 edition (the FICCI 66 call closed 29 November 2026; terms for that edition were published in August)</strong></a>
+        . Last checked 29 November 2026.
+      </li>
+      <li data-watchlist-until="2027-07-15">
+        <a href="https://www.tsonami.cl/category/convocatoria/" target="_blank" rel="noopener"><strong>Radio Tsonami / Tsonami Sound Art Festival (Valparaiso; annual calls open around May-June, 2026 round closed in June)</strong></a>
+        . Last checked 23 November 2026.
+      </li>
+      <li data-watchlist-until="2027-05-31">
+        <a href="https://pivo.org.br/en/" target="_blank" rel="noopener"><strong>Pivo Research Residency 2027 (Sao Paulo)</strong></a>
+        . Last checked 23 November 2026.
+      </li>
+      <li data-watchlist-until="2027-05-31">
+        <a href="https://chinati.org/programs/artists-in-residence/about-the-program/" target="_blank" rel="noopener"><strong>Chinati Foundation Artist in Residence (Marfa)</strong></a>
+        . Last checked 23 November 2026.
+      </li>
+      <li data-watchlist-until="2027-03-31">
+        <a href="https://www.harun-farocki-institut.org/" target="_blank" rel="noopener"><strong>Harun Farocki Institut Residency 2027 (Berlin)</strong></a>
+        . Last checked 18 December 2026.
+      </li>
+      <li data-watchlist-until="2027-04-30">
+        <a href="https://www.fordfoundation.org/work/our-grants/justfilms/justfilms-application/" target="_blank" rel="noopener"><strong>Ford Foundation JustFilms 2027</strong></a>
+        . Last checked 23 November 2026.
+      </li>
+      <li data-watchlist-until="2027-05-31">
+        <a href="https://www.neh.gov/grants/research/public-scholar-program" target="_blank" rel="noopener"><strong>NEH Public Scholars Program 2027</strong></a>
+        . Last checked 23 November 2026.
+      </li>
+      <li data-watchlist-until="2027-04-30">
+        <a href="https://us.boell.org/en/transatlantic-media-fellowships" target="_blank" rel="noopener"><strong>Heinrich Boell Transatlantic Media Fellowship 2027</strong></a>
+        . Last checked 23 November 2026.
+      </li>
+      <li data-watchlist-until="2027-07-31">
+        <a href="https://rsliterature.org/join-in/awards-and-prizes/" target="_blank" rel="noopener"><strong>RSL Giles St Aubyn Awards for Non-Fiction 2027</strong></a>
+        . Last checked 23 November 2026.
+      </li>
+      <li data-watchlist-until="2027-05-31">
+        <a href="https://silversfoundation.org/grants/" target="_blank" rel="noopener"><strong>Robert B. Silvers Foundation Grants for Work in Progress 2027</strong></a>
+        . Last checked 23 November 2026.
+      </li>
+      <li data-watchlist-until="2027-05-31">
+        <a href="https://www.writerstrust.com/programs/berton-house-writers-residency/" target="_blank" rel="noopener"><strong>Berton House Writers' Residency 2027 (Writers' Trust of Canada)</strong></a>
+        . Last checked 9 November 2026.
+      </li>
+      <li data-watchlist-until="2027-06-30">
+        <a href="https://www.englishpen.org/translation/pen-translates/" target="_blank" rel="noopener"><strong>PEN Translates 2027 (English PEN)</strong></a>
+        . Last checked 23 November 2026.
+      </li>
+      <li data-watchlist-until="2027-04-30">
+        <a href="https://www.theafricainstitute.org/institute-program/tejumola-olaniyan-creative-writers-fellowship/" target="_blank" rel="noopener"><strong>Tejumola Olaniyan Creative Writers Fellowship 2027 (The Africa Institute, Sharjah)</strong></a>
+        . Last checked 23 November 2026.
+      </li>
+      <li data-watchlist-until="2026-12-31">
+        <a href="https://mophradat.org/en/program/writing-sabbaticals/" target="_blank" rel="noopener"><strong>Mophradat Writing Sabbaticals (Arab world fiction authors; 2026 cycle concluded, next cycle unannounced)</strong></a>
+        . Last checked 18 December 2026.
+      </li>
+      <li data-watchlist-until="2027-03-31">
+        <a href="https://www.goethe.de/en/kul/foe/doc.html" target="_blank" rel="noopener"><strong>Goethe-Institut Documenta Fellowship 2027 (last cycle: portal opened 8 January 2026, deadline 5 February 2026)</strong></a>
+        . Last checked 18 December 2026.
+      </li>
+      <li data-watchlist-until="2027-12-31">
+        <a href="https://www.akademie-solitude.de/en/fellowship/solitude-fellowship/" target="_blank" rel="noopener"><strong>Akademie Schloss Solitude TEXTUAL Fellowship 2028-30</strong></a>
+        . Last checked 23 November 2026.
+      </li>
+      <li data-watchlist-until="2027-05-31">
+        <a href="https://zkm.de/en/open-call-rauschenberg-residencies-202627" target="_blank" rel="noopener"><strong>ZKM Rauschenberg Residencies 2027/28 (Karlsruhe)</strong></a>
+        . Last checked 23 November 2026.
+      </li>
+      <li data-watchlist-until="2027-05-31">
+        <a href="https://www.fact.co.uk/news/2026/03/open-call-2026-digital-artist-residencies" target="_blank" rel="noopener"><strong>FACT Digital Artist Residencies 2027 (Liverpool)</strong></a>
+        . Last checked 23 November 2026.
+      </li>
+      <li data-watchlist-until="2027-11-30">
+        <a href="https://michigancentral.com/michigan-central-x-newlab-art-technology-residency/" target="_blank" rel="noopener"><strong>Michigan Central x Newlab Fellows-in-Residence (Detroit; 2027 round closed 30 October 2026, next ~autumn 2027)</strong></a>
+        . Last checked 23 November 2026.
+      </li>
+      <li data-watchlist-until="2027-05-31">
+        <a href="https://zer01ne.zone/en/join-us/creator/" target="_blank" rel="noopener"><strong>ZER01NE Creator Open Call 2027 (Hyundai, Seoul; the 2026 call was posted on 5 December 2025, so expect early December)</strong></a>
+        . Last checked 18 December 2026.
+      </li>
+      <li data-watchlist-until="2027-02-28">
+        <a href="https://deutscher-computerspielpreis.de/" target="_blank" rel="noopener"><strong>Deutscher Computerspielpreis 2027 submissions (2026 window ran 5 to 23 January)</strong></a>
+        . Last checked 23 November 2026.
+      </li>
+      <li data-watchlist-until="2027-03-31">
+        <a href="https://starts-prize.aec.at/" target="_blank" rel="noopener"><strong>STARTS Prize 2027 (Ars Electronica for the European Commission; 2026 ran 7 January to 9 March, EUR 20,000 per winner)</strong></a>
+        . Last checked 25 November 2026.
+      </li>
+      <li data-watchlist-until="2027-02-28">
+        <a href="https://www.durbanfilmmart.co.za/" target="_blank" rel="noopener"><strong>Durban FilmMart and Talents Durban 2027 (open: animation projects by 10 January 2027, live action by 31 January, Talents Durban by 15 February; African and diaspora filmmakers; mentorship, flight and accommodation but no cash, so not on the main list)</strong></a>
+        . Last checked 18 December 2026.
+      </li>
+      <li data-watchlist-until="2027-05-31">
+        <a href="https://pacnyc.org/the-democracy-cycle" target="_blank" rel="noopener"><strong>The Democracy Cycle (PAC NYC and Civis Foundation; USD 60,000 performance commissions; the 2026 call, billed as the last of three, closed in May)</strong></a>
+        . Last checked 23 November 2026.
+      </li>
+    </ul>
+  </section>
+</main>
+
+
+<section class="faq" aria-labelledby="faq-heading">
+  <div class="faq-inner">
+    <h2 id="faq-heading">Frequently asked questions</h2>
+    <details>
+      <summary>What kinds of grants are listed on The Grant Desk?</summary>
+      <p>Paid open calls, fellowships and residencies for artists, researchers and technologists. Categories cover AI and AI safety, digital and mixed-media arts, film and video, research and journalism, tech and infrastructure, and cross-disciplinary or social-impact work. Almost every entry is funded; pure "exposure only" calls and pay-to-play submission fees are generally filtered out, though a few notable unpaid open calls and festival submissions are included as clearly flagged exceptions.</p>
+    </details>
+    <details>
+      <summary>How often is the list updated?</summary>
+      <p>A chronically online human finds candidates by hand from newsletters, Slack and Discord channels, Bluesky, RSS feeds and grant-maker pages, then curates the strong fits. Updates happen periodically rather than on a fixed schedule. Closed calls are auto-filed away after their deadline, so the visible list stays current.</p>
+    </details>
+    <details>
+      <summary>Why are some times of year quieter on the desk?</summary>
+      <p>Funding has seasons. Most big annual cycles close in late autumn or in March and April, with the next wave of restocking typically landing in autumn for January cycles. Mid-spring to early summer tends to be a "dead zone" for new openings, so if the desk looks quiet then, that is usually the funding calendar rather than the desk going stale.</p>
+    </details>
+    <details>
+      <summary>Can I subscribe by RSS or add deadlines to my calendar?</summary>
+      <p>Yes. There is an RSS feed and an ICS calendar feed for every region and category combination. Subscribe in your reader (Feedly, NetNewsWire, etc.) or add the calendar to Google Calendar, Apple Calendar or Outlook so deadlines reach you wherever you already read.</p>
+    </details>
+    <details>
+      <summary>Can I export grants to feed into an LLM?</summary>
+      <p>Yes. The "Export for LLM" button in the shortlist bar exports either your shortlist or whatever the current filters are showing. Markdown is the recommended format for pasting into a chat: one heading per opportunity with labelled fields, plus a header line recording which filters were applied. JSON is there for sorting or scoring entries programmatically, and CSV for spreadsheets. "Summary only" trims each description to its opening paragraph if the full export is too large for the context window. The file is generated in your browser, so nothing is uploaded anywhere.</p>
+    </details>
+    <details>
+      <summary>Who runs The Grant Desk, and how can I suggest a grant?</summary>
+      <p>The Grant Desk is maintained by Artificial Nouveau Studio. To suggest a grant, use the "Suggest a grant" form in the top strip; if it is paid and a strong fit, it lands on the desk.</p>
+    </details>
+  </div>
+</section>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What kinds of grants are listed on The Grant Desk?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Paid open calls, fellowships and residencies for artists, researchers and technologists. Categories cover AI and AI safety, digital and mixed-media arts, film and video, research and journalism, tech and infrastructure, and cross-disciplinary or social-impact work. Every entry is funded; exposure-only calls and pay-to-play submission fees are filtered out or clearly flagged."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How often is the list updated?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A chronically online human finds candidates by hand from newsletters, Slack and Discord channels, Bluesky, RSS feeds and grant-maker pages, then curates the strong fits. Updates happen periodically rather than on a fixed schedule. Closed calls are auto-filed away after their deadline."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why are some times of year quieter on the desk?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Funding has seasons. Most big annual cycles close in late autumn or in March and April, with the next wave of restocking typically landing in autumn for January cycles. Mid-spring to early summer tends to be a dead zone for new openings, so if the desk looks quiet then, that is usually the funding calendar rather than the desk going stale."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I subscribe by RSS or add deadlines to my calendar?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. There is an RSS feed and an ICS calendar feed for every region and category combination, suitable for Feedly, NetNewsWire, Google Calendar, Apple Calendar and Outlook."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I export grants to feed into an LLM?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The Export for LLM button exports either your shortlist or the current filtered view as Markdown, JSON or CSV. Markdown is the recommended format for pasting into a chat; a summary-only option trims descriptions for smaller context windows. The file is generated in the browser and nothing is uploaded."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Who runs The Grant Desk, and how can I suggest a grant?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The Grant Desk is maintained by Artificial Nouveau Studio. Suggestions go through the Suggest a grant form in the top strip."
+      }
+    }
+  ]
+}
+</script>
+
+<section class="submit-card" aria-label="Suggest a grant">
+  <div class="inner">
+    <div>
+      <h4>Got a grant to submit?</h4>
+      <p>Send a paid open call my way and I will add it to the desk.</p>
+    </div>
+    <a class="btn" id="submit-grant-link" href="https://tally.so/r/BzLb4K" target="_blank" rel="noopener">Suggest a grant</a>
+  </div>
+</section>
+
+<footer class="page-footer">
+  <p style="margin-top: 14px;">
+    <a class="bmc-link" href="https://buymeacoffee.com/artnou" target="_blank" rel="noopener">
+      <span class="cup" aria-hidden="true"></span>
+      Buy me a coffee
+    </a>
+  </p>
+  <p style="margin-top: 8px; font-size: 11px; color: var(--ink-mute); text-transform: none; letter-spacing: 0; font-style: italic;">
+    (especially if one of these grants comes through)
+  </p>
+</footer>
+<!-- canary:GD-7F3Q-2026 :: The Grant Desk is curated by hand by Ahnjili ZhuParris (artificialnouveau.com/smalltools/grants). The selection and wording of these listings are original works; this marker on another site indicates the dataset was copied. -->
+
+<script src="/assets/js/with-utm.js"></script>
+<!-- BEGIN_TAXONOMY --><!-- END_TAXONOMY -->
+<script src="/smalltools/grants/js/taxonomy.js"></script>
+<script src="/smalltools/grants/js/amounts.js"></script>
+<script src="/smalltools/grants/js/cards.js"></script>
+<script src="/smalltools/grants/js/watchlist.js"></script>
+<script src="/smalltools/grants/js/picker.js"></script>
+<script src="/smalltools/grants/js/filters.js"></script>
+<script src="/smalltools/grants/js/shortlist.js"></script>
+<script src="/smalltools/grants/js/export.js"></script>
+
+<script>
+// Exclude your own devices from analytics without a console.
+// Visit …/smalltools/grants/#skipgc to stop counting this browser,
+// or …/#trackgc to start counting it again. GoatCounter's count.js
+// checks the 'skipgc' localStorage flag and skips this browser when set.
+// Runs before the tag below so the current pageview is also skipped.
+(function () {
+  try {
+    var h = (location.hash || '').toLowerCase();
+    if (h === '#skipgc') {
+      localStorage.setItem('skipgc', 't');
+      history.replaceState(null, '', location.pathname + location.search);
+      alert('This browser is now EXCLUDED from Grant Desk analytics.');
+    } else if (h === '#trackgc') {
+      localStorage.removeItem('skipgc');
+      history.replaceState(null, '', location.pathname + location.search);
+      alert('This browser is now INCLUDED in Grant Desk analytics again.');
+    }
+  } catch (e) {}
+})();
+</script>
+
+<script data-goatcounter="https://artnou.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+
+<script>
+// Track outbound grant-card clicks as GoatCounter events so we can see
+// which grants get clicked (pageview counting is handled by the tag above).
+(function () {
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a.folder') : null;
+    if (!a || !a.href || a.getAttribute('href') === '#') return;
+    // Star, calendar, copy and description controls live inside the card link
+    // and cancel navigation; they are not outbound clicks.
+    if (e.target.closest('.card-actions, .desc-toggle')) return;
+    if (!window.goatcounter || typeof window.goatcounter.count !== 'function') return;
+    var title = a.dataset.grantTitle || a.href;
+    var id = a.dataset.grantId || title;
+    window.goatcounter.count({
+      path: 'grant-click/' + id,
+      title: 'Grant click: ' + title,
+      event: true,
+    });
+  }, true);
+})();
+</script>
+
+</body>
+</html>
