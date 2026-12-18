@@ -1,0 +1,25 @@
+{%- comment -%}
+  Homepage Publications & Interviews list, from _data/publications.yml.
+{%- endcomment -%}
+{%- assign sections = "publication|Publications,interview|Interviews &amp; Podcasts,press|Press &amp; Mentions" | split: "," -%}
+{%- for sec in sections -%}
+{%- assign key = sec | split: "|" | first -%}
+{%- assign items = site.data.publications | where: "group", key -%}
+<h3 class="pub-sec">{{ sec | split: "|" | last }}</h3>
+{%- assign years = items | group_by: "year" -%}
+{%- for y in years %}
+<div class="pub-group">
+<div class="pub-year">{{ y.name }}</div>
+<ul class="pub-list">
+  {%- for p in y.items %}
+  <li class="pub-item"><div class="pub-t">{% if p.url %}<a href="{{ p.url }}">{{ p.title | xml_escape }}</a>{% else %}{{ p.title | xml_escape }}{% endif %}</div>
+  <div class="pub-loc">{{ p.venue | xml_escape }} &bull; {{ p.authors | xml_escape }}{% if p.citations >= 10 %}<span class="pub-cite">Cited by {{ p.citations }}</span>{% endif %}</div>
+  <details class="abs"><summary>Abstract</summary>
+    <p>{{ p.abstract | xml_escape }}</p>
+  </details>
+  </li>
+  {%- endfor %}
+</ul>
+</div>
+{%- endfor %}
+{%- endfor %}

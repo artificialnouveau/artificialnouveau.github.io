@@ -1,0 +1,438 @@
+/* Homepage critical CSS, inlined by _includes/head.html (head_style: home.css)
+   after the shared tokens. */
+
+* { box-sizing: border-box; }
+
+/* Browser surfaces carry the design too */
+::selection { background: var(--po-ink); color: var(--po-paper); }
+
+body {
+  margin: 0;
+  background: var(--po-paper);
+  color: var(--po-ink);
+  font-family: var(--po-grotesk);
+  font-size: 16px;
+  line-height: 1.5;
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(0,0,0,0.018) 0 1px, transparent 1px),
+    radial-gradient(circle at 70% 65%, rgba(0,0,0,0.015) 0 1px, transparent 1px);
+  background-size: 7px 7px, 11px 11px;
+}
+
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+/* ---------- Masthead ---------- */
+.masthead { padding: 44px 0 0; }
+
+.eyebrow {
+  font-family: var(--po-mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--po-soft);
+  margin: 0 0 14px;
+}
+
+h1 {
+  font-weight: 700;
+  font-size: clamp(2.6rem, 8.5vw, 6rem);
+  line-height: 0.9;
+  letter-spacing: -0.038em;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+/* ---------- Nav ---------- */
+.shelf {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--po-ink);   /* the gap is the hairline between cells */
+  border-top: var(--po-rule);
+  border-bottom: var(--po-rule);
+  margin-top: 32px;
+}
+
+.tag {
+  display: flex;
+  flex-direction: column;
+  padding: 18px;
+  text-decoration: none;
+  color: var(--po-ink);
+  background: var(--po-paper);
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+.tag:hover, .tag:focus-visible { background: var(--po-ink); color: var(--po-paper); }
+
+.tag-name {
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.tag-name::after { content: '\2192'; font-weight: 400; }
+
+/* ---------- Sections ---------- */
+section { padding: 52px 0 0; }
+
+.sec-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 12px;
+  border-bottom: 6px solid var(--po-ink);
+  margin-bottom: 24px;
+}
+h2 {
+  font-weight: 700;
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  text-transform: uppercase;
+  letter-spacing: -0.025em;
+  margin: 0;
+}
+/* Collapsible section */
+.sec-fold > summary { cursor: pointer; list-style: none; }
+.sec-fold > summary::-webkit-details-marker { display: none; }
+.fold-i {
+  font-family: var(--po-mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  color: var(--po-spot);
+  white-space: nowrap;   /* was breaking to "[ +" / "]" on narrow screens */
+  flex: none;
+  align-self: center;
+}
+.sec-fold[open] > summary .fold-i::after { content: ''; }
+.sec-fold[open] > summary .fold-i { font-size: 0; }
+.sec-fold[open] > summary .fold-i::before {
+  content: '[ - ]';
+  font-size: 12px;
+  letter-spacing: 0.14em;
+}
+
+/* Skip link: off-screen until it takes focus */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background: var(--po-ink);
+  color: var(--po-paper);
+  padding: 12px 18px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.skip-link:focus {
+  left: 8px;
+  top: 8px;
+  outline: 3px solid var(--po-spot);
+  outline-offset: 2px;
+}
+
+.pub-list { list-style: none; margin: 0; padding: 0; }
+
+/* ---------- Publications ---------- */
+.pub-sec {
+  font-weight: 700;
+  font-size: 1.15rem;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  margin: 34px 0 0;
+  padding-bottom: 8px;
+  border-bottom: var(--po-rule);
+}
+.pub-sec:first-of-type { margin-top: 0; }
+
+/* The year lives in the 118px gutter beside its first entry, the same column
+   the other lists use, instead of on a line of its own above the group. It
+   sticks while that year's entries scroll past. */
+.pub-group {
+  display: grid;
+  grid-template-columns: 118px 1fr;
+  gap: 0 20px;
+  align-items: start;
+}
+/* years used to be separated by their own label row; keep that breath */
+.pub-group + .pub-group { margin-top: 22px; }
+.pub-year {
+  font-family: var(--po-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: var(--po-soft);
+  padding-top: 17px;
+  position: sticky;
+  top: 12px;
+}
+
+.pub-item {
+  padding: 13px 0;
+  border-bottom: var(--po-hair);
+  /* pulled out to the group edge so the hover wash spans the full row */
+  margin-left: -12px;
+  padding-left: 12px;
+  transition: background 0.12s ease, box-shadow 0.12s ease;
+}
+.pub-item:hover {
+  background: rgba(20, 16, 12, 0.035);
+  box-shadow: inset 3px 0 0 var(--po-spot);
+}
+
+.pub-t {
+  font-family: var(--po-serif);
+  font-size: 1rem;
+  line-height: 1.45;
+}
+.pub-t a { color: var(--po-ink); text-decoration-color: rgba(20,16,12,0.35); }
+.pub-t a:hover { color: var(--po-spot); text-decoration-color: currentColor; }
+
+/* Mixed case: these lines carry venues and full author lists, too long to
+   read comfortably in caps. The mono face and soft ink keep the meta voice. */
+.pub-loc {
+  font-family: var(--po-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--po-soft);
+  margin-top: 5px;
+}
+/* citation count reads as a tally, not as more of the author list */
+.pub-cite {
+  display: inline-block;
+  margin-left: 10px;
+  padding: 2px 7px;
+  border: var(--po-hair);
+  border-radius: 2px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--po-soft);
+  white-space: nowrap;
+}
+.pub-item:hover .pub-cite { border-color: var(--po-spot); color: var(--po-spot); }
+
+.abs { margin-top: 8px; }
+.abs > summary {
+  font-family: var(--po-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--po-soft);
+  cursor: pointer;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  /* a tight control on a mouse, a 44px target on touch */
+  padding: 8px 0;
+}
+@media (pointer: coarse) {
+  .abs > summary { min-height: 44px; }
+}
+.abs > summary::-webkit-details-marker { display: none; }
+.abs > summary::after { content: '[ + ]'; color: var(--po-spot); }
+.abs[open] > summary::after { content: '[ - ]'; }
+.abs > summary:hover { color: var(--po-ink); }
+.abs p {
+  font-family: var(--po-serif);
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--po-soft);
+  margin: 0 0 6px;
+  max-width: 62em;
+}
+
+/* About */
+.prose { font-family: var(--po-serif); font-size: 1.08rem; line-height: 1.62; }
+.prose p { margin: 0 0 16px; }
+.prose p:last-child { margin-bottom: 0; }
+.prose a { color: var(--po-spot); text-underline-offset: 3px; }
+
+/* Work cards */
+.grid {
+  display: grid;
+  /* 400px floor gives 2x2 for four cards instead of 3 + 1 orphan */
+  grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr));
+  border-top: var(--po-rule);
+  border-left: var(--po-hair);
+}
+.item {
+  border-right: var(--po-hair);
+  border-bottom: var(--po-hair);
+  padding: 22px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.item-yr {
+  font-family: var(--po-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: var(--po-soft);
+}
+.item h3 {
+  font-weight: 700;
+  font-size: 1.35rem;
+  line-height: 1.05;
+  letter-spacing: -0.022em;
+  text-transform: uppercase;
+  margin: 0;
+}
+.item p {
+  font-family: var(--po-serif);
+  font-size: 0.95rem;
+  line-height: 1.55;
+  margin: 0;
+  color: var(--po-soft);
+}
+
+.btn {
+  margin-top: auto;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 46px;
+  padding: 11px 18px;
+  border: none;
+  background: var(--po-ink);
+  color: var(--po-paper);
+  font-family: var(--po-grotesk);
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  cursor: pointer;
+  /* Letterpress: a hairline highlight along the top edge and a shadow along
+     the bottom, so the block sits in the paper rather than floating on it */
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14),
+              inset 0 -1px 0 rgba(0, 0, 0, 0.5);
+  transition: background-color 0.12s ease, box-shadow 0.12s ease;
+}
+.btn::after { content: '\2192'; }
+.btn:hover, .btn:focus-visible {
+  background: var(--po-spot);
+  color: var(--po-paper);
+  box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.45),
+              inset 0 -1px 0 rgba(255, 255, 255, 0.12);
+}
+
+/* Entry lists */
+.entries { margin: 0; padding: 0; list-style: none; border-top: var(--po-rule); }
+/* Grouped by year, same as publications: the year sits in the gutter beside
+   the first entry it covers instead of repeating on every row. */
+.entries-groups { border-top: var(--po-rule); }
+.entries-groups .entries { border-top: none; }
+.entries-groups .pub-year { padding-top: 15px; white-space: nowrap; }
+.entries-groups .entries li { grid-template-columns: 1fr; gap: 0; }
+.entries li {
+  display: grid;
+  grid-template-columns: 118px 1fr;
+  gap: 20px;
+  padding: 15px 0;
+  border-bottom: var(--po-hair);
+  align-items: baseline;
+}
+.e-yr {
+  font-family: var(--po-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--po-soft);
+  white-space: nowrap;
+}
+.e-t {
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: -0.012em;
+  display: block;
+}
+.e-t a {
+  color: var(--po-ink);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--po-spot);
+}
+.e-t a:hover, .e-t a:focus-visible { color: var(--po-spot); }
+.e-loc {
+  font-family: var(--po-serif);
+  font-size: 0.95rem;
+  line-height: 1.45;
+  color: var(--po-soft);
+  display: block;
+  margin-top: 3px;
+}
+
+/* Outbound row */
+.outbound {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  /* 6px underline so it matches the rule under every section heading */
+  border-bottom: 6px solid var(--po-ink);
+  padding: 22px 0 16px;
+  text-decoration: none;
+  color: var(--po-ink);
+  min-height: 64px;
+  transition: color 0.12s ease;
+}
+.outbound:hover .ob-name, .outbound:focus-visible .ob-name { color: var(--po-spot); }
+.ob-name {
+  font-weight: 700;
+  /* matches h2 so every section heading is one size */
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  text-transform: uppercase;
+  letter-spacing: -0.025em;
+}
+.ob-n {
+  font-family: var(--po-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--po-soft);
+  white-space: nowrap;
+}
+
+/* Footer */
+footer { border-top: var(--po-rule); margin-top: 56px; padding: 26px 0 48px; }
+.foot-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.smallprint {
+  font-family: var(--po-mono);
+  font-size: 11px;
+  line-height: 1.7;
+  letter-spacing: 0.02em;
+  color: var(--po-soft);
+}
+
+a:focus-visible, .tag:focus-visible { outline: 3px solid var(--po-spot); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition-duration: 0.01ms !important; }
+  .btn:hover { transform: none; }
+}
+
+@media (max-width: 900px) {
+  .shelf { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 640px) {
+  .masthead { padding-top: 30px; }
+  section { padding-top: 38px; }
+  .item { padding: 18px 16px; }
+  .grid { border-left: none; }
+  .entries li { grid-template-columns: 1fr; gap: 4px; }
+  /* the year gutter collapses here, so the year goes back above its group */
+  .pub-group { grid-template-columns: 1fr; gap: 0; }
+  .pub-year { position: static; padding: 16px 0 2px; }
+  .entries-groups .pub-year { padding: 16px 0 2px; }
+  .pub-item { margin-left: 0; padding-left: 0; }
+  .pub-item:hover { background: none; box-shadow: none; }
+}
