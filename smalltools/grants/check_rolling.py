@@ -26,7 +26,7 @@ Run locally:
     python3 smalltools/grants/check_rolling.py --apply        # remove DEAD, asks first
     python3 smalltools/grants/check_rolling.py --apply --auto # no prompt (CI)
 
-After --apply, run generate_feed.py and commit, exactly as for prune_grants.py.
+After --apply, commit grants.json, exactly as for prune_grants.py.
 """
 from __future__ import annotations
 
@@ -317,7 +317,7 @@ def main() -> int:
 
     remaining = json.loads(src).get("grants", [])
     print(f"\nWrote grants.json with {len(remaining)} grants ({removed} removed).")
-    print("Now run: python3 smalltools/grants/generate_feed.py")
+    print("Now commit grants.json; the deploy rebuilds the feeds and pages.")
     return 0
 
 

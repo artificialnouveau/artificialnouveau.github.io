@@ -73,7 +73,7 @@ def main():
         encoding="utf-8",
     )
     print(f"\nWrote {src.name} with {len(keep)} grants. {len(drop)} dropped.")
-    print("Now run: python3 smalltools/grants/generate_feed.py")
+    print("Now commit grants.json; the deploy rebuilds the feeds and pages.")
     return 0
 
 

@@ -28,7 +28,7 @@ REPO = Path(__file__).resolve().parent.parent
 SITE_ROOT_URL = "https://www.artificialnouveau.com/"
 
 sys.path.insert(0, str(REPO / "smalltools" / "grants"))
-from generate_feed import site_index_contribution  # noqa: E402
+from seo_pages import site_index_contribution  # noqa: E402
 
 # Root-level directories that are never their own indexable page: build output,
 # asset stores, source trees, and smalltools (enumerated separately below).
