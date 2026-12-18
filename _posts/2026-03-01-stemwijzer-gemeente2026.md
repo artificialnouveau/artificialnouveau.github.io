@@ -28,7 +28,7 @@ Currently available for Rotterdam and Den Haag, with Amsterdam, Utrecht, and Ein
 
 <div class="row justify-content-center">
   <figure class="col-8">
-    <img class="img-fluid rounded shadow-sm mx-auto d-block" src="../../../assets/portfolio/stemwijzer_gemeente2026.png" alt="StemWijzer Gemeente 2026 isometric city view" style="max-height: 500px; width: auto;">
+    <img class="img-fluid rounded mx-auto d-block" src="/assets/portfolio/stemwijzer_gemeente2026.png" alt="StemWijzer Gemeente 2026 isometric city view" style="max-height:500px; width:auto;">
     <figcaption class="mt-2 text-center image-caption">The isometric city of the StemWijzer quiz game</figcaption>
   </figure>
 </div>
