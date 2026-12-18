@@ -1,5 +1,6 @@
 ---
 title: "Death in the Feed"
+thumbnail: /assets/portfolio/coming-soon.svg
 excerpt: "Coming soon. A two-part project about what happens to a person's online traces after they die: a video essay and a VR installation, exhibited at NGO DEI and The Hmm in 2027."
 indexing: false
 category: "Installation"

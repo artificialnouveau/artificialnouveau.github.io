@@ -402,19 +402,6 @@ button:not(.btn):hover {
     transition: transform 0.4s var(--bento-ease);
 }
 .gallery-card:hover .gallery-image { transform: scale(1.03); }
-.gallery-image--placeholder {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-.gallery-image--placeholder span {
-    font-family: var(--po-mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--po-ink);
-    opacity: 0.6;
-}
 
 .gallery-content {
     padding: 1.25rem 1.35rem 1.4rem;

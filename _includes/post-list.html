@@ -4,11 +4,7 @@
     {% if post.hidden_from_gallery %}{% continue %}{% endif %}
     <a href="{{ site.baseurl }}{{ post.url }}" class="gallery-card">
       <!-- thumbnail, not image: `image` would override the site-wide og:image -->
-      {% if post.thumbnail %}
       <img src="{{ post.thumbnail | relative_url }}" alt="{{ post.title }}" class="gallery-image"{% if post.thumbnail_position %} style="object-position: {{ post.thumbnail_position }}"{% endif %} loading="lazy" decoding="async">
-      {% else %}
-      <div class="gallery-image gallery-image--placeholder" aria-hidden="true"><span>Coming soon</span></div>
-      {% endif %}
       <div class="gallery-content">
         <h2 class="gallery-title">{{ post.title }}</h2>
         <p class="gallery-excerpt">{{ post.excerpt | markdownify | strip_html | truncatewords: 25 }}</p>
