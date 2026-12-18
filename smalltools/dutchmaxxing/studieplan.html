@@ -296,6 +296,7 @@ header a:hover{text-decoration:underline;}
 <div class="toast" id="toast"></div>
 
 <script src="core/store.js"></script>
+<script src="core/util.js"></script>
 <script src="core/answer.js"></script>
 <script>
 // ---------- REFERENCE CONTENT ----------
@@ -581,7 +582,6 @@ function dataArrived(){
   exBuild();
 }
 
-function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function sample(a,n){return shuffle(a).slice(0,n);}
 // Answer normalisation/grading lives in core/answer.js (case, spaces, trailing punctuation).
 function norm(s){return normalizeAnswer(s);}

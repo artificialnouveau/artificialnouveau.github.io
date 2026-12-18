@@ -1773,7 +1773,7 @@ function buildPrepQuizBank() {
   ];
   waarExamples.forEach(e => {
     const allWaar = Object.values(WAAR_MAP);
-    const dists = allWaar.filter(w => w !== e.answer).sort(() => Math.random() - 0.5).slice(0, 3);
+    const dists = shuffle(allWaar.filter(w => w !== e.answer)).slice(0, 3);
     PREP_QUIZ_BANK.push({ type: 'waar', sentence: e.sentence, answer: e.answer, phrase: e.context, en: '', distractors: dists });
   });
   // Type 3: prep + wie questions
@@ -1798,14 +1798,14 @@ function buildPrepQuizBank() {
   ];
   const allWie = ['met wie','op wie','van wie','voor wie','aan wie','naar wie','bij wie','om wie','tegen wie','over wie'];
   wieExamples.forEach(e => {
-    const dists = allWie.filter(w => w !== e.answer).sort(() => Math.random() - 0.5).slice(0, 3);
+    const dists = shuffle(allWie.filter(w => w !== e.answer)).slice(0, 3);
     PREP_QUIZ_BANK.push({ type: 'wie', sentence: e.sentence, answer: e.answer, phrase: e.context, en: '', distractors: dists });
   });
 }
 
 function getDistractors(correct) {
   const preps = ['op','van','aan','met','voor','over','in','naar','om','tegen','bij','uit','tot'];
-  return preps.filter(p => p !== correct).sort(() => Math.random() - 0.5).slice(0, 3);
+  return shuffle(preps.filter(p => p !== correct)).slice(0, 3);
 }
 
 let prepQuizFilter = 'all';
@@ -1832,7 +1832,7 @@ function nextPrepQuestion() {
   if (pool.length === 0) return;
   prepQuizCurrent = pool[Math.floor(Math.random() * pool.length)];
   const q = prepQuizCurrent;
-  const options = [q.answer, ...q.distractors].sort(() => Math.random() - 0.5);
+  const options = shuffle([q.answer, ...q.distractors]);
   const area = document.getElementById('prepQuizArea');
   const sentence = q.sentence.replace('___', '<span class="prepq-blank">?</span>');
   area.innerHTML = '<div class="prepq-sentence">' + sentence + '</div>'
@@ -3492,10 +3492,10 @@ function pdRenderLearn() {
 function pdGenerateQuestions() {
   const questions = [];
   // Type 1: What does [prefix] do?
-  const shuffled = [...DUTCH_PREFIXES].sort(() => Math.random() - 0.5);
+  const shuffled = shuffle([...DUTCH_PREFIXES]);
   for (const p of shuffled.slice(0, 8)) {
-    const others = DUTCH_PREFIXES.filter(x => x.prefix !== p.prefix).sort(() => Math.random() - 0.5).slice(0, 3);
-    const opts = [{ text: p.effect, correct: true }, ...others.map(o => ({ text: o.effect, correct: false }))].sort(() => Math.random() - 0.5);
+    const others = shuffle(DUTCH_PREFIXES.filter(x => x.prefix !== p.prefix)).slice(0, 3);
+    const opts = shuffle([{ text: p.effect, correct: true }, ...others.map(o => ({ text: o.effect, correct: false }))]);
     questions.push({
       type: 'effect',
       question: 'Wat doet het voorvoegsel',
@@ -3504,10 +3504,10 @@ function pdGenerateQuestions() {
     });
   }
   // Type 2: Which prefix means [meaning]?
-  const shuffled2 = [...DUTCH_PREFIXES].sort(() => Math.random() - 0.5);
+  const shuffled2 = shuffle([...DUTCH_PREFIXES]);
   for (const p of shuffled2.slice(0, 7)) {
-    const others = DUTCH_PREFIXES.filter(x => x.prefix !== p.prefix).sort(() => Math.random() - 0.5).slice(0, 3);
-    const opts = [{ text: p.prefix, correct: true }, ...others.map(o => ({ text: o.prefix, correct: false }))].sort(() => Math.random() - 0.5);
+    const others = shuffle(DUTCH_PREFIXES.filter(x => x.prefix !== p.prefix)).slice(0, 3);
+    const opts = shuffle([{ text: p.prefix, correct: true }, ...others.map(o => ({ text: o.prefix, correct: false }))]);
     questions.push({
       type: 'meaning',
       question: 'Welk voorvoegsel betekent',
@@ -3515,7 +3515,7 @@ function pdGenerateQuestions() {
       options: opts
     });
   }
-  return questions.sort(() => Math.random() - 0.5).slice(0, 10);
+  return shuffle(questions).slice(0, 10);
 }
 
 function pdStartQuiz() {
