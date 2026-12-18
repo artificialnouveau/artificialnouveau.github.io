@@ -6,7 +6,9 @@ indexing: false
 category: "Installation"
 ---
 
-**Coming soon.** Death in the Feed will be exhibited at [NGO DEI](https://www.ngodei.org/) (The Hague) and [The Hmm](https://thehmm.nl/) (Amsterdam) later in 2027.
+**COMING SOON.**
+
+Death in the Feed will be exhibited at [NGO DEI](https://www.ngodei.org/) (The Hague) and [The Hmm](https://thehmm.nl/) (Amsterdam) later in 2027.
 
 Death in the Feed is a two-part project about what happens to a person's online traces after they die.
 
