@@ -7,7 +7,7 @@
 
 const PM_BASE_VERBS = ['denken','doen','gaan','geven','halen','houden','kijken','laten','leggen','leiden','lichten','lopen','maken','slaan','staan','stellen','vallen','vangen','werken','zetten'];
 const PM_PREFIXES = ['aan','af','be','bij','door','her','in','mee','na','neer','om','ont','op','over','samen','terug','uit','ver','voor','weg'];
-const PM_LEVEL_COLORS = { A2: '#2d8a56', B1: '#1356A2', B2: '#e67e22', C1: '#D40920' };
+const PM_LEVEL_COLORS = { A2: '#2d8a56', B1: 'var(--mondrian-blue)', B2: '#e67e22', C1: '#D40920' };
 let pmMatrixData = null; // { [prefix]: { [base]: wordObj } }
 let pmHighlightRow = null;
 let pmHighlightCol = null;
@@ -460,7 +460,7 @@ async function initWoordfamilies() {
   });
   // Sort families by size
   const sorted = Object.entries(families).sort((a,b) => b[1].length - a[1].length);
-  const levelColors = { A2: '#2d8a56', B1: '#1356A2', B2: '#e67e22', C1: '#D40920' };
+  const levelColors = { A2: '#2d8a56', B1: 'var(--mondrian-blue)', B2: '#e67e22', C1: '#D40920' };
   const familyColors = TAG_COLORS;
 
   let html = '<div class="wf-grid">';
@@ -605,7 +605,7 @@ function exportMatrixPDF() {
     + '</div>'
     + '<div class="footer">www.' + siteUrl + '</div>';
 
-  openPrintDoc('Prefix Matrix \u2014 Dutchmaxxing', html, { css: css, accent: '#1356A2', buttonLabel: 'Print / Opslaan als PDF (Landscape!)' });
+  openPrintDoc('Prefix Matrix \u2014 Dutchmaxxing', html, { css: css, buttonLabel: 'Print / Opslaan als PDF (Landscape!)' });
 }
 
 function showWoordboomExport() {
@@ -780,7 +780,7 @@ function exportWoordboomPDF() {
 
   html += '<div class="footer">www.' + siteUrl + '</div>';
 
-  openPrintDoc('Woordboom \u2014 Dutchmaxxing', html, { css: css, accent: '#1356A2' });
+  openPrintDoc('Woordboom \u2014 Dutchmaxxing', html, { css: css });
 
   // Close the export panel
   document.getElementById('wtExportPanel').style.display = 'none';

@@ -46,7 +46,7 @@ function exportPhrases() {
   const cats = [...new Set(PHRASES.map(p => p.cat))];
   cats.forEach(cat => {
     const items = PHRASES.filter(p => p.cat === cat);
-    rows += '<h2 style="color:#1356A2;text-transform:uppercase;">' + (PHRASE_CAT_LABELS[cat] || cat) + ' (' + items.length + ')</h2>';
+    rows += '<h2 style="color:var(--mondrian-blue);text-transform:uppercase;">' + (PHRASE_CAT_LABELS[cat] || cat) + ' (' + items.length + ')</h2>';
     rows += '<table><thead><tr><th>Nederlands</th><th>Engels</th><th>Voorbeeld</th></tr></thead><tbody>';
     items.forEach(p => {
       rows += '<tr><td><strong>' + p.nl + '</strong></td><td>' + p.en + '</td><td style="font-style:italic;color:#666;font-size:11px;">' + p.example + '</td></tr>';

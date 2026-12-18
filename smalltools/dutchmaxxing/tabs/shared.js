@@ -6,13 +6,13 @@
 // ==========================================
 const VERB_PATTERNS = {
   'ij→ee→e': { color: '#D40920', label: 'ij \u2192 ee \u2192 e', example: 'schrijven' },
-  'ie→oo→o': { color: '#1356A2', label: 'ie \u2192 oo \u2192 o', example: 'vliegen' },
+  'ie→oo→o': { color: 'var(--mondrian-blue)', label: 'ie \u2192 oo \u2192 o', example: 'vliegen' },
   'i→o→o':   { color: '#b08600', label: 'i \u2192 o \u2192 o', example: 'beginnen' },
   'e→a→e':   { color: '#2d8a56', label: 'e \u2192 a \u2192 e', example: 'eten' },
   'e→a→o':   { color: '#8B4513', label: 'e \u2192 a \u2192 o', example: 'spreken' },
   'a→oe→a':  { color: '#555', label: 'a \u2192 oe \u2192 a', example: 'dragen' },
   'special':  { color: '#D40920', label: 'Bijzonder', example: 'zijn' },
-  'modal':    { color: '#1356A2', label: 'Modaal', example: 'kunnen' },
+  'modal':    { color: 'var(--mondrian-blue)', label: 'Modaal', example: 'kunnen' },
   'mixed':    { color: '#8B4513', label: 'Gemengd (t/d)', example: 'brengen' },
   'regular':  { color: '#2d8a56', label: 'Regelmatig (t/d)', example: 'werken' },
 };
@@ -91,7 +91,7 @@ function closeHelp() {
 let vnetData = [];
 
 const TAG_COLORS = {
-  werkwoord: '#D40920', bijvoeglijk: '#1356A2', zelfstandig: '#2d8a56', connector: '#F7D842',
+  werkwoord: '#D40920', bijvoeglijk: 'var(--mondrian-blue)', zelfstandig: '#2d8a56', connector: '#F7D842',
   bijwoord: '#e67e22', informeel: '#9b59b6', formeel: '#34495e', cultuur: '#e74c3c',
   dagelijks: '#3498db', gevoel: '#e91e63', mensen: '#ff9800', communicatie: '#00bcd4',
   scheidbaar: '#8bc34a', beweging: '#673ab7', verandering: '#009688', werk: '#795548',

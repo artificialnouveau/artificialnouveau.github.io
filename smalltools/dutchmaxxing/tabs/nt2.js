@@ -53,7 +53,7 @@ function exportScenarioWoordenschat(level) {
   const scenarios = cfg.scenarios();
   let rows = '';
   scenarios.forEach(s => {
-    rows += '<h2 style="color:#1356A2;margin-top:24px;">' + s.icon + ' ' + s.title + '</h2>';
+    rows += '<h2 style="color:var(--mondrian-blue);margin-top:24px;">' + s.icon + ' ' + s.title + '</h2>';
     rows += '<p style="font-size:11px;color:#666;margin-bottom:8px;">' + s.desc + '</p>';
     rows += '<table><thead><tr><th style="width:40%">Nederlands</th><th style="width:40%">Engels</th></tr></thead><tbody>';
     s.vocab.forEach(v => {
@@ -108,7 +108,7 @@ async function initOpNiveau() {
     prepCard += '<p style="margin:0 0 12px;">Vaste voorzetsels zijn niet logisch, je leert het <strong>paar</strong> uit je hoofd. Maar ze klitten samen per voorzetsel, en elk groepje heeft een &ldquo;mentale haak&rdquo;. Zeg de combinatie altijd hardop in een korte zin (&ldquo;Ik denk <strong>aan</strong> jou&rdquo;).</p>';
     prepCard += prepGroup('#1a237e', 'AAN', 'mentale gerichtheid op een persoon of een vast doel', '<strong>denken</strong> aan, <strong>herinneren</strong> aan, zich <strong>ergeren</strong> aan, een <strong>hekel hebben</strong> aan, <strong>wennen</strong> aan, <strong>verslaafd zijn</strong> aan, <strong>voorstellen</strong> aan, <strong>meedoen</strong>/deelnemen aan, <strong>toevoegen</strong> aan, <strong>geven</strong> aan, <strong>vertellen</strong> aan, <strong>vragen</strong> aan, <strong>besteden</strong> aan, <strong>leveren</strong> aan, <strong>toegeven</strong> aan, <strong>trekken</strong> aan');
     prepCard += prepGroup('#D40920', 'OP', 'een doelwit waar je je op richt, op mikt of op reageert', '<strong>wachten</strong> op, <strong>letten</strong> op, <strong>reageren</strong> op, <strong>rekenen</strong> op, <strong>hopen</strong> op, <strong>lijken</strong> op, de <strong>nadruk leggen</strong> op, zich <strong>richten</strong> op, zich <strong>voorbereiden</strong> op, <strong>passen</strong> op, <strong>stemmen</strong> op, <strong>controleren</strong> op, <strong>ingaan</strong> op, <strong>gericht zijn</strong> op, een <strong>effect hebben</strong> op');
-    prepCard += prepGroup('#1356A2', 'OVER', 'een onderwerp waar je &ldquo;omheen&rdquo; denkt of praat', '<strong>nadenken</strong> over, <strong>praten</strong> over, <strong>klagen</strong> over, <strong>beslissen</strong> over, <strong>enthousiast zijn</strong> over, <strong>dromen</strong> over (ook: van)');
+    prepCard += prepGroup('var(--mondrian-blue)', 'OVER', 'een onderwerp waar je &ldquo;omheen&rdquo; denkt of praat', '<strong>nadenken</strong> over, <strong>praten</strong> over, <strong>klagen</strong> over, <strong>beslissen</strong> over, <strong>enthousiast zijn</strong> over, <strong>dromen</strong> over (ook: van)');
     prepCard += prepGroup('#2d8a56', 'MET', 'samen met, een partner of een instrument', '<strong>oefenen</strong> met, <strong>beginnen</strong> met, <strong>stoppen</strong> met, <strong>doorgaan</strong> met, <strong>helpen</strong> met, <strong>delen</strong> met, <strong>trouwen</strong> met, <strong>vergelijken</strong> met, <strong>rekening houden</strong> met, <strong>doorbrengen</strong> met (tijd)');
     prepCard += prepGroup('#e08a00', 'NAAR', 'beweging of richting naartoe, ook met ogen en oren', '<strong>kijken</strong> naar, <strong>luisteren</strong> naar, <strong>zoeken</strong> naar, <strong>staren</strong> naar, <strong>wijzen</strong> naar, <strong>gaan</strong> naar, <strong>brengen</strong> naar, <strong>onderzoek doen</strong> naar, <strong>verlangen</strong> naar, <strong>schrijven</strong> naar (ook: aan)');
     prepCard += prepGroup('#6a1b9a', 'VAN', 'bron, herkomst, of een sterke emotie-prikkel', '<strong>houden</strong> van, <strong>genieten</strong> van, <strong>schrikken</strong> van, <strong>leren</strong> van, <strong>afhankelijk zijn</strong> van, <strong>afstand nemen</strong> van, <strong>opkijken</strong> van, <strong>balen</strong> van, <strong>weten</strong> van');
@@ -145,7 +145,7 @@ async function initOpNiveau() {
       '<li><strong>...dat</strong> (omdat, doordat, voordat, nadat) sends the verb to the END; <strong>daar...</strong> (daarom, daardoor) triggers inversion (verb in 2nd position).</li>'
       + '<li><strong>omdat</strong> = chosen/personal reason; <strong>doordat</strong> = external cause nobody picked.</li>'
       + '<li>Nevenschikkend (en, maar, of, want, dus) keeps normal word order.</li>');
-    gramCard += gramBlock('#1356A2', 'H2 &mdash; Stad', 'Passief &amp; er',
+    gramCard += gramBlock('var(--mondrian-blue)', 'H2 &mdash; Stad', 'Passief &amp; er',
       '<li>Passive = <strong>worden</strong> + voltooid deelwoord (<strong>zijn</strong> + deelwoord in the perfect).</li>'
       + '<li><strong>er</strong> as dummy subject when there is no agent.</li>');
     gramCard += gramBlock('#2d8a56', 'H3 &mdash; Progressief', 'Er (the big one) + het',
@@ -211,7 +211,7 @@ async function initOpNiveau() {
           h += '<div style="border:1px solid #eee;border-radius:4px;padding:6px 8px;background:#fafafa;">';
           h += '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;"><span class="nt2-vocab-nl">' + w.nl + '</span><span class="nt2-vocab-en">' + w.en + '</span></div>';
           if (w.note) { const noteClean = w.note.replace(/^Op Niveau [A-Z0-9]+[\s.:-]*/i, '').replace(/^Positief[\s.:-]*/i, ''); if (noteClean) h += '<div style="font-size:11px;color:#555;margin-top:3px;line-height:1.4;">' + noteClean + '</div>'; }
-          if (w.example) h += '<div style="font-size:11px;color:#1356A2;margin-top:2px;font-style:italic;">' + w.example + '</div>';
+          if (w.example) h += '<div style="font-size:11px;color:var(--mondrian-blue);margin-top:2px;font-style:italic;">' + w.example + '</div>';
           h += '</div>';
         });
         h += '</div>';
@@ -275,7 +275,7 @@ async function initOpNiveau() {
     const chVocab = vocabByChapter[c.ch] || [];
     let rows = '';
     // Grammar
-    rows += '<h2 style="color:#1356A2;">Grammatica</h2>';
+    rows += '<h2 style="color:var(--mondrian-blue);">Grammatica</h2>';
     c.grammar.forEach(g => {
       if (typeof g === 'string') {
         rows += '<div style="display:inline-block;padding:4px 10px;border:2px solid #000;background:#f5f5f5;font-size:12px;font-weight:600;margin:0 4px 4px 0;">' + g + '</div>';
@@ -415,7 +415,7 @@ async function initOpNiveau() {
     const last = (q.idx + 1 >= q.queue.length);
     const fb = document.getElementById('onvQuizFeedback');
     fb.innerHTML = (correct ? '<span style="color:#2d8a56;font-weight:700;">Goed!</span> ' : '<span style="color:var(--mondrian-red);font-weight:700;">Helaas, het juiste antwoord staat groen.</span>')
-      + (w.example ? '<div style="font-style:italic;color:#1356A2;font-size:13px;margin-top:4px;">' + w.example + '</div>' : '')
+      + (w.example ? '<div style="font-style:italic;color:var(--mondrian-blue);font-size:13px;margin-top:4px;">' + w.example + '</div>' : '')
       + '<button onclick="nextOnvQuiz()" style="display:block;margin-top:10px;padding:8px 18px;background:var(--mondrian-blue);color:#fff;border:2px solid var(--mondrian-black);font-family:Inter,sans-serif;cursor:pointer;">' + (last ? 'Resultaat' : 'Volgende') + ' &rarr;</button>';
   };
 

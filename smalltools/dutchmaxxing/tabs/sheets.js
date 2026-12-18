@@ -266,7 +266,7 @@ function generateSheetHebbenZijn() {
   const both = VERBS.filter(v => v.aux.includes('/') || (v.aux.includes('heeft') && v.aux.includes('is'))).sort((a,b) => a.inf.localeCompare(b.inf));
 
   let rows = '<div style="display:flex;gap:20px;flex-wrap:wrap;">';
-  rows += '<div style="flex:1;min-width:280px;"><h2 style="color:#1356A2;">HEEFT (' + heeft.length + ')</h2>';
+  rows += '<div style="flex:1;min-width:280px;"><h2 style="color:var(--mondrian-blue);">HEEFT (' + heeft.length + ')</h2>';
   rows += '<table><thead><tr><th>Infinitief</th><th>Engels</th><th>V.D.</th></tr></thead><tbody>';
   heeft.forEach(v => { rows += '<tr><td><strong>' + v.inf + '</strong></td><td>' + v.en + '</td><td>' + v.pp + '</td></tr>'; });
   rows += '</tbody></table></div>';
@@ -305,7 +305,7 @@ function generateSheetPrepByPrep() {
   let rows = '';
   preps.forEach(prep => {
     const items = grouped[prep].sort((a,b) => a.phrase.localeCompare(b.phrase));
-    rows += '<h2 style="color:#1356A2;text-transform:uppercase;">' + prep + ' (' + items.length + ')</h2>';
+    rows += '<h2 style="color:var(--mondrian-blue);text-transform:uppercase;">' + prep + ' (' + items.length + ')</h2>';
     rows += '<table><thead><tr><th>Uitdrukking</th><th>Engels</th><th>Voorbeeld</th></tr></thead><tbody>';
     items.forEach(v => { rows += '<tr><td><strong>' + v.phrase + '</strong></td><td>' + v.en + '</td><td style="font-style:italic;color:#666;">' + v.example + '</td></tr>'; });
     rows += '</tbody></table>';
@@ -326,7 +326,7 @@ function generateSheetPrepAlpha() {
 }
 
 function generateSheetFlashcards(verbs) {
-  let rows = '<style>.fc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;}.fc-card{border:2px dashed #999;padding:12px 10px;text-align:center;page-break-inside:avoid;}.fc-inf{font-weight:700;font-size:14px;color:#000;}.fc-en{font-size:10px;color:#666;margin:4px 0;}.fc-forms{font-size:11px;color:#1356A2;}.fc-aux{font-size:9px;color:#D40920;margin-top:2px;}</style>';
+  let rows = '<style>.fc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;}.fc-card{border:2px dashed #999;padding:12px 10px;text-align:center;page-break-inside:avoid;}.fc-inf{font-weight:700;font-size:14px;color:#000;}.fc-en{font-size:10px;color:#666;margin:4px 0;}.fc-forms{font-size:11px;color:var(--mondrian-blue);}.fc-aux{font-size:9px;color:#D40920;margin-top:2px;}</style>';
   rows += '<div class="fc-grid">';
   verbs.forEach(v => {
     rows += '<div class="fc-card"><div class="fc-inf">' + v.inf + '</div><div class="fc-en">' + v.en + '</div><div class="fc-forms">' + v.imp_s + ' / ' + v.pp + '</div><div class="fc-aux">' + v.aux + '</div></div>';
@@ -359,7 +359,7 @@ function generateSheetCombined() {
     verbs.forEach(v => { rows += '<tr><td><strong>' + v.inf + '</strong></td><td>' + v.en + '</td><td>' + v.imp_s + '</td><td>' + v.pp + '</td><td>' + v.aux + '</td></tr>'; });
     rows += '</tbody></table>';
   }
-  rows += '<h2 style="color:#1356A2;margin-top:30px;">VASTE VOORZETSELS (' + PREPOSITION_VERBS.length + ')</h2>';
+  rows += '<h2 style="color:var(--mondrian-blue);margin-top:30px;">VASTE VOORZETSELS (' + PREPOSITION_VERBS.length + ')</h2>';
   const prepGrouped = {};
   PREPOSITION_VERBS.forEach(v => { if (!prepGrouped[v.prep]) prepGrouped[v.prep] = []; prepGrouped[v.prep].push(v); });
   for (const [prep, items] of Object.entries(prepGrouped)) {
@@ -383,7 +383,7 @@ function generateSheetConjunctions() {
   rows += '<table><thead><tr><th>Voegwoord</th><th>Engels</th><th>Voorbeeldzin</th><th>Vertaling</th></tr></thead><tbody>';
   connectors.filter(c => onderschikkend.includes(c.nl)).sort((a,b) => a.nl.localeCompare(b.nl)).forEach(c => { rows += '<tr><td><strong>' + c.nl + '</strong></td><td>' + c.en + '</td><td style="font-style:italic;">' + c.example + '</td><td style="color:#666;font-size:11px;">' + c.example_en + '</td></tr>'; });
   rows += '</tbody></table>';
-  rows += '<h2 style="color:#1356A2;">Nevenschikkend (woordvolgorde blijft normaal)</h2>';
+  rows += '<h2 style="color:var(--mondrian-blue);">Nevenschikkend (woordvolgorde blijft normaal)</h2>';
   rows += '<div class="tip">Onthoud: <strong>en, maar, of, want, dus</strong></div>';
   rows += '<h2 style="color:#2d8a56;">Correlatief (gekoppelde voegwoorden)</h2>';
   rows += '<table><thead><tr><th>Voegwoord</th><th>Engels</th><th>Voorbeeldzin</th><th>Vertaling</th></tr></thead><tbody>';
@@ -432,7 +432,7 @@ function generateCustomSheet() {
       rows += '</tbody></table>';
     }
   } else if (layout === 'flashcards') {
-    rows += '<style>.fc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;}.fc-card{border:2px dashed #999;padding:12px 10px;text-align:center;page-break-inside:avoid;}.fc-inf{font-weight:700;font-size:14px;}.fc-en{font-size:10px;color:#666;margin:4px 0;}.fc-forms{font-size:11px;color:#1356A2;}.fc-aux{font-size:9px;color:#D40920;margin-top:2px;}</style>';
+    rows += '<style>.fc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;}.fc-card{border:2px dashed #999;padding:12px 10px;text-align:center;page-break-inside:avoid;}.fc-inf{font-weight:700;font-size:14px;}.fc-en{font-size:10px;color:#666;margin:4px 0;}.fc-forms{font-size:11px;color:var(--mondrian-blue);}.fc-aux{font-size:9px;color:#D40920;margin-top:2px;}</style>';
     rows += '<div class="fc-grid">';
     selVerbs.forEach(v => { rows += '<div class="fc-card"><div class="fc-inf">' + v.inf + '</div><div class="fc-en">' + v.en + '</div><div class="fc-forms">' + v.imp_s + ' / ' + v.pp + '</div><div class="fc-aux">' + v.aux + '</div></div>'; });
     selPreps.forEach(v => { rows += '<div class="fc-card"><div class="fc-inf">' + v.phrase + '</div><div class="fc-en">' + v.en + '</div><div class="fc-forms">' + v.prep + '</div></div>'; });
@@ -457,8 +457,8 @@ function generateCustomSheet() {
       selPreps.forEach(v => { if (!grouped[v.prep]) grouped[v.prep] = []; grouped[v.prep].push(v); });
       rows += '<h2>Vaste Voorzetsels — Gegroepeerd</h2>';
       for (const [prep, items] of Object.entries(grouped)) {
-        rows += '<div style="margin:16px 0;padding:12px;border-left:6px solid #1356A2;background:#fafafa;">';
-        rows += '<h3 style="margin:0 0 8px;color:#1356A2;text-transform:uppercase;">' + prep + '</h3>';
+        rows += '<div style="margin:16px 0;padding:12px;border-left:6px solid var(--mondrian-blue);background:#fafafa;">';
+        rows += '<h3 style="margin:0 0 8px;color:var(--mondrian-blue);text-transform:uppercase;">' + prep + '</h3>';
         rows += '<div style="display:flex;flex-wrap:wrap;gap:8px;">';
         items.forEach(v => { rows += '<span style="background:#fff;border:1px solid #ddd;padding:4px 10px;font-size:13px;"><strong>' + v.phrase + '</strong> <span style="color:#666;">(' + v.en + ')</span></span>'; });
         rows += '</div></div>';
@@ -483,7 +483,7 @@ function generateCustomSheet() {
     if (selVerbs.length > 0) {
       rows += '<h2>Werkwoorden met voorbeelden</h2>';
       selVerbs.forEach(v => {
-        rows += '<div style="margin:10px 0;padding:10px;border-left:4px solid #1356A2;background:#fafafa;">';
+        rows += '<div style="margin:10px 0;padding:10px;border-left:4px solid var(--mondrian-blue);background:#fafafa;">';
         rows += '<div style="font-weight:700;font-size:14px;">' + v.inf + ' <span style="color:#666;font-weight:400;">— ' + v.en + '</span></div>';
         rows += '<div style="font-size:12px;color:#555;margin-top:4px;">Imp: ' + v.imp_s + ' / ' + v.imp_p + ' | V.D.: ' + v.pp + ' | ' + v.aux + '</div>';
         rows += '</div>';
