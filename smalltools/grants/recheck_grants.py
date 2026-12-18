@@ -30,10 +30,15 @@ from urllib.parse import urlparse
 from anthropic import Anthropic
 
 from grants_bot import call_claude_json, fetch_page_text, parse_iso_date, set_output
+# grants_bot puts smalltools/ on sys.path for _desk_common.
+from _desk_common import atomic_write  # noqa: E402
+from _desk_common import load_state as _load_state  # noqa: E402
+from taxonomy import CATEGORIES, PRIMARY_REGIONS
 
 HERE = Path(__file__).parent
 GRANTS_FILE = HERE / "grants.json"
-INDEX_FILE = HERE / "index.html"
+# The desk page template, which holds the Watch for next round drawer.
+INDEX_FILE = HERE / "_index.src.html"
 STATE_FILE = HERE / ".recheck_state.json"
 PR_BODY_FILE = Path("/tmp/recheck_pr_body.md")
 
@@ -94,8 +99,8 @@ OTHERWISE return JSON strictly matching:
   "title": "string (name including the new year/edition)",
   "organization": "string",
   "location": "string (city/country and any residency restriction)",
-  "region": "EU"|"US"|"UK"|"NL"|"Asia"|"Africa"|"Canada"|"Australia"|"LatAm"|"Remote"|"Worldwide",
-  "category": "ai"|"tech"|"research"|"writers"|"film"|"arts"|"game"|"design"|"curator"|"audio"|"cross",
+  "region": @REGIONS@,
+  "category": @CATEGORIES@,
   "amount": "string (with currency)",
   "deadline": "YYYY-MM-DD",
   "url": "string (the page describing the open call)",
@@ -104,15 +109,15 @@ OTHERWISE return JSON strictly matching:
   "confidence": 0.0-1.0
 }}
 Respond with the JSON object only, no commentary."""
+# The region and category enums come from taxonomy.json ("curator" is a type
+# since 19 Nov 2026, not a category).
+WATCHLIST_PROMPT = (WATCHLIST_PROMPT
+                    .replace("@REGIONS@", "|".join(f'"{r}"' for r in PRIMARY_REGIONS))
+                    .replace("@CATEGORIES@", "|".join(f'"{c}"' for c in CATEGORIES)))
 
 
 def load_state() -> dict:
-    if STATE_FILE.exists():
-        try:
-            return json.loads(STATE_FILE.read_text())
-        except json.JSONDecodeError:
-            pass
-    return {}
+    return _load_state(STATE_FILE, {})
 
 
 def org_key(org: str) -> str:
@@ -169,13 +174,6 @@ def next_year_id(old_id: str, deadline: str, existing_ids: set[str]) -> str:
     return f"{stripped}-{deadline[:7]}-{n}"
 
 
-def atomic_write(path: Path, text: str) -> None:
-    """Write via a temp file + rename so a killed run never leaves a truncated file."""
-    tmp = path.with_suffix(path.suffix + ".tmp")
-    tmp.write_text(text, encoding="utf-8")
-    os.replace(tmp, path)
-
-
 def safe_url(candidate, fallback: str) -> str:
     """Model output is untrusted: keep only http(s) URLs, else the known page."""
     url = str(candidate or "").strip()
@@ -210,7 +208,7 @@ def build_entry(old: dict, ex: dict, today: date, existing_ids: set[str]) -> dic
 
 
 def parse_watchlist(html: str) -> list[dict]:
-    """Parse the Watch for next round drawer items out of index.html."""
+    """Parse the Watch for next round drawer items out of the desk page template."""
     m = re.search(r'<ul class="watchlist-list" id="watchlist-list">.*?</ul>', html, re.DOTALL)
     if not m:
         return []
@@ -246,17 +244,13 @@ def pick_watchlist_candidates(items: list[dict], state: dict, today: date) -> li
 
 def build_watchlist_entry(it: dict, ex: dict, today: date) -> dict:
     slug = re.sub(r"[^a-z0-9]+", "-", str(ex.get("title", it["title"])).lower()).strip("-")[:60]
-    cat = ex.get("category") if ex.get("category") in (
-        "ai", "tech", "research", "writers", "film", "arts", "game",
-        "design", "curator", "audio", "cross") else "arts"
+    cat = ex.get("category") if ex.get("category") in CATEGORIES else "arts"
     return {
         "id": slug,
         "title": str(ex.get("title") or it["title"]).strip()[:160],
         "organization": str(ex.get("organization", "")).strip() or it["title"],
         "location": str(ex.get("location", "")).strip(),
-        "region": ex.get("region") if ex.get("region") in (
-            "EU", "US", "UK", "NL", "Asia", "Africa", "Canada",
-            "Australia", "LatAm", "Remote", "Worldwide") else "Worldwide",
+        "region": ex.get("region") if ex.get("region") in PRIMARY_REGIONS else "Worldwide",
         "amount": str(ex.get("amount", "")).strip(),
         "duration": "",
         "startDate": None,

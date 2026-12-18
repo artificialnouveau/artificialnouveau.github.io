@@ -21,7 +21,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
+          python-version: '3.12'
 
       # Fails (and GitHub emails you) only when a link is broken: a 404/410 or
       # a page that says the call is closed. Sites that refuse scripts are

@@ -57,3 +57,8 @@ job-search.txt
 # Private business letter (the HTML source carries the street address and
 # VAT/KvK numbers too, so the whole folder stays out of the public repo)
 cv/dji-letter/
+
+# Generated at build time (scripts/build_site_index.py in jekyll.yml)
+/sitemap.xml
+/robots.txt
+/llms.txt
