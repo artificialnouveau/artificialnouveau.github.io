@@ -81,7 +81,17 @@ The site is a printed artifact. The page is paper stock with a subtle two-layer 
 
 Density is editorial: full-width uppercase grotesk mastheads, serif prose at a comfortable measure, and mono metadata in gutters and labels. There is no dark mode; the one dark surface is the near-black (#0b0b0b) background behind canvases and video, kept so media output is not washed out by the paper. The system rejects the site's former vaporwave theme outright: no neon glow, no scanlines, no terminal window chrome, no cyan borders.
 
-Every Jekyll page and standalone subsite loads the single stylesheet `assets/css/paper.css`; the homepage `index.html` carries its own inline copy of the token values, and when a token changes it must change in both places.
+Tokens live in one file, `_includes/css/tokens.css` (the Young Serif `@font-face` plus the `--po-*` custom properties). Everything else reaches them through Jekyll includes:
+
+- `assets/css/site.css` (tokens + `_includes/css/theme.css`) is the shared sheet for every page built with a layout.
+- Page sheets sit in `assets/css/<page>.css` and are listed in front matter as `css: [name]`. Pages that draw their own chrome (portfolio, 404, the artist profiles) set `stylesheet: none` and their sheet includes the tokens itself.
+- The homepage inlines its critical CSS: `head_style: home.css` puts the tokens and `_includes/css/home.css` into a `<style>` block.
+- `assets/css/paper.css` is the frozen legacy sheet, loaded only under `/smalltools/`. It keeps the alias and neutralizer rules those tool pages still lean on. Do not use it for new pages.
+- Layouts: `default` (site chrome), `bare` (shared head and footer, no chrome), `post`, `gallery`, `redirect`. `_includes/head.html` is the one `<head>`: favicons, theme colour, robots, hand-written meta (`head_meta`), stylesheets and GoatCounter. Pages must not add their own GoatCounter snippet.
+
+CV facts and the publications list are data: `_data/cv.yml` and `_data/publications.yml` feed the homepage, `/cv/`, `/press/`, `/publications/` and the artist profiles.
+
+Change a token once in `tokens.css` and every page follows.
 
 **Key Characteristics:**
 - Paper ground (#efe9dc) with dot-grain texture; ink (#14100c) does all structural work.
@@ -146,7 +156,7 @@ Rows (publication items, entries) are separated by 1px hairlines; row hover is a
 
 ## Elevation & Depth
 
-Flat by default. The page is one sheet of paper; nothing floats over it. Depth exists in exactly two sanctioned forms: letterpress insets that press interactive ink blocks *into* the stock, and a soft ambient lift reserved for bento gallery cards on hover. The legacy neutralizer in `paper.css` actively strips every other shadow (`box-shadow: none !important` on headings, cards, images, tables).
+Flat by default. The page is one sheet of paper; nothing floats over it. Depth exists in exactly two sanctioned forms: letterpress insets that press interactive ink blocks *into* the stock, and a soft ambient lift reserved for bento gallery cards on hover. Headings, cards, images and tables carry no shadow.
 
 ### Shadow Vocabulary
 - **Letterpress rest** (`box-shadow: inset 0 1px 0 rgba(255,255,255,0.14), inset 0 -1px 0 rgba(0,0,0,0.5)`): the default button state; a hairline highlight along the top edge, shadow along the bottom.
@@ -207,11 +217,11 @@ The cursor is a printer's registration mark (26px SVG data-URI) drawn twice, a 3
 - **Do** keep button depth inset; hover deepens the press and turns the block Registration Red (The Letterpress Rule).
 - **Do** keep all transitions at 0.12s ease for colour and shadow, 0.28s cubic-bezier(0.22,1,0.36,1) for the bento lift, and honor prefers-reduced-motion by keeping state changes while dropping movement.
 - **Do** keep mono metadata at 11px or above, uppercase only when the string is short; long venue and author lines run normal case.
-- **Do** change token values in both `assets/css/paper.css` and the inline `<style>` in `index.html`; they are the same system in two files.
+- **Do** change token values only in `_includes/css/tokens.css`, and keep page CSS in `assets/css/<page>.css` rather than inline `<style>` blocks.
 
 ### Don't:
 - **Don't** put cyan (or any second hue) borders on images, or any border-radius on buttons, inputs, or flat cards; the system is square except bento cards (14px), chips (2px), and the pill badges.
-- **Don't** add typing animations, scanlines, glow, text-shadow, or terminal window chrome; the legacy neutralizer exists to kill exactly these.
+- **Don't** add typing animations, scanlines, glow, text-shadow, or terminal window chrome.
 - **Don't** set functional text below 11px, and never run long meta strings in uppercase.
 - **Don't** float elements with outward drop shadows; outward shadow belongs to bento gallery cards alone, and even there it stays ink-tinted and soft.
 - **Don't** box content to create hierarchy; use rule weight and type weight instead of panels and background fields.

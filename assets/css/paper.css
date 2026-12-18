@@ -713,10 +713,6 @@ textarea {
     cursor: text !important;
 }
 
-/* The drone cursor belongs to the old theme; keep its elements hidden in
-   case a cached page still injects them. */
-.drone { display: none !important; }
-
 /* ---------- Surveillance tracker bar ----------
    tracker.js injects its own <style> at runtime, after this file, so
    these need !important to win regardless of source order. */
