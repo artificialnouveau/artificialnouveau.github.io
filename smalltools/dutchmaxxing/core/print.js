@@ -7,7 +7,7 @@
 //                       doctype/head, links css/print.css (+ opts.sheet), and loads
 //                       core/print-page.js, which adds the floating print button.
 //   opts.css          page-specific CSS string
-//   opts.sheet        name of a shared stylesheet in css/ (e.g. 'print-doc')
+//   opts.sheet        name (or array of names) of shared stylesheets in css/ (e.g. 'print-doc')
 //   opts.head         extra HTML for <head> (e.g. a font stylesheet link)
 //   opts.accent       print button colour (default mondrian blue)
 //   opts.buttonLabel  print button text
@@ -29,7 +29,7 @@ function openPrintDoc(title, bodyHtml, opts) {
     + '<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">'
     + '<title>' + title + '</title>'
     + '<link rel="stylesheet" href="' + printAssetUrl('css/print.css') + '">'
-    + (opts.sheet ? '<link rel="stylesheet" href="' + printAssetUrl('css/' + opts.sheet + '.css') + '">' : '')
+    + [].concat(opts.sheet || []).map(n => '<link rel="stylesheet" href="' + printAssetUrl('css/' + n + '.css') + '">').join('')
     + (opts.css ? '<style>' + opts.css + '</style>' : '')
     + (opts.head || '')
     + '</head><body data-accent="' + printAttr(opts.accent || '#1356A2') + '"'

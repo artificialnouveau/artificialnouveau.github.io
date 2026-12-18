@@ -51,7 +51,7 @@ function escapeHTML(str) {
 // ==========================================
 function generatePDFContent(title, rows) {
   const siteUrl = 'artificialnouveau.com/smalltools/dutchmaxxing';
-  openPrintDoc(title, '<h1>Dutchmaxxing \u2014 ' + title + '</h1><p style="color:#666;font-size:11px;">Gegenereerd op ' + new Date().toLocaleDateString('nl-NL') + '</p>' + rows + '<div class="pdf-footer">www.' + siteUrl + '</div>', { sheet: 'print-doc' });
+  openPrintDoc(title, '<h1>Dutchmaxxing \u2014 ' + title + '</h1><p style="color:#666;font-size:11px;">Gegenereerd op ' + new Date().toLocaleDateString('nl-NL') + '</p>' + rows + '<div class="pdf-footer">www.' + siteUrl + '</div>', { sheet: ['print-doc', 'content'] });
 }
 
 function exportAllVerbs() {
