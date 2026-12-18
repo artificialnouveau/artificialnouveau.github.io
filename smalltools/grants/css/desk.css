@@ -933,7 +933,7 @@ body {
 .folder.is-archive .folder-tab { background: var(--archive); border-color: var(--archive); }
 .folder.is-archive:hover { transform: translate(-1px, -4px); box-shadow: 4px 6px 0 var(--ink-mute); }
 
-/* Tab label is also the visible tab graphic — sized to fit its content */
+/* Tab label is also the visible tab graphic, sized to fit its content */
 .folder .folder-tab {
   position: absolute;
   top: -10px;

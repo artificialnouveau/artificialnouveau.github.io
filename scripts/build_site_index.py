@@ -181,7 +181,7 @@ def title_and_summary(path):
     if not title:
         m = re.search(r"<title>([^<]*)</title>", text, re.I)
         title = m.group(1).strip() if m else path.parent.name
-    # House style has no em dashes; page titles like "Tool — Name" read as "Tool: Name".
+    # House style has no em dashes (U+2014): "Tool <dash> Name" titles read as "Tool: Name".
     return (re.sub(r"\s*\u2014\s*", ": ", title),
             re.sub(r"\s*\u2014\s*", ", ", field("excerpt") or field("description")))
 
