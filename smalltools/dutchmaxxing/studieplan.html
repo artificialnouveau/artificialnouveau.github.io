@@ -295,6 +295,7 @@ header a:hover{text-decoration:underline;}
 
 <div class="toast" id="toast"></div>
 
+<script src="core/store.js"></script>
 <script>
 // ---------- REFERENCE CONTENT ----------
 const REF = `
@@ -661,12 +662,11 @@ function buildExercise(level,cat,fresh){
 // Bewaart de gegenereerde vragen EN je antwoorden, zodat een refresh je
 // oefening niet wist. Een nieuwe set komt alleen bij 'opnieuw' / '+ meer'
 // of als je van niveau/onderdeel wisselt.
-const QKEY="nt2quiz_v1";
 let ANS={}, quizRestored=false, pendingBuild=false;
 function saveQuiz(){
-  try{ localStorage.setItem(QKEY,JSON.stringify({level:EXLEVEL,cat:EXCAT,qs:QBUILT['hub']||[],ans:ANS})); }catch(e){}
+  store.set('studieplanQuiz',{level:EXLEVEL,cat:EXCAT,qs:QBUILT['hub']||[],ans:ANS});
 }
-function loadQuiz(){ try{ return JSON.parse(localStorage.getItem(QKEY)||"null"); }catch(e){ return null; } }
+function loadQuiz(){ return store.get('studieplanQuiz',null); }
 function applyAns(i){
   const a=ANS[i]; if(!a) return; const q=(QBUILT['hub']||[])[i]; if(!q) return;
   if(q.t==='fill'){
@@ -762,7 +762,6 @@ function updateScore(id){
 }
 
 // ---------- DAGELIJKSE OEFENRONDE ----------
-const ROUNDKEY="nt2round_v1";
 const ROUND_CATS=[
   {c:'gemengd',label:'Gemengd'},{c:'lezen',label:'Lezen'},{c:'spreken',label:'Spreken'},
   {c:'schrijven',label:'Schrijven'},{c:'woord',label:'Woordenschat'},{c:'grammatica',label:'Grammatica'}
@@ -773,12 +772,12 @@ function todayStr(){ return dstr(new Date()); }
 function yesterdayStr(){ const d=new Date(); d.setDate(d.getDate()-1); return dstr(d); }
 let round=loadRound();
 function loadRound(){
-  let r; try{ r=JSON.parse(localStorage.getItem(ROUNDKEY)||"null"); }catch(e){ r=null; }
+  let r=store.get('studieplanRound',null);
   if(!r||typeof r!=='object') r={date:'',done:{},streak:0,lastFull:''};
   if(r.date!==todayStr()){ r.done={}; r.date=todayStr(); }   // nieuwe dag -> afvinkjes resetten
   return r;
 }
-function saveRound(){ try{ localStorage.setItem(ROUNDKEY,JSON.stringify(round)); }catch(e){} }
+function saveRound(){ store.set('studieplanRound',round); }
 function rKey(lvl,cat){ return lvl+'|'+cat; }
 function roundTotal(){ return ROUND_LEVELS.length*ROUND_CATS.length; }
 function roundDone(){ return Object.keys(round.done).filter(k=>round.done[k]).length; }

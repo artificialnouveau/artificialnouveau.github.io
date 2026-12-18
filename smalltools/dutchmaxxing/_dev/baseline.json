@@ -258,6 +258,18 @@
    }
   },
   "interactions": {
+   "help:sheets": {
+    "els": 15,
+    "buttons": 1,
+    "rows": 0,
+    "inputs": 0,
+    "inlineStyles": 0,
+    "len": 523,
+    "lines": 11,
+    "sorted": "eac2913f3cdc",
+    "ordered": "ae0501aff2c5",
+    "styles": "1c6f3467b9bf"
+   },
    "spiek:search-werk": {
     "els": 9754,
     "buttons": 113,
@@ -269,6 +281,18 @@
     "sorted": "1292b438d43a",
     "ordered": "52d75afbfc68",
     "styles": "c167ed6efb52"
+   },
+   "vocab-themas:B2": {
+    "els": 4383,
+    "buttons": 5,
+    "rows": 0,
+    "inputs": 67,
+    "inlineStyles": 2,
+    "len": 2760,
+    "lines": 208,
+    "sorted": "d44cb2be67b5",
+    "ordered": "fc602f21310a",
+    "styles": "ef9fd8b8cfae"
    },
    "exam-spreken:firstSet": {
     "els": 456,
@@ -1181,8 +1205,89 @@
   },
   "storageKeys": [
    "dutchmaxxing_d10_2026-12-18",
-   "dutchmaxxing_exam_level"
+   "dutchmaxxing_exam_level",
+   "nt2vocablevel_v1"
   ]
+ },
+ "index.html (legacy storage)": {
+  "errors": [],
+  "tabs": {
+   "d10": {
+    "els": 14,
+    "buttons": 2,
+    "rows": 0,
+    "inputs": 0,
+    "inlineStyles": 1,
+    "len": 53,
+    "lines": 5,
+    "sorted": "e3b14e43dd09",
+    "ordered": "120c44d784b7",
+    "styles": "932ea8b3c450"
+   },
+   "examen": {
+    "els": 981,
+    "buttons": 74,
+    "rows": 0,
+    "inputs": 0,
+    "inlineStyles": 17,
+    "len": 15699,
+    "lines": 580,
+    "sorted": "1c3760bbde26",
+    "ordered": "dfe6bb82c956",
+    "styles": "2351b0dda0f8"
+   },
+   "studieplan": {
+    "els": 623,
+    "buttons": 32,
+    "rows": 36,
+    "inputs": 19,
+    "inlineStyles": 5,
+    "len": 5757,
+    "lines": 176,
+    "sorted": "c2c2a574ca9c",
+    "ordered": "37a12c983d43",
+    "styles": "fb961fd73ad1"
+   }
+  },
+  "subtabs": {
+   "vocab-themas": {
+    "els": 4383,
+    "buttons": 5,
+    "rows": 0,
+    "inputs": 67,
+    "inlineStyles": 2,
+    "len": 2760,
+    "lines": 208,
+    "sorted": "d0f406440ae2",
+    "ordered": "8ac12b60704a",
+    "styles": "70b58f853178"
+   },
+   "vocab-flashcards": {
+    "els": 26,
+    "buttons": 4,
+    "rows": 0,
+    "inputs": 0,
+    "inlineStyles": 2,
+    "len": 248,
+    "lines": 15,
+    "sorted": "74ad4b0ca8e0",
+    "ordered": "34fd4747ceae",
+    "styles": "f6332359fdb4"
+   }
+  },
+  "storage": {
+   "dutchmaxxing_d10_2026-10-01": "{\"words\":[\"oud\"]}",
+   "dutchmaxxing_d10_2026-12-18": "{\"words\":[\"zalig\",\"melden\",\"nota bene\",\"afbrokkelen\",\"ontsnappen\",\"verwezenlijken\",\"wappie\",\"uitbuiken\",\"gedogen\",\"aanraken\"]}",
+   "dutchmaxxing_d10_progress_2026-10-01": "{\"results\":[]}",
+   "dutchmaxxing_d10_progress_2026-12-18": "{\"results\":[{\"nl\":\"zalig\",\"knew\":true}]}",
+   "dutchmaxxing_exam_level": "b2",
+   "dutchmaxxing_srs": "{\"cards\":{\"zalig\":{\"interval\":1,\"repetition\":1,\"efactor\":2.5,\"due\":1,\"correct\":1,\"total\":1},\"melden\":{\"interval\":6,\"repetition\":2,\"efactor\":2.6,\"due\":9000000000000,\"correct\":2,\"total\":2}},\"streak\":3,\"lastDate\":\"2026-12-17\",\"reviewed\":5}",
+   "dutchquest_state": "{\"xp\":10}",
+   "nt2quiz_v1": "{\"level\":\"B1\",\"cat\":\"gemengd\",\"qs\":[{\"t\":\"fill\",\"q\":\"Vul het voltooid deelwoord in: 'De trein is te laat ___. (aankomen)'\",\"a\":[\"aangekomen\"],\"exp\":\"aankomen &rarr; aangekomen.\",\"tag\":\"grammatica\"},{\"t\":\"fill\",\"q\":\"Hij is erg tevreden ___ zijn nieuwe baan.\",\"a\":[\"over\"],\"exp\":\"tevreden over\",\"tag\":\"grammatica\"},{\"t\":\"fill\",\"q\":\"Ben jij geïnteresseerd ___ kunst?\",\"a\":[\"in\"],\"exp\":\"geïnteresseerd in\",\"tag\":\"grammatica\"},{\"t\":\"fill\",\"q\":\"Vul het voltooid deelwoord in: 'Heb je je huiswerk ___? (maken)'\",\"a\":[\"gemaakt\"],\"exp\":\"maken &rarr; gemaakt.\",\"tag\":\"grammatica\"},{\"t\":\"mcq\",\"q\":\"Voorwaarde: 'Je mag mee, ___ je op tijd bent.'\",\"options\":[\"mits\",\"tenzij\",\"hoewel\"],\"a\":\"mits\",\"exp\":\"mits = op voorwaarde dat.\",\"tag\":\"grammatica\"},{\"t\":\"speak\",\"ctx\":\"Vertel over een keer dat er iets misging tijdens een reis. Wat gebeurde er en hoe liep het af?\",\"q\":\"Bereid je antwoord voor (±20 sec) en spreek het hardop in (±45 sec). Klik daarna voor een voorbeeldantwoord.\",\"model\":\"Vorig jaar miste ik mijn trein naar Utrecht. Eerst raakte ik in paniek, want ik had een afspraak. Daarna heb ik de volgende trein genomen en de afspraak gebeld. Uiteindelijk kwam ik maar een kwartier te laat.\",\"tag\":\"spreken\"},{\"t\":\"mcq\",\"q\":\"Wat betekent <b>in aanraking komen met</b>?\",\"options\":[\"to move\",\"to complain about\",\"to come into contact with\",\"that applies to\"],\"a\":\"to come into contact with\",\"tag\":\"woord\"},{\"t\":\"mcq\",\"q\":\"Tijd-Manier-Plaats: welke is correct?\",\"options\":[\"Ik ga morgen met de trein naar Den Haag.\",\"Ik ga met de trein morgen naar Den Haag.\",\"Ik ga naar Den Haag morgen met de trein.\"],\"a\":\"Ik ga morgen met de trein naar Den Haag.\",\"exp\":\"Volgorde: Tijd - Manier - Plaats.\",\"tag\":\"grammatica\"},{\"t\":\"fill\",\"q\":\"Hoe zeg je in het Nederlands: <b>a great asset</b>?\",\"a\":[\"een groot goed\",\"groot goed\"],\"tag\":\"woord\"},{\"t\":\"fill\",\"q\":\"Ik wacht al een uur ___ de bus.\",\"a\":[\"op\"],\"exp\":\"wachten op\",\"tag\":\"grammatica\"},{\"t\":\"mcq\",\"q\":\"Tegenstelling (formeel): 'Het plan is goed. ___ kost het veel geld.'\",\"options\":[\"Echter,\",\"Daarom,\",\"Namelijk,\"],\"a\":\"Echter,\",\"exp\":\"Echter = maar (formeel).\",\"tag\":\"grammatica\"},{\"t\":\"fill\",\"q\":\"Vul het juiste woord in:<br>\\\"De _____ van het landschap viel haar op.\\\"<br><span class=\\\"hint\\\">hint: beauty</span>\",\"a\":[\"schoonheid\"],\"tag\":\"zin\"}],\"ans\":{}}",
+   "nt2round_v1": "{\"done\":{\"B1|vocab\":true},\"streak\":2,\"last\":\"2026-12-17\"}",
+   "nt2vocablevel_v1": "B2",
+   "nt2vocabthemas_v1": "{\"B2|Gevoel & emotie\":true,\"B2|Cultuur\":true}"
+  }
  },
  "nt2-oefenen.html": {
   "errors": [],

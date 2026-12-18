@@ -169,11 +169,20 @@ async function runIndex(browser, out) {
         r.subtabs[s] = pack(await snap(page, '#sub-' + s));
       }
     }
+    if (t === 'vocab') {
+      await page.evaluate(() => switchSubtab('vocab', 'vocab-themas')); await page.waitForTimeout(500);
+      await page.evaluate(() => vtSetLevel('B2')); await settle(page);
+      r.interactions['vocab-themas:B2'] = pack(await snap(page, '#sub-vocab-themas'));
+      await page.evaluate(() => vtSetLevel('B1')); await settle(page);
+    }
     if (t === 'opniveau') {
       const card = await page.$('#opNiveauContent [onclick^="toggleOpNiveauCard"]');
       if (card) { await card.click(); await settle(page); r.interactions['opniveau:firstCard'] = pack(await snap(page, '#tab-opniveau')); }
     }
     if (t === 'spiekbriefjes') {
+      await page.evaluate(() => showHelp('sheets')); await page.waitForTimeout(500);
+      r.interactions['help:sheets'] = pack(await snap(page, '#helpModal'));
+      await page.evaluate(() => closeHelp());
       await page.fill('#spiekSearch', 'werk'); await page.evaluate(() => searchSpiekbriefjes()); await settle(page);
       r.interactions['spiek:search-werk'] = pack(await snap(page, '#tab-spiekbriefjes'));
       await page.evaluate(() => clearSpiekSearch()); await settle(page);
@@ -183,6 +192,42 @@ async function runIndex(browser, out) {
   r.storageKeys = await page.evaluate(() => Object.keys(localStorage).filter(k => !k.startsWith('_an')).sort());
   await ctx.close();
   out['index.html'] = r;
+}
+
+// Legacy storage snapshot (pre-refactor key names) to prove progress survives.
+const SEED = {
+  nt2vocabthemas_v1: JSON.stringify({ 'B2|Gevoel & emotie': true, 'B2|Cultuur': true }),
+  nt2vocablevel_v1: 'B2',
+  dutchmaxxing_exam_level: 'b2',
+  dutchmaxxing_srs: JSON.stringify({ cards: { zalig: { interval: 1, repetition: 1, efactor: 2.5, due: 1, correct: 1, total: 1 }, melden: { interval: 6, repetition: 2, efactor: 2.6, due: 9e12, correct: 2, total: 2 } }, streak: 3, lastDate: '2026-12-17', reviewed: 5 }),
+  'dutchmaxxing_d10_2026-12-18': JSON.stringify({ words: ['zalig', 'melden', 'nota bene', 'afbrokkelen', 'ontsnappen', 'verwezenlijken', 'wappie', 'uitbuiken', 'gedogen', 'aanraken'] }),
+  'dutchmaxxing_d10_progress_2026-12-18': JSON.stringify({ results: [{ nl: 'zalig', knew: true }] }),
+  'dutchmaxxing_d10_2026-10-01': JSON.stringify({ words: ['oud'] }),
+  'dutchmaxxing_d10_progress_2026-10-01': JSON.stringify({ results: [] }),
+  nt2quiz_v1: JSON.stringify({ level: 'B2', cat: 'gemengd', qs: [], ans: {} }),
+  nt2round_v1: JSON.stringify({ done: { 'B1|vocab': true }, streak: 2, last: '2026-12-17' }),
+  dutchquest_state: JSON.stringify({ xp: 10 }),
+};
+
+async function runSeeded(browser, out) {
+  const errors = [];
+  const { ctx, page } = await newPage(browser, errors, SEED);
+  await page.goto(`http://${HOST}${BASE}index.html`, { waitUntil: 'load' });
+  await page.waitForTimeout(800);
+  const r = { errors, tabs: {}, subtabs: {} };
+  await page.click('.tab-btn[data-tab="vocab"]'); await page.waitForTimeout(900);
+  r.tabs.d10 = pack(await snap(page, '#d10Container'));
+  await page.evaluate(() => switchSubtab('vocab', 'vocab-themas')); await page.waitForTimeout(700);
+  r.subtabs['vocab-themas'] = pack(await snap(page, '#sub-vocab-themas'));
+  await page.evaluate(() => switchSubtab('vocab', 'vocab-flashcards')); await page.waitForTimeout(700);
+  r.subtabs['vocab-flashcards'] = pack(await snap(page, '#sub-vocab-flashcards'));
+  await page.click('.tab-btn[data-tab="examen"]'); await page.waitForTimeout(900);
+  r.tabs.examen = pack(await snap(page, '#tab-examen'));
+  await page.goto(`http://${HOST}${BASE}studieplan.html`, { waitUntil: 'load' }); await page.waitForTimeout(1000);
+  r.tabs.studieplan = pack(await snap(page, 'body'));
+  r.storage = await page.evaluate(() => { const o = {}; for (const k of Object.keys(localStorage).sort()) if (!k.startsWith('_an')) o[k] = localStorage.getItem(k); return o; });
+  await ctx.close();
+  out['index.html (legacy storage)'] = r;
 }
 
 async function runSimple(browser, out, file, extra) {
@@ -214,6 +259,7 @@ const browser = await chromium.launch();
 const out = {};
 try {
   await runIndex(browser, out);
+  await runSeeded(browser, out);
   await runSimple(browser, out, 'nt2-oefenen.html', examPageInteractions);
   await runSimple(browser, out, 'nt2b1/index.html', examPageInteractions);
   await runSimple(browser, out, 'studieplan.html');
