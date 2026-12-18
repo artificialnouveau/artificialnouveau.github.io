@@ -172,7 +172,7 @@ async function runIndex(browser, out) {
     }
   }
   await captureExports(browser, page, r.exports, errors);
-  r.storageKeys = await page.evaluate(() => Object.keys(localStorage).sort());
+  r.storageKeys = await page.evaluate(() => Object.keys(localStorage).filter(k => !k.startsWith('_an')).sort());
   await ctx.close();
   out['index.html'] = r;
 }
