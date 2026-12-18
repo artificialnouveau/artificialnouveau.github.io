@@ -86,10 +86,18 @@ async function snap(page, sel) {
       rows: el.querySelectorAll('tr').length,
       inputs: el.querySelectorAll('input,textarea,select').length,
       inlineStyles: el.querySelectorAll('[style]').length,
+      // Computed-style fingerprint (multiset, order-insensitive): catches CSS regressions
+      // when rules move between files or inline styles become classes.
+      styles: (() => {
+        const P = ['display', 'position', 'color', 'background-color', 'font-size', 'font-weight', 'font-family', 'font-style', 'padding', 'margin', 'border-top', 'border-left', 'border-bottom', 'text-align', 'line-height', 'text-transform', 'letter-spacing'];
+        const arr = [];
+        for (const n of [el, ...all]) { const cs = getComputedStyle(n); arr.push(n.tagName + '|' + P.map(p => cs.getPropertyValue(p)).join('|') + '|' + Math.round(n.offsetWidth) + 'x' + Math.round(n.offsetHeight)); }
+        return arr.sort().join('\n');
+      })(),
     };
   }, sel);
 }
-function pack(s) { if (!s) return null; const { text, ...rest } = s; return { ...rest, ...textSig(text) }; }
+function pack(s) { if (!s) return null; const { text, styles, ...rest } = s; return { ...rest, ...textSig(text), styles: sha(styles) }; }
 
 // Visible text of a printable document, without on-screen-only controls.
 const BODY_TEXT = () => { document.querySelectorAll('script,style,.no-print,.print-bar,body > button').forEach(n => n.remove()); return document.body ? document.body.innerText : ''; };
