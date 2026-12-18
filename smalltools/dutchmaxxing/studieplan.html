@@ -296,6 +296,7 @@ header a:hover{text-decoration:underline;}
 <div class="toast" id="toast"></div>
 
 <script src="core/store.js"></script>
+<script src="core/answer.js"></script>
 <script>
 // ---------- REFERENCE CONTENT ----------
 const REF = `
@@ -582,7 +583,8 @@ function dataArrived(){
 
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function sample(a,n){return shuffle(a).slice(0,n);}
-function norm(s){return (s||'').toLowerCase().trim().replace(/[.!?,;:]+$/,'').replace(/\s+/g,' ');}
+// Answer normalisation/grading lives in core/answer.js (case, spaces, trailing punctuation).
+function norm(s){return normalizeAnswer(s);}
 function ansArr(a){return Array.isArray(a)?a:[a];}
 function vocabAnswers(nl){
   const b=nl.trim(); const s=new Set([b]);
@@ -739,7 +741,7 @@ function showFb(id,i,ok,q){
 function checkFill(id,i){
   const q=QBUILT[id][i], inp=document.getElementById(`fi-${id}-${i}`);
   const val=norm(inp.value); if(!val) return;
-  const ok=ansArr(q.a).map(norm).includes(val);
+  const ok=grade(inp.value,ansArr(q.a));
   inp.classList.toggle('ok',ok); inp.classList.toggle('bad',!ok);
   showFb(id,i,ok,q);
   if(id==='hub'){ ANS[i]={done:1,ok,val:inp.value}; saveQuiz(); }

@@ -312,6 +312,7 @@ header a:hover { text-decoration: underline; }
 </div>
 
 <script src="core/util.js"></script>
+<script src="core/answer.js"></script>
 <script src="core/exam.js"></script>
 <script>
 function switchType(type) {
@@ -585,9 +586,9 @@ function onBuildCloze(word) {
   return { before: '', hidden: word.nl, after: '', hasBlank: false, fullExample: ex };
 }
 
-function onNormalize(s) {
-  return (s || '').toLowerCase().trim().replace(/[.,!?;:'"()]/g, '');
-}
+// Cloze answers ignore case and punctuation anywhere (core/answer.js).
+const ON_GRADE_OPTS = { punct: 'all', collapseSpace: false };
+function onNormalize(s) { return normalizeAnswer(s, ON_GRADE_OPTS); }
 
 function onRenderCloze(body) {
   const word = onState.queue[onState.idx];
@@ -621,10 +622,12 @@ function onClozeCheck() {
   const userAns = onNormalize(input.value);
   if (!userAns) return;
   const cloze = onBuildCloze(word);
-  const accepted = new Set([onNormalize(word.nl)]);
-  if (cloze.hasBlank) accepted.add(onNormalize(cloze.hidden));
-  const isCorrect = accepted.has(userAns) ||
-    (word.nl.length >= 5 && userAns.startsWith(onNormalize(word.nl.slice(0, word.nl.length - 2))));
+  // Accept the base form, the form used in the sentence, or (for longer words)
+  // anything starting with the stem, so conjugated forms count.
+  const accepted = cloze.hasBlank ? [word.nl, cloze.hidden] : [word.nl];
+  const isCorrect = grade(input.value, accepted, Object.assign({
+    prefixes: word.nl.length >= 5 ? [word.nl.slice(0, word.nl.length - 2)] : [],
+  }, ON_GRADE_OPTS));
   onState.answered = true;
   if (isCorrect) onState.score++;
   input.disabled = true;

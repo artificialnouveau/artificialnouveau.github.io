@@ -1304,65 +1304,66 @@
    "styles": "c008b4ed8d77"
   },
   "interactions": {
+   "cloze": "1,2,2,3,4,4",
    "type:spreken": {
-    "els": 285,
-    "buttons": 82,
+    "els": 296,
+    "buttons": 83,
     "rows": 0,
-    "inputs": 1,
-    "inlineStyles": 9,
+    "inputs": 2,
+    "inlineStyles": 10,
     "len": 207,
     "lines": 37,
     "sorted": "d724f857d732",
     "ordered": "ee139b873a4d",
-    "styles": "c008b4ed8d77"
+    "styles": "e64103782cca"
    },
    "type:spreken:firstSet": {
-    "els": 711,
-    "buttons": 101,
+    "els": 722,
+    "buttons": 102,
     "rows": 0,
-    "inputs": 2,
-    "inlineStyles": 25,
+    "inputs": 3,
+    "inlineStyles": 26,
     "len": 1456,
     "lines": 151,
     "sorted": "485b09376165",
     "ordered": "022ffa906b4a",
-    "styles": "687bfeb9dd2f"
+    "styles": "8627d18e7d5a"
    },
    "type:schrijven": {
-    "els": 711,
-    "buttons": 101,
+    "els": 722,
+    "buttons": 102,
     "rows": 0,
-    "inputs": 2,
-    "inlineStyles": 25,
+    "inputs": 3,
+    "inlineStyles": 26,
     "len": 218,
     "lines": 40,
     "sorted": "408511a5039a",
     "ordered": "4e149bf6caf9",
-    "styles": "95dea3881532"
+    "styles": "6c52b02b7435"
    },
    "type:schrijven:firstSet": {
-    "els": 1289,
-    "buttons": 118,
+    "els": 1300,
+    "buttons": 119,
     "rows": 0,
-    "inputs": 3,
-    "inlineStyles": 40,
+    "inputs": 4,
+    "inlineStyles": 41,
     "len": 1507,
     "lines": 152,
     "sorted": "7a3c3bb9c9c6",
     "ordered": "db10c57eaa00",
-    "styles": "538de651d301"
+    "styles": "adc6413c7482"
    },
    "type:opniveau": {
-    "els": 1289,
-    "buttons": 118,
+    "els": 1300,
+    "buttons": 119,
     "rows": 0,
-    "inputs": 3,
-    "inlineStyles": 40,
-    "len": 2384,
-    "lines": 194,
-    "sorted": "2afefbce0f26",
-    "ordered": "6e0a690a6e49",
-    "styles": "4146904a0ffa"
+    "inputs": 4,
+    "inlineStyles": 41,
+    "len": 2359,
+    "lines": 191,
+    "sorted": "f20feb62527b",
+    "ordered": "6c35d8835662",
+    "styles": "b122849ea4b3"
    }
   },
   "exports": {}
@@ -1447,7 +1448,21 @@
    "ordered": "e5d3b7b5ca2c",
    "styles": "ced3c05c4dd6"
   },
-  "interactions": {},
+  "interactions": {
+   "fill": "1010100",
+   "afterFill": {
+    "els": 632,
+    "buttons": 32,
+    "rows": 36,
+    "inputs": 19,
+    "inlineStyles": 5,
+    "len": 5923,
+    "lines": 183,
+    "sorted": "f497e381bc6e",
+    "ordered": "dc2550b44641",
+    "styles": "71f80a5779fd"
+   }
+  },
   "exports": {}
  },
  "reader.html": {
@@ -1464,9 +1479,49 @@
    "ordered": "72f290e20b3a",
    "styles": "9b21f01dae92"
   },
-  "interactions": {},
+  "interactions": {
+   "article": {
+    "els": 34,
+    "buttons": 0,
+    "rows": 0,
+    "inputs": 0,
+    "inlineStyles": 0,
+    "len": 177,
+    "lines": 6,
+    "sorted": "81fea6865850",
+    "ordered": "821e9c8f342b",
+    "styles": "61cca48f5259"
+   },
+   "verbForms": [
+    "schreef",
+    "hebben",
+    "gegeten",
+    "zijn",
+    "gegaan"
+   ],
+   "sidebar": {
+    "els": 16,
+    "buttons": 4,
+    "rows": 0,
+    "inputs": 0,
+    "inlineStyles": 0,
+    "len": 133,
+    "lines": 10,
+    "sorted": "38129b660506",
+    "ordered": "207fc14cb0fe",
+    "styles": "b32873850081"
+   }
+  },
   "exports": {
-   "exportPDF()": []
+   "exportPDF()": [
+    {
+     "kind": "html",
+     "len": 293,
+     "lines": 9,
+     "sorted": "7b4acfaeff86",
+     "ordered": "5c21eb29a393"
+    }
+   ]
   }
  },
  "studieplan-print.html": {

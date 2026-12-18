@@ -251,6 +251,18 @@ async function runSimple(browser, out, file, extra) {
 }
 
 async function examPageInteractions(page, r) {
+  if (await page.evaluate(() => typeof onPickMode === 'function')) {
+    // Op Niveau cloze: answer 6 questions (right, stem, wrong, ...).
+    r.interactions.cloze = await page.evaluate(() => {
+      onPickMode('cloze'); onStart(); const out = [];
+      for (let k = 0; k < 6; k++) {
+        const w = onState.queue[onState.idx]; const inp = document.getElementById('onClozeInput'); if (!inp) break;
+        inp.value = k % 3 === 0 ? w.nl.toUpperCase() + '!' : k % 3 === 1 ? w.nl.slice(0, -1) + 'x' : 'zzz';
+        onClozeCheck(); out.push(onState.score); onNext();
+      }
+      onQuit(); return out.join(',');
+    });
+  }
   const types = await page.$$eval('.subtab-btn[data-type]', bs => bs.map(b => b.dataset.type));
   for (const t of types) {
     await page.click(`.subtab-btn[data-type="${t}"]`); await settle(page);
@@ -270,7 +282,21 @@ try {
   await runSeeded(browser, out);
   await runSimple(browser, out, 'nt2-oefenen.html', examPageInteractions);
   await runSimple(browser, out, 'nt2b1/index.html', examPageInteractions);
-  await runSimple(browser, out, 'studieplan.html');
+  await runSimple(browser, out, 'studieplan.html', async (page, r) => {
+    // Answer every fill-in question: even ones correctly (with noise), odd ones wrong.
+    r.interactions.fill = await page.evaluate(() => {
+      const res = [];
+      (QBUILT.hub || []).forEach((q, i) => {
+        const inp = document.getElementById('fi-hub-' + i); if (!inp) return;
+        const a = Array.isArray(q.a) ? q.a[0] : q.a;
+        inp.value = i % 2 ? 'xx' + a : '  ' + String(a).toUpperCase() + '.';
+        checkFill('hub', i);
+        res.push(inp.classList.contains('ok') ? 1 : 0);
+      });
+      return res.join('');
+    });
+    r.interactions.afterFill = pack(await snap(page, 'body'));
+  });
   await runSimple(browser, out, 'reader.html', async (page, r) => {
     // Render a fixed article (no network) and save two words, then print.
     await page.evaluate(() => renderArticle('Testartikel', 'https://nos.nl/artikel/1', ['Gisteren schreef ik een lange brief aan mijn moeder over de reis.', 'Wij hebben veel gegeten en daarna zijn we naar huis gegaan.']));
