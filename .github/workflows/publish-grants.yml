@@ -10,11 +10,6 @@ on:
 permissions:
   contents: write
 
-# Every regenerate here records drops, so all of them run strict: fail (before
-# writing anything) if index.html and generate_feed.py disagree on type or
-# region rules, instead of recording a drop built from drifted rules.
-env:
-  GRANT_DESK_STRICT: "1"
 
 # All grant workflows write to master; serialise them so they never race.
 concurrency:

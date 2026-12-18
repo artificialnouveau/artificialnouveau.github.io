@@ -146,12 +146,8 @@ ol.steps code, p code { font-family: 'DM Mono', monospace; font-size: 12px; back
       <input type="text" id="f-location">
 
       <label>Region <span class="req">*</span></label>
-      <span class="hint">Switzerland: use EU + a "switzerland" tag. China/HK/Taiwan: use Asia + a "china", "hong-kong" or "taiwan" tag.</span>
-      <select id="f-region">
-        <option>Worldwide</option><option>EU</option><option>US</option><option>UK</option><option>NL</option>
-        <option>Asia</option><option>Africa</option><option>Canada</option><option>Australia</option>
-        <option>LatAm</option><option>Remote</option>
-      </select>
+      <span class="hint" id="region-hint"></span>
+      <select id="f-region"></select>
 
       <label>Amount <span class="req">*</span></label>
       <span class="hint">Currency, range, what is covered. House rule: only add calls with actual cash and a published figure. If only travel is covered, say so explicitly.</span>
@@ -190,11 +186,7 @@ ol.steps code, p code { font-family: 'DM Mono', monospace; font-size: 12px; back
   <div>
     <fieldset>
       <label>Category <span class="req">*</span></label>
-      <select id="f-category">
-        <option>arts</option><option>cross</option><option>film</option><option>research</option>
-        <option>ai</option><option>writers</option><option>tech</option><option>audio</option>
-        <option>design</option><option>game</option>
-      </select>
+      <select id="f-category"></select>
 
       <label>Extra categories (optional, comma-separated)</label>
       <span class="hint">e.g. research, ai; art-science gets "research"; genuine AI or tech content also gets "ai"/"tech"</span>
@@ -272,7 +264,28 @@ ol.steps code, p code { font-family: 'DM Mono', monospace; font-size: 12px; back
   var grants = [];
   var $ = function (id) { return document.getElementById(id); };
 
-  var CATEGORIES = ["ai", "tech", "research", "writers", "film", "arts", "game", "design", "audio", "cross"];
+  // Regions and categories come from taxonomy.json, the file the generator,
+  // the bots and the desk page all read, so this form can never drift from them.
+  var CATEGORIES = [];
+  function fillSelect(sel, values, selected) {
+    values.forEach(function (v) {
+      var o = document.createElement("option");
+      o.textContent = v;
+      if (v === selected) { o.selected = true; }
+      sel.appendChild(o);
+    });
+  }
+  fetch("taxonomy.json").then(function (r) { return r.json(); }).then(function (tax) {
+    CATEGORIES = tax.categories.map(function (c) { return c.slug; });
+    fillSelect($("f-category"), CATEGORIES, tax.addFormDefaultCategory);
+    var primary = tax.regions.filter(function (r) { return r.primary; }).map(function (r) { return r.slug; });
+    fillSelect($("f-region"), primary, tax.addFormDefaultRegion);
+    $("region-hint").textContent = tax.regions.filter(function (r) { return r.subRegionOf; }).map(function (r) {
+      return r.label + ": use " + r.subRegionOf + " + a " + r.tags.map(function (t) { return '"' + t + '"'; }).join(" or ") + " tag.";
+    }).join(" ");
+  }).catch(function () {
+    $("dupes").textContent = "Could not load taxonomy.json (open this page via the website or a local server, not file://).";
+  });
   // Local calendar day; toISOString() gives the UTC day, which is a day early in NL after midnight.
   function localIso(d) {
     return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");

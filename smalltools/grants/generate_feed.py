@@ -28,6 +28,13 @@ from pathlib import Path
 from urllib.parse import unquote_plus, urlsplit, urlunsplit
 from xml.sax.saxutils import escape
 
+from taxonomy import (CATEGORIES, CATEGORY_GROUPS, CATEGORY_LABELS, CATEGORY_TITLE_PHRASE,
+                      CURATOR_TAG_RE, CURATOR_TITLE_RE, FEED_REGIONS_EXCLUDED, FEED_TYPE_RES,
+                      OPEN_CALL_TAGS, OPEN_CALL_TITLE_KEYS, PICKER_EXCLUDED, REGION_GROUPS,
+                      REGION_LABELS, REGION_PHRASE, REGION_TITLE_TAIL, REGIONS, SUB_REGIONS,
+                      SYNDICATION_LABELS, category_matches, region_matches, type_tags)
+from taxonomy import RAW as TAXONOMY_RAW
+
 HERE = Path(__file__).parent
 PAGE_URL = "https://www.artificialnouveau.com/smalltools/grants/"
 TITLE = "The Grant Desk"
@@ -54,8 +61,6 @@ DESCRIPTION = (
     "sorted into the right pile. Updated as new calls land on the desk."
 )
 
-REGIONS = ["EU", "US", "UK", "NL", "Switzerland", "Asia", "China-HK-Taiwan", "Africa", "Canada", "Australia", "LatAm", "Remote", "Worldwide"]
-
 # Regions the RSS subscribe picker does not offer. Switzerland sits almost
 # entirely inside EU (95%) and mostly gave subscribers the same grants twice;
 # China-HK-Taiwan sits inside Asia the same way. NL (91% inside EU) was excluded
@@ -67,7 +72,7 @@ REGIONS = ["EU", "US", "UK", "NL", "Switzerland", "Asia", "China-HK-Taiwan", "Af
 # a region gets RSS feeds only if it averages at least 2 new calls a week.
 # Africa (0.5), Canada (0.9), Latin America (0.8) and Australia (1.1) fell
 # short over 7 Sep - 1 Nov 2026 and were dropped; their calendars stay.
-FEED_REGIONS_EXCLUDED = {"Switzerland", "China-HK-Taiwan", "Africa", "Canada", "LatAm", "Australia"}
+# FEED_REGIONS_EXCLUDED (taxonomy.json: "feeds": false) holds the regions above.
 
 # Remote and Worldwide overlapped by 29 percent (12 shared calls) and read as the
 # same promise to a subscriber, so the pickers offer them as ONE box backed by one
@@ -76,10 +81,6 @@ FEED_REGIONS_EXCLUDED = {"Switzerland", "China-HK-Taiwan", "Africa", "Canada", "
 # own, and both members keep their own calendars as compatibility aliases for
 # anyone who subscribed before the merge. No member-only feed is built any more
 # (4 Nov 2026); the orphan sweep removed them.
-REGION_GROUPS = {
-    "remote-worldwide": ["Remote", "Worldwide"],
-}
-REGION_LABELS = {"EU": "Europe", "NL": "Netherlands", "remote-worldwide": "Remote & Worldwide", "China-HK-Taiwan": "China, Hong Kong & Taiwan"}
 _GROUPED_REGION_MEMBERS = {m for ms in REGION_GROUPS.values() for m in ms}
 SYNDICATION_REGIONS = REGIONS + list(REGION_GROUPS)
 PICKER_REGIONS = [
@@ -96,7 +97,6 @@ CAL_PICKER_REGIONS = PICKER_REGIONS
 CAL_RETIRE_UNTIL = date(2026, 12, 5)
 # "curator" was a category until 19 Nov 2026; it is now an opportunity type
 # (see OPPORTUNITY_TYPES), because curating is a kind of call, not a discipline.
-CATEGORIES = ["ai", "tech", "research", "writers", "film", "arts", "game", "design", "audio", "cross"]
 
 # Two of the subscribe-picker checkboxes bundle a pair of categories under one
 # label. Without a real combined slice, one ticked box produced TWO feed URLs
@@ -104,13 +104,7 @@ CATEGORIES = ["ai", "tech", "research", "writers", "film", "arts", "game", "desi
 # groups get their own feeds and calendars so each checkbox maps to exactly one
 # file. They are syndication-only: static SEO pages stay on the canonical
 # single categories so the group slugs never become indexable duplicate pages.
-CATEGORY_GROUPS = {
-    "media-arts": ["film", "arts", "audio"],
-    "ai-tech-research": ["ai", "tech", "research"],
-    # Design and Game Design are too small to stand alone (57 and 14) but pair
-    # naturally, and together they clear the bar for their own stream.
-    "design-games": ["design", "game"],
-}
+# CATEGORY_GROUPS comes from taxonomy.json.
 SYNDICATION_CATEGORIES = CATEGORIES + list(CATEGORY_GROUPS)
 
 # What the subscribe picker actually offers as tickboxes: the grouped slugs plus
@@ -121,30 +115,12 @@ _GROUPED_MEMBERS = {m for ms in CATEGORY_GROUPS.values() for m in ms}
 # Categories the picker deliberately does not offer despite being ungrouped.
 # Being ungrouped is not the same as being offered; without this the derivation
 # below hands every loose single a checkbox automatically.
-#   design-games - 40% of it sits inside the media group; too thin to earn a row.
-# Group slugs are filtered here too, not just loose singles.
-PICKER_EXCLUDED = {"design-games"}
+#   design-games - 40% of it sits inside the media group; too thin to earn a row
+#   ("picker": false in taxonomy.json). Group slugs are filtered too.
 PICKER_CATEGORIES = [
     c for c in SYNDICATION_CATEGORIES
     if c not in _GROUPED_MEMBERS and c not in PICKER_EXCLUDED
 ]
-CATEGORY_LABELS = {
-    "ai": "AI & Safety",
-    "tech": "Tech & Infrastructure",
-    "research": "Research & Journalism",
-    "writers": "Writers",
-    "film": "Film & Video",
-    "arts": "Visual & Media Arts",
-    "game": "Game Design",
-    "design": "Design",
-    "audio": "Audio, Sound & Music",
-    "cross": "Cross-disciplinary & Social Impact",
-    "media-arts": "Media Arts, Film & Sound",
-    "ai-tech-research": "AI, Tech & Research",
-    "design-games": "Design & Games",
-}
-
-
 def parse_date(value):
     if not value:
         return None
@@ -172,16 +148,18 @@ def deadline_label(deadline, today):
 
 
 def picker_region(region):
-    """Nearest region the feed picker offers (Switzerland sits in Europe,
-    China-HK-Taiwan in Asia, Remote and Worldwide in the merged box)."""
+    """Nearest region the feed picker offers (Switzerland and Germany sit in
+    Europe, China-HK-Taiwan in Asia, Remote and Worldwide in the merged box)."""
     if region is None or region in PICKER_REGIONS:
         return region
     for group, members in REGION_GROUPS.items():
         if region in members:
             return group
-    # Africa, Canada, Latin America and Australia have no feed of their own:
-    # their pages offer the all-grants feed.
-    return {"Switzerland": "EU", "China-HK-Taiwan": "Asia"}.get(region)
+    # A tag-driven sub-region falls back to its parent. Africa, Canada, Latin
+    # America and Australia have no feed of their own: their pages offer the
+    # all-grants feed.
+    parent = SUB_REGIONS.get(region, (None,))[0]
+    return parent if parent in PICKER_REGIONS else None
 
 
 def picker_category(category):
@@ -234,75 +212,11 @@ def feed_title_desc(region, category=None, opp_type=None):
     return title, desc
 
 
-def region_matches(grant, region):
-    """True when a grant belongs to a region view. Switzerland is a tag-driven
-    sub-region: Swiss grants keep ``region: "EU"`` (so they stay in the EU feeds,
-    pages and filter) and additionally populate the Switzerland views via their
-    ``switzerland`` tag. China-HK-Taiwan works the same way under Asia, driven
-    by the ``china``, ``hong-kong`` and ``taiwan`` tags (a grant hosted
-    elsewhere, e.g. an NL-funded Hong Kong residency, also surfaces here via
-    its tag).
-
-    A grant may also carry an optional ``regions`` list to appear in several
-    views at once. The singular ``region`` remains the canonical primary and is
-    what the card chip and feed category show; ``regions`` only widens which
-    views the grant is surfaced in.
-
-    ``region`` may also be a REGION_GROUPS slug (``remote-worldwide``), which
-    matches when the grant belongs to any member. Groups exist for syndication
-    only; nothing in grants.json ever carries a group slug.
-
-    A region label can be earned three different ways, and all three are valid:
-      1. HOST      - where the funding organisation sits (Stimuleringsfonds: NL)
-      2. ELIGIBILITY - where applicants may be based (Stimuleringsfonds: NL too,
-         since it requires establishment in the Kingdom of the Netherlands and a
-         KvK registration; verified against the scheme pages, July 2026)
-      3. CONTAINMENT - the primary sits inside a wider view (NL is in the EU)
-
-    Do NOT award ``Worldwide`` for international ACTIVITY. A call whose funded
-    work happens abroad but whose applicants must be local (Creative Australia's
-    International Engagement Fund, Canada Council's Arts Across Canada and
-    Abroad) is not open worldwide, and tagging it so makes the Worldwide view
-    return calls the applicant is ineligible for."""
-    members = REGION_GROUPS.get(region)
-    if members:
-        return any(region_matches(grant, m) for m in members)
-    if grant.get("region") == region:
-        return True
-    if region in (grant.get("regions") or []):
-        return True
-    # Containment: the Netherlands is part of the Europe view (since 2 Nov 2026),
-    # whether NL is the primary region or one of regions[]. Mirrors grantRegions()
-    # in index.html; check_rules_match_site() fails a strict run if they drift.
-    if region == "EU" and "NL" in [grant.get("region")] + list(grant.get("regions") or []):
-        return True
-    if region == "Switzerland" and "switzerland" in (grant.get("tags") or []):
-        return True
-    return region == "China-HK-Taiwan" and bool(
-        {"china", "hong-kong", "taiwan"} & set(grant.get("tags") or [])
-    )
-
-
-def category_matches(grant, category):
-    """True when a grant belongs to a category view. Mirrors ``region_matches``:
-    the singular ``category`` is canonical (it drives the feed ``<category>`` and
-    the card chip) and an optional ``categories`` list only widens which views
-    surface the grant, for calls that genuinely sit in two disciplines."""
-    members = CATEGORY_GROUPS.get(category)
-    if members:
-        return any(category_matches(grant, m) for m in members)
-    if grant.get("category") == category:
-        return True
-    return category in (grant.get("categories") or [])
-
-
 # Syndication-only widening (4 Nov 2026): the Writers feed and calendar became
 # "Journalism & Writers" and also carry journalism-tagged calls, most of which
 # are filed under "research". Slug and URLs stay "writers" so subscriptions
 # keep working; the website's own category filter and SEO pages are unchanged.
-SYNDICATION_LABELS = {**CATEGORY_LABELS, "writers": "Journalism & Writers"}
-
-
+# The relabel is "syndicationLabel" in taxonomy.json (SYNDICATION_LABELS).
 def syndication_category_matches(grant, category):
     if category_matches(grant, category):
         return True
@@ -1296,51 +1210,6 @@ def retired_calendar():
 SITE_ROOT_URL = "https://www.artificialnouveau.com/"
 GRANTS_BASE_PATH = "smalltools/grants/"
 
-REGION_PHRASE = {
-    "EU": "Europe",
-    "US": "the US",
-    "UK": "the UK",
-    "NL": "the Netherlands",
-    "Switzerland": "Switzerland",
-    "Asia": "Asia",
-    "China-HK-Taiwan": "China, Hong Kong and Taiwan",
-    "Africa": "Africa",
-    "Canada": "Canada",
-    "Australia": "Australia",
-    "LatAm": "Latin America",
-    "Remote": "Remote (work-from-anywhere)",
-    "Worldwide": "Worldwide",
-}
-
-REGION_TITLE_TAIL = {
-    "EU": "in Europe",
-    "US": "in the US",
-    "UK": "in the UK",
-    "NL": "in the Netherlands",
-    "Switzerland": "in Switzerland",
-    "Asia": "in Asia",
-    "China-HK-Taiwan": "in China, Hong Kong and Taiwan",
-    "Africa": "in Africa",
-    "Canada": "in Canada",
-    "Australia": "in Australia",
-    "LatAm": "in Latin America",
-    "Remote": "(Remote)",
-    "Worldwide": "(Worldwide)",
-}
-
-CATEGORY_TITLE_PHRASE = {
-    "ai": "AI and AI Safety",
-    "tech": "Tech and Infrastructure",
-    "research": "Research and Journalism",
-    "writers": "Writing and Translation",
-    "film": "Film and Video",
-    "arts": "Visual and Media Arts",
-    "game": "Game Design",
-    "design": "Design",
-    "audio": "Audio, Sound and Music",
-    "cross": "Cross-Disciplinary and Social Impact",
-}
-
 # --- Opportunity-type axis ---------------------------------------------------
 # A third landing-page axis alongside region and category. Discipline ("arts")
 # and place ("eu") together still miss how people actually search: "artist
@@ -1360,41 +1229,19 @@ OPPORTUNITY_TYPES = ["residencies", "fellowships", "open-calls", "curator"]
 # picker, because as a type it mostly restated categories people already filter.
 FEED_TYPES = ["grants", "residencies", "fellowships"]
 
-# Type rules for the four feed/picker types. These MUST stay identical to the
-# website's TYPE_RULES in index.html (residency, fellowship, grant), so a
-# call the site labels "Grant" is in the Grants feed and calendar too, and vice
-# versa. main() warns when the two drift. Each rule is (tag regex, title regex),
-# searched in lowercase; tags starting "no-" (no-stipend) and the cash-award tag
-# say nothing about type and are ignored. Every rule matches whole words (tags
+# Type rules for the feed/picker types (FEED_TYPE_RULES), the curator SEO type
+# (CURATOR_TAG_RE / CURATOR_TITLE_RE) and the site's TYPE_RULES all come from
+# the typeRules list in taxonomy.json, so a call the site labels "Grant" is in
+# the Grants feed and calendar too. Each rule is (tag regex, title regex),
+# searched in lowercase; tags starting "no-" and the cash-award tag say nothing
+# about type and are ignored (type_tags). Every rule matches whole words (tags
 # split on hyphens): "Funded residency", "Grantham" and "Immigrant" are not
-# grants, "monaco-presidency" is not a residency, "Awarded Residency" is not a
-# prize, and fully-funded / eu-funded tags say nothing. "stipend" and "fonds" match inside
-# words for German and Dutch compounds (Arbeitsstipendium, Stimuleringsfonds).
-FEED_TYPE_RULES = {
-    "residencies": (r"(^|-)(residenc(y|ies|es?)|artist-in-residence)(-|$)", r"\bresidenc(y|ies|es?)\b"),
-    "fellowships": (r"fellowship", r"fellowship"),
-    "grants": (
-        r"(^|-)((micro|sub|mega)?grants?|regranting|funds?|funding|subsid(y|ies)|bursar(y|ies)|stipends?|scholarships?|commissions?)(-|$)|fonds",
-        r"\b((micro|sub|mega)?grants?|regranting|funds?|funding|bursar(y|ies)|subsid(y|ies)|scholarships?|support scheme)\b|stipend|fonds",
-    ),
-}
-# The site's TYPE_RULES key for each feed type, for the drift check.
-SITE_TYPE_KEYS = {"residencies": "residency", "fellowships": "fellowship",
-                  "grants": "grant"}
-# re.ASCII: JavaScript regexes without the u flag treat accented letters as
-# non-word characters for \b, so Python must too or the two could disagree.
-_FEED_TYPE_RES = {t: (re.compile(a, re.ASCII), re.compile(b, re.ASCII))
-                  for t, (a, b) in FEED_TYPE_RULES.items()}
+# grants, "monaco-presidency" is not a residency. "stipend" and "fonds" match
+# inside words for German and Dutch compounds (Arbeitsstipendium,
+# Stimuleringsfonds).
 
-# "open-calls" is a static SEO page type only (not in the picker); it keeps its
-# own exact-tag and title-phrase rule.
-OPEN_CALL_TAGS = {"open-call", "exhibition", "festival"}
-OPEN_CALL_TITLE_KEYS = ["open call", "submissions"]
-
-# "curator" is a static SEO page type too. Keep both patterns identical to the
-# 'curatorial' entry of TYPE_RULES in index.html.
-CURATOR_TAG_RE = re.compile(r"(^|-)(curatorial|curating|curation)(-|$)", re.ASCII)
-CURATOR_TITLE_RE = re.compile(r"\bcurat(ors?|orial|ing|ion)\b", re.ASCII)
+# "open-calls" is a static SEO page type only (not in the picker); its exact-tag
+# and title-phrase rule is "openCallRule" in taxonomy.json.
 
 OPPORTUNITY_TYPE_TITLE_PHRASE = {
     "grants": "Grants",
@@ -1454,11 +1301,6 @@ _COUNTRY_PATTERNS = {
 }
 
 
-def type_tags(grant):
-    return [t for t in (str(x).lower() for x in (grant.get("tags") or []))
-            if t != "cash-award" and not t.startswith("no-")]
-
-
 def type_matches(grant, opp_type):
     if not opp_type:
         return True
@@ -1468,34 +1310,8 @@ def type_matches(grant, opp_type):
         return bool(set(tags) & OPEN_CALL_TAGS) or any(k in title for k in OPEN_CALL_TITLE_KEYS)
     if opp_type == "curator":
         return any(CURATOR_TAG_RE.search(t) for t in tags) or bool(CURATOR_TITLE_RE.search(title))
-    tag_re, title_re = _FEED_TYPE_RES[opp_type]
+    tag_re, title_re = FEED_TYPE_RES[opp_type]
     return any(tag_re.search(t) for t in tags) or bool(title_re.search(title))
-
-
-# The line in index.html's grantRegions() that puts NL grants in the Europe view
-# (see region_matches). The drift check fails when it is changed on one side only.
-SITE_NL_IN_EU_LINE = "if (out.includes('NL') && !out.includes('EU')) out.push('EU');"
-
-
-def check_rules_match_site():
-    """Warn when index.html's TYPE_RULES no longer match FEED_TYPE_RULES, or its
-    NL-in-Europe region rule is gone. Returns True when they drifted."""
-    try:
-        html = (HERE / "index.html").read_text(encoding="utf-8")
-    except OSError:
-        return False
-    drifted = False
-    for feed_type, site_key in SITE_TYPE_KEYS.items():
-        m = re.search(r"\['" + site_key + r"',\s*/(.+?)/,\s*/(.+?)/\]", html)
-        if not m or (m.group(1), m.group(2)) != FEED_TYPE_RULES[feed_type]:
-            drifted = True
-            print(f"WARNING: index.html TYPE_RULES '{site_key}' differs from "
-                  f"FEED_TYPE_RULES['{feed_type}']; site filter and feeds disagree.")
-    if SITE_NL_IN_EU_LINE not in html:
-        drifted = True
-        print("WARNING: index.html grantRegions() no longer has the NL-in-Europe rule "
-              "that region_matches() applies; site filter and feeds disagree.")
-    return drifted
 
 
 def country_matches(grant, country):
@@ -2108,6 +1924,19 @@ def inject_into_main_index(grants, today):
         text,
         flags=re.DOTALL,
     )
+    # The taxonomy ships inline so the page's filters need no extra request.
+    taxonomy_block = (
+        "<!-- BEGIN_TAXONOMY -->\n"
+        '<script type="application/json" id="taxonomy-data">'
+        + json.dumps(TAXONOMY_RAW, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+        + "</script>\n<!-- END_TAXONOMY -->"
+    )
+    text = re.sub(
+        r"<!-- BEGIN_TAXONOMY -->.*?<!-- END_TAXONOMY -->",
+        lambda m: taxonomy_block,
+        text,
+        flags=re.DOTALL,
+    )
     overlap_block = build_overlap_note(overlap_sample(grants, today))
     text = re.sub(
         r"<!-- BEGIN_OVERLAP_NOTE -->.*?<!-- END_OVERLAP_NOTE -->",
@@ -2387,13 +2216,6 @@ def main():
     # UTC, matching the drop stamps and the 06:00 UTC workflow: a local run just
     # after midnight CET on a Sunday must not publish that Sunday's drop early.
     today = datetime.now(timezone.utc).date()
-    # GRANT_DESK_STRICT=1 (set by the publish and prune workflows) turns rule
-    # drift into a failed run, before anything is written. Deploy builds stay
-    # warning-only so the site never stops deploying over it.
-    if check_rules_match_site() and os.environ.get("GRANT_DESK_STRICT") == "1":
-        print("ERROR: fix the drift between index.html and generate_feed.py, then rerun.")
-        return 1
-
     for g in grants:
         if (g.get("deadlineTime") or g.get("deadlineTz")) and not deadline_moment(g):
             print(f"WARNING: {g.get('id')}: deadlineTime/deadlineTz unreadable "
@@ -2625,6 +2447,10 @@ def main():
         planned.append((slug, kwargs, slice_grants))
 
     for region in REGIONS:
+        if static_slug(region=region) in COUNTRIES:
+            # The Germany region (tag-driven) shares its slug with the Germany
+            # country page (location-driven); the country page keeps the URL.
+            continue
         plan(static_slug(region=region),
              [g for g in grants if region_matches(g, region)],
              MIN_GRANTS_FOR_PAGE, region=region)

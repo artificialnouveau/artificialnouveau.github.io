@@ -27,6 +27,8 @@ import feedparser
 import requests
 from anthropic import Anthropic, APIError
 
+from taxonomy import CATEGORIES, PRIMARY_REGIONS
+
 HERE = Path(__file__).parent
 GRANTS_FILE = HERE / "grants.json"
 STATE_FILE = HERE / ".bot_state.json"
@@ -85,8 +87,8 @@ OTHERWISE return JSON matching this schema strictly:
   "title": "string (the grant name, no extra commentary)",
   "organization": "string",
   "location": "string",
-  "region": "EU"|"US"|"UK"|"NL"|"Canada"|"Asia"|"Africa"|"Australia"|"LatAm"|"Remote"|"Worldwide",
-  "category": "ai"|"tech"|"research"|"writers"|"film"|"arts"|"game"|"design"|"audio"|"cross",
+  "region": @REGIONS@,
+  "category": @CATEGORIES@,
   "amount": "string (include currency symbol)",
   "deadline": "YYYY-MM-DD",
   "url": "string (the canonical apply page, NOT the bsky.app post URL)",
@@ -105,6 +107,10 @@ Field notes:
 - ageCap: the maximum applicant age if the call has one (e.g. 35 for an under-35 call), otherwise null. A minimum age like 18+ is NOT a cap.
 
 Set confidence below 0.7 if any field is uncertain. Return ONLY the JSON object. No prose, no code fences, no commentary."""
+# The region and category enums come from taxonomy.json.
+EXTRACTION_PROMPT = (EXTRACTION_PROMPT
+                     .replace("@REGIONS@", "|".join(f'"{r}"' for r in PRIMARY_REGIONS))
+                     .replace("@CATEGORIES@", "|".join(f'"{c}"' for c in CATEGORIES)))
 
 
 # --- Bluesky -------------------------------------------------------------- #
@@ -344,10 +350,10 @@ def _age_cap_or_none(value) -> int | None:
     return n if 20 <= n <= 45 else None
 
 
-# Switzerland and China-HK-Taiwan are tag-driven sub-regions, never a primary region.
-ALLOWED_REGIONS = {"EU", "US", "UK", "NL", "Asia", "Africa", "Canada", "Australia", "LatAm", "Remote", "Worldwide"}
-ALLOWED_CATEGORIES = {"ai", "tech", "research", "writers", "film", "arts", "game", "design",
-                      "audio", "cross"}
+# From taxonomy.json. Switzerland, Germany and China-HK-Taiwan are tag-driven
+# sub-regions, never a primary region.
+ALLOWED_REGIONS = set(PRIMARY_REGIONS)
+ALLOWED_CATEGORIES = set(CATEGORIES)
 
 
 def _enum_or_default(value, allowed: set[str], default: str) -> str:

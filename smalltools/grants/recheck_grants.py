@@ -30,6 +30,7 @@ from urllib.parse import urlparse
 from anthropic import Anthropic
 
 from grants_bot import call_claude_json, fetch_page_text, parse_iso_date, set_output
+from taxonomy import CATEGORIES, PRIMARY_REGIONS
 
 HERE = Path(__file__).parent
 GRANTS_FILE = HERE / "grants.json"
@@ -94,8 +95,8 @@ OTHERWISE return JSON strictly matching:
   "title": "string (name including the new year/edition)",
   "organization": "string",
   "location": "string (city/country and any residency restriction)",
-  "region": "EU"|"US"|"UK"|"NL"|"Asia"|"Africa"|"Canada"|"Australia"|"LatAm"|"Remote"|"Worldwide",
-  "category": "ai"|"tech"|"research"|"writers"|"film"|"arts"|"game"|"design"|"curator"|"audio"|"cross",
+  "region": @REGIONS@,
+  "category": @CATEGORIES@,
   "amount": "string (with currency)",
   "deadline": "YYYY-MM-DD",
   "url": "string (the page describing the open call)",
@@ -104,6 +105,11 @@ OTHERWISE return JSON strictly matching:
   "confidence": 0.0-1.0
 }}
 Respond with the JSON object only, no commentary."""
+# The region and category enums come from taxonomy.json ("curator" is a type
+# since 19 Nov 2026, not a category).
+WATCHLIST_PROMPT = (WATCHLIST_PROMPT
+                    .replace("@REGIONS@", "|".join(f'"{r}"' for r in PRIMARY_REGIONS))
+                    .replace("@CATEGORIES@", "|".join(f'"{c}"' for c in CATEGORIES)))
 
 
 def load_state() -> dict:
@@ -246,17 +252,13 @@ def pick_watchlist_candidates(items: list[dict], state: dict, today: date) -> li
 
 def build_watchlist_entry(it: dict, ex: dict, today: date) -> dict:
     slug = re.sub(r"[^a-z0-9]+", "-", str(ex.get("title", it["title"])).lower()).strip("-")[:60]
-    cat = ex.get("category") if ex.get("category") in (
-        "ai", "tech", "research", "writers", "film", "arts", "game",
-        "design", "curator", "audio", "cross") else "arts"
+    cat = ex.get("category") if ex.get("category") in CATEGORIES else "arts"
     return {
         "id": slug,
         "title": str(ex.get("title") or it["title"]).strip()[:160],
         "organization": str(ex.get("organization", "")).strip() or it["title"],
         "location": str(ex.get("location", "")).strip(),
-        "region": ex.get("region") if ex.get("region") in (
-            "EU", "US", "UK", "NL", "Asia", "Africa", "Canada",
-            "Australia", "LatAm", "Remote", "Worldwide") else "Worldwide",
+        "region": ex.get("region") if ex.get("region") in PRIMARY_REGIONS else "Worldwide",
         "amount": str(ex.get("amount", "")).strip(),
         "duration": "",
         "startDate": None,
