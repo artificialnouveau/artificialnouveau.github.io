@@ -45,6 +45,12 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          # Full history, so sitemap lastmod dates come from each page's last
+          # commit. blob:none keeps it cheap: only trees and commits for the
+          # history, file contents for the checked-out tree.
+          fetch-depth: 0
+          filter: blob:none
       - name: Setup Ruby
         uses: ruby/setup-ruby@v1
         with:
@@ -65,6 +71,8 @@ jobs:
         run: python3 smalltools/grants/generate_feed.py
         env:
           GRANT_DESK_READONLY: "1"
+      - name: Build sitemap.xml, robots.txt and llms.txt
+        run: python3 scripts/build_site_index.py
       - name: Build with Jekyll
         # Outputs to the './_site' directory by default
         run: bundle exec jekyll build --baseurl "${{ steps.pages.outputs.base_path }}"

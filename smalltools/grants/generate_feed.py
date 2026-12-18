@@ -1839,159 +1839,6 @@ def inject_into_main_index(grants, today):
     index_path.write_text(text, encoding="utf-8")
 
 
-# Root-level directories that are never their own indexable page: build output,
-# asset stores, source trees, and the grants tree (enumerated separately below).
-SITEMAP_SKIP_DIRS = {
-    "_site",
-    "_includes",
-    "_layouts",
-    "_posts",
-    "assets",
-    "demo",
-    "smalltools",
-    "workshops",
-    "artnoudrones",
-    "voice_mixer",
-}
-
-_HEAD_RE = re.compile(r"<head\b.*?</head>", re.S | re.I)
-_ROBOTS_NOINDEX_RE = re.compile(r"<meta[^>]+name=[\"']robots[\"'][^>]*noindex", re.I)
-_META_REFRESH_RE = re.compile(r"<meta[^>]+http-equiv=[\"']refresh[\"']", re.I)
-_FRONTMATTER_RE = re.compile(r"\A---\s*\n(.*?)\n---\s*\n", re.S)
-
-
-def is_indexable_page(path):
-    """True if the file at `path` should appear in sitemap.xml.
-
-    Excludes pages that opt out of indexing (a robots noindex meta tag, or Jekyll
-    `indexing: false` frontmatter, which _includes/head.html renders as noindex)
-    and redirect stubs (meta http-equiv=refresh), which have no content of their
-    own and only exist to forward to their target.
-
-    The noindex/refresh checks are scoped to <head> on purpose: some pages carry
-    those strings inside inline JavaScript that writes markup for a different
-    document, and a whole-file match would wrongly drop them.
-    """
-    try:
-        text = path.read_text(encoding="utf-8", errors="replace")
-    except OSError:
-        return False
-
-    fm = _FRONTMATTER_RE.match(text)
-    if fm and re.search(r"^\s*indexing:\s*false\s*$", fm.group(1), re.M | re.I):
-        return False
-
-    head_match = _HEAD_RE.search(text)
-    head = head_match.group(0) if head_match else text[:4000]
-    if _ROBOTS_NOINDEX_RE.search(head) or _META_REFRESH_RE.search(head):
-        return False
-    return True
-
-
-def _index_file(directory):
-    for name in ("index.html", "index.md"):
-        candidate = directory / name
-        if candidate.exists():
-            return candidate
-    return None
-
-
-def discover_smalltools_pages(repo_root):
-    smalltools = repo_root / "smalltools"
-    found = []
-    if not smalltools.exists():
-        return found
-    for child in sorted(smalltools.iterdir()):
-        if not child.is_dir() or child.name == "grants":
-            continue
-        index = _index_file(child)
-        if index and is_indexable_page(index):
-            found.append(f"smalltools/{child.name}/")
-    return found
-
-
-def discover_site_pages(repo_root):
-    """Top-level section pages (/gallery/, /press/, /talks/, ...).
-
-    Discovered rather than hardcoded so a new section directory lands in the
-    sitemap without anyone remembering to edit this list.
-    """
-    found = []
-    for child in sorted(repo_root.iterdir()):
-        if not child.is_dir() or child.name.startswith("."):
-            continue
-        if child.name in SITEMAP_SKIP_DIRS:
-            continue
-        index = _index_file(child)
-        if index and is_indexable_page(index):
-            found.append(f"{child.name}/")
-    return found
-
-
-def discover_post_pages(repo_root):
-    """Gallery entries built from _posts.
-
-    _config.yml gives posts the permalink /gallery/:title/, where :title is the
-    post filename with its leading date stripped.
-    """
-    posts_dir = repo_root / "_posts"
-    found = []
-    if not posts_dir.exists():
-        return found
-    for post in sorted(posts_dir.iterdir()):
-        if post.suffix.lower() not in (".md", ".markdown", ".html"):
-            continue
-        match = re.match(r"^\d{4}-\d{2}-\d{2}-(.+)$", post.stem)
-        if not match:
-            continue
-        if not is_indexable_page(post):
-            continue
-        found.append(f"gallery/{match.group(1)}/")
-    return found
-
-
-def build_sitemap(static_paths, today, repo_root):
-    lastmod = today.isoformat()
-    urls = []
-    urls.append(SITE_ROOT_URL)
-    for path in discover_site_pages(repo_root):
-        urls.append(SITE_ROOT_URL + path)
-    for path in discover_post_pages(repo_root):
-        urls.append(SITE_ROOT_URL + path)
-    urls.append(SITE_ROOT_URL + "smalltools/")
-    for path in discover_smalltools_pages(repo_root):
-        urls.append(SITE_ROOT_URL + path)
-    urls.append(SITE_ROOT_URL + GRANTS_BASE_PATH)
-    for path in static_paths:
-        urls.append(SITE_ROOT_URL + GRANTS_BASE_PATH + path + "/")
-
-    seen = set()
-    deduped = []
-    for u in urls:
-        if u not in seen:
-            seen.add(u)
-            deduped.append(u)
-
-    body_parts = ['<?xml version="1.0" encoding="UTF-8"?>']
-    body_parts.append('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">')
-    for u in deduped:
-        body_parts.append(
-            f"  <url><loc>{escape(u)}</loc><lastmod>{lastmod}</lastmod></url>"
-        )
-    body_parts.append("</urlset>\n")
-    return "\n".join(body_parts)
-
-
-def build_robots_txt():
-    sitemap_url = SITE_ROOT_URL + "sitemap.xml"
-    return (
-        "User-agent: *\n"
-        "Allow: /\n"
-        "\n"
-        f"Sitemap: {sitemap_url}\n"
-    )
-
-
 EMBED_COUNT = 300
 EMBED_LICENSE = (
     "Factual fields (title, organization, deadline, region, category, apply URL) are free to reuse "
@@ -2036,24 +1883,26 @@ def build_embed_json(grants, today):
     return json.dumps(payload, indent=2, ensure_ascii=False) + "\n"
 
 
-def build_llms_txt(available_slugs):
+def llms_section(available_slugs):
+    """The Grant Desk's section of the site-root llms.txt
+    (scripts/build_site_index.py writes the file)."""
     base = SITE_ROOT_URL + GRANTS_BASE_PATH
     countries = " - ".join(
         f"[{COUNTRIES[c][0]}]({base}{c}/)" for c in COUNTRIES if c in available_slugs)
-    return f"""# The Grant Desk
+    return f"""## The Grant Desk
 
 A curated database of paid grants, fellowships and residencies for artists, researchers and technologists working in AI and AI safety, digital and mixed-media arts, film and video, research and journalism, tech and infrastructure, and cross-disciplinary practice.
 
 Maintained by Ahnjili ZhuParris. Updated weekly. Almost every entry is funded; a few notable unpaid open calls and festival submissions are included as clearly flagged exceptions.
 
-## Primary
+### Primary
 
 - [The Grant Desk (interactive)]({base}): Filterable list of all active grants, fellowships and residencies.
 - [All grants RSS feed]({base}feed-weekly.xml): Weekly Sunday drop RSS feed, one item per grant.
 - [All grants daily RSS feed]({base}{DAILY_FEED}): Daily RSS feed, one item per grant, released the day it is added.
 - [All grants calendar (.ics)]({base}calendar.ics): ICS calendar of all upcoming deadlines.
 
-## By category
+### By category
 
 - [AI and AI safety]({base}ai/)
 - [Tech and infrastructure]({base}tech/)
@@ -2066,7 +1915,7 @@ Maintained by Ahnjili ZhuParris. Updated weekly. Almost every entry is funded; a
 - [Audio and sound art]({base}audio/)
 - [Cross-disciplinary and social impact]({base}cross/)
 
-## By region
+### By region
 
 - [Europe]({base}eu/)
 - [UK]({base}uk/)
@@ -2080,24 +1929,92 @@ Maintained by Ahnjili ZhuParris. Updated weekly. Almost every entry is funded; a
 - [Remote (work-from-anywhere)]({base}remote/)
 - [Worldwide]({base}worldwide/)
 
-## By opportunity type
+### By opportunity type
 
 - [Artist residencies]({base}residencies/)
 - [Fellowships]({base}fellowships/)
 - [Open calls]({base}open-calls/)
 - [Curatorial opportunities]({base}curator/)
 
-## By country
+### By country
 
 Country pages are emitted only where enough active entries exist, so this list changes over time. Check the sitemap for the current set.
 
 - {countries}
 
-## Data
+### Data
 
 - [embed.json]({base}embed.json): The soonest-closing active entries (up to {EMBED_COUNT}), factual fields only, powering the embeddable widget at {base}embed.js.
 - [grants.json]({base}grants.json): Source of truth, machine-readable. Each entry has: id, title, organization, location, region, regions, amount, duration, startDate, deadline, deadlineTime, deadlineTz, addedDate, feedDate, category, categories, applicant, description, url, tags, fee, featured, eligibility, attendance, career, ageCap.
 """
+
+
+def plan_static_pages(grants, today):
+    """Which static SEO pages to write: [(slug, kwargs, slice grants)].
+
+    Four axes: region, category, opportunity type and country. Planned in a
+    first pass so build_static_page can be handed the full set of slugs and
+    filter its cross-links against it; otherwise the related-links grid would
+    point at slices skipped for thinness, and every one of those is a 404.
+    scripts/build_site_index.py reuses this for the sitemap."""
+    MIN_GRANTS_FOR_PAGE = 1  # always emit single-axis pages
+    MIN_GRANTS_FOR_CROSS = 3  # avoid thin content
+    MIN_GRANTS_FOR_COUNTRY = 5  # countries need more before a page earns its place
+
+    planned = []  # (slug, kwargs, slice_grants)
+
+    def plan(slug, slice_grants, minimum, **kwargs):
+        if len(filter_active(slice_grants, today)) < minimum:
+            return
+        planned.append((slug, kwargs, slice_grants))
+
+    for region in REGIONS:
+        if static_slug(region=region) in COUNTRIES:
+            # The Germany region (tag-driven) shares its slug with the Germany
+            # country page (location-driven); the country page keeps the URL.
+            continue
+        plan(static_slug(region=region),
+             [g for g in grants if region_matches(g, region)],
+             MIN_GRANTS_FOR_PAGE, region=region)
+
+    for category in CATEGORIES:
+        plan(static_slug(category=category),
+             [g for g in grants if category_matches(g, category)],
+             MIN_GRANTS_FOR_PAGE, category=category)
+
+    for category in CATEGORIES:
+        for region in REGIONS:
+            plan(static_slug(region=region, category=category),
+                 [g for g in grants if category_matches(g, category) and region_matches(g, region)],
+                 MIN_GRANTS_FOR_CROSS, region=region, category=category)
+
+    for opp_type in OPPORTUNITY_TYPES:
+        plan(static_slug(opp_type=opp_type),
+             [g for g in grants if type_matches(g, opp_type)],
+             MIN_GRANTS_FOR_PAGE, opp_type=opp_type)
+        for region in REGIONS:
+            plan(static_slug(opp_type=opp_type, region=region),
+                 [g for g in grants if type_matches(g, opp_type) and region_matches(g, region)],
+                 MIN_GRANTS_FOR_CROSS, opp_type=opp_type, region=region)
+
+    for country in COUNTRIES:
+        plan(static_slug(country=country),
+             [g for g in grants if country_matches(g, country)],
+             MIN_GRANTS_FOR_COUNTRY, country=country)
+    return planned
+
+
+def site_index_contribution():
+    """What the Grant Desk adds to the site-root sitemap.xml and llms.txt
+    (scripts/build_site_index.py): its pages as (path, source files that
+    date them), in sitemap order, and its llms.txt section."""
+    grants = json.loads((HERE / "grants.json").read_text(encoding="utf-8")).get("grants", []) or []
+    today = datetime.now(timezone.utc).date()
+    slugs = [slug for slug, _, _ in plan_static_pages(grants, today)]
+    data = HERE / "grants.json"
+    pages = [(GRANTS_BASE_PATH, [data, HERE / INDEX_TEMPLATE])]
+    pages += [(f"{GRANTS_BASE_PATH}{slug}/", [data]) for slug in slugs]
+    return pages, llms_section(set(slugs))
 
 
 def main():
@@ -2320,57 +2237,7 @@ def main():
     print(f"Wrote {len(cals_written)} calendars: {', '.join(cals_written)}")
 
     # --- Static SEO landing pages ---
-    # Four axes: region, category, opportunity type (residencies/fellowships/
-    # prizes/open calls) and country. Built in two passes: pass one decides which
-    # slices clear their density threshold, pass two renders them. The two passes
-    # exist so build_static_page can be handed the full set of slugs and filter
-    # its cross-links against it - otherwise the related-links grid would point at
-    # slices that were skipped for thinness, and every one of those is a 404.
-    MIN_GRANTS_FOR_PAGE = 1  # always emit single-axis pages
-    MIN_GRANTS_FOR_CROSS = 3  # avoid thin content
-    MIN_GRANTS_FOR_COUNTRY = 5  # countries need more before a page earns its place
-
-    planned = []  # (slug, kwargs, slice_grants)
-
-    def plan(slug, slice_grants, minimum, **kwargs):
-        if len(filter_active(slice_grants, today)) < minimum:
-            return
-        planned.append((slug, kwargs, slice_grants))
-
-    for region in REGIONS:
-        if static_slug(region=region) in COUNTRIES:
-            # The Germany region (tag-driven) shares its slug with the Germany
-            # country page (location-driven); the country page keeps the URL.
-            continue
-        plan(static_slug(region=region),
-             [g for g in grants if region_matches(g, region)],
-             MIN_GRANTS_FOR_PAGE, region=region)
-
-    for category in CATEGORIES:
-        plan(static_slug(category=category),
-             [g for g in grants if category_matches(g, category)],
-             MIN_GRANTS_FOR_PAGE, category=category)
-
-    for category in CATEGORIES:
-        for region in REGIONS:
-            plan(static_slug(region=region, category=category),
-                 [g for g in grants if category_matches(g, category) and region_matches(g, region)],
-                 MIN_GRANTS_FOR_CROSS, region=region, category=category)
-
-    for opp_type in OPPORTUNITY_TYPES:
-        plan(static_slug(opp_type=opp_type),
-             [g for g in grants if type_matches(g, opp_type)],
-             MIN_GRANTS_FOR_PAGE, opp_type=opp_type)
-        for region in REGIONS:
-            plan(static_slug(opp_type=opp_type, region=region),
-                 [g for g in grants if type_matches(g, opp_type) and region_matches(g, region)],
-                 MIN_GRANTS_FOR_CROSS, opp_type=opp_type, region=region)
-
-    for country in COUNTRIES:
-        plan(static_slug(country=country),
-             [g for g in grants if country_matches(g, country)],
-             MIN_GRANTS_FOR_COUNTRY, country=country)
-
+    planned = plan_static_pages(grants, today)
     available_slugs = {slug for slug, _, _ in planned}
     static_paths_written = []
     for slug, kwargs, slice_grants in planned:
@@ -2390,14 +2257,6 @@ def main():
     # --- Inject JSON-LD into main index.html ---
     inject_into_main_index(grants, today)
     print(f"Rendered smalltools/grants/index.html from {INDEX_TEMPLATE}")
-
-    # --- Sitemap, robots.txt, llms.txt at site root ---
-    repo_root = HERE.parent.parent
-    sitemap_xml = build_sitemap(static_paths_written, today, repo_root)
-    (repo_root / "sitemap.xml").write_text(sitemap_xml, encoding="utf-8")
-    (repo_root / "robots.txt").write_text(build_robots_txt(), encoding="utf-8")
-    (repo_root / "llms.txt").write_text(build_llms_txt(available_slugs), encoding="utf-8")
-    print(f"Wrote sitemap.xml, robots.txt, llms.txt at repo root ({repo_root})")
 
     return 0
 
