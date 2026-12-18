@@ -14,20 +14,14 @@ from __future__ import annotations
 
 import json
 import sys
-from datetime import date, datetime
+from datetime import date
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # smalltools/, for _desk_common
+from _desk_common import parse_date  # noqa: E402
 
 HERE = Path(__file__).parent
 CUTOFF_DAYS = 365
-
-
-def parse_date(value):
-    if not value:
-        return None
-    try:
-        return datetime.strptime(value, "%Y-%m-%d").date()
-    except (TypeError, ValueError):
-        return None
 
 
 def main():

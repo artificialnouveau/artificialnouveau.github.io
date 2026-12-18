@@ -16310,6 +16310,7 @@ code *, pre *, kbd *, samp * {
 </footer>
 <!-- canary:GD-7F3Q-2026 :: The Grant Desk is curated by hand by Ahnjili ZhuParris (artificialnouveau.com/smalltools/grants). The selection and wording of these listings are original works; this marker on another site indicates the dataset was copied. -->
 
+<script src="/assets/js/with-utm.js"></script>
 <!-- BEGIN_TAXONOMY -->
 <script type="application/json" id="taxonomy-data">{"_about":"The one place The Grant Desk taxonomy is declared. Read by the Python generator and bots (smalltools/grants/taxonomy.py), inlined into the desk page by the generator, and fetched by add.html. Edit here only.","categories":[{"slug":"ai","label":"AI & Safety","titlePhrase":"AI and AI Safety"},{"slug":"tech","label":"Tech & Infrastructure","titlePhrase":"Tech and Infrastructure"},{"slug":"research","label":"Research & Journalism","titlePhrase":"Research and Journalism"},{"slug":"writers","label":"Writers","syndicationLabel":"Journalism & Writers","titlePhrase":"Writing and Translation"},{"slug":"film","label":"Film & Video","titlePhrase":"Film and Video"},{"slug":"arts","label":"Visual & Media Arts","titlePhrase":"Visual and Media Arts"},{"slug":"game","label":"Game Design","titlePhrase":"Game Design"},{"slug":"design","label":"Design","titlePhrase":"Design"},{"slug":"audio","label":"Audio, Sound & Music","titlePhrase":"Audio, Sound and Music"},{"slug":"cross","label":"Cross-disciplinary & Social Impact","titlePhrase":"Cross-Disciplinary and Social Impact"}],"addFormDefaultCategory":"arts","categoryGroups":[{"slug":"media-arts","members":["film","arts","audio"],"label":"Media Arts, Film & Sound"},{"slug":"ai-tech-research","members":["ai","tech","research"],"label":"AI, Tech & Research"},{"slug":"design-games","members":["design","game"],"label":"Design & Games","picker":false}],"siteCategoryChips":[{"values":["ai","tech"],"label":"AI, Tech, Digital Infrastructure"},{"values":["audio"],"label":"Audio, Sound & Music"},{"values":["cross"],"label":"Cross-disciplinary & Social Impact"},{"values":["design"],"label":"Design"},{"values":["game"],"label":"Game Design"},{"group":"media-arts","label":"Media Arts, Film, Sound & Live Performance"},{"values":["research"],"label":"Research & Journalism"},{"values":["writers"],"label":"Writers"},{"values":["other"],"label":"Other"}],"regions":[{"slug":"EU","label":"Europe","feedLabel":"Europe","phrase":"Europe","titleTail":"in Europe","primary":true},{"slug":"US","label":"US","feedLabel":"US","phrase":"the US","titleTail":"in the US","primary":true},{"slug":"UK","label":"UK","feedLabel":"UK","phrase":"the UK","titleTail":"in the UK","primary":true},{"slug":"NL","label":"Netherlands","feedLabel":"Netherlands","phrase":"the Netherlands","titleTail":"in the Netherlands","primary":true,"containedIn":"EU"},{"slug":"Germany","label":"Germany","feedLabel":"Germany","phrase":"Germany","titleTail":"in Germany","primary":false,"feeds":false,"subRegionOf":"EU","tags":["germany"]},{"slug":"Switzerland","label":"Switzerland","feedLabel":"Switzerland","phrase":"Switzerland","titleTail":"in Switzerland","primary":false,"feeds":false,"subRegionOf":"EU","tags":["switzerland"]},{"slug":"Asia","label":"Asia","feedLabel":"Asia","phrase":"Asia","titleTail":"in Asia","primary":true},{"slug":"China-HK-Taiwan","label":"China / HK / Taiwan","feedLabel":"China, Hong Kong & Taiwan","phrase":"China, Hong Kong and Taiwan","titleTail":"in China, Hong Kong and Taiwan","primary":false,"feeds":false,"subRegionOf":"Asia","tags":["china","hong-kong","taiwan"]},{"slug":"Africa","label":"Africa","feedLabel":"Africa","phrase":"Africa","titleTail":"in Africa","primary":true,"feeds":false},{"slug":"Canada","label":"Canada","feedLabel":"Canada","phrase":"Canada","titleTail":"in Canada","primary":true,"feeds":false},{"slug":"Australia","label":"Australia","feedLabel":"Australia","phrase":"Australia","titleTail":"in Australia","primary":true,"feeds":false},{"slug":"LatAm","label":"Latin America","feedLabel":"LatAm","phrase":"Latin America","titleTail":"in Latin America","primary":true,"feeds":false},{"slug":"Remote","label":"Remote","feedLabel":"Remote","phrase":"Remote (work-from-anywhere)","titleTail":"(Remote)","primary":true},{"slug":"Worldwide","label":"Worldwide","feedLabel":"Worldwide","phrase":"Worldwide","titleTail":"(Worldwide)","primary":true}],"addFormDefaultRegion":"Worldwide","regionGroups":[{"slug":"remote-worldwide","members":["Remote","Worldwide"],"label":"Remote & Worldwide"}],"typeRules":[{"type":"residency","label":"Residency","tab":"RESIDENCY","feedType":"residencies","tag":"(^|-)(residenc(y|ies|es?)|artist-in-residence)(-|$)","title":"\\bresidenc(y|ies|es?)\\b"},{"type":"fellowship","label":"Fellowship","tab":"FELLOWSHIP","feedType":"fellowships","tag":"fellowship","title":"fellowship"},{"type":"travel","label":"Travel & Mobility","tab":"TRAVEL","tag":"travel|mobility","title":"travel grant|travel fund|travel bursar|mobility"},{"type":"festival","label":"Festivals & Conferences","tab":"FESTIVAL","tag":"festival|conference|summit|symposium","title":"festival|conference|summit|symposium|biennale|biennial"},{"type":"job","label":"Research Jobs","tab":"JOB","tag":"(^|-)(jobs?|vacanc(y|ies))(-|$)|^(phd|postdoc|postdoctoral|predoctoral|doctoral|lecturer|lectureship|studentship)$","title":"phd position|postdoc|lecturer|studentship"},{"type":"grant","label":"Grant","tab":"GRANT","feedType":"grants","tag":"(^|-)((micro|sub|mega)?grants?|regranting|funds?|funding|subsid(y|ies)|bursar(y|ies)|stipends?|scholarships?|commissions?)(-|$)|fonds","title":"\\b((micro|sub|mega)?grants?|regranting|funds?|funding|bursar(y|ies)|subsid(y|ies)|scholarships?|support scheme)\\b|stipend|fonds"},{"type":"curatorial","label":"Curatorial","tab":"CURATORIAL","seoType":"curator","tag":"(^|-)(curatorial|curating|curation)(-|$)","title":"\\bcurat(ors?|orial|ing|ion)\\b"},{"type":"production","label":"Film & TV Production","tab":"FILM/TV","tag":"production|cash-rebate|documentary|feature-film|television|tv-drama|screenwriting|filmmak|episodic","title":"film production|production incentive|documentary|feature film|screenwriting|tv drama|filmmak"},{"type":"publication","label":"Writing & Publications","tab":"WRITING","tag":"call-for-papers|call-for-pitches|journal|publication|publishing|magazine|editorial|essay|long-read|zine|anthology|writing","title":"call for papers|call for pitches|journal|magazine|anthology|essay"}],"otherType":{"type":"other","label":"Other","tab":"OPEN CALL"},"ignoredTypeTags":{"exact":["cash-award"],"prefix":"no-"},"openCallRule":{"tags":["open-call","exhibition","festival"],"titleKeys":["open call","submissions"]}}</script>
 <!-- END_TAXONOMY -->
@@ -16644,28 +16645,9 @@ function detectDurationBuckets(grant) {
   return out.length ? out : ['unknown'];
 }
 
-// Tag an outbound grant link with our UTM attribution only. Strips any pre-existing utm_*
-// params (so only ours shows), preserves other query params and #fragments, and leaves
-// non-http URLs (e.g. '#') untouched. The query is edited as raw &-separated pieces, not
-// via searchParams (which re-serializes: %20 becomes +, a bare ?flag becomes ?flag=).
-// Mirrors with_utm() in generate_feed.py.
-function withUtm(url) {
-  if (!url || !/^https?:\/\//i.test(url)) return url;
-  try {
-    const u = new URL(url);
-    const kept = u.search.replace(/^\?/, '').split('&').filter(p => {
-      if (!p) return false;
-      let k = p.split('=')[0];
-      try { k = decodeURIComponent(k.replace(/\+/g, ' ')); } catch (_) {}
-      return !k.toLowerCase().startsWith('utm_');
-    });
-    kept.push('utm_source=artificialnouveaugrantdesk', 'utm_medium=referral');
-    u.search = '?' + kept.join('&');
-    return u.toString();
-  } catch (_) {
-    return url;
-  }
-}
+// Outbound links carry our UTM attribution via withUtm() from
+// /assets/js/with-utm.js, the same algorithm as with_utm() in the feeds.
+const UTM_SOURCE = 'artificialnouveaugrantdesk';
 
 function renderFolder(grant, category, today) {
   const a = document.createElement('a');
@@ -16674,7 +16656,7 @@ function renderFolder(grant, category, today) {
   if (category === 'long') a.classList.add('is-long');
   if (category === 'rolling') a.classList.add('is-rolling');
   if (category === 'archive') a.classList.add('is-archive');
-  a.href = /^https?:\/\//i.test(grant.url || '') ? withUtm(grant.url) : '#';
+  a.href = /^https?:\/\//i.test(grant.url || '') ? withUtm(grant.url, UTM_SOURCE) : '#';
   a.target = '_blank';
   a.rel = 'noopener noreferrer';
 
@@ -16803,7 +16785,7 @@ function buildGcalUrl(grant) {
     moment ? 'Closes ' + grant.deadline + ' at ' + moment.label + '.' : '',
     grant.organization,
     grant.amount ? 'Award: ' + grant.amount : '',
-    grant.url ? 'Apply: ' + withUtm(grant.url) : ''
+    grant.url ? 'Apply: ' + withUtm(grant.url, UTM_SOURCE) : ''
   ].filter(Boolean).join('\n\n');
   const params = new URLSearchParams({
     action: 'TEMPLATE',
@@ -16912,7 +16894,7 @@ function buildCopyText(grant, dl) {
     lines.push(shortDesc);
     lines.push('');
   }
-  if (grant.url) lines.push('Apply: ' + withUtm(grant.url));
+  if (grant.url) lines.push('Apply: ' + withUtm(grant.url, UTM_SOURCE));
   const pageUrl = new URL('.', window.location.href).toString();
   lines.push('More grants: ' + pageUrl);
   return lines.join('\n');
@@ -18387,7 +18369,7 @@ function buildShortlistICS(grants) {
       g.location ? 'Location: ' + g.location : '',
       g.amount ? 'Award: ' + g.amount : '',
       g.description || '',
-      g.url ? 'More: ' + withUtm(g.url) : ''
+      g.url ? 'More: ' + withUtm(g.url, UTM_SOURCE) : ''
     ].filter(Boolean).join('\n\n');
     lines.push(
       'BEGIN:VEVENT',
@@ -18404,7 +18386,7 @@ function buildShortlistICS(grants) {
       'SUMMARY:' + icsEscape('Deadline: ' + g.title),
     );
     lines.push('DESCRIPTION:' + icsEscape(desc));
-    if (g.url) lines.push('URL:' + withUtm(g.url));
+    if (g.url) lines.push('URL:' + withUtm(g.url, UTM_SOURCE));
     if (g.location) lines.push('LOCATION:' + icsEscape(g.location));
     lines.push('END:VEVENT');
   }
@@ -18544,7 +18526,7 @@ function buildExportMarkdown(grants, today) {
     fields.push(['Open to', exportApplicantText(grant)]);
     fields.push(['Application fee', exportFeeText(grant)]);
     if (grant.addedDate) fields.push(['Added to the desk', grant.addedDate]);
-    if (grant.url) fields.push(['Apply', withUtm(grant.url)]);
+    if (grant.url) fields.push(['Apply', withUtm(grant.url, UTM_SOURCE)]);
     fields.forEach(([k, v]) => lines.push('- **' + k + ':** ' + v));
     const desc = exportDescription(grant);
     if (desc) lines.push('', desc);
@@ -18577,7 +18559,7 @@ function buildExportJSON(grants, today) {
       applicationFee: exportFeeText(grant),
       addedDate: grant.addedDate || null,
       tags: grant.tags || [],
-      url: grant.url ? withUtm(grant.url) : null,
+      url: grant.url ? withUtm(grant.url, UTM_SOURCE) : null,
       description: exportDescription(grant) || null,
     };
   });
@@ -18610,7 +18592,7 @@ function buildExportCSV(grants, today) {
       exportApplicantText(grant),
       exportFeeText(grant),
       grant.addedDate,
-      grant.url ? withUtm(grant.url) : '',
+      grant.url ? withUtm(grant.url, UTM_SOURCE) : '',
       exportDescription(grant),
     ].map(csvCell).join(','));
   }

@@ -18,10 +18,14 @@ from __future__ import annotations
 
 import json
 import re
-from datetime import date, datetime, timedelta, timezone
+import sys
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from urllib.parse import unquote_plus, urlsplit, urlunsplit
 from xml.sax.saxutils import escape
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # smalltools/, for _desk_common
+from _desk_common import GIG_DESK_UTM_SOURCE, ics_escape, ics_fold, ics_stamp, parse_date, rfc822  # noqa: E402
+from _desk_common import with_utm as _with_utm  # noqa: E402
 
 HERE = Path(__file__).parent
 PAGE_URL = "https://www.artificialnouveau.com/smalltools/gigs/"
@@ -53,26 +57,7 @@ CAL_LINGER_DAYS = 7
 
 
 def with_utm(url):
-    """Tag an outbound http(s) link with our attribution, replacing any utm_*
-    params already on it. Mirrors withUtm() in index.html."""
-    if not url or not url.startswith(("http://", "https://")):
-        return url
-    parts = urlsplit(url)
-    kept = [p for p in parts.query.split("&")
-            if p and not unquote_plus(p.split("=", 1)[0]).lower().startswith("utm_")]
-    kept += ["utm_source=artificialnouveaugigdesk", "utm_medium=referral"]
-    return urlunsplit((parts.scheme, parts.netloc, parts.path, "&".join(kept), parts.fragment))
-
-
-def parse_date(value):
-    try:
-        return date.fromisoformat(value) if value else None
-    except (TypeError, ValueError):
-        return None
-
-
-def rfc822(dt):
-    return dt.strftime("%a, %d %b %Y %H:%M:%S +0000")
+    return _with_utm(url, GIG_DESK_UTM_SOURCE)
 
 
 def validate(gigs):
@@ -128,10 +113,12 @@ def build_feed(gigs, today):
              if is_open(g, today) and floor < parse_date(g["addedDate"]) <= today]
     fresh.sort(key=lambda g: (g["addedDate"], g["id"]), reverse=True)
     items = []
+    newest = None
     for g in fresh:
         added = parse_date(g["addedDate"])
         # Noon UTC on the day it was added, never in the future.
         pub = min(datetime(added.year, added.month, added.day, 12, tzinfo=timezone.utc), now)
+        newest = max(newest or pub, pub)
         d = parse_date(g.get("deadline"))
         closes = f"closes {d.day} {d:%b}" if d else "rolling"
         link = escape(with_utm(g["url"]))
@@ -164,33 +151,16 @@ def build_feed(gigs, today):
         f"  <description>{escape(DESCRIPTION)}</description>\n"
         "  <language>en</language>\n"
         "  <ttl>720</ttl>\n"
-        f"  <lastBuildDate>{rfc822(now)}</lastBuildDate>\n"
+        # The newest item's pubDate (midnight UTC today when the feed is empty),
+        # so an unchanged feed regenerates byte for byte.
+        f"  <lastBuildDate>{rfc822(newest or today)}</lastBuildDate>\n"
         f'  <atom:link href="{escape(PAGE_URL)}feed.xml" rel="self" type="application/rss+xml"/>\n'
         + "".join(items)
         + "</channel>\n</rss>\n"
     ), len(items)
 
 
-def ics_escape(value):
-    return (str(value).replace("\\", "\\\\").replace(";", "\\;")
-            .replace(",", "\\,").replace("\r", "").replace("\n", "\\n"))
-
-
-def fold(line):
-    """Fold a content line at 75 octets, as RFC 5545 requires."""
-    out, raw = [], line.encode("utf-8")
-    while len(raw) > 75:
-        cut = 75
-        while cut > 0 and (raw[cut] & 0xC0) == 0x80:  # never split a UTF-8 character
-            cut -= 1
-        out.append(raw[:cut].decode("utf-8"))
-        raw = b" " + raw[cut:]
-    out.append(raw.decode("utf-8"))
-    return "\r\n".join(out)
-
-
 def build_calendar(gigs, today):
-    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//artificialnouveau//The Gig Desk//EN",
              "CALSCALE:GREGORIAN", "METHOD:PUBLISH", f"X-WR-CALNAME:{TITLE} deadlines"]
     count = 0
@@ -200,13 +170,13 @@ def build_calendar(gigs, today):
             continue
         count += 1
         desc = f"{g['organization']}\nPay: {g['pay']}\nDeadline: {deadline_text(g)}\n{with_utm(g['url'])}"
-        lines += ["BEGIN:VEVENT", f"UID:{g['id']}@gigs.artificialnouveau.com", f"DTSTAMP:{stamp}",
+        lines += ["BEGIN:VEVENT", f"UID:{g['id']}@gigs.artificialnouveau.com", f"DTSTAMP:{ics_stamp(parse_date(g['addedDate']))}",
                   f"DTSTART;VALUE=DATE:{d:%Y%m%d}", f"DTEND;VALUE=DATE:{d + timedelta(days=1):%Y%m%d}",
                   f"SUMMARY:{ics_escape('Deadline: ' + g['title'])}",
                   f"DESCRIPTION:{ics_escape(desc)}", f"URL:{with_utm(g['url'])}",
                   "TRANSP:TRANSPARENT", "END:VEVENT"]
     lines.append("END:VCALENDAR")
-    return "\r\n".join(fold(l) for l in lines) + "\r\n", count
+    return "\r\n".join(ics_fold(l) for l in lines) + "\r\n", count
 
 
 def main():

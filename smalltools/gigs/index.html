@@ -229,6 +229,7 @@ code, pre, kbd, samp, tt, var, .mono, [class*="mono"], [class*="-mono"] {
   </footer>
 </main>
 
+<script src="/assets/js/with-utm.js"></script>
 <script>
 (() => {
   // Mirrored in generate_gigs.py (GIG_TYPES, HOURS, REGIONS): keep the two in step.
@@ -253,17 +254,6 @@ code, pre, kbd, samp, tt, var, .mono, [class*="mono"], [class*="-mono"] {
   const daysUntil = (iso) => Math.round((new Date(iso + 'T00:00:00') - new Date(today + 'T00:00:00')) / 86400000);
   $('today-date').textContent = 'Today: ' + now.toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
 
-  // Only http(s) links from the data are ever used as hrefs. Mirrors with_utm() in generate_gigs.py.
-  const withUtm = (url) => {
-    try {
-      const u = new URL(url);
-      if (u.protocol !== 'https:' && u.protocol !== 'http:') return null;
-      [...u.searchParams.keys()].filter(k => k.toLowerCase().startsWith('utm_')).forEach(k => u.searchParams.delete(k));
-      u.searchParams.set('utm_source', 'artificialnouveaugigdesk');
-      u.searchParams.set('utm_medium', 'referral');
-      return u.toString();
-    } catch (_) { return null; }
-  };
 
   // All data reaches the page through textContent, never innerHTML.
   const el = (tag, cls, text) => {
@@ -298,7 +288,9 @@ code, pre, kbd, samp, tt, var, .mono, [class*="mono"], [class*="-mono"] {
     if (open && g.addedDate && daysUntil(g.addedDate) > -NEW_DAYS) top.appendChild(el('span', 'badge new', 'New'));
     li.appendChild(top);
 
-    const href = withUtm(g.url);
+    // Only http(s) links from the data are ever used as hrefs. withUtm() is
+    // /assets/js/with-utm.js, the same algorithm as the feed generator.
+    const href = /^https?:\/\//i.test(g.url || '') ? withUtm(g.url, 'artificialnouveaugigdesk') : null;
     const h2 = el('h2');
     if (href) {
       const a = el('a', null, g.title);

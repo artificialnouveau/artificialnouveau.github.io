@@ -30,6 +30,9 @@ from urllib.parse import urlparse
 from anthropic import Anthropic
 
 from grants_bot import call_claude_json, fetch_page_text, parse_iso_date, set_output
+# grants_bot puts smalltools/ on sys.path for _desk_common.
+from _desk_common import atomic_write  # noqa: E402
+from _desk_common import load_state as _load_state  # noqa: E402
 from taxonomy import CATEGORIES, PRIMARY_REGIONS
 
 HERE = Path(__file__).parent
@@ -113,12 +116,7 @@ WATCHLIST_PROMPT = (WATCHLIST_PROMPT
 
 
 def load_state() -> dict:
-    if STATE_FILE.exists():
-        try:
-            return json.loads(STATE_FILE.read_text())
-        except json.JSONDecodeError:
-            pass
-    return {}
+    return _load_state(STATE_FILE, {})
 
 
 def org_key(org: str) -> str:
@@ -173,13 +171,6 @@ def next_year_id(old_id: str, deadline: str, existing_ids: set[str]) -> str:
     while f"{stripped}-{deadline[:7]}-{n}" in existing_ids:
         n += 1
     return f"{stripped}-{deadline[:7]}-{n}"
-
-
-def atomic_write(path: Path, text: str) -> None:
-    """Write via a temp file + rename so a killed run never leaves a truncated file."""
-    tmp = path.with_suffix(path.suffix + ".tmp")
-    tmp.write_text(text, encoding="utf-8")
-    os.replace(tmp, path)
 
 
 def safe_url(candidate, fallback: str) -> str:

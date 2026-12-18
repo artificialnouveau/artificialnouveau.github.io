@@ -25,9 +25,13 @@ import os
 import re
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
-from urllib.parse import unquote_plus, urlsplit, urlunsplit
 from xml.sax.saxutils import escape
 
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # smalltools/, for _desk_common
+
+from _desk_common import GRANT_DESK_UTM_SOURCE, deadline_moment, ics_escape, ics_fold, parse_date, rfc822
+from _desk_common import with_utm as _with_utm
 from taxonomy import (CATEGORIES, CATEGORY_GROUPS, CATEGORY_LABELS, CATEGORY_TITLE_PHRASE,
                       CURATOR_TAG_RE, CURATOR_TITLE_RE, FEED_REGIONS_EXCLUDED, FEED_TYPE_RES,
                       OPEN_CALL_TAGS, OPEN_CALL_TITLE_KEYS, PICKER_EXCLUDED, REGION_GROUPS,
@@ -39,22 +43,12 @@ HERE = Path(__file__).parent
 PAGE_URL = "https://www.artificialnouveau.com/smalltools/grants/"
 TITLE = "The Grant Desk"
 
-# Attribution appended to outbound grant links so funders can see referral traffic came
-# from The Grant Desk. Applied to clickable/actionable links only, not to GUIDs or
-# JSON-LD structured-data URLs (those stay canonical).
+# Outbound grant links carry our UTM attribution (with_utm in _desk_common).
+# Applied to clickable/actionable links only, not to GUIDs or JSON-LD
+# structured-data URLs (those stay canonical).
 def with_utm(url):
-    """Return an http(s) URL tagged with our UTM attribution only. Any pre-existing utm_*
-    params on the URL are stripped first so only ours shows. Existing non-utm query params
-    and #fragments are preserved byte for byte: the query is edited as raw &-separated
-    pieces, never decoded and re-encoded, so %20 stays %20 and a bare ?flag stays bare.
-    Falsy/non-http values are returned unchanged. Mirrors withUtm() in index.html."""
-    if not url or not (url.startswith("http://") or url.startswith("https://")):
-        return url
-    parts = urlsplit(url)
-    kept = [p for p in parts.query.split("&")
-            if p and not unquote_plus(p.split("=", 1)[0]).lower().startswith("utm_")]
-    kept += ["utm_source=artificialnouveaugrantdesk", "utm_medium=referral"]
-    return urlunsplit((parts.scheme, parts.netloc, parts.path, "&".join(kept), parts.fragment))
+    return _with_utm(url, GRANT_DESK_UTM_SOURCE)
+
 
 DESCRIPTION = (
     "Paid open calls, fellowships and residencies in AI, tech, research, and digital and mixed-media arts, "
@@ -121,23 +115,6 @@ PICKER_CATEGORIES = [
     c for c in SYNDICATION_CATEGORIES
     if c not in _GROUPED_MEMBERS and c not in PICKER_EXCLUDED
 ]
-def parse_date(value):
-    if not value:
-        return None
-    try:
-        return datetime.strptime(value, "%Y-%m-%d").date()
-    except (TypeError, ValueError):
-        return None
-
-
-def rfc822(d):
-    if isinstance(d, datetime):
-        dt = d if d.tzinfo else d.replace(tzinfo=timezone.utc)
-    else:
-        dt = datetime.combine(d, datetime.min.time(), tzinfo=timezone.utc)
-    return dt.strftime("%a, %d %b %Y %H:%M:%S +0000")
-
-
 def deadline_label(deadline, today):
     if not deadline:
         return "Rolling / undated"
@@ -971,35 +948,6 @@ def build_daily_feed(grants, today, entry, by_id, seed=False):
     )
 
 
-def ics_escape(value):
-    if not value:
-        return ""
-    return (
-        str(value)
-        .replace("\\", "\\\\")
-        .replace(",", "\\,")
-        .replace(";", "\\;")
-        .replace("\n", "\\n")
-        .replace("\r", "")
-    )
-
-
-def fold_line(line):
-    if len(line.encode("utf-8")) <= 75:
-        return line
-    out = []
-    current = ""
-    for ch in line:
-        candidate = current + ch
-        if len(candidate.encode("utf-8")) > 75:
-            out.append(current)
-            current = " " + ch
-        else:
-            current = candidate
-    out.append(current)
-    return "\r\n".join(out)
-
-
 def calendar_filename(region, category=None, opp_type=None):
     """Same slot order as feed_filename: calendar [cat-<category>] [region] [type]."""
     parts = ["calendar"]
@@ -1020,45 +968,6 @@ def calendar_filename(region, category=None, opp_type=None):
 CAL_LINGER_DAYS = 14
 # Event descriptions carry a lead, not the full write-up (avg 1,240 chars).
 CAL_DESC_MAX = 400
-
-
-def deadline_moment(grant):
-    """(aware datetime, label like '17:00 CET') when the grant states a deadline
-    time and IANA zone (deadlineTime/deadlineTz), else None."""
-    d = parse_date(grant.get("deadline"))
-    t, tz = grant.get("deadlineTime"), grant.get("deadlineTz")
-    if not (d and t and tz):
-        return None
-    # Strict HH:MM, 00:00-23:59, exactly what deadlineMoment() in index.html accepts.
-    tm = re.fullmatch(r"([01]\d|2[0-3]):([0-5]\d)", str(t))
-    if not tm:
-        return None
-    hh, mm = int(tm.group(1)), int(tm.group(2))
-    tz = str(tz)
-    try:
-        from zoneinfo import ZoneInfo
-        moment = datetime(d.year, d.month, d.day, hh, mm, tzinfo=ZoneInfo(tz))
-    except Exception:  # unknown zone
-        return None
-    if moment.replace(fold=1).utcoffset() != moment.utcoffset():
-        # A wall time skipped or repeated by a DST change names no single
-        # instant (and the site's JS would pick another one): unreadable.
-        return None
-    # One labelling rule, shared with deadlineMoment() in index.html: letter
-    # abbreviations only for European, American and Australian zones (the ones
-    # browsers can name too), "<City> time" elsewhere.
-    abbr = moment.tzname() or tz
-    if tz == "Etc/GMT+12":
-        abbr = "AoE"
-    elif tz.startswith("Etc/GMT") and len(tz) > 7:
-        # POSIX sign is inverted: Etc/GMT-5 is UTC+5.
-        off = tz[7:]
-        abbr = "UTC" + ("+" if off.startswith("-") else "-") + off[1:]
-    elif tz.startswith("Etc/") or tz == "UTC":
-        abbr = "UTC"
-    elif abbr.startswith(("+", "-")) or not tz.startswith(("Europe/", "America/", "Australia/")):
-        abbr = tz.split("/")[-1].replace("_", " ") + " time"
-    return moment, f"{hh:02d}:{mm:02d} {abbr}"
 
 
 def cal_events(grants, today):
@@ -1184,7 +1093,7 @@ def build_calendar(grants, today, region=None, category=None, opp_type=None):
         # UTC time zone rather than a placeholder event subscribers would see.
         lines += EMPTY_CALENDAR_COMPONENT
     lines.append("END:VCALENDAR")
-    return "\r\n".join(fold_line(line) for line in lines) + "\r\n"
+    return "\r\n".join(ics_fold(line) for line in lines) + "\r\n"
 
 
 def retired_calendar():
@@ -1204,7 +1113,7 @@ def retired_calendar():
         "REFRESH-INTERVAL;VALUE=DURATION:PT12H",
         "X-PUBLISHED-TTL:PT12H",
     ] + EMPTY_CALENDAR_COMPONENT + ["END:VCALENDAR"]
-    return "\r\n".join(fold_line(line) for line in lines) + "\r\n"
+    return "\r\n".join(ics_fold(line) for line in lines) + "\r\n"
 
 
 SITE_ROOT_URL = "https://www.artificialnouveau.com/"

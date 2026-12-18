@@ -27,7 +27,10 @@ import feedparser
 import requests
 from anthropic import Anthropic, APIError
 
-from taxonomy import CATEGORIES, PRIMARY_REGIONS
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # smalltools/, for _desk_common
+from _desk_common import atomic_write, parse_date, set_output  # noqa: E402,F401
+from _desk_common import load_state as _load_state  # noqa: E402
+from taxonomy import CATEGORIES, PRIMARY_REGIONS  # noqa: E402
 
 HERE = Path(__file__).parent
 GRANTS_FILE = HERE / "grants.json"
@@ -273,12 +276,7 @@ def call_claude(
 
 
 def load_state() -> dict:
-    if STATE_FILE.exists():
-        try:
-            return json.loads(STATE_FILE.read_text())
-        except json.JSONDecodeError:
-            pass
-    return {"processed_uris": []}
+    return _load_state(STATE_FILE, {"processed_uris": []})
 
 
 def save_state(state: dict) -> None:
@@ -322,19 +320,8 @@ def category_hint_for(query: str) -> str:
     return CATEGORY_HINT_FOR_TAG.get(query, "cross")
 
 
-def parse_iso_date(s: str | None) -> date | None:
-    try:
-        return datetime.strptime(s or "", "%Y-%m-%d").date()
-    except (TypeError, ValueError):
-        return None
-
-
-def set_output(name: str, value: str) -> None:
-    out_path = os.environ.get("GITHUB_OUTPUT")
-    if not out_path:
-        return
-    with open(out_path, "a") as f:
-        f.write(f"{name}={value}\n")
+# Kept under this name for recheck_grants.py.
+parse_iso_date = parse_date
 
 
 def _enum_or_unknown(value, allowed: set[str]) -> str:
@@ -358,13 +345,6 @@ ALLOWED_CATEGORIES = set(CATEGORIES)
 
 def _enum_or_default(value, allowed: set[str], default: str) -> str:
     return value if value in allowed else default
-
-
-def atomic_write(path: Path, text: str) -> None:
-    """Write via a temp file + rename so a killed run never leaves a truncated file."""
-    tmp = path.with_suffix(path.suffix + ".tmp")
-    tmp.write_text(text, encoding="utf-8")
-    os.replace(tmp, path)
 
 
 def build_candidate(
