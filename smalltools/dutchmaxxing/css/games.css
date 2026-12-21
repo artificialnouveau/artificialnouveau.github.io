@@ -379,6 +379,58 @@ h1, h2, h3, .sh-logo, .hud-title { font-family: 'Syne', sans-serif; font-weight:
 @keyframes ko { 30% { transform: rotate(-20deg) translateY(-20px); } to { transform: rotate(90deg) translateY(300px); opacity: 0; } }
 @keyframes shot { 0% { opacity: 1; transform: translateX(0) scale(.6); } 100% { opacity: 1; transform: translateX(var(--shot-x, 420px)) scale(1.1); } }
 
+/* ---------- listen (text to speech) ---------- */
+.say {
+  display: inline-flex; align-items: center; gap: 5px; vertical-align: middle;
+  font: 700 12px 'Space Grotesk', sans-serif; color: var(--ink); background: #fff;
+  border: 2px solid var(--ink); border-radius: 999px; padding: 2px 9px 2px 7px; cursor: pointer; touch-action: manipulation;
+}
+.say:hover { background: var(--mondrian-yellow); }
+.say:active { transform: translateY(1px); }
+.say-ic { width: 0; height: 0; border-style: solid; border-width: 5px 0 5px 8px; border-color: transparent transparent transparent currentColor; }
+.fb-card > .say { margin: -2px 0 10px; }
+
+/* ---------- hub: Dagmix, streak, calendar ---------- */
+.hub-today {
+  display: flex; gap: 18px; align-items: stretch; flex-wrap: wrap; margin-bottom: 8px;
+  background: var(--paper); border: var(--line); border-radius: var(--r); box-shadow: var(--pop); padding: 14px 16px;
+  border-left: 14px solid var(--mondrian-green);
+}
+.ht-main { flex: 1 1 280px; display: flex; flex-direction: column; gap: 8px; }
+.ht-main h2 { font-size: 24px; line-height: 1; }
+.ht-main p { font-size: 14px; color: #333; }
+.ht-side { display: flex; gap: 14px; align-items: center; }
+.ht-streak { display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 74px; }
+.ht-streak b { font: 800 38px 'Syne', sans-serif; line-height: 1; }
+.ht-streak span { font-size: 12px; font-weight: 600; color: #555; text-align: center; }
+.cal { display: grid; grid-template-rows: repeat(7, 13px); grid-auto-flow: column; grid-auto-columns: 13px; gap: 3px; }
+.cal-d { display: block; border-radius: 3px; background: #ececec; border: 1px solid #d6d6d6; }
+.cal-d.l1 { background: #bfe3cd; border-color: #9ccdb0; }
+.cal-d.l2 { background: #6cc08f; border-color: #4ea874; }
+.cal-d.l3 { background: var(--mondrian-green); border-color: #1d6b40; }
+.cal-d.mix { outline: 2px solid var(--ink); outline-offset: -1px; }
+.cal-d.today { box-shadow: 0 0 0 2px var(--mondrian-red); }
+
+/* ---------- #/voortgang ---------- */
+.pg-top { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+.pg-cal { display: flex; flex-direction: column; gap: 8px; }
+.pg-note { margin: 0 0 12px; }
+.rule-card ul.pg-list { list-style: none; padding: 0; gap: 0; }
+.pg-list li { display: grid; grid-template-columns: minmax(130px, 1.3fr) 1fr 44px 130px 44px; gap: 10px; align-items: center; padding: 7px 0; border-bottom: 2px dashed #e2e2e2; font-size: 15px; }
+.pg-list li:last-child { border-bottom: 0; }
+.pg-name { color: var(--ink); font-weight: 700; text-decoration: none; }
+.pg-name:hover { text-decoration: underline; }
+.pg-bar { height: 12px; border: 2px solid var(--ink); border-radius: 8px; background: #f3f3f3; overflow: hidden; }
+.pg-bar i { display: block; height: 100%; background: #bbb; }
+.pg-good .pg-bar i { background: var(--mondrian-green); }
+.pg-mid .pg-bar i { background: var(--mondrian-yellow); }
+.pg-low .pg-bar i { background: var(--mondrian-red); }
+.pg-pct { font-weight: 700; text-align: right; }
+.pg-lab { font-size: 13px; color: #444; }
+.pg-none .pg-lab { color: #888; }
+.pg-chip { display: inline-block; vertical-align: middle; font: 700 12px 'Space Grotesk', sans-serif; border: 2px solid var(--ink); border-radius: 999px; padding: 1px 8px; margin-left: 6px; background: #f3f3f3; }
+.pg-chip.pg-good { background: #c9ecd6; } .pg-chip.pg-mid { background: #fff1a8; } .pg-chip.pg-low { background: #ffc9c4; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
 }
@@ -461,4 +513,9 @@ h1, h2, h3, .sh-logo, .hud-title { font-family: 'Syne', sans-serif; font-weight:
   .rules-head h1 { font-size: 24px; }
   .rule-card { padding: 14px; }
   .rule-card ul { font-size: 15px; }
+  .hub-today { padding: 12px; border-left-width: 10px; }
+  .ht-side { width: 100%; justify-content: space-between; }
+  .pg-list li { grid-template-columns: 1fr 44px auto; row-gap: 4px; }
+  .pg-list .pg-bar { grid-column: 1 / -1; grid-row: 2; }
+  .pg-list .pg-lab { display: none; }
 }

@@ -6,6 +6,8 @@
 //   typed:  { kind:'typed',  key, q (html), a:[accepted answers], show, x }
 //   order:  { kind:'order',  key, t:[tokens, first one given], alt:[[...]], en, x }
 //
+//   pair:   { kind:'pair',   key, nl, en, enShort, example }
+//
 // GAMES lists every game: id, engine (runner | bomb | boss | build | match), group,
 // title, sub (English), and build(data) -> items.
 (function (global) {
@@ -246,7 +248,7 @@
 
   function chooseItems(list, prefix, fixedOpts) {
     return list.map((it, i) => ({
-      kind: 'choice', key: prefix + ':' + (it.q || i), q: it.q, o: shuffle(fixedOpts || it.o), a: it.a, x: it.x || '', en: it.en || '',
+      kind: 'choice', key: prefix + ':' + (it.q || i), q: it.q, o: shuffle(fixedOpts || it.o), a: it.a, x: it.x || '', en: it.en || '', rule: it.rule || null,
     }));
   }
   function orderItems(list, prefix) {
@@ -281,10 +283,19 @@
     });
   }
 
+  // hand-written NL <-> EN pairs (formal letter phrases, idioms)
+  function bankPairs(list, prefix) {
+    return list.map(p => ({
+      kind: 'pair', key: prefix + ':' + p.nl, nl: p.nl, en: p.en, enShort: p.en, example: p.example || '',
+      q: '<b>' + esc(p.nl) + '</b> = ' + esc(p.en), x: p.example ? '<i>' + esc(p.example) + '</i>' : '',
+      rule: 'Woord: ' + p.nl,
+    }));
+  }
+
   const WEAK_PREPS = ['denken aan', 'deelnemen aan', 'twijfelen aan', 'zich ergeren aan', 'gewend zijn aan', 'bijdragen aan', 'lijden aan', 'wennen aan',
     'zoeken naar', 'zorgen voor', 'klagen over', 'lachen om', 'bestaan uit', 'reageren op', 'hopen op', 'lijden onder', 'zich aanpassen aan', 'recht hebben op'];
 
-  // Nine games; each has topics. "Mix" (the default) interleaves all topics
+  // Ten games; each has topics. "Mix" (the default) interleaves all topics
   // evenly; a topic link plays only that topic.
   const prepsAll = d => d.preps.map(p => prepItem(p.phrase, p.prep, p.example, p.en, p.example_en, p.id));
   const GAMES = [
@@ -301,8 +312,12 @@
         { id: 'dt', label: 'd / t / dt', build: d => dtItems(d.gram, d.verbs) },
         { id: 'hebben-zijn', label: 'Hebben / zijn', build: d => hebbenZijnItems(d.verbs) },
       ] },
-    { id: 'modalen', group: 'Werkwoorden', engine: 'bomb', title: 'Moet, hoeft of mag?', sub: 'moeten, hoeven (te), mogen, moest, hoefde, zou moeten',
-      topics: [{ id: 'modalen', label: 'Modale werkwoorden', build: d => chooseItems(d.gram.modalen, 'mod') }] },
+    { id: 'modalen', group: 'Werkwoorden', engine: 'bomb', title: 'Moet, hoeft of mag?', sub: 'moeten / hoeven / mogen, te or om te or no te, zou and zal',
+      topics: [
+        { id: 'modalen', label: 'Modale werkwoorden', build: d => chooseItems(d.gram.modalen, 'mod') },
+        { id: 'te', label: 'Te / om te / geen te', build: d => chooseItems(d.gram.te_om, 'te') },
+        { id: 'zou', label: 'Zou / zal', build: d => chooseItems(d.gram.zou, 'zou') },
+      ] },
 
     // Zinnen
     { id: 'er', group: 'Zinnen', engine: 'bomb', title: 'Er-bom', sub: 'Does the sentence need er, and which kind of er is it?',
@@ -310,26 +325,32 @@
         { id: 'er-of-niet', label: 'Er of niets', build: d => chooseItems(d.gram.er_of_niet, 'ern', ['er', 'niets']) },
         { id: 'welke-er', label: 'Welke er?', build: d => chooseItems(d.gram.er_functie, 'erf', ['plaats', 'onderwerp', 'hoeveelheid', 'er + voorzetsel', 'passief']) },
       ] },
-    { id: 'zinnenbouwer', group: 'Zinnen', engine: 'build', title: 'Zinnenbouwer', sub: 'Put the blocks in order: word order, split er, where het / er / the preposition go',
+    { id: 'zinnenbouwer', group: 'Zinnen', engine: 'build', title: 'Zinnenbouwer', sub: 'Put the blocks in order: word order, split er, het / er / preposition, separable verbs, want / omdat / daarom',
       topics: [
         { id: 'woordvolgorde', label: 'Woordvolgorde', build: d => orderItems(d.gram.woordvolgorde, 'wv') },
         { id: 'het-er', label: 'Het, er, voorzetsel', build: d => orderItems(d.gram.het_er, 'het') },
         { id: 'er-splitsen', label: 'Er splitsen', build: d => orderItems(d.gram.er_bouwen, 'erb') },
+        { id: 'scheidbaar', label: 'Scheidbare werkwoorden', build: d => orderItems(d.gram.scheidbaar, 'sch') },
+        { id: 'voegwoorden', label: 'Want / omdat / daarom', build: d => orderItems(d.gram.voegwoorden, 'vw') },
       ] },
-    { id: 'grammatica', group: 'Zinnen', engine: 'bomb', title: 'Grammaticabom', sub: 'Relative pronouns, passive, toen/als/of, possessives and zich',
+    { id: 'grammatica', group: 'Zinnen', engine: 'bomb', title: 'Grammaticabom', sub: 'Relative pronouns, waar + preposition, passive, toen/als/of, possessives, hun/hen, zich',
       topics: [
         { id: 'die-dat', label: 'Die / dat / wat / waar', build: d => chooseItems(d.gram.die_dat_wat, 'ddw') },
+        { id: 'waar-vz', label: 'Waarover / met wie', build: d => chooseItems(d.gram.waar_vz, 'wvz') },
         { id: 'passief', label: 'Passief', build: d => chooseItems(d.gram.passief, 'pas') },
         { id: 'toen-als', label: 'Toen / als / of', build: d => chooseItems(d.gram.toen_als, 'ta') },
         { id: 'zijn-haar', label: 'Zijn / haar / hun / zich', build: d => chooseItems(d.gram.zijn_haar_zich, 'zh') },
+        { id: 'hun-hen', label: 'Hun / hen / ze', build: d => chooseItems(d.gram.hun_hen, 'hh') },
+        { id: 'zich', label: 'Zich (wederkerend)', build: d => chooseItems(d.gram.zich, 'zi') },
       ] },
 
     // Woorden
-    { id: 'snelrenner', group: 'Woorden', engine: 'runner', title: 'Snelrenner', sub: 'Two-way choices at speed: de or het, niet or geen, mooi or mooie',
+    { id: 'snelrenner', group: 'Woorden', engine: 'runner', title: 'Snelrenner', sub: 'Two-way choices at speed: de or het, niet or geen, mooi or mooie, dan or als',
       topics: [
         { id: 'de-het', label: 'De / het', build: d => nounItems(d.vocab, d.gram) },
         { id: 'niet-geen', label: 'Niet / geen', build: d => chooseItems(d.gram.niet_geen, 'ng', ['niet', 'geen']) },
         { id: 'adjectief', label: 'Mooi / mooie', build: d => chooseItems(d.gram.adjectief_e, 'adj') },
+        { id: 'dan-als', label: 'Dan / als', build: d => chooseItems(d.gram.dan_als, 'da') },
       ] },
     { id: 'voorzetsels', group: 'Woorden', engine: 'bomb', title: 'Voorzetselbom', sub: 'Fixed prepositions',
       topics: [
@@ -344,6 +365,16 @@
       topics: [
         { id: 'h4', label: 'Op Niveau H4', build: d => pairItems(d.vocab, v => v.tags.includes('op-niveau-h4')) },
         { id: 'b2', label: 'B2', build: d => pairItems(d.vocab, v => v.level === 'B2') },
+        { id: 'uitdrukkingen', label: 'Uitdrukkingen', build: d => bankPairs(d.gram.uitdrukkingen, 'uitd') },
+        { id: 'brief', label: 'Briefzinnen', build: d => bankPairs(d.gram.brief_paren, 'brp') },
+      ] },
+
+    // Examen
+    { id: 'schrijven', group: 'Examen', engine: 'bomb', title: 'Schrijfbom', sub: 'For the writing exam: linking words (bovendien, echter, daardoor) and fixed phrases for formal letters',
+      topics: [
+        { id: 'verbinders', label: 'Verbindingswoorden', build: d => chooseItems(d.gram.verbinders, 'vb') },
+        { id: 'functie', label: 'Wat doet dit woord?', build: d => chooseItems(d.gram.verbinder_functie, 'vbf', ['toevoeging', 'tegenstelling', 'reden', 'gevolg / conclusie', 'voorwaarde']) },
+        { id: 'brief', label: 'Formele brief', build: d => chooseItems(d.gram.brief_zinnen, 'brf') },
       ] },
   ];
 
@@ -360,7 +391,7 @@
     return out;
   }
   function allItems(game, d) { return game.topics.flatMap(t => tagged(t, d)); }
-  function tagged(t, d) { return t.build(d).map(it => { it.topic = t.label; return it; }); }
+  function tagged(t, d) { return t.build(d).map(it => { it.topic = t.label; it.topicId = t.id; return it; }); }
 
   global.SpeelhalBanks = { GAMES, loadAll, esc, itemsFor, allItems };
 })(window);

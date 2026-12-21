@@ -1,5 +1,5 @@
 {
- "_about": "Hand-written item banks for games.html. choice: q (with ___), o (options), a (answer), x (uitleg), en (optional). order: t (tokens in the right order; the first one is given), alt (other accepted orders), en, x.",
+ "_about": "Hand-written item banks for games.html. choice: q (with ___), o (options), a (answer), x (uitleg), en (optional). order: t (tokens in the right order; the first one is given), alt (other accepted orders), en, x. pairs (brief_paren, uitdrukkingen): nl, en, example. Items may carry rule (pattern label for the mistakes list).",
  "er_of_niet": [
   {
    "q": "___ ligt een brief op tafel.",
@@ -2545,6 +2545,2497 @@
    "en": "You often talk about it. (NPO Radio 1, 'Concentreren kun je leren')",
    "x": "Het hebben over: het, dan er, dan vaak, over achteraan.",
    "rule": "Volgorde: het, er, ... voorzetsel"
+  }
+ ],
+ "scheidbaar": [
+  {
+   "t": [
+    "Ik",
+    "bel",
+    "je",
+    "morgen",
+    "op"
+   ],
+   "en": "I'll call you tomorrow.",
+   "x": "Hoofdzin: het vervoegde deel (bel) op plek 2, het losse deel (op) helemaal achteraan.",
+   "rule": "Scheidbaar: hoofdzin uit elkaar, deel achteraan"
+  },
+  {
+   "t": [
+    "Wij",
+    "nodigen",
+    "onze buren",
+    "uit"
+   ],
+   "en": "We're inviting our neighbours.",
+   "x": "Hoofdzin: nodigen ... uit.",
+   "rule": "Scheidbaar: hoofdzin uit elkaar, deel achteraan"
+  },
+  {
+   "t": [
+    "De trein",
+    "komt",
+    "om",
+    "acht uur",
+    "aan"
+   ],
+   "en": "The train arrives at eight.",
+   "x": "Aankomen is scheidbaar: komt ... aan. Het deel gaat voorbij de tijd, naar het eind.",
+   "rule": "Scheidbaar: hoofdzin uit elkaar, deel achteraan"
+  },
+  {
+   "t": [
+    "Ik",
+    "zet",
+    "de televisie",
+    "uit"
+   ],
+   "en": "I turn off the television.",
+   "x": "Uitzetten: zet ... uit.",
+   "rule": "Scheidbaar: hoofdzin uit elkaar, deel achteraan"
+  },
+  {
+   "t": [
+    "Ze",
+    "stond",
+    "om",
+    "zes uur",
+    "op"
+   ],
+   "en": "She got up at six.",
+   "x": "Ook in de verleden tijd gesplitst: stond ... op.",
+   "rule": "Scheidbaar: hoofdzin uit elkaar, deel achteraan"
+  },
+  {
+   "t": [
+    "Vul",
+    "het formulier",
+    "in"
+   ],
+   "en": "Fill in the form.",
+   "x": "Gebiedende wijs: het werkwoord vooraan, het deel (in) aan het eind.",
+   "rule": "Scheidbaar: hoofdzin uit elkaar, deel achteraan"
+  },
+  {
+   "t": [
+    "Ik",
+    "weet",
+    "niet",
+    "of",
+    "ik",
+    "je",
+    "morgen",
+    "opbel"
+   ],
+   "en": "I don't know if I'll call you tomorrow.",
+   "x": "Bijzin (of): alles naar het eind en weer aan elkaar: opbel.",
+   "rule": "Scheidbaar: bijzin aan elkaar"
+  },
+  {
+   "t": [
+    "Hij",
+    "zegt",
+    "dat",
+    "hij",
+    "het werk",
+    "morgen",
+    "afmaakt"
+   ],
+   "alt": [
+    [
+     "Hij",
+     "zegt",
+     "dat",
+     "hij",
+     "morgen",
+     "het werk",
+     "afmaakt"
+    ]
+   ],
+   "en": "He says he'll finish the work tomorrow.",
+   "x": "Dat-bijzin: afmaakt aan elkaar, aan het eind.",
+   "rule": "Scheidbaar: bijzin aan elkaar"
+  },
+  {
+   "t": [
+    "Toen",
+    "ik",
+    "thuiskwam",
+    "zette",
+    "ik",
+    "de verwarming",
+    "aan"
+   ],
+   "en": "When I got home, I turned on the heating.",
+   "x": "Bijzin: thuiskwam aan elkaar. Hoofdzin daarna: zette ... aan, gesplitst.",
+   "rule": "Scheidbaar: bijzin aan elkaar"
+  },
+  {
+   "t": [
+    "Ik",
+    "heb",
+    "je",
+    "gisteren",
+    "opgebeld"
+   ],
+   "en": "I called you yesterday.",
+   "x": "Voltooid deelwoord: het deel + ge + werkwoord: op-ge-beld, in één woord.",
+   "rule": "Scheidbaar: deelwoord = deel + ge + werkwoord"
+  },
+  {
+   "t": [
+    "Ze",
+    "heeft",
+    "haar vriendin",
+    "uitgenodigd"
+   ],
+   "en": "She invited her friend.",
+   "x": "Deelwoord: uit-ge-nodigd.",
+   "rule": "Scheidbaar: deelwoord = deel + ge + werkwoord"
+  },
+  {
+   "t": [
+    "Ik",
+    "heb",
+    "het formulier",
+    "ingevuld"
+   ],
+   "en": "I've filled in the form.",
+   "x": "Deelwoord: in-ge-vuld.",
+   "rule": "Scheidbaar: deelwoord = deel + ge + werkwoord"
+  },
+  {
+   "t": [
+    "Ik",
+    "ben",
+    "moe",
+    "omdat",
+    "ik",
+    "vroeg",
+    "ben",
+    "opgestaan"
+   ],
+   "alt": [
+    [
+     "Ik",
+     "ben",
+     "moe",
+     "omdat",
+     "ik",
+     "vroeg",
+     "opgestaan",
+     "ben"
+    ]
+   ],
+   "en": "I'm tired because I got up early.",
+   "x": "Bijzin: ben en opgestaan samen aan het eind. Opstaan gaat met zijn.",
+   "rule": "Scheidbaar: deelwoord = deel + ge + werkwoord"
+  },
+  {
+   "t": [
+    "Ik",
+    "probeer",
+    "je",
+    "morgen",
+    "op",
+    "te",
+    "bellen"
+   ],
+   "en": "I'll try to call you tomorrow.",
+   "x": "Te + scheidbaar werkwoord: te staat tussen de delen: op te bellen.",
+   "rule": "Scheidbaar: te in het midden (op te bellen)"
+  },
+  {
+   "t": [
+    "Het",
+    "is",
+    "belangrijk",
+    "om",
+    "je",
+    "goed",
+    "voor",
+    "te",
+    "bereiden"
+   ],
+   "en": "It's important to prepare well.",
+   "x": "Zich voorbereiden met om ... te: voor te bereiden.",
+   "rule": "Scheidbaar: te in het midden (op te bellen)"
+  },
+  {
+   "t": [
+    "Ik",
+    "wil",
+    "morgen",
+    "vroeg",
+    "opstaan"
+   ],
+   "en": "I want to get up early tomorrow.",
+   "x": "Na een modaal werkwoord (wil, moet, kan) blijft het scheidbare werkwoord heel aan het eind.",
+   "rule": "Scheidbaar: na modaal werkwoord heel"
+  },
+  {
+   "t": [
+    "Je",
+    "moet",
+    "de lamp",
+    "uitdoen"
+   ],
+   "en": "You have to switch off the lamp.",
+   "x": "Moet + infinitief: uitdoen heel aan het eind.",
+   "rule": "Scheidbaar: na modaal werkwoord heel"
+  }
+ ],
+ "voegwoorden": [
+  {
+   "t": [
+    "Ik",
+    "blijf",
+    "thuis",
+    "omdat",
+    "ik",
+    "verkouden",
+    "ben"
+   ],
+   "en": "I'm staying home because I have a cold.",
+   "x": "Omdat begint een bijzin: het werkwoord (ben) gaat naar het eind.",
+   "rule": "Omdat / hoewel / zodat / doordat: werkwoord achteraan"
+  },
+  {
+   "t": [
+    "Ik",
+    "blijf",
+    "thuis",
+    "want",
+    "ik",
+    "ben",
+    "verkouden"
+   ],
+   "en": "I'm staying home because I have a cold.",
+   "x": "Want: gewone volgorde, onderwerp + werkwoord (ik ben).",
+   "rule": "Want / maar / en / of: gewone volgorde"
+  },
+  {
+   "t": [
+    "Ik",
+    "ben",
+    "verkouden",
+    "daarom",
+    "blijf",
+    "ik",
+    "thuis"
+   ],
+   "en": "I have a cold, so I'm staying home.",
+   "x": "Daarom is een bijwoord op plek 1: daarna meteen het werkwoord (blijf ik).",
+   "rule": "Daarom / toch / bovendien / daardoor / anders: inversie"
+  },
+  {
+   "t": [
+    "Ik",
+    "ben",
+    "verkouden",
+    "dus",
+    "ik",
+    "blijf",
+    "thuis"
+   ],
+   "alt": [
+    [
+     "Ik",
+     "ben",
+     "verkouden",
+     "dus",
+     "blijf",
+     "ik",
+     "thuis"
+    ]
+   ],
+   "en": "I have a cold, so I'm staying home.",
+   "x": "Dus mag allebei: dus ik blijf, of dus blijf ik.",
+   "rule": "Dus: allebei kan"
+  },
+  {
+   "t": [
+    "Het",
+    "regende",
+    "maar",
+    "we",
+    "gingen",
+    "wandelen"
+   ],
+   "en": "It was raining, but we went for a walk.",
+   "x": "Maar: gewone volgorde (we gingen).",
+   "rule": "Want / maar / en / of: gewone volgorde"
+  },
+  {
+   "t": [
+    "Hoewel",
+    "het",
+    "regende",
+    "gingen",
+    "we",
+    "wandelen"
+   ],
+   "en": "Although it was raining, we went for a walk.",
+   "x": "Hoewel-bijzin eerst (werkwoord regende achteraan), daarna meteen het werkwoord van de hoofdzin: gingen we.",
+   "rule": "Omdat / hoewel / zodat / doordat: werkwoord achteraan"
+  },
+  {
+   "t": [
+    "Het",
+    "regende",
+    "toch",
+    "gingen",
+    "we",
+    "wandelen"
+   ],
+   "en": "It was raining, yet we went for a walk.",
+   "x": "Toch op plek 1: inversie (gingen we).",
+   "rule": "Daarom / toch / bovendien / daardoor / anders: inversie"
+  },
+  {
+   "t": [
+    "Ik",
+    "kan",
+    "niet",
+    "komen",
+    "omdat",
+    "ik",
+    "moet",
+    "werken"
+   ],
+   "alt": [
+    [
+     "Ik",
+     "kan",
+     "niet",
+     "komen",
+     "omdat",
+     "ik",
+     "werken",
+     "moet"
+    ]
+   ],
+   "en": "I can't come because I have to work.",
+   "x": "Bijzin: de werkwoorden samen aan het eind (moet werken, of werken moet).",
+   "rule": "Omdat / hoewel / zodat / doordat: werkwoord achteraan"
+  },
+  {
+   "t": [
+    "Ik",
+    "kan",
+    "niet",
+    "komen",
+    "want",
+    "ik",
+    "moet",
+    "werken"
+   ],
+   "en": "I can't come because I have to work.",
+   "x": "Want: gewone volgorde (ik moet), infinitief aan het eind.",
+   "rule": "Want / maar / en / of: gewone volgorde"
+  },
+  {
+   "t": [
+    "Bovendien",
+    "is",
+    "het",
+    "te",
+    "duur"
+   ],
+   "en": "Moreover, it's too expensive.",
+   "x": "Bovendien op plek 1: inversie (is het).",
+   "rule": "Daarom / toch / bovendien / daardoor / anders: inversie"
+  },
+  {
+   "t": [
+    "Je",
+    "moet",
+    "oefenen",
+    "anders",
+    "zak",
+    "je",
+    "voor",
+    "het examen"
+   ],
+   "en": "You have to practise, otherwise you'll fail the exam.",
+   "x": "Anders = bijwoord: inversie (zak je).",
+   "rule": "Daarom / toch / bovendien / daardoor / anders: inversie"
+  },
+  {
+   "t": [
+    "Ik",
+    "ga",
+    "vroeg",
+    "naar bed",
+    "zodat",
+    "ik",
+    "morgen",
+    "fit",
+    "ben"
+   ],
+   "en": "I'm going to bed early so that I'm fit tomorrow.",
+   "x": "Zodat begint een bijzin: ben naar het eind.",
+   "rule": "Omdat / hoewel / zodat / doordat: werkwoord achteraan"
+  },
+  {
+   "t": [
+    "De trein",
+    "had",
+    "vertraging",
+    "daardoor",
+    "kwam",
+    "ik",
+    "te laat"
+   ],
+   "en": "The train was delayed; because of that I was late.",
+   "x": "Daardoor op plek 1: inversie (kwam ik).",
+   "rule": "Daarom / toch / bovendien / daardoor / anders: inversie"
+  },
+  {
+   "t": [
+    "Ik",
+    "kwam",
+    "te laat",
+    "doordat",
+    "de trein",
+    "vertraging",
+    "had"
+   ],
+   "en": "I was late because the train was delayed.",
+   "x": "Doordat begint een bijzin: had naar het eind.",
+   "rule": "Omdat / hoewel / zodat / doordat: werkwoord achteraan"
+  },
+  {
+   "t": [
+    "Ik",
+    "heb",
+    "honger",
+    "en",
+    "ik",
+    "ben",
+    "moe"
+   ],
+   "en": "I'm hungry and I'm tired.",
+   "x": "En: gewone volgorde (ik ben).",
+   "rule": "Want / maar / en / of: gewone volgorde"
+  }
+ ],
+ "te_om": [
+  {
+   "q": "Ik probeer elke dag Nederlands ___ spreken.",
+   "o": [
+    "te",
+    "niets"
+   ],
+   "a": "te",
+   "x": "Proberen + te + infinitief.",
+   "rule": "Te-werkwoorden: proberen, hoeven, beginnen, zitten te...",
+   "en": "I try to speak Dutch every day."
+  },
+  {
+   "q": "Ik ga morgen ___ zwemmen.",
+   "o": [
+    "te",
+    "niets"
+   ],
+   "a": "niets",
+   "x": "Gaan + infinitief: geen te (ik ga zwemmen).",
+   "rule": "Geen te: modaal, gaan, komen, blijven, laten, zien, horen",
+   "en": "I'm going swimming tomorrow."
+  },
+  {
+   "q": "Je moet je huiswerk ___ maken.",
+   "o": [
+    "te",
+    "niets"
+   ],
+   "a": "niets",
+   "x": "Modale werkwoorden (moeten, kunnen, willen, mogen, zullen): nooit te.",
+   "rule": "Geen te: modaal, gaan, komen, blijven, laten, zien, horen",
+   "en": "You have to do your homework."
+  },
+  {
+   "q": "Je hoeft niet ___ komen.",
+   "o": [
+    "te",
+    "niets"
+   ],
+   "a": "te",
+   "x": "Niet hoeven + te.",
+   "rule": "Te-werkwoorden: proberen, hoeven, beginnen, zitten te...",
+   "en": "You don't have to come."
+  },
+  {
+   "q": "Hij zit op de bank ___ lezen.",
+   "o": [
+    "te",
+    "niets"
+   ],
+   "a": "te",
+   "x": "Zitten, staan, liggen, lopen + te = bezig zijn met (hij zit te lezen).",
+   "rule": "Te-werkwoorden: proberen, hoeven, beginnen, zitten te...",
+   "en": "He's sitting on the couch reading."
+  },
+  {
+   "q": "Ze staat al een uur ___ wachten.",
+   "o": [
+    "te",
+    "niets"
+   ],
+   "a": "te",
+   "x": "Staan + te: ze staat te wachten.",
+   "rule": "Te-werkwoorden: proberen, hoeven, beginnen, zitten te...",
+   "en": "She has been standing waiting for an hour."
+  },
+  {
+   "q": "Ik laat mijn fiets ___ repareren.",
+   "o": [
+    "te",
+    "niets"
+   ],
+   "a": "niets",
+   "x": "Laten + infinitief: geen te.",
+   "rule": "Geen te: modaal, gaan, komen, blijven, laten, zien, horen",
+   "en": "I'm having my bike repaired."
+  },
+  {
+   "q": "Ze begint het ___ begrijpen.",
+   "o": [
+    "te",
+    "niets"
+   ],
+   "a": "te",
+   "x": "Beginnen + te.",
+   "rule": "Te-werkwoorden: proberen, hoeven, beginnen, zitten te...",
+   "en": "She's starting to understand it."
+  },
+  {
+   "q": "Ik hoor de buren ___ ruziemaken.",
+   "o": [
+    "te",
+    "niets"
+   ],
+   "a": "niets",
+   "x": "Zien en horen + infinitief: geen te.",
+   "rule": "Geen te: modaal, gaan, komen, blijven, laten, zien, horen",
+   "en": "I hear the neighbours arguing."
+  },
+  {
+   "q": "We blijven vanavond ___ eten.",
+   "o": [
+    "te",
+    "niets"
+   ],
+   "a": "niets",
+   "x": "Blijven + infinitief: geen te (blijven eten, blijven slapen).",
+   "rule": "Geen te: modaal, gaan, komen, blijven, laten, zien, horen",
+   "en": "We're staying for dinner tonight."
+  },
+  {
+   "q": "Het lijkt ___ regenen.",
+   "o": [
+    "te",
+    "niets"
+   ],
+   "a": "te",
+   "x": "Lijken en schijnen + te.",
+   "rule": "Te-werkwoorden: proberen, hoeven, beginnen, zitten te...",
+   "en": "It seems to be raining."
+  },
+  {
+   "q": "Hij weigert ___ betalen.",
+   "o": [
+    "te",
+    "niets"
+   ],
+   "a": "te",
+   "x": "Weigeren + te.",
+   "rule": "Te-werkwoorden: proberen, hoeven, beginnen, zitten te...",
+   "en": "He refuses to pay."
+  },
+  {
+   "q": "Ik kom je morgen ___ helpen.",
+   "o": [
+    "te",
+    "niets"
+   ],
+   "a": "niets",
+   "x": "Komen + infinitief: geen te (ik kom helpen).",
+   "rule": "Geen te: modaal, gaan, komen, blijven, laten, zien, horen",
+   "en": "I'll come and help you tomorrow."
+  },
+  {
+   "q": "Ik vergat de deur op slot ___ doen.",
+   "o": [
+    "te",
+    "niets"
+   ],
+   "a": "te",
+   "x": "Vergeten + te.",
+   "rule": "Te-werkwoorden: proberen, hoeven, beginnen, zitten te...",
+   "en": "I forgot to lock the door."
+  },
+  {
+   "q": "Ik spaar geld ___ een auto te kopen.",
+   "o": [
+    "om",
+    "voor",
+    "te"
+   ],
+   "a": "om",
+   "x": "Doel (in order to): om ... te.",
+   "rule": "Om ... te: doel, of na een zelfstandig naamwoord / bijvoeglijk naamwoord",
+   "en": "I'm saving money to buy a car."
+  },
+  {
+   "q": "Ik ben naar de bibliotheek gegaan ___ te studeren.",
+   "o": [
+    "om",
+    "voor",
+    "te"
+   ],
+   "a": "om",
+   "x": "Doel: om te studeren.",
+   "rule": "Om ... te: doel, of na een zelfstandig naamwoord / bijvoeglijk naamwoord",
+   "en": "I went to the library to study."
+  },
+  {
+   "q": "Ik heb geen tijd ___ te koken.",
+   "o": [
+    "om",
+    "voor",
+    "te"
+   ],
+   "a": "om",
+   "x": "Na tijd, zin, moed, kans: om ... te.",
+   "rule": "Om ... te: doel, of na een zelfstandig naamwoord / bijvoeglijk naamwoord",
+   "en": "I don't have time to cook."
+  },
+  {
+   "q": "Het is belangrijk ___ genoeg te slapen.",
+   "o": [
+    "om",
+    "voor",
+    "te"
+   ],
+   "a": "om",
+   "x": "Het is + bijvoeglijk naamwoord + om ... te.",
+   "rule": "Om ... te: doel, of na een zelfstandig naamwoord / bijvoeglijk naamwoord",
+   "en": "It's important to get enough sleep."
+  },
+  {
+   "q": "Ze is te moe ___ te werken.",
+   "o": [
+    "om",
+    "voor",
+    "te"
+   ],
+   "a": "om",
+   "x": "Te + bijvoeglijk naamwoord + om ... te.",
+   "rule": "Om ... te: doel, of na een zelfstandig naamwoord / bijvoeglijk naamwoord",
+   "en": "She is too tired to work."
+  },
+  {
+   "q": "Ik heb geen zin ___ te sporten.",
+   "o": [
+    "om",
+    "voor",
+    "te"
+   ],
+   "a": "om",
+   "x": "Zin hebben + om ... te.",
+   "rule": "Om ... te: doel, of na een zelfstandig naamwoord / bijvoeglijk naamwoord",
+   "en": "I don't feel like exercising."
+  },
+  {
+   "q": "Ik probeer je morgen ___.",
+   "o": [
+    "op te bellen",
+    "te opbellen",
+    "opbellen"
+   ],
+   "a": "op te bellen",
+   "x": "Scheidbaar werkwoord: te tussen de delen.",
+   "rule": "Te bij scheidbaar werkwoord: op te bellen",
+   "en": "I'll try to call you tomorrow."
+  },
+  {
+   "q": "Het is moeilijk om vroeg ___.",
+   "o": [
+    "op te staan",
+    "te opstaan",
+    "opstaan"
+   ],
+   "a": "op te staan",
+   "x": "Opstaan met om ... te: op te staan.",
+   "rule": "Te bij scheidbaar werkwoord: op te bellen",
+   "en": "It's hard to get up early."
+  },
+  {
+   "q": "Vergeet niet het formulier ___.",
+   "o": [
+    "in te vullen",
+    "te invullen",
+    "invullen"
+   ],
+   "a": "in te vullen",
+   "x": "Invullen met te: in te vullen.",
+   "rule": "Te bij scheidbaar werkwoord: op te bellen",
+   "en": "Don't forget to fill in the form."
+  },
+  {
+   "q": "Je hoeft niets ___.",
+   "o": [
+    "mee te nemen",
+    "te meenemen",
+    "meenemen"
+   ],
+   "a": "mee te nemen",
+   "x": "Hoeven + te, scheidbaar: mee te nemen.",
+   "rule": "Te bij scheidbaar werkwoord: op te bellen",
+   "en": "You don't need to bring anything."
+  }
+ ],
+ "zou": [
+  {
+   "q": "Als ik meer tijd had, ___ ik vaker sporten.",
+   "o": [
+    "zou",
+    "zal",
+    "wil"
+   ],
+   "a": "zou",
+   "x": "Onwerkelijke situatie (ik heb geen tijd): als + verleden tijd, dan zou + infinitief.",
+   "rule": "Zou: als ik ... had/was (onwerkelijk)",
+   "en": "If I had more time, I would exercise more."
+  },
+  {
+   "q": "___ u het raam dicht willen doen?",
+   "o": [
+    "Zou",
+    "Zal",
+    "Wil"
+   ],
+   "a": "Zou",
+   "x": "Zou u ... willen / kunnen = beleefd verzoek. (Wil is fout bij u: wilt u.)",
+   "rule": "Zou: beleefd verzoek of advies",
+   "en": "Would you close the window?"
+  },
+  {
+   "q": "Volgens de krant ___ de minister aftreden.",
+   "o": [
+    "zou",
+    "zal",
+    "wil"
+   ],
+   "a": "zou",
+   "x": "Zou = het is gezegd, maar niet bevestigd (reportedly).",
+   "rule": "Zou: verleden toekomst / onbevestigd nieuws",
+   "en": "According to the paper, the minister is to resign."
+  },
+  {
+   "q": "Je ___ meer water moeten drinken.",
+   "o": [
+    "zou",
+    "zal",
+    "moet"
+   ],
+   "a": "zou",
+   "x": "Advies: je zou ... moeten (you should).",
+   "rule": "Zou: beleefd verzoek of advies",
+   "en": "You should drink more water."
+  },
+  {
+   "q": "Ik ___ graag een kopje koffie willen.",
+   "o": [
+    "zou",
+    "zal",
+    "wil"
+   ],
+   "a": "zou",
+   "x": "Beleefd: ik zou graag ... willen (I would like).",
+   "rule": "Zou: beleefd verzoek of advies",
+   "en": "I would like a cup of coffee."
+  },
+  {
+   "q": "Hij zei dat hij morgen ___ komen.",
+   "o": [
+    "zou",
+    "zal",
+    "zullen"
+   ],
+   "a": "zou",
+   "x": "Zei (verleden) + toekomst daarna: zou.",
+   "rule": "Zou: verleden toekomst / onbevestigd nieuws",
+   "en": "He said he would come tomorrow."
+  },
+  {
+   "q": "Als het morgen regent, ___ we thuis.",
+   "o": [
+    "blijven",
+    "zouden blijven",
+    "bleven"
+   ],
+   "a": "blijven",
+   "x": "Echte mogelijkheid (het kan regenen): als + presens, dan presens. Geen zou.",
+   "rule": "Echte voorwaarde: geen zou",
+   "en": "If it rains tomorrow, we'll stay home."
+  },
+  {
+   "q": "Als ik jou ___, zou ik het doen.",
+   "o": [
+    "was",
+    "ben",
+    "word"
+   ],
+   "a": "was",
+   "x": "Als ik jou was (onwerkelijk: verleden tijd).",
+   "rule": "Zou: als ik ... had/was (onwerkelijk)",
+   "en": "If I were you, I would do it."
+  },
+  {
+   "q": "Als ik rijk ___, zou ik een huis kopen.",
+   "o": [
+    "was",
+    "ben",
+    "word"
+   ],
+   "a": "was",
+   "x": "Onwerkelijk: als + verleden tijd (was), dan zou.",
+   "rule": "Zou: als ik ... had/was (onwerkelijk)",
+   "en": "If I were rich, I would buy a house."
+  },
+  {
+   "q": "Wat ___ jij doen als je de loterij won?",
+   "o": [
+    "zou",
+    "zal",
+    "wil"
+   ],
+   "a": "zou",
+   "x": "Onwerkelijk: zou jij ... doen.",
+   "rule": "Zou: als ik ... had/was (onwerkelijk)",
+   "en": "What would you do if you won the lottery?"
+  },
+  {
+   "q": "___ jullie me even kunnen helpen?",
+   "o": [
+    "Zouden",
+    "Zullen",
+    "Zou"
+   ],
+   "a": "Zouden",
+   "x": "Jullie: zouden. Beleefd verzoek.",
+   "rule": "Zou: beleefd verzoek of advies",
+   "en": "Could you help me for a moment?"
+  },
+  {
+   "q": "Als ik dat had geweten, ___ ik het anders gedaan.",
+   "o": [
+    "had",
+    "zou",
+    "was"
+   ],
+   "a": "had",
+   "x": "Verleden + onwerkelijk: als ik ... had geweten, dan had ik ... gedaan. 'Zou ik gedaan' is fout.",
+   "rule": "Onwerkelijk verleden: had / was + deelwoord",
+   "en": "If I had known, I would have done it differently."
+  },
+  {
+   "q": "Als ik dat had geweten, ___ ik niet gekomen.",
+   "o": [
+    "was",
+    "had",
+    "zou"
+   ],
+   "a": "was",
+   "x": "Onwerkelijk verleden met een zijn-werkwoord (komen): was ik niet gekomen.",
+   "rule": "Onwerkelijk verleden: had / was + deelwoord",
+   "en": "If I had known, I wouldn't have come."
+  },
+  {
+   "q": "Ik ___ je morgen bellen, beloofd!",
+   "o": [
+    "zal",
+    "zou",
+    "zullen"
+   ],
+   "a": "zal",
+   "x": "Belofte: zal.",
+   "rule": "Zal / zullen: belofte, voorstel",
+   "en": "I'll call you tomorrow, promise!"
+  },
+  {
+   "q": "___ we samen gaan lunchen?",
+   "o": [
+    "Zullen",
+    "Zal",
+    "Zou"
+   ],
+   "a": "Zullen",
+   "x": "Voorstel met wij: zullen we ...?",
+   "rule": "Zal / zullen: belofte, voorstel",
+   "en": "Shall we have lunch together?"
+  },
+  {
+   "q": "Het ___ kunnen dat hij ziek is.",
+   "o": [
+    "zou",
+    "zal",
+    "moet"
+   ],
+   "a": "zou",
+   "x": "Vaste uitdrukking: het zou kunnen (it could be).",
+   "rule": "Zou: beleefd verzoek of advies",
+   "en": "It could be that he's ill."
+  },
+  {
+   "q": "Ze dacht dat het examen makkelijk ___ zijn.",
+   "o": [
+    "zou",
+    "zal",
+    "wordt"
+   ],
+   "a": "zou",
+   "x": "Dacht (verleden) + verwachting: zou.",
+   "rule": "Zou: verleden toekomst / onbevestigd nieuws",
+   "en": "She thought the exam would be easy."
+  }
+ ],
+ "waar_vz": [
+  {
+   "q": "___ denk je?",
+   "o": [
+    "Waaraan",
+    "Aan wat",
+    "Wat aan"
+   ],
+   "a": "Waaraan",
+   "x": "Voorzetsel + wat wordt waar + voorzetsel: waaraan (of gesplitst: waar denk je aan?).",
+   "rule": "Waar + voorzetsel bij dingen (waarover, waarmee)",
+   "en": "What are you thinking about?"
+  },
+  {
+   "q": "___ wacht je? Op de bus?",
+   "o": [
+    "Waarop",
+    "Op wat",
+    "Wat op"
+   ],
+   "a": "Waarop",
+   "x": "Wachten op iets: waarop.",
+   "rule": "Waar + voorzetsel bij dingen (waarover, waarmee)",
+   "en": "What are you waiting for?"
+  },
+  {
+   "q": "___ heb je gesproken? Met je baas?",
+   "o": [
+    "Met wie",
+    "Waarmee",
+    "Met wat"
+   ],
+   "a": "Met wie",
+   "x": "Een persoon: voorzetsel + wie.",
+   "rule": "Voorzetsel + wie bij personen (met wie)",
+   "en": "Who did you talk to?"
+  },
+  {
+   "q": "Het onderwerp ___ ik een scriptie schrijf, is moeilijk.",
+   "o": [
+    "waarover",
+    "over wie",
+    "over dat"
+   ],
+   "a": "waarover",
+   "x": "Schrijven over + ding: waarover.",
+   "rule": "Waar + voorzetsel bij dingen (waarover, waarmee)",
+   "en": "The topic I'm writing a thesis about is difficult."
+  },
+  {
+   "q": "De vriend ___ ik op vakantie ga, heet Sam.",
+   "o": [
+    "met wie",
+    "waarmee",
+    "met die"
+   ],
+   "a": "met wie",
+   "x": "Persoon: met wie. 'Met die' is fout.",
+   "rule": "Voorzetsel + wie bij personen (met wie)",
+   "en": "The friend I'm going on holiday with is called Sam."
+  },
+  {
+   "q": "Waar ben je bang ___?",
+   "o": [
+    "voor",
+    "van",
+    "aan"
+   ],
+   "a": "voor",
+   "x": "Bang zijn voor: waar ... voor.",
+   "rule": "Waar ... voorzetsel gesplitst (waar denk je aan)",
+   "en": "What are you afraid of?"
+  },
+  {
+   "q": "Waar heb je zin ___?",
+   "o": [
+    "in",
+    "op",
+    "aan"
+   ],
+   "a": "in",
+   "x": "Zin hebben in: waar ... in.",
+   "rule": "Waar ... voorzetsel gesplitst (waar denk je aan)",
+   "en": "What do you feel like?"
+  },
+  {
+   "q": "Waar denk je ___?",
+   "o": [
+    "aan",
+    "op",
+    "van"
+   ],
+   "a": "aan",
+   "x": "Denken aan: waar ... aan.",
+   "rule": "Waar ... voorzetsel gesplitst (waar denk je aan)",
+   "en": "What are you thinking about?"
+  },
+  {
+   "q": "___ ga je betalen? Met je pinpas?",
+   "o": [
+    "Waarmee",
+    "Met wat",
+    "Waarmet"
+   ],
+   "a": "Waarmee",
+   "x": "Met wordt mee: waarmee.",
+   "rule": "Met wordt mee, tot wordt toe (waarmee, waartoe)",
+   "en": "What are you paying with?"
+  },
+  {
+   "q": "Het mes ___ ik het brood snijd, is bot.",
+   "o": [
+    "waarmee",
+    "waarmet",
+    "met dat"
+   ],
+   "a": "waarmee",
+   "x": "Met + ding: waarmee (nooit waarmet).",
+   "rule": "Met wordt mee, tot wordt toe (waarmee, waartoe)",
+   "en": "The knife I cut the bread with is blunt."
+  },
+  {
+   "q": "Waar is dit apparaat ___?",
+   "o": [
+    "voor",
+    "naar",
+    "om"
+   ],
+   "a": "voor",
+   "x": "Waar ... voor = waarvoor (what for).",
+   "rule": "Waar ... voorzetsel gesplitst (waar denk je aan)",
+   "en": "What is this device for?"
+  },
+  {
+   "q": "Het huis ___ ik woon, is oud.",
+   "o": [
+    "waarin",
+    "waarop",
+    "in dat"
+   ],
+   "a": "waarin",
+   "x": "Wonen in + ding: waarin (of gewoon waar).",
+   "rule": "Waar + voorzetsel bij dingen (waarover, waarmee)",
+   "en": "The house I live in is old."
+  },
+  {
+   "q": "De mensen ___ ik werk, zijn aardig.",
+   "o": [
+    "met wie",
+    "waarmee",
+    "met die"
+   ],
+   "a": "met wie",
+   "x": "Personen: met wie.",
+   "rule": "Voorzetsel + wie bij personen (met wie)",
+   "en": "The people I work with are nice."
+  },
+  {
+   "q": "___ ben je het niet eens?",
+   "o": [
+    "Waarmee",
+    "Met wat",
+    "Waarvan"
+   ],
+   "a": "Waarmee",
+   "x": "Het eens zijn met: waarmee.",
+   "rule": "Met wordt mee, tot wordt toe (waarmee, waartoe)",
+   "en": "What do you disagree with?"
+  },
+  {
+   "q": "Waar lijkt het ___?",
+   "o": [
+    "op",
+    "aan",
+    "naar"
+   ],
+   "a": "op",
+   "x": "Lijken op: waar ... op.",
+   "rule": "Waar ... voorzetsel gesplitst (waar denk je aan)",
+   "en": "What does it look like?"
+  },
+  {
+   "q": "Dat is iets ___ ik me echt aan erger.",
+   "o": [
+    "waar",
+    "wat",
+    "dat"
+   ],
+   "a": "waar",
+   "x": "Zich ergeren aan + iets: waar ... aan (gesplitst).",
+   "rule": "Waar ... voorzetsel gesplitst (waar denk je aan)",
+   "en": "That's something that really annoys me."
+  },
+  {
+   "q": "Waar ben je trots ___?",
+   "o": [
+    "op",
+    "van",
+    "over"
+   ],
+   "a": "op",
+   "x": "Trots zijn op: waar ... op.",
+   "rule": "Waar ... voorzetsel gesplitst (waar denk je aan)",
+   "en": "What are you proud of?"
+  },
+  {
+   "q": "___ heb je het boek gegeven?",
+   "o": [
+    "Aan wie",
+    "Waaraan",
+    "Wie aan"
+   ],
+   "a": "Aan wie",
+   "x": "Persoon: aan wie.",
+   "rule": "Voorzetsel + wie bij personen (met wie)",
+   "en": "Who did you give the book to?"
+  },
+  {
+   "q": "Het doel ___ we werken, is duidelijk.",
+   "o": [
+    "waartoe",
+    "waarnaar",
+    "naar wat"
+   ],
+   "a": "waarnaar",
+   "x": "Werken naar een doel: waarnaar.",
+   "rule": "Waar + voorzetsel bij dingen (waarover, waarmee)",
+   "en": "The goal we're working towards is clear."
+  }
+ ],
+ "hun_hen": [
+  {
+   "q": "Ik heb ___ een cadeau gegeven.",
+   "o": [
+    "hun",
+    "hen"
+   ],
+   "a": "hun",
+   "x": "Aan wie? Aan hen. Zonder 'aan' = meewerkend voorwerp: hun.",
+   "rule": "Hun = aan hen (meewerkend voorwerp) of bezit",
+   "en": "I gave them a present."
+  },
+  {
+   "q": "Ik heb ___ gisteren gezien.",
+   "o": [
+    "hen",
+    "hun"
+   ],
+   "a": "hen",
+   "x": "Wie heb ik gezien? Lijdend voorwerp: hen.",
+   "rule": "Hen = lijdend voorwerp of na een voorzetsel",
+   "en": "I saw them yesterday."
+  },
+  {
+   "q": "Ik ga met ___ naar de film.",
+   "o": [
+    "hen",
+    "hun"
+   ],
+   "a": "hen",
+   "x": "Na een voorzetsel (met, voor, aan, bij): hen.",
+   "rule": "Hen = lijdend voorwerp of na een voorzetsel",
+   "en": "I'm going to the cinema with them."
+  },
+  {
+   "q": "Dit is ___ huis.",
+   "o": [
+    "hun",
+    "hen",
+    "ze"
+   ],
+   "a": "hun",
+   "x": "Bezit: hun.",
+   "rule": "Hun = aan hen (meewerkend voorwerp) of bezit",
+   "en": "This is their house."
+  },
+  {
+   "q": "___ hebben geen tijd.",
+   "o": [
+    "Ze",
+    "Hun",
+    "Hen"
+   ],
+   "a": "Ze",
+   "x": "Onderwerp: zij of ze. 'Hun hebben' hoor je veel, maar het is fout.",
+   "rule": "Hun hebben is fout: onderwerp is zij / ze",
+   "en": "They don't have time."
+  },
+  {
+   "q": "Ik heb de boeken gekocht en ___ meteen gelezen.",
+   "o": [
+    "ze",
+    "hen",
+    "hun"
+   ],
+   "a": "ze",
+   "x": "Dingen: ze. Hun en hen alleen voor mensen.",
+   "rule": "Dingen: ze (nooit hun of hen)",
+   "en": "I bought the books and read them right away."
+  },
+  {
+   "q": "Ik heb ___ de waarheid verteld.",
+   "o": [
+    "hun",
+    "hen"
+   ],
+   "a": "hun",
+   "x": "Aan wie vertel ik de waarheid? Meewerkend voorwerp zonder aan: hun.",
+   "rule": "Hun = aan hen (meewerkend voorwerp) of bezit",
+   "en": "I told them the truth."
+  },
+  {
+   "q": "Dit cadeau is voor ___.",
+   "o": [
+    "hen",
+    "hun"
+   ],
+   "a": "hen",
+   "x": "Na een voorzetsel (voor): hen.",
+   "rule": "Hen = lijdend voorwerp of na een voorzetsel",
+   "en": "This present is for them."
+  },
+  {
+   "q": "We hebben ___ uitgenodigd voor het feest.",
+   "o": [
+    "hen",
+    "hun"
+   ],
+   "a": "hen",
+   "x": "Wie hebben we uitgenodigd? Lijdend voorwerp: hen.",
+   "rule": "Hen = lijdend voorwerp of na een voorzetsel",
+   "en": "We invited them to the party."
+  },
+  {
+   "q": "Kun je ___ even helpen?",
+   "o": [
+    "hen",
+    "hun"
+   ],
+   "a": "hen",
+   "x": "Iemand helpen: lijdend voorwerp (geen 'aan'): hen.",
+   "rule": "Hen = lijdend voorwerp of na een voorzetsel",
+   "en": "Can you help them for a moment?"
+  },
+  {
+   "q": "Ik heb ___ een brief geschreven.",
+   "o": [
+    "hun",
+    "hen"
+   ],
+   "a": "hun",
+   "x": "Een brief schrijven aan hen: zonder aan = hun.",
+   "rule": "Hun = aan hen (meewerkend voorwerp) of bezit",
+   "en": "I wrote them a letter."
+  },
+  {
+   "q": "De kinderen zijn ___ jassen vergeten.",
+   "o": [
+    "hun",
+    "hen",
+    "ze"
+   ],
+   "a": "hun",
+   "x": "Bezit: hun jassen.",
+   "rule": "Hun = aan hen (meewerkend voorwerp) of bezit",
+   "en": "The children forgot their coats."
+  },
+  {
+   "q": "Waar zijn de sleutels? Ik kan ___ niet vinden.",
+   "o": [
+    "ze",
+    "hen",
+    "hun"
+   ],
+   "a": "ze",
+   "x": "Sleutels zijn dingen: ze.",
+   "rule": "Dingen: ze (nooit hun of hen)",
+   "en": "Where are the keys? I can't find them."
+  },
+  {
+   "q": "Ik heb aan ___ gedacht.",
+   "o": [
+    "hen",
+    "hun"
+   ],
+   "a": "hen",
+   "x": "Na het voorzetsel aan: hen.",
+   "rule": "Hen = lijdend voorwerp of na een voorzetsel",
+   "en": "I thought of them."
+  },
+  {
+   "q": "Wij geven ___ advies.",
+   "o": [
+    "hun",
+    "hen"
+   ],
+   "a": "hun",
+   "x": "Advies geven aan hen: hun.",
+   "rule": "Hun = aan hen (meewerkend voorwerp) of bezit",
+   "en": "We give them advice."
+  },
+  {
+   "q": "Mijn ouders? Ik bel ___ elke week.",
+   "o": [
+    "hen",
+    "hun"
+   ],
+   "a": "hen",
+   "x": "Iemand bellen: lijdend voorwerp: hen.",
+   "rule": "Hen = lijdend voorwerp of na een voorzetsel",
+   "en": "My parents? I call them every week."
+  },
+  {
+   "q": "___ moeten morgen werken.",
+   "o": [
+    "Zij",
+    "Hun",
+    "Hen"
+   ],
+   "a": "Zij",
+   "x": "Onderwerp: zij of ze, nooit hun.",
+   "rule": "Hun hebben is fout: onderwerp is zij / ze",
+   "en": "They have to work tomorrow."
+  }
+ ],
+ "zich": [
+  {
+   "q": "Ik herinner ___ die dag nog goed.",
+   "o": [
+    "me",
+    "mij",
+    "zich"
+   ],
+   "a": "me",
+   "x": "Zich herinneren: ik herinner me. Onbeklemtoond: me.",
+   "rule": "Wederkerend: me / je / zich / ons",
+   "en": "I still remember that day well."
+  },
+  {
+   "q": "Hij scheert ___ elke ochtend.",
+   "o": [
+    "zich",
+    "hem",
+    "zijn"
+   ],
+   "a": "zich",
+   "x": "Hij + wederkerend: zich.",
+   "rule": "Wederkerend: me / je / zich / ons",
+   "en": "He shaves every morning."
+  },
+  {
+   "q": "Wij moeten ___ voorbereiden op het examen.",
+   "o": [
+    "ons",
+    "zich",
+    "onze"
+   ],
+   "a": "ons",
+   "x": "Wij: ons.",
+   "rule": "Wederkerend: me / je / zich / ons",
+   "en": "We have to prepare for the exam."
+  },
+  {
+   "q": "Jullie moeten ___ niet zo druk maken.",
+   "o": [
+    "je",
+    "jullie",
+    "zich"
+   ],
+   "a": "je",
+   "x": "Jullie + wederkerend: je.",
+   "rule": "Wederkerend: me / je / zich / ons",
+   "en": "You shouldn't worry so much."
+  },
+  {
+   "q": "Ik voel ___ vandaag goed.",
+   "o": [
+    "me",
+    "niets",
+    "zich"
+   ],
+   "a": "me",
+   "x": "Zich voelen: ik voel me.",
+   "rule": "Wederkerend: me / je / zich / ons",
+   "en": "I feel good today."
+  },
+  {
+   "q": "Ik ga ___ volgend jaar verhuizen.",
+   "o": [
+    "niets",
+    "me",
+    "zich"
+   ],
+   "a": "niets",
+   "x": "Verhuizen is niet wederkerend.",
+   "rule": "Geen zich: niet wederkerend (verhuizen, trouwen, douchen)",
+   "en": "I'm moving next year."
+  },
+  {
+   "q": "Hij heeft ___ verslapen.",
+   "o": [
+    "zich",
+    "niets",
+    "hem"
+   ],
+   "a": "zich",
+   "x": "Zich verslapen: hij heeft zich verslapen.",
+   "rule": "Wederkerend: me / je / zich / ons",
+   "en": "He overslept."
+  },
+  {
+   "q": "Ik trouw ___ volgend jaar.",
+   "o": [
+    "niets",
+    "me",
+    "zich"
+   ],
+   "a": "niets",
+   "x": "Trouwen is niet wederkerend (in het Engels: get married).",
+   "rule": "Geen zich: niet wederkerend (verhuizen, trouwen, douchen)",
+   "en": "I'm getting married next year."
+  },
+  {
+   "q": "Ze ergert ___ aan het lawaai.",
+   "o": [
+    "zich",
+    "haar",
+    "niets"
+   ],
+   "a": "zich",
+   "x": "Zich ergeren aan: ze ergert zich.",
+   "rule": "Wederkerend: me / je / zich / ons",
+   "en": "She's annoyed by the noise."
+  },
+  {
+   "q": "Ik heb ___ ingeschreven voor de cursus.",
+   "o": [
+    "me",
+    "niets",
+    "zich"
+   ],
+   "a": "me",
+   "x": "Zich inschrijven: ik heb me ingeschreven.",
+   "rule": "Wederkerend: me / je / zich / ons",
+   "en": "I signed up for the course."
+  },
+  {
+   "q": "Ik ontspan ___ door te wandelen.",
+   "o": [
+    "me",
+    "niets",
+    "zich"
+   ],
+   "a": "me",
+   "x": "Zich ontspannen: ik ontspan me.",
+   "rule": "Wederkerend: me / je / zich / ons",
+   "en": "I relax by walking."
+  },
+  {
+   "q": "Hij gedraagt ___ slecht.",
+   "o": [
+    "zich",
+    "niets",
+    "hem"
+   ],
+   "a": "zich",
+   "x": "Zich gedragen: hij gedraagt zich.",
+   "rule": "Wederkerend: me / je / zich / ons",
+   "en": "He behaves badly."
+  },
+  {
+   "q": "Ik heb ___ vergist.",
+   "o": [
+    "me",
+    "niets",
+    "zich"
+   ],
+   "a": "me",
+   "x": "Zich vergissen: ik heb me vergist.",
+   "rule": "Wederkerend: me / je / zich / ons",
+   "en": "I was mistaken."
+  },
+  {
+   "q": "Ze bemoeit ___ overal mee.",
+   "o": [
+    "zich",
+    "haar",
+    "niets"
+   ],
+   "a": "zich",
+   "x": "Zich bemoeien met: ze bemoeit zich ermee.",
+   "rule": "Wederkerend: me / je / zich / ons",
+   "en": "She meddles in everything."
+  },
+  {
+   "q": "Ik ga ___ douchen.",
+   "o": [
+    "niets",
+    "me",
+    "zich"
+   ],
+   "a": "niets",
+   "x": "Douchen is in het Nederlands niet wederkerend (ik ga douchen).",
+   "rule": "Geen zich: niet wederkerend (verhuizen, trouwen, douchen)",
+   "en": "I'm going to take a shower."
+  },
+  {
+   "q": "U moet ___ eerst aanmelden.",
+   "o": [
+    "zich",
+    "uw",
+    "niets"
+   ],
+   "a": "zich",
+   "x": "U + wederkerend: zich (of u).",
+   "rule": "Wederkerend: me / je / zich / ons",
+   "en": "You have to register first."
+  },
+  {
+   "q": "Hij interesseert ___ voor politiek.",
+   "o": [
+    "zich",
+    "niets",
+    "hem"
+   ],
+   "a": "zich",
+   "x": "Zich interesseren voor: hij interesseert zich.",
+   "rule": "Wederkerend: me / je / zich / ons",
+   "en": "He's interested in politics."
+  },
+  {
+   "q": "Ik heb ___ aan de regels gehouden.",
+   "o": [
+    "me",
+    "niets",
+    "zich"
+   ],
+   "a": "me",
+   "x": "Zich houden aan: ik heb me eraan gehouden.",
+   "rule": "Wederkerend: me / je / zich / ons",
+   "en": "I stuck to the rules."
+  },
+  {
+   "q": "We hebben ___ goed vermaakt.",
+   "o": [
+    "ons",
+    "niets",
+    "zich"
+   ],
+   "a": "ons",
+   "x": "Zich vermaken: we hebben ons vermaakt.",
+   "rule": "Wederkerend: me / je / zich / ons",
+   "en": "We had a great time."
+  },
+  {
+   "q": "Ik ben ___ gisteren gestopt met roken.",
+   "o": [
+    "niets",
+    "me",
+    "zich"
+   ],
+   "a": "niets",
+   "x": "Stoppen met is niet wederkerend.",
+   "rule": "Geen zich: niet wederkerend (verhuizen, trouwen, douchen)",
+   "en": "I quit smoking yesterday."
+  }
+ ],
+ "dan_als": [
+  {
+   "q": "Hij is groter ___ zijn broer.",
+   "o": [
+    "dan",
+    "als"
+   ],
+   "a": "dan",
+   "x": "Vergrotende trap (groter): dan.",
+   "rule": "Meer / minder / -er + dan"
+  },
+  {
+   "q": "Hij is even groot ___ zijn broer.",
+   "o": [
+    "als",
+    "dan"
+   ],
+   "a": "als",
+   "x": "Even ... als: gelijk.",
+   "rule": "Even / zo / net zo / dezelfde + als"
+  },
+  {
+   "q": "Zij werkt harder ___ ik.",
+   "o": [
+    "dan",
+    "als"
+   ],
+   "a": "dan",
+   "x": "Harder = vergrotende trap: dan.",
+   "rule": "Meer / minder / -er + dan"
+  },
+  {
+   "q": "Het is niet zo duur ___ ik dacht.",
+   "o": [
+    "als",
+    "dan"
+   ],
+   "a": "als",
+   "x": "Zo ... als.",
+   "rule": "Even / zo / net zo / dezelfde + als"
+  },
+  {
+   "q": "Dit boek is beter ___ de film.",
+   "o": [
+    "dan",
+    "als"
+   ],
+   "a": "dan",
+   "x": "Beter: dan.",
+   "rule": "Meer / minder / -er + dan"
+  },
+  {
+   "q": "Ik heb meer tijd ___ jij.",
+   "o": [
+    "dan",
+    "als"
+   ],
+   "a": "dan",
+   "x": "Meer: dan. 'Meer als' hoor je vaak, maar het is fout.",
+   "rule": "Meer / minder / -er + dan"
+  },
+  {
+   "q": "Ze is net zo slim ___ haar moeder.",
+   "o": [
+    "als",
+    "dan"
+   ],
+   "a": "als",
+   "x": "Net zo ... als.",
+   "rule": "Even / zo / net zo / dezelfde + als"
+  },
+  {
+   "q": "Het is minder moeilijk ___ het lijkt.",
+   "o": [
+    "dan",
+    "als"
+   ],
+   "a": "dan",
+   "x": "Minder: dan.",
+   "rule": "Meer / minder / -er + dan"
+  },
+  {
+   "q": "Ik drink liever thee ___ koffie.",
+   "o": [
+    "dan",
+    "als"
+   ],
+   "a": "dan",
+   "x": "Liever (vergrotende trap van graag): dan.",
+   "rule": "Meer / minder / -er + dan"
+  },
+  {
+   "q": "Hij is ouder ___ hij eruitziet.",
+   "o": [
+    "dan",
+    "als"
+   ],
+   "a": "dan",
+   "x": "Ouder: dan.",
+   "rule": "Meer / minder / -er + dan"
+  },
+  {
+   "q": "Ik heb dezelfde jas ___ jij.",
+   "o": [
+    "als",
+    "dan"
+   ],
+   "a": "als",
+   "x": "Dezelfde / hetzelfde ... als.",
+   "rule": "Even / zo / net zo / dezelfde + als"
+  },
+  {
+   "q": "Het is nu anders ___ vroeger.",
+   "o": [
+    "dan",
+    "als"
+   ],
+   "a": "dan",
+   "x": "Anders: dan.",
+   "rule": "Meer / minder / -er + dan"
+  },
+  {
+   "q": "Ze is twee keer zo oud ___ haar broer.",
+   "o": [
+    "als",
+    "dan"
+   ],
+   "a": "als",
+   "x": "Zo oud als.",
+   "rule": "Even / zo / net zo / dezelfde + als"
+  },
+  {
+   "q": "Met de trein is het veel sneller ___ met de bus.",
+   "o": [
+    "dan",
+    "als"
+   ],
+   "a": "dan",
+   "x": "Sneller: dan.",
+   "rule": "Meer / minder / -er + dan"
+  },
+  {
+   "q": "Hij is even oud ___ ik.",
+   "o": [
+    "als",
+    "dan"
+   ],
+   "a": "als",
+   "x": "Even oud als.",
+   "rule": "Even / zo / net zo / dezelfde + als"
+  },
+  {
+   "q": "Ze verdient meer ___ haar man.",
+   "o": [
+    "dan",
+    "als"
+   ],
+   "a": "dan",
+   "x": "Meer: dan.",
+   "rule": "Meer / minder / -er + dan"
+  },
+  {
+   "q": "Het weer is vandaag hetzelfde ___ gisteren.",
+   "o": [
+    "als",
+    "dan"
+   ],
+   "a": "als",
+   "x": "Hetzelfde als.",
+   "rule": "Even / zo / net zo / dezelfde + als"
+  },
+  {
+   "q": "Niemand werkt zo hard ___ zij.",
+   "o": [
+    "als",
+    "dan"
+   ],
+   "a": "als",
+   "x": "Zo hard als.",
+   "rule": "Even / zo / net zo / dezelfde + als"
+  }
+ ],
+ "verbinder_functie": [
+  {
+   "q": "Het huis is te klein. <b>Bovendien</b> is het te duur.",
+   "a": "toevoeging",
+   "x": "Bovendien = moreover: je voegt een argument toe. Inversie erna."
+  },
+  {
+   "q": "Ik spreek Engels. <b>Daarnaast</b> leer ik Nederlands.",
+   "a": "toevoeging",
+   "x": "Daarnaast = besides / in addition."
+  },
+  {
+   "q": "De cursus is gratis en <b>tevens</b> online te volgen.",
+   "a": "toevoeging",
+   "x": "Tevens = also (formeel)."
+  },
+  {
+   "q": "Het plan is goed. Het is <b>echter</b> te duur.",
+   "a": "tegenstelling",
+   "x": "Echter = however. Staat meestal na het werkwoord."
+  },
+  {
+   "q": "Jan houdt van sport; zijn broer <b>daarentegen</b> leest liever.",
+   "a": "tegenstelling",
+   "x": "Daarentegen = on the other hand."
+  },
+  {
+   "q": "Het regende. <b>Desondanks</b> gingen we wandelen.",
+   "a": "tegenstelling",
+   "x": "Desondanks = despite that. Inversie erna."
+  },
+  {
+   "q": "<b>Hoewel</b> hij moe was, ging hij door.",
+   "a": "tegenstelling",
+   "x": "Hoewel = although. Bijzin: werkwoord achteraan."
+  },
+  {
+   "q": "Het was een zware periode. <b>Desalniettemin</b> heeft ze het examen gehaald.",
+   "a": "tegenstelling",
+   "x": "Desalniettemin = nevertheless (formeel)."
+  },
+  {
+   "q": "Ik bleef thuis, <b>aangezien</b> ik ziek was.",
+   "a": "reden",
+   "x": "Aangezien = since / as. Bijzin."
+  },
+  {
+   "q": "Ik kom niet. Ik moet <b>namelijk</b> werken.",
+   "a": "reden",
+   "x": "Namelijk = you see / because. Nooit aan het begin van de zin."
+  },
+  {
+   "q": "De wegen zijn glad <b>doordat</b> het gevroren heeft.",
+   "a": "reden",
+   "x": "Doordat = because (oorzaak, zonder bedoeling). Bijzin."
+  },
+  {
+   "q": "<b>Omdat</b> de winkel dicht was, ging ik naar huis.",
+   "a": "reden",
+   "x": "Omdat = because. Bijzin."
+  },
+  {
+   "q": "De trein had vertraging. <b>Daardoor</b> kwam ik te laat.",
+   "a": "gevolg / conclusie",
+   "x": "Daardoor = as a result. Inversie erna."
+  },
+  {
+   "q": "Hij had niet geleerd, <b>dus</b> hij zakte.",
+   "a": "gevolg / conclusie",
+   "x": "Dus = so."
+  },
+  {
+   "q": "Het was duur, druk en koud. <b>Kortom</b>: geen succes.",
+   "a": "gevolg / conclusie",
+   "x": "Kortom = in short: een samenvatting aan het eind."
+  },
+  {
+   "q": "<b>Concluderend</b> kunnen we stellen dat het plan werkt.",
+   "a": "gevolg / conclusie",
+   "x": "Concluderend = in conclusion (slot van een tekst)."
+  },
+  {
+   "q": "<b>Daarom</b> kies ik voor de trein.",
+   "a": "gevolg / conclusie",
+   "x": "Daarom = that's why. Inversie erna."
+  },
+  {
+   "q": "Je mag mee, <b>mits</b> je op tijd bent.",
+   "a": "voorwaarde",
+   "x": "Mits = provided that."
+  },
+  {
+   "q": "We gaan wandelen, <b>tenzij</b> het regent.",
+   "a": "voorwaarde",
+   "x": "Tenzij = unless."
+  },
+  {
+   "q": "<b>Indien</b> u vragen heeft, kunt u bellen.",
+   "a": "voorwaarde",
+   "x": "Indien = if (formeel, in brieven)."
+  },
+  {
+   "q": "<b>Als</b> je wilt, kun je blijven eten.",
+   "a": "voorwaarde",
+   "x": "Als = if."
+  }
+ ],
+ "verbinders": [
+  {
+   "q": "Het plan is goed. Het is ___ te duur.",
+   "o": [
+    "echter",
+    "bovendien",
+    "daarom"
+   ],
+   "a": "echter",
+   "x": "Tegenstelling: echter (however).",
+   "en": "The plan is good. It is, however, too expensive."
+  },
+  {
+   "q": "Het huis is te klein. ___ is het te duur.",
+   "o": [
+    "Bovendien",
+    "Echter",
+    "Daardoor"
+   ],
+   "a": "Bovendien",
+   "x": "Nog een argument: bovendien. Daarna inversie (is het).",
+   "en": "The house is too small. Moreover, it's too expensive."
+  },
+  {
+   "q": "De trein had vertraging. ___ kwam ik te laat.",
+   "o": [
+    "Daardoor",
+    "Bovendien",
+    "Hoewel"
+   ],
+   "a": "Daardoor",
+   "x": "Gevolg: daardoor. Inversie (kwam ik).",
+   "en": "The train was delayed. As a result I was late."
+  },
+  {
+   "q": "___ hij moe was, ging hij door met werken.",
+   "o": [
+    "Hoewel",
+    "Omdat",
+    "Daarom"
+   ],
+   "a": "Hoewel",
+   "x": "Tegenstelling in een bijzin: hoewel.",
+   "en": "Although he was tired, he kept working."
+  },
+  {
+   "q": "Je mag mee, ___ je op tijd bent.",
+   "o": [
+    "mits",
+    "tenzij",
+    "hoewel"
+   ],
+   "a": "mits",
+   "x": "Voorwaarde (provided that): mits.",
+   "en": "You can come, provided you're on time."
+  },
+  {
+   "q": "We gaan wandelen, ___ het regent.",
+   "o": [
+    "tenzij",
+    "mits",
+    "zodat"
+   ],
+   "a": "tenzij",
+   "x": "Unless: tenzij.",
+   "en": "We're going for a walk unless it rains."
+  },
+  {
+   "q": "Ik kom niet. Ik moet ___ werken.",
+   "o": [
+    "namelijk",
+    "daarom",
+    "echter"
+   ],
+   "a": "namelijk",
+   "x": "Reden achteraf: namelijk.",
+   "en": "I'm not coming. I have to work, you see."
+  },
+  {
+   "q": "Het was duur, druk en koud. ___: geen succes.",
+   "o": [
+    "Kortom",
+    "Bovendien",
+    "Namelijk"
+   ],
+   "a": "Kortom",
+   "x": "Samenvatting: kortom.",
+   "en": "It was expensive, busy and cold. In short: not a success."
+  },
+  {
+   "q": "Jan houdt van sport; zijn broer ___ leest liever.",
+   "o": [
+    "daarentegen",
+    "bovendien",
+    "namelijk"
+   ],
+   "a": "daarentegen",
+   "x": "Tegenover elkaar zetten: daarentegen.",
+   "en": "Jan loves sport; his brother, on the other hand, prefers reading."
+  },
+  {
+   "q": "Het regende hard. ___ gingen we wandelen.",
+   "o": [
+    "Toch",
+    "Daarom",
+    "Bovendien"
+   ],
+   "a": "Toch",
+   "x": "Tegen de verwachting in: toch.",
+   "en": "It was raining hard. Still, we went for a walk."
+  },
+  {
+   "q": "Ik bleef thuis, ___ ik ziek was.",
+   "o": [
+    "aangezien",
+    "hoewel",
+    "tenzij"
+   ],
+   "a": "aangezien",
+   "x": "Reden: aangezien (= omdat, formeel).",
+   "en": "I stayed home, since I was ill."
+  },
+  {
+   "q": "Ik sprak langzaam, ___ iedereen het kon volgen.",
+   "o": [
+    "zodat",
+    "omdat",
+    "hoewel"
+   ],
+   "a": "zodat",
+   "x": "Gevolg / doel: zodat.",
+   "en": "I spoke slowly so that everyone could follow."
+  },
+  {
+   "q": "Roken is ongezond. ___ is het duur.",
+   "o": [
+    "Daarnaast",
+    "Daarentegen",
+    "Daardoor"
+   ],
+   "a": "Daarnaast",
+   "x": "Toevoeging: daarnaast.",
+   "en": "Smoking is unhealthy. Besides, it's expensive."
+  },
+  {
+   "q": "Het examen was moeilijk. ___ slaagde bijna iedereen.",
+   "o": [
+    "Desondanks",
+    "Daardoor",
+    "Bovendien"
+   ],
+   "a": "Desondanks",
+   "x": "Tegenstelling: desondanks (despite that).",
+   "en": "The exam was hard. Nevertheless almost everyone passed."
+  },
+  {
+   "q": "___ u vragen heeft, kunt u contact met ons opnemen.",
+   "o": [
+    "Indien",
+    "Hoewel",
+    "Zodat"
+   ],
+   "a": "Indien",
+   "x": "Voorwaarde, formeel: indien.",
+   "en": "If you have questions, you can contact us."
+  },
+  {
+   "q": "Ze had hard gestudeerd. ___ haalde ze een negen.",
+   "o": [
+    "Daardoor",
+    "Hoewel",
+    "Tenzij"
+   ],
+   "a": "Daardoor",
+   "x": "Gevolg: daardoor.",
+   "en": "She had studied hard. As a result she got a nine."
+  }
+ ],
+ "brief_zinnen": [
+  {
+   "q": "___ aanleiding van uw advertentie wil ik solliciteren.",
+   "o": [
+    "Naar",
+    "Met",
+    "In"
+   ],
+   "a": "Naar",
+   "x": "Naar aanleiding van = with reference to.",
+   "rule": "Vaste formule in een formele brief"
+  },
+  {
+   "q": "In ___ van uw reactie verblijf ik, met vriendelijke groet,",
+   "o": [
+    "afwachting",
+    "verwachting",
+    "wachten"
+   ],
+   "a": "afwachting",
+   "x": "In afwachting van uw reactie = looking forward to your reply.",
+   "rule": "Vaste formule in een formele brief"
+  },
+  {
+   "q": "___ heer, mevrouw,",
+   "o": [
+    "Geachte",
+    "Lieve",
+    "Hallo"
+   ],
+   "a": "Geachte",
+   "x": "Formele aanhef: Geachte heer, mevrouw (of Geachte heer De Vries).",
+   "rule": "Vaste formule in een formele brief"
+  },
+  {
+   "q": "Met vriendelijke ___,",
+   "o": [
+    "groet",
+    "groetjes",
+    "dank"
+   ],
+   "a": "groet",
+   "x": "Formele afsluiting: Met vriendelijke groet.",
+   "rule": "Vaste formule in een formele brief"
+  },
+  {
+   "q": "Bij ___ dank.",
+   "o": [
+    "voorbaat",
+    "voorhand",
+    "voren"
+   ],
+   "a": "voorbaat",
+   "x": "Bij voorbaat dank = thank you in advance.",
+   "rule": "Vaste formule in een formele brief"
+  },
+  {
+   "q": "In de ___ vindt u mijn cv.",
+   "o": [
+    "bijlage",
+    "aanhang",
+    "inbox"
+   ],
+   "a": "bijlage",
+   "x": "In de bijlage vindt u = please find attached.",
+   "rule": "Vaste formule in een formele brief"
+  },
+  {
+   "q": "Mocht u nog vragen hebben, ___ kunt u contact met mij opnemen.",
+   "o": [
+    "dan",
+    "want",
+    "zodat"
+   ],
+   "a": "dan",
+   "x": "Mocht u ..., dan ... = should you ..., then ...",
+   "rule": "Vaste formule in een formele brief"
+  },
+  {
+   "q": "Ik zou het op ___ stellen als u snel reageert.",
+   "o": [
+    "prijs",
+    "waarde",
+    "dank"
+   ],
+   "a": "prijs",
+   "x": "Iets op prijs stellen = to appreciate something.",
+   "rule": "Vaste formule in een formele brief"
+  },
+  {
+   "q": "Ik schrijf u in ___ met mijn bestelling.",
+   "o": [
+    "verband",
+    "verbinding",
+    "relatie"
+   ],
+   "a": "verband",
+   "x": "In verband met = regarding.",
+   "rule": "Vaste formule in een formele brief"
+  },
+  {
+   "q": "Tot mijn ___ kan ik niet aanwezig zijn.",
+   "o": [
+    "spijt",
+    "verdriet",
+    "pech"
+   ],
+   "a": "spijt",
+   "x": "Tot mijn spijt = to my regret.",
+   "rule": "Vaste formule in een formele brief"
+  },
+  {
+   "q": "Helaas moet ik u ___ dat de cursus vol is.",
+   "o": [
+    "meedelen",
+    "zeggen aan",
+    "vertellen aan"
+   ],
+   "a": "meedelen",
+   "x": "Iemand iets meedelen = to inform someone.",
+   "rule": "Vaste formule in een formele brief"
+  },
+  {
+   "q": "Ik verzoek u ___ het bedrag terug te betalen.",
+   "o": [
+    "vriendelijk",
+    "aardig",
+    "lief"
+   ],
+   "a": "vriendelijk",
+   "x": "Ik verzoek u vriendelijk ... te ... = I kindly request you to ...",
+   "rule": "Vaste formule in een formele brief"
+  },
+  {
+   "q": "Ik wil graag een klacht ___ over de levering.",
+   "o": [
+    "indienen",
+    "maken",
+    "geven"
+   ],
+   "a": "indienen",
+   "x": "Een klacht indienen = to file a complaint.",
+   "rule": "Vaste formule in een formele brief"
+  },
+  {
+   "q": "Neemt u gerust contact met mij ___.",
+   "o": [
+    "op",
+    "aan",
+    "mee"
+   ],
+   "a": "op",
+   "x": "Contact opnemen met = to get in touch with.",
+   "rule": "Vaste formule in een formele brief"
+  },
+  {
+   "q": "Ik heb uw advertentie met ___ gelezen.",
+   "o": [
+    "belangstelling",
+    "nieuwsgierig",
+    "benieuwd"
+   ],
+   "a": "belangstelling",
+   "x": "Met belangstelling = with interest.",
+   "rule": "Vaste formule in een formele brief"
+  },
+  {
+   "q": "___ wil ik mij aanmelden voor de cursus.",
+   "o": [
+    "Hierbij",
+    "Hiermee",
+    "Daarbij"
+   ],
+   "a": "Hierbij",
+   "x": "Hierbij = hereby (eerste zin van een formele brief).",
+   "rule": "Vaste formule in een formele brief"
+  }
+ ],
+ "brief_paren": [
+  {
+   "nl": "naar aanleiding van",
+   "en": "with reference to / following",
+   "example": "Naar aanleiding van uw advertentie wil ik solliciteren."
+  },
+  {
+   "nl": "hierbij wil ik",
+   "en": "I hereby wish to",
+   "example": "Hierbij wil ik mij aanmelden voor de cursus."
+  },
+  {
+   "nl": "in afwachting van uw reactie",
+   "en": "looking forward to your reply",
+   "example": "In afwachting van uw reactie verblijf ik, met vriendelijke groet, ..."
+  },
+  {
+   "nl": "met vriendelijke groet",
+   "en": "kind regards",
+   "example": "Met vriendelijke groet, Anna de Vries"
+  },
+  {
+   "nl": "geachte heer, mevrouw",
+   "en": "dear Sir or Madam",
+   "example": "Geachte heer, mevrouw, ..."
+  },
+  {
+   "nl": "ik wil u erop wijzen dat",
+   "en": "I would like to point out that",
+   "example": "Ik wil u erop wijzen dat de levering te laat was."
+  },
+  {
+   "nl": "ik verzoek u vriendelijk",
+   "en": "I kindly request you",
+   "example": "Ik verzoek u vriendelijk het bedrag terug te betalen."
+  },
+  {
+   "nl": "bij voorbaat dank",
+   "en": "thank you in advance",
+   "example": "Bij voorbaat dank voor uw hulp."
+  },
+  {
+   "nl": "in verband met",
+   "en": "regarding / in connection with",
+   "example": "Ik schrijf u in verband met mijn bestelling."
+  },
+  {
+   "nl": "mocht u nog vragen hebben",
+   "en": "should you have any questions",
+   "example": "Mocht u nog vragen hebben, dan hoor ik het graag."
+  },
+  {
+   "nl": "ik zou het op prijs stellen als",
+   "en": "I would appreciate it if",
+   "example": "Ik zou het op prijs stellen als u snel reageert."
+  },
+  {
+   "nl": "helaas moet ik u meedelen dat",
+   "en": "unfortunately I must inform you that",
+   "example": "Helaas moet ik u meedelen dat ik niet kan komen."
+  },
+  {
+   "nl": "graag ontvang ik",
+   "en": "I would like to receive",
+   "example": "Graag ontvang ik binnen twee weken een reactie."
+  },
+  {
+   "nl": "tot mijn spijt",
+   "en": "to my regret",
+   "example": "Tot mijn spijt kan ik niet aanwezig zijn."
+  },
+  {
+   "nl": "in de bijlage vindt u",
+   "en": "please find attached",
+   "example": "In de bijlage vindt u mijn cv."
+  },
+  {
+   "nl": "ik ben van mening dat",
+   "en": "I am of the opinion that",
+   "example": "Ik ben van mening dat de regel moet veranderen."
+  },
+  {
+   "nl": "met belangstelling",
+   "en": "with interest",
+   "example": "Ik heb uw advertentie met belangstelling gelezen."
+  },
+  {
+   "nl": "neemt u gerust contact met mij op",
+   "en": "feel free to contact me",
+   "example": "Neemt u gerust contact met mij op via 06-12345678."
+  },
+  {
+   "nl": "een klacht indienen",
+   "en": "to file a complaint",
+   "example": "Ik wil graag een klacht indienen over de service."
+  },
+  {
+   "nl": "ik kijk uit naar",
+   "en": "I look forward to",
+   "example": "Ik kijk uit naar uw antwoord."
+  }
+ ],
+ "uitdrukkingen": [
+  {
+   "nl": "iets op de koop toe nemen",
+   "en": "to accept something as part of the deal",
+   "example": "De lange reistijd neem ik op de koop toe."
+  },
+  {
+   "nl": "de kat uit de boom kijken",
+   "en": "to wait and see",
+   "example": "Ik kijk eerst de kat uit de boom voordat ik iets zeg."
+  },
+  {
+   "nl": "met de deur in huis vallen",
+   "en": "to get straight to the point",
+   "example": "Om met de deur in huis te vallen: ik stop met mijn baan."
+  },
+  {
+   "nl": "iets onder de knie hebben",
+   "en": "to have mastered something",
+   "example": "Ze heeft de grammatica nu echt onder de knie."
+  },
+  {
+   "nl": "de draad kwijt zijn",
+   "en": "to have lost the thread",
+   "example": "Na een uur was ik de draad van het verhaal kwijt."
+  },
+  {
+   "nl": "er een punt achter zetten",
+   "en": "to put an end to it",
+   "example": "Na tien jaar heeft hij er een punt achter gezet."
+  },
+  {
+   "nl": "iets in de gaten houden",
+   "en": "to keep an eye on something",
+   "example": "Kun jij de soep even in de gaten houden?"
+  },
+  {
+   "nl": "voor de hand liggen",
+   "en": "to be obvious",
+   "example": "Die oplossing ligt voor de hand."
+  },
+  {
+   "nl": "aan de slag gaan",
+   "en": "to get to work",
+   "example": "Morgen gaan we aan de slag met het project."
+  },
+  {
+   "nl": "het hoofd koel houden",
+   "en": "to keep a cool head",
+   "example": "In een crisis moet je het hoofd koel houden."
+  },
+  {
+   "nl": "de knoop doorhakken",
+   "en": "to make the (hard) decision",
+   "example": "We moeten nu echt de knoop doorhakken."
+  },
+  {
+   "nl": "uit de hand lopen",
+   "en": "to get out of hand",
+   "example": "Het feest liep helemaal uit de hand."
+  },
+  {
+   "nl": "tussen de oren zitten",
+   "en": "to be all in your head",
+   "example": "Faalangst zit vaak tussen de oren."
+  },
+  {
+   "nl": "een oogje in het zeil houden",
+   "en": "to keep an eye on things",
+   "example": "Wil jij een oogje in het zeil houden als ik weg ben?"
+  },
+  {
+   "nl": "door de mand vallen",
+   "en": "to be found out",
+   "example": "De oplichter viel snel door de mand."
+  },
+  {
+   "nl": "iets aan de kaak stellen",
+   "en": "to expose / denounce something",
+   "example": "De krant stelt misstanden in de zorg aan de kaak."
+  },
+  {
+   "nl": "het naadje van de kous willen weten",
+   "en": "to want to know every detail",
+   "example": "Mijn moeder wil altijd het naadje van de kous weten."
+  },
+  {
+   "nl": "te pas en te onpas",
+   "en": "at every opportunity, appropriate or not",
+   "example": "Hij kijkt te pas en te onpas op zijn telefoon."
+  },
+  {
+   "nl": "versteld staan van",
+   "en": "to be amazed by",
+   "example": "Ik stond versteld van haar kennis."
+  },
+  {
+   "nl": "op de hoogte zijn van",
+   "en": "to be informed about",
+   "example": "Ben jij op de hoogte van de nieuwe regels?"
+  },
+  {
+   "nl": "iets ter sprake brengen",
+   "en": "to bring something up",
+   "example": "Ik wil dit punt graag ter sprake brengen in de vergadering."
+  },
+  {
+   "nl": "in het water vallen",
+   "en": "to fall through (plans)",
+   "example": "Door de staking viel ons uitje in het water."
+  },
+  {
+   "nl": "de handen uit de mouwen steken",
+   "en": "to roll up your sleeves",
+   "example": "Als we op tijd klaar willen zijn, moeten we de handen uit de mouwen steken."
+  },
+  {
+   "nl": "iets voor lief nemen",
+   "en": "to put up with something",
+   "example": "De herrie van de buren neem ik maar voor lief."
   }
  ]
 }

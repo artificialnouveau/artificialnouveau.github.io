@@ -1,5 +1,6 @@
 // Dutchmaxxing Speelhal: hub, router and the four game engines
-// (runner, bomb, boss, build, match). Items come from core/games-banks.js.
+// (runner, bomb, boss, build, match), the Dagmix (#/mix) and the progress page
+// (#/voortgang). Items come from core/games-banks.js.
 (function () {
   'use strict';
   const { GAMES, loadAll, esc, itemsFor, allItems } = window.SpeelhalBanks;
@@ -102,6 +103,78 @@
     set(id, v) { const b = store.get('games.best', {}); if (v > (b[id] || 0)) { b[id] = v; store.set('games.best', b); return true; } return false; },
   };
 
+  // Days played and per-topic results, for the streak, the calendar and #/voortgang.
+  // games.days = { 'YYYY-MM-DD': answers }, games.mixDays = { 'YYYY-MM-DD': 1 },
+  // games.stats = { 'gameId|topicId': { r, w, h: last 20 results as '1'/'0', last } }
+  const dayKey = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  const Stats = {
+    note(gameId, item, ok) {
+      const days = store.get('games.days', {}), t = dayKey(new Date());
+      days[t] = (days[t] || 0) + 1; store.set('games.days', days);
+      if (!item.topicId) return;
+      const st = store.get('games.stats', {}), k = gameId + '|' + item.topicId;
+      const x = st[k] || (st[k] = { r: 0, w: 0, h: '' });
+      if (ok) x.r++; else x.w++;
+      x.h = (x.h + (ok ? '1' : '0')).slice(-20); x.last = Date.now();
+      store.set('games.stats', st);
+    },
+    get(gameId, topicId) { return store.get('games.stats', {})[gameId + '|' + topicId] || null; },
+    // consecutive days with play, counting back from today (or from yesterday if today is still empty)
+    streak() {
+      const days = store.get('games.days', {}), d = new Date();
+      if (!days[dayKey(d)]) d.setDate(d.getDate() - 1);
+      let n = 0;
+      while (days[dayKey(d)]) { n++; d.setDate(d.getDate() - 1); }
+      return n;
+    },
+    // recent accuracy (last 20 answers) and a plain-language verdict
+    level(x) {
+      if (!x || x.h.length < 5) return { pct: null, cls: 'none', lab: x ? 'Te weinig gespeeld' : 'Nog niet gespeeld' };
+      const pct = Math.round([...x.h].filter(c => c === '1').length / x.h.length * 100);
+      if (pct >= 90 && x.h.length >= 10) return { pct, cls: 'good', lab: 'Zit erin' };
+      if (pct >= 70) return { pct, cls: 'mid', lab: 'Bijna' };
+      return { pct, cls: 'low', lab: 'Blijven oefenen' };
+    },
+  };
+  function calendarHtml(weeks) {
+    const days = store.get('games.days', {}), mix = store.get('games.mixDays', {});
+    const end = new Date(), start = new Date();
+    start.setDate(end.getDate() - ((end.getDay() + 6) % 7) - (weeks - 1) * 7); // a Monday
+    const cells = [];
+    for (const d = new Date(start); d <= end; d.setDate(d.getDate() + 1)) {
+      const k = dayKey(d), n = days[k] || 0;
+      const lv = !n ? 0 : n < 15 ? 1 : n < 40 ? 2 : 3;
+      cells.push('<i class="cal-d l' + lv + (mix[k] ? ' mix' : '') + (k === dayKey(end) ? ' today' : '') + '" title="' + k + ': ' + n + ' antwoorden' + (mix[k] ? ', dagmix gedaan' : '') + '"></i>');
+    }
+    return '<div class="cal" style="--weeks:' + weeks + '">' + cells.join('') + '</div>';
+  }
+
+  // Dutch text to speech with the browser's own voices (no network, no key)
+  const Speech = {
+    ok: 'speechSynthesis' in window, voice: null,
+    pickVoice() { const vs = speechSynthesis.getVoices(); this.voice = vs.find(v => /^nl[-_]NL/i.test(v.lang)) || vs.find(v => /^nl/i.test(v.lang)) || null; },
+    say(text) {
+      if (!this.ok || !text) return;
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'nl-NL'; u.rate = 0.9;
+      if (this.voice) u.voice = this.voice;
+      speechSynthesis.speak(u);
+    },
+  };
+  if (Speech.ok) { Speech.pickVoice(); speechSynthesis.addEventListener && speechSynthesis.addEventListener('voiceschanged', () => Speech.pickVoice()); }
+  const plainText = html => {
+    const t = document.createElement('textarea');
+    t.innerHTML = String(html || '').replace(/<span class="q-hint">[\s\S]*?<\/span>/g, '').replace(/<[^>]+>/g, '');
+    return t.value.replace(/\s+/g, ' ').trim();
+  };
+  function sayBtn(text, lab) {
+    if (!Speech.ok || !text) return '';
+    return '<button type="button" class="say" data-say="' + esc(text) + '" title="Luister (Nederlandse stem)"><span class="say-ic" aria-hidden="true"></span>' + (lab || 'Luister') + '</button>';
+  }
+  function sayText(it) { return it.kind === 'pair' ? it.nl : plainText(answerHtml(it)); }
+  document.addEventListener('click', e => { const b = e.target.closest('[data-say]'); if (b) { e.preventDefault(); Speech.say(b.dataset.say); } });
+
   // ---------- shared bits ----------
   function gapHtml(q, fill, cls) {
     return q.replace('___', '<span class="gap ' + (cls || '') + '">' + (fill != null ? esc(fill) : '&nbsp;?&nbsp;') + '</span>');
@@ -132,7 +205,7 @@
   function Session(game, items, mode) {
     this.game = game; this.items = items; this.mode = mode;
     this.i = 0; this.score = 0; this.streak = 0; this.bestStreak = 0;
-    this.maxHearts = game.engine === 'match' ? 5 : 3; this.hearts = this.maxHearts; this.correct = 0; this.log = []; this.ended = false;
+    this.maxHearts = game.engine === 'match' || game.id === 'mix' ? 5 : 3; this.hearts = this.maxHearts; this.correct = 0; this.log = []; this.ended = false;
   }
   Session.prototype.mult = function () { return this.streak >= 10 ? 4 : this.streak >= 6 ? 3 : this.streak >= 3 ? 2 : 1; };
   Session.prototype.item = function () { return this.items[this.i]; };
@@ -141,22 +214,29 @@
     const pts = (100 + (bonus || 0)) * this.mult();
     this.score += pts;
     this.log.push({ item, ok: true });
-    Misses.clear(this.game.id, item.key);
-    Patterns.improve(this.game.id, item);
+    const gid = item.gameId || this.game.id;
+    Misses.clear(gid, item.key);
+    Patterns.improve(gid, item);
+    Stats.note(gid, item, true);
     Sound.good(); hud();
     return pts;
   };
   Session.prototype.wrong = function (item, given) {
     this.streak = 0; this.hearts--;
-    const pattern = Patterns.record(this.game, item, given);
+    const gid = item.gameId || this.game.id;
+    const pattern = Patterns.record(GAMES.find(g => g.id === gid) || this.game, item, given);
     this.log.push({ item, ok: false, given, pattern });
-    Misses.add(this.game.id, item.key);
+    Misses.add(gid, item.key);
+    Stats.note(gid, item, false);
     Sound.bad(); hud();
   };
   Session.prototype.advance = function () {
     this.i++;
     if (this.hearts <= 0 || this.i >= this.items.length) { endGame(); return false; }
     hud();
+    // Dagmix: the next item may belong to another engine; swap engines and let the new one set up
+    if (this.mixed && this.items[this.i].engine !== this.items[this.i - 1].engine) { mountEngine(this); return false; }
+    if (this.mixed) mixTitle(this);
     return true;
   };
 
@@ -186,7 +266,7 @@
   }
   let feedbackGo = null;
   function explainHtml(item, correctHtml, given) {
-    return '<div class="fb-answer">' + correctHtml + '</div>' +
+    return '<div class="fb-answer">' + correctHtml + '</div>' + sayBtn(sayText(item)) +
       (given ? '<div class="fb-given">Jij: <s>' + esc(given) + '</s></div>' : '') +
       (item.x ? '<div class="fb-x">' + item.x + '</div>' : '') +
       (item.en ? '<div class="fb-en">' + esc(item.en) + '</div>' : '');
@@ -535,7 +615,9 @@
         a.classList.add('ok', 'done'); b.classList.add('ok', 'done');
         const pts = S.right(it);
         floatText(wrap, '+' + pts, 'good', a.offsetLeft + 20, a.offsetTop);
-        note.innerHTML = '<b>' + esc(it.nl) + '</b> = ' + esc(it.en) + (it.example ? '<div class="mt-ex">' + esc(it.example) + '</div>' : '');
+        note.innerHTML = '<b>' + esc(it.nl) + '</b> = ' + esc(it.en) + ' ' + sayBtn(it.nl) +
+          (it.example ? '<div class="mt-ex">' + esc(it.example) + ' ' + sayBtn(it.example, 'Zin') + '</div>' : '');
+        if (Sound.on) Speech.say(it.nl);
         left--;
         if (!S.advance()) return;
         if (left === 0) {
@@ -561,6 +643,22 @@
   }
 
   const ENGINES = { runner, bomb, boss, build, match };
+  function mountEngine(S) {
+    if (current && current.engine) current.engine.stop();
+    const it = S.item(), eng = S.mixed ? it.engine : S.game.engine;
+    const game = S.mixed ? (GAMES.find(g => g.id === it.gameId) || S.game) : S.game;
+    const field = $('#field'), prompt = $('#prompt');
+    $('.timer') && $('.timer').remove();
+    field.innerHTML = ''; field.className = 'field field-' + eng;
+    $('#stage').className = 'stage stage-' + eng;
+    $('#stageHow').textContent = ENGINE_HOW[eng];
+    if (S.mixed) mixTitle(S);
+    current.engine = ENGINES[eng](S, field, prompt, game);
+  }
+  function mixTitle(S) {
+    const g = GAMES.find(x => x.id === S.item().gameId);
+    $('#stageTitle').textContent = 'Dagmix' + (g ? ': ' + g.title : '');
+  }
   // read-only hook for the dev smoke test (_dev/)
   window.SpeelhalCurrentItem = () => (current ? current.S.item() : null);
   window.SpeelhalCurrentItems = () => (current ? current.S.items : null);
@@ -572,7 +670,7 @@
     stopCurrent();
     const groups = [...new Set(GAMES.map(g => g.group))];
     const misses = Misses.all();
-    $('#hubGroups').innerHTML = hubCommonHtml() + groups.map(gr =>
+    $('#hubGroups').innerHTML = hubTodayHtml() + hubCommonHtml() + groups.map(gr =>
       '<section class="hub-group"><h2 class="hub-h">' + esc(gr) + '</h2><div class="tiles">' +
       GAMES.filter(g => g.group === gr).map(g => {
         const n = (misses[g.id] || []).length, best = Best.get(g.id);
@@ -617,14 +715,58 @@
     items = items.slice(0, ROUND[game.engine]);
     const S = new Session(game, items, mode);
     $('#stageTitle').textContent = game.title + (mode === 'fouten' ? ': fouten' : topic && game.topics.length > 1 ? ': ' + topic.label : '');
-    $('#stageHow').textContent = ENGINE_HOW[game.engine];
-    const field = $('#field'), prompt = $('#prompt');
-    field.innerHTML = ''; field.className = 'field field-' + game.engine;
-    $('#stage').className = 'stage stage-' + game.engine;
     show('stage');
     current = { S };
     hud();
-    current.engine = ENGINES[game.engine](S, field, prompt, game);
+    mountEngine(S);
+  }
+
+  // Dagmix: one round across all games. Your saved mistakes first, then
+  // questions from topics you score low on, then a random spread.
+  const MIX_GAME = { id: 'mix', title: 'Dagmix', engine: 'mix', topics: [] };
+  const MIX_ORDER = ['runner', 'bomb', 'build', 'boss'];
+  function toChoice(it, pool) {
+    // a word pair becomes a three-option question so it fits the bomb engine
+    const others = shuffle(pool.filter(p => p.enShort !== it.enShort)).slice(0, 2).map(p => p.enShort);
+    return Object.assign({}, it, {
+      kind: 'choice', q: '<b>' + esc(it.nl) + '</b> = ___', o: [it.enShort, ...others], a: it.enShort,
+      x: (it.x ? it.x + '<br>' : '') + '<b>' + esc(it.nl) + '</b> = ' + esc(it.en),
+    });
+  }
+  async function startMix() {
+    stopCurrent();
+    let data;
+    try { data = await loadAll(); } catch (e) { showDataError(e); return; }
+    const byGame = GAMES.map(g => {
+      const seen = new Set();
+      const items = allItems(g, data).filter(it => !seen.has(it.key) && seen.add(it.key));
+      items.forEach(it => { it.gameId = g.id; it.engine = g.engine === 'match' ? 'bomb' : g.engine; });
+      return { g, items: g.engine === 'match' ? items.map(it => toChoice(it, items)) : items };
+    });
+    const N = 15, out = [], used = new Set();
+    const add = it => { const k = it.gameId + '|' + it.key; if (used.has(k) || out.length >= N) return; used.add(k); out.push(it); };
+    // 1. saved mistakes (at most 9, spread over games)
+    const missed = shuffle(byGame.flatMap(({ g, items }) => { const m = new Set(Misses.list(g.id)); return items.filter(it => m.has(it.key)); }));
+    missed.slice(0, 9).forEach(add);
+    // 2. topics with a low recent score
+    const weak = byGame.flatMap(({ g, items }) => g.topics.filter(t => { const l = Stats.level(Stats.get(g.id, t.id)); return l.cls === 'low' || l.cls === 'mid'; })
+      .map(t => items.filter(it => it.topicId === t.id)));
+    for (let i = 0; out.length < 12 && weak.length && i < 30; i++) { const l = weak[i % weak.length]; if (l.length) add(l[Math.floor(Math.random() * l.length)]); }
+    // 3. a random spread over games and topics
+    for (let i = 0; out.length < N && i < 200; i++) {
+      const { g, items } = byGame[Math.floor(Math.random() * byGame.length)];
+      const t = g.topics[Math.floor(Math.random() * g.topics.length)];
+      const l = items.filter(it => it.topicId === t.id);
+      if (l.length) add(l[Math.floor(Math.random() * l.length)]);
+    }
+    // same engine together, so the screen does not change after every question
+    const items = MIX_ORDER.flatMap(e => out.filter(it => it.engine === e));
+    const S = new Session(MIX_GAME, items, 'mix');
+    S.mixed = true;
+    show('stage');
+    current = { S };
+    hud();
+    mountEngine(S);
   }
 
   function endGame() {
@@ -634,6 +776,8 @@
     const total = S.log.length, pct = total ? S.correct / total : 0;
     const stars = S.hearts <= 0 ? (pct >= 0.5 ? 1 : 0) : pct >= 0.9 ? 3 : pct >= 0.7 ? 2 : 1;
     const record = S.mode !== 'fouten' && Best.set(S.game.id, S.score);
+    const isMix = S.game.id === 'mix';
+    if (isMix && S.hearts > 0) { const m = store.get('games.mixDays', {}); m[dayKey(new Date())] = 1; store.set('games.mixDays', m); }
     if (stars >= 2) Sound.win();
     const missed = S.log.filter(l => !l.ok);
     $('#endBox').innerHTML =
@@ -644,16 +788,16 @@
       '<div><b>' + S.correct + '/' + total + '</b><span>goed</span></div><div><b>' + S.bestStreak + '</b><span>langste reeks</span></div></div>' +
       (missed.length ? '<h3>Fouten van deze ronde</h3><ul class="end-miss">' + missed.map(l => {
         const it = l.item;
-        return '<li><div class="m-tag">' + esc(l.pattern) + '</div><div class="m-ans">' + answerHtml(it) + '</div>' +
+        return '<li><div class="m-tag">' + esc(l.pattern) + (isMix ? ' ' + ruleLink(it.gameId, it.topic) : '') + '</div><div class="m-ans">' + answerHtml(it) + '</div>' +
           (l.given ? '<div class="m-given">Jij: <s>' + esc(l.given) + '</s></div>' : '') +
           (it.x ? '<div class="m-x">' + it.x + '</div>' : '') + '</li>';
       }).join('') + '</ul>' : '') +
-      commonHtml(S.game.id, new Set(missed.map(l => l.pattern))) +
-      '<div class="end-btns"><button class="btn" id="againBtn">Nog een keer</button>' +
-      (Misses.list(S.game.id).length ? '<a class="btn btn-ghost" href="#/spel/' + S.game.id + '/fouten">Oefen mijn fouten</a>' : '') +
-      '<a class="btn btn-ghost" href="#/regels/' + S.game.id + '">Regels van dit spel</a>' +
+      (isMix ? '' : commonHtml(S.game.id, new Set(missed.map(l => l.pattern)))) +
+      '<div class="end-btns"><button class="btn" id="againBtn">' + (isMix ? 'Nog een mix' : 'Nog een keer') + '</button>' +
+      (!isMix && Misses.list(S.game.id).length ? '<a class="btn btn-ghost" href="#/spel/' + S.game.id + '/fouten">Oefen mijn fouten</a>' : '') +
+      (isMix ? '<a class="btn btn-ghost" href="#/voortgang">Voortgang</a>' : '<a class="btn btn-ghost" href="#/regels/' + S.game.id + '">Regels van dit spel</a>') +
       '<a class="btn btn-ghost" href="#/">Naar de speelhal</a></div>';
-    $('#againBtn').onclick = () => startGame(S.game.id, S.mode);
+    $('#againBtn').onclick = () => (isMix ? startMix() : startGame(S.game.id, S.mode));
     current = null;
     show('end');
   }
@@ -676,6 +820,36 @@
       '<div class="c-ex">' + p.ex.map(e => '<div>' + e.ans + (e.given ? ' <span class="m-given">jij: <s>' + esc(e.given) + '</s></span>' : '') + '</div>').join('') + '</div></li>'
     ).join('') + '</ul>';
   }
+  // hub: Dagmix, streak and the last weeks
+  function hubTodayHtml() {
+    const streak = Stats.streak(), mixed = store.get('games.mixDays', {})[dayKey(new Date())];
+    const nMiss = Object.values(Misses.all()).reduce((a, l) => a + l.length, 0);
+    return '<section class="hub-today"><div class="ht-main"><h2>Dagmix</h2>' +
+      '<p>' + (mixed ? 'Vandaag gedaan. Nog een keer mag altijd.' : '15 vragen uit alle spellen: eerst je bewaarde fouten' + (nMiss ? ' (' + nMiss + ')' : '') + ', dan onderwerpen waar je score laag is.') + '</p>' +
+      '<div class="tile-btns"><a class="btn btn-go" href="#/mix">Start de dagmix</a><a class="btn btn-ghost" href="#/voortgang">Voortgang</a></div></div>' +
+      '<div class="ht-side"><div class="ht-streak"><b>' + streak + '</b><span>' + (streak === 1 ? 'dag' : 'dagen') + ' op rij</span></div>' + calendarHtml(5) + '</div></section>';
+  }
+
+  // #/voortgang: every topic with its recent score
+  function renderProgress() {
+    stopCurrent();
+    const days = store.get('games.days', {});
+    const total = Object.values(days).reduce((a, n) => a + n, 0), nDays = Object.keys(days).length;
+    $('#rulesBox').innerHTML =
+      '<div class="rules-head"><a class="btn btn-small btn-ghost" href="#/">&larr; Speelhal</a><h1>Voortgang</h1></div>' +
+      '<section class="rule-card pg-top"><div class="ht-streak"><b>' + Stats.streak() + '</b><span>dagen op rij</span></div>' +
+      '<div class="pg-cal">' + calendarHtml(12) + '<p class="hc-note">' + nDays + (nDays === 1 ? ' dag' : ' dagen') + ' gespeeld, ' + total + ' antwoorden. Een omrand vakje = dagmix gedaan.</p></div></section>' +
+      '<p class="hc-note pg-note">Per onderwerp: je score over de laatste 20 antwoorden. <b>Zit erin</b> = 90% of meer over minstens 10 antwoorden.</p>' +
+      GAMES.map(g => '<section class="rule-card"><h2>' + esc(g.title) + '</h2><ul class="pg-list">' + g.topics.map(t => {
+        const x = Stats.get(g.id, t.id), l = Stats.level(x);
+        return '<li class="pg-' + l.cls + '"><a class="pg-name" href="#/spel/' + g.id + '/' + t.id + '">' + esc(t.label) + '</a>' +
+          '<span class="pg-bar"><i style="width:' + (l.pct || 0) + '%"></i></span>' +
+          '<span class="pg-pct">' + (l.pct == null ? '' : l.pct + '%') + '</span><span class="pg-lab">' + l.lab + '</span>' +
+          '<a class="rule-link" href="#/regels/' + g.id + '/' + t.id + '">Regel</a></li>';
+      }).join('') + '</ul></section>').join('');
+    show('rules');
+  }
+
   // overview across all games (hub)
   function hubCommonHtml() {
     const rows = GAMES.flatMap(g => Patterns.top(g.id, 2, 5).map(([lab, p]) => ({ g, lab, p })))
@@ -705,7 +879,8 @@
       game.topics.map(t => {
         const r = rules[t.id];
         if (!r) return '';
-        return '<section class="rule-card" id="r-' + t.id + '"><h2>' + esc(t.label) + '</h2><ul>' + r.points.map(p => '<li>' + p + '</li>').join('') + '</ul>' +
+        const l = Stats.level(Stats.get(id, t.id));
+        return '<section class="rule-card" id="r-' + t.id + '"><h2>' + esc(t.label) + (l.pct != null ? ' <span class="pg-chip pg-' + l.cls + '">' + l.pct + '% &middot; ' + l.lab + '</span>' : '') + '</h2><ul>' + r.points.map(p => '<li>' + p + '</li>').join('') + '</ul>' +
           (r.trick ? '<div class="rule-trick"><span class="trick-lab">Trucje</span> ' + r.trick + '</div>' : '') +
           '<div class="rule-btns"><a class="btn" href="#/spel/' + id + '/' + t.id + '">Speel: ' + esc(t.label) + '</a>' +
           (r.more || []).map(m => '<a class="btn btn-ghost" href="' + esc(m.href) + '">' + esc(m.label) + '</a>').join('') + '</div></section>';
@@ -726,6 +901,8 @@
   });
 
   function route() {
+    if (location.hash === '#/mix') { startMix(); return; }
+    if (location.hash === '#/voortgang') { renderProgress(); return; }
     const r = /^#\/regels\/([\w-]+)(?:\/([\w-]+))?$/.exec(location.hash);
     if (r) { renderRules(r[1], r[2]); return; }
     const m = /^#\/spel\/([\w-]+)(?:\/([\w-]+))?$/.exec(location.hash);
