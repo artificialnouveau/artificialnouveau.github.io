@@ -1,0 +1,2495 @@
+{
+ "_about": "Hand-written item banks for games.html. choice: q (with ___), o (options), a (answer), x (uitleg), en (optional). order: t (tokens in the right order; the first one is given), alt (other accepted orders), en, x.",
+ "er_of_niet": [
+  {
+   "q": "___ ligt een brief op tafel.",
+   "a": "er",
+   "x": "Onbepaald onderwerp (een brief) aan het begin: begin met er.",
+   "en": "There is a letter on the table."
+  },
+  {
+   "q": "Gisteren was ___ een feest bij de buren.",
+   "a": "er",
+   "x": "Onbepaald onderwerp (een feest) na het werkwoord: er erbij.",
+   "en": "Yesterday there was a party at the neighbours'."
+  },
+  {
+   "q": "Gisteren was ___ het feest bij de buren.",
+   "a": "niets",
+   "x": "Bepaald onderwerp (het feest): geen er.",
+   "en": "Yesterday the party was at the neighbours'."
+  },
+  {
+   "q": "Hoeveel kinderen heeft ze? Ze heeft ___ drie.",
+   "a": "er",
+   "x": "Getal zonder zelfstandig naamwoord: er van hoeveelheid.",
+   "en": "She has three (of them)."
+  },
+  {
+   "q": "Ze heeft ___ drie kinderen.",
+   "a": "niets",
+   "x": "Het zelfstandig naamwoord (kinderen) staat er al: geen er.",
+   "en": "She has three children."
+  },
+  {
+   "q": "Ben je ooit in Japan geweest? Nee, ik ben ___ nog nooit geweest.",
+   "a": "er",
+   "x": "Er vervangt de plaats (in Japan).",
+   "en": "No, I have never been there."
+  },
+  {
+   "q": "Ik ben ___ nog nooit in Japan geweest.",
+   "a": "niets",
+   "x": "De plaats (in Japan) staat in de zin: geen er nodig.",
+   "en": "I have never been to Japan."
+  },
+  {
+   "q": "___ wordt hier niet gerookt.",
+   "a": "er",
+   "x": "Passief zonder onderwerp: begin met er.",
+   "en": "There is no smoking here."
+  },
+  {
+   "q": "Denk jij nog aan het examen? Ja, ik denk ___ elke dag aan.",
+   "a": "er",
+   "x": "Er + voorzetsel (eraan) vervangt 'het examen'. Er en aan worden gesplitst.",
+   "en": "Yes, I think about it every day."
+  },
+  {
+   "q": "Ik denk elke dag ___ aan het examen.",
+   "a": "niets",
+   "x": "'het examen' staat er al na aan: geen er.",
+   "en": "I think about the exam every day."
+  },
+  {
+   "q": "Zijn ___ nog vragen?",
+   "a": "er",
+   "x": "Onbepaald onderwerp (vragen, zonder lidwoord): er.",
+   "en": "Are there any more questions?"
+  },
+  {
+   "q": "Zijn ___ jouw vragen beantwoord?",
+   "a": "niets",
+   "x": "Bepaald onderwerp (jouw vragen): geen er.",
+   "en": "Have your questions been answered?"
+  },
+  {
+   "q": "Wil je nog appels? Nee, ik heb ___ genoeg.",
+   "a": "er",
+   "x": "Hoeveelheid zonder zelfstandig naamwoord (genoeg appels): er.",
+   "en": "No, I have enough (of them)."
+  },
+  {
+   "q": "Heb je de film gezien? Ja, ik heb ___ gisteren naar gekeken.",
+   "a": "er",
+   "x": "Ernaar (er + naar) vervangt 'de film', gesplitst rond 'gisteren'.",
+   "en": "Yes, I watched it yesterday."
+  },
+  {
+   "q": "___ zijn steeds meer mensen die thuiswerken.",
+   "a": "er",
+   "x": "Onbepaald onderwerp (meer mensen): begin met er.",
+   "en": "There are more and more people who work from home."
+  },
+  {
+   "q": "Hoeveel talen spreek je? Ik spreek ___ vier.",
+   "a": "er",
+   "x": "Getal zonder zelfstandig naamwoord: er.",
+   "en": "I speak four (of them)."
+  },
+  {
+   "q": "Kom je ook naar het feest? Ja, ik ben ___ om acht uur.",
+   "a": "er",
+   "x": "Er = daar (op het feest).",
+   "en": "Yes, I'll be there at eight."
+  },
+  {
+   "q": "Vandaag zijn ___ drie collega's ziek.",
+   "a": "er",
+   "x": "Onbepaald onderwerp (drie collega's) na het werkwoord: er.",
+   "en": "Today three colleagues are ill."
+  },
+  {
+   "q": "Vandaag zijn ___ de collega's ziek.",
+   "a": "niets",
+   "x": "Bepaald onderwerp (de collega's): geen er.",
+   "en": "Today the colleagues are ill."
+  },
+  {
+   "q": "Is ___ nog koffie?",
+   "a": "er",
+   "x": "Onbepaald onderwerp (koffie, zonder lidwoord): er.",
+   "en": "Is there any coffee left?"
+  }
+ ],
+ "er_functie": [
+  {
+   "q": "Ik woon <b>er</b> al vijf jaar.",
+   "a": "plaats",
+   "x": "Er = daar (in die stad)."
+  },
+  {
+   "q": "<b>Er</b> staat een man voor de deur.",
+   "a": "onderwerp",
+   "x": "Er introduceert een onbepaald onderwerp (een man)."
+  },
+  {
+   "q": "Ik heb <b>er</b> twee gekocht.",
+   "a": "hoeveelheid",
+   "x": "Er + getal: twee van die dingen."
+  },
+  {
+   "q": "Ik reken <b>er</b> niet op.",
+   "a": "er + voorzetsel",
+   "x": "Rekenen op iets: erop, gesplitst."
+  },
+  {
+   "q": "<b>Er</b> wordt hard gewerkt.",
+   "a": "passief",
+   "x": "Passief zonder onderwerp: er + worden + deelwoord."
+  },
+  {
+   "q": "Ken je Groningen? Ik ben <b>er</b> vorig jaar geweest.",
+   "a": "plaats",
+   "x": "Er = in Groningen."
+  },
+  {
+   "q": "<b>Er</b> zijn veel problemen met de trein.",
+   "a": "onderwerp",
+   "x": "Onbepaald onderwerp (veel problemen)."
+  },
+  {
+   "q": "Hoeveel koekjes wil je? Ik wil <b>er</b> drie.",
+   "a": "hoeveelheid",
+   "x": "Drie koekjes: er + getal."
+  },
+  {
+   "q": "Ik heb <b>er</b> geen zin in.",
+   "a": "er + voorzetsel",
+   "x": "Zin hebben in iets: erin, gesplitst."
+  },
+  {
+   "q": "<b>Er</b> werd tot laat gedanst.",
+   "a": "passief",
+   "x": "Passief zonder onderwerp (verleden tijd: werd)."
+  },
+  {
+   "q": "Ze praat <b>er</b> vaak over.",
+   "a": "er + voorzetsel",
+   "x": "Praten over iets: erover, gesplitst."
+  },
+  {
+   "q": "<b>Er</b> is iets mis.",
+   "a": "onderwerp",
+   "x": "Onbepaald onderwerp (iets)."
+  },
+  {
+   "q": "Op deze school wordt <b>er</b> veel gesport.",
+   "a": "passief",
+   "x": "Passief zonder onderwerp."
+  },
+  {
+   "q": "Ik heb <b>er</b> maar één.",
+   "a": "hoeveelheid",
+   "x": "Er + getal (één)."
+  },
+  {
+   "q": "Waar is Tom? Hij is <b>er</b> niet.",
+   "a": "plaats",
+   "x": "Er = hier/daar."
+  },
+  {
+   "q": "Ik ben <b>er</b> trots op.",
+   "a": "er + voorzetsel",
+   "x": "Trots zijn op iets: erop, gesplitst."
+  },
+  {
+   "q": "<b>Er</b> ligt sneeuw op het dak.",
+   "a": "onderwerp",
+   "x": "Onbepaald onderwerp (sneeuw)."
+  },
+  {
+   "q": "<b>Er</b> moet nog veel gedaan worden.",
+   "a": "passief",
+   "x": "Passief met modaal werkwoord: er moet ... gedaan worden."
+  },
+  {
+   "q": "Hoeveel boeken heb je gelezen? Ik heb <b>er</b> tien gelezen.",
+   "a": "hoeveelheid",
+   "x": "Tien boeken: er + getal."
+  },
+  {
+   "q": "Hij is <b>er</b> heel blij mee.",
+   "a": "er + voorzetsel",
+   "x": "Blij zijn met iets: ermee (met wordt mee)."
+  }
+ ],
+ "er_bouwen": [
+  {
+   "t": [
+    "Ik",
+    "denk",
+    "er",
+    "vaak",
+    "aan"
+   ],
+   "en": "I often think about it.",
+   "x": "Er staat vlak na het werkwoord; het voorzetsel gaat naar het eind."
+  },
+  {
+   "t": [
+    "Ik",
+    "heb",
+    "er",
+    "al",
+    "een uur",
+    "op",
+    "gewacht"
+   ],
+   "en": "I have been waiting for it for an hour.",
+   "x": "Er ... op gesplitst; voorzetsel vlak voor het deelwoord."
+  },
+  {
+   "t": [
+    "Ze",
+    "heeft",
+    "er",
+    "nooit",
+    "over",
+    "gepraat"
+   ],
+   "en": "She never talked about it.",
+   "x": "Er ... over gesplitst; voorzetsel voor het deelwoord."
+  },
+  {
+   "t": [
+    "Er",
+    "wordt",
+    "morgen",
+    "niet",
+    "gewerkt"
+   ],
+   "en": "There is no work tomorrow.",
+   "x": "Passief zonder onderwerp: Er + wordt + ... + deelwoord."
+  },
+  {
+   "t": [
+    "Ik",
+    "ben",
+    "er",
+    "nog nooit",
+    "geweest"
+   ],
+   "en": "I have never been there.",
+   "x": "Plaats-er staat vlak na het vervoegde werkwoord."
+  },
+  {
+   "t": [
+    "Hij",
+    "is",
+    "er",
+    "heel",
+    "blij",
+    "mee"
+   ],
+   "en": "He is very happy with it.",
+   "x": "Met wordt mee na er."
+  },
+  {
+   "t": [
+    "We",
+    "hebben",
+    "er",
+    "lang",
+    "over",
+    "nagedacht"
+   ],
+   "en": "We thought about it for a long time.",
+   "x": "Er ... over gesplitst."
+  },
+  {
+   "t": [
+    "Hoeveel",
+    "heb",
+    "je",
+    "er",
+    "gekocht"
+   ],
+   "en": "How many did you buy?",
+   "x": "Vraag: werkwoord op plek 2, er na het onderwerp."
+  },
+  {
+   "t": [
+    "Er",
+    "zijn",
+    "te",
+    "weinig",
+    "leraren"
+   ],
+   "en": "There are too few teachers.",
+   "x": "Er + zijn (meervoud, want 'leraren')."
+  },
+  {
+   "t": [
+    "Ik",
+    "heb",
+    "er",
+    "geen",
+    "zin",
+    "in"
+   ],
+   "en": "I don't feel like it.",
+   "x": "Zin hebben in: er ... in."
+  },
+  {
+   "t": [
+    "Weet",
+    "jij",
+    "er",
+    "iets",
+    "van"
+   ],
+   "en": "Do you know anything about it?",
+   "x": "Iets weten van: er ... van."
+  },
+  {
+   "t": [
+    "Ik",
+    "wil",
+    "er",
+    "niet",
+    "meer",
+    "over",
+    "praten"
+   ],
+   "en": "I don't want to talk about it any more.",
+   "x": "Voorzetsel vlak voor de infinitief."
+  }
+ ],
+ "modalen": [
+  {
+   "q": "Je ___ morgen niet te komen; de les gaat niet door.",
+   "o": [
+    "hoeft",
+    "moet",
+    "mag"
+   ],
+   "a": "hoeft",
+   "x": "Niet ... te = niet hoeven. 'Niet moeten' klinkt als 'niet willen'.",
+   "en": "You don't have to come tomorrow."
+  },
+  {
+   "q": "Je ___ hier niet roken. Het is verboden.",
+   "o": [
+    "mag",
+    "hoeft",
+    "moet"
+   ],
+   "a": "mag",
+   "x": "Must not / not allowed = niet mogen.",
+   "en": "You mustn't smoke here."
+  },
+  {
+   "q": "Ik ___ gisteren tot acht uur werken.",
+   "o": [
+    "moest",
+    "moet",
+    "hoefde"
+   ],
+   "a": "moest",
+   "x": "Gisteren: verleden tijd van moeten = moest.",
+   "en": "I had to work until eight yesterday."
+  },
+  {
+   "q": "Gelukkig ___ ik gisteren niet te werken.",
+   "o": [
+    "hoefde",
+    "moest",
+    "hoeft"
+   ],
+   "a": "hoefde",
+   "x": "Niet ... te in de verleden tijd: hoefde.",
+   "en": "Luckily I didn't have to work yesterday."
+  },
+  {
+   "q": "Je ___ alleen maar te bellen als je hulp nodig hebt.",
+   "o": [
+    "hoeft",
+    "moet",
+    "mag"
+   ],
+   "a": "hoeft",
+   "x": "Hoeven gaat samen met niet, geen, alleen (maar), maar, pas + te.",
+   "en": "You only have to call if you need help."
+  },
+  {
+   "q": "Moet ik mijn paspoort meenemen? Nee, dat ___ niet.",
+   "o": [
+    "hoeft",
+    "moet",
+    "mag"
+   ],
+   "a": "hoeft",
+   "x": "Kort antwoord: 'Dat hoeft niet' = that's not necessary.",
+   "en": "No, that's not necessary."
+  },
+  {
+   "q": "Je ___ echt eens naar die film gaan, hij is geweldig.",
+   "o": [
+    "moet",
+    "hoeft",
+    "mag"
+   ],
+   "a": "moet",
+   "x": "Sterk advies, positief: moeten (zonder te).",
+   "en": "You really must see that film."
+  },
+  {
+   "q": "We hadden eerder ___ vertrekken.",
+   "o": [
+    "moeten",
+    "gemoeten",
+    "te moeten"
+   ],
+   "a": "moeten",
+   "x": "Modaal + infinitief in het perfectum: infinitief i.p.v. deelwoord (nooit 'gemoeten' met een tweede werkwoord).",
+   "en": "We should have left earlier."
+  },
+  {
+   "q": "Ik heb gisteren lang ___ wachten.",
+   "o": [
+    "moeten",
+    "gemoeten",
+    "gemoest"
+   ],
+   "a": "moeten",
+   "x": "Heb ... moeten wachten: dubbele infinitief.",
+   "en": "I had to wait a long time yesterday."
+  },
+  {
+   "q": "Je ___ eigenlijk meer water moeten drinken.",
+   "o": [
+    "zou",
+    "zal",
+    "wil"
+   ],
+   "a": "zou",
+   "x": "Should = zou moeten.",
+   "en": "You should actually drink more water."
+  },
+  {
+   "q": "Hij ___ niet zo hard te werken; hij is rijk.",
+   "o": [
+    "hoeft",
+    "moet",
+    "mag"
+   ],
+   "a": "hoeft",
+   "x": "Niet ... te: hoeven.",
+   "en": "He doesn't have to work so hard."
+  },
+  {
+   "q": "___ ik even je pen lenen?",
+   "o": [
+    "Mag",
+    "Moet",
+    "Hoef"
+   ],
+   "a": "Mag",
+   "x": "Toestemming vragen: mogen.",
+   "en": "May I borrow your pen?"
+  },
+  {
+   "q": "Dat ___ je niet te doen, hoor. Ik doe het zelf wel.",
+   "o": [
+    "hoef",
+    "hoeft",
+    "moet"
+   ],
+   "a": "hoef",
+   "x": "Inversie met je/jij: geen -t. 'Dat hoef je niet te doen.'",
+   "en": "You don't have to do that."
+  },
+  {
+   "q": "Kinderen onder de twaalf ___ niet alleen zwemmen.",
+   "o": [
+    "mogen",
+    "hoeven",
+    "moesten"
+   ],
+   "a": "mogen",
+   "x": "Not allowed = niet mogen.",
+   "en": "Children under twelve may not swim alone."
+  },
+  {
+   "q": "Ik heb het niet ___ doen; mijn collega deed het.",
+   "o": [
+    "hoeven",
+    "gehoefd",
+    "gemoeten"
+   ],
+   "a": "hoeven",
+   "x": "Perfectum met tweede werkwoord: 'heb niet hoeven (te) doen', geen deelwoord.",
+   "en": "I didn't have to do it."
+  },
+  {
+   "q": "Je ___ geen paspoort mee te nemen; een ID-kaart is genoeg.",
+   "o": [
+    "hoeft",
+    "moet",
+    "mag"
+   ],
+   "a": "hoeft",
+   "x": "Geen ... te: hoeven.",
+   "en": "You don't need to bring a passport."
+  },
+  {
+   "q": "Toen ik klein was, ___ ik van mijn ouders nooit snoep eten.",
+   "o": [
+    "mocht",
+    "hoefde",
+    "moest"
+   ],
+   "a": "mocht",
+   "x": "Van iemand (niet) mogen = toestemming. Verleden tijd: mocht.",
+   "en": "My parents never let me eat sweets."
+  },
+  {
+   "q": "Het ___ niet perfect te zijn; als het maar af is.",
+   "o": [
+    "hoeft",
+    "moet",
+    "mag"
+   ],
+   "a": "hoeft",
+   "x": "Niet ... te: hoeven.",
+   "en": "It doesn't have to be perfect."
+  },
+  {
+   "q": "Volgens de dokter ___ ik deze pillen elke ochtend innemen, anders werken ze niet.",
+   "o": [
+    "moet",
+    "hoef",
+    "mag"
+   ],
+   "a": "moet",
+   "x": "Verplichting, positief: moeten (zonder te).",
+   "en": "According to the doctor I have to take these pills every morning."
+  },
+  {
+   "q": "Dat ___ je niet zeggen! Dat is onbeleefd.",
+   "o": [
+    "mag",
+    "hoef",
+    "moet"
+   ],
+   "a": "mag",
+   "x": "Verbod: niet mogen.",
+   "en": "You can't say that!"
+  },
+  {
+   "q": "Je ___ pas om tien uur te beginnen.",
+   "o": [
+    "hoeft",
+    "moet",
+    "mag"
+   ],
+   "a": "hoeft",
+   "x": "Pas ... te: hoeven (you don't have to start until ten).",
+   "en": "You don't have to start until ten."
+  },
+  {
+   "q": "Vorige week ___ we een verslag schrijven voor school.",
+   "o": [
+    "moesten",
+    "moest",
+    "hoefden"
+   ],
+   "a": "moesten",
+   "x": "Meervoud verleden tijd: moesten.",
+   "en": "Last week we had to write a report."
+  },
+  {
+   "q": "Hij ___ morgen eigenlijk niet komen, maar hij komt toch.",
+   "o": [
+    "hoeft",
+    "moet",
+    "mag"
+   ],
+   "a": "hoeft",
+   "x": "'Hoeft ... niet komen' (zonder te) is spreektaal; met te is formeel: 'hoeft niet te komen'. Moeten ontkend klinkt als 'niet willen'.",
+   "en": "He doesn't actually have to come tomorrow."
+  },
+  {
+   "q": "Ik ___ de trein halen, anders kom ik te laat.",
+   "o": [
+    "moet",
+    "hoef",
+    "mag"
+   ],
+   "a": "moet",
+   "x": "Positief, noodzakelijk: moeten.",
+   "en": "I have to catch the train."
+  }
+ ],
+ "woordvolgorde": [
+  {
+   "t": [
+    "Morgen",
+    "ga",
+    "ik",
+    "naar",
+    "Amsterdam"
+   ],
+   "en": "Tomorrow I'm going to Amsterdam.",
+   "x": "Inversie: begint de zin met een tijd, dan werkwoord op plek 2, onderwerp erna."
+  },
+  {
+   "t": [
+    "Daarom",
+    "heb",
+    "ik",
+    "geen",
+    "tijd"
+   ],
+   "en": "That's why I don't have time.",
+   "x": "Daarom = bijwoord: inversie."
+  },
+  {
+   "t": [
+    "Ik",
+    "blijf",
+    "thuis",
+    "omdat",
+    "ik",
+    "ziek",
+    "ben"
+   ],
+   "en": "I'm staying home because I'm ill.",
+   "x": "Omdat = bijzin: werkwoord naar het eind."
+  },
+  {
+   "t": [
+    "Ik",
+    "blijf",
+    "thuis",
+    "want",
+    "ik",
+    "ben",
+    "ziek"
+   ],
+   "en": "I'm staying home because I'm ill.",
+   "x": "Want = gewone volgorde (geen inversie, werkwoord niet naar het eind)."
+  },
+  {
+   "t": [
+    "Ik",
+    "ben",
+    "moe",
+    "omdat",
+    "ik",
+    "om vijf uur",
+    "opsta"
+   ],
+   "en": "I'm tired because I get up at five.",
+   "x": "Scheidbaar werkwoord in de bijzin: samen en vervoegd (opsta)."
+  },
+  {
+   "t": [
+    "Ik",
+    "sta",
+    "om vijf uur",
+    "op"
+   ],
+   "en": "I get up at five.",
+   "x": "Scheidbaar werkwoord in de hoofdzin: scheiden, 'op' naar het eind."
+  },
+  {
+   "t": [
+    "Als",
+    "het",
+    "regent",
+    "neem",
+    "ik",
+    "de bus"
+   ],
+   "en": "If it rains, I take the bus.",
+   "x": "Bijzin eerst: daarna komt meteen het werkwoord (neem ik)."
+  },
+  {
+   "t": [
+    "De man",
+    "die",
+    "daar",
+    "staat",
+    "is",
+    "mijn buurman"
+   ],
+   "en": "The man who is standing there is my neighbour.",
+   "x": "Betrekkelijke bijzin: werkwoord aan het eind (staat)."
+  },
+  {
+   "t": [
+    "Het boek",
+    "dat",
+    "ik",
+    "lees",
+    "is",
+    "erg spannend"
+   ],
+   "en": "The book I'm reading is very exciting.",
+   "x": "Dat-bijzin: werkwoord aan het eind."
+  },
+  {
+   "t": [
+    "Gisteren",
+    "heeft",
+    "zij",
+    "de hele dag",
+    "gewerkt"
+   ],
+   "en": "Yesterday she worked all day.",
+   "x": "Inversie, deelwoord aan het eind."
+  },
+  {
+   "t": [
+    "Ik",
+    "denk",
+    "dat",
+    "hij",
+    "morgen",
+    "komt"
+   ],
+   "en": "I think he's coming tomorrow.",
+   "x": "Dat-bijzin: werkwoord aan het eind."
+  },
+  {
+   "t": [
+    "Hoewel",
+    "het",
+    "koud",
+    "was",
+    "gingen",
+    "we",
+    "zwemmen"
+   ],
+   "en": "Although it was cold, we went swimming.",
+   "x": "Bijzin eerst, dan inversie in de hoofdzin."
+  },
+  {
+   "t": [
+    "Ik",
+    "heb",
+    "het boek",
+    "niet",
+    "gelezen"
+   ],
+   "en": "I haven't read the book.",
+   "x": "Niet na een bepaald object, voor het deelwoord."
+  },
+  {
+   "t": [
+    "Je",
+    "moet",
+    "vandaag",
+    "je huiswerk",
+    "afmaken"
+   ],
+   "alt": [
+    [
+     "Je",
+     "moet",
+     "je huiswerk",
+     "vandaag",
+     "afmaken"
+    ]
+   ],
+   "en": "You have to finish your homework today.",
+   "x": "Modaal + infinitief: infinitief aan het eind, scheidbaar werkwoord blijft heel."
+  },
+  {
+   "t": [
+    "Ik",
+    "weet",
+    "niet",
+    "waarom",
+    "hij",
+    "boos",
+    "is"
+   ],
+   "en": "I don't know why he's angry.",
+   "x": "Vraagwoord als bijzin: werkwoord aan het eind."
+  },
+  {
+   "t": [
+    "Toch",
+    "wil",
+    "ik",
+    "het",
+    "proberen"
+   ],
+   "en": "Still, I want to try.",
+   "x": "Toch: inversie."
+  },
+  {
+   "t": [
+    "Ik",
+    "hoop",
+    "dat",
+    "je",
+    "snel",
+    "beter",
+    "wordt"
+   ],
+   "en": "I hope you get better soon.",
+   "x": "Dat-bijzin: werkwoord aan het eind (wordt: stam + t)."
+  },
+  {
+   "t": [
+    "Ze",
+    "belde",
+    "me",
+    "op",
+    "toen",
+    "ze",
+    "thuiskwam"
+   ],
+   "en": "She called me when she got home.",
+   "x": "Hoofdzin: opbellen gescheiden. Bijzin: thuiskwam samen."
+  },
+  {
+   "t": [
+    "Omdat",
+    "de trein",
+    "vertraagd",
+    "was",
+    "kwam",
+    "ik",
+    "te laat"
+   ],
+   "en": "Because the train was delayed, I was late.",
+   "x": "Bijzin eerst, dan meteen het werkwoord (kwam ik)."
+  },
+  {
+   "t": [
+    "Ik",
+    "probeer",
+    "elke dag",
+    "Nederlands",
+    "te",
+    "spreken"
+   ],
+   "alt": [
+    [
+     "Ik",
+     "probeer",
+     "Nederlands",
+     "elke dag",
+     "te",
+     "spreken"
+    ]
+   ],
+   "en": "I try to speak Dutch every day.",
+   "x": "Proberen + te + infinitief aan het eind."
+  },
+  {
+   "t": [
+    "Het huis",
+    "wordt",
+    "door",
+    "mijn vader",
+    "geverfd"
+   ],
+   "en": "The house is being painted by my father.",
+   "x": "Passief: worden + ... + deelwoord; dader met door."
+  },
+  {
+   "t": [
+    "Ik",
+    "weet",
+    "dat",
+    "je",
+    "het",
+    "moeilijk",
+    "vindt"
+   ],
+   "en": "I know you find it difficult.",
+   "x": "Bijzin: werkwoord aan het eind (vindt: stam vind + t)."
+  },
+  {
+   "t": [
+    "Ze",
+    "vroeg",
+    "of",
+    "ik",
+    "mee",
+    "wilde",
+    "gaan"
+   ],
+   "en": "She asked if I wanted to come along.",
+   "x": "Of-bijzin: werkwoorden aan het eind."
+  },
+  {
+   "t": [
+    "Het",
+    "regent",
+    "toch",
+    "gaan",
+    "we",
+    "wandelen"
+   ],
+   "en": "It's raining, but we're going for a walk anyway.",
+   "x": "Toch aan het begin van de zin: inversie."
+  },
+  {
+   "t": [
+    "De maatregelen",
+    "die",
+    "de uitstoot",
+    "verminderen",
+    "zijn",
+    "duur"
+   ],
+   "en": "The measures that reduce emissions are expensive.",
+   "x": "Die-bijzin: werkwoord aan het eind."
+  },
+  {
+   "t": [
+    "Nadat",
+    "ik",
+    "had",
+    "gegeten",
+    "ging",
+    "ik",
+    "slapen"
+   ],
+   "alt": [
+    [
+     "Nadat",
+     "ik",
+     "gegeten",
+     "had",
+     "ging",
+     "ik",
+     "slapen"
+    ]
+   ],
+   "en": "After I had eaten, I went to sleep.",
+   "x": "Bijzin eerst: daarna werkwoord-onderwerp (ging ik)."
+  }
+ ],
+ "die_dat_wat": [
+  {
+   "q": "De vrouw ___ naast mij woont, is arts.",
+   "o": [
+    "die",
+    "dat",
+    "wat"
+   ],
+   "a": "die",
+   "x": "De vrouw = de-woord: die."
+  },
+  {
+   "q": "Het huis ___ we gekocht hebben, is oud.",
+   "o": [
+    "dat",
+    "die",
+    "wat"
+   ],
+   "a": "dat",
+   "x": "Het huis = het-woord, enkelvoud: dat."
+  },
+  {
+   "q": "Alles ___ hij zegt, is waar.",
+   "o": [
+    "wat",
+    "dat",
+    "die"
+   ],
+   "a": "wat",
+   "x": "Na alles, iets, niets, veel: wat."
+  },
+  {
+   "q": "De stoel ___ je zit, is kapot.",
+   "o": [
+    "waarop",
+    "die",
+    "waarin"
+   ],
+   "a": "waarop",
+   "x": "Zitten op + ding: waarop."
+  },
+  {
+   "q": "Dat is iets ___ ik niet begrijp.",
+   "o": [
+    "wat",
+    "dat",
+    "die"
+   ],
+   "a": "wat",
+   "x": "Na iets: wat."
+  },
+  {
+   "q": "De mensen ___ hier werken, zijn aardig.",
+   "o": [
+    "die",
+    "dat",
+    "wat"
+   ],
+   "a": "die",
+   "x": "Meervoud is altijd die."
+  },
+  {
+   "q": "Het meisje ___ je gisteren zag, is mijn zus.",
+   "o": [
+    "dat",
+    "die",
+    "wat"
+   ],
+   "a": "dat",
+   "x": "Het meisje = het-woord: dat (ook al is het een persoon)."
+  },
+  {
+   "q": "Het bedrijf ___ ik werk, is groot.",
+   "o": [
+    "waar",
+    "dat",
+    "wat"
+   ],
+   "a": "waar",
+   "x": "Plaats (werken bij/in): waar."
+  },
+  {
+   "q": "Het enige ___ ik wil, is slapen.",
+   "o": [
+    "wat",
+    "dat",
+    "die"
+   ],
+   "a": "wat",
+   "x": "Na het enige, het eerste, het mooiste: wat."
+  },
+  {
+   "q": "De collega ___ ik samenwerk, is ziek.",
+   "o": [
+    "met wie",
+    "met die",
+    "waarmee"
+   ],
+   "a": "met wie",
+   "x": "Voorzetsel + persoon: voorzetsel + wie."
+  },
+  {
+   "q": "De pen ___ ik schrijf, is leeg.",
+   "o": [
+    "waarmee",
+    "met wie",
+    "met die"
+   ],
+   "a": "waarmee",
+   "x": "Voorzetsel + ding: waar + voorzetsel (met wordt mee)."
+  },
+  {
+   "q": "De boeken ___ op tafel liggen, zijn van mij.",
+   "o": [
+    "die",
+    "dat",
+    "wat"
+   ],
+   "a": "die",
+   "x": "Meervoud: die."
+  },
+  {
+   "q": "Hij heeft de baan gekregen, ___ ik heel blij om ben.",
+   "o": [
+    "waar",
+    "wat",
+    "dat"
+   ],
+   "a": "waar",
+   "x": "Blij zijn om iets: waar ... om (gesplitst)."
+  },
+  {
+   "q": "Het nieuws ___ ik gisteren hoorde, was schokkend.",
+   "o": [
+    "dat",
+    "die",
+    "wat"
+   ],
+   "a": "dat",
+   "x": "Het nieuws = het-woord: dat."
+  },
+  {
+   "q": "Dat is het mooiste ___ ik ooit heb gezien.",
+   "o": [
+    "wat",
+    "dat",
+    "die"
+   ],
+   "a": "wat",
+   "x": "Na een overtreffende trap: wat."
+  },
+  {
+   "q": "De stad ___ ik geboren ben, ligt in het zuiden.",
+   "o": [
+    "waar",
+    "die",
+    "dat"
+   ],
+   "a": "waar",
+   "x": "Plaats: waar."
+  },
+  {
+   "q": "Hij komt niet, ___ ik jammer vind.",
+   "o": [
+    "wat",
+    "dat",
+    "die"
+   ],
+   "a": "wat",
+   "x": "Verwijst naar de hele zin: wat."
+  },
+  {
+   "q": "Dit is de film ___ ik je over vertelde.",
+   "o": [
+    "waar",
+    "die",
+    "wat"
+   ],
+   "a": "waar",
+   "x": "Vertellen over + ding: waar ... over."
+  },
+  {
+   "q": "Het probleem ___ we het over hadden, is opgelost.",
+   "o": [
+    "waar",
+    "dat",
+    "wat"
+   ],
+   "a": "waar",
+   "x": "Het hebben over: waar ... over."
+  },
+  {
+   "q": "De docent ___ ik het examen heb besproken, was streng.",
+   "o": [
+    "met wie",
+    "waarmee",
+    "die"
+   ],
+   "a": "met wie",
+   "x": "Persoon: met wie."
+  }
+ ],
+ "passief": [
+  {
+   "q": "De brief ___ morgen verstuurd.",
+   "o": [
+    "wordt",
+    "worden",
+    "is"
+   ],
+   "a": "wordt",
+   "x": "Enkelvoud, toekomst/nu: wordt + deelwoord."
+  },
+  {
+   "q": "De brieven ___ gisteren verstuurd.",
+   "o": [
+    "werden",
+    "wordt",
+    "worden"
+   ],
+   "a": "werden",
+   "x": "Meervoud, verleden: werden."
+  },
+  {
+   "q": "Het huis is gebouwd ___ een bekende architect.",
+   "o": [
+    "door",
+    "voor",
+    "van"
+   ],
+   "a": "door",
+   "x": "De dader in het passief: door (niet voor)."
+  },
+  {
+   "q": "De ramen ___ elke week gewassen.",
+   "o": [
+    "worden",
+    "wordt",
+    "is"
+   ],
+   "a": "worden",
+   "x": "Meervoud: worden."
+  },
+  {
+   "q": "Het rapport ___ al geschreven; je kunt het lezen.",
+   "o": [
+    "is",
+    "wordt",
+    "heeft"
+   ],
+   "a": "is",
+   "x": "Klaar (resultaat): zijn + deelwoord."
+  },
+  {
+   "q": "De weg wordt ___.",
+   "o": [
+    "gerepareerd",
+    "repareren",
+    "repareerde"
+   ],
+   "a": "gerepareerd",
+   "x": "Passief = worden + voltooid deelwoord (nooit de infinitief)."
+  },
+  {
+   "q": "Het probleem wordt door de regering ___.",
+   "o": [
+    "onderzocht",
+    "onderzoeken",
+    "onderzochten"
+   ],
+   "a": "onderzocht",
+   "x": "Deelwoord van onderzoeken: onderzocht (geen ge- bij onder-)."
+  },
+  {
+   "q": "De uitstoot moet ___ worden.",
+   "o": [
+    "verminderd",
+    "verminderen",
+    "verminderde"
+   ],
+   "a": "verminderd",
+   "x": "Deelwoord: verminderd (stam verminder + d)."
+  },
+  {
+   "q": "Er ___ veel geklaagd over het eten.",
+   "o": [
+    "wordt",
+    "worden",
+    "is"
+   ],
+   "a": "wordt",
+   "x": "Passief zonder onderwerp: er wordt (enkelvoud)."
+  },
+  {
+   "q": "Deze maatregelen ___ vorig jaar ingevoerd.",
+   "o": [
+    "zijn",
+    "is",
+    "wordt"
+   ],
+   "a": "zijn",
+   "x": "Meervoud, voltooid: zijn ingevoerd."
+  },
+  {
+   "q": "De patiënt is ___ de dokter onderzocht.",
+   "o": [
+    "door",
+    "voor",
+    "bij"
+   ],
+   "a": "door",
+   "x": "Dader: door."
+  },
+  {
+   "q": "De school ___ volgend jaar gesloten.",
+   "o": [
+    "wordt",
+    "worden",
+    "werd"
+   ],
+   "a": "wordt",
+   "x": "Enkelvoud, toekomst: wordt."
+  },
+  {
+   "q": "Het eten ___ al klaargemaakt; we kunnen meteen eten.",
+   "o": [
+    "is",
+    "heeft",
+    "wordt"
+   ],
+   "a": "is",
+   "x": "Klaar: zijn + deelwoord."
+  },
+  {
+   "q": "De nieuwe brug werd in 2020 ___.",
+   "o": [
+    "gebouwd",
+    "gebouwden",
+    "bouwde"
+   ],
+   "a": "gebouwd",
+   "x": "Deelwoord heeft geen meervoud: gebouwd."
+  },
+  {
+   "q": "De wedstrijd is ___ ons team gewonnen.",
+   "o": [
+    "door",
+    "van",
+    "voor"
+   ],
+   "a": "door",
+   "x": "Dader: door."
+  },
+  {
+   "q": "De resultaten ___ volgende week bekendgemaakt.",
+   "o": [
+    "worden",
+    "wordt",
+    "zijn"
+   ],
+   "a": "worden",
+   "x": "Meervoud, toekomst: worden."
+  }
+ ],
+ "niet_geen": [
+  {
+   "q": "Ik heb ___ tijd.",
+   "a": "geen",
+   "x": "Zelfstandig naamwoord zonder lidwoord: geen."
+  },
+  {
+   "q": "Ik ben ___ moe.",
+   "a": "niet",
+   "x": "Bijvoeglijk naamwoord: niet."
+  },
+  {
+   "q": "Hij heeft ___ auto.",
+   "a": "geen",
+   "x": "Een auto wordt geen auto."
+  },
+  {
+   "q": "Ik ken die man ___.",
+   "a": "niet",
+   "x": "Bepaald (die man): niet."
+  },
+  {
+   "q": "Dat is ___ goed idee.",
+   "a": "geen",
+   "x": "Een goed idee wordt geen goed idee."
+  },
+  {
+   "q": "Ze drinkt ___ koffie.",
+   "a": "geen",
+   "x": "Koffie zonder lidwoord: geen."
+  },
+  {
+   "q": "Ik drink de koffie ___.",
+   "a": "niet",
+   "x": "Bepaald (de koffie): niet."
+  },
+  {
+   "q": "Wij hebben ___ kinderen.",
+   "a": "geen",
+   "x": "Meervoud zonder lidwoord: geen."
+  },
+  {
+   "q": "Hij is ___ dokter.",
+   "a": "geen",
+   "x": "Beroep: geen."
+  },
+  {
+   "q": "Ik kom morgen ___.",
+   "a": "niet",
+   "x": "Werkwoord ontkennen: niet."
+  },
+  {
+   "q": "Er is ___ melk meer.",
+   "a": "geen",
+   "x": "Melk zonder lidwoord: geen."
+  },
+  {
+   "q": "Ik heb het boek ___ gelezen.",
+   "a": "niet",
+   "x": "Bepaald (het boek): niet, voor het deelwoord."
+  },
+  {
+   "q": "Dat is ___ mijn fiets.",
+   "a": "niet",
+   "x": "Bezittelijk (mijn fiets): niet."
+  },
+  {
+   "q": "Ik spreek ___ Spaans.",
+   "a": "geen",
+   "x": "Taal als zelfstandig naamwoord: geen."
+  },
+  {
+   "q": "Ze heeft ___ zin om te gaan.",
+   "a": "geen",
+   "x": "Zin (zonder lidwoord): geen."
+  },
+  {
+   "q": "Ik woon ___ in Amsterdam.",
+   "a": "niet",
+   "x": "Voor een voorzetselgroep: niet."
+  },
+  {
+   "q": "Het is ___ ver.",
+   "a": "niet",
+   "x": "Bijwoord/bijvoeglijk: niet."
+  },
+  {
+   "q": "Ik heb ___ honger.",
+   "a": "geen",
+   "x": "Honger hebben: geen honger."
+  },
+  {
+   "q": "Ik vind het ___ leuk.",
+   "a": "niet",
+   "x": "Bijvoeglijk: niet."
+  },
+  {
+   "q": "Dit is ___ probleem.",
+   "a": "geen",
+   "x": "Een probleem wordt geen probleem."
+  }
+ ],
+ "adjectief_e": [
+  {
+   "q": "een ___ huis",
+   "o": [
+    "mooi",
+    "mooie"
+   ],
+   "a": "mooi",
+   "x": "Een + het-woord, enkelvoud: geen -e."
+  },
+  {
+   "q": "het ___ huis",
+   "o": [
+    "mooie",
+    "mooi"
+   ],
+   "a": "mooie",
+   "x": "Het + zelfstandig naamwoord: -e."
+  },
+  {
+   "q": "de ___ fiets",
+   "o": [
+    "oude",
+    "oud"
+   ],
+   "a": "oude",
+   "x": "De-woord: -e."
+  },
+  {
+   "q": "een ___ fiets",
+   "o": [
+    "oude",
+    "oud"
+   ],
+   "a": "oude",
+   "x": "Een + de-woord: wel -e."
+  },
+  {
+   "q": "Het huis is ___.",
+   "o": [
+    "mooi",
+    "mooie"
+   ],
+   "a": "mooi",
+   "x": "Na zijn (predicatief): geen -e."
+  },
+  {
+   "q": "___ water",
+   "o": [
+    "koud",
+    "koude"
+   ],
+   "a": "koud",
+   "x": "Het-woord zonder lidwoord: geen -e."
+  },
+  {
+   "q": "___ koffie",
+   "o": [
+    "warme",
+    "warm"
+   ],
+   "a": "warme",
+   "x": "De-woord zonder lidwoord: -e."
+  },
+  {
+   "q": "mijn ___ boek",
+   "o": [
+    "nieuwe",
+    "nieuw"
+   ],
+   "a": "nieuwe",
+   "x": "Mijn/dit/het + het-woord: -e."
+  },
+  {
+   "q": "een ___ man",
+   "o": [
+    "grote",
+    "groot",
+    "groote"
+   ],
+   "a": "grote",
+   "x": "De-woord: -e. Open lettergreep: groot wordt grote (één o)."
+  },
+  {
+   "q": "dit ___ kind",
+   "o": [
+    "kleine",
+    "klein"
+   ],
+   "a": "kleine",
+   "x": "Dit + het-woord: -e."
+  },
+  {
+   "q": "een ___ kind",
+   "o": [
+    "klein",
+    "kleine"
+   ],
+   "a": "klein",
+   "x": "Een + het-woord: geen -e."
+  },
+  {
+   "q": "Ik ben ___.",
+   "o": [
+    "zwaar",
+    "zware"
+   ],
+   "a": "zwaar",
+   "x": "Na zijn: geen -e."
+  },
+  {
+   "q": "___ mensen",
+   "o": [
+    "aardige",
+    "aardig"
+   ],
+   "a": "aardige",
+   "x": "Meervoud: -e."
+  },
+  {
+   "q": "een ___ meisje",
+   "o": [
+    "lief",
+    "lieve"
+   ],
+   "a": "lief",
+   "x": "Een + het-woord: geen -e."
+  },
+  {
+   "q": "het ___ weer",
+   "o": [
+    "slechte",
+    "slecht"
+   ],
+   "a": "slechte",
+   "x": "Het + zelfstandig naamwoord: -e."
+  },
+  {
+   "q": "geen ___ idee",
+   "o": [
+    "slecht",
+    "slechte"
+   ],
+   "a": "slecht",
+   "x": "Geen + het-woord, enkelvoud: geen -e."
+  },
+  {
+   "q": "een ___ restaurant",
+   "o": [
+    "duur",
+    "dure",
+    "duure"
+   ],
+   "a": "duur",
+   "x": "Een + het-woord: geen -e."
+  },
+  {
+   "q": "een ___ auto",
+   "o": [
+    "dure",
+    "duur",
+    "duure"
+   ],
+   "a": "dure",
+   "x": "De-woord: -e. Duur wordt dure (één u)."
+  },
+  {
+   "q": "zijn ___ jas",
+   "o": [
+    "groene",
+    "groen"
+   ],
+   "a": "groene",
+   "x": "Zijn + zelfstandig naamwoord: -e."
+  },
+  {
+   "q": "een ___ boek",
+   "o": [
+    "interessant",
+    "interessante"
+   ],
+   "a": "interessant",
+   "x": "Een + het-woord: geen -e."
+  }
+ ],
+ "toen_als": [
+  {
+   "q": "___ ik klein was, woonde ik in Den Haag.",
+   "o": [
+    "Toen",
+    "Als",
+    "Wanneer"
+   ],
+   "a": "Toen",
+   "x": "Eén periode in het verleden: toen."
+  },
+  {
+   "q": "___ het morgen regent, blijf ik thuis.",
+   "o": [
+    "Als",
+    "Toen",
+    "Of"
+   ],
+   "a": "Als",
+   "x": "Voorwaarde/toekomst: als."
+  },
+  {
+   "q": "___ ik naar huis fietste, zag ik een ongeluk.",
+   "o": [
+    "Toen",
+    "Als",
+    "Wanneer"
+   ],
+   "a": "Toen",
+   "x": "Eén keer in het verleden: toen."
+  },
+  {
+   "q": "Elke keer ___ ik hem zie, lacht hij.",
+   "o": [
+    "als",
+    "toen",
+    "of"
+   ],
+   "a": "als",
+   "x": "Herhaling: als (of wanneer)."
+  },
+  {
+   "q": "Weet jij ___ de trein vertrekt?",
+   "o": [
+    "wanneer",
+    "als",
+    "toen"
+   ],
+   "a": "wanneer",
+   "x": "Vraag naar tijd: wanneer."
+  },
+  {
+   "q": "Vroeger, ___ ik in Utrecht woonde, fietste ik veel.",
+   "o": [
+    "toen",
+    "als",
+    "of"
+   ],
+   "a": "toen",
+   "x": "Eén periode in het verleden: toen."
+  },
+  {
+   "q": "___ je hulp nodig hebt, moet je bellen.",
+   "o": [
+    "Als",
+    "Toen",
+    "Of"
+   ],
+   "a": "Als",
+   "x": "Voorwaarde: als."
+  },
+  {
+   "q": "Ik was blij ___ ik het nieuws hoorde.",
+   "o": [
+    "toen",
+    "als",
+    "wanneer"
+   ],
+   "a": "toen",
+   "x": "Eén moment in het verleden: toen."
+  },
+  {
+   "q": "___ ik vroeger ziek was, bracht mijn moeder me soep.",
+   "o": [
+    "Als",
+    "Toen",
+    "Of"
+   ],
+   "a": "Als",
+   "x": "Herhaling in het verleden (elke keer dat): als of wanneer."
+  },
+  {
+   "q": "Hij vraagt ___ je meegaat.",
+   "o": [
+    "of",
+    "als",
+    "dat"
+   ],
+   "a": "of",
+   "x": "Indirecte ja/nee-vraag: of (niet als)."
+  },
+  {
+   "q": "Ik weet niet ___ ik tijd heb.",
+   "o": [
+    "of",
+    "als",
+    "wanneer"
+   ],
+   "a": "of",
+   "x": "Whether = of. 'If' in de betekenis van 'whether' is nooit als."
+  },
+  {
+   "q": "___ ik het examen haal, geef ik een feest.",
+   "o": [
+    "Als",
+    "Toen",
+    "Of"
+   ],
+   "a": "Als",
+   "x": "Voorwaarde: als."
+  },
+  {
+   "q": "___ we in Parijs aankwamen, regende het.",
+   "o": [
+    "Toen",
+    "Als",
+    "Wanneer"
+   ],
+   "a": "Toen",
+   "x": "Eén keer in het verleden: toen."
+  },
+  {
+   "q": "Bel me ___ je thuis bent.",
+   "o": [
+    "als",
+    "toen",
+    "of"
+   ],
+   "a": "als",
+   "x": "Toekomst: als (zodra)."
+  }
+ ],
+ "zijn_haar_zich": [
+  {
+   "q": "Jan belt ___ moeder.",
+   "o": [
+    "zijn",
+    "haar",
+    "hun"
+   ],
+   "a": "zijn",
+   "x": "Jan = hij: zijn."
+  },
+  {
+   "q": "Maria fietst met ___ broer naar school.",
+   "o": [
+    "haar",
+    "zijn",
+    "hun"
+   ],
+   "a": "haar",
+   "x": "Maria = zij: haar."
+  },
+  {
+   "q": "De kinderen spelen met ___ hond.",
+   "o": [
+    "hun",
+    "haar",
+    "zijn"
+   ],
+   "a": "hun",
+   "x": "De kinderen = zij (mv): hun."
+  },
+  {
+   "q": "Ik verveel ___.",
+   "o": [
+    "me",
+    "zich",
+    "mij zelf"
+   ],
+   "a": "me",
+   "x": "Ik + wederkerend: me."
+  },
+  {
+   "q": "Hij schaamt ___.",
+   "o": [
+    "zich",
+    "hem",
+    "zijn"
+   ],
+   "a": "zich",
+   "x": "Hij/zij/het/ze: zich."
+  },
+  {
+   "q": "Wij moeten ___ haasten.",
+   "o": [
+    "ons",
+    "zich",
+    "onszelf"
+   ],
+   "a": "ons",
+   "x": "Wij: ons."
+  },
+  {
+   "q": "Jullie vergissen ___.",
+   "o": [
+    "je",
+    "zich",
+    "jullie"
+   ],
+   "a": "je",
+   "x": "Jullie: je."
+  },
+  {
+   "q": "Ze concentreren ___ op het examen.",
+   "o": [
+    "zich",
+    "hun",
+    "ze"
+   ],
+   "a": "zich",
+   "x": "Ze (mv): zich."
+  },
+  {
+   "q": "Lisa en Tom wonen in ___ eigen huis.",
+   "o": [
+    "hun",
+    "haar",
+    "zijn"
+   ],
+   "a": "hun",
+   "x": "Twee personen: hun."
+  },
+  {
+   "q": "Herinner jij ___ die dag nog?",
+   "o": [
+    "je",
+    "zich",
+    "jou"
+   ],
+   "a": "je",
+   "x": "Jij: je."
+  },
+  {
+   "q": "Mijn ouders hebben ___ auto verkocht.",
+   "o": [
+    "hun",
+    "haar",
+    "zijn"
+   ],
+   "a": "hun",
+   "x": "Mijn ouders = zij (mv): hun."
+  },
+  {
+   "q": "Hij heeft ___ been gebroken.",
+   "o": [
+    "zijn",
+    "hun",
+    "haar"
+   ],
+   "a": "zijn",
+   "x": "Hij: zijn."
+  },
+  {
+   "q": "U moet ___ eerst melden bij de balie.",
+   "o": [
+    "zich",
+    "uw",
+    "hem"
+   ],
+   "a": "zich",
+   "x": "U + wederkerend: zich (ook 'u' kan)."
+  },
+  {
+   "q": "De buren hebben ___ huis geverfd.",
+   "o": [
+    "hun",
+    "haar",
+    "zijn"
+   ],
+   "a": "hun",
+   "x": "De buren (mv): hun."
+  },
+  {
+   "q": "Ik voel ___ niet lekker.",
+   "o": [
+    "me",
+    "mij",
+    "zich"
+   ],
+   "a": "me",
+   "x": "Ik + wederkerend (onbeklemtoond): me."
+  },
+  {
+   "q": "De regering heeft ___ plannen gepresenteerd.",
+   "o": [
+    "haar",
+    "hun",
+    "zijn"
+   ],
+   "a": "haar",
+   "x": "De regering = de-woord (zij), formeel: haar."
+  },
+  {
+   "q": "Het bedrijf heeft ___ winst verdubbeld.",
+   "o": [
+    "zijn",
+    "haar",
+    "hun"
+   ],
+   "a": "zijn",
+   "x": "Het bedrijf = het-woord: zijn."
+  }
+ ],
+ "het_extra": [
+  "huis",
+  "boek",
+  "kind",
+  "meisje",
+  "water",
+  "weer",
+  "werk",
+  "geld",
+  "eten",
+  "land",
+  "jaar",
+  "uur",
+  "woord",
+  "bed",
+  "raam",
+  "dak",
+  "bureau",
+  "station",
+  "park",
+  "plan",
+  "probleem",
+  "idee",
+  "examen",
+  "verhaal",
+  "gesprek",
+  "bedrijf",
+  "onderzoek",
+  "doel",
+  "resultaat",
+  "gevolg",
+  "besluit",
+  "beleid",
+  "gezin",
+  "gevoel",
+  "risico",
+  "voordeel",
+  "nadeel",
+  "nieuws",
+  "artikel",
+  "verkeer",
+  "ziekenhuis",
+  "museum",
+  "centrum",
+  "systeem",
+  "programma",
+  "product",
+  "belang",
+  "antwoord",
+  "milieu",
+  "onderwijs"
+ ],
+ "de_extra": [
+  "tafel",
+  "stoel",
+  "auto",
+  "fiets",
+  "man",
+  "vrouw",
+  "stad",
+  "straat",
+  "winkel",
+  "school",
+  "baan",
+  "vraag",
+  "oplossing",
+  "gezondheid",
+  "maatschappij",
+  "regering",
+  "vakantie",
+  "keuken",
+  "deur",
+  "krant",
+  "mening",
+  "ervaring",
+  "ontwikkeling",
+  "toekomst",
+  "gemeente",
+  "buurt",
+  "kans",
+  "reden",
+  "taal",
+  "les",
+  "tijd",
+  "week",
+  "dag",
+  "maand",
+  "wereld",
+  "natuur",
+  "computer",
+  "koffie",
+  "melk",
+  "kamer",
+  "trein",
+  "bus",
+  "betekenis",
+  "uitstoot",
+  "maatregel",
+  "omgeving",
+  "samenleving",
+  "gemeenschap",
+  "verandering",
+  "cultuur"
+ ],
+ "presens": {
+  "_about": "ik-stam per werkwoord; jij/u/hij = stam + t (behalve stam op t). Inversie met jij/je: geen t.",
+  "regular": {
+   "werken": "werk",
+   "worden": "word",
+   "vinden": "vind",
+   "antwoorden": "antwoord",
+   "houden": "houd",
+   "rijden": "rijd",
+   "beantwoorden": "beantwoord",
+   "zitten": "zit",
+   "praten": "praat",
+   "lopen": "loop",
+   "maken": "maak",
+   "wonen": "woon",
+   "leven": "leef",
+   "verhuizen": "verhuis",
+   "geven": "geef",
+   "lezen": "lees",
+   "schrijven": "schrijf",
+   "eten": "eet",
+   "spreken": "spreek",
+   "zetten": "zet",
+   "wachten": "wacht",
+   "betalen": "betaal",
+   "verbieden": "verbied",
+   "bieden": "bied",
+   "branden": "brand",
+   "landen": "land",
+   "beloven": "beloof",
+   "verliezen": "verlies",
+   "studeren": "studeer",
+   "verbeteren": "verbeter",
+   "veranderen": "verander",
+   "voelen": "voel",
+   "horen": "hoor",
+   "zwemmen": "zwem",
+   "bakken": "bak",
+   "ontmoeten": "ontmoet",
+   "vergeten": "vergeet",
+   "besteden": "besteed",
+   "verwachten": "verwacht",
+   "beslissen": "beslis",
+   "gebruiken": "gebruik",
+   "vertellen": "vertel",
+   "begrijpen": "begrijp",
+   "kiezen": "kies",
+   "blijven": "blijf",
+   "liggen": "lig",
+   "zeggen": "zeg",
+   "weten": "weet",
+   "laten": "laat",
+   "zenden": "zend",
+   "melden": "meld",
+   "raden": "raad",
+   "wedden": "wed",
+   "verbinden": "verbind",
+   "onthouden": "onthoud",
+   "verwerven": "verwerf",
+   "ontvangen": "ontvang",
+   "bewijzen": "bewijs",
+   "bereiden": "bereid"
+  },
+  "irregular": {
+   "zijn": {
+    "ik": "ben",
+    "jij": "bent",
+    "jij_inv": "ben",
+    "u": "bent",
+    "hij": "is",
+    "wij": "zijn"
+   },
+   "hebben": {
+    "ik": "heb",
+    "jij": "hebt",
+    "jij_inv": "heb",
+    "u": [
+     "hebt",
+     "heeft"
+    ],
+    "hij": "heeft",
+    "wij": "hebben"
+   },
+   "kunnen": {
+    "ik": "kan",
+    "jij": [
+     "kunt",
+     "kan"
+    ],
+    "jij_inv": [
+     "kun",
+     "kan"
+    ],
+    "u": [
+     "kunt",
+     "kan"
+    ],
+    "hij": "kan",
+    "wij": "kunnen"
+   },
+   "willen": {
+    "ik": "wil",
+    "jij": [
+     "wilt",
+     "wil"
+    ],
+    "jij_inv": "wil",
+    "u": [
+     "wilt",
+     "wil"
+    ],
+    "hij": "wil",
+    "wij": "willen"
+   },
+   "zullen": {
+    "ik": "zal",
+    "jij": [
+     "zult",
+     "zal"
+    ],
+    "jij_inv": [
+     "zul",
+     "zal"
+    ],
+    "u": [
+     "zult",
+     "zal"
+    ],
+    "hij": "zal",
+    "wij": "zullen"
+   },
+   "mogen": {
+    "ik": "mag",
+    "jij": "mag",
+    "jij_inv": "mag",
+    "u": "mag",
+    "hij": "mag",
+    "wij": "mogen"
+   },
+   "gaan": {
+    "ik": "ga",
+    "jij": "gaat",
+    "jij_inv": "ga",
+    "u": "gaat",
+    "hij": "gaat",
+    "wij": "gaan"
+   },
+   "staan": {
+    "ik": "sta",
+    "jij": "staat",
+    "jij_inv": "sta",
+    "u": "staat",
+    "hij": "staat",
+    "wij": "staan"
+   },
+   "slaan": {
+    "ik": "sla",
+    "jij": "slaat",
+    "jij_inv": "sla",
+    "u": "slaat",
+    "hij": "slaat",
+    "wij": "slaan"
+   },
+   "doen": {
+    "ik": "doe",
+    "jij": "doet",
+    "jij_inv": "doe",
+    "u": "doet",
+    "hij": "doet",
+    "wij": "doen"
+   },
+   "zien": {
+    "ik": "zie",
+    "jij": "ziet",
+    "jij_inv": "zie",
+    "u": "ziet",
+    "hij": "ziet",
+    "wij": "zien"
+   },
+   "komen": {
+    "ik": "kom",
+    "jij": "komt",
+    "jij_inv": "kom",
+    "u": "komt",
+    "hij": "komt",
+    "wij": "komen"
+   },
+   "moeten": {
+    "ik": "moet",
+    "jij": "moet",
+    "jij_inv": "moet",
+    "u": "moet",
+    "hij": "moet",
+    "wij": "moeten"
+   },
+   "hoeven": {
+    "ik": "hoef",
+    "jij": "hoeft",
+    "jij_inv": "hoef",
+    "u": "hoeft",
+    "hij": "hoeft",
+    "wij": "hoeven"
+   }
+  }
+ },
+ "het_er": [
+  {
+   "t": [
+    "Ze",
+    "zijn",
+    "het",
+    "eens",
+    "geworden",
+    "over",
+    "de voorwaarden"
+   ],
+   "alt": [
+    [
+     "Ze",
+     "zijn",
+     "het",
+     "over",
+     "de voorwaarden",
+     "eens",
+     "geworden"
+    ]
+   ],
+   "en": "They agreed on the conditions.",
+   "x": "Het eens worden over iets. Het staat vlak na het werkwoord; 'over de voorwaarden' mag ook achteraan."
+  },
+  {
+   "t": [
+    "Ze",
+    "zijn",
+    "het",
+    "er",
+    "eindelijk",
+    "over",
+    "eens",
+    "geworden"
+   ],
+   "alt": [
+    [
+     "Ze",
+     "zijn",
+     "het",
+     "er",
+     "eindelijk",
+     "eens",
+     "over",
+     "geworden"
+    ]
+   ],
+   "en": "They finally agreed on it.",
+   "x": "Volgorde in het midden: werkwoord (+ onderwerp) &rarr; <b>het</b> &rarr; <b>er</b> &rarr; tijd/niet/andere woorden &rarr; <b>voorzetsel</b> &rarr; laatste werkwoord."
+  },
+  {
+   "t": [
+    "Ik",
+    "ben",
+    "het",
+    "er",
+    "niet",
+    "mee",
+    "eens"
+   ],
+   "en": "I don't agree with it.",
+   "x": "Volgorde in het midden: werkwoord (+ onderwerp) &rarr; <b>het</b> &rarr; <b>er</b> &rarr; tijd/niet/andere woorden &rarr; <b>voorzetsel</b> &rarr; laatste werkwoord. Niet staat tussen er en het voorzetsel."
+  },
+  {
+   "t": [
+    "We",
+    "hebben",
+    "het",
+    "er",
+    "gisteren",
+    "over",
+    "gehad"
+   ],
+   "en": "We talked about it yesterday.",
+   "x": "Het hebben over = praten over. Volgorde in het midden: werkwoord (+ onderwerp) &rarr; <b>het</b> &rarr; <b>er</b> &rarr; tijd/niet/andere woorden &rarr; <b>voorzetsel</b> &rarr; laatste werkwoord."
+  },
+  {
+   "t": [
+    "Ik",
+    "heb",
+    "het",
+    "er",
+    "met",
+    "mijn baas",
+    "over",
+    "gehad"
+   ],
+   "en": "I discussed it with my boss.",
+   "x": "'met mijn baas' komt tussen er en over. Volgorde in het midden: werkwoord (+ onderwerp) &rarr; <b>het</b> &rarr; <b>er</b> &rarr; tijd/niet/andere woorden &rarr; <b>voorzetsel</b> &rarr; laatste werkwoord."
+  },
+  {
+   "t": [
+    "Hij",
+    "heeft",
+    "het",
+    "er",
+    "moeilijk",
+    "mee"
+   ],
+   "en": "He's having a hard time with it.",
+   "x": "Het moeilijk hebben met. Volgorde in het midden: werkwoord (+ onderwerp) &rarr; <b>het</b> &rarr; <b>er</b> &rarr; tijd/niet/andere woorden &rarr; <b>voorzetsel</b> &rarr; laatste werkwoord."
+  },
+  {
+   "t": [
+    "Ze",
+    "heeft",
+    "het",
+    "er",
+    "erg",
+    "druk",
+    "mee"
+   ],
+   "en": "She's very busy with it.",
+   "x": "Het druk hebben met. Volgorde in het midden: werkwoord (+ onderwerp) &rarr; <b>het</b> &rarr; <b>er</b> &rarr; tijd/niet/andere woorden &rarr; <b>voorzetsel</b> &rarr; laatste werkwoord."
+  },
+  {
+   "t": [
+    "Waar",
+    "hebben",
+    "jullie",
+    "het",
+    "over"
+   ],
+   "en": "What are you talking about?",
+   "x": "Waar ... over gesplitst: waar vooraan, over achteraan, het na het onderwerp."
+  },
+  {
+   "t": [
+    "Ik",
+    "ben",
+    "het",
+    "helemaal",
+    "met",
+    "je",
+    "eens"
+   ],
+   "en": "I completely agree with you.",
+   "x": "Het eens zijn met iemand: het vlak na het werkwoord."
+  },
+  {
+   "t": [
+    "Ben",
+    "je",
+    "het",
+    "ermee",
+    "eens"
+   ],
+   "en": "Do you agree with it?",
+   "x": "Het komt voor er. Staan er en het voorzetsel naast elkaar, dan schrijf je ze aan elkaar: ermee."
+  },
+  {
+   "t": [
+    "Ik",
+    "heb",
+    "er",
+    "geen",
+    "bezwaar",
+    "tegen"
+   ],
+   "en": "I have no objection to it.",
+   "x": "Er vlak na het werkwoord, tegen achteraan."
+  },
+  {
+   "t": [
+    "Ik",
+    "kan",
+    "er",
+    "niet",
+    "meer",
+    "tegen"
+   ],
+   "en": "I can't stand it any more.",
+   "x": "Er kunnen tegen. Er na het werkwoord, tegen achteraan."
+  },
+  {
+   "t": [
+    "Heb",
+    "je",
+    "het",
+    "er",
+    "al",
+    "met",
+    "hem",
+    "over",
+    "gehad"
+   ],
+   "en": "Have you already discussed it with him?",
+   "x": "Volgorde in het midden: werkwoord (+ onderwerp) &rarr; <b>het</b> &rarr; <b>er</b> &rarr; tijd/niet/andere woorden &rarr; <b>voorzetsel</b> &rarr; laatste werkwoord."
+  },
+  {
+   "t": [
+    "Ze",
+    "houden",
+    "er",
+    "rekening",
+    "mee"
+   ],
+   "en": "They take it into account.",
+   "x": "Rekening houden met iets: er ... mee."
+  },
+  {
+   "t": [
+    "Daar",
+    "ben",
+    "ik",
+    "het",
+    "niet",
+    "mee",
+    "eens"
+   ],
+   "en": "I don't agree with that.",
+   "x": "Daar vooraan (inversie: ben ik), dan het, niet, mee."
+  },
+  {
+   "t": [
+    "We",
+    "zijn",
+    "het",
+    "er",
+    "allemaal",
+    "over",
+    "eens"
+   ],
+   "en": "We all agree on it.",
+   "x": "Volgorde in het midden: werkwoord (+ onderwerp) &rarr; <b>het</b> &rarr; <b>er</b> &rarr; tijd/niet/andere woorden &rarr; <b>voorzetsel</b> &rarr; laatste werkwoord."
+  },
+  {
+   "t": [
+    "U",
+    "heeft",
+    "het",
+    "er",
+    "vaak",
+    "over"
+   ],
+   "en": "You often talk about it. (NPO Radio 1, 'Concentreren kun je leren')",
+   "x": "Het hebben over: het, dan er, dan vaak, over achteraan."
+  }
+ ]
+}

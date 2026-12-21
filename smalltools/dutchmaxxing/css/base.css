@@ -111,7 +111,8 @@ body::before, body::after { display: none; }
   z-index: 1;
 }
 
-.tab-btn {
+/* .tab-link: a tab-styled link to another page (not handled by the tab router) */
+.tab-btn, .tab-link {
   font-family: 'Space Grotesk', sans-serif;
   font-size: clamp(10px, 1.4vw, 13px);
   font-weight: 600;
@@ -128,7 +129,8 @@ body::before, body::after { display: none; }
   text-transform: uppercase;
 }
 
-.tab-btn:hover { color: #000; background: var(--mondrian-yellow); }
+.tab-btn:hover, .tab-link:hover { color: #000; background: var(--mondrian-yellow); }
+.tab-link { display: inline-flex; align-items: center; text-decoration: none; color: var(--mondrian-blue); }
 
 .tab-btn.active {
   color: #fff;
@@ -372,7 +374,7 @@ body::before, body::after { display: none; }
   .game-title { letter-spacing: 4px; margin-bottom: 4px; }
 
   .tab-bar { justify-content: flex-start; -webkit-overflow-scrolling: touch; }
-  .tab-btn { padding: 10px 12px; font-size: 11px; flex-shrink: 0; }
+  .tab-btn, .tab-link { padding: 10px 12px; font-size: 11px; flex-shrink: 0; }
 
   .tab-content { padding: 16px 10px; }
 

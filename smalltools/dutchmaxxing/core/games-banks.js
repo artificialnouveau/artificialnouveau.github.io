@@ -1,0 +1,327 @@
+// Dutchmaxxing Speelhal: item banks. Turns the site's data (verbs.json,
+// preposition-verbs.json, vocabulary.json, grammar-games.json) into game items.
+//
+// Item shapes (all engines share them):
+//   choice: { kind:'choice', key, q (html with ___), o:[options], a, x, en }
+//   typed:  { kind:'typed',  key, q (html), a:[accepted answers], show, x }
+//   order:  { kind:'order',  key, t:[tokens, first one given], alt:[[...]], en, x }
+//
+// GAMES lists every game: id, engine (runner | mole | boss | build), group,
+// title, sub (English), and build(data) -> items.
+(function (global) {
+  'use strict';
+
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+  const uniq = arr => [...new Set(arr)];
+
+  // ---------- data loading ----------
+  let _data = null;
+  function loadAll() {
+    if (_data) return _data;
+    _data = Promise.all([
+      loadData(['VERBS', 'PREPOSITION_VERBS']),
+      getVocab(),
+      fetchJSON('data/grammar-games.json'),
+    ]).then(([[verbs, preps], vocab, gram]) => ({ verbs, preps, vocab, gram }));
+    _data.catch(() => { _data = null; });
+    return _data;
+  }
+
+  // ---------- helpers ----------
+  const PREPS = ['op', 'aan', 'van', 'met', 'voor', 'over', 'in', 'naar', 'om', 'bij', 'tegen', 'uit', 'tot', 'onder'];
+  const CONFUSE = {
+    aan: ['op', 'naar', 'over'], op: ['aan', 'naar', 'voor'], naar: ['voor', 'op', 'aan'], voor: ['naar', 'om', 'op'],
+    over: ['van', 'om', 'aan'], van: ['over', 'uit', 'aan'], met: ['aan', 'bij', 'van'], in: ['aan', 'op', 'over'],
+    om: ['over', 'voor', 'naar'], bij: ['aan', 'met', 'in'], tegen: ['op', 'aan', 'voor'], uit: ['van', 'in', 'over'],
+    tot: ['naar', 'aan', 'voor'], onder: ['aan', 'van', 'door'],
+  };
+  function prepOptions(a) {
+    const pool = uniq([...(CONFUSE[a] || []), ...shuffle(PREPS)]).filter(p => p !== a);
+    // two classic confusions + one random, so the set is not always the same
+    const conf = shuffle(CONFUSE[a] || []).slice(0, 2);
+    const rest = pool.filter(p => !conf.includes(p));
+    return shuffle([a, ...conf, rest[0]]);
+  }
+  // Blank out one standalone occurrence of word w in sentence s. Returns null
+  // when w is missing or occurs more than once (ambiguous).
+  function blankWord(s, w) {
+    const re = new RegExp('(^|[\\s(])(' + w + ')(?=[\\s.,!?;:)]|$)', 'gi');
+    const m = s.match(re);
+    if (!m || m.length !== 1) return null;
+    return s.replace(re, (all, pre) => pre + '___');
+  }
+  function prepItem(phrase, prep, example, en, exampleEn, key) {
+    let q = example ? blankWord(example, prep) : null;
+    let hint = '';
+    if (q) {
+      hint = '<span class="q-hint">' + esc(phrase.replace(new RegExp('\\s' + prep + '$'), ' ...')) + ' = ' + esc(en) + '</span>';
+    } else {
+      q = blankWord(phrase, prep) || (phrase + ' ___');
+      hint = '<span class="q-hint">' + esc(en) + '</span>';
+    }
+    return {
+      kind: 'choice', key: 'vz:' + key, q: esc(q).replace('___', '___') + hint, o: prepOptions(prep), a: prep,
+      x: '<b>' + esc(phrase) + '</b> = ' + esc(en) + (example ? '<br>' + esc(example) : ''), en: exampleEn || '',
+    };
+  }
+
+  // de/het rule hint
+  function deHetHint(n, art) {
+    if (/(t?je|pje|kje)$/.test(n)) return 'Verkleinwoord (-je): altijd het.';
+    if (/isme$/.test(n)) return '-isme: altijd het.';
+    if (/(ment|um)$/.test(n) && art === 'het') return '-ment / -um: meestal het.';
+    if (/^ge.+(te|sel)?$/.test(n) && art === 'het' && /^ge/.test(n)) return 'Ge- woorden (gesprek, gevoel, gezin) zijn vaak het.';
+    if (/heid$/.test(n)) return '-heid: altijd de.';
+    if (/(ing|tie|sie|teit|ij|nis)$/.test(n) && art === 'de') return 'Woorden op -ing, -tie, -teit, -ij: de.';
+    return art === 'het' ? 'Het-woord: leer het lidwoord mee (zo\'n 1 op 3 woorden is het).' : 'De-woord (de meeste woorden zijn de).';
+  }
+
+  // present tense
+  const SUBJ = [
+    { s: 'ik', k: 'ik' }, { s: 'jij', k: 'jij' }, { s: 'u', k: 'u' }, { s: 'hij', k: 'hij' }, { s: 'zij (she)', k: 'hij', plain: 'zij' },
+    { s: 'het kind', k: 'hij' }, { s: 'wij', k: 'wij' }, { s: 'jullie', k: 'wij' }, { s: 'de kinderen', k: 'wij' },
+  ];
+  function presentForms(inf, gram) {
+    const irr = gram.presens.irregular[inf];
+    if (irr) return irr;
+    const stem = gram.presens.regular[inf];
+    const t = stem.endsWith('t') ? stem : stem + 't';
+    return { ik: stem, jij: t, jij_inv: stem, u: t, hij: t, wij: inf };
+  }
+  const arr = v => Array.isArray(v) ? v : [v];
+  function dtExplain(inf, key, form, gram) {
+    const stem = gram.presens.regular[inf];
+    if (!stem) return inf + ' is onregelmatig: leer deze vormen uit je hoofd.';
+    if (key === 'jij_inv' && stem.endsWith('t')) return 'Jij/je na het werkwoord: alleen de stam. De t hoort hier bij de stam (' + esc(stem) + ' jij).';
+    if (key === 'jij_inv') return 'Jij/je <b>na</b> het werkwoord: alleen de stam, geen t (' + esc(stem) + ' jij).';
+    if (key === 'ik') return 'Ik = de stam (' + esc(stem) + ').';
+    if (key === 'wij') return 'Meervoud = de infinitief (' + esc(inf) + ').';
+    if (stem.endsWith('t')) return 'Stam eindigt al op t (' + esc(stem) + '): geen extra t.';
+    if (stem.endsWith('d')) return 'Stam ' + esc(stem) + ' + t = <b>' + esc(stem) + 't</b>. Hoor je het niet, schrijf je het wel.';
+    return 'Jij/u/hij = stam + t (' + esc(form) + ').';
+  }
+  function presensItems(gram) {
+    const verbs = [...Object.keys(gram.presens.regular), ...Object.keys(gram.presens.irregular)];
+    const out = [];
+    verbs.forEach(inf => {
+      const f = presentForms(inf, gram);
+      // one normal + one inverted per verb, random subjects
+      const sub = pick(SUBJ);
+      const ans = arr(f[sub.k]);
+      out.push({
+        kind: 'typed', key: 'pr:' + inf + ':' + sub.k, q: '<b>' + esc(sub.s) + '</b> ___ <span class="q-hint">(' + esc(inf) + ')</span>',
+        a: ans, show: ans[0], x: dtExplain(inf, sub.k, ans[0], gram),
+      });
+      const inv = pick([{ s: 'jij', k: 'jij_inv' }, { s: 'jij', k: 'jij_inv' }, { s: 'hij', k: 'hij' }, { s: 'u', k: 'u' }, { s: 'jullie', k: 'wij' }]);
+      const ians = arr(f[inv.k]);
+      out.push({
+        kind: 'typed', key: 'pri:' + inf + ':' + inv.k, q: 'Morgen ___ <b>' + esc(inv.s) + '</b> ... <span class="q-hint">(' + esc(inf) + ', inversie)</span>',
+        a: ians, show: ians[0], x: dtExplain(inf, inv.k, ians[0], gram),
+      });
+    });
+    return out;
+  }
+  function dtItems(gram, verbs) {
+    const out = [];
+    // present: verbs whose stem ends in d or t
+    Object.entries(gram.presens.regular).forEach(([inf, stem]) => {
+      if (!/[dt]$/.test(stem)) return;
+      const cases = [{ s: 'hij', k: 'hij' }, { s: 'jij', k: 'jij' }, { s: 'jij', k: 'jij_inv', inv: true }, { s: 'ik', k: 'ik' }];
+      const c = pick(cases);
+      const f = presentForms(inf, gram)[c.k];
+      const base = stem.replace(/[dt]$/, '');
+      const opts = uniq([f, stem, stem + 't', base + 't', base + 'dt']).filter(o => o !== stem + 'tt');
+      const three = shuffle([f, ...shuffle(opts.filter(o => o !== f)).slice(0, 2)]);
+      out.push({
+        kind: 'choice', key: 'dt:' + inf + ':' + c.k,
+        q: (c.inv ? 'Morgen ___ <b>jij</b> ...' : '<b>' + c.s + '</b> ___') + ' <span class="q-hint">(' + esc(inf) + ')</span>',
+        o: three, a: f, x: dtExplain(inf, c.k, f, gram),
+      });
+    });
+    // past participles and past tense of regular verbs: 't kofschip
+    verbs.filter(v => v.pattern === 'regular' && /[dt]$/.test(v.pp) && !/\s/.test(v.imp_s)).forEach(v => {
+      const wrong = v.pp.slice(0, -1) + (v.pp.endsWith('d') ? 't' : 'd');
+      out.push({
+        kind: 'choice', key: 'dtpp:' + v.inf, q: 'hij heeft ___ <span class="q-hint">(' + esc(v.inf) + ')</span>',
+        o: shuffle([v.pp, wrong]), a: v.pp,
+        x: "'t Kofschip: eindigt de stam op t, k, f, s, ch of p, dan -t; anders -d. " + esc(v.inf) + ' = ' + esc(v.pp) + '.',
+      });
+      if (/(de|te)$/.test(v.imp_s)) {
+        const w2 = v.imp_s.slice(0, -2) + (v.imp_s.endsWith('de') ? 'te' : 'de');
+        out.push({
+          kind: 'choice', key: 'dtimp:' + v.inf, q: 'gisteren ___ hij <span class="q-hint">(' + esc(v.inf) + ')</span>',
+          o: shuffle([v.imp_s, w2]), a: v.imp_s,
+          x: "'t Kofschip: stam op t, k, f, s, ch, p = -te; anders -de. " + esc(v.inf) + ' = ' + esc(v.imp_s) + '.',
+        });
+      }
+    });
+    return out;
+  }
+
+  const PAST_SUBJ = [{ s: 'ik', p: 's' }, { s: 'jij', p: 's' }, { s: 'hij', p: 's' }, { s: 'zij (she)', p: 's' }, { s: 'wij', p: 'p' }, { s: 'jullie', p: 'p' }, { s: 'ze (they)', p: 'p' }];
+  function verbLine(v) { return esc(v.inf) + ' &middot; ' + esc(v.imp_s) + ' &middot; ' + esc(v.imp_p) + ' &middot; ' + esc(v.aux) + ' ' + esc(v.pp); }
+  function imperfectItems(verbs, strongOnly) {
+    return verbs.filter(v => v.imp_s && v.imp_s !== '-' && (!strongOnly || v.pattern !== 'regular')).map(v => {
+      const sub = pick(PAST_SUBJ);
+      const a = sub.p === 's' ? v.imp_s : v.imp_p;
+      return {
+        kind: 'typed', key: 'imp:' + v.inf + ':' + sub.p, q: 'gisteren &middot; <b>' + esc(sub.s) + '</b> ___ <span class="q-hint">(' + esc(v.inf) + ')</span>',
+        a: [a], show: a, x: verbLine(v) + (/\s/.test(a) ? '<br>Scheidbaar: het deel achteraan staat aan het eind van de zin.' : ''),
+      };
+    });
+  }
+  const AUX = { ik: ['heb', 'ben'], jij: ['hebt', 'bent'], hij: ['heeft', 'is'], wij: ['hebben', 'zijn'] };
+  function auxFor(v, k) {
+    const out = [];
+    if (/heeft/.test(v.aux)) out.push(AUX[k][0]);
+    if (/is/.test(v.aux)) out.push(AUX[k][1]);
+    return out;
+  }
+  function perfectItems(verbs) {
+    return verbs.filter(v => v.pp && v.pp !== '-' && /heeft|is/.test(v.aux)).map(v => {
+      const k = pick(['ik', 'jij', 'hij', 'wij']);
+      const ans = auxFor(v, k).map(a => a + ' ' + v.pp);
+      return {
+        kind: 'typed', key: 'perf:' + v.inf + ':' + k, q: '<b>' + k + '</b> ___ <span class="q-hint">(' + esc(v.inf) + ', perfectum)</span>',
+        a: ans, show: ans.join(' / '), x: verbLine(v) + (ans.length > 1 ? '<br>Allebei goed: met een richting of doel meestal zijn.' : ''),
+      };
+    });
+  }
+  function hebbenZijnItems(verbs) {
+    const strict = verbs.filter(v => (v.aux === 'heeft' || v.aux === 'is') && v.pp && v.pp !== '-');
+    const zijn = shuffle(strict.filter(v => v.aux === 'is'));
+    const heb = shuffle(strict.filter(v => v.aux === 'heeft')).slice(0, zijn.length);
+    return [...zijn, ...heb].map(v => {
+      const k = pick(['ik', 'jij', 'hij', 'wij']);
+      const [h, z] = AUX[k];
+      const a = v.aux === 'is' ? z : h;
+      return {
+        kind: 'choice', key: 'hz:' + v.inf, q: '<b>' + k + '</b> ___ ' + esc(v.pp) + ' <span class="q-hint">(' + esc(v.inf) + ')</span>',
+        o: [h, z], a,
+        x: v.aux === 'is'
+          ? 'Zijn: verandering van plaats of toestand (gaan, komen, worden, blijven, sterven...). ' + verbLine(v)
+          : 'Hebben: de meeste werkwoorden. ' + verbLine(v),
+      };
+    });
+  }
+
+  function chooseItems(list, prefix, fixedOpts) {
+    return list.map((it, i) => ({
+      kind: 'choice', key: prefix + ':' + (it.q || i), q: it.q, o: shuffle(fixedOpts || it.o), a: it.a, x: it.x || '', en: it.en || '',
+    }));
+  }
+  function orderItems(list, prefix) {
+    return list.map(it => ({ kind: 'order', key: prefix + ':' + it.t.join(' '), t: it.t, alt: it.alt || [], en: it.en || '', x: it.x || '' }));
+  }
+
+  function nounItems(vocab, gram) {
+    const seen = new Map();
+    vocab.forEach(v => {
+      const m = /^(de|het) ([a-zëïéè]+)$/.exec(v.nl);
+      if (m && !seen.has(m[2])) seen.set(m[2], { art: m[1], en: v.en });
+    });
+    gram.het_extra.forEach(n => { if (!seen.has(n)) seen.set(n, { art: 'het' }); });
+    gram.de_extra.forEach(n => { if (!seen.has(n)) seen.set(n, { art: 'de' }); });
+    return [...seen].map(([n, { art, en }]) => ({
+      kind: 'choice', key: 'dh:' + n, q: '___ ' + esc(n) + (en ? ' <span class="q-hint">' + esc(en.split(' / ')[0]) + '</span>' : ''),
+      o: ['de', 'het'], a: art, x: '<b>' + art + ' ' + esc(n) + '</b>. ' + deHetHint(n, art),
+    }));
+  }
+
+  // EN -> NL typed vocab
+  function vocabItems(vocab, filter) {
+    const seen = new Set();
+    return vocab.filter(filter).filter(v => !seen.has(v.nl) && seen.add(v.nl)).filter(v => v.nl.split(' ').length <= 4 && !/[()]/.test(v.nl)).map(v => {
+      const nl = v.nl.split(' / ').map(s => s.trim());
+      const accept = uniq(nl.flatMap(s => [s, s.replace(/^(de|het|een) /, '').replace(/^zich /, '')]));
+      const first = nl[0].replace(/^(de|het) /, '');
+      return {
+        kind: 'typed', key: 'voc:' + v.nl, q: esc(v.en) + ' <span class="q-hint">begint met ' + esc(first[0]) + ', ' + first.length + ' letters' + (v.nl.startsWith('de ') || v.nl.startsWith('het ') ? ', lidwoord mag' : '') + '</span>',
+        a: accept, show: v.nl, x: (v.note ? esc(v.note) : '') + (v.example ? '<br><i>' + esc(v.example) + '</i>' : ''),
+      };
+    });
+  }
+
+  const WEAK_PREPS = ['denken aan', 'deelnemen aan', 'twijfelen aan', 'zich ergeren aan', 'gewend zijn aan', 'bijdragen aan', 'lijden aan', 'wennen aan',
+    'zoeken naar', 'zorgen voor', 'klagen over', 'lachen om', 'bestaan uit', 'reageren op', 'hopen op', 'lijden onder', 'zich aanpassen aan', 'recht hebben op'];
+
+  // Nine games; each has topics. "Mix" (the default) interleaves all topics
+  // evenly; a topic link plays only that topic.
+  const prepsAll = d => d.preps.map(p => prepItem(p.phrase, p.prep, p.example, p.en, p.example_en, p.id));
+  const GAMES = [
+    // Werkwoorden
+    { id: 'werkwoordbaas', group: 'Werkwoorden', engine: 'boss', title: 'Werkwoordbaas', sub: 'Type the verb form: present tense and dt, past tense of strong verbs, perfectum',
+      bosses: ['De dt-Draak', 'Graaf Imperfectum', 'Het Perfectum-Spook'],
+      topics: [
+        { id: 'presens', label: 'Presens + dt', build: d => presensItems(d.gram) },
+        { id: 'imperfectum', label: 'Imperfectum', build: d => imperfectItems(d.verbs, true) },
+        { id: 'perfectum', label: 'Perfectum', build: d => perfectItems(d.verbs) },
+      ] },
+    { id: 'werkwoordrenner', group: 'Werkwoorden', engine: 'runner', title: 'Werkwoordrenner', sub: "Quick choices: d, t or dt ('t kofschip), hebben or zijn",
+      topics: [
+        { id: 'dt', label: 'd / t / dt', build: d => dtItems(d.gram, d.verbs) },
+        { id: 'hebben-zijn', label: 'Hebben / zijn', build: d => hebbenZijnItems(d.verbs) },
+      ] },
+    { id: 'modalen', group: 'Werkwoorden', engine: 'mole', title: 'Moet, hoeft of mag?', sub: 'moeten, hoeven (te), mogen, moest, hoefde, zou moeten',
+      topics: [{ id: 'modalen', label: 'Modale werkwoorden', build: d => chooseItems(d.gram.modalen, 'mod') }] },
+
+    // Zinnen
+    { id: 'er', group: 'Zinnen', engine: 'mole', title: 'Er-mollen', sub: 'Does the sentence need er, and which kind of er is it?',
+      topics: [
+        { id: 'er-of-niet', label: 'Er of niets', build: d => chooseItems(d.gram.er_of_niet, 'ern', ['er', 'niets']) },
+        { id: 'welke-er', label: 'Welke er?', build: d => chooseItems(d.gram.er_functie, 'erf', ['plaats', 'onderwerp', 'hoeveelheid', 'er + voorzetsel', 'passief']) },
+      ] },
+    { id: 'zinnenbouwer', group: 'Zinnen', engine: 'build', title: 'Zinnenbouwer', sub: 'Put the blocks in order: word order, split er, where het / er / the preposition go',
+      topics: [
+        { id: 'woordvolgorde', label: 'Woordvolgorde', build: d => orderItems(d.gram.woordvolgorde, 'wv') },
+        { id: 'het-er', label: 'Het, er, voorzetsel', build: d => orderItems(d.gram.het_er, 'het') },
+        { id: 'er-splitsen', label: 'Er splitsen', build: d => orderItems(d.gram.er_bouwen, 'erb') },
+      ] },
+    { id: 'grammatica', group: 'Zinnen', engine: 'mole', title: 'Grammatica-mollen', sub: 'Relative pronouns, passive, toen/als/of, possessives and zich',
+      topics: [
+        { id: 'die-dat', label: 'Die / dat / wat / waar', build: d => chooseItems(d.gram.die_dat_wat, 'ddw') },
+        { id: 'passief', label: 'Passief', build: d => chooseItems(d.gram.passief, 'pas') },
+        { id: 'toen-als', label: 'Toen / als / of', build: d => chooseItems(d.gram.toen_als, 'ta') },
+        { id: 'zijn-haar', label: 'Zijn / haar / hun / zich', build: d => chooseItems(d.gram.zijn_haar_zich, 'zh') },
+      ] },
+
+    // Woorden
+    { id: 'snelrenner', group: 'Woorden', engine: 'runner', title: 'Snelrenner', sub: 'Two-way choices at speed: de or het, niet or geen, mooi or mooie',
+      topics: [
+        { id: 'de-het', label: 'De / het', build: d => nounItems(d.vocab, d.gram) },
+        { id: 'niet-geen', label: 'Niet / geen', build: d => chooseItems(d.gram.niet_geen, 'ng', ['niet', 'geen']) },
+        { id: 'adjectief', label: 'Mooi / mooie', build: d => chooseItems(d.gram.adjectief_e, 'adj') },
+      ] },
+    { id: 'voorzetsels', group: 'Woorden', engine: 'mole', title: 'Voorzetsel-mollen', sub: 'Fixed prepositions',
+      topics: [
+        { id: 'valkuilen', label: 'Mijn valkuilen', build: d => prepsAll(d).filter((it, i) => WEAK_PREPS.includes(d.preps[i].phrase)) },
+        { id: 'h4', label: 'Op Niveau H4', build: d => d.vocab.filter(v => v.tags.includes('op-niveau-h4-prep')).map(v => {
+          const last = v.nl.split(' ').pop();
+          return PREPS.includes(last) ? prepItem(v.nl, last, v.example, v.en, '', 'h4:' + v.nl) : null;
+        }).filter(Boolean) },
+        { id: 'alle', label: 'Alle', build: prepsAll },
+      ] },
+    { id: 'woordenbaas', group: 'Woorden', engine: 'boss', title: 'Woordenbaas', sub: 'English to Dutch, typed', bosses: ['De Woordenvreter', 'Lexicon Lex', 'Meneer Van Dale'],
+      topics: [
+        { id: 'h4', label: 'Op Niveau H4', build: d => vocabItems(d.vocab, v => v.tags.includes('op-niveau-h4')) },
+        { id: 'b2', label: 'B2', build: d => vocabItems(d.vocab, v => v.level === 'B2') },
+      ] },
+  ];
+
+  // Items for a game: one topic, or (topicId null) all topics interleaved so a
+  // big pool (450 dt items) cannot crowd out a small one (14 toen/als items).
+  // Items shared by two topics (valkuilen is part of alle) appear once.
+  function itemsFor(game, d, topicId) {
+    if (topicId) { const t = game.topics.find(t => t.id === topicId); return t ? t.build(d) : []; }
+    const lists = game.topics.map(t => shuffle(t.build(d)));
+    const out = [], seen = new Set();
+    for (let i = 0; lists.some(l => i < l.length); i++) {
+      shuffle(lists).forEach(l => { const it = l[i]; if (it && !seen.has(it.key)) { seen.add(it.key); out.push(it); } });
+    }
+    return out;
+  }
+  function allItems(game, d) { return game.topics.flatMap(t => t.build(d)); }
+
+  global.SpeelhalBanks = { GAMES, loadAll, esc, itemsFor, allItems };
+})(window);
