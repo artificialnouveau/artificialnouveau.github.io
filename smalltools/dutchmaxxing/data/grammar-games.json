@@ -234,7 +234,8 @@
     "aan"
    ],
    "en": "I often think about it.",
-   "x": "Er staat vlak na het werkwoord; het voorzetsel gaat naar het eind."
+   "x": "Er staat vlak na het werkwoord; het voorzetsel gaat naar het eind.",
+   "rule": "Er splitsen: er vooraan, voorzetsel achteraan"
   },
   {
    "t": [
@@ -247,7 +248,8 @@
     "gewacht"
    ],
    "en": "I have been waiting for it for an hour.",
-   "x": "Er ... op gesplitst; voorzetsel vlak voor het deelwoord."
+   "x": "Er ... op gesplitst; voorzetsel vlak voor het deelwoord.",
+   "rule": "Er splitsen: er vooraan, voorzetsel achteraan"
   },
   {
    "t": [
@@ -259,7 +261,8 @@
     "gepraat"
    ],
    "en": "She never talked about it.",
-   "x": "Er ... over gesplitst; voorzetsel voor het deelwoord."
+   "x": "Er ... over gesplitst; voorzetsel voor het deelwoord.",
+   "rule": "Er splitsen: er vooraan, voorzetsel achteraan"
   },
   {
    "t": [
@@ -270,7 +273,8 @@
     "gewerkt"
    ],
    "en": "There is no work tomorrow.",
-   "x": "Passief zonder onderwerp: Er + wordt + ... + deelwoord."
+   "x": "Passief zonder onderwerp: Er + wordt + ... + deelwoord.",
+   "rule": "Er splitsen: er vooraan, voorzetsel achteraan"
   },
   {
    "t": [
@@ -281,7 +285,8 @@
     "geweest"
    ],
    "en": "I have never been there.",
-   "x": "Plaats-er staat vlak na het vervoegde werkwoord."
+   "x": "Plaats-er staat vlak na het vervoegde werkwoord.",
+   "rule": "Er splitsen: er vooraan, voorzetsel achteraan"
   },
   {
    "t": [
@@ -293,7 +298,8 @@
     "mee"
    ],
    "en": "He is very happy with it.",
-   "x": "Met wordt mee na er."
+   "x": "Met wordt mee na er.",
+   "rule": "Er splitsen: er vooraan, voorzetsel achteraan"
   },
   {
    "t": [
@@ -305,7 +311,8 @@
     "nagedacht"
    ],
    "en": "We thought about it for a long time.",
-   "x": "Er ... over gesplitst."
+   "x": "Er ... over gesplitst.",
+   "rule": "Er splitsen: er vooraan, voorzetsel achteraan"
   },
   {
    "t": [
@@ -316,7 +323,8 @@
     "gekocht"
    ],
    "en": "How many did you buy?",
-   "x": "Vraag: werkwoord op plek 2, er na het onderwerp."
+   "x": "Vraag: werkwoord op plek 2, er na het onderwerp.",
+   "rule": "Er splitsen: er vooraan, voorzetsel achteraan"
   },
   {
    "t": [
@@ -327,7 +335,8 @@
     "leraren"
    ],
    "en": "There are too few teachers.",
-   "x": "Er + zijn (meervoud, want 'leraren')."
+   "x": "Er + zijn (meervoud, want 'leraren').",
+   "rule": "Er splitsen: er vooraan, voorzetsel achteraan"
   },
   {
    "t": [
@@ -339,7 +348,8 @@
     "in"
    ],
    "en": "I don't feel like it.",
-   "x": "Zin hebben in: er ... in."
+   "x": "Zin hebben in: er ... in.",
+   "rule": "Er splitsen: er vooraan, voorzetsel achteraan"
   },
   {
    "t": [
@@ -350,7 +360,8 @@
     "van"
    ],
    "en": "Do you know anything about it?",
-   "x": "Iets weten van: er ... van."
+   "x": "Iets weten van: er ... van.",
+   "rule": "Er splitsen: er vooraan, voorzetsel achteraan"
   },
   {
    "t": [
@@ -363,7 +374,8 @@
     "praten"
    ],
    "en": "I don't want to talk about it any more.",
-   "x": "Voorzetsel vlak voor de infinitief."
+   "x": "Voorzetsel vlak voor de infinitief.",
+   "rule": "Er splitsen: er vooraan, voorzetsel achteraan"
   }
  ],
  "modalen": [
@@ -642,7 +654,8 @@
     "Amsterdam"
    ],
    "en": "Tomorrow I'm going to Amsterdam.",
-   "x": "Inversie: begint de zin met een tijd, dan werkwoord op plek 2, onderwerp erna."
+   "x": "Inversie: begint de zin met een tijd, dan werkwoord op plek 2, onderwerp erna.",
+   "rule": "Inversie: werkwoord op plek 2"
   },
   {
    "t": [
@@ -653,7 +666,8 @@
     "tijd"
    ],
    "en": "That's why I don't have time.",
-   "x": "Daarom = bijwoord: inversie."
+   "x": "Daarom = bijwoord: inversie.",
+   "rule": "Inversie: werkwoord op plek 2"
   },
   {
    "t": [
@@ -666,7 +680,8 @@
     "ben"
    ],
    "en": "I'm staying home because I'm ill.",
-   "x": "Omdat = bijzin: werkwoord naar het eind."
+   "x": "Omdat = bijzin: werkwoord naar het eind.",
+   "rule": "Bijzin: werkwoord aan het eind"
   },
   {
    "t": [
@@ -679,7 +694,8 @@
     "ziek"
    ],
    "en": "I'm staying home because I'm ill.",
-   "x": "Want = gewone volgorde (geen inversie, werkwoord niet naar het eind)."
+   "x": "Want = gewone volgorde (geen inversie, werkwoord niet naar het eind).",
+   "rule": "Want: gewone volgorde"
   },
   {
    "t": [
@@ -692,7 +708,8 @@
     "opsta"
    ],
    "en": "I'm tired because I get up at five.",
-   "x": "Scheidbaar werkwoord in de bijzin: samen en vervoegd (opsta)."
+   "x": "Scheidbaar werkwoord in de bijzin: samen en vervoegd (opsta).",
+   "rule": "Scheidbaar werkwoord (hoofdzin apart, bijzin samen)"
   },
   {
    "t": [
@@ -702,7 +719,8 @@
     "op"
    ],
    "en": "I get up at five.",
-   "x": "Scheidbaar werkwoord in de hoofdzin: scheiden, 'op' naar het eind."
+   "x": "Scheidbaar werkwoord in de hoofdzin: scheiden, 'op' naar het eind.",
+   "rule": "Scheidbaar werkwoord (hoofdzin apart, bijzin samen)"
   },
   {
    "t": [
@@ -714,7 +732,8 @@
     "de bus"
    ],
    "en": "If it rains, I take the bus.",
-   "x": "Bijzin eerst: daarna komt meteen het werkwoord (neem ik)."
+   "x": "Bijzin eerst: daarna komt meteen het werkwoord (neem ik).",
+   "rule": "Bijzin eerst, dan werkwoord + onderwerp"
   },
   {
    "t": [
@@ -726,7 +745,8 @@
     "mijn buurman"
    ],
    "en": "The man who is standing there is my neighbour.",
-   "x": "Betrekkelijke bijzin: werkwoord aan het eind (staat)."
+   "x": "Betrekkelijke bijzin: werkwoord aan het eind (staat).",
+   "rule": "Bijzin: werkwoord aan het eind"
   },
   {
    "t": [
@@ -738,7 +758,8 @@
     "erg spannend"
    ],
    "en": "The book I'm reading is very exciting.",
-   "x": "Dat-bijzin: werkwoord aan het eind."
+   "x": "Dat-bijzin: werkwoord aan het eind.",
+   "rule": "Bijzin: werkwoord aan het eind"
   },
   {
    "t": [
@@ -749,7 +770,8 @@
     "gewerkt"
    ],
    "en": "Yesterday she worked all day.",
-   "x": "Inversie, deelwoord aan het eind."
+   "x": "Inversie, deelwoord aan het eind.",
+   "rule": "Inversie: werkwoord op plek 2"
   },
   {
    "t": [
@@ -761,7 +783,8 @@
     "komt"
    ],
    "en": "I think he's coming tomorrow.",
-   "x": "Dat-bijzin: werkwoord aan het eind."
+   "x": "Dat-bijzin: werkwoord aan het eind.",
+   "rule": "Bijzin: werkwoord aan het eind"
   },
   {
    "t": [
@@ -774,7 +797,8 @@
     "zwemmen"
    ],
    "en": "Although it was cold, we went swimming.",
-   "x": "Bijzin eerst, dan inversie in de hoofdzin."
+   "x": "Bijzin eerst, dan inversie in de hoofdzin.",
+   "rule": "Bijzin eerst, dan werkwoord + onderwerp"
   },
   {
    "t": [
@@ -785,7 +809,8 @@
     "gelezen"
    ],
    "en": "I haven't read the book.",
-   "x": "Niet na een bepaald object, voor het deelwoord."
+   "x": "Niet na een bepaald object, voor het deelwoord.",
+   "rule": "Plaats van niet"
   },
   {
    "t": [
@@ -805,7 +830,8 @@
     ]
    ],
    "en": "You have to finish your homework today.",
-   "x": "Modaal + infinitief: infinitief aan het eind, scheidbaar werkwoord blijft heel."
+   "x": "Modaal + infinitief: infinitief aan het eind, scheidbaar werkwoord blijft heel.",
+   "rule": "Infinitief aan het eind (moet ... afmaken, probeer ... te spreken)"
   },
   {
    "t": [
@@ -818,7 +844,8 @@
     "is"
    ],
    "en": "I don't know why he's angry.",
-   "x": "Vraagwoord als bijzin: werkwoord aan het eind."
+   "x": "Vraagwoord als bijzin: werkwoord aan het eind.",
+   "rule": "Bijzin: werkwoord aan het eind"
   },
   {
    "t": [
@@ -829,7 +856,8 @@
     "proberen"
    ],
    "en": "Still, I want to try.",
-   "x": "Toch: inversie."
+   "x": "Toch: inversie.",
+   "rule": "Inversie: werkwoord op plek 2"
   },
   {
    "t": [
@@ -842,7 +870,8 @@
     "wordt"
    ],
    "en": "I hope you get better soon.",
-   "x": "Dat-bijzin: werkwoord aan het eind (wordt: stam + t)."
+   "x": "Dat-bijzin: werkwoord aan het eind (wordt: stam + t).",
+   "rule": "Bijzin: werkwoord aan het eind"
   },
   {
    "t": [
@@ -855,7 +884,8 @@
     "thuiskwam"
    ],
    "en": "She called me when she got home.",
-   "x": "Hoofdzin: opbellen gescheiden. Bijzin: thuiskwam samen."
+   "x": "Hoofdzin: opbellen gescheiden. Bijzin: thuiskwam samen.",
+   "rule": "Scheidbaar werkwoord (hoofdzin apart, bijzin samen)"
   },
   {
    "t": [
@@ -868,7 +898,8 @@
     "te laat"
    ],
    "en": "Because the train was delayed, I was late.",
-   "x": "Bijzin eerst, dan meteen het werkwoord (kwam ik)."
+   "x": "Bijzin eerst, dan meteen het werkwoord (kwam ik).",
+   "rule": "Bijzin eerst, dan werkwoord + onderwerp"
   },
   {
    "t": [
@@ -890,7 +921,8 @@
     ]
    ],
    "en": "I try to speak Dutch every day.",
-   "x": "Proberen + te + infinitief aan het eind."
+   "x": "Proberen + te + infinitief aan het eind.",
+   "rule": "Infinitief aan het eind (moet ... afmaken, probeer ... te spreken)"
   },
   {
    "t": [
@@ -901,7 +933,8 @@
     "geverfd"
    ],
    "en": "The house is being painted by my father.",
-   "x": "Passief: worden + ... + deelwoord; dader met door."
+   "x": "Passief: worden + ... + deelwoord; dader met door.",
+   "rule": "Passief: deelwoord aan het eind"
   },
   {
    "t": [
@@ -914,7 +947,8 @@
     "vindt"
    ],
    "en": "I know you find it difficult.",
-   "x": "Bijzin: werkwoord aan het eind (vindt: stam vind + t)."
+   "x": "Bijzin: werkwoord aan het eind (vindt: stam vind + t).",
+   "rule": "Bijzin: werkwoord aan het eind"
   },
   {
    "t": [
@@ -927,7 +961,8 @@
     "gaan"
    ],
    "en": "She asked if I wanted to come along.",
-   "x": "Of-bijzin: werkwoorden aan het eind."
+   "x": "Of-bijzin: werkwoorden aan het eind.",
+   "rule": "Bijzin: werkwoord aan het eind"
   },
   {
    "t": [
@@ -939,7 +974,8 @@
     "wandelen"
    ],
    "en": "It's raining, but we're going for a walk anyway.",
-   "x": "Toch aan het begin van de zin: inversie."
+   "x": "Toch aan het begin van de zin: inversie.",
+   "rule": "Inversie: werkwoord op plek 2"
   },
   {
    "t": [
@@ -951,7 +987,8 @@
     "duur"
    ],
    "en": "The measures that reduce emissions are expensive.",
-   "x": "Die-bijzin: werkwoord aan het eind."
+   "x": "Die-bijzin: werkwoord aan het eind.",
+   "rule": "Bijzin: werkwoord aan het eind"
   },
   {
    "t": [
@@ -975,7 +1012,8 @@
     ]
    ],
    "en": "After I had eaten, I went to sleep.",
-   "x": "Bijzin eerst: daarna werkwoord-onderwerp (ging ik)."
+   "x": "Bijzin eerst: daarna werkwoord-onderwerp (ging ik).",
+   "rule": "Bijzin eerst, dan werkwoord + onderwerp"
   }
  ],
  "die_dat_wat": [
@@ -2275,7 +2313,8 @@
     ]
    ],
    "en": "They agreed on the conditions.",
-   "x": "Het eens worden over iets. Het staat vlak na het werkwoord; 'over de voorwaarden' mag ook achteraan."
+   "x": "Het eens worden over iets. Het staat vlak na het werkwoord; 'over de voorwaarden' mag ook achteraan.",
+   "rule": "Volgorde: het, er, ... voorzetsel"
   },
   {
    "t": [
@@ -2301,7 +2340,8 @@
     ]
    ],
    "en": "They finally agreed on it.",
-   "x": "Volgorde in het midden: werkwoord (+ onderwerp) &rarr; <b>het</b> &rarr; <b>er</b> &rarr; tijd/niet/andere woorden &rarr; <b>voorzetsel</b> &rarr; laatste werkwoord."
+   "x": "Volgorde in het midden: werkwoord (+ onderwerp) &rarr; <b>het</b> &rarr; <b>er</b> &rarr; tijd/niet/andere woorden &rarr; <b>voorzetsel</b> &rarr; laatste werkwoord.",
+   "rule": "Volgorde: het, er, ... voorzetsel"
   },
   {
    "t": [
@@ -2314,7 +2354,8 @@
     "eens"
    ],
    "en": "I don't agree with it.",
-   "x": "Volgorde in het midden: werkwoord (+ onderwerp) &rarr; <b>het</b> &rarr; <b>er</b> &rarr; tijd/niet/andere woorden &rarr; <b>voorzetsel</b> &rarr; laatste werkwoord. Niet staat tussen er en het voorzetsel."
+   "x": "Volgorde in het midden: werkwoord (+ onderwerp) &rarr; <b>het</b> &rarr; <b>er</b> &rarr; tijd/niet/andere woorden &rarr; <b>voorzetsel</b> &rarr; laatste werkwoord. Niet staat tussen er en het voorzetsel.",
+   "rule": "Volgorde: het, er, ... voorzetsel"
   },
   {
    "t": [
@@ -2327,7 +2368,8 @@
     "gehad"
    ],
    "en": "We talked about it yesterday.",
-   "x": "Het hebben over = praten over. Volgorde in het midden: werkwoord (+ onderwerp) &rarr; <b>het</b> &rarr; <b>er</b> &rarr; tijd/niet/andere woorden &rarr; <b>voorzetsel</b> &rarr; laatste werkwoord."
+   "x": "Het hebben over = praten over. Volgorde in het midden: werkwoord (+ onderwerp) &rarr; <b>het</b> &rarr; <b>er</b> &rarr; tijd/niet/andere woorden &rarr; <b>voorzetsel</b> &rarr; laatste werkwoord.",
+   "rule": "Volgorde: het, er, ... voorzetsel"
   },
   {
    "t": [
@@ -2341,7 +2383,8 @@
     "gehad"
    ],
    "en": "I discussed it with my boss.",
-   "x": "'met mijn baas' komt tussen er en over. Volgorde in het midden: werkwoord (+ onderwerp) &rarr; <b>het</b> &rarr; <b>er</b> &rarr; tijd/niet/andere woorden &rarr; <b>voorzetsel</b> &rarr; laatste werkwoord."
+   "x": "'met mijn baas' komt tussen er en over. Volgorde in het midden: werkwoord (+ onderwerp) &rarr; <b>het</b> &rarr; <b>er</b> &rarr; tijd/niet/andere woorden &rarr; <b>voorzetsel</b> &rarr; laatste werkwoord.",
+   "rule": "Volgorde: het, er, ... voorzetsel"
   },
   {
    "t": [
@@ -2353,7 +2396,8 @@
     "mee"
    ],
    "en": "He's having a hard time with it.",
-   "x": "Het moeilijk hebben met. Volgorde in het midden: werkwoord (+ onderwerp) &rarr; <b>het</b> &rarr; <b>er</b> &rarr; tijd/niet/andere woorden &rarr; <b>voorzetsel</b> &rarr; laatste werkwoord."
+   "x": "Het moeilijk hebben met. Volgorde in het midden: werkwoord (+ onderwerp) &rarr; <b>het</b> &rarr; <b>er</b> &rarr; tijd/niet/andere woorden &rarr; <b>voorzetsel</b> &rarr; laatste werkwoord.",
+   "rule": "Volgorde: het, er, ... voorzetsel"
   },
   {
    "t": [
@@ -2366,7 +2410,8 @@
     "mee"
    ],
    "en": "She's very busy with it.",
-   "x": "Het druk hebben met. Volgorde in het midden: werkwoord (+ onderwerp) &rarr; <b>het</b> &rarr; <b>er</b> &rarr; tijd/niet/andere woorden &rarr; <b>voorzetsel</b> &rarr; laatste werkwoord."
+   "x": "Het druk hebben met. Volgorde in het midden: werkwoord (+ onderwerp) &rarr; <b>het</b> &rarr; <b>er</b> &rarr; tijd/niet/andere woorden &rarr; <b>voorzetsel</b> &rarr; laatste werkwoord.",
+   "rule": "Volgorde: het, er, ... voorzetsel"
   },
   {
    "t": [
@@ -2377,7 +2422,8 @@
     "over"
    ],
    "en": "What are you talking about?",
-   "x": "Waar ... over gesplitst: waar vooraan, over achteraan, het na het onderwerp."
+   "x": "Waar ... over gesplitst: waar vooraan, over achteraan, het na het onderwerp.",
+   "rule": "Volgorde: het, er, ... voorzetsel"
   },
   {
    "t": [
@@ -2390,7 +2436,8 @@
     "eens"
    ],
    "en": "I completely agree with you.",
-   "x": "Het eens zijn met iemand: het vlak na het werkwoord."
+   "x": "Het eens zijn met iemand: het vlak na het werkwoord.",
+   "rule": "Volgorde: het, er, ... voorzetsel"
   },
   {
    "t": [
@@ -2401,7 +2448,8 @@
     "eens"
    ],
    "en": "Do you agree with it?",
-   "x": "Het komt voor er. Staan er en het voorzetsel naast elkaar, dan schrijf je ze aan elkaar: ermee."
+   "x": "Het komt voor er. Staan er en het voorzetsel naast elkaar, dan schrijf je ze aan elkaar: ermee.",
+   "rule": "Volgorde: het, er, ... voorzetsel"
   },
   {
    "t": [
@@ -2413,7 +2461,8 @@
     "tegen"
    ],
    "en": "I have no objection to it.",
-   "x": "Er vlak na het werkwoord, tegen achteraan."
+   "x": "Er vlak na het werkwoord, tegen achteraan.",
+   "rule": "Volgorde: het, er, ... voorzetsel"
   },
   {
    "t": [
@@ -2425,7 +2474,8 @@
     "tegen"
    ],
    "en": "I can't stand it any more.",
-   "x": "Er kunnen tegen. Er na het werkwoord, tegen achteraan."
+   "x": "Er kunnen tegen. Er na het werkwoord, tegen achteraan.",
+   "rule": "Volgorde: het, er, ... voorzetsel"
   },
   {
    "t": [
@@ -2440,7 +2490,8 @@
     "gehad"
    ],
    "en": "Have you already discussed it with him?",
-   "x": "Volgorde in het midden: werkwoord (+ onderwerp) &rarr; <b>het</b> &rarr; <b>er</b> &rarr; tijd/niet/andere woorden &rarr; <b>voorzetsel</b> &rarr; laatste werkwoord."
+   "x": "Volgorde in het midden: werkwoord (+ onderwerp) &rarr; <b>het</b> &rarr; <b>er</b> &rarr; tijd/niet/andere woorden &rarr; <b>voorzetsel</b> &rarr; laatste werkwoord.",
+   "rule": "Volgorde: het, er, ... voorzetsel"
   },
   {
    "t": [
@@ -2451,7 +2502,8 @@
     "mee"
    ],
    "en": "They take it into account.",
-   "x": "Rekening houden met iets: er ... mee."
+   "x": "Rekening houden met iets: er ... mee.",
+   "rule": "Volgorde: het, er, ... voorzetsel"
   },
   {
    "t": [
@@ -2464,7 +2516,8 @@
     "eens"
    ],
    "en": "I don't agree with that.",
-   "x": "Daar vooraan (inversie: ben ik), dan het, niet, mee."
+   "x": "Daar vooraan (inversie: ben ik), dan het, niet, mee.",
+   "rule": "Volgorde: het, er, ... voorzetsel"
   },
   {
    "t": [
@@ -2477,7 +2530,8 @@
     "eens"
    ],
    "en": "We all agree on it.",
-   "x": "Volgorde in het midden: werkwoord (+ onderwerp) &rarr; <b>het</b> &rarr; <b>er</b> &rarr; tijd/niet/andere woorden &rarr; <b>voorzetsel</b> &rarr; laatste werkwoord."
+   "x": "Volgorde in het midden: werkwoord (+ onderwerp) &rarr; <b>het</b> &rarr; <b>er</b> &rarr; tijd/niet/andere woorden &rarr; <b>voorzetsel</b> &rarr; laatste werkwoord.",
+   "rule": "Volgorde: het, er, ... voorzetsel"
   },
   {
    "t": [
@@ -2489,7 +2543,8 @@
     "over"
    ],
    "en": "You often talk about it. (NPO Radio 1, 'Concentreren kun je leren')",
-   "x": "Het hebben over: het, dan er, dan vaak, over achteraan."
+   "x": "Het hebben over: het, dan er, dan vaak, over achteraan.",
+   "rule": "Volgorde: het, er, ... voorzetsel"
   }
  ]
 }

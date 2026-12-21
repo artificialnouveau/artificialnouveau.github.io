@@ -1,16 +1,17 @@
 // Dutchmaxxing Speelhal: hub, router and the four game engines
-// (runner, mole, boss, build). Items come from core/games-banks.js.
+// (runner, bomb, boss, build, match). Items come from core/games-banks.js.
 (function () {
   'use strict';
   const { GAMES, loadAll, esc, itemsFor, allItems } = window.SpeelhalBanks;
   const $ = (s, r) => (r || document).querySelector(s);
   function el(tag, cls, html) { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
   const RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const ROUND = { runner: 15, mole: 12, boss: 15, build: 8 };
-  const ENGINE_LABEL = { runner: 'Renner', mole: 'Mollen', boss: 'Baasgevecht', build: 'Bouwer' };
+  const ROUND = { runner: 15, bomb: 12, boss: 15, build: 8, match: 18 };
+  const ENGINE_LABEL = { runner: 'Renner', bomb: 'Bom', boss: 'Baasgevecht', build: 'Bouwer', match: 'Koppelen' };
   const ENGINE_HOW = {
-    runner: 'Pijltjes omhoog/omlaag (of 1, 2, 3 of tikken) om van baan te wisselen. Enter = nu kiezen.',
-    mole: 'Mep de mol met het goede antwoord. Klik, tik of druk 1 tot 9.',
+    runner: 'Weet je het? Tik op het goede poortje of druk 1, 2 of 3: je kiest meteen (sneller = meer punten). Of wissel van baan met de pijltjes en wacht.',
+    match: 'Tik een Nederlands woord en dan de betekenis. Elk goed paar laat de voorbeeldzin zien.',
+    bomb: 'Kies het goede antwoord voordat de lont op is. Tik, klik of druk 1 tot 5.',
     boss: 'Typ het antwoord en druk Enter. Elk goed antwoord is een klap voor de baas.',
     build: 'Klik de blokjes in de goede volgorde (of druk 1 tot 9). Backspace = terug.',
   };
@@ -46,6 +47,56 @@
     add(id, key) { const a = this.all(); a[id] = [...new Set([...(a[id] || []), key])]; store.set('games.misses', a); },
     clear(id, key) { const a = this.all(); if (!a[id]) return; a[id] = a[id].filter(k => k !== key); store.set('games.misses', a); },
   };
+  // Mistake patterns across rounds: which rule or which mix-up keeps coming back.
+  // games.patterns = { gameId: { label: { n, x, topic, last, ex: [{ ans, given }] } } }
+  const Patterns = {
+    all() { return store.get('games.patterns', {}); },
+    record(game, item, given) {
+      const label = patternOf(item, given);
+      const all = this.all(), g = all[game.id] || (all[game.id] = {});
+      const p = g[label] || (g[label] = { n: 0, ex: [] });
+      // remember which pattern this question fed, so a later correct answer can count it down
+      const k = store.get('games.patternKeys', {}); k[game.id + '|' + item.key] = label; store.set('games.patternKeys', k);
+      p.n++; p.last = Date.now(); p.x = item.x || ''; p.topic = item.topic || '';
+      const ans = answerHtml(item);
+      p.ex = [{ ans, given: given == null ? '' : String(given) }, ...p.ex.filter(e => e.ans !== ans)].slice(0, 3);
+      // keep the 40 most relevant patterns per game
+      const keys = Object.keys(g);
+      if (keys.length > 40) keys.sort((a, b) => (g[a].n - g[b].n) || (g[a].last - g[b].last)).slice(0, keys.length - 40).forEach(k => delete g[k]);
+      store.set('games.patterns', all);
+      return label;
+    },
+    // a correct answer on a question you once missed lowers that pattern by one
+    improve(gameId, item) {
+      const k = store.get('games.patternKeys', {}), id = gameId + '|' + item.key, label = k[id];
+      if (!label) return;
+      delete k[id]; store.set('games.patternKeys', k);
+      const all = this.all(), g = all[gameId];
+      if (!g || !g[label]) return;
+      if (--g[label].n <= 0) delete g[label];
+      store.set('games.patterns', all);
+    },
+    clear(gameId) {
+      if (!gameId) { store.remove('games.patterns'); store.remove('games.patternKeys'); store.remove('games.misses'); return; }
+      const all = this.all(); delete all[gameId]; store.set('games.patterns', all);
+      const k = store.get('games.patternKeys', {}); Object.keys(k).forEach(x => { if (x.startsWith(gameId + '|')) delete k[x]; }); store.set('games.patternKeys', k);
+      const m = Misses.all(); delete m[gameId]; store.set('games.misses', m);
+    },
+    top(gameId, min, max) {
+      const g = this.all()[gameId] || {};
+      return Object.entries(g).filter(([, p]) => p.n >= min).sort((a, b) => (b[1].n - a[1].n) || (b[1].last - a[1].last)).slice(0, max);
+    },
+  };
+  function patternOf(item, given) {
+    if (item.diagnose) { const d = item.diagnose(given); if (d) return d; }
+    if (item.rule) return item.rule;
+    if (item.kind === 'choice') return given == null ? 'Niet op tijd geantwoord' : label(given) + ' in plaats van ' + label(item.a);
+    return item.topic || 'Overig';
+  }
+  function answerHtml(it) {
+    if (it.kind === 'pair') return it.q;
+    return it.kind === 'order' ? esc(it.t.join(' ')) + '.' : it.kind === 'typed' ? gapHtml(it.q, it.show, 'filled') : gapHtml(it.q, label(it.a), 'filled');
+  }
   const Best = {
     get(id) { return (store.get('games.best', {})[id]) || 0; },
     set(id, v) { const b = store.get('games.best', {}); if (v > (b[id] || 0)) { b[id] = v; store.set('games.best', b); return true; } return false; },
@@ -81,7 +132,7 @@
   function Session(game, items, mode) {
     this.game = game; this.items = items; this.mode = mode;
     this.i = 0; this.score = 0; this.streak = 0; this.bestStreak = 0;
-    this.hearts = 3; this.correct = 0; this.log = []; this.ended = false;
+    this.maxHearts = game.engine === 'match' ? 5 : 3; this.hearts = this.maxHearts; this.correct = 0; this.log = []; this.ended = false;
   }
   Session.prototype.mult = function () { return this.streak >= 10 ? 4 : this.streak >= 6 ? 3 : this.streak >= 3 ? 2 : 1; };
   Session.prototype.item = function () { return this.items[this.i]; };
@@ -91,12 +142,14 @@
     this.score += pts;
     this.log.push({ item, ok: true });
     Misses.clear(this.game.id, item.key);
+    Patterns.improve(this.game.id, item);
     Sound.good(); hud();
     return pts;
   };
   Session.prototype.wrong = function (item, given) {
     this.streak = 0; this.hearts--;
-    this.log.push({ item, ok: false, given });
+    const pattern = Patterns.record(this.game, item, given);
+    this.log.push({ item, ok: false, given, pattern });
     Misses.add(this.game.id, item.key);
     Sound.bad(); hud();
   };
@@ -115,7 +168,7 @@
     const c = $('#hudCombo');
     c.textContent = m > 1 ? 'x' + m : '';
     c.className = 'hud-combo' + (m > 1 ? ' on m' + m : '');
-    $('#hudHearts').innerHTML = [0, 1, 2].map(i => '<span class="heart' + (i < S.hearts ? '' : ' lost') + '"></span>').join('');
+    $('#hudHearts').innerHTML = Array.from({ length: S.maxHearts }, (_, i) => i).map(i => '<span class="heart' + (i < S.hearts ? '' : ' lost') + '"></span>').join('');
     $('#hudProg').textContent = Math.min(S.i + 1, S.items.length) + '/' + S.items.length;
   }
 
@@ -157,7 +210,7 @@
       prompt.innerHTML = '<div class="q">' + gapHtml(it.q) + '</div>';
       lanesEl.innerHTML = opts.map((o, i) => '<div class="rn-lane" data-l="' + i + '"><span class="kbd">' + (i + 1) + '</span></div>').join('');
       lanesEl.style.gridTemplateRows = 'repeat(' + n + ',1fr)';
-      gate.innerHTML = opts.map(o => '<div class="rn-door"><span>' + esc(label(o)) + '</span></div>').join('');
+      gate.innerHTML = opts.map((o, i) => '<div class="rn-door" data-l="' + i + '"><span>' + esc(label(o)) + '</span></div>').join('');
       gate.style.gridTemplateRows = 'repeat(' + n + ',1fr)';
       gate.className = 'rn-gate';
       setLane(Math.min(lane, n - 1));
@@ -176,7 +229,7 @@
       const doors = gate.querySelectorAll('.rn-door');
       if (chosen === it.a) {
         doors[lane].classList.add('ok');
-        const pts = S.right(it, Math.round((1 - prog) * 0)); // no early bonus beyond Enter
+        const pts = S.right(it, Math.round((1 - prog) * 60)); // answering early pays
         floatText(world, '+' + pts, 'good', player.offsetLeft + 40, player.offsetTop - 30);
         player.classList.remove('hop'); void player.offsetWidth; player.classList.add('hop');
         prompt.querySelector('.q').innerHTML = gapHtml(it.q, label(it.a), 'filled');
@@ -200,105 +253,89 @@
       if (prog >= 1) { prog = 1; place(); resolve(); return; }
       place();
     });
-    lanesEl.addEventListener('pointerdown', e => { const l = e.target.closest('.rn-lane'); if (l && live) setLane(+l.dataset.l); });
+    // tapping a lane or a gate door answers right away
+    function go() { if (!live) return; prog = Math.min(prog, 1); place(); resolve(); }
+    world.addEventListener('pointerdown', e => {
+      const l = e.target.closest('.rn-lane, .rn-door');
+      if (l && live) { e.preventDefault(); setLane(+l.dataset.l); go(); }
+    });
+    const goBtn = el('button', 'btn btn-go rn-go', 'Ga! <span class="kbd">Enter</span>');
+    goBtn.type = 'button'; goBtn.onclick = go;
+    field.appendChild(goBtn);
     setup();
     return {
       key(e) {
         if (!live) return;
         if (e.key === 'ArrowUp' || e.key === 'w') { setLane(lane - 1); e.preventDefault(); }
         else if (e.key === 'ArrowDown' || e.key === 's') { setLane(lane + 1); e.preventDefault(); }
-        else if (/^[1-3]$/.test(e.key) && +e.key <= n) setLane(+e.key - 1);
-        else if (e.key === 'Enter' || e.key === ' ') { prog = 1; place(); resolve(); e.preventDefault(); }
+        else if (/^[1-3]$/.test(e.key) && +e.key <= n) { setLane(+e.key - 1); go(); }
+        else if (e.key === 'Enter' || e.key === ' ') { go(); e.preventDefault(); }
       },
       stop() { stopLoop(); },
     };
   }
 
   // ======================================================================
-  // MOLE: options pop out of 9 holes, bonk the right one
+  // BOMB: all options stay on screen; answer before the fuse burns down
   // ======================================================================
-  function mole(S, field, prompt) {
-    const COLORS = ['red', 'blue', 'yellow', 'green'];
-    const grid = el('div', 'ml-grid');
-    field.appendChild(grid);
-    const holes = [];
-    for (let i = 0; i < 9; i++) {
-      const h = el('div', 'ml-hole', '<div class="ml-mole"><div class="ml-sign"></div>' + blob(COLORS[i % 4], 'mole-blob') + '</div><div class="ml-dirt"></div><span class="kbd">' + (i + 1) + '</span>');
-      h.dataset.i = i;
-      grid.appendChild(h);
-      holes.push({ node: h, opt: null, t: 0 });
-    }
-    const timer = el('div', 'timer', '<i></i>');
-    prompt.after(timer);
-    let queue = [], since = 0, qTime = 0, Q_MAX = 14000, live = false;
+  function bomb(S, field, prompt) {
+    const stage = el('div', 'bm-stage',
+      '<div class="bm-bomb"><div class="bm-fuse"><i></i><span class="bm-spark"></span></div>' +
+      '<div class="bm-body"><span class="eye l"><i></i></span><span class="eye r"><i></i></span><span class="bm-shine"></span></div></div>' +
+      '<div class="bm-opts"></div>');
+    field.appendChild(stage);
+    const optsEl = $('.bm-opts', stage), fuse = $('.bm-fuse i', stage), spark = $('.bm-spark', stage), bombEl = $('.bm-bomb', stage);
+    let opts = [], t = 0, T = 15000, live = false;
 
     function setup() {
       const it = S.item();
       prompt.innerHTML = '<div class="q">' + gapHtml(it.q) + '</div>';
-      holes.forEach(h => { h.opt = null; h.node.classList.remove('up', 'hit', 'dizzy', 'ok'); });
-      queue = []; since = 9999; qTime = 0; live = true;
-      Q_MAX = Math.max(9000, 15000 - S.streak * 400) + Math.min(5000, (it.q.replace(/<[^>]+>/g, '').length) * 40);
+      opts = shuffle(it.o);
+      optsEl.className = 'bm-opts n' + opts.length;
+      optsEl.innerHTML = opts.map((o, i) => '<button type="button" class="bm-opt" data-i="' + i + '"><span class="kbd">' + (i + 1) + '</span>' + esc(label(o)) + '</button>').join('');
+      bombEl.classList.remove('boom', 'safe', 'hurry');
+      t = 0; live = true;
+      T = Math.max(8000, 16000 - S.streak * 450) + Math.min(6000, it.q.replace(/<[^>]+>/g, '').length * 45);
     }
-    function upTime() { return Math.max(1300, 2600 - S.streak * 90); }
-    function spawn() {
-      const it = S.item();
-      const upOpts = holes.filter(h => h.opt).map(h => h.opt);
-      const maxUp = Math.min(3, it.o.length);
-      if (upOpts.length >= maxUp) return;
-      if (!queue.length) queue = shuffle(it.o);
-      let opt = queue.shift();
-      if (upOpts.includes(opt)) { queue.push(opt); return; }
-      const free = holes.filter(h => !h.opt);
-      const h = free[Math.floor(Math.random() * free.length)];
-      h.opt = opt; h.t = 0;
-      $('.ml-sign', h.node).textContent = label(opt);
-      h.node.classList.remove('hit', 'dizzy', 'ok');
-      h.node.classList.add('up');
-    }
-    function hide(h) { h.opt = null; h.node.classList.remove('up'); }
-    function whack(i) {
-      if (!live) return;
-      const h = holes[i];
-      if (!h.opt) return;
-      const it = S.item();
-      Sound.bonk();
-      if (h.opt === it.a) {
-        live = false;
-        h.node.classList.add('hit');
-        const pts = S.right(it, Math.round(Math.max(0, 1 - qTime / Q_MAX) * 50));
-        floatText(grid, '+' + pts, 'good', h.node.offsetLeft + h.node.offsetWidth / 2, h.node.offsetTop);
-        prompt.querySelector('.q').innerHTML = gapHtml(it.q, label(it.a), 'filled');
-        setTimeout(() => { holes.forEach(hide); if (S.advance()) setup(); }, RM ? 300 : 700);
-      } else {
-        miss(label(h.opt), h);
-      }
-    }
-    function miss(given, h) {
+    function choose(i) {
+      if (!live || i >= opts.length) return;
       live = false;
-      const it = S.item();
-      if (h) h.node.classList.add('dizzy');
-      shake(grid);
+      const it = S.item(), btns = optsEl.querySelectorAll('.bm-opt'), chosen = opts[i];
+      if (chosen === it.a) {
+        btns[i].classList.add('ok'); bombEl.classList.add('safe');
+        const pts = S.right(it, Math.round(Math.max(0, 1 - t / T) * 60));
+        floatText(stage, '+' + pts, 'good', 20, 10);
+        prompt.querySelector('.q').innerHTML = gapHtml(it.q, label(it.a), 'filled');
+        setTimeout(() => { if (S.advance()) setup(); }, RM ? 300 : 750);
+      } else explode(label(chosen), btns[i]);
+    }
+    function explode(given, btn) {
+      live = false;
+      const it = S.item(), btns = optsEl.querySelectorAll('.bm-opt');
+      if (btn) btn.classList.add('bad');
+      btns[opts.indexOf(it.a)].classList.add('ok');
+      bombEl.classList.add('boom'); shake(stage); Sound.bonk();
       S.wrong(it, given);
       prompt.querySelector('.q').innerHTML = gapHtml(it.q, label(it.a), 'filled');
       setTimeout(() => {
-        holes.forEach(hide);
         if (S.hearts <= 0) { S.advance(); return; }
         showFeedback(explainHtml(it, gapHtml(it.q, label(it.a), 'filled'), given || '(te laat)'), () => { if (S.advance()) setup(); });
-      }, 500);
+      }, 600);
     }
-    grid.addEventListener('pointerdown', e => { const h = e.target.closest('.ml-hole'); if (h) whack(+h.dataset.i); });
+    optsEl.addEventListener('click', e => { const b = e.target.closest('.bm-opt'); if (b) choose(+b.dataset.i); });
     const stopLoop = loop(dt => {
       if (!live) return;
-      qTime += dt; since += dt;
-      $('i', timer).style.width = Math.max(0, 100 - qTime / Q_MAX * 100) + '%';
-      if (qTime >= Q_MAX) { miss(null); return; }
-      holes.forEach(h => { if (h.opt && !h.node.classList.contains('hit')) { h.t += dt; if (h.t > upTime()) hide(h); } });
-      if (since > Math.max(450, 900 - S.streak * 30)) { since = 0; spawn(); }
+      t += dt;
+      const left = Math.max(0, 1 - t / T);
+      fuse.style.width = (left * 100) + '%';
+      spark.style.left = (left * 100) + '%';
+      bombEl.classList.toggle('hurry', left < 0.3);
+      if (t >= T) explode(null);
     });
     setup();
     return {
-      key(e) { if (/^[1-9]$/.test(e.key)) whack(+e.key - 1); },
-      stop() { stopLoop(); timer.remove(); },
+      key(e) { if (/^[1-9]$/.test(e.key)) choose(+e.key - 1); },
+      stop() { stopLoop(); },
     };
   }
 
@@ -319,7 +356,9 @@
     const timer = el('div', 'timer', '<i></i>');
     prompt.after(timer);
     const input = $('input', form), bossEl = $('.bs-boss', arena), shot = $('.bs-shot', arena), hero = $('.bs-hero', arena);
-    let hp = HP, bi = 0, t = 0, T = 25000, live = false;
+    let hp = HP, t = 0, T = 25000, live = false;
+    // a single topic starts with its own boss (bosses are listed in topic order)
+    let bi = Math.max(0, game.topics.findIndex(tp => tp.id === S.mode));
 
     function newBoss() {
       hp = HP;
@@ -458,18 +497,82 @@
     };
   }
 
-  const ENGINES = { runner, mole, boss, build };
+  // ======================================================================
+  // MATCH: tap a Dutch word and its meaning; boards of 6 pairs
+  // ======================================================================
+  function match(S, field, prompt) {
+    const BOARD = 6;
+    const wrap = el('div', 'mt-wrap', '<div class="mt-cols"><div class="mt-col mt-nl"></div><div class="mt-col mt-en"></div></div><div class="mt-note" aria-live="polite"></div>');
+    field.appendChild(wrap);
+    const colNl = $('.mt-nl', wrap), colEn = $('.mt-en', wrap), note = $('.mt-note', wrap);
+    let board = [], start = 0, selNl = null, selEn = null, left = 0, busy = false;
+
+    function setupBoard() {
+      board = S.items.slice(start, start + BOARD);
+      left = board.length;
+      const boardNo = Math.floor(start / BOARD) + 1, boards = Math.ceil(S.items.length / BOARD);
+      prompt.innerHTML = '<div class="q">Koppel elk woord aan de betekenis</div><div class="q-hint">Bord ' + boardNo + ' van ' + boards + '. Tik een Nederlands woord en dan de Engelse betekenis.</div>';
+      colNl.innerHTML = shuffle(board.map((it, i) => i)).map(i => '<button type="button" class="mt-card nl" data-i="' + i + '">' + esc(board[i].nl) + '</button>').join('');
+      colEn.innerHTML = shuffle(board.map((it, i) => i)).map(i => '<button type="button" class="mt-card en" data-i="' + i + '">' + esc(board[i].enShort) + '</button>').join('');
+      note.innerHTML = '';
+      selNl = selEn = null; busy = false;
+    }
+    function pick(btn) {
+      if (busy || btn.classList.contains('done')) return;
+      const isNl = btn.classList.contains('nl');
+      if (isNl) { if (selNl) selNl.classList.remove('sel'); selNl = selNl === btn ? null : btn; }
+      else { if (selEn) selEn.classList.remove('sel'); selEn = selEn === btn ? null : btn; }
+      if (selNl) selNl.classList.add('sel');
+      if (selEn) selEn.classList.add('sel');
+      if (selNl && selEn) check();
+    }
+    function check() {
+      const a = selNl, b = selEn;
+      const it = board[+a.dataset.i];
+      selNl = selEn = null;
+      a.classList.remove('sel'); b.classList.remove('sel');
+      if (a.dataset.i === b.dataset.i) {
+        a.classList.add('ok', 'done'); b.classList.add('ok', 'done');
+        const pts = S.right(it);
+        floatText(wrap, '+' + pts, 'good', a.offsetLeft + 20, a.offsetTop);
+        note.innerHTML = '<b>' + esc(it.nl) + '</b> = ' + esc(it.en) + (it.example ? '<div class="mt-ex">' + esc(it.example) + '</div>' : '');
+        left--;
+        if (!S.advance()) return;
+        if (left === 0) {
+          busy = true; Sound.win();
+          start += BOARD;
+          setTimeout(setupBoard, RM ? 300 : 1100);
+        }
+      } else {
+        busy = true;
+        const wrongEn = board[+b.dataset.i];
+        a.classList.add('bad'); b.classList.add('bad'); shake(a); shake(b);
+        S.wrong(it, wrongEn.enShort);
+        note.innerHTML = '<span class="mt-no">Niet goed.</span> <b>' + esc(it.nl) + '</b> = ' + esc(it.en) + '. <b>' + esc(wrongEn.enShort) + '</b> = ' + esc(wrongEn.nl) + '.';
+        setTimeout(() => {
+          a.classList.remove('bad'); b.classList.remove('bad'); busy = false;
+          if (S.hearts <= 0) S.advance();
+        }, 700);
+      }
+    }
+    wrap.addEventListener('click', e => { const c = e.target.closest('.mt-card'); if (c) pick(c); });
+    setupBoard();
+    return { key() {}, stop() {} };
+  }
+
+  const ENGINES = { runner, bomb, boss, build, match };
   // read-only hook for the dev smoke test (_dev/)
   window.SpeelhalCurrentItem = () => (current ? current.S.item() : null);
+  window.SpeelhalCurrentItems = () => (current ? current.S.items : null);
 
   // ---------- screens ----------
-  function show(id) { ['hub', 'stage', 'end'].forEach(s => { $('#' + s).hidden = s !== id; }); window.scrollTo(0, 0); }
+  function show(id) { ['hub', 'stage', 'end', 'rules'].forEach(s => { $('#' + s).hidden = s !== id; }); window.scrollTo(0, 0); }
 
   function renderHub() {
     stopCurrent();
     const groups = [...new Set(GAMES.map(g => g.group))];
     const misses = Misses.all();
-    $('#hubGroups').innerHTML = groups.map(gr =>
+    $('#hubGroups').innerHTML = hubCommonHtml() + groups.map(gr =>
       '<section class="hub-group"><h2 class="hub-h">' + esc(gr) + '</h2><div class="tiles">' +
       GAMES.filter(g => g.group === gr).map(g => {
         const n = (misses[g.id] || []).length, best = Best.get(g.id);
@@ -478,6 +581,7 @@
           '<h3>' + esc(g.title) + '</h3><p>' + esc(g.sub) + '</p>' +
           (g.topics.length > 1 ? '<div class="chips"><span class="chips-l">Of kies:</span>' + g.topics.map(t => '<a class="chip" href="#/spel/' + g.id + '/' + t.id + '">' + esc(t.label) + '</a>').join('') + '</div>' : '') +
           '<div class="tile-btns"><a class="btn" href="#/spel/' + g.id + '">' + (g.topics.length > 1 ? 'Spelen (mix)' : 'Spelen') + '</a>' +
+          '<a class="btn btn-ghost" href="#/regels/' + g.id + '">Regels</a>' +
           (n ? '<a class="btn btn-ghost" href="#/spel/' + g.id + '/fouten">Fouten (' + n + ')</a>' : '') + '</div></article>';
       }).join('') + '</div></section>').join('');
     show('hub');
@@ -505,6 +609,11 @@
       if (!items.length) { location.hash = '#/'; return; }
     } else if (topic) items = shuffle(itemsFor(game, data, topic.id));
     else items = itemsFor(game, data, null);
+    if (game.engine === 'match' && mode !== 'fouten') {
+      // words you missed come back first (one board's worth), then new ones
+      const missed = new Set(Misses.list(id));
+      items = [...items.filter(it => missed.has(it.key)).slice(0, 6), ...items.filter(it => !missed.has(it.key))];
+    }
     items = items.slice(0, ROUND[game.engine]);
     const S = new Session(game, items, mode);
     $('#stageTitle').textContent = game.title + (mode === 'fouten' ? ': fouten' : topic && game.topics.length > 1 ? ': ' + topic.label : '');
@@ -533,23 +642,96 @@
       '<div class="stars">' + [0, 1, 2].map(i => '<span class="star' + (i < stars ? ' on' : '') + '"></span>').join('') + '</div></div></div>' +
       '<div class="end-stats"><div><b>' + S.score + '</b><span>punten' + (record ? ' (nieuw record)' : '') + '</span></div>' +
       '<div><b>' + S.correct + '/' + total + '</b><span>goed</span></div><div><b>' + S.bestStreak + '</b><span>langste reeks</span></div></div>' +
-      (missed.length ? '<h3>Fouten om te onthouden</h3><ul class="end-miss">' + missed.map(l => {
+      (missed.length ? '<h3>Fouten van deze ronde</h3><ul class="end-miss">' + missed.map(l => {
         const it = l.item;
-        const ans = it.kind === 'order' ? esc(it.t.join(' ')) + '.' : it.kind === 'typed' ? gapHtml(it.q, it.show, 'filled') : gapHtml(it.q, label(it.a), 'filled');
-        return '<li><div class="m-ans">' + ans + '</div>' + (it.x ? '<div class="m-x">' + it.x + '</div>' : '') + '</li>';
+        return '<li><div class="m-tag">' + esc(l.pattern) + '</div><div class="m-ans">' + answerHtml(it) + '</div>' +
+          (l.given ? '<div class="m-given">Jij: <s>' + esc(l.given) + '</s></div>' : '') +
+          (it.x ? '<div class="m-x">' + it.x + '</div>' : '') + '</li>';
       }).join('') + '</ul>' : '') +
+      commonHtml(S.game.id, new Set(missed.map(l => l.pattern))) +
       '<div class="end-btns"><button class="btn" id="againBtn">Nog een keer</button>' +
       (Misses.list(S.game.id).length ? '<a class="btn btn-ghost" href="#/spel/' + S.game.id + '/fouten">Oefen mijn fouten</a>' : '') +
+      '<a class="btn btn-ghost" href="#/regels/' + S.game.id + '">Regels van dit spel</a>' +
       '<a class="btn btn-ghost" href="#/">Naar de speelhal</a></div>';
     $('#againBtn').onclick = () => startGame(S.game.id, S.mode);
     current = null;
     show('end');
   }
 
+  // link from a pattern to the rules of its topic
+  function ruleLink(gameId, topicLabel) {
+    const g = GAMES.find(x => x.id === gameId);
+    const t = g && (g.topics.find(x => x.label === topicLabel) || (g.topics.length === 1 ? g.topics[0] : null));
+    return '<a class="rule-link" href="#/regels/' + gameId + (t ? '/' + t.id : '') + '">Regel lezen</a>';
+  }
+  // "Je vaakst gemaakte fouten" for one game (end screen)
+  function commonHtml(gameId, thisRound) {
+    const top = Patterns.top(gameId, 2, 5);
+    if (!top.length) {
+      return '<h3>Je vaakst gemaakte fouten</h3><p class="m-empty">Nog geen patronen. Na een paar rondes zie je hier welke fouten steeds terugkomen.</p>';
+    }
+    return '<h3>Je vaakst gemaakte fouten <span class="h-sub">(alle rondes van dit spel)</span></h3><ul class="end-common">' + top.map(([lab, p]) =>
+      '<li><div class="c-head"><span class="c-n">' + p.n + 'x</span><b>' + esc(lab) + '</b>' + (thisRound.has(lab) ? '<span class="c-now">ook deze ronde</span>' : '') + ruleLink(gameId, p.topic) + '</div>' +
+      (p.x ? '<div class="m-x">' + p.x + '</div>' : '') +
+      '<div class="c-ex">' + p.ex.map(e => '<div>' + e.ans + (e.given ? ' <span class="m-given">jij: <s>' + esc(e.given) + '</s></span>' : '') + '</div>').join('') + '</div></li>'
+    ).join('') + '</ul>';
+  }
+  // overview across all games (hub)
+  function hubCommonHtml() {
+    const rows = GAMES.flatMap(g => Patterns.top(g.id, 2, 5).map(([lab, p]) => ({ g, lab, p })))
+      .sort((a, b) => (b.p.n - a.p.n) || (b.p.last - a.p.last)).slice(0, 6);
+    if (!rows.length) return '';
+    return '<section class="hub-common"><div class="hc-top"><h2 class="hub-h">Je veelgemaakte fouten</h2><button type="button" class="btn btn-small btn-ghost" data-clear="">Wis alles</button></div>' +
+      '<p class="hc-note">Elk goed antwoord op een vraag die je eerder fout had, telt een fout af. Op 0 verdwijnt hij.</p><ul>' + rows.map(r =>
+      '<li><span class="c-n">' + r.p.n + 'x</span><span class="hc-lab"><b>' + esc(r.lab) + '</b><span class="hc-game">' + esc(r.g.title) + ' &middot; ' + ruleLink(r.g.id, r.p.topic) + '</span></span>' +
+      (Misses.list(r.g.id).length ? '<a class="btn btn-small" href="#/spel/' + r.g.id + '/fouten">Oefen</a>' : '') + '</li>'
+    ).join('') + '</ul></section>';
+  }
+
+  // Rules page: #/regels/<game>[/<topic>]
+  async function renderRules(id, topicId) {
+    stopCurrent();
+    const game = GAMES.find(g => g.id === id);
+    if (!game) { location.hash = '#/'; return; }
+    let data;
+    try { data = await loadAll(); } catch (e) { showDataError(e); return; }
+    const rules = data.rules[id] || {};
+    const top = Patterns.top(id, 2, 4);
+    $('#rulesBox').innerHTML =
+      '<div class="rules-head"><a class="btn btn-small btn-ghost" href="#/">&larr; Speelhal</a><h1>Regels: ' + esc(game.title) + '</h1></div>' +
+      (top.length ? '<div class="rules-mine"><h2>Hier ga jij vaak de mist in</h2><ul>' + top.map(([lab, p]) =>
+        '<li><span class="c-n">' + p.n + 'x</span> ' + esc(lab) + '</li>').join('') + '</ul>' +
+        '<button type="button" class="btn btn-small" data-clear="' + id + '">Wis fouten van dit spel</button></div>' : '') +
+      game.topics.map(t => {
+        const r = rules[t.id];
+        if (!r) return '';
+        return '<section class="rule-card" id="r-' + t.id + '"><h2>' + esc(t.label) + '</h2><ul>' + r.points.map(p => '<li>' + p + '</li>').join('') + '</ul>' +
+          (r.trick ? '<div class="rule-trick"><span class="trick-lab">Trucje</span> ' + r.trick + '</div>' : '') +
+          '<div class="rule-btns"><a class="btn" href="#/spel/' + id + '/' + t.id + '">Speel: ' + esc(t.label) + '</a>' +
+          (r.more || []).map(m => '<a class="btn btn-ghost" href="' + esc(m.href) + '">' + esc(m.label) + '</a>').join('') + '</div></section>';
+      }).join('');
+    show('rules');
+    if (topicId) { const sec = document.getElementById('r-' + topicId); if (sec) { sec.classList.add('flash'); sec.scrollIntoView({ block: 'start' }); } }
+  }
+
+  // "Wis" buttons (hub: all games, rules page: one game)
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-clear]');
+    if (!b) return;
+    const id = b.dataset.clear;
+    const g = id && GAMES.find(x => x.id === id);
+    if (!confirm(g ? 'Alle fouten van ' + g.title + ' wissen?' : 'Alle bewaarde fouten van alle spellen wissen?')) return;
+    Patterns.clear(id || null);
+    route();
+  });
+
   function route() {
+    const r = /^#\/regels\/([\w-]+)(?:\/([\w-]+))?$/.exec(location.hash);
+    if (r) { renderRules(r[1], r[2]); return; }
     const m = /^#\/spel\/([\w-]+)(?:\/([\w-]+))?$/.exec(location.hash);
     if (m) startGame(m[1], m[2] || 'normal'); else renderHub();
   }
+
 
   // ---------- global input ----------
   keyHandler = e => {
