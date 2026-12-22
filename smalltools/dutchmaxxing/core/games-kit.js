@@ -104,11 +104,12 @@
 
   // Days played and per-topic results, for the streak, the calendar and #/voortgang.
   // games.days = { 'YYYY-MM-DD': answers }, games.mixDays = { 'YYYY-MM-DD': 1 },
-  // games.stats = { 'gameId|topicId': { r, w, h: last 20 results as '1'/'0', last } }
+  // games.stats = { 'gameId|topicId': { r, w, h: last 20 results as '1'/'0', rd: last 3 rounds [{ id, h }], last } }
+  // The score is over the last 3 rounds with answers in that topic (a round only gets an entry once you answer).
   const dayKey = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
   const Stats = {
     // hard: a Zwaar answer, kept under its own key ('game|topic|zwaar') so it has its own score
-    note(gameId, item, ok, hard) {
+    note(gameId, item, ok, hard, roundId) {
       const days = store.get('games.days', {}), t = dayKey(new Date());
       days[t] = (days[t] || 0) + 1; store.set('games.days', days);
       if (!item.topicId) return;
@@ -116,6 +117,12 @@
       const x = st[k] || (st[k] = { r: 0, w: 0, h: '' });
       if (ok) x.r++; else x.w++;
       x.h = (x.h + (ok ? '1' : '0')).slice(-20); x.last = Date.now();
+      if (roundId) {
+        const rd = x.rd || (x.rd = []);
+        let cur = rd.find(z => z.id === roundId);
+        if (!cur) { cur = { id: roundId, h: '' }; rd.push(cur); if (rd.length > 3) rd.shift(); }
+        cur.h = (cur.h + (ok ? '1' : '0')).slice(-60);
+      }
       store.set('games.stats', st);
     },
     get(gameId, topicId, hard) { return store.get('games.stats', {})[gameId + '|' + topicId + (hard ? '|zwaar' : '')] || null; },
@@ -127,8 +134,11 @@
       while (days[dayKey(d)]) { n++; d.setDate(d.getDate() - 1); }
       return n;
     },
-    // recent accuracy (last 20 answers) and a plain-language verdict
+    // the answers the score counts: the last 3 rounds, or the last 20 answers for results saved before rounds were kept
+    recent(x) { return !x ? '' : x.rd && x.rd.length ? x.rd.map(z => z.h).join('') : x.h || ''; },
+    // recent accuracy (last 3 rounds) and a plain-language verdict
     level(x) {
+      if (x) x = Object.assign({}, x, { h: Stats.recent(x) });
       if (!x || x.h.length < 5) return { pct: null, cls: 'none', lab: x ? 'Te weinig gespeeld' : 'Nog niet gespeeld' };
       const pct = Math.round([...x.h].filter(c => c === '1').length / x.h.length * 100);
       if (pct >= 90 && x.h.length >= 10) return { pct, cls: 'good', lab: 'Zit erin' };

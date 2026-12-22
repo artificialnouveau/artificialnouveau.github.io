@@ -29,6 +29,7 @@
     this.game = game; this.items = items; this.mode = mode;
     this.i = 0; this.streak = 0; this.bestStreak = 0;
     this.maxHearts = game.id === 'mix' ? 5 : 3; this.hearts = this.maxHearts; this.correct = 0; this.log = []; this.ended = false;
+    this.rid = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
   }
   Session.prototype.item = function () { return this.items[this.i]; };
   // returns the cheer to float over the game: Goed! or a streak
@@ -38,7 +39,7 @@
     this.log.push({ item, ok: true });
     const gid = item.gameId || this.game.id;
     if (!helped) { Misses.clear(gid, item.key); Patterns.improve(gid, item); }
-    Stats.note(gid, item, true, this.hard);
+    Stats.note(gid, item, true, this.hard, this.rid);
     Sound.good(); hud();
     return this.streak >= 3 ? this.streak + ' op rij!' : 'Goed!';
   };
@@ -49,7 +50,7 @@
     const pattern = Patterns.record(GAMES.find(g => g.id === gid) || this.game, item, given);
     this.log.push({ item, ok: false, given, pattern });
     Misses.add(gid, item.key);
-    Stats.note(gid, item, false, this.hard);
+    Stats.note(gid, item, false, this.hard, this.rid);
     Sound.bad(); hud();
   };
   // engines schedule their next question with timers; a session that was left (stopCurrent) never moves on,
@@ -249,15 +250,15 @@
   function skillLevel(parts, hard) {
     const xs = parts.map(r => Stats.get(...r.split('/'), hard)).filter(Boolean);
     if (!xs.length) return Stats.level(null);
-    return Stats.level({ h: xs.map(x => x.h).join(''), r: 0, w: 0 });
+    return Stats.level({ h: xs.map(x => Stats.recent(x)).join(''), r: 0, w: 0 });
   }
   // the Zwaar score next to the normal one, only once there are enough Zwaar answers
   function zwaarBadge(l) {
-    return l.pct == null ? '' : '<span class="sk-pct sk-z pg-' + l.cls + '" title="Zwaar: ' + l.lab + ' (je laatste Zwaar-antwoorden)">zwaar ' + l.pct + '%</span>';
+    return l.pct == null ? '' : '<span class="sk-pct sk-z pg-' + l.cls + '" title="Zwaar: ' + l.lab + ' (je laatste 3 Zwaar-rondes)">zwaar ' + l.pct + '%</span>';
   }
   function scoreBadge(l, big) {
     return l.pct == null ? '<span class="sk-pct none' + (big ? ' big' : '') + '" title="' + l.lab + '">nieuw</span>'
-      : '<span class="sk-pct pg-' + l.cls + (big ? ' big' : '') + '" title="' + l.lab + ' (je laatste antwoorden)">' + l.pct + '%</span>';
+      : '<span class="sk-pct pg-' + l.cls + (big ? ' big' : '') + '" title="' + l.lab + ' (je laatste 3 rondes)">' + l.pct + '%</span>';
   }
   // ---------- a card and its subcards ----------
   // "Speel alles" plays every subtopic of a card together: within one game the game's own multi-topic round,
@@ -367,9 +368,10 @@
   // the normal score; a topic played only in Zwaar is listed by its Zwaar score
   function topicScore(gid, tid) {
     const x = Stats.get(gid, tid) || Stats.get(gid, tid, true);
-    if (!x || !x.h) return { pct: null, n: 0, cls: 'none' };
-    const pct = Math.round([...x.h].filter(c => c === '1').length / x.h.length * 100);
-    return { pct, n: x.h.length, cls: pct >= 90 ? 'good' : pct >= 70 ? 'mid' : 'low' };
+    const h = Stats.recent(x);
+    if (!h) return { pct: null, n: 0, cls: 'none' };
+    const pct = Math.round([...h].filter(c => c === '1').length / h.length * 100);
+    return { pct, n: h.length, cls: pct >= 90 ? 'good' : pct >= 70 ? 'mid' : 'low' };
   }
   function focusEntries() {
     const seen = new Set(), out = [];
@@ -703,7 +705,7 @@
       '<div class="rules-head"><a class="btn btn-small btn-ghost" href="#/">&larr; Speelhal</a><h1>Voortgang</h1></div>' +
       '<section class="rule-card pg-top"><div class="ht-streak"><b>' + Stats.streak() + '</b><span>dagen op rij</span></div>' +
       '<div class="pg-cal">' + calendarHtml(12) + '<p class="hc-note">' + nDays + (nDays === 1 ? ' dag' : ' dagen') + ' gespeeld, ' + total + ' antwoorden. Een omrand vakje = dagmix gedaan.</p></div></section>' +
-      '<p class="hc-note pg-note">Per onderwerp: je score over de laatste 20 antwoorden. <b>Zit erin</b> = 90% of meer over minstens 10 antwoorden.</p>' +
+      '<p class="hc-note pg-note">Per onderwerp: je score over je laatste 3 rondes (een ronde zonder antwoorden telt niet). <b>Zit erin</b> = 90% of meer over minstens 10 antwoorden.</p>' +
       GAMES.map(g => '<section class="rule-card"><h2>' + esc(g.title) + '</h2><ul class="pg-list">' + g.topics.map(t => {
         const x = Stats.get(g.id, t.id), l = Stats.level(x);
         return '<li class="pg-' + l.cls + '"><a class="pg-name" href="#/spel/' + g.id + '/' + t.id + '">' + esc(t.label) + '</a>' +
