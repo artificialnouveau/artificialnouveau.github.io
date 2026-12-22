@@ -7537,18 +7537,6 @@
  ],
  "vergelijken": [
   {
-   "q": "Mijn broer is ___ dan ik.",
-   "o": [
-    "groter",
-    "grootst",
-    "groot"
-   ],
-   "a": "groter",
-   "x": "Je vergelijkt <b>twee</b> mensen en er staat <b>dan</b>: vergrotende trap, basisvorm + <b>-er</b>. Grootst is voor drie of meer.",
-   "en": "My brother is taller than me.",
-   "rule": "Twee dingen vergelijken: -er + dan"
-  },
-  {
    "q": "Hij is even ___ als zijn vader.",
    "o": [
     "groot",
@@ -7594,18 +7582,6 @@
    "a": "dan",
    "x": "<b>Moeilijker</b> (-er) vergelijkt twee dingen die verschillen: daarna komt <b>dan</b>. Als is voor gelijk (even moeilijk als).",
    "en": "This exam was more difficult than the previous one.",
-   "rule": "Twee dingen vergelijken: -er + dan"
-  },
-  {
-   "q": "Zij is twee jaar ___ dan haar zus.",
-   "o": [
-    "ouder",
-    "oudst",
-    "oud"
-   ],
-   "a": "ouder",
-   "x": "Twee zussen en <b>dan</b>: vergrotende trap <b>ouder</b>. Oudst is voor drie of meer.",
-   "en": "She is two years older than her sister.",
    "rule": "Twee dingen vergelijken: -er + dan"
   },
   {
@@ -7681,18 +7657,6 @@
    "rule": "Spelling van -er / -st"
   },
   {
-   "q": "Het water is vandaag ___ dan gisteren.",
-   "o": [
-    "kouder",
-    "koudder",
-    "meer koud"
-   ],
-   "a": "kouder",
-   "x": "Koud + <b>-er</b> = kouder. Geen dubbele d: na ou (een lange klank) verdubbel je niet.",
-   "en": "The water is colder today than yesterday.",
-   "rule": "Spelling van -er / -st"
-  },
-  {
    "q": "Het weer is vandaag ___ dan gisteren.",
    "o": [
     "beter",
@@ -7753,18 +7717,6 @@
    "rule": "Onregelmatig: goed, graag, veel, weinig"
   },
   {
-   "q": "Hij heeft ___ boeken dan ik.",
-   "o": [
-    "meer",
-    "meest",
-    "veeler"
-   ],
-   "a": "meer",
-   "x": "<b>Veel</b> is onregelmatig: veel, <b>meer</b>, meest. Met dan: meer.",
-   "en": "He has more books than me.",
-   "rule": "Onregelmatig: goed, graag, veel, weinig"
-  },
-  {
    "q": "De ___ mensen werken van negen tot vijf.",
    "o": [
     "meeste",
@@ -7789,18 +7741,6 @@
    "rule": "Onregelmatig: goed, graag, veel, weinig"
   },
   {
-   "q": "Het wordt steeds ___.",
-   "o": [
-    "kouder",
-    "koud",
-    "koudst"
-   ],
-   "a": "kouder",
-   "x": "<b>Steeds</b> + vergrotende trap = it keeps getting ...: steeds kouder, steeds beter.",
-   "en": "It is getting colder and colder.",
-   "rule": "Twee dingen vergelijken: -er + dan"
-  },
-  {
    "q": "Hoe meer je oefent, hoe ___ je wordt.",
    "o": [
     "beter",
@@ -7823,6 +7763,246 @@
    "x": "Hard + <b>-er</b> = harder, gevolgd door dan. Veel versterkt de vergelijking: veel harder.",
    "en": "He drives much faster than is allowed.",
    "rule": "Twee dingen vergelijken: -er + dan"
+  },
+  {
+   "q": "We zoeken een ___ huis dan dit. (groot)",
+   "o": [
+    "groter",
+    "grotere",
+    "grootste"
+   ],
+   "a": "groter",
+   "x": "<b>een</b> + <b>het</b>-woord (het huis): geen -e. Dus <b>een groter huis</b>, net als <i>een groot huis</i>.",
+   "en": "We are looking for a bigger house than this one.",
+   "rule": "Een + het-woord: <b>geen -e</b>, ook niet bij -er"
+  },
+  {
+   "q": "Ik heb een ___ fiets gekocht dan mijn vorige. (duur)",
+   "o": [
+    "duurdere",
+    "duurder",
+    "duurste"
+   ],
+   "a": "duurdere",
+   "x": "<b>de fiets</b> is een de-woord: het bijvoeglijk naamwoord krijgt -e: <b>een duurdere fiets</b>. Na -r komt <b>-der</b>: duur, duurder.",
+   "en": "I bought a more expensive bike than my previous one.",
+   "rule": "De-woord of de / het ervoor: <b>-e</b> erachter"
+  },
+  {
+   "q": "Dit is een ___ probleem dan we dachten. (groot)",
+   "o": [
+    "groter",
+    "grotere",
+    "grootste"
+   ],
+   "a": "groter",
+   "x": "<b>het probleem</b> met <b>een</b>: geen -e. <b>Een groter probleem.</b>",
+   "en": "This is a bigger problem than we thought.",
+   "rule": "Een + het-woord: <b>geen -e</b>, ook niet bij -er"
+  },
+  {
+   "q": "Ze kreeg een ___ cijfer dan ik. (hoog)",
+   "o": [
+    "hoger",
+    "hogere",
+    "hoogste"
+   ],
+   "a": "hoger",
+   "x": "<b>het cijfer</b> met <b>een</b>: geen -e. <b>Een hoger cijfer.</b> Let op de spelling: hoog, ho-ger (open lettergreep, één o).",
+   "en": "She got a higher mark than me.",
+   "rule": "Een + het-woord: <b>geen -e</b>, ook niet bij -er"
+  },
+  {
+   "q": "Hij is de ___ speler van het hele team. (goed)",
+   "o": [
+    "beste",
+    "betere",
+    "best"
+   ],
+   "a": "beste",
+   "x": "Het hele team = meer dan twee: overtreffende trap. <b>de</b> + naamwoord: met -e: <b>de beste speler</b>. Goed, beter, best is onregelmatig.",
+   "en": "He is the best player of the whole team.",
+   "rule": "Overtreffende trap voor een naamwoord: -ste"
+  },
+  {
+   "q": "Dit is de ___ tekst die ik ooit heb geschreven. (moeilijk)",
+   "o": [
+    "moeilijkste",
+    "moeilijkere",
+    "moeilijkst"
+   ],
+   "a": "moeilijkste",
+   "x": "<b>ooit</b>: van alles wat je schreef, dus overtreffende trap. Voor een naamwoord met <b>de</b>: <b>-ste</b>.",
+   "en": "This is the most difficult text I have ever written.",
+   "rule": "Overtreffende trap voor een naamwoord: -ste"
+  },
+  {
+   "q": "Dit is het ___ boek dat ik ken. (interessant)",
+   "o": [
+    "interessantste",
+    "interessanter",
+    "interessantst"
+   ],
+   "a": "interessantste",
+   "x": "Van alle boeken: overtreffende trap. Voor een naamwoord met <b>het</b>: <b>-ste</b>. (Ook goed in het echt: <i>het meest interessante boek</i>.)",
+   "en": "This is the most interesting book I know.",
+   "rule": "Overtreffende trap voor een naamwoord: -ste"
+  },
+  {
+   "q": "Hij nam de ___ trein van de dag. (laat)",
+   "o": [
+    "laatste",
+    "latere",
+    "laatst"
+   ],
+   "a": "laatste",
+   "x": "<b>van de dag</b>: van alle treinen, dus de overtreffende trap: <b>de laatste trein</b>.",
+   "en": "He took the last train of the day.",
+   "rule": "Overtreffende trap voor een naamwoord: -ste"
+  },
+  {
+   "q": "Kom zo ___ mogelijk. (snel)",
+   "o": [
+    "snel",
+    "sneller",
+    "snelst"
+   ],
+   "a": "snel",
+   "x": "<b>zo ... mogelijk</b> heeft altijd de <b>basisvorm</b>: zo snel mogelijk, zo goed mogelijk.",
+   "en": "Come as quickly as possible.",
+   "rule": "Zo ... mogelijk: basisvorm"
+  },
+  {
+   "q": "Dit huis is twee keer zo ___ als dat huis. (groot)",
+   "o": [
+    "groot",
+    "groter",
+    "grootst"
+   ],
+   "a": "groot",
+   "x": "<b>zo ... als</b> (ook: twee keer zo ... als) heeft de <b>basisvorm</b>. Met -er hoort <i>dan</i>: twee keer groter dan.",
+   "en": "This house is twice as big as that house.",
+   "rule": "Even / zo ... als: basisvorm"
+  },
+  {
+   "q": "Hoe ___ het wordt, hoe minder mensen buiten zijn. (koud)",
+   "o": [
+    "kouder",
+    "koudst",
+    "koud"
+   ],
+   "a": "kouder",
+   "x": "<b>hoe ... hoe</b>: twee keer de vergrotende trap (-er). Na <i>hoe</i> komt het werkwoord achteraan: hoe kouder het <b>wordt</b>.",
+   "en": "The colder it gets, the fewer people are outside.",
+   "rule": "Hoe ... hoe: -er"
+  },
+  {
+   "q": "Hoe ___ je slaapt, hoe beter je je voelt. (lang)",
+   "o": [
+    "langer",
+    "langst",
+    "lang"
+   ],
+   "a": "langer",
+   "x": "<b>hoe ... hoe</b>: vergrotende trap, twee keer: hoe <b>langer</b> ..., hoe <b>beter</b> ...",
+   "en": "The longer you sleep, the better you feel.",
+   "rule": "Hoe ... hoe: -er"
+  },
+  {
+   "q": "Dit is veel ___ dan ik had verwacht. (makkelijk)",
+   "o": [
+    "makkelijker",
+    "meer makkelijk",
+    "makkelijkst"
+   ],
+   "a": "makkelijker",
+   "x": "Gewone bijvoeglijke naamwoorden krijgen <b>-er</b>, ook lange: makkelijker, moeilijker. <i>Meer makkelijk</i> bestaat niet. <b>Veel</b> maakt het sterker: veel makkelijker.",
+   "en": "This is much easier than I had expected.",
+   "rule": "Twee dingen vergelijken: -er + dan"
+  },
+  {
+   "q": "Het wordt steeds ___ om een huis te vinden. (moeilijk)",
+   "o": [
+    "moeilijker",
+    "moeilijkere",
+    "moeilijkst"
+   ],
+   "a": "moeilijker",
+   "x": "<b>steeds</b> + vergrotende trap = more and more. Na <i>wordt</i> staat het los (geen naamwoord erachter): geen -e.",
+   "en": "It is getting harder and harder to find a house.",
+   "rule": "Steeds + -er"
+  },
+  {
+   "q": "Ik heb ___ geld dan vorig jaar, want ik werk minder. (weinig)",
+   "o": [
+    "minder",
+    "weiniger",
+    "minst"
+   ],
+   "a": "minder",
+   "x": "<b>weinig, minder, minst</b> is onregelmatig. <i>Weiniger</i> bestaat niet.",
+   "en": "I have less money than last year, because I work less.",
+   "rule": "Onregelmatig: weinig, minder, minst"
+  },
+  {
+   "q": "De ___ mensen vonden het plan goed: 80 procent. (veel)",
+   "o": [
+    "meeste",
+    "meer",
+    "meest"
+   ],
+   "a": "meeste",
+   "x": "<b>veel, meer, meest</b>. Voor een naamwoord met <b>de</b>: <b>de meeste</b> mensen.",
+   "en": "Most people liked the plan: 80 percent.",
+   "rule": "Onregelmatig: veel, meer, meest"
+  },
+  {
+   "q": "Hij heeft de ___ ervaring van ons allemaal. (veel)",
+   "o": [
+    "meeste",
+    "meer",
+    "meest"
+   ],
+   "a": "meeste",
+   "x": "Van ons allemaal: overtreffende trap, met <b>de</b> ervoor: <b>de meeste</b> ervaring.",
+   "en": "He has the most experience of all of us.",
+   "rule": "Onregelmatig: veel, meer, meest"
+  },
+  {
+   "q": "Het is ___ dan vijf kilometer naar het station. (ver)",
+   "o": [
+    "verder",
+    "verst",
+    "verre"
+   ],
+   "a": "verder",
+   "x": "<b>ver, verder, verst</b>. Na -r komt <b>-der</b>, net als duurder en lekkerder.",
+   "en": "It is further than five kilometres to the station.",
+   "rule": "Na -r: -der"
+  },
+  {
+   "q": "In de zomer zijn de dagen ___ dan in de winter. (lang)",
+   "o": [
+    "langer",
+    "langere",
+    "langst"
+   ],
+   "a": "langer",
+   "x": "Na <b>zijn</b> staat het bijvoeglijk naamwoord los (geen naamwoord erachter): <b>geen -e</b>, ook niet bij -er.",
+   "en": "In summer the days are longer than in winter.",
+   "rule": "Na zijn / worden: geen -e"
+  },
+  {
+   "q": "Het ___ wat je kunt doen, is rustig blijven. (goed)",
+   "o": [
+    "beste",
+    "betere",
+    "best"
+   ],
+   "a": "beste",
+   "x": "<b>Het beste wat</b> ...: hier is <i>beste</i> een zelfstandig gebruikt woord (het beste = the best thing), dus met -e.",
+   "en": "The best thing you can do is stay calm.",
+   "rule": "Overtreffende trap voor een naamwoord: -ste"
   }
  ],
  "vergelijken_contrast": [
