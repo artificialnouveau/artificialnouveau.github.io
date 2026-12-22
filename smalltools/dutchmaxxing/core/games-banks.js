@@ -348,9 +348,54 @@
   const WEAK_PREPS = ['denken aan', 'deelnemen aan', 'twijfelen aan', 'zich ergeren aan', 'gewend zijn aan', 'bijdragen aan', 'lijden aan', 'wennen aan',
     'zoeken naar', 'zorgen voor', 'klagen over', 'lachen om', 'bestaan uit', 'reageren op', 'hopen op', 'lijden onder', 'zich aanpassen aan', 'recht hebben op'];
 
-  // Ten games; each has topics. "Mix" (the default) interleaves all topics
+  // Eleven games; each has topics. "Mix" (the default) interleaves all topics
   // evenly; a topic link plays only that topic.
   const prepsAll = d => d.preps.map(p => prepItem(p.phrase, p.prep, p.example, p.en, p.example_en, p.id));
+  // Voorzetselrenner: only the verb or phrase (wachten ___), so you learn which
+  // preposition belongs to which verb. The idea behind each preposition helps it stick.
+  const PREP_IDEA = {
+    op: 'op = gericht op iets (een doel, iets wat komt): wachten, hopen, rekenen, reageren, letten op.',
+    aan: 'aan = in je hoofd of handen bezig met iets: denken, twijfelen, wennen, werken, deelnemen aan.',
+    van: 'van = iets komt van iets af, of een gevoel dat iets je geeft: houden, genieten, schrikken, afhangen van.',
+    met: 'met = samen met, of beginnen en stoppen: trouwen, praten, stoppen, beginnen, omgaan met.',
+    voor: 'voor = ten behoeve van, of angst: zorgen, kiezen, bang zijn, zich inzetten voor.',
+    over: 'over = het onderwerp: praten, nadenken, klagen, tevreden zijn over.',
+    in: 'in = geloof en interesse: geloven, geïnteresseerd zijn, zich verdiepen in.',
+    naar: 'naar = een richting of verlangen: kijken, zoeken, luisteren, verlangen naar.',
+    om: 'om = een verzoek of een reden: vragen, lachen, huilen, gaan om.',
+    tegen: 'tegen = ertegenin: protesteren, zich verzetten, kunnen, waarschuwen tegen.',
+    bij: 'bij = erbij horen of helpen: helpen, horen, passen bij.',
+    uit: 'uit = waar iets uit bestaat of vandaan komt: bestaan, afkomstig zijn, blijken uit.',
+    tot: 'tot = het eindpunt: behoren, leiden, beperken tot.',
+    onder: 'onder = eronder lijden: lijden onder.',
+  };
+  const isPhrase = p => /\b(zijn|hebben|maken|geven|doen|krijgen|nemen|komen|raken|houden)\b/.test(p.phrase.replace(/^zich\s+/, '').split(' ').slice(1, -1).join(' ')) || p.phrase.replace(/^zich\s+/, '').split(' ').length > 3;
+  // contrast sets: one choice per sentence, the same options for every sentence,
+  // then a table that puts the meanings next to each other
+  function setItems(list, prefix) {
+    return (list || []).map(st => ({
+      kind: 'set', engine: 'contrast', key: prefix + ':' + st.parts.map(x => x.q).join('|'), title: st.verb || st.title || '',
+      parts: st.parts, o: st.o, table: st.table || [], th: st.th || null, x: st.x || '', rule: st.rule || ('Verschil: ' + (st.verb || st.title || '')),
+    }));
+  }
+  const headOf = p => p.phrase.replace(new RegExp('\\s' + p.prep + '$'), '').replace(/^zich\s+/, '');
+  // every preposition a verb can take (helpen met / helpen bij): never offer another right one as wrong
+  function prepRunItems(d, filter) {
+    const byHead = {};
+    d.preps.forEach(p => { (byHead[headOf(p)] = byHead[headOf(p)] || new Set()).add(p.prep); });
+    return d.preps.filter(filter || (() => true)).map(p => prepRunItem(p, byHead[headOf(p)]));
+  }
+  function prepRunItem(p, valid) {
+    const other = [...(valid || [])].filter(x => x !== p.prep);
+    const pool = [...shuffle(CONFUSE[p.prep] || []), ...shuffle(PREPS)].filter(x => x !== p.prep && !other.includes(x));
+    const conf = [...new Set(pool)].slice(0, 2);
+    const q = (blankWord(p.phrase, p.prep) || p.phrase + ' ___');
+    return {
+      kind: 'choice', key: 'vzr:' + p.id, q: '<b>' + esc(q) + '</b> <span class="q-hint">' + esc(p.en) + '</span>', o: shuffle([p.prep, ...conf]), a: p.prep,
+      x: '<b>' + esc(p.phrase) + '</b> = ' + esc(p.en) + (p.example ? '<br>' + esc(p.example) : '') + (PREP_IDEA[p.prep] ? '<br><span class="x-idea">' + PREP_IDEA[p.prep] + '</span>' : ''),
+      en: p.example_en || '', rule: 'Werkwoorden en uitdrukkingen met ' + p.prep, alsoOk: other,
+    };
+  }
   const GAMES = [
     // Werkwoorden
     { id: 'werkwoordbaas', group: 'Werkwoorden', engine: 'boss', title: 'Werkwoordbaas', sub: 'Type the verb form: present tense and dt, past tense of strong verbs, perfectum, plusquamperfectum',
@@ -372,13 +417,15 @@
         { id: 'modalen', label: 'Modale werkwoorden', build: d => chooseItems(d.gram.modalen, 'mod') },
         { id: 'te', label: 'Te / om te / geen te', build: d => chooseItems(d.gram.te_om, 'te') },
         { id: 'zou', label: 'Zou / zal', build: d => chooseItems(d.gram.zou, 'zou') },
+        { id: 'verschil', label: 'Verschil: zet naast elkaar', round: 6, build: d => setItems(d.gram.mod_contrast, 'mc') },
       ] },
 
     // Zinnen
-    { id: 'er', group: 'Zinnen', engine: 'bomb', title: 'Er-bom', sub: 'Use er: there is, erop / eraan / ermee, ik heb er twee, ik ben er geweest',
+    { id: 'er', group: 'Zinnen', engine: 'bomb', title: 'Er-bom', sub: 'Use er: there is, erop / eraan / ermee, ik heb er twee, ik ben er geweest, and when to say hem / het / ze or op hem instead',
       topics: [
         { id: 'er-of-niet', label: 'Er of niets', build: d => chooseItems(d.gram.er_of_niet, 'ern', ['er', 'niets']) },
         { id: 'er-vz', label: 'Er + voorzetsel', build: d => chooseItems(d.gram.er_vz, 'ervz') },
+        { id: 'verwijzen', label: 'Hem, het, ze of er?', build: d => chooseItems(d.gram.er_verwijzen, 'erv') },
         { id: 'er-getal', label: 'Er bij getal en plaats', build: d => chooseItems(d.gram.er_getal_plaats, 'ergp') },
       ] },
     { id: 'zinnenbouwer', group: 'Zinnen', engine: 'build', title: 'Zinnenbouwer', sub: 'Put the blocks in order: word order, split er, het / er / preposition, separable verbs, want / omdat / daarom',
@@ -398,6 +445,7 @@
         { id: 'zijn-haar', label: 'Zijn / haar / hun / zich', build: d => chooseItems(d.gram.zijn_haar_zich, 'zh') },
         { id: 'hun-hen', label: 'Hun / hen / ze', build: d => chooseItems(d.gram.hun_hen, 'hh') },
         { id: 'zich', label: 'Zich (wederkerend)', build: d => chooseItems(d.gram.zich, 'zi') },
+        { id: 'verschil', label: 'Verschil: zet naast elkaar', round: 6, build: d => setItems(d.gram.gram_contrast, 'gc') },
       ] },
 
     // Woorden
@@ -407,6 +455,7 @@
         { id: 'niet-geen', label: 'Niet / geen', build: d => chooseItems(d.gram.niet_geen, 'ng', ['niet', 'geen']) },
         { id: 'adjectief', label: 'Mooi / mooie', build: d => chooseItems(d.gram.adjectief_e, 'adj') },
         { id: 'dan-als', label: 'Dan / als', build: d => chooseItems(d.gram.dan_als, 'da') },
+        { id: 'verschil', label: 'Verschil: zet naast elkaar', round: 6, build: d => setItems(d.gram.snel_contrast, 'sc') },
       ] },
     { id: 'voorzetsels', group: 'Woorden', engine: 'bomb', title: 'Voorzetselbom', sub: 'Fixed prepositions',
       topics: [
@@ -416,6 +465,13 @@
           return PREPS.includes(last) ? prepItem(v.nl, last, v.example, v.en, '', 'h4:' + v.nl) : null;
         }).filter(Boolean) },
         { id: 'alle', label: 'Alle', build: prepsAll },
+      ] },
+    { id: 'voorzetselrenner', group: 'Woorden', engine: 'runner', title: 'Voorzetselrenner', sub: 'Which preposition goes with which verb or phrase? Only the verb is shown (wachten ___): learn them as one block.',
+      topics: [
+        { id: 'werkwoorden', label: 'Werkwoord + vz', build: d => prepRunItems(d, p => !isPhrase(p)) },
+        { id: 'uitdrukkingen', label: 'Zijn / hebben + vz', build: d => prepRunItems(d, isPhrase) },
+        { id: 'alle', label: 'Alle', build: d => prepRunItems(d) },
+        { id: 'verschil', label: 'Verschil: aan / van / over', round: 6, build: d => setItems(d.gram.vz_contrast, 'vzc') },
       ] },
     { id: 'woordkoppel', group: 'Woorden', engine: 'match', title: 'Woordkoppel', sub: 'Match Dutch words to their meaning, 6 at a time. Words you missed come back first.',
       topics: [

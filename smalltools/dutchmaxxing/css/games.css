@@ -539,3 +539,49 @@ h1, h2, h3, .sh-logo, .hud-title { font-family: 'Syne', sans-serif; font-weight:
   .pg-list .pg-bar { grid-column: 1 / -1; grid-row: 2; }
   .pg-list .pg-lab { display: none; }
 }
+
+/* ---------- Zwaar (bonus): type the Dutch yourself ---------- */
+.btn-hard { background: var(--ink); color: #fff; }
+.btn-hard:hover { color: #fff; }
+.ty-wrap { position: relative; max-width: 720px; margin: 0 auto; }
+.ty-form { margin-top: 6px; }
+.ty-actions { display: flex; justify-content: flex-end; margin-top: 10px; }
+.ty-note { display: inline-block; margin-top: 6px; padding: 2px 8px; border-radius: 6px; background: var(--mondrian-blue); color: #fff; font-weight: 600; }
+.stage-typ .prompt .q-hint b { color: var(--ink); }
+@media (max-width: 640px) {
+  .ty-form input { font-size: 18px; padding: 9px 12px; }
+}
+
+/* hub tile: recent % correct and the topic to work on */
+.tile-score { font-size: 13px; color: #333; }
+.ts { font-weight: 700; padding: 1px 7px; border-radius: 999px; border: 2px solid var(--ink); background: #fff; }
+.ts-good { background: #dcf3e5; }
+.ts-mid { background: #fff3c4; }
+.ts-low { background: #fbd9d9; }
+.ts-lab { color: #666; }
+.tile-weak { font-size: 13px; color: #333; }
+.tile-weak a { color: var(--ink); font-weight: 700; }
+.tile-weak .pg-low, .tile-weak .pg-mid { font-weight: 700; }
+.x-idea { display: inline-block; margin-top: 4px; color: #444; font-size: 13px; }
+
+/* ---------- contrast sets: one choice per sentence, then the differences ---------- */
+.ct-wrap { background: var(--paper); border: var(--line); border-radius: var(--r); box-shadow: var(--pop); padding: 16px; }
+.ct-title { display: inline-block; margin-left: 6px; font-size: 14px; padding: 2px 8px; border-radius: 8px; background: var(--ink); color: #fff; vertical-align: middle; }
+.ct-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.ct-row { border: 3px solid var(--ink); border-radius: 12px; padding: 10px 12px; background: #fff; }
+.ct-row.ok { background: #e9f7ef; border-color: var(--mondrian-green); }
+.ct-row.bad { background: #fdecec; border-color: var(--mondrian-red); }
+.ct-q { font-size: 18px; font-weight: 600; line-height: 1.5; }
+.ct-q .gap.chosen { background: #dbe8fb; border-bottom-color: var(--mondrian-blue); }
+.ct-opts { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.ct-opt { font: 700 15px 'Space Grotesk', sans-serif; padding: 6px 14px; border: 3px solid var(--ink); border-radius: 10px; background: #fff; cursor: pointer; touch-action: manipulation; }
+.ct-opt.on { background: var(--mondrian-blue); color: #fff; }
+.ct-in { margin-top: 8px; font: 600 17px 'Space Grotesk', sans-serif; padding: 6px 10px; border: 3px solid var(--ink); border-radius: 10px; width: 12em; max-width: 100%; }
+.ct-was { font-size: 14px; color: #8a1c1c; font-weight: 500; }
+.ct-en { font-size: 13px; color: #555; font-style: italic; margin-top: 2px; }
+.ct-actions { display: flex; justify-content: flex-end; align-items: center; gap: 12px; margin-top: 14px; }
+.ct-score { font-weight: 700; }
+.ct-score.good { color: var(--mondrian-green); }
+.ct-score.bad { color: var(--mondrian-red); }
+.ct-wrap .rule-table-wrap { margin-top: 14px; }
+.ct-wrap .btn[disabled] { opacity: .45; cursor: default; transform: none; }

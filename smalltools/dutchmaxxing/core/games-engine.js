@@ -15,7 +15,12 @@
     bomb: 'Kies het goede antwoord voordat de lont op is. Tik, klik of druk 1 tot 5.',
     boss: 'Typ het antwoord en druk Enter. Elk goed antwoord is een klap voor de baas.',
     build: 'Klik de blokjes in de goede volgorde (of druk 1 tot 9). Backspace = terug.',
+    contrast: 'Kies voor elke zin het goede woord (tik, of druk 1 tot 3 voor de eerste lege zin) en druk op Check. Daarna zie je de zinnen naast elkaar met het verschil in een tabel.',
+    typ: 'Zwaar: geen keuzes en geen blokjes. Typ het Nederlands en druk Enter. Hoofdletters en leestekens tellen niet, spelling wel. Dubbele punten per goed antwoord.',
   };
+  // Zwaar (bonus) is offered for every game that does not already make you type
+  const hasHard = g => g.engine !== 'boss';
+  const ROUND_HARD = 10;
 
   // ---------- sound ----------
   const Sound = {
@@ -96,8 +101,25 @@
   }
   function answerHtml(it) {
     if (it.kind === 'pair') return it.q;
+    if (it.kind === 'set') return it.parts.map(pt => gapHtml(esc(pt.q), label(pt.a), 'filled')).join('<br>');
     return it.kind === 'order' ? esc(it.t.join(' ')) + '.' : it.kind === 'typed' ? gapHtml(it.q, it.show, 'filled') : gapHtml(it.q, label(it.a), 'filled');
   }
+  // last rounds per game, for the "% goed" on the hub tiles
+  // games.rounds = { gameId: [{ c: correct, n: answered, z: 1 if zwaar, t }] } (newest last, max 10)
+  const Rounds = {
+    add(id, c, n, hard) {
+      if (!n) return;
+      const all = store.get('games.rounds', {}), l = all[id] || (all[id] = []);
+      l.push({ c, n, z: hard ? 1 : 0, t: Date.now() });
+      all[id] = l.slice(-10); store.set('games.rounds', all);
+    },
+    // % correct over the last k rounds of one kind (normal or zwaar)
+    pct(id, hard, k) {
+      const l = (store.get('games.rounds', {})[id] || []).filter(r => !!r.z === !!hard).slice(-(k || 5));
+      const n = l.reduce((a, r) => a + r.n, 0);
+      return n ? { pct: Math.round(l.reduce((a, r) => a + r.c, 0) / n * 100), rounds: l.length } : null;
+    },
+  };
   const Best = {
     get(id) { return (store.get('games.best', {})[id]) || 0; },
     set(id, v) { const b = store.get('games.best', {}); if (v > (b[id] || 0)) { b[id] = v; store.set('games.best', b); return true; } return false; },
@@ -234,8 +256,8 @@
     this.i++;
     if (this.hearts <= 0 || this.i >= this.items.length) { endGame(); return false; }
     hud();
-    // Dagmix: the next item may belong to another engine; swap engines and let the new one set up
-    if (this.mixed && this.items[this.i].engine !== this.items[this.i - 1].engine) { mountEngine(this); return false; }
+    // the next item may need another engine (Dagmix, or a contrast set in a mix): swap engines and let the new one set up
+    if (engineOf(this, this.items[this.i]) !== engineOf(this, this.items[this.i - 1])) { mountEngine(this); return false; }
     if (this.mixed) mixTitle(this);
     return true;
   };
@@ -690,10 +712,228 @@
     return { key() {}, stop() {} };
   }
 
-  const ENGINES = { runner, bomb, boss, build, match };
+  // ======================================================================
+  // ZWAAR (bonus): no options, no blocks; type the Dutch yourself.
+  // choice -> the missing word, order -> the whole sentence, pair -> the Dutch word.
+  // ======================================================================
+  const NORM = { punct: 'all' };
+  const words = s => normalizeAnswer(s, NORM).split(' ').filter(Boolean);
+  // accepted forms of a word list entry: "toegeven (aan)" -> toegeven aan / toegeven,
+  // "zich inzetten voor" -> also "inzetten voor", "de schaats" -> also "schaats"
+  function pairForms(nl) {
+    const out = new Set();
+    String(nl).split(/\s*\/\s*/).forEach(f => {
+      [f, f.replace(/[()]/g, ''), f.replace(/\s*\([^)]*\)/g, '')].forEach(v => {
+        v = v.trim(); if (!v) return;
+        out.add(v); out.add(v.replace(/^(de|het|een|zich)\s+/i, ''));
+      });
+    });
+    return [...out];
+  }
+  const glosses = en => String(en || '').toLowerCase().split(/\s*[\/;]\s*/).map(g => g.replace(/\([^)]*\)/g, '').replace(/^to\s+/, '').trim()).filter(Boolean);
+  function typ(S, field, prompt) {
+    const wrap = el('div', 'ty-wrap',
+      '<form class="bs-form ty-form"><input id="tyInput" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="200">' +
+      '<button class="btn" type="submit">Check <span class="kbd">Enter</span></button></form>' +
+      '<div class="ty-actions"><button class="btn btn-ghost btn-small" type="button" data-act="skip">Weet ik niet</button></div>');
+    field.appendChild(wrap);
+    const form = $('form', wrap), input = $('input', wrap);
+    let live = false, t0 = 0;
+
+    function sentenceOf(it) { return it.t.join(' ') + '.'; }
+    function setup() {
+      const it = S.item();
+      let q, hint;
+      if (it.kind === 'order') {
+        q = esc(it.en); hint = 'Typ de hele zin in het Nederlands.';
+        input.placeholder = 'Typ de zin...';
+      } else if (it.kind === 'pair') {
+        q = esc(it.en); hint = 'Typ het Nederlandse woord of de uitdrukking.';
+        input.placeholder = 'Typ het Nederlands...';
+      } else {
+        q = gapHtml(it.q);
+        const long = String(it.a).split(' ').length > 2;
+        hint = long ? 'Typ wat er op de plek van ? hoort (een hele zin).' + (it.en ? ' <i>' + esc(it.en) + '</i>' : '') : 'Typ wat er op de plek van ? hoort.';
+        if ((it.o || []).includes('niets')) hint += ' Hoort er niets? Typ dan een streepje (-).';
+        input.placeholder = 'Typ je antwoord...';
+      }
+      prompt.innerHTML = '<div class="q">' + q + '</div><div class="q-hint">' + hint + '</div>';
+      input.value = ''; input.disabled = false; input.focus({ preventScroll: true });
+      live = true; t0 = performance.now();
+    }
+    // 'ok' | 'accent' (right but accents off) | { note } (right, with a remark) | false
+    function judge(it, val) {
+      const v = val.trim();
+      const tryBoth = list => grade(v, list, NORM) ? 'ok' : grade(v, list, Object.assign({ diacritics: true }, NORM)) ? 'accent' : false;
+      if (it.kind === 'order') return tryBoth([it.t, ...(it.alt || [])].map(s => s.join(' ')));
+      if (it.kind === 'pair') {
+        const r = tryBoth(pairForms(it.nl));
+        if (r) return normalizeAnswer(v, NORM) === normalizeAnswer(it.nl, NORM) || r === 'accent' ? r : { note: 'Helemaal: ' + it.nl };
+        // another word with the same meaning also counts
+        const mine = new Set(glosses(it.en));
+        const twin = (S.pool || []).find(p => p.kind === 'pair' && p.nl !== it.nl && glosses(p.en).some(g => mine.has(g)) && tryBoth(pairForms(p.nl)));
+        return twin ? { note: 'Ook goed. Hier werd bedoeld: ' + it.nl } : false;
+      }
+      if (it.a === 'niets') return /^(-|–|niets|\(niets\)|0)?$/i.test(v) ? 'ok' : false;
+      const r = tryBoth([it.a]);
+      if (r) return r;
+      // a verb that also takes another preposition (helpen met / bij)
+      return (it.alsoOk || []).some(x => tryBoth([x])) ? { note: 'Kan ook. Hier: ' + it.a } : false;
+    }
+    function answerShown(it) {
+      if (it.kind === 'order') return '<b>' + esc(sentenceOf(it)) + '</b>';
+      if (it.kind === 'pair') return '<b>' + esc(it.nl) + '</b> = ' + esc(it.en) + (it.example ? '<div class="mt-ex">' + esc(it.example) + ' ' + sayBtn(it.example, 'Zin') + '</div>' : '');
+      return gapHtml(it.q, label(it.a), 'filled');
+    }
+    // for a sentence: same words in the wrong order -> the order explanation; else which words are missing or extra
+    function sentenceHint(it, val) {
+      const want = words(it.t.join(' ')), got = words(val);
+      const count = l => l.reduce((m, w) => m.set(w, (m.get(w) || 0) + 1), new Map());
+      const cw = count(want), cg = count(got);
+      const missing = [...cw].flatMap(([w, n]) => Array(Math.max(0, n - (cg.get(w) || 0))).fill(w));
+      const extra = [...cg].flatMap(([w, n]) => Array(Math.max(0, n - (cw.get(w) || 0))).fill(w));
+      if (!missing.length && !extra.length) return orderHint(want, got);
+      return '<div class="fb-x fb-where">' +
+        (missing.length ? 'Ontbreekt of anders gespeld: <b>' + missing.map(esc).join(', ') + '</b>. ' : '') +
+        (extra.length ? 'Hoort er niet in: <s>' + extra.map(esc).join(', ') + '</s>.' : '') + '</div>';
+    }
+    function submit(val) {
+      if (!live) return;
+      const it = S.item(), r = val == null ? false : judge(it, val);
+      live = false; input.disabled = true;
+      if (r) {
+        const secs = (performance.now() - t0) / 1000;
+        // typing is harder than picking: double base points, plus a little for speed
+        const pts = S.right(it, 100 + Math.round(Math.max(0, 20 - secs) * 3));
+        floatText(wrap, '+' + pts, 'good', wrap.clientWidth / 2 - 30, -10);
+        const note = r === 'accent' ? 'Let op de accenten: ' + (it.kind === 'pair' ? it.nl : it.kind === 'order' ? sentenceOf(it) : it.a) : r.note;
+        if (it.kind === 'choice') prompt.querySelector('.q').innerHTML = gapHtml(it.q, label(it.a), 'filled');
+        else prompt.querySelector('.q-hint').innerHTML = answerShown(it) + (note ? '<div class="ty-note">' + esc(note) + '</div>' : '');
+        if (it.kind === 'choice' && note) prompt.querySelector('.q-hint').innerHTML = '<span class="ty-note">' + esc(note) + '</span>';
+        const wait = it.kind === 'choice' && !note ? 600 : 1600;
+        setTimeout(() => { if (S.advance()) setup(); }, RM ? Math.min(wait, 800) : wait);
+      } else {
+        shake(wrap);
+        const given = val == null ? '(weet ik niet)' : val.trim() || '(niets)';
+        S.wrong(it, given);
+        const extra = it.kind === 'order' && val ? sentenceHint(it, val) : '';
+        setTimeout(() => {
+          // last heart too: show the explanation first, game over comes after Verder
+          showFeedback(explainHtml(it, answerShown(it), given, extra), () => { if (S.advance()) setup(); });
+        }, 350);
+      }
+    }
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const it = S.item();
+      // an empty answer only counts when nothing belongs in the gap
+      const canEmpty = it.kind === 'choice' && (it.o || []).includes('niets');
+      if (!input.value.trim() && !canEmpty) return;
+      submit(input.value.trim() || canEmpty ? input.value : null);
+    });
+    wrap.addEventListener('click', e => { const b = e.target.closest('[data-act="skip"]'); if (b) submit(null); });
+    setup();
+    return { key() {}, stop() {} };
+  }
+
+  // ======================================================================
+  // CONTRAST: several sentences, the same few options; pick one per sentence.
+  // Afterwards the sentences stay on screen next to a table of the differences.
+  // ======================================================================
+  function contrast(S, field, prompt) {
+    const wrap = el('div', 'ct-wrap');
+    field.appendChild(wrap);
+    let picks = [], opts = [], live = false;
+    const ready = () => picks.every(p => p != null && p !== '');
+    function setup() {
+      const it = S.item();
+      opts = shuffle(it.o); picks = it.parts.map(() => null); live = true;
+      const many = it.parts.length > 1;
+      prompt.innerHTML = '<div class="q">' + (many ? 'Welk woord hoort in welke zin?' : 'Welk woord hoort hier?') + (it.title ? ' <span class="ct-title">' + esc(it.title) + '</span>' : '') + '</div>' +
+        '<div class="q-hint">' + (S.hard ? 'Zwaar: typ in elke zin het ontbrekende woord.' : many ? 'Kies per zin. Een woord mag vaker voorkomen. Let op het verschil in betekenis.' : 'Kies het goede woord.') + '</div>';
+      render();
+      if (S.hard) { const f = $('.ct-in', wrap); if (f) f.focus({ preventScroll: true }); }
+    }
+    function rowHtml(it, pt, i) {
+      const pick = picks[i];
+      const q = gapHtml(esc(pt.q), pick != null && pick !== '' ? label(pick) : null, pick != null && pick !== '' ? 'chosen' : '');
+      const ctl = S.hard
+        ? '<input class="ct-in" data-r="' + i + '" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40" placeholder="...">'
+        : '<div class="ct-opts">' + opts.map((o, k) => '<button type="button" class="ct-opt' + (pick === o ? ' on' : '') + '" data-r="' + i + '" data-k="' + k + '">' + esc(label(o)) + '</button>').join('') + '</div>';
+      return '<li class="ct-row" data-r="' + i + '"><div class="ct-q">' + q + '</div>' + ctl + '</li>';
+    }
+    function render() {
+      const it = S.item();
+      wrap.innerHTML = '<ol class="ct-list">' + it.parts.map((pt, i) => rowHtml(it, pt, i)).join('') + '</ol>' +
+        '<div class="ct-actions"><button class="btn btn-go" type="button" data-act="check"' + (S.hard || ready() ? '' : ' disabled') + '>Check <span class="kbd">Enter</span></button></div>';
+    }
+    function choose(r, k) {
+      if (!live || S.hard) return;
+      picks[r] = opts[k];
+      render();
+    }
+    function check() {
+      if (!live) return;
+      const it = S.item();
+      if (S.hard) picks = [...wrap.querySelectorAll('.ct-in')].map(x => x.value.trim());
+      if (!S.hard && !ready()) return;
+      live = false;
+      const ok = it.parts.map((pt, i) => S.hard
+        ? (pt.a === 'niets' ? /^(-|niets)?$/i.test(picks[i]) : grade(picks[i], [pt.a], { punct: 'all' }))
+        : picks[i] === pt.a);
+      const all = ok.every(Boolean);
+      let pts = 0;
+      if (all) pts = S.right(it, 40 * it.parts.length);
+      else S.wrong(it, it.parts.map((pt, i) => picks[i] ? label(picks[i]) : '-').join(' / '));
+      // the sentences stay, each with its right answer; then the comparison
+      wrap.innerHTML = '<ol class="ct-list done">' + it.parts.map((pt, i) =>
+        '<li class="ct-row ' + (ok[i] ? 'ok' : 'bad') + '"><div class="ct-q">' + gapHtml(esc(pt.q), label(pt.a), 'filled') +
+        (!ok[i] ? ' <span class="ct-was">jij: <s>' + esc(picks[i] ? label(picks[i]) : '(leeg)') + '</s></span>' : '') + ' ' + sayBtn(pt.q.replace('___', pt.a === 'niets' ? '' : pt.a).replace(/\s+/g, ' ')) + '</div>' +
+        (pt.en ? '<div class="ct-en">' + esc(pt.en) + '</div>' : '') + '</li>').join('') + '</ol>' +
+        (it.table && it.table.length ? ruleTable({ t: 'Het verschil', h: it.th, r: it.table }) : '') +
+        (it.x ? '<div class="fb-x">' + it.x + '</div>' : '') +
+        '<div class="ct-actions"><span class="ct-score ' + (all ? 'good' : 'bad') + '">' + (all ? 'Alles goed! +' + pts : ok.filter(Boolean).length + ' van ' + ok.length + ' goed') + '</span>' +
+        '<button class="btn btn-go" type="button" data-act="next">' + (S.hearts <= 0 ? 'Naar de uitslag' : 'Verder') + ' <span class="kbd">&rarr;</span></button></div>';
+      if (!all) shake(wrap);
+      const t0 = performance.now();
+      const go = () => { if (performance.now() - t0 < 300) return; feedbackGo = null; if (S.advance()) setup(); };
+      feedbackGo = go;
+      $('[data-act="next"]', wrap).focus({ preventScroll: true });
+    }
+    wrap.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      if (b.dataset.k != null) choose(+b.dataset.r, +b.dataset.k);
+      else if (b.dataset.act === 'check') check();
+      else if (b.dataset.act === 'next' && feedbackGo) feedbackGo();
+    });
+    // Zwaar: Enter in a field jumps to the next one, Enter in the last one checks
+    wrap.addEventListener('keydown', e => {
+      if (e.key !== 'Enter' || !e.target.classList.contains('ct-in')) return;
+      e.preventDefault();
+      const ins = [...wrap.querySelectorAll('.ct-in')], i = ins.indexOf(e.target);
+      if (i < ins.length - 1) ins[i + 1].focus(); else check();
+    });
+    setup();
+    return {
+      key(e) {
+        if (!live || S.hard) return;
+        if (/^[1-9]$/.test(e.key) && +e.key <= opts.length) { const r = picks.findIndex(p => p == null); if (r >= 0) choose(r, +e.key - 1); }
+        else if (e.key === 'Backspace') { for (let r = picks.length - 1; r >= 0; r--) if (picks[r] != null) { picks[r] = null; render(); break; } e.preventDefault(); }
+        else if (e.key === 'Enter') { check(); e.preventDefault(); }
+      },
+      stop() {},
+    };
+  }
+
+  const ENGINES = { runner, bomb, boss, build, match, typ, contrast };
+  function engineOf(S, it) {
+    if (it.kind === 'set') return 'contrast';
+    if (S.hard) return 'typ';
+    return S.mixed ? it.engine : S.game.engine;
+  }
   function mountEngine(S) {
     if (current && current.engine) current.engine.stop();
-    const it = S.item(), eng = S.mixed ? it.engine : S.game.engine;
+    const it = S.item(), eng = engineOf(S, it);
     const game = S.mixed ? (GAMES.find(g => g.id === it.gameId) || S.game) : S.game;
     const field = $('#field'), prompt = $('#prompt');
     $('.timer') && $('.timer').remove();
@@ -721,16 +961,54 @@
     $('#hubGroups').innerHTML = hubTodayHtml() + hubCommonHtml() + groups.map(gr =>
       '<section class="hub-group"><h2 class="hub-h">' + esc(gr) + '</h2><div class="tiles">' +
       GAMES.filter(g => g.group === gr).map(g => {
-        const n = (misses[g.id] || []).length, best = Best.get(g.id);
+        const n = (misses[g.id] || []).length;
         return '<article class="tile eng-' + g.engine + '">' +
-          '<div class="tile-top"><span class="badge">' + ENGINE_LABEL[g.engine] + '</span>' + (best ? '<span class="best">record ' + best + '</span>' : '') + '</div>' +
-          '<h3>' + esc(g.title) + '</h3><p>' + esc(g.sub) + '</p>' +
+          '<div class="tile-top"><span class="badge">' + ENGINE_LABEL[g.engine] + '</span></div>' +
+          '<h3>' + esc(g.title) + '</h3><p>' + esc(g.sub) + '</p>' + tileScoreHtml(g) + tileWeakHtml(g) +
           (g.topics.length > 1 ? '<div class="chips"><span class="chips-l">Of kies:</span>' + g.topics.map(t => '<a class="chip" href="#/spel/' + g.id + '/' + t.id + '">' + esc(t.label) + '</a>').join('') + '</div>' : '') +
           '<div class="tile-btns"><a class="btn" href="#/spel/' + g.id + '">' + (g.topics.length > 1 ? 'Spelen (mix)' : 'Spelen') + '</a>' +
+          (hasHard(g) ? '<a class="btn btn-ghost btn-hard" href="' + playHref(g.id, null, true) + '" title="Bonus: geen keuzes of blokjes, je typt het Nederlands zelf">Zwaar</a>' : '') +
           '<a class="btn btn-ghost" href="#/regels/' + g.id + '">Regels</a>' +
           (n ? '<a class="btn btn-ghost" href="#/spel/' + g.id + '/fouten">Fouten (' + n + ')</a>' : '') + '</div></article>';
       }).join('') + '</div></section>').join('');
     show('hub');
+    pruneMisses().then(changed => { if (changed && !$('#hub').hidden) renderHub(); });
+  }
+
+  // tile corner: % correct over the last 5 rounds (normal, and zwaar if played)
+  function tileScoreHtml(g) {
+    const a = Rounds.pct(g.id, false), z = Rounds.pct(g.id, true);
+    if (!a && !z) return '';
+    const cls = p => p >= 90 ? 'good' : p >= 70 ? 'mid' : 'low';
+    const one = (r, hard) => (hard ? 'zwaar ' : '') + '<span class="ts ts-' + cls(r.pct) + '">' + r.pct + '%</span>' +
+      ' <span class="ts-lab">(' + r.rounds + (r.rounds === 1 ? ' ronde' : ' rondes') + ')</span>';
+    return '<div class="tile-score">Goed in je laatste rondes: ' + [a && one(a, false), z && one(z, true)].filter(Boolean).join(' &middot; ') + '</div>';
+  }
+  // the topic with the lowest recent score (last 20 answers), if it is below 90%
+  function tileWeakHtml(g) {
+    const scored = g.topics.map(t => ({ t, l: Stats.level(Stats.get(g.id, t.id)) })).filter(x => x.l.pct != null && x.l.pct < 90);
+    if (!scored.length) return '';
+    const w = scored.sort((a, b) => a.l.pct - b.l.pct)[0];
+    return '<div class="tile-weak">Verbeteren: <a href="#/spel/' + g.id + '/' + w.t.id + '">' + esc(w.t.label) + '</a> <span class="pg-' + w.l.cls + '">' + w.l.pct + '%</span> &middot; <a href="#/regels/' + g.id + '/' + w.t.id + '">regel</a></div>';
+  }
+
+  // saved mistakes whose question no longer exists (removed or reworded) are dropped,
+  // so the Fouten button never counts questions it cannot show
+  let prunedOnce = false;
+  async function pruneMisses() {
+    if (prunedOnce) return false;
+    let data;
+    try { data = await loadAll(); } catch (e) { return false; }
+    prunedOnce = true;
+    const all = Misses.all(); let changed = false;
+    GAMES.forEach(g => {
+      if (!all[g.id] || !all[g.id].length) return;
+      const keys = new Set(allItems(g, data).map(it => it.key));
+      const kept = all[g.id].filter(k => keys.has(k));
+      if (kept.length !== all[g.id].length) { all[g.id] = kept; changed = true; }
+    });
+    if (changed) store.set('games.misses', all);
+    return changed;
   }
 
   function stopCurrent() {
@@ -739,9 +1017,10 @@
     const fb = $('#feedback'); fb.hidden = true; fb.innerHTML = ''; feedbackGo = null;
   }
 
-  async function startGame(id, mode) {
+  async function startGame(id, mode, hard) {
     const game = GAMES.find(g => g.id === id);
     if (!game) { location.hash = '#/'; return; }
+    hard = !!hard && hasHard(game);
     const topic = game.topics.find(t => t.id === mode) || null;
     if (mode !== 'normal' && mode !== 'fouten' && !topic) { location.hash = '#/spel/' + id; return; }
     stopCurrent();
@@ -752,7 +1031,11 @@
       const keys = new Set(Misses.list(id));
       const seen = new Set();
       items = shuffle(allItems(game, data).filter(it => keys.has(it.key) && !seen.has(it.key) && seen.add(it.key)));
-      if (!items.length) { location.hash = '#/'; return; }
+      if (!items.length) {
+        const m = Misses.all(); delete m[id]; store.set('games.misses', m);
+        alert('Er staan geen fouten meer klaar voor ' + game.title + '. Ze hoorden bij vragen die niet meer bestaan, of je hebt ze al goed gedaan.');
+        location.hash = '#/'; return;
+      }
     } else if (topic) items = shuffle(itemsFor(game, data, topic.id));
     else items = itemsFor(game, data, null);
     if (game.engine === 'match' && mode !== 'fouten') {
@@ -760,9 +1043,18 @@
       const missed = new Set(Misses.list(id));
       items = [...items.filter(it => missed.has(it.key)).slice(0, 6), ...items.filter(it => !missed.has(it.key))];
     }
-    items = items.slice(0, ROUND[game.engine]);
+    const pool = items;
+    const n = topic && topic.round ? topic.round : hard ? ROUND_HARD : ROUND[game.engine];
+    if (!topic && items.some(it => it.kind === 'set')) {
+      // a mix keeps the contrast sets together at the end (at most 3), so the screen does not flip back and forth
+      const sets = items.filter(it => it.kind === 'set').slice(0, 3);
+      items = [...items.filter(it => it.kind !== 'set').slice(0, n - sets.length), ...sets];
+    } else items = items.slice(0, n);
     const S = new Session(game, items, mode);
-    $('#stageTitle').textContent = game.title + (mode === 'fouten' ? ': fouten' : topic && game.topics.length > 1 ? ': ' + topic.label : '');
+    S.hard = hard;
+    // for Zwaar: other words with the same meaning also count
+    if (hard && game.engine === 'match') S.pool = allItems(game, data); else S.pool = pool;
+    $('#stageTitle').textContent = game.title + (mode === 'fouten' ? ': fouten' : topic && game.topics.length > 1 ? ': ' + topic.label : '') + (hard ? ' (zwaar)' : '');
     show('stage');
     current = { S };
     hud();
@@ -772,7 +1064,7 @@
   // Dagmix: one round across all games. Your saved mistakes first, then
   // questions from topics you score low on, then a random spread.
   const MIX_GAME = { id: 'mix', title: 'Dagmix', engine: 'mix', topics: [] };
-  const MIX_ORDER = ['runner', 'bomb', 'build', 'boss'];
+  const MIX_ORDER = ['runner', 'bomb', 'build', 'boss', 'contrast'];
   function toChoice(it, pool) {
     // a word pair becomes a three-option question so it fits the bomb engine
     const others = shuffle(pool.filter(p => p.enShort !== it.enShort)).slice(0, 2).map(p => p.enShort);
@@ -788,7 +1080,7 @@
     const byGame = GAMES.map(g => {
       const seen = new Set();
       const items = allItems(g, data).filter(it => !seen.has(it.key) && seen.add(it.key));
-      items.forEach(it => { it.gameId = g.id; it.engine = g.engine === 'match' ? 'bomb' : g.engine; });
+      items.forEach(it => { it.gameId = g.id; it.engine = it.kind === 'set' ? 'contrast' : g.engine === 'match' ? 'bomb' : g.engine; });
       return { g, items: g.engine === 'match' ? items.map(it => toChoice(it, items)) : items };
     });
     const N = 15, out = [], used = new Set();
@@ -823,7 +1115,8 @@
     current.engine.stop();
     const total = S.log.length, pct = total ? S.correct / total : 0;
     const stars = S.hearts <= 0 ? (pct >= 0.5 ? 1 : 0) : pct >= 0.9 ? 3 : pct >= 0.7 ? 2 : 1;
-    const record = S.mode !== 'fouten' && Best.set(S.game.id, S.score);
+    const record = S.mode !== 'fouten' && Best.set(S.game.id + (S.hard ? ':zwaar' : ''), S.score);
+    if (S.mode !== 'fouten' && S.game.id !== 'mix') Rounds.add(S.game.id, S.correct, total, S.hard);
     const isMix = S.game.id === 'mix';
     if (isMix && S.hearts > 0) { const m = store.get('games.mixDays', {}); m[dayKey(new Date())] = 1; store.set('games.mixDays', m); }
     if (stars >= 2) Sound.win();
@@ -842,10 +1135,11 @@
       }).join('') + '</ul>' : '') +
       (isMix ? '' : commonHtml(S.game.id, new Set(missed.map(l => l.pattern)))) +
       '<div class="end-btns"><button class="btn" id="againBtn">' + (isMix ? 'Nog een mix' : 'Nog een keer') + '</button>' +
+      (!isMix && hasHard(S.game) ? '<a class="btn btn-ghost' + (S.hard ? '' : ' btn-hard') + '" href="' + playHref(S.game.id, S.mode === 'normal' ? null : S.mode, !S.hard) + '">' + (S.hard ? 'Normaal spelen' : 'Probeer zwaar') + '</a>' : '') +
       (!isMix && Misses.list(S.game.id).length ? '<a class="btn btn-ghost" href="#/spel/' + S.game.id + '/fouten">Oefen mijn fouten</a>' : '') +
       (isMix ? '<a class="btn btn-ghost" href="#/voortgang">Voortgang</a>' : '<a class="btn btn-ghost" href="#/regels/' + S.game.id + '">Regels van dit spel</a>') +
       '<a class="btn btn-ghost" href="#/">Naar de speelhal</a></div>';
-    $('#againBtn').onclick = () => (isMix ? startMix() : startGame(S.game.id, S.mode));
+    $('#againBtn').onclick = () => (isMix ? startMix() : startGame(S.game.id, S.mode, S.hard));
     current = null;
     show('end');
   }
@@ -938,6 +1232,7 @@
           ((r.points || []).length ? '<ul>' + r.points.map(p => '<li>' + p + '</li>').join('') + '</ul>' : '') +
           (r.trick ? '<div class="rule-trick"><span class="trick-lab">Trucje</span> ' + r.trick + '</div>' : '') +
           '<div class="rule-btns"><a class="btn" href="#/spel/' + id + '/' + t.id + '">Speel: ' + esc(t.label) + '</a>' +
+          (hasHard(game) ? '<a class="btn btn-ghost btn-hard" href="' + playHref(id, t.id, true) + '">Zwaar</a>' : '') +
           (r.more || []).map(m => '<a class="btn btn-ghost" href="' + esc(m.href) + '">' + esc(m.label) + '</a>').join('') + '</div></section>';
       }).join('');
     show('rules');
@@ -955,6 +1250,8 @@
     route();
   });
 
+  function playHref(id, mode, hard) { return '#/spel/' + id + (mode ? '/' + mode : '') + (hard ? '/zwaar' : ''); }
+
   // top-left back link: hub goes back to Dutchmaxxing, everything else back to the hub
   function backLink() {
     const b = $('.sh-back'); if (!b) return;
@@ -970,8 +1267,11 @@
     if (location.hash === '#/voortgang') { renderProgress(); return; }
     const r = /^#\/regels\/([\w-]+)(?:\/([\w-]+))?$/.exec(location.hash);
     if (r) { renderRules(r[1], r[2]); return; }
-    const m = /^#\/spel\/([\w-]+)(?:\/([\w-]+))?$/.exec(location.hash);
-    if (m) startGame(m[1], m[2] || 'normal'); else renderHub();
+    // #/spel/<game>[/<topic>|/fouten][/zwaar]
+    const m = /^#\/spel\/([\w-]+)(?:\/([\w-]+))?(?:\/(zwaar))?$/.exec(location.hash);
+    if (!m) { renderHub(); return; }
+    const hard = m[3] === 'zwaar' || m[2] === 'zwaar';
+    startGame(m[1], m[2] && m[2] !== 'zwaar' ? m[2] : 'normal', hard);
   }
 
 
@@ -988,5 +1288,10 @@
   $('#soundBtn').onclick = () => { Sound.on = !Sound.on; store.set('games.sound', Sound.on); soundBtn(); };
   soundBtn();
   window.addEventListener('hashchange', route);
+  // a link to the page you are already on (Oefen mijn fouten after a fouten round) still starts it
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#/"]');
+    if (a && a.getAttribute('href') === location.hash && !e.metaKey && !e.ctrlKey) { e.preventDefault(); route(); }
+  });
   route();
 })();
