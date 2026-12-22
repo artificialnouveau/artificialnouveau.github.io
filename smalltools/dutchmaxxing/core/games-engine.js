@@ -121,11 +121,13 @@
       { title: 'Woorden die op elkaar lijken', sub: 'Aankijken, opkijken, uitkijken, nakijken; kennen of weten; liggen of leggen: naast elkaar, met het verschil in een tabel', play: 'woordfamilies/werkwoorden+verwar', parts: ['woordfamilies/werkwoorden', 'woordfamilies/verwar'] },
       { title: 'Woorden per situatie', sub: 'Kleding (kraag, knoop), uiterlijk (snor, baard), keuken (vaatwasser, afzuigkap), veiligheid, grafieken: om een foto of situatie te beschrijven', play: 'situaties', parts: ['situaties/kleding', 'situaties/uiterlijk', 'situaties/keuken', 'situaties/huis', 'situaties/lichaam-gezondheid', 'situaties/verkeer', 'situaties/werk-kantoor', 'situaties/veiligheid', 'situaties/school-opleiding', 'situaties/winkel-geld', 'situaties/gemeente-overheid', 'situaties/natuur-weer-milieu', 'situaties/vrije-tijd-sport', 'situaties/media-technologie', 'situaties/grafieken-cijfers'] },
       { title: 'Veelgebruikte zinnen', sub: 'Kant-en-klare zinnen voor elke dag: Ik ben het ermee eens, Mijn band is lek, iets onder de knie krijgen', play: 'zinnen/alledaags', parts: ['zinnen/alledaags', 'zinnen/boek', 'zinnen/gesprek', 'zinnen/uitdrukkingen'] },
+      { title: 'Spreken', sub: 'Voorlezen en zeggen in het Nederlands, met spraakherkenning', play: 'spreken/voorlezen', parts: ['spreken/voorlezen', 'spreken/vertalen'] },
       { title: 'Woordcombinaties', sub: 'Een besluit nemen, een rol spelen; be- / ver- / ont-, -ing en -heid', play: 'combinaties', parts: ['combinaties/collocaties', 'combinaties/woordvorming'] },
       { title: 'De of het', sub: 'Het lidwoord bij elk zelfstandig naamwoord', play: 'snelrenner/de-het', parts: ['snelrenner/de-het'] },
       { title: 'Sterke en zwakke werkwoorden', sub: "Regelmatig ('t kofschip) en onregelmatig door elkaar: ken je de regel en de rijtjes?", play: 'werkwoordbaas/sterk-zwak', parts: ['werkwoordbaas/sterk-zwak', 'werkwoordrenner/dt'] },
       { title: 'Werkwoordstijden', sub: 'Presens, imperfectum, perfectum en plusquamperfectum: de vorm, en met Welke tijd? kies je de tijd bij de situatie.', play: 'werkwoordbaas/presens+imperfectum+perfectum+plusquamperfectum', parts: ['werkwoordbaas/presens', 'werkwoordbaas/imperfectum', 'werkwoordbaas/perfectum', 'werkwoordbaas/plusquamperfectum', 'werkwoordrenner/welke-tijd'], diff: 'werkwoordrenner/tijden-verschil' },
       { title: 'Hebben of zijn, had of was', sub: 'Het hulpwerkwoord in het perfectum (heb / ben) en het plusquamperfectum (had / was).', play: 'werkwoordrenner/hebben-zijn+had-was', parts: ['werkwoordrenner/hebben-zijn', 'werkwoordrenner/had-was'] },
+      { title: 'Dictee', sub: 'Luister en typ: luisteren en spelling tegelijk', play: 'dictee/zinnen', parts: ['dictee/zinnen', 'dictee/boek'] },
       { title: 'Moet, hoeft of mag', sub: 'Modale werkwoorden en te / om te', play: 'modalen/modalen+te', parts: ['modalen/modalen', 'modalen/te'], diff: 'modalen/verschil' },
       { title: 'Zou(den)', sub: 'Een wens, als ik ... had (irrealis), onzekere informatie, een advies, beleefd vragen', play: 'zou', parts: ['zou/wens', 'zou/irrealis', 'zou/onzeker', 'zou/advies', 'modalen/zou'], diff: 'zou/verschil' },
       { title: 'Zich', sub: 'Wederkerende werkwoorden: me, je, zich, ons', play: 'grammatica/zich', parts: ['grammatica/zich'] },
@@ -134,6 +136,7 @@
       { title: 'Conjuncties', sub: 'Dus, want, toen, nadat, zodra, doordat, zodat, mits, tenzij, hoewel, naarmate ...', play: 'conjuncties/neven+tijd+reden+voorwaarde', parts: ['conjuncties/neven', 'conjuncties/tijd', 'conjuncties/reden', 'conjuncties/voorwaarde'], diff: 'conjuncties/verschil' },
       { title: 'Omdat en daarom', sub: 'Omdat / daarom, doordat / daardoor, voordat / daarvoor, nadat / daarna: woord en woordvolgorde', play: 'conjuncties/adverbia', parts: ['conjuncties/adverbia', 'zinnenbouwer/bijwoorden', 'zinnenbouwer/voegwoorden'] },
       { title: 'Signaalwoorden', sub: 'Bovendien, echter, daardoor: in de zin en voor het schrijfexamen', play: 'schrijven/verbinders+in-de-zin', parts: ['schrijven/verbinders', 'schrijven/in-de-zin'] },
+      { title: 'Lezen', sub: 'Korte teksten met examenvragen: hoofdgedachte, verwijswoorden, signaalwoorden', play: 'lezen/teksten', parts: ['lezen/teksten'] },
       { title: 'Voorzetsels', sub: 'Welk voorzetsel hoort bij welk werkwoord, los en in een zin', play: 'voorzetselrenner/werkwoorden+uitdrukkingen', parts: ['voorzetselrenner/werkwoorden', 'voorzetselrenner/uitdrukkingen', 'voorzetsels/valkuilen', 'voorzetsels/h4', 'voorzetsels/alle'], diff: 'voorzetselrenner/verschil' },
       { title: 'Er', sub: 'Er, erop / eraan, er twee, en wanneer hem / het / ze of op hem', play: 'er', parts: ['er/er-of-niet', 'er/er-vz', 'er/verwijzen', 'er/er-getal'] },
       { title: 'Betrekkelijke voornaamwoorden', sub: 'Die, dat, wat, waar, wie: de man die, het huis dat, alles wat, met wie, waarmee', play: 'grammatica/die-dat+waar-vz+wie', parts: ['grammatica/die-dat', 'grammatica/waar-vz', 'grammatica/wie'], diff: 'grammatica/verschil' },
@@ -148,13 +151,8 @@
       { title: 'Het, er en niet in de zin', sub: 'Waar staan het, er, niet en het voorzetsel?', play: 'zinnenbouwer/het-er+er-splitsen', parts: ['zinnenbouwer/het-er', 'zinnenbouwer/er-splitsen'] },
       { title: 'Passief', sub: 'In alle tijden, met kan / moet / zou kunnen, worden of zijn, en door', play: 'passief', parts: ['passief/tijden', 'passief/modaal', 'passief/worden-zijn', 'passief/door', 'grammatica/passief'] },
       { title: 'Indirecte rede', sub: 'Hij zegt dat hij moe is; ze vroeg of ik kwam', play: 'grammatica/indirect', parts: ['grammatica/indirect'] },
-    ] },
-    { group: 'Vaardigheden (B2)', rows: [
-      { title: 'Dictee', sub: 'Luister en typ: luisteren en spelling tegelijk', play: 'dictee/zinnen', parts: ['dictee/zinnen', 'dictee/boek'] },
-      { title: 'Spreken', sub: 'Voorlezen, zeggen in het Nederlands en je mening geven, met spraakherkenning', play: 'spreken/voorlezen', parts: ['spreken/voorlezen', 'spreken/vertalen', 'spreken/mening'] },
-      { title: 'Lezen', sub: 'Korte teksten met examenvragen: hoofdgedachte, verwijswoorden, signaalwoorden', play: 'lezen/teksten', parts: ['lezen/teksten'] },
-      { title: 'Een betoog opbouwen', sub: 'Ten eerste, ten tweede, ten slotte; bovendien, aan de andere kant, kortom; en een standpunt verdedigen', play: 'betoog/opbouw', parts: ['betoog/opbouw', 'zinnenbouwer/betoog', 'zinnenbouwer/betoog-structuur', 'spreken/betoog'], diff: 'betoog/verschil' },
       { title: 'Zinnen combineren', sub: 'Maak van twee zinnen één zin met hoewel, doordat, zodat ... en typ hem', play: 'combineren/combineren', parts: ['combineren/combineren'] },
+      { title: 'Een betoog opbouwen', sub: 'Ten eerste, ten tweede, ten slotte; bovendien, aan de andere kant, kortom; en een standpunt verdedigen', play: 'betoog/opbouw', parts: ['betoog/opbouw', 'zinnenbouwer/betoog', 'zinnenbouwer/betoog-structuur', 'spreken/betoog', 'spreken/mening'], diff: 'betoog/verschil' },
       { title: 'Formeel schrijven', sub: 'Formele woorden en vaste zinnen voor brieven en e-mails', play: 'schrijven/formeel+brief', parts: ['schrijven/formeel', 'schrijven/brief', 'woordkoppel/brief'] },
     ] },
   ];
@@ -185,35 +183,61 @@
     return '#/kaart/' + slugOf(row.title) + (hard ? '/zwaar' : '');
   }
   const cardHasHard = row => rowGames(row).every(id => { const g = GAMES.find(x => x.id === id); return g && hasHard(g); });
-  async function startCard(slug, hard) {
-    const row = ALL_ROWS().find(r => slugOf(r.title) === slug);
+  // Toets: a test over a card (all its topics) or a whole group (all its cards): questions spread evenly, it always runs
+  // to the end (no hearts), and the end screen gives the score per topic. #/toets/kaart/<slug>, #/toets/groep/<slug>
+  const TEST_N = { kaart: 20, groep: 30 };
+  function testOf(kind, slug) {
+    if (kind === 'groep') { const gr = SKILLS.find(g => slugOf(g.group) === slug); return gr && { title: gr.group, rows: gr.rows }; }
+    const row = ALL_ROWS().find(r => slugOf(r.title) === slug); return row && { title: row.title, rows: [row] };
+  }
+  const testHref = (kind, title) => '#/toets/' + kind + '/' + slugOf(title);
+  function testBest(kind, title) { const t = store.get('games.tests', {})[kind + '|' + slugOf(title)]; return t ? t.pct : null; }
+  async function startCard(slug, hard, testKind) {
+    const test = testKind ? testOf(testKind, slug) : null;
+    const row = test ? { title: test.title, parts: [...new Set(test.rows.flatMap(r => r.parts))] } : ALL_ROWS().find(r => slugOf(r.title) === slug);
     if (!row) { location.hash = '#/'; return; }
-    hard = !!hard && cardHasHard(row);
+    hard = !test && !!hard && cardHasHard(row);
     stopCurrent();
     let data;
     const nav = navSeq;
     try { data = await loadAll(); } catch (e) { showDataError(e); return; }
     if (nav !== navSeq) return;
     // one shuffled list per subtopic, then take from each in turn so every subtopic gets its share
-    const lists = row.parts.map(ref => {
+    const partList = ref => {
       const { g, t } = partOf(ref); if (!t) return [];
       return shuffle(itemsFor(g, data, t.id)).map(it => Object.assign(it, { gameId: g.id, engine: it.kind === 'set' ? 'contrast' : it.kind === 'card' ? 'kaart' : g.engine }));
-    }).filter(l => l.length);
-    const N = 15, out = [];
-    for (let i = 0; out.length < N && lists.some(l => i < l.length); i++) shuffle(lists).forEach(l => { if (l[i] && out.length < N) out.push(l[i]); });
+    };
+    const takeTurns = (lists, n) => {
+      const res = [];
+      for (let i = 0; res.length < n && lists.some(l => i < l.length); i++) shuffle(lists).forEach(l => { if (l[i] && res.length < n) res.push(l[i]); });
+      return res;
+    };
+    // a group test spreads over the cards first (a card with 15 topics does not take over), then over each card's topics
+    const N = test ? TEST_N[testKind] : 15;
+    const lists = (test && testKind === 'groep' ? test.rows.map(r => takeTurns(r.parts.map(partList).filter(l => l.length), 99)) : row.parts.map(partList)).filter(l => l.length);
+    const out = takeTurns(lists, N);
     if (!out.length) { alert('Hier staan nog geen oefeningen in.'); location.hash = '#/'; return; }
     // the same kind of game together, so the screen does not change after every question
     const order = [...new Set(out.map(it => it.engine))];
     let items = order.flatMap(e => out.filter(it => it.engine === e));
     if (hard) items = items.map(it => it.pair ? Object.assign({}, it.pair, { topic: it.topic, topicId: it.topicId, gameId: it.gameId, engine: it.engine }) : it);
-    const S = new Session({ id: 'kaart', title: row.title, engine: 'mix', topics: [], slug }, items, 'kaart');
+    const S = new Session({ id: 'kaart', title: (test ? (testKind === 'groep' ? 'Hoofdstuktoets: ' : 'Toets: ') : '') + row.title, engine: 'mix', topics: [], slug, testKind }, items, 'kaart');
     S.mixed = true; S.hard = hard;
+    if (test) { S.maxHearts = 0; S.hearts = Infinity; } // a test always runs to the end
     // Zwaar: other words with the same meaning count too, from every game in this card (as in a single game)
     S.pool = hard ? rowGames(row).flatMap(id => allItems(GAMES.find(g => g.id === id), data).map(it => it.pair || it)) : items;
     show('stage');
     current = { S };
     hud();
     mountEngine(S);
+  }
+  function testBtn(kind, title, lab) {
+    const best = testBest(kind, title);
+    return '<a class="btn btn-small btn-ghost btn-test" href="' + testHref(kind, title) + '" title="' + (kind === 'groep' ? TEST_N.groep + ' vragen uit alle kaarten' : TEST_N.kaart + ' vragen uit alle onderdelen') + ', geen game over, score per onderwerp">' +
+      lab + (best != null ? ' <b>' + best + '%</b>' : '') + '</a>';
+  }
+  function groupTestHtml(gr) {
+    return '<div class="hub-test"><span><b>Hoofdstuktoets</b> ' + TEST_N.groep + ' vragen uit alle kaarten van ' + esc(gr.group) + ', met je score per onderwerp.</span>' + testBtn('groep', gr.group, 'Start de toets') + '</div>';
   }
   function skillRowHtml(row) {
     const [gid] = row.play.split('/'), g = GAMES.find(x => x.id === gid);
@@ -231,6 +255,7 @@
       '<span class="sk-btns"><a class="btn btn-small" href="' + cardHref(row) + '"' + (many ? ' title="Alle onderdelen door elkaar"' : '') + '>' + (many ? 'Speel alles' : 'Speel') + '</a>' +
       (cardHasHard(row) ? '<a class="btn btn-small btn-ghost btn-hard" href="' + cardHref(row, true) + '" title="Bonus: geen keuzes of blokjes, je typt het Nederlands zelf">Zwaar</a>' : '') +
       (row.diff ? '<a class="btn btn-small btn-ghost" href="#/spel/' + row.diff + '" title="Zinnen naast elkaar: wat is het verschil?">Verschil</a>' : '') +
+      (many ? testBtn('kaart', row.title, 'Toets') : '') +
       '<a class="btn btn-small btn-ghost" href="#/regels/' + ruleRef + '">Regel</a></span></summary>' +
       '<div class="sk-more"><p>' + esc(row.sub) + '</p></div></details>' + (chips ? '<div class="sk-subs"><span class="sk-subs-h">Of apart:</span>' + chips + '</div>' : '') + '</li>';
   }
@@ -309,10 +334,11 @@
       const rows = [...new Set(es.map(e => e.row))];
       return '<details class="hf-grp" data-grp="' + esc(gr.group) + '"' + (closed.has(gr.group) ? '' : ' open') + '><summary><span class="sk-caret" aria-hidden="true"></span><b>' + esc(gr.group) + '</b>' +
         '<span class="hf-gn">' + es.length + ' onderwerp' + (es.length === 1 ? '' : 'en') + '</span></summary>' +
+        '<div class="hf-gtest">' + testBtn('groep', gr.group, 'Hoofdstuktoets') + '</div>' +
         rows.map(title => {
           const row = gr.rows.find(r => r.title === title), many = row && row.parts.length > 1;
           return '<div class="hf-card"><div class="hf-card-h"><h4>' + esc(title) + '</h4>' +
-            (many ? '<a class="btn btn-small btn-ghost" href="' + cardHref(row) + '" title="Alle onderdelen van ' + esc(title) + ' door elkaar">Speel alles</a>' : '') + '</div>' +
+            (many ? '<a class="btn btn-small btn-ghost" href="' + cardHref(row) + '" title="Alle onderdelen van ' + esc(title) + ' door elkaar">Speel alles</a>' + testBtn('kaart', title, 'Toets') : '') + '</div>' +
             '<ul class="hf-weak">' + es.filter(e => e.row === title).map(e => focusItemHtml(e, false)).join('') + '</ul></div>';
         }).join('') +
         '</details>';
@@ -494,13 +520,15 @@
     const isMix = S.game.id === 'mix', isCard = S.game.id === 'kaart';
     if (isMix && S.hearts > 0) { const m = store.get('games.mixDays', {}); m[dayKey(new Date())] = 1; store.set('games.mixDays', m); }
     if (stars >= 2) Sound.win();
-    const missed = S.log.filter(l => !l.ok);
+    const missed = S.log.filter(l => !l.ok), testKind = isCard && S.game.testKind;
+    if (testKind) { const t = store.get('games.tests', {}); t[testKind + '|' + S.game.slug] = { pct: Math.round(pct * 100), n: total, at: Date.now() }; store.set('games.tests', t); }
     $('#endBox').innerHTML =
       '<div class="end-head">' + blob(S.hearts > 0 ? 'yellow' : 'blue', S.hearts > 0 ? 'happy' : 'sad') +
       '<div><h2>' + (S.hearts <= 0 ? 'Game over' : stars === 3 ? 'Perfect!' : 'Goed gedaan!') + '</h2>' +
       '<div class="stars">' + [0, 1, 2].map(i => '<span class="star' + (i < stars ? ' on' : '') + '"></span>').join('') + '</div></div></div>' +
       '<div class="end-stats"><div><b>' + Math.round(pct * 100) + '%</b><span>goed</span></div>' +
       '<div><b>' + S.correct + ' van ' + total + '</b><span>vragen goed</span></div><div><b>' + S.bestStreak + '</b><span>langste reeks</span></div></div>' +
+      (testKind ? testTableHtml(S) : '') +
       (missed.length ? '<h3>Fouten van deze ronde</h3><ul class="end-miss">' + missed.map(l => {
         const it = l.item;
         return '<li><div class="m-tag">' + esc(l.pattern) + (isMix ? ' ' + ruleLink(it.gameId, it.topic) : '') + '</div><div class="m-ans">' + answerHtml(it) + '</div>' +
@@ -509,14 +537,24 @@
       }).join('') + '</ul>' : '') +
       (isMix || isCard ? '' : commonHtml(S.game.id, new Set(missed.map(l => l.pattern)))) +
       '<div class="end-btns"><button class="btn" id="againBtn">' + (isMix ? 'Nog een mix' : 'Nog een keer') + '</button>' +
-      (isCard && cardHasHard(ALL_ROWS().find(r => slugOf(r.title) === S.game.slug) || { parts: [] }) ? '<a class="btn btn-ghost' + (S.hard ? '' : ' btn-hard') + '" href="#/kaart/' + S.game.slug + (S.hard ? '' : '/zwaar') + '">' + (S.hard ? 'Normaal spelen' : 'Probeer zwaar') + '</a>' : '') +
+      (isCard && !testKind && cardHasHard(ALL_ROWS().find(r => slugOf(r.title) === S.game.slug) || { parts: [] }) ? '<a class="btn btn-ghost' + (S.hard ? '' : ' btn-hard') + '" href="#/kaart/' + S.game.slug + (S.hard ? '' : '/zwaar') + '">' + (S.hard ? 'Normaal spelen' : 'Probeer zwaar') + '</a>' : '') +
       (!isMix && !isCard && hasHard(S.game) ? '<a class="btn btn-ghost' + (S.hard ? '' : ' btn-hard') + '" href="' + playHref(S.game.id, S.mode === 'normal' ? null : S.mode, !S.hard) + '">' + (S.hard ? 'Normaal spelen' : 'Probeer zwaar') + '</a>' : '') +
       (!isMix && !isCard && Misses.list(S.game.id).length ? '<a class="btn btn-ghost" href="' + playHref(S.game.id, 'fouten', S.hard) + '">Oefen mijn fouten' + (S.hard ? ' (zwaar)' : '') + '</a>' : '') +
       (isMix || isCard ? '<a class="btn btn-ghost" href="#/voortgang">Voortgang</a>' : '<a class="btn btn-ghost" href="#/regels/' + S.game.id + '">Regels van dit spel</a>') +
       '<a class="btn btn-ghost" href="#/">Naar de speelhal</a></div>';
-    $('#againBtn').onclick = () => (isMix ? startMix() : isCard ? startCard(S.game.slug, S.hard) : startGame(S.game.id, S.mode, S.hard));
+    $('#againBtn').onclick = () => (isMix ? startMix() : isCard ? startCard(S.game.slug, S.hard, testKind) : startGame(S.game.id, S.mode, S.hard));
     current = null;
     show('end');
+  }
+
+  // Toets result per topic, weakest first, with a button to practise it
+  function testTableHtml(S) {
+    const by = {};
+    S.log.forEach(l => { const k = (l.item.gameId || S.game.id) + '/' + l.item.topicId; (by[k] = by[k] || { label: l.item.topic, r: 0, n: 0 }); by[k].n++; if (l.ok) by[k].r++; });
+    const rows = Object.entries(by).map(([ref, x]) => Object.assign({ ref, pct: Math.round(x.r / x.n * 100) }, x)).sort((a, b) => a.pct - b.pct);
+    return '<h3>Per onderwerp</h3><table class="rule-table test-table"><thead><tr><th>Onderwerp</th><th>Goed</th><th>%</th><th></th></tr></thead><tbody>' +
+      rows.map(x => '<tr><td>' + esc(x.label || x.ref) + '</td><td>' + x.r + ' van ' + x.n + '</td><td><span class="sk-pct pg-' + (x.pct >= 90 ? 'good' : x.pct >= 70 ? 'mid' : 'low') + '">' + x.pct + '%</span></td>' +
+        '<td>' + (x.pct < 100 ? '<a class="btn btn-small" href="#/spel/' + x.ref + '">Oefen</a>' : '') + '</td></tr>').join('') + '</tbody></table>';
   }
 
   // link from a pattern to the rules of its topic
@@ -551,7 +589,7 @@
     const tab = currentTab();
     if (tab === 'werk') { panel.innerHTML = hubFocusHtml() + hubCommonHtml(); return; }
     const gr = SKILLS.find(g => g.group === tab);
-    panel.innerHTML = '<ul class="sk-list">' + gr.rows.map(skillRowHtml).join('') + '</ul>';
+    panel.innerHTML = groupTestHtml(gr) + '<ul class="sk-list">' + gr.rows.map(skillRowHtml).join('') + '</ul>';
   }
   document.addEventListener('click', e => {
     const t = e.target.closest('[data-tab]');
@@ -705,6 +743,8 @@
     if (location.hash === '#/mix') { startMix(); return; }
     const k = /^#\/kaart\/([\w-]+)(?:\/(zwaar))?$/.exec(location.hash);
     if (k) { startCard(k[1], !!k[2]); return; }
+    const tt = /^#\/toets\/(kaart|groep)\/([\w-]+)$/.exec(location.hash);
+    if (tt) { startCard(tt[2], false, tt[1]); return; }
     if (location.hash === '#/voortgang') { renderProgress(); return; }
     const r = /^#\/regels\/([\w-]+)(?:\/([\w-]+))?$/.exec(location.hash);
     if (r) { renderRules(r[1], r[2]); return; }

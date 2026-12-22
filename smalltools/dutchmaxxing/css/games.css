@@ -709,3 +709,12 @@ h1, h2, h3, .sh-logo, .hud-title { font-family: 'Syne', sans-serif; font-weight:
 .hf-card-h h4 { margin: 0; }
 .hf-card-h .btn { margin-left: auto; }
 @media (max-width: 640px) { .sk-subs { padding-left: 12px; } }
+
+/* ---------- Toets ---------- */
+.hub-test { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 0 0 12px; padding: 10px 14px; background: #fff; border: var(--line); border-radius: var(--r); box-shadow: var(--pop); border-left: 10px solid var(--mondrian-blue, #1f4e9c); }
+.hub-test > span { flex: 1; min-width: 200px; font-size: 14px; }
+.btn-test b { margin-left: 4px; }
+.hf-gtest { padding: 8px 12px 0; }
+.hf-card-h .btn + .btn { margin-left: 0; }
+.test-table { margin: 6px 0 16px; }
+.test-table td:last-child { text-align: right; }
