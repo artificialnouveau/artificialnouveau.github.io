@@ -279,7 +279,7 @@
     const row = ALL_ROWS().find(r => slugOf(r.title) === slug); return row && { title: row.title, rows: [row] };
   }
   const testHref = (kind, title) => '#/toets/' + kind + '/' + slugOf(title);
-  function testBest(kind, title) { const t = store.get('games.tests', {})[kind + '|' + slugOf(title)]; return t ? t.pct : null; }
+  function testBest(kind, title) { const t = store.get('games.tests', {})[kind + '|' + slugOf(title)]; return t && t.n ? t.pct : null; }
   async function startCard(slug, hard, testKind) {
     const test = testKind ? testOf(testKind, slug) : null;
     const row = test ? { title: test.title, parts: [...new Set(test.rows.flatMap(r => r.parts))] } : ALL_ROWS().find(r => slugOf(r.title) === slug);
@@ -600,17 +600,17 @@
     const S = current.S;
     current.engine.stop();
     const total = S.log.length, pct = total ? S.correct / total : 0;
-    const stars = S.hearts <= 0 ? (pct >= 0.5 ? 1 : 0) : pct >= 0.9 ? 3 : pct >= 0.7 ? 2 : 1;
+    const stars = !total ? 0 : S.hearts <= 0 ? (pct >= 0.5 ? 1 : 0) : pct >= 0.9 ? 3 : pct >= 0.7 ? 2 : 1;
     const isMix = S.game.id === 'mix', isCard = S.game.id === 'kaart';
-    if (isMix && S.hearts > 0) { const m = store.get('games.mixDays', {}); m[dayKey(new Date())] = 1; store.set('games.mixDays', m); }
+    if (isMix && S.hearts > 0 && total) { const m = store.get('games.mixDays', {}); m[dayKey(new Date())] = 1; store.set('games.mixDays', m); }
     if (stars >= 2) Sound.win();
     const missed = S.log.filter(l => !l.ok), testKind = isCard && S.game.testKind;
-    if (testKind) { const t = store.get('games.tests', {}); t[testKind + '|' + S.game.slug] = { pct: Math.round(pct * 100), n: total, at: Date.now() }; store.set('games.tests', t); }
+    if (testKind && total) { const t = store.get('games.tests', {}); t[testKind + '|' + S.game.slug] = { pct: Math.round(pct * 100), n: total, at: Date.now() }; store.set('games.tests', t); }
     $('#endBox').innerHTML =
       '<div class="end-head">' + blob(S.hearts > 0 ? 'yellow' : 'blue', S.hearts > 0 ? 'happy' : 'sad') +
-      '<div><h2>' + (S.hearts <= 0 ? 'Game over' : stars === 3 ? 'Perfect!' : 'Goed gedaan!') + '</h2>' +
+      '<div><h2>' + (!total ? 'Gestopt' : S.hearts <= 0 ? 'Game over' : stars === 3 ? 'Perfect!' : 'Goed gedaan!') + '</h2>' +
       '<div class="stars">' + [0, 1, 2].map(i => '<span class="star' + (i < stars ? ' on' : '') + '"></span>').join('') + '</div></div></div>' +
-      '<div class="end-stats"><div><b>' + Math.round(pct * 100) + '%</b><span>goed</span></div>' +
+      '<div class="end-stats"><div><b>' + (total ? Math.round(pct * 100) + '%' : '&ndash;') + '</b><span>' + (total ? 'goed' : 'geen antwoorden, telt niet mee') + '</span></div>' +
       '<div><b>' + S.correct + ' van ' + total + '</b><span>vragen goed</span></div><div><b>' + S.bestStreak + '</b><span>langste reeks</span></div></div>' +
       (testKind ? testTableHtml(S) : '') +
       (missed.length ? '<h3>Fouten van deze ronde</h3><ul class="end-miss">' + missed.map(l => {
