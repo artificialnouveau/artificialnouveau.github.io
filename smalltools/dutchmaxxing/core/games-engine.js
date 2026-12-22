@@ -116,21 +116,13 @@
   // Each row is one skill. Its parts are game topics ('game/topic'); play is the
   // main route; chips play one part. A '+' in a route plays several topics of one game.
   const SKILLS = [
-    { group: 'Op Niveau', rows: [
-      // one card per chapter of the book: its words, idioms and verbs with a preposition, and the grammar of the chapter (H6 to come)
-      { title: 'H1 Positief', sub: 'Karakter en positief denken; omdat / daarom, structuurwoorden, een wens met zou', play: 'opniveau/h1-woorden', parts: ['opniveau/h1-woorden', 'opniveau/h1-uitdrukkingen', 'opniveau/h1-voorzetsels', 'conjuncties/reden', 'zinnenbouwer/voegwoorden', 'schrijven/verbinders', 'zou/wens'] },
-      { title: 'H2 Sociaal', sub: 'Online, fietsetiquette, sociaal gedrag; passief met modaal, er, zou', play: 'opniveau/h2-woorden', parts: ['opniveau/h2-woorden', 'opniveau/h2-uitdrukkingen', 'opniveau/h2-voorzetsels', 'zou/onzeker', 'passief/modaal', 'er/er-of-niet', 'er/er-vz'] },
-      { title: 'H3 Progressief', sub: 'Er in alle vormen, passief, waar + voorzetsel, argumenteren', play: 'opniveau/h3-woorden', parts: ['opniveau/h3-woorden', 'opniveau/h3-uitdrukkingen', 'opniveau/h3-voorzetsels', 'er/er-vz', 'er/verwijzen', 'zinnenbouwer/het-er', 'zinnenbouwer/er-splitsen', 'passief/tijden', 'betoog/opbouw'] },
-      { title: 'H4 Internationaal', sub: 'Imperfectum, perfectum, plusquamperfectum, zou (irrealis), grafieken beschrijven', play: 'opniveau/h4-woorden', parts: ['opniveau/h4-woorden', 'opniveau/h4-uitdrukkingen', 'opniveau/h4-voorzetsels', 'werkwoordbaas/imperfectum', 'werkwoordbaas/perfectum', 'werkwoordbaas/plusquamperfectum', 'werkwoordrenner/welke-tijd', 'zou/irrealis', 'situaties/grafieken-cijfers', 'combinaties/grafiek'] },
-      { title: 'H5 Creatief', sub: 'Als ik jou was, die / dat / waar, zou bij onzekere informatie', play: 'opniveau/h5-woorden', parts: ['opniveau/h5-woorden', 'opniveau/h5-uitdrukkingen', 'zou/irrealis', 'zou/onzeker', 'grammatica/die-dat'] },
-    ] },
     { group: 'Woorden en werkwoorden', rows: [
       { title: 'Woordenschat', sub: 'Koppel Nederlandse woorden en uitdrukkingen aan hun betekenis', play: 'woordkoppel/woorden+uitdrukkingen', parts: ['woordkoppel/woorden', 'woordkoppel/uitdrukkingen'] },
       { title: 'Woorden die op elkaar lijken', sub: 'Aankijken, opkijken, uitkijken, nakijken; kennen of weten; liggen of leggen: naast elkaar, met het verschil in een tabel', play: 'woordfamilies/werkwoorden+verwar', parts: ['woordfamilies/werkwoorden', 'woordfamilies/verwar'] },
       { title: 'Woorden per situatie', sub: 'Kleding (kraag, knoop), uiterlijk (snor, baard), keuken (vaatwasser, afzuigkap), veiligheid, grafieken: om een foto of situatie te beschrijven', play: 'situaties', parts: ['situaties/kleding', 'situaties/uiterlijk', 'situaties/keuken', 'situaties/huis', 'situaties/lichaam-gezondheid', 'situaties/verkeer', 'situaties/werk-kantoor', 'situaties/veiligheid', 'situaties/school-opleiding', 'situaties/winkel-geld', 'situaties/gemeente-overheid', 'situaties/natuur-weer-milieu', 'situaties/vrije-tijd-sport', 'situaties/media-technologie', 'situaties/grafieken-cijfers'] },
       { title: 'Cijfers, grafieken en tabellen', sub: 'Optellen, aftrekken, vermenigvuldigen, delen; stijgen, dalen, verdubbelen, de piek, ruim de helft, uit de tabel blijkt dat ...', play: 'combinaties/grafiek', parts: ['combinaties/rekenen', 'combinaties/grafiek', 'situaties/grafieken-cijfers'] },
       { title: 'Veelgebruikte zinnen', sub: 'Kant-en-klare zinnen voor elke dag: Ik ben het ermee eens, Mijn band is lek, iets onder de knie krijgen', play: 'zinnen/alledaags', parts: ['zinnen/alledaags', 'zinnen/boek', 'zinnen/gesprek', 'zinnen/uitdrukkingen'] },
-      { title: 'Spreken', sub: 'Voorlezen en zeggen in het Nederlands, met spraakherkenning', play: 'spreken/voorlezen', parts: ['spreken/voorlezen', 'spreken/vertalen'] },
+      { title: 'Spreken', sub: 'Uitspraak van lastige klanken, zelf een goede zin maken en uitspreken, en je mening geven: de browser luistert mee', play: 'spreken/voorlezen', parts: ['spreken/voorlezen', 'spreken/vertalen'] },
       { title: 'Woordcombinaties', sub: 'Een besluit nemen, een rol spelen; be- / ver- / ont-, -ing en -heid', play: 'combinaties', parts: ['combinaties/collocaties', 'combinaties/woordvorming'] },
       { title: 'De of het', sub: 'Het lidwoord bij elk zelfstandig naamwoord', play: 'snelrenner/de-het', parts: ['snelrenner/de-het'] },
       { title: 'Sterke en zwakke werkwoorden', sub: "Regelmatig ('t kofschip) en onregelmatig door elkaar: ken je de regel en de rijtjes?", play: 'werkwoordbaas/sterk-zwak', parts: ['werkwoordbaas/sterk-zwak', 'werkwoordrenner/dt'] },
@@ -188,6 +180,14 @@
       { title: 'Zinnen combineren', sub: 'Maak van twee zinnen één zin met hoewel, doordat, zodat ... en typ hem', play: 'combineren/combineren', parts: ['combineren/combineren'] },
       { title: 'Een betoog opbouwen', sub: 'Ten eerste, ten tweede, ten slotte; bovendien, aan de andere kant, kortom; en een standpunt verdedigen', play: 'betoog/opbouw', parts: ['betoog/opbouw', 'zinnenbouwer/betoog', 'zinnenbouwer/betoog-structuur', 'spreken/betoog', 'spreken/mening'], diff: 'betoog/verschil' },
       { title: 'Formeel schrijven', sub: 'Formele woorden en vaste zinnen voor brieven en e-mails', play: 'schrijven/formeel+brief', parts: ['schrijven/formeel', 'schrijven/brief', 'woordkoppel/brief'] },
+    ] },
+    { group: 'Op Niveau', rows: [
+      // one card per chapter of the book: its words, idioms and verbs with a preposition, and the grammar of the chapter (H6 to come)
+      { title: 'H1 Positief', sub: 'Karakter en positief denken; omdat / daarom, structuurwoorden, een wens met zou', play: 'opniveau/h1-woorden', parts: ['opniveau/h1-woorden', 'opniveau/h1-uitdrukkingen', 'opniveau/h1-voorzetsels', 'conjuncties/reden', 'zinnenbouwer/voegwoorden', 'schrijven/verbinders', 'zou/wens'] },
+      { title: 'H2 Sociaal', sub: 'Online, fietsetiquette, sociaal gedrag; passief met modaal, er, zou', play: 'opniveau/h2-woorden', parts: ['opniveau/h2-woorden', 'opniveau/h2-uitdrukkingen', 'opniveau/h2-voorzetsels', 'zou/onzeker', 'passief/modaal', 'er/er-of-niet', 'er/er-vz'] },
+      { title: 'H3 Progressief', sub: 'Er in alle vormen, passief, waar + voorzetsel, argumenteren', play: 'opniveau/h3-woorden', parts: ['opniveau/h3-woorden', 'opniveau/h3-uitdrukkingen', 'opniveau/h3-voorzetsels', 'er/er-vz', 'er/verwijzen', 'zinnenbouwer/het-er', 'zinnenbouwer/er-splitsen', 'passief/tijden', 'betoog/opbouw'] },
+      { title: 'H4 Internationaal', sub: 'Imperfectum, perfectum, plusquamperfectum, zou (irrealis), grafieken beschrijven', play: 'opniveau/h4-woorden', parts: ['opniveau/h4-woorden', 'opniveau/h4-uitdrukkingen', 'opniveau/h4-voorzetsels', 'werkwoordbaas/imperfectum', 'werkwoordbaas/perfectum', 'werkwoordbaas/plusquamperfectum', 'werkwoordrenner/welke-tijd', 'zou/irrealis', 'situaties/grafieken-cijfers', 'combinaties/grafiek'] },
+      { title: 'H5 Creatief', sub: 'Als ik jou was, die / dat / waar, zou bij onzekere informatie', play: 'opniveau/h5-woorden', parts: ['opniveau/h5-woorden', 'opniveau/h5-uitdrukkingen', 'zou/irrealis', 'zou/onzeker', 'grammatica/die-dat'] },
     ] },
   ];
   const partOf = ref => { const [gid, tid] = ref.split('/'); const g = GAMES.find(x => x.id === gid); return { g, t: g && g.topics.find(x => x.id === tid) }; };
@@ -344,14 +344,14 @@
       if (seen.has(ref)) return; seen.add(ref);
       const { g, t } = partOf(ref); if (!t) return;
       const sc = topicScore(g.id, t.id);
-      out.push({ ref, g, t, group: gr.group, row: r.title, sc, band: BANDS.find(b => b.test(sc.pct)).id });
+      out.push({ ref, g, t, group: gr.group, row: r.title, lv: cefrOf(r.title), sc, band: BANDS.find(b => b.test(sc.pct)).id });
     })));
     return out;
   }
-  // the topics that pass the score and group filters, weakest first (f.desc: strongest first); not played yet always last
+  // the topics that pass the level, score and group filters, weakest first (f.desc: strongest first); not played yet always last
   function focusList(all, f) {
     const hide = new Set(f.hide), dir = f.desc ? -1 : 1;
-    return all.filter(e => !hide.has(e.band) && !hide.has(e.group))
+    return all.filter(e => !hide.has(e.band) && !hide.has(e.group) && !hide.has(e.lv))
       .sort((a, b) => (a.sc.pct == null) - (b.sc.pct == null) || dir * ((a.sc.pct || 0) - (b.sc.pct || 0)) || b.sc.n - a.sc.n);
   }
   function hubFocusHtml() {
@@ -360,10 +360,11 @@
     const all = focusEntries();
     const list = focusList(all, f);
     const misses = Misses.all(), withMiss = GAMES.filter(g => (misses[g.id] || []).length);
-    const count = id => all.filter(e => e.band === id || e.group === id).length;
+    const count = id => all.filter(e => e.band === id || e.group === id || e.lv === id).length;
     const chip = (id, lab) => '<button type="button" class="ff-chip' + (hide.has(id) ? ' off' : '') + '" data-ff="' + esc(id) + '" aria-pressed="' + !hide.has(id) + '">' + esc(lab) + ' <span>' + count(id) + '</span></button>';
     return '<section class="hub-focus"><div class="hf-box">' +
       '<details class="ff-box"' + (store.get('games.filterOpen', false) ? ' open' : '') + '><summary class="btn btn-small btn-ghost">Filter' + (f.hide.length ? ' (' + f.hide.length + ' verborgen)' : '') + '</summary>' +
+      '<div class="ff-row"><span class="hf-ml">Niveau:</span>' + ['A2', 'B1', 'B2'].map(lv => chip(lv, lv)).join('') + '</div>' +
       '<div class="ff-row"><span class="hf-ml">Score:</span>' + BANDS.map(b => chip(b.id, b.lab)).join('') + '</div>' +
       '<div class="ff-row"><span class="hf-ml">Groep:</span>' + SKILLS.map(gr => chip(gr.group, gr.group)).join('') + '</div></details>' +
       (list.length ? '<div class="hf-tools hf-tools-top"><label class="hf-all"><input type="checkbox" data-selall="1"> Alles selecteren (' + list.length + ')</label>' +

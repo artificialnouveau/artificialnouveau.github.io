@@ -792,9 +792,9 @@
       ] },
     { id: 'spreken', group: 'Examen', engine: 'spreek', title: 'Spreken', sub: 'Say it out loud: the browser listens and shows which words it understood',
       topics: [
-        { id: 'voorlezen', label: 'Voorlezen', build: d => speakItems(d.gram.spreken_voorlezen, 'read', 'spv') },
-        { id: 'vertalen', label: 'Zeg het in het Nederlands', build: d => speakItems(d.gram.spreken_vertalen, 'say', 'spt') },
-        { id: 'mening', label: 'Geef je mening', build: d => speakItems(d.gram.spreken_mening, 'opinion', 'spm') },
+        { id: 'voorlezen', label: 'Uitspraak: ui, eu, ij / ei, sch, g (hardop lezen)', build: d => speakItems(d.gram.spreken_voorlezen, 'read', 'spv') },
+        { id: 'vertalen', label: 'Een zin maken en zeggen: woordvolgorde en tijden (vanuit het Engels)', build: d => speakItems(d.gram.spreken_vertalen, 'say', 'spt') },
+        { id: 'mening', label: 'Je mening geven met een reden', build: d => speakItems(d.gram.spreken_mening, 'opinion', 'spm') },
         { id: 'betoog', label: 'Een standpunt verdedigen', build: d => speakItems(d.gram.betoog_mening, 'opinion', 'spb') },
       ] },
     { id: 'lezen', group: 'Examen', engine: 'lezen', title: 'Lezen', sub: 'Short texts with exam-style questions: main idea, what dit refers to, signal words',
