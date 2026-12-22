@@ -256,7 +256,7 @@
   function showFeedback(html, onGo) {
     const fb = $('#feedback');
     fb.innerHTML = '<div class="fb-card"><div class="fb-title">Oeps!</div>' + html +
-      '<button class="btn btn-go" id="fbGo">Verder <span class="kbd">&rarr;</span></button></div>';
+      '<button class="btn btn-go" id="fbGo">' + (current && current.S && current.S.hearts <= 0 ? 'Naar de uitslag' : 'Verder') + ' <span class="kbd">&rarr;</span></button></div>';
     fb.hidden = false;
     const t0 = performance.now();
     const go = () => { if (performance.now() - t0 < 300) return; fb.hidden = true; fb.innerHTML = ''; feedbackGo = null; onGo(); };
@@ -322,7 +322,7 @@
         prompt.querySelector('.q').innerHTML = gapHtml(it.q, label(it.a), 'filled');
         setTimeout(() => {
           player.classList.remove('ouch');
-          if (S.hearts <= 0) { S.advance(); return; }
+          // last heart too: show the explanation first, game over comes after Verder
           showFeedback(explainHtml(it, gapHtml(it.q, label(it.a), 'filled'), label(chosen)), () => { if (S.advance()) setup(); });
         }, 450);
       }
@@ -397,7 +397,7 @@
       S.wrong(it, given);
       prompt.querySelector('.q').innerHTML = gapHtml(it.q, label(it.a), 'filled');
       setTimeout(() => {
-        if (S.hearts <= 0) { S.advance(); return; }
+        // last heart too: show the explanation first, game over comes after Verder
         showFeedback(explainHtml(it, gapHtml(it.q, label(it.a), 'filled'), given || '(te laat)'), () => { if (S.advance()) setup(); });
       }, 600);
     }
@@ -493,7 +493,7 @@
       S.wrong(it, given);
       prompt.querySelector('.q').innerHTML = gapHtml(it.q, it.show, 'filled');
       setTimeout(() => {
-        if (S.hearts <= 0) { S.advance(); return; }
+        // last heart too: show the explanation first, game over comes after Verder
         showFeedback(explainHtml(it, '<b>' + esc(it.show) + '</b>', given || '(te laat)'), () => { if (S.advance()) setup(); });
       }, 450);
     }
@@ -553,7 +553,7 @@
         line.classList.add('bad'); shake(line);
         S.wrong(it, got.join(' '));
         setTimeout(() => {
-          if (S.hearts <= 0) { S.advance(); return; }
+          // last heart too: show the explanation first, game over comes after Verder
           showFeedback(explainHtml(it, '<b>' + esc(sentence) + '</b>', got.join(' ')), () => { if (S.advance()) setup(); });
         }, 500);
       }
@@ -634,7 +634,8 @@
         note.innerHTML = '<span class="mt-no">Niet goed.</span> <b>' + esc(it.nl) + '</b> = ' + esc(it.en) + '. <b>' + esc(wrongEn.enShort) + '</b> = ' + esc(wrongEn.nl) + '.';
         setTimeout(() => {
           a.classList.remove('bad'); b.classList.remove('bad'); busy = false;
-          if (S.hearts <= 0) S.advance();
+          if (S.hearts <= 0) showFeedback('<b>' + esc(it.nl) + '</b> = ' + esc(it.en) + ' ' + sayBtn(it.nl) + (it.example ? '<div class="mt-ex">' + esc(it.example) + '</div>' : '') +
+            '<div class="fb-given">Jij koos: <b>' + esc(wrongEn.enShort) + '</b> = ' + esc(wrongEn.nl) + '</div>', () => S.advance());
         }, 700);
       }
     }
