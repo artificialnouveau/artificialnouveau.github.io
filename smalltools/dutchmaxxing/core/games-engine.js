@@ -512,9 +512,20 @@
   // ======================================================================
   // Sentence builder feedback: which block is in the wrong place, and where it belongs
   const NIET_RULE = 'Niet staat <b>na</b> het vervoegde werkwoord, een bepaald object (het boek) en tijd (morgen), en <b>v&oacute;&oacute;r</b> het deelwoord of de infinitief aan het eind, een voorzetsel(groep) en een bijvoeglijk naamwoord.';
+  const PREP_WORDS = /^(mee|over|op|aan|in|voor|van|tegen|toe|naar|met|uit|bij|om|naartoe)$/i;
+  // why a word sits where it sits (only for the words that have a clear rule)
+  function orderReason(w) {
+    if (/^het$/i.test(w)) return '<b>het</b> staat vlak na het werkwoord (en het onderwerp), nog v&oacute;&oacute;r er en niet.';
+    if (/^er$/i.test(w)) return '<b>er</b> staat vlak na het werkwoord (en het onderwerp); alleen het gaat ervóór.';
+    if (/^niet$/i.test(w)) return NIET_RULE;
+    if (/^eens$/i.test(w)) return '<b>eens</b> hoort bij het werkwoord (het eens zijn) en staat aan het eind, na het voorzetsel.';
+    if (PREP_WORDS.test(w)) return 'Het <b>voorzetsel</b> (' + esc(w) + ') staat achteraan: na de rest van het midden, vlak v&oacute;&oacute;r eens of het laatste werkwoord.';
+    return '';
+  }
   function orderHint(correct, got) {
     const n = correct.length;
     if (got.length !== n) return '';
+    const box = html => '<div class="fb-x fb-where">' + html + '</div>';
     // one block moved: removing it leaves the rest in the right order
     for (let k = 0; k < n; k++) {
       const w = got[k];
@@ -526,14 +537,23 @@
         const before = correct[ci - 1], after = correct[ci + 1];
         const where = before && after ? 'tussen <b>' + esc(before) + '</b> en <b>' + esc(after) + '</b>'
           : after ? 'v&oacute;&oacute;r <b>' + esc(after) + '</b>' : 'na <b>' + esc(before) + '</b>, aan het eind';
-        return '<div class="fb-x fb-where"><b>' + esc(w) + '</b> staat op de verkeerde plek: het hoort ' + where + '.' +
-          (/^niet$/i.test(w) ? '<br>' + NIET_RULE : '') + '</div>';
+        const why = orderReason(w);
+        return box('<b>' + esc(w) + '</b> staat op de verkeerde plek: het hoort ' + where + '.' + (why ? '<br>' + why : ''));
       }
     }
-    // several blocks: mark the ones that are not in their place
+    // several blocks: mark them, then name every neighbouring pair that is the wrong way round
     const marked = got.map((w, i) => w === correct[i] ? esc(w) : '<mark>' + esc(w) + '</mark>').join(' ');
-    return '<div class="fb-x fb-where">Op de verkeerde plek (rood): ' + marked + '.' +
-      (got.some((w, i) => /^niet$/i.test(w) && w !== correct[i]) ? '<br>' + NIET_RULE : '') + '</div>';
+    const pos = w => got.indexOf(w), seen = new Set();
+    const pairs = [];
+    for (let i = 0; i < n - 1; i++) {
+      const x = correct[i], y = correct[i + 1];
+      if (pos(x) > pos(y)) {
+        const why = [orderReason(x), orderReason(y)].find(r => r && !seen.has(r)) || '';
+        if (why) seen.add(why);
+        pairs.push('<li><b>' + esc(x) + '</b> komt v&oacute;&oacute;r <b>' + esc(y) + '</b>' + (why ? ': ' + why : '.') + '</li>');
+      }
+    }
+    return box('Op de verkeerde plek (rood): ' + marked + '.' + (pairs.length ? '<ul class="fb-pairs">' + pairs.join('') + '</ul>' : ''));
   }
 
   function build(S, field, prompt) {
