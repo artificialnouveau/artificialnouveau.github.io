@@ -320,6 +320,51 @@
     });
     return out;
   }
+  // step 1 of the sterk/zwak card: what kind of verb is it? (zwak, sterk or gemengd)
+  const KIND_LAB = { zwak: 'zwak (regelmatig)', sterk: 'sterk (onregelmatig)', gemengd: 'gemengd' };
+  const verbKind = v => v.pattern === 'regular' ? 'zwak' : v.pattern === 'mixed' ? 'gemengd' : 'sterk';
+  const rowVerbs = verbs => verbs.filter(v => v.imp_s && v.imp_s !== '-' && v.pp && v.pp !== '-' && !/\s/.test(v.imp_s) && /heeft|is/.test(v.aux) && v.level !== 'C1' && v.pattern !== 'modal');
+  function kindWhy(v) {
+    const k = verbKind(v);
+    if (k === 'zwak') return 'Zwak: de klinker blijft hetzelfde en je plakt <b>-de / -te</b> aan de stam (deelwoord op <b>-d / -t</b>). ' + kofschipX(v).replace(/^Zwak \(regelmatig\) werkwoord\. /, '');
+    if (k === 'gemengd') return 'Gemengd: één vorm is zwak, de andere sterk. ' + (/(de|te)$/.test(v.imp_s) ? 'De verleden tijd is zwak (<b>' + esc(v.imp_s) + '</b>), het deelwoord sterk (<b>' + esc(v.pp) + '</b>, op -en).' : 'De verleden tijd is sterk (<b>' + esc(v.imp_s) + '</b>), het deelwoord ' + (/[dt]$/.test(v.pp) ? 'zwak (<b>' + esc(v.pp) + '</b>, op -d / -t).' : '<b>' + esc(v.pp) + '</b>.')) + '<br>' + verbLine(v);
+    return 'Sterk: de klinker verandert in de verleden tijd' + (/→/.test(v.pattern) ? ' (' + esc(v.pattern) + ')' : '') + ', zonder -de / -te. Dit moet je uit je hoofd leren.<br>' + verbLine(v);
+  }
+  function verbKindItems(verbs) {
+    return rowVerbs(verbs).map(v => ({
+      kind: 'choice', key: 'vk:' + v.inf,
+      q: 'Wat voor werkwoord is dit? ' + vHint(v.inf, ''),
+      o: shuffle(Object.values(KIND_LAB)), a: KIND_LAB[verbKind(v)],
+      x: kindWhy(v), rule: verbKind(v) === 'zwak' ? "Zwak: stam + -de / -te ('t kofschip)" : verbKind(v) === 'gemengd' ? 'Gemengd: half zwak, half sterk' : 'Sterk: klinker verandert, leer de rij',
+    }));
+  }
+  // step 2: type the whole row yourself: verleden tijd and voltooid deelwoord, with the right helper verb
+  function verbRowItems(verbs) {
+    return rowVerbs(verbs).map(v => {
+      const aux = /heeft/.test(v.aux) ? 'heb' : 'ben';
+      const ans = [', ', ',', ' ', ' / ', '/', ' - '].map(sep => v.imp_s + sep + v.pp);
+      const k = verbKind(v);
+      return {
+        kind: 'typed', key: 'vr:' + v.inf,
+        q: 'gisteren &middot; <b>ik</b> ___ &middot; <b>ik ' + aux + '</b> ___ ' + vHint(v.inf, '') + '<br><span class="q-hint">typ allebei, met een komma: ' + (k === 'zwak' ? 'werkte, gewerkt' : 'liep, gelopen') + '</span>',
+        a: ans, show: v.imp_s + ', ' + v.pp,
+        x: kindWhy(v), rule: k === 'zwak' ? "Zwak: stam + -de / -te ('t kofschip)" : k === 'gemengd' ? 'Gemengd: half zwak, half sterk' : 'Sterk: klinker verandert, leer de rij',
+        diagnose: g => {
+          const [imp = '', pp = ''] = norm(g).split(/\s*[,/]\s*|\s+-\s+|\s+/);
+          const impOk = imp === norm(v.imp_s), ppOk = pp === norm(v.pp);
+          if (impOk && !pp) return 'Alleen de verleden tijd getypt: ook het deelwoord';
+          if (k === 'sterk' && /(de|te)$/.test(imp)) return 'Sterk werkwoord zwak vervoegd (-de / -te)';
+          if (k === 'zwak' && imp && !/(de|te)$/.test(imp)) return 'Zwak werkwoord sterk vervoegd';
+          if (k === 'zwak' && /(de|te)$/.test(imp) && !impOk && imp.slice(0, -2) === norm(v.imp_s).slice(0, -2)) return "'t Kofschip: -de of -te";
+          if (impOk && k === 'zwak' && /[dt]$/.test(pp) && pp.slice(0, -1) === norm(v.pp).slice(0, -1)) return "'t Kofschip: deelwoord op -d of -t";
+          if (impOk && !ppOk && !/^ge/.test(pp) && /^ge/.test(norm(v.pp))) return 'Deelwoord zonder ge-';
+          if (impOk && !ppOk) return k === 'sterk' ? 'Sterk deelwoord: andere klinker, op -en' : 'Deelwoord fout';
+          if (!impOk && ppOk) return k === 'sterk' ? 'Sterke verleden tijd: leer de klinker' : 'Verleden tijd fout';
+          return null;
+        },
+      };
+    });
+  }
   function plusquamItems(verbs) {
     return verbs.filter(v => v.pp && v.pp !== '-' && /heeft|is/.test(v.aux)).map(v => {
       const k = pick(Object.keys(AUX_PQ));
@@ -611,11 +656,13 @@
         { id: 'imperfectum', label: 'Imperfectum', build: d => imperfectItems(d.verbs, true) },
         { id: 'perfectum', label: 'Perfectum', build: d => perfectItems(d.verbs) },
         { id: 'plusquamperfectum', label: 'Plusquamperfectum', build: d => plusquamItems(d.verbs) },
-        { id: 'sterk-zwak', label: 'Sterk en zwak door elkaar', build: d => stamItems(d.verbs) },
+        { id: 'zwak-sterk-rij', label: 'De hele rij typen: werkte, gewerkt / liep, gelopen', build: d => verbRowItems(d.verbs) },
+        { id: 'sterk-zwak', label: 'Eén vorm typen: sterk en zwak door elkaar', build: d => stamItems(d.verbs) },
       ] },
     { id: 'werkwoordrenner', group: 'Werkwoorden', engine: 'runner', title: 'Werkwoordrenner', sub: "Quick choices: d, t or dt ('t kofschip), hebben or zijn, had or was",
       topics: [
         { id: 'dt', label: 'd, t of dt: kies de spelling', build: d => dtItems(d.gram, d.verbs) },
+        { id: 'zwak-sterk', label: 'Zwak, sterk of gemengd?', build: d => verbKindItems(d.verbs) },
         { id: 'hebben-zijn', label: 'Hebben / zijn', build: d => hebbenZijnItems(d.verbs) },
         { id: 'had-was', label: 'Had / was', build: d => hadWasItems(d.verbs) },
         { id: 'welke-tijd', label: 'Welke tijd?', build: d => chooseItems(L(d.gram.tijd_kiezen), 'tk') },
