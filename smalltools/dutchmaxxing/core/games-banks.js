@@ -648,7 +648,6 @@
         { id: 'die-dat', label: 'Die / dat / wat / waar', build: d => chooseItems(d.gram.die_dat_wat, 'ddw') },
         { id: 'waar-vz', label: 'Waarover / met wie', build: d => chooseItems(d.gram.waar_vz, 'wvz') },
         { id: 'passief', label: 'Passief', build: d => chooseItems(d.gram.passief, 'pas') },
-        { id: 'toen-als', label: 'Toen / als / of', build: d => chooseItems(d.gram.toen_als, 'ta') },
         { id: 'zijn-haar', label: 'Zijn / haar / hun / zich', build: d => chooseItems(d.gram.zijn_haar_zich, 'zh') },
         { id: 'hun-hen', label: 'Hun / hen / ze', build: d => chooseItems(d.gram.hun_hen, 'hh') },
         { id: 'zich', label: 'Zich (wederkerend)', build: d => chooseItems(d.gram.zich, 'zi') },
