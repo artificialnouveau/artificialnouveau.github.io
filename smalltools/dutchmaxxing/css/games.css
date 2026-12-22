@@ -667,3 +667,17 @@ h1, h2, h3, .sh-logo, .hud-title { font-family: 'Syne', sans-serif; font-weight:
 /* Zwaar hint */
 .ty-hintbox { margin-top: 8px; padding: 8px 12px; background: #fff4c2; border: 2px dashed var(--ink); border-radius: 10px; font-size: 15px; }
 .ty-mask { font: 700 18px ui-monospace, 'SF Mono', Menlo, monospace; letter-spacing: 2px; white-space: pre-wrap; }
+/* word cards (no look-alike options) */
+.kt-wrap { background: var(--paper); border: var(--line); border-radius: var(--r); box-shadow: var(--pop); padding: 16px; display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+.kt-show { font-size: 18px; padding: 12px 22px; }
+.kt-ans { width: 100%; }
+.kt-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+.q-en { font-style: italic; }
+.x-use { margin-top: 6px; padding: 6px 10px; background: #eef6ff; border-left: 4px solid var(--mondrian-blue); border-radius: 6px; line-height: 1.5; }
+.x-use-h { font-weight: 700; font-size: 13px; margin-right: 4px; }
+.x-use i { color: #555; font-size: 0.9em; }
+.hf-mg { display: inline-flex; gap: 2px; margin: 0 6px 6px 0; }
+.chip-hard { background: var(--ink); color: #fff; }
+.sk-pct.sk-z { margin-left: 6px; font-size: 12px; background: var(--ink); color: #fff; border-color: var(--ink); }
+.sk-pct.sk-z.pg-low { background: #8e2a1f; } .sk-pct.sk-z.pg-mid { background: #8a6d00; } .sk-pct.sk-z.pg-good { background: #1f6a3c; }
+.hf-weak .sk-z { margin-left: 0; }

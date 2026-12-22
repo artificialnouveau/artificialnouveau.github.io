@@ -371,7 +371,7 @@
       let enShort = v.en.split(' / ').slice(0, 2).join(' / ');
       if (enShort.length > 42) enShort = v.en.split(' / ')[0];
       return {
-        kind: 'pair', key: 'voc:' + v.nl, nl: v.nl, en: v.en, enShort, example: v.example || '',
+        kind: 'pair', key: 'voc:' + v.nl, nl: v.nl, en: v.en, enShort, example: v.example || '', exampleEn: v.example_en || '', pos: posOf(v.tags),
         q: '<b>' + esc(v.nl) + '</b> = ' + esc(v.en), x: (v.note ? esc(v.note) : '') + (v.example ? '<br><i>' + esc(v.example) + '</i>' : ''),
         rule: 'Woord: ' + v.nl,
       };
@@ -381,7 +381,7 @@
   // hand-written NL <-> EN pairs (formal letter phrases, idioms)
   function bankPairs(list, prefix) {
     return list.map(p => ({
-      kind: 'pair', key: prefix + ':' + p.nl, nl: p.nl, en: p.en, enShort: p.en, example: p.example || '',
+      kind: 'pair', key: prefix + ':' + p.nl, nl: p.nl, en: p.en, enShort: p.en, example: p.example || '', exampleEn: p.example_en || '',
       q: '<b>' + esc(p.nl) + '</b> = ' + esc(p.en), x: p.example ? '<i>' + esc(p.example) + '</i>' : '',
       rule: 'Woord: ' + p.nl,
     }));
@@ -405,6 +405,79 @@
     ['media-technologie', 'Media en technologie'],
     ['grafieken-cijfers', 'Grafieken en cijfers'],
   ];
+  // Words are practised by using them, not by matching: a pair becomes
+  //   1. its own example sentence with a gap, when the sentence has the word as it is listed (De ___ van mijn overhemd), or
+  //   2. the English, pick the Dutch.
+  // The two wrong options come from the same list and the same kind of word (noun, phrase, other), so they look alike.
+  // The pair stays on the question (it.pair): Zwaar types the Dutch for the English with it.
+  // word type, so that options and rounds keep verbs with verbs, nouns with nouns, adjectives with adjectives:
+  // the vocabulary tag when there is one, else de/het = noun, -en = verb, the rest adjective or adverb
+  const POS_TAGS = [['zelfstandig', 'noun'], ['werkwoord', 'verb'], ['bijvoeglijk', 'adj'], ['bijwoord', 'adj']];
+  function posOf(tags) { const t = POS_TAGS.find(([tag]) => (tags || []).includes(tag)); return t ? t[1] : null; }
+  const isMultiword = nl => !/^(de|het) /i.test(nl) && / /.test(nl.replace(/^zich /, ''));
+  const wordKind = p => isMultiword(p.nl) ? 'phrase' : /^(de|het) /i.test(p.nl) ? 'noun' : p.pos || (/en$/.test(p.nl) ? 'verb' : 'adj');
+  const KIND_ORDER = ['noun', 'verb', 'adj', 'phrase'];
+  const bareWord = nl => nl.replace(/^(de|het|een) /i, '').replace(/\s*\([^)]*\)/g, '').trim();
+  const reEsc = t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  function gapped(example, word) {
+    const m = new RegExp('(^|[^\\p{L}])(' + reEsc(word) + ')(?![\\p{L}])', 'iu').exec(example || '');
+    return m ? { q: esc(example.slice(0, m.index + m[1].length)) + '___' + esc(example.slice(m.index + m[0].length)), surface: m[2] } : null;
+  }
+  // How alike two entries are. Words: a shared stem at the end (aan-kijken / op-kijken) or a shared start (ver-dienen / ver-delen).
+  // Phrases: shared content words (op de hoogte zijn / op de hoogte houden). 0 = not alike.
+  const STOP = new Set('de het een iets iemand zich zijn je ik je het is in op aan van met voor te en of er dat die daar dan wat'.split(' '));
+  // the content words of a phrase; niet / geen only count when asked (they make agree / disagree different, not alike)
+  const content = (t, neg) => bareWord(t).toLowerCase().split(/[^\p{L}]+/u).filter(w => (neg && /^(niet|geen)$/.test(w)) || (w.length > 2 && !STOP.has(w) && !/^(niet|geen)$/.test(w)));
+  function looksAlike(a, b) {
+    if (isMultiword(a)) { const bw = new Set(content(b)); return content(a).filter(w => bw.has(w)).length * 4; }
+    a = bareWord(a).toLowerCase(); b = bareWord(b).toLowerCase();
+    let suf = 0, pre = 0;
+    while (suf < a.length && suf < b.length && a[a.length - 1 - suf] === b[b.length - 1 - suf]) suf++;
+    while (pre < a.length && pre < b.length && a[pre] === b[pre]) pre++;
+    return (suf >= 5 ? suf * 2 : 0) + (pre >= 4 ? pre : 0);
+  }
+  // use: { nl: { use: how it goes in a sentence, lit: the literal meaning } } (html), grammar-games.json phrase_use
+  // the meaning words of an English gloss: two look-alikes that share one probably mean the same, so both would be right
+  const EN_STOP = new Set('something someone somebody about with that this from have into your their them they what when there make take'.split(' '));
+  const meaningWords = en => new Set(String(en || '').toLowerCase().split(/[^a-z]+/).filter(w => w.length > 3 && !EN_STOP.has(w)));
+  function wordQuestions(pairs, use) {
+    return pairs.map(p => {
+      const u = use && use[p.nl];
+      if (u) { p.use = typeof u === 'string' ? u : u.use; p.lit = u.lit; }
+      const kind = wordKind(p), w = bareWord(p.nl);
+      const alike = pairs.filter(o => o !== p && wordKind(o) === kind && bareWord(o.nl).toLowerCase() !== w.toLowerCase());
+      // the wrong options are look-alikes (a few of the most similar, in random order); without two of those
+      // the word is not grouped with unrelated words: it becomes a card (see the English, think of the Dutch, reveal)
+      const mine = meaningWords(p.en);
+      // a phrase inside another (dat valt mee / daar valt het mee) is the same expression, not a look-alike
+      const neg = t => content(t, true).some(w => /^(niet|geen)$/.test(w));
+      const within = (a, b) => { if (neg(a) !== neg(b)) return false; const B = new Set(content(b, true)); const A = content(a, true); return A.length > 0 && A.every(w => B.has(w)); };
+      const scored = shuffle(alike).filter(o => ![...meaningWords(o.en)].some(w => mine.has(w)) && !(kind === 'phrase' && (within(p.nl, o.nl) || within(o.nl, p.nl))))
+        .map(o => ({ o, s: looksAlike(p.nl, o.nl) })).filter(x => x.s > 0).sort((x, y) => y.s - x.s);
+      const others = shuffle(scored.slice(0, 5).map(x => x.o));
+      if (others.length < 2) return { kind: 'card', key: p.key, pair: p, rule: p.rule, x: useHtml(p) + (p.x || ''), order: KIND_ORDER.indexOf(kind) };
+      const gap = kind !== 'phrase' && gapped(p.example, w);
+      const pick2 = f => uniq(others.map(f)).filter(x => x.toLowerCase() !== f(p).toLowerCase()).slice(0, 2);
+      let q, a, o;
+      if (gap) {
+        const cap = /^\p{Lu}/u.test(gap.surface), fit = x => cap ? x.charAt(0).toUpperCase() + x.slice(1) : x;
+        a = gap.surface; o = [a, ...pick2(x => bareWord(x.nl)).map(fit)];
+        q = gap.q;
+      } else {
+        a = p.nl; o = [a, ...pick2(x => x.nl)];
+        q = '<span class="q-en">' + esc(p.enShort || p.en) + '</span> in het Nederlands: ___';
+      }
+      return {
+        kind: 'choice', key: p.key, q, o: shuffle(o), a, pair: p, rule: p.rule, order: KIND_ORDER.indexOf(kind),
+        x: '<b>' + esc(p.nl) + '</b> = ' + esc(p.en) + useHtml(p) + (p.x && !p.use ? '<br>' + p.x : ''),
+        en: gap ? p.exampleEn || '' : '',
+      };
+    });
+  }
+  const words = build => d => wordQuestions(build(d), d.gram.phrase_use);
+  const useHtml = p => (p.lit ? '<div class="x-use x-lit"><span class="x-use-h">Letterlijk:</span> ' + p.lit.replace(/^\s*Letterlijk:\s*/i, '') + '</div>' : '') +
+    (p.use ? '<div class="x-use"><span class="x-use-h">Zo gebruik je het:</span> ' + p.use + '</div>' : '');
+
   // B2 skills: typed sentences, dictation, speaking and reading
   const L = x => x || [];
   function writeItems(list, prefix) {
@@ -569,11 +642,11 @@
         { id: 'alle', label: 'Alle', build: d => prepRunItems(d) },
         { id: 'verschil', label: 'Verschil: aan / van / over', round: 6, build: d => setItems(d.gram.vz_contrast, 'vzc') },
       ] },
-    { id: 'woordkoppel', group: 'Woorden', engine: 'match', title: 'Woordkoppel', sub: 'Match Dutch words to their meaning, 6 at a time. Words you missed come back first.',
+    { id: 'woordkoppel', group: 'Woorden', engine: 'bomb', title: 'Woordkoppel', sub: 'Use each word: fill it into its example sentence, or pick the Dutch for the English. The wrong options are words of the same kind.',
       topics: [
-        { id: 'woorden', label: 'Woorden', build: d => pairItems(d.vocab, v => (v.tags.includes('op-niveau') || v.level === 'B2') && !isIdiom(v)) },
-        { id: 'uitdrukkingen', label: 'Uitdrukkingen', build: d => [...pairItems(d.vocab, isIdiom), ...bankPairs(d.gram.uitdrukkingen, 'uitd')] },
-        { id: 'brief', label: 'Briefzinnen', build: d => bankPairs(d.gram.brief_paren, 'brp') },
+        { id: 'woorden', label: 'Woorden', build: words(d => pairItems(d.vocab, v => (v.tags.includes('op-niveau') || v.level === 'B2') && !isIdiom(v))) },
+        { id: 'uitdrukkingen', label: 'Uitdrukkingen', build: words(d => [...pairItems(d.vocab, isIdiom), ...bankPairs(d.gram.uitdrukkingen, 'uitd')]) },
+        { id: 'brief', label: 'Briefzinnen', build: words(d => bankPairs(d.gram.brief_paren, 'brp')) },
       ] },
 
     // Examen
@@ -613,20 +686,25 @@
         { id: 'collocaties', label: 'Werkwoord + naamwoord', build: d => chooseItems(L(d.gram.collocaties), 'col') },
         { id: 'woordvorming', label: 'Woordvorming', build: d => chooseItems(L(d.gram.woordvorming), 'wvm') },
       ] },
-    { id: 'zinnen', group: 'Woorden', engine: 'match', title: 'Veelgebruikte zinnen', sub: 'Ready-made phrases for everyday Dutch, so you do not have to build every sentence from scratch',
+    { id: 'zinnen', group: 'Woorden', engine: 'bomb', title: 'Veelgebruikte zinnen', sub: 'Ready-made phrases for everyday Dutch, so you do not have to build every sentence from scratch',
       topics: [
-        { id: 'alledaags', label: 'Alledaags', build: d => bankPairs(L(d.gram.zinnen_alledaags), 'zal') },
-        { id: 'boek', label: 'Uit Op Niveau', build: d => bankPairs(L(d.gram.zinnen_boek), 'zbk') },
-        { id: 'gesprek', label: 'Mening en gesprek', build: d => bankPairs(L(d.phrases).filter(p => ['opinion', 'argument', 'conversation', 'emotion'].includes(p.cat)), 'phg') },
-        { id: 'uitdrukkingen', label: 'Uitdrukkingen', build: d => bankPairs(L(d.phrases).filter(p => p.cat === 'idiom'), 'phi') },
+        { id: 'alledaags', label: 'Alledaags', build: words(d => bankPairs(L(d.gram.zinnen_alledaags), 'zal')) },
+        { id: 'boek', label: 'Uit Op Niveau', build: words(d => bankPairs(L(d.gram.zinnen_boek), 'zbk')) },
+        { id: 'gesprek', label: 'Mening en gesprek', build: words(d => bankPairs(L(d.phrases).filter(p => ['opinion', 'argument', 'conversation', 'emotion'].includes(p.cat)), 'phg')) },
+        { id: 'uitdrukkingen', label: 'Uitdrukkingen', build: words(d => bankPairs(L(d.phrases).filter(p => p.cat === 'idiom'), 'phi')) },
       ] },
     { id: 'betoog', group: 'Examen', engine: 'bomb', title: 'Betoog', sub: 'Build an argument: ten eerste / ten tweede / ten slotte, bovendien, enerzijds ... anderzijds, weliswaar ... maar, kortom',
       topics: [
         { id: 'opbouw', label: 'Signaalwoorden in een betoog', build: d => chooseItems(L(d.gram.betoog_opbouw), 'bto') },
         { id: 'verschil', label: 'Verschil: zet naast elkaar', round: 6, build: d => setItems(d.gram.betoog_contrast, 'btc') },
       ] },
-    { id: 'situaties', group: 'Woorden', engine: 'match', title: 'Woorden per situatie', sub: 'Concrete words for describing a picture or a situation: clothing, appearance, the kitchen, safety, graphs and more',
-      topics: THEMES.map(([id, label]) => ({ id, label, build: d => bankPairs(L(d.gram['thema_' + id]), 'th-' + id) })) },
+    { id: 'woordfamilies', group: 'Woorden', engine: 'bomb', title: 'Woorden die op elkaar lijken', sub: 'Similar words side by side: one verb with different prefixes (aankijken, opkijken, uitkijken) and words learners mix up (kennen, weten, kunnen)',
+      topics: [
+        { id: 'werkwoorden', label: 'Eén werkwoord, andere voorvoegsels', round: 6, build: d => setItems(L(d.gram.wf_werkwoorden), 'wfw') },
+        { id: 'verwar', label: 'Woorden die je verwart', round: 6, build: d => setItems(L(d.gram.wf_verwar), 'wfv') },
+      ] },
+    { id: 'situaties', group: 'Woorden', engine: 'bomb', title: 'Woorden per situatie', sub: 'Concrete words for describing a picture or a situation: clothing, appearance, the kitchen, safety, graphs and more',
+      topics: THEMES.map(([id, label]) => ({ id, label, build: words(d => bankPairs(L(d.gram['thema_' + id]), 'th-' + id)) })) },
     { id: 'combineren', group: 'Examen', engine: 'typ', title: 'Zinnen combineren', sub: 'Join two sentences with a linking word and type the result',
       topics: [{ id: 'combineren', label: 'Twee zinnen, één zin', build: d => writeItems(d.gram.combineren, 'cmb') }] },
     { id: 'dictee', group: 'Examen', engine: 'dictee', title: 'Dictee', sub: 'Listen to a sentence and type it: listening and spelling at once',

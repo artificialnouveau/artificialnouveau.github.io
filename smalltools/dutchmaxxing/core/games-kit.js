@@ -92,6 +92,7 @@
     return '<ol class="ord-sent">' + it.t.map((s, i) => '<li' + (got && got[i] !== s ? ' class="bad"' : '') + '>' + esc(s) + '</li>').join('') + '</ol>';
   }
   function answerHtml(it) {
+    if (it.kind === 'card') return answerHtml(it.pair);
     if (it.kind === 'pair') return it.q;
     if (it.kind === 'set') return it.parts.map(pt => gapHtml(esc(pt.q), label(pt.a), 'filled')).join('<br>');
     if (it.kind === 'write') return esc(it.show);
@@ -100,27 +101,24 @@
     if (it.kind === 'read') return esc(it.q) + ' <b>' + esc(it.a) + '</b>';
     return it.kind === 'order' ? esc(orderText(it, it.t)) : it.kind === 'typed' ? gapHtml(it.q, it.show, 'filled') : gapHtml(it.q, label(it.a), 'filled');
   }
-  const Best = {
-    get(id) { return (store.get('games.best', {})[id]) || 0; },
-    set(id, v) { const b = store.get('games.best', {}); if (v > (b[id] || 0)) { b[id] = v; store.set('games.best', b); return true; } return false; },
-  };
 
   // Days played and per-topic results, for the streak, the calendar and #/voortgang.
   // games.days = { 'YYYY-MM-DD': answers }, games.mixDays = { 'YYYY-MM-DD': 1 },
   // games.stats = { 'gameId|topicId': { r, w, h: last 20 results as '1'/'0', last } }
   const dayKey = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
   const Stats = {
-    note(gameId, item, ok) {
+    // hard: a Zwaar answer, kept under its own key ('game|topic|zwaar') so it has its own score
+    note(gameId, item, ok, hard) {
       const days = store.get('games.days', {}), t = dayKey(new Date());
       days[t] = (days[t] || 0) + 1; store.set('games.days', days);
       if (!item.topicId) return;
-      const st = store.get('games.stats', {}), k = gameId + '|' + item.topicId;
+      const st = store.get('games.stats', {}), k = gameId + '|' + item.topicId + (hard ? '|zwaar' : '');
       const x = st[k] || (st[k] = { r: 0, w: 0, h: '' });
       if (ok) x.r++; else x.w++;
       x.h = (x.h + (ok ? '1' : '0')).slice(-20); x.last = Date.now();
       store.set('games.stats', st);
     },
-    get(gameId, topicId) { return store.get('games.stats', {})[gameId + '|' + topicId] || null; },
+    get(gameId, topicId, hard) { return store.get('games.stats', {})[gameId + '|' + topicId + (hard ? '|zwaar' : '')] || null; },
     // consecutive days with play, counting back from today (or from yesterday if today is still empty)
     streak() {
       const days = store.get('games.days', {}), d = new Date();
@@ -221,5 +219,5 @@
       '<tbody>' + tb.r.map(row => '<tr>' + row.map(c => '<td>' + c + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>';
   }
 
-  global.SpeelhalKit = { orderText, orderListHtml, el, RM, Sound, Misses, Patterns, patternOf, answerHtml, Best, dayKey, Stats, Speech, plainText, sayBtn, sayText, gapHtml, label, blob, floatText, shake, loop, Feedback, showFeedback, showRight, explainHtml, ruleTable };
+  global.SpeelhalKit = { orderText, orderListHtml, el, RM, Sound, Misses, Patterns, patternOf, answerHtml, dayKey, Stats, Speech, plainText, sayBtn, sayText, gapHtml, label, blob, floatText, shake, loop, Feedback, showFeedback, showRight, explainHtml, ruleTable };
 })(window);

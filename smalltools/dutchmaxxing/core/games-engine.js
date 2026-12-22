@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   const { GAMES, loadAll, esc, itemsFor, allItems } = window.SpeelhalBanks;
-  const { el, RM, Sound, Misses, Patterns, patternOf, answerHtml, Best, dayKey, Stats, Speech, plainText, sayBtn, sayText, gapHtml, label, blob, floatText, shake, loop, Feedback, showFeedback, explainHtml, ruleTable } = window.SpeelhalKit;
+  const { el, RM, Sound, Misses, Patterns, patternOf, answerHtml, dayKey, Stats, Speech, plainText, sayBtn, sayText, gapHtml, label, blob, floatText, shake, loop, Feedback, showFeedback, explainHtml, ruleTable } = window.SpeelhalKit;
   const ENGINES = window.SpeelhalEngines;
   const hasHard = g => ENGINES[g.engine].hard;
   const $ = (s, r) => (r || document).querySelector(s);
@@ -27,31 +27,29 @@
 
   function Session(game, items, mode) {
     this.game = game; this.items = items; this.mode = mode;
-    this.i = 0; this.score = 0; this.streak = 0; this.bestStreak = 0;
-    this.maxHearts = game.engine === 'match' || game.id === 'mix' ? 5 : 3; this.hearts = this.maxHearts; this.correct = 0; this.log = []; this.ended = false;
+    this.i = 0; this.streak = 0; this.bestStreak = 0;
+    this.maxHearts = game.id === 'mix' ? 5 : 3; this.hearts = this.maxHearts; this.correct = 0; this.log = []; this.ended = false;
   }
-  Session.prototype.mult = function () { return this.streak >= 10 ? 4 : this.streak >= 6 ? 3 : this.streak >= 3 ? 2 : 1; };
   Session.prototype.item = function () { return this.items[this.i]; };
-  Session.prototype.bonus = function (pts) { this.score += pts; hud(); };
-  Session.prototype.right = function (item, bonus) {
+  // returns the cheer to float over the game: Goed! or a streak
+  // helped: right with a hint (Zwaar), so a saved mistake stays saved until you get it without help
+  Session.prototype.right = function (item, helped) {
     this.streak++; this.bestStreak = Math.max(this.bestStreak, this.streak); this.correct++;
-    const pts = (100 + (bonus || 0)) * this.mult();
-    this.score += pts;
     this.log.push({ item, ok: true });
     const gid = item.gameId || this.game.id;
-    Misses.clear(gid, item.key);
-    Patterns.improve(gid, item);
-    Stats.note(gid, item, true);
+    if (!helped) { Misses.clear(gid, item.key); Patterns.improve(gid, item); }
+    Stats.note(gid, item, true, this.hard);
     Sound.good(); hud();
-    return pts;
+    return this.streak >= 3 ? this.streak + ' op rij!' : 'Goed!';
   };
-  Session.prototype.wrong = function (item, given) {
-    this.streak = 0; this.hearts--;
+  // keepHeart: a self-marked "not yet" (word cards) is saved as a mistake but costs no heart
+  Session.prototype.wrong = function (item, given, keepHeart) {
+    this.streak = 0; if (!keepHeart) this.hearts--;
     const gid = item.gameId || this.game.id;
     const pattern = Patterns.record(GAMES.find(g => g.id === gid) || this.game, item, given);
     this.log.push({ item, ok: false, given, pattern });
     Misses.add(gid, item.key);
-    Stats.note(gid, item, false);
+    Stats.note(gid, item, false, this.hard);
     Sound.bad(); hud();
   };
   // engines schedule their next question with timers; a session that was left (stopCurrent) never moves on,
@@ -71,17 +69,18 @@
   function hud() {
     if (!current) return;
     const S = current.S;
-    $('#hudScore').textContent = S.score;
-    const m = S.mult();
+    // how many right so far, and the current streak
+    $('#hudScore').textContent = S.log.length ? S.correct + ' van ' + S.log.length + ' goed' : '';
     const c = $('#hudCombo');
-    c.textContent = m > 1 ? 'x' + m : '';
-    c.className = 'hud-combo' + (m > 1 ? ' on m' + m : '');
+    c.textContent = S.streak >= 3 ? S.streak + ' op rij' : '';
+    c.className = 'hud-combo' + (S.streak >= 3 ? ' on' : '');
     $('#hudHearts').innerHTML = Array.from({ length: S.maxHearts }, (_, i) => i).map(i => '<span class="heart' + (i < S.hearts ? '' : ' lost') + '"></span>').join('');
     $('#hudProg').textContent = Math.min(S.i + 1, S.items.length) + '/' + S.items.length;
   }
 
   function engineOf(S, it) {
     if (it.kind === 'set') return 'contrast';
+    if (it.kind === 'card') return 'kaart';
     if (S.hard && !it.sentences) return 'typ'; // typing a whole argument is not an exercise
     return S.mixed ? it.engine : S.game.engine;
   }
@@ -114,6 +113,7 @@
   const SKILLS = [
     { group: 'Woorden en werkwoorden', rows: [
       { title: 'Woordenschat', sub: 'Koppel Nederlandse woorden en uitdrukkingen aan hun betekenis', play: 'woordkoppel/woorden+uitdrukkingen', parts: ['woordkoppel/woorden', 'woordkoppel/uitdrukkingen'] },
+      { title: 'Woorden die op elkaar lijken', sub: 'Aankijken, opkijken, uitkijken, nakijken; kennen of weten; liggen of leggen: naast elkaar, met het verschil in een tabel', play: 'woordfamilies/werkwoorden+verwar', parts: ['woordfamilies/werkwoorden', 'woordfamilies/verwar'] },
       { title: 'Woorden per situatie', sub: 'Kleding (kraag, knoop), uiterlijk (snor, baard), keuken (vaatwasser, afzuigkap), veiligheid, grafieken: om een foto of situatie te beschrijven', play: 'situaties', parts: ['situaties/kleding', 'situaties/uiterlijk', 'situaties/keuken', 'situaties/huis', 'situaties/lichaam-gezondheid', 'situaties/verkeer', 'situaties/werk-kantoor', 'situaties/veiligheid', 'situaties/school-opleiding', 'situaties/winkel-geld', 'situaties/gemeente-overheid', 'situaties/natuur-weer-milieu', 'situaties/vrije-tijd-sport', 'situaties/media-technologie', 'situaties/grafieken-cijfers'] },
       { title: 'Veelgebruikte zinnen', sub: 'Kant-en-klare zinnen voor elke dag: Ik ben het ermee eens, Mijn band is lek, iets onder de knie krijgen', play: 'zinnen/alledaags', parts: ['zinnen/alledaags', 'zinnen/boek', 'zinnen/gesprek', 'zinnen/uitdrukkingen'] },
       { title: 'Woordcombinaties', sub: 'Een besluit nemen, een rol spelen; be- / ver- / ont-, -ing en -heid', play: 'combinaties', parts: ['combinaties/collocaties', 'combinaties/woordvorming'] },
@@ -154,10 +154,14 @@
   ];
   const partOf = ref => { const [gid, tid] = ref.split('/'); const g = GAMES.find(x => x.id === gid); return { g, t: g && g.topics.find(x => x.id === tid) }; };
   // one score for several topics: all their recent answers together
-  function skillLevel(parts) {
-    const xs = parts.map(r => Stats.get(...r.split('/'))).filter(Boolean);
+  function skillLevel(parts, hard) {
+    const xs = parts.map(r => Stats.get(...r.split('/'), hard)).filter(Boolean);
     if (!xs.length) return Stats.level(null);
     return Stats.level({ h: xs.map(x => x.h).join(''), r: 0, w: 0 });
+  }
+  // the Zwaar score next to the normal one, only once there are enough Zwaar answers
+  function zwaarBadge(l) {
+    return l.pct == null ? '' : '<span class="sk-pct sk-z pg-' + l.cls + '" title="Zwaar: ' + l.lab + ' (je laatste Zwaar-antwoorden)">zwaar ' + l.pct + '%</span>';
   }
   function scoreBadge(l, big) {
     return l.pct == null ? '<span class="sk-pct none' + (big ? ' big' : '') + '" title="' + l.lab + '">nieuw</span>'
@@ -173,7 +177,7 @@
     }).join('') + '</div>' : '';
     const ruleRef = row.parts[0];
     return '<li class="sk-row">' +
-      '<div class="sk-main"><div class="sk-head"><h3>' + esc(row.title) + '</h3>' + scoreBadge(l, true) + '</div>' +
+      '<div class="sk-main"><div class="sk-head"><h3>' + esc(row.title) + '</h3>' + scoreBadge(l, true) + zwaarBadge(skillLevel(row.parts, true)) + '</div>' +
       '<p>' + esc(row.sub) + '</p>' + chips + '</div>' +
       '<div class="sk-btns"><a class="btn" href="#/spel/' + row.play + '">Speel</a>' +
       (g && hasHard(g) ? '<a class="btn btn-ghost btn-hard" href="#/spel/' + row.play + '/zwaar" title="Bonus: geen keuzes of blokjes, je typt het Nederlands zelf">Zwaar</a>' : '') +
@@ -183,13 +187,14 @@
   // "Werk hieraan": every topic with its score, filterable by score band and group, resettable
   // filter: games.focusFilter = { hide: [band or group names], all: show the whole list }
   const BANDS = [
-    { id: 'b0', lab: '0%', test: p => p === 0 }, { id: 'b1', lab: '1 tot 69%', test: p => p > 0 && p < 70 },
+    { id: 'b1', lab: '0 tot 69%', test: p => p != null && p < 70 },
     { id: 'b70', lab: '70 tot 89%', test: p => p >= 70 && p < 90 }, { id: 'b90', lab: '90 tot 99%', test: p => p >= 90 && p < 100 },
     { id: 'b100', lab: '100%', test: p => p === 100 }, { id: 'new', lab: 'Nog niet gespeeld', test: p => p == null },
   ];
   // score over the last answers; with fewer than 5 answers still a %, marked as early
+  // the normal score; a topic played only in Zwaar is listed by its Zwaar score
   function topicScore(gid, tid) {
-    const x = Stats.get(gid, tid);
+    const x = Stats.get(gid, tid) || Stats.get(gid, tid, true);
     if (!x || !x.h) return { pct: null, n: 0, cls: 'none' };
     const pct = Math.round([...x.h].filter(c => c === '1').length / x.h.length * 100);
     return { pct, n: x.h.length, cls: pct >= 90 ? 'good' : pct >= 70 ? 'mid' : 'low' };
@@ -204,11 +209,11 @@
     })));
     return out;
   }
-  // the topics that pass the score and group filters, weakest first
+  // the topics that pass the score and group filters, weakest first (f.desc: strongest first); not played yet always last
   function focusList(all, f) {
-    const hide = new Set(f.hide);
+    const hide = new Set(f.hide), dir = f.desc ? -1 : 1;
     return all.filter(e => !hide.has(e.band) && !hide.has(e.group))
-      .sort((a, b) => (a.sc.pct == null ? 101 : a.sc.pct) - (b.sc.pct == null ? 101 : b.sc.pct) || b.sc.n - a.sc.n);
+      .sort((a, b) => (a.sc.pct == null) - (b.sc.pct == null) || dir * ((a.sc.pct || 0) - (b.sc.pct || 0)) || b.sc.n - a.sc.n);
   }
   function hubFocusHtml() {
     const f = store.get('games.focusFilter', { hide: ['new', 'b100'], all: false });
@@ -223,16 +228,19 @@
       '<div class="ff-row"><span class="hf-ml">Score:</span>' + BANDS.map(b => chip(b.id, b.lab)).join('') + '</div>' +
       '<div class="ff-row"><span class="hf-ml">Groep:</span>' + SKILLS.map(gr => chip(gr.group, gr.group)).join('') + '</div>' +
       (list.length ? '<div class="hf-tools hf-tools-top"><label class="hf-all"><input type="checkbox" data-selall="1"> Alles selecteren (' + list.length + ')</label>' +
+        '<button type="button" class="btn btn-small btn-ghost" data-ffsort="1" title="Sorteer op score">' + (f.desc ? 'Hoogste % eerst &darr;' : 'Laagste % eerst &uarr;') + '</button>' +
         '<span class="hf-sp"></span><button type="button" class="btn btn-small btn-ghost" data-reset="sel">Reset geselecteerde</button><button type="button" class="btn btn-small btn-ghost" data-reset="all">Reset alles</button></div>' : '') +
       (shown.length ? '<ul class="hf-weak">' + shown.map(e =>
         '<li><label class="hf-sel"><input type="checkbox" data-sel="' + esc(e.ref) + '" aria-label="Selecteer ' + esc(e.t.label) + '"></label>' +
         (e.sc.pct == null ? '<span class="sk-pct none">nieuw</span>' : '<span class="sk-pct pg-' + e.sc.cls + '" title="' + e.sc.n + ' antwoorden">' + e.sc.pct + '%</span>') +
+        zwaarBadge(Stats.level(Stats.get(e.g.id, e.t.id, true))) +
         '<span class="hf-lab"><b>' + esc(e.t.label) + '</b><span class="hc-game">' + esc(e.group) + ' &middot; ' + esc(e.row) + (e.sc.n && e.sc.n < 5 ? ' &middot; pas ' + e.sc.n + ' antwoord' + (e.sc.n === 1 ? '' : 'en') : '') + '</span></span>' +
         '<a class="btn btn-small" href="#/spel/' + e.ref + '">Speel</a><a class="btn btn-small btn-ghost" href="#/regels/' + e.ref + '">Regel</a></li>').join('') + '</ul>'
         : '<p class="hc-note">Niets te zien met deze filters.</p>') +
       (list.length > 8 ? '<div class="hf-tools"><button type="button" class="btn btn-small btn-ghost" data-ffall="1">' + (f.all ? 'Toon minder' : 'Toon alle ' + list.length) + '</button></div>' : '') +
       (withMiss.length ? '<div class="hf-miss"><span class="hf-ml">Bewaarde fouten oefenen:</span> ' + withMiss.map(g =>
-        '<a class="chip" href="#/spel/' + g.id + '/fouten">' + esc(g.title) + ' (' + misses[g.id].length + ')</a>').join('') + '</div>' : '') +
+        '<span class="hf-mg"><a class="chip" href="#/spel/' + g.id + '/fouten">' + esc(g.title) + ' (' + misses[g.id].length + ')</a>' +
+        (hasHard(g) ? '<a class="chip chip-hard" href="#/spel/' + g.id + '/fouten/zwaar" title="Dezelfde fouten, maar typ het Nederlands zelf">zwaar</a>' : '') + '</span>').join('') + '</div>' : '') +
       '</div></section>';
   }
   // Alles selecteren ticks every row; unticking one row unticks Alles selecteren
@@ -242,11 +250,12 @@
   });
   // filter chips, show all, reset scores
   document.addEventListener('click', e => {
-    const c = e.target.closest('[data-ff], [data-ffall], [data-reset]');
+    const c = e.target.closest('[data-ff], [data-ffall], [data-ffsort], [data-reset]');
     if (!c || $('#hub').hidden) return;
     const f = store.get('games.focusFilter', { hide: ['new', 'b100'], all: false });
     if (c.dataset.ff != null) { const id = c.dataset.ff; f.hide = f.hide.includes(id) ? f.hide.filter(x => x !== id) : [...f.hide, id]; store.set('games.focusFilter', f); renderHub(); return; }
     if (c.dataset.ffall) { f.all = !f.all; store.set('games.focusFilter', f); renderHub(); return; }
+    if (c.dataset.ffsort) { f.desc = !f.desc; store.set('games.focusFilter', f); renderHub(); return; }
     // Alles selecteren covers every topic that passes the filters, also the ones folded away under Toon alle
     const selAll = $('[data-selall]') && $('[data-selall]').checked;
     const refs = c.dataset.reset === 'all' ? focusEntries().map(x => x.ref)
@@ -254,7 +263,7 @@
     if (!refs.length) { alert('Vink eerst een of meer onderwerpen aan.'); return; }
     if (!confirm(c.dataset.reset === 'all' ? 'De score van alle onderwerpen wissen? Ze beginnen dan opnieuw (je bewaarde fouten blijven).' : refs.length + ' onderwerp(en) opnieuw laten beginnen? De score wordt gewist (je bewaarde fouten blijven).')) return;
     const st = store.get('games.stats', {});
-    refs.forEach(r => { delete st[r.replace('/', '|')]; });
+    refs.forEach(r => { delete st[r.replace('/', '|')]; delete st[r.replace('/', '|') + '|zwaar']; });
     store.set('games.stats', st);
     renderHub();
   });
@@ -317,11 +326,8 @@
     else if (multi) items = itemsFor(Object.assign({}, game, { topics: multi }), data, null);
     else items = itemsFor(game, data, null);
     if (!items.length) { alert('Hier staan nog geen oefeningen in.'); location.hash = '#/'; return; }
-    if (game.engine === 'match' && mode !== 'fouten') {
-      // words you missed come back first (one board's worth), then new ones
-      const missed = new Set(Misses.list(id));
-      items = [...items.filter(it => missed.has(it.key)).slice(0, 6), ...items.filter(it => !missed.has(it.key))];
-    }
+    // Zwaar on a word question: type the Dutch for the English (the pair it was made from)
+    if (hard) items = items.map(it => it.pair ? Object.assign({}, it.pair, { topicId: it.topicId, gameId: it.gameId }) : it);
     const pool = items;
     const n = topic && topic.round ? topic.round : ENGINES[hard ? 'typ' : game.engine].round;
     if (!topic && items.some(it => it.kind === 'set')) {
@@ -329,10 +335,14 @@
       const sets = items.filter(it => it.kind === 'set').slice(0, 3);
       items = [...items.filter(it => it.kind !== 'set').slice(0, n - sets.length), ...sets];
     } else items = items.slice(0, n);
+    // word cards after the questions, so the screen does not switch back and forth; within each, words of one type
+    // together (it.order: nouns, verbs, adjectives, phrases)
+    const byOrder = list => list.slice().sort((a, b) => (a.order || 0) - (b.order || 0));
+    items = [...byOrder(items.filter(it => it.kind !== 'card')), ...byOrder(items.filter(it => it.kind === 'card'))];
     const S = new Session(game, items, mode);
     S.hard = hard;
     // for Zwaar: other words with the same meaning also count
-    if (hard && game.engine === 'match') S.pool = allItems(game, data); else S.pool = pool;
+    S.pool = hard ? allItems(game, data).map(it => it.pair || it) : pool;
     $('#stageTitle').textContent = game.title + (mode === 'fouten' ? ': fouten' : topic && game.topics.length > 1 ? ': ' + topic.label : multi ? ': ' + multi.map(t => t.label).join(' + ') : '') + (hard ? ' (zwaar)' : '');
     show('stage');
     current = { S };
@@ -344,23 +354,15 @@
   // questions from topics you score low on, then a random spread.
   const MIX_GAME = { id: 'mix', title: 'Dagmix', engine: 'mix', topics: [] };
   const MIX_ORDER = ['runner', 'bomb', 'build', 'boss', 'contrast'];
-  function toChoice(it, pool) {
-    // a word pair becomes a three-option question so it fits the bomb engine
-    const others = shuffle(pool.filter(p => p.enShort !== it.enShort)).slice(0, 2).map(p => p.enShort);
-    return Object.assign({}, it, {
-      kind: 'choice', q: '<b>' + esc(it.nl) + '</b> = ___', o: [it.enShort, ...others], a: it.enShort,
-      x: (it.x ? it.x + '<br>' : '') + '<b>' + esc(it.nl) + '</b> = ' + esc(it.en),
-    });
-  }
   async function startMix() {
     stopCurrent();
     let data;
     try { data = await loadAll(); } catch (e) { showDataError(e); return; }
-    const byGame = GAMES.filter(g => g.engine === 'match' || MIX_ORDER.includes(g.engine)).map(g => {
+    const byGame = GAMES.filter(g => MIX_ORDER.includes(g.engine)).map(g => {
       const seen = new Set();
       const items = allItems(g, data).filter(it => !seen.has(it.key) && seen.add(it.key));
-      items.forEach(it => { it.gameId = g.id; it.engine = it.kind === 'set' ? 'contrast' : g.engine === 'match' ? 'bomb' : g.engine; });
-      return { g, items: g.engine === 'match' ? items.map(it => toChoice(it, items)) : items };
+      items.forEach(it => { it.gameId = g.id; it.engine = it.kind === 'set' ? 'contrast' : g.engine; });
+      return { g, items };
     });
     const N = 15, out = [], used = new Set();
     const add = it => { const k = it.gameId + '|' + it.key; if (used.has(k) || out.length >= N) return; used.add(k); out.push(it); };
@@ -394,7 +396,6 @@
     current.engine.stop();
     const total = S.log.length, pct = total ? S.correct / total : 0;
     const stars = S.hearts <= 0 ? (pct >= 0.5 ? 1 : 0) : pct >= 0.9 ? 3 : pct >= 0.7 ? 2 : 1;
-    const record = S.mode !== 'fouten' && Best.set(S.game.id + (S.hard ? ':zwaar' : ''), S.score);
     const isMix = S.game.id === 'mix';
     if (isMix && S.hearts > 0) { const m = store.get('games.mixDays', {}); m[dayKey(new Date())] = 1; store.set('games.mixDays', m); }
     if (stars >= 2) Sound.win();
@@ -403,8 +404,8 @@
       '<div class="end-head">' + blob(S.hearts > 0 ? 'yellow' : 'blue', S.hearts > 0 ? 'happy' : 'sad') +
       '<div><h2>' + (S.hearts <= 0 ? 'Game over' : stars === 3 ? 'Perfect!' : 'Goed gedaan!') + '</h2>' +
       '<div class="stars">' + [0, 1, 2].map(i => '<span class="star' + (i < stars ? ' on' : '') + '"></span>').join('') + '</div></div></div>' +
-      '<div class="end-stats"><div><b>' + S.score + '</b><span>punten' + (record ? ' (nieuw record)' : '') + '</span></div>' +
-      '<div><b>' + S.correct + '/' + total + '</b><span>goed</span></div><div><b>' + S.bestStreak + '</b><span>langste reeks</span></div></div>' +
+      '<div class="end-stats"><div><b>' + Math.round(pct * 100) + '%</b><span>goed</span></div>' +
+      '<div><b>' + S.correct + ' van ' + total + '</b><span>vragen goed</span></div><div><b>' + S.bestStreak + '</b><span>langste reeks</span></div></div>' +
       (missed.length ? '<h3>Fouten van deze ronde</h3><ul class="end-miss">' + missed.map(l => {
         const it = l.item;
         return '<li><div class="m-tag">' + esc(l.pattern) + (isMix ? ' ' + ruleLink(it.gameId, it.topic) : '') + '</div><div class="m-ans">' + answerHtml(it) + '</div>' +
@@ -414,7 +415,7 @@
       (isMix ? '' : commonHtml(S.game.id, new Set(missed.map(l => l.pattern)))) +
       '<div class="end-btns"><button class="btn" id="againBtn">' + (isMix ? 'Nog een mix' : 'Nog een keer') + '</button>' +
       (!isMix && hasHard(S.game) ? '<a class="btn btn-ghost' + (S.hard ? '' : ' btn-hard') + '" href="' + playHref(S.game.id, S.mode === 'normal' ? null : S.mode, !S.hard) + '">' + (S.hard ? 'Normaal spelen' : 'Probeer zwaar') + '</a>' : '') +
-      (!isMix && Misses.list(S.game.id).length ? '<a class="btn btn-ghost" href="#/spel/' + S.game.id + '/fouten">Oefen mijn fouten</a>' : '') +
+      (!isMix && Misses.list(S.game.id).length ? '<a class="btn btn-ghost" href="' + playHref(S.game.id, 'fouten', S.hard) + '">Oefen mijn fouten' + (S.hard ? ' (zwaar)' : '') + '</a>' : '') +
       (isMix ? '<a class="btn btn-ghost" href="#/voortgang">Voortgang</a>' : '<a class="btn btn-ghost" href="#/regels/' + S.game.id + '">Regels van dit spel</a>') +
       '<a class="btn btn-ghost" href="#/">Naar de speelhal</a></div>';
     $('#againBtn').onclick = () => (isMix ? startMix() : startGame(S.game.id, S.mode, S.hard));

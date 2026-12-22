@@ -1,11 +1,11 @@
 // Dutchmaxxing Speelhal: the game engines. Each one gets a session S (S.item(), S.right(), S.wrong(),
 // S.advance()), the play field and the prompt box, and returns { key(e), stop() }.
-// runner, bomb, boss, build, match: the arcade games; contrast: sentences side by side;
+// runner, bomb, boss, build: the arcade games; contrast: sentences side by side;
 // typ: Zwaar mode (type everything); dictee, spreek, lezen: the B2 skills.
 (function (global) {
   'use strict';
   const { esc } = global.SpeelhalBanks;
-  const { orderText, orderListHtml, el, RM, Sound, Misses, Patterns, patternOf, answerHtml, Best, dayKey, Stats, Speech, plainText, sayBtn, sayText, gapHtml, label, blob, floatText, shake, loop, Feedback, showFeedback, showRight, explainHtml, ruleTable } = global.SpeelhalKit;
+  const { orderText, orderListHtml, el, RM, Sound, Misses, Patterns, patternOf, answerHtml, dayKey, Stats, Speech, plainText, sayBtn, sayText, gapHtml, label, blob, floatText, shake, loop, Feedback, showFeedback, showRight, explainHtml, ruleTable } = global.SpeelhalKit;
   const $ = (s, r) => (r || document).querySelector(s);
 
   // ======================================================================
@@ -45,8 +45,8 @@
       const doors = gate.querySelectorAll('.rn-door');
       if (chosen === it.a) {
         doors[lane].classList.add('ok');
-        const pts = S.right(it, Math.round((1 - prog) * 60)); // answering early pays
-        floatText(world, '+' + pts, 'good', player.offsetLeft + 40, player.offsetTop - 30);
+        const cheer = S.right(it);
+        floatText(world, cheer, 'good', player.offsetLeft + 40, player.offsetTop - 30);
         player.classList.remove('hop'); void player.offsetWidth; player.classList.add('hop');
         prompt.querySelector('.q').innerHTML = gapHtml(it.q, label(it.a), 'filled');
         setTimeout(() => showRight(it, gapHtml(it.q, label(it.a), 'filled'), () => { if (S.advance()) setup(); }), RM ? 150 : 450);
@@ -118,8 +118,8 @@
       const it = S.item(), btns = optsEl.querySelectorAll('.bm-opt'), chosen = opts[i];
       if (chosen === it.a) {
         btns[i].classList.add('ok'); bombEl.classList.add('safe');
-        const pts = S.right(it, Math.round(Math.max(0, 1 - t / T) * 60));
-        floatText(stage, '+' + pts, 'good', 20, 10);
+        const cheer = S.right(it);
+        floatText(stage, cheer, 'good', 20, 10);
         prompt.querySelector('.q').innerHTML = gapHtml(it.q, label(it.a), 'filled');
         setTimeout(() => showRight(it, gapHtml(it.q, label(it.a), 'filled'), () => { if (S.advance()) setup(); }), RM ? 150 : 450);
       } else explode(label(chosen), btns[i]);
@@ -203,18 +203,18 @@
       const it = S.item(), val = input.value, r = check(val);
       live = false; input.disabled = true;
       if (r !== 'no') {
-        const pts = S.right(it, Math.round(Math.max(0, 1 - t / T) * 50));
+        const cheer = S.right(it);
         shot.style.setProperty('--shot-x', Math.max(80, bossEl.offsetLeft - shot.offsetLeft + 30) + 'px');
         if (!RM) { shot.classList.remove('fly'); void shot.offsetWidth; shot.classList.add('fly'); }
         setTimeout(() => {
           Sound.bonk(); hp--; hpBar(); shake(bossEl);
-          floatText(arena, '+' + pts, 'good', bossEl.offsetLeft + 40, bossEl.offsetTop + 10);
+          floatText(arena, cheer, 'good', bossEl.offsetLeft + 40, bossEl.offsetTop + 10);
           if (r === 'accent') floatText(arena, 'let op: ' + it.show, 'warn', bossEl.offsetLeft - 60, bossEl.offsetTop + 60);
           prompt.querySelector('.q').innerHTML = gapHtml(it.q, it.show, 'filled');
           const next = () => showRight(it, gapHtml(it.q, it.show, 'filled'), () => { if (S.advance()) setup(); }, r === 'accent' ? 'Let op de accenten: ' + it.show : '');
           if (hp <= 0) {
-            bossEl.classList.add('ko'); Sound.win(); S.bonus(500);
-            floatText(arena, 'K.O. +500', 'ko', arena.clientWidth / 2 - 60, 30);
+            bossEl.classList.add('ko'); Sound.win();
+            floatText(arena, 'K.O.!', 'ko', arena.clientWidth / 2 - 60, 30);
             bi++;
             setTimeout(() => { newBoss(); next(); }, RM ? 400 : 1300);
           } else setTimeout(next, RM ? 0 : 450);
@@ -327,8 +327,8 @@
       if (ok) {
         line.classList.add('ok');
         const secs = (performance.now() - t0) / 1000;
-        const pts = S.right(it, Math.round(Math.max(0, 30 - secs) * 3));
-        floatText(wrap, '+' + pts, 'good', wrap.clientWidth / 2, 0);
+        const cheer = S.right(it);
+        floatText(wrap, cheer, 'good', wrap.clientWidth / 2, 0);
         setTimeout(() => showRight(it, it.sentences ? orderListHtml(it) : '<b>' + esc(sentence) + '</b>', () => { if (S.advance()) setup(); }), RM ? 150 : 450);
       } else {
         line.classList.add('bad'); shake(line);
@@ -356,75 +356,6 @@
       },
       stop() {},
     };
-  }
-
-  // ======================================================================
-  // MATCH: tap a Dutch word and its meaning; boards of 6 pairs
-  // ======================================================================
-  function match(S, field, prompt) {
-    const BOARD = 6;
-    const wrap = el('div', 'mt-wrap', '<div class="mt-cols"><div class="mt-col mt-nl"></div><div class="mt-col mt-en"></div></div><div class="mt-note" aria-live="polite"></div>');
-    field.appendChild(wrap);
-    const colNl = $('.mt-nl', wrap), colEn = $('.mt-en', wrap), note = $('.mt-note', wrap);
-    let board = [], start = 0, selNl = null, selEn = null, left = 0, busy = false;
-
-    function setupBoard() {
-      board = S.items.slice(start, start + BOARD);
-      left = board.length;
-      const boardNo = Math.floor(start / BOARD) + 1, boards = Math.ceil(S.items.length / BOARD);
-      prompt.innerHTML = '<div class="q">Koppel elk woord aan de betekenis</div><div class="q-hint">Bord ' + boardNo + ' van ' + boards + '. Tik een Nederlands woord en dan de Engelse betekenis.</div>';
-      colNl.innerHTML = shuffle(board.map((it, i) => i)).map(i => '<button type="button" class="mt-card nl" data-i="' + i + '">' + esc(board[i].nl) + '</button>').join('');
-      colEn.innerHTML = shuffle(board.map((it, i) => i)).map(i => '<button type="button" class="mt-card en" data-i="' + i + '">' + esc(board[i].enShort) + '</button>').join('');
-      note.innerHTML = '';
-      selNl = selEn = null; busy = false;
-    }
-    function pick(btn) {
-      if (busy || btn.classList.contains('done')) return;
-      const isNl = btn.classList.contains('nl');
-      if (isNl) { if (selNl) selNl.classList.remove('sel'); selNl = selNl === btn ? null : btn; }
-      else { if (selEn) selEn.classList.remove('sel'); selEn = selEn === btn ? null : btn; }
-      if (selNl) selNl.classList.add('sel');
-      if (selEn) selEn.classList.add('sel');
-      if (selNl && selEn) check();
-    }
-    function check() {
-      const a = selNl, b = selEn;
-      const it = board[+a.dataset.i];
-      selNl = selEn = null;
-      a.classList.remove('sel'); b.classList.remove('sel');
-      if (a.dataset.i === b.dataset.i) {
-        a.classList.add('ok', 'done'); b.classList.add('ok', 'done');
-        // keep the meaning on the board, in small text under each word
-        a.insertAdjacentHTML('beforeend', '<small class="mt-tr">' + esc(it.enShort) + '</small>');
-        b.insertAdjacentHTML('beforeend', '<small class="mt-tr">' + esc(it.nl) + '</small>');
-        const pts = S.right(it);
-        floatText(wrap, '+' + pts, 'good', a.offsetLeft + 20, a.offsetTop);
-        note.innerHTML = '<b>' + esc(it.nl) + '</b> = ' + esc(it.en) + ' ' + sayBtn(it.nl) +
-          (it.example ? '<div class="mt-ex">' + esc(it.example) + ' ' + sayBtn(it.example, 'Zin') + '</div>' : '');
-        if (Sound.on) Speech.say(it.nl);
-        left--;
-        if (!S.advance()) return;
-        if (left === 0) {
-          busy = true; Sound.win();
-          start += BOARD;
-          setTimeout(setupBoard, RM ? 300 : 1100);
-        }
-      } else {
-        busy = true;
-        const wrongEn = board[+b.dataset.i];
-        a.classList.add('bad'); b.classList.add('bad'); shake(a); shake(b);
-        S.wrong(it, wrongEn.enShort);
-        note.innerHTML = '<span class="mt-no">Niet goed.</span> <b>' + esc(it.nl) + '</b> = ' + esc(it.en) + '. <b>' + esc(wrongEn.enShort) + '</b> = ' + esc(wrongEn.nl) + '.';
-        setTimeout(() => {
-          a.classList.remove('bad'); b.classList.remove('bad'); busy = false;
-          if (S.hearts <= 0) showFeedback('<b>' + esc(it.nl) + '</b> = ' + esc(it.en) + ' ' + sayBtn(it.nl) + (it.example ? '<div class="mt-ex">' + esc(it.example) + '</div>' : '') +
-            '<div class="fb-given">Jij koos: <b>' + esc(wrongEn.enShort) + '</b> = ' + esc(wrongEn.nl) + '</div>', () => S.advance());
-        }, 700);
-      }
-    }
-    wrap.addEventListener('click', e => { const c = e.target.closest('.mt-card'); if (c) pick(c); });
-    setupBoard();
-    return { key() {}, stop() {} };
   }
 
   // ======================================================================
@@ -557,10 +488,10 @@
       if (r) {
         const secs = (performance.now() - t0) / 1000;
         // typing is harder than picking: double base points, plus a little for speed
-        const pts = S.right(it, hints ? 0 : 100 + Math.round(Math.max(0, 20 - secs) * 3));
-        floatText(wrap, '+' + pts, 'good', wrap.clientWidth / 2 - 30, -10);
+        const cheer = S.right(it, hints > 0);
+        floatText(wrap, cheer, 'good', wrap.clientWidth / 2 - 30, -10);
         const note = [r === 'accent' ? 'Let op de accenten: ' + (it.kind === 'pair' ? it.nl : it.kind === 'order' ? sentenceOf(it) : it.kind === 'write' ? it.show : it.a) : r.note,
-          hints ? 'Met hint: zonder hint krijg je dubbele punten.' : ''].filter(Boolean).join(' ');
+          hints ? 'Met hint.' : ''].filter(Boolean).join(' ');
         if (it.kind === 'choice') prompt.querySelector('.q').innerHTML = gapHtml(it.q, label(it.a), 'filled');
         else prompt.querySelector('.q-hint').innerHTML = answerShown(it) + (note ? '<div class="ty-note">' + esc(note) + '</div>' : '');
         if (it.kind === 'choice' && note) prompt.querySelector('.q-hint').innerHTML = '<span class="ty-note">' + esc(note) + '</span>';
@@ -639,8 +570,7 @@
         ? (pt.a === 'niets' ? /^(-|niets)?$/i.test(picks[i]) : grade(picks[i], [pt.a], { punct: 'all' }))
         : picks[i] === pt.a);
       const all = ok.every(Boolean);
-      let pts = 0;
-      if (all) pts = S.right(it, 40 * it.parts.length);
+      if (all) S.right(it);
       else S.wrong(it, it.parts.map((pt, i) => picks[i] ? label(picks[i]) : '-').join(' / '));
       // the sentences stay, each with its right answer; then the comparison
       wrap.innerHTML = '<ol class="ct-list done">' + it.parts.map((pt, i) =>
@@ -649,7 +579,7 @@
         (pt.en ? '<div class="ct-en">' + esc(pt.en) + '</div>' : '') + '</li>').join('') + '</ol>' +
         (it.table && it.table.length ? ruleTable({ t: 'Het verschil', h: it.th, r: it.table }) : '') +
         (it.x ? '<div class="fb-x">' + it.x + '</div>' : '') +
-        '<div class="ct-actions"><span class="ct-score ' + (all ? 'good' : 'bad') + '">' + (all ? 'Alles goed! +' + pts : ok.filter(Boolean).length + ' van ' + ok.length + ' goed') + '</span>' +
+        '<div class="ct-actions"><span class="ct-score ' + (all ? 'good' : 'bad') + '">' + (all ? 'Alles goed!' : ok.filter(Boolean).length + ' van ' + ok.length + ' goed') + '</span>' +
         '<button class="btn btn-go" type="button" data-act="next">' + (S.hearts <= 0 ? 'Naar de uitslag' : 'Verder') + ' <span class="kbd">&rarr;</span></button></div>';
       if (!all) shake(wrap);
       const t0 = performance.now();
@@ -727,8 +657,8 @@
       const it = S.item();
       const ok = val != null && grade(val, [it.text], NORM), near = val != null && !ok && grade(val, [it.text], Object.assign({ diacritics: true }, NORM));
       if (ok || near) {
-        const pts = S.right(it, 60);
-        floatText(wrap, '+' + pts, 'good', wrap.clientWidth / 2 - 30, -10);
+        const cheer = S.right(it);
+        floatText(wrap, cheer, 'good', wrap.clientWidth / 2 - 30, -10);
         prompt.querySelector('.q-hint').innerHTML = '<b>' + esc(it.text) + '</b>' + (near ? '<div class="ty-note">Let op de accenten.</div>' : '');
         setTimeout(() => showRight(it, '<b>' + esc(it.text) + '</b>', () => { if (S.advance()) setup(); }, near ? 'Let op de accenten.' : ''), RM ? 150 : 450);
       } else {
@@ -818,8 +748,8 @@
       const pct = Math.round(best.m.ratio * 100);
       live = false;
       if (best.m.ratio >= 0.85) {
-        const pts = S.right(it, pct - 50);
-        floatText(wrap, '+' + pts, 'good', wrap.clientWidth / 2 - 30, -10);
+        const cheer = S.right(it);
+        floatText(wrap, cheer, 'good', wrap.clientWidth / 2 - 30, -10);
         $('.sp-heard', wrap).innerHTML = '<span class="sp-lab">Ik hoorde:</span> ' + esc(said) + '<div class="sp-res good">' + pct + '% van de woorden goed: ' + best.m.html + '</div>';
         setTimeout(() => showRight(it, '<b>' + esc(best.t) + '</b>', () => { if (S.advance()) setup(); }, pct < 100 ? pct + '% van de woorden goed' : ''), RM ? 300 : 900);
       } else {
@@ -837,7 +767,7 @@
       if (act === 'mic') listen();
       else if (act === 'type') { const f = $('.sp-form', wrap); f.hidden = false; $('input', f).focus(); }
       else if (act === 'model') $('.sp-heard', wrap).insertAdjacentHTML('beforeend', '<div class="sp-model"><span class="sp-lab">Voorbeeld:</span> ' + esc(it.voorbeeld) + ' ' + sayBtn(it.voorbeeld) + '</div>');
-      else if (act === 'done' && live) { live = false; S.right(it, 0); if (S.advance()) setup(); }
+      else if (act === 'done' && live) { live = false; S.right(it); if (S.advance()) setup(); }
       else if (act === 'skip' && live) { live = false; S.wrong(it, null); const t = targets(it)[0]; showFeedback('<div class="fb-answer">' + esc(t) + '</div>' + sayBtn(t), () => { if (S.advance()) setup(); }); }
     });
     wrap.addEventListener('submit', e => { e.preventDefault(); const v = $('.sp-form input', wrap).value.trim(); if (v && live) evaluate(v); });
@@ -868,7 +798,7 @@
       const it = S.item(), btns = wrap.querySelectorAll('.rd-opt');
       btns[opts.indexOf(it.a)].classList.add('ok');
       if (opts[i] === it.a) {
-        S.right(it, 40);
+        S.right(it);
         setTimeout(() => showRight(it, esc(it.a), () => { if (S.advance()) setup(); }), RM ? 150 : 400);
       } else {
         btns[i].classList.add('bad');
@@ -881,18 +811,62 @@
     return { key(e) { if (/^[1-9]$/.test(e.key)) choose(+e.key - 1); }, stop() {} };
   }
 
+  // ======================================================================
+  // KAART: a word with no look-alikes. See the English, think of the Dutch, reveal, say if you knew it
+  // ======================================================================
+  function kaart(S, field, prompt) {
+    const wrap = el('div', 'kt-wrap');
+    field.appendChild(wrap);
+    let live = false, shown = false;
+    function setup() {
+      const p = S.item().pair;
+      live = true; shown = false;
+      prompt.innerHTML = '<div class="q">' + esc(p.en) + '</div><div class="q-hint">Hoe zeg je dit in het Nederlands? Bedenk het eerst (zeg het hardop), druk dan op Toon.</div>';
+      wrap.innerHTML = '<button class="btn btn-go kt-show" type="button" data-act="show">Toon <span class="kbd">Enter</span></button>';
+    }
+    function reveal() {
+      if (!live || shown) return;
+      shown = true;
+      const p = S.item().pair;
+      wrap.innerHTML = '<div class="kt-ans"><div class="fb-answer"><b>' + esc(p.nl) + '</b></div>' + sayBtn(p.nl) +
+        (S.item().x ? '<div class="fb-x">' + S.item().x + '</div>' : '') + (p.exampleEn ? '<div class="fb-en">' + esc(p.exampleEn) + '</div>' : '') + '</div>' +
+        '<div class="kt-btns"><button class="btn btn-go" type="button" data-act="yes">Wist ik <span class="kbd">1</span></button>' +
+        '<button class="btn btn-ghost" type="button" data-act="no">Nog niet <span class="kbd">2</span></button></div>';
+    }
+    function mark(knew) {
+      if (!live || !shown) return;
+      live = false;
+      const it = S.item();
+      if (knew) S.right(it); else S.wrong(it, null, true);
+      if (S.advance()) setup();
+    }
+    wrap.addEventListener('click', e => {
+      const b = e.target.closest('[data-act]'); if (!b) return;
+      if (b.dataset.act === 'show') reveal(); else mark(b.dataset.act === 'yes');
+    });
+    setup();
+    return {
+      key(e) {
+        if (!shown && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); reveal(); }
+        else if (shown && e.key === '1') mark(true);
+        else if (shown && e.key === '2') mark(false);
+      },
+      stop() {},
+    };
+  }
+
   // Every engine with what the rest of the Speelhal needs to know about it:
   // how (the help line under the game), round (questions per round), hard (offers the Zwaar mode, which plays with typ)
   global.SpeelhalEngines = {
-    runner: { mount: runner, round: 15, hard: true, how: 'Tik op het goede poortje of druk 1, 2 of 3: je kiest meteen (sneller = meer punten). Toetsenbord: pijltje omhoog/omlaag wisselt van baan, rechts rent meteen door het poortje, links stapt terug voor meer bedenktijd.' },
+    runner: { mount: runner, round: 15, hard: true, how: 'Tik op het goede poortje of druk 1, 2 of 3: je kiest meteen. Toetsenbord: pijltje omhoog/omlaag wisselt van baan, rechts rent meteen door het poortje, links stapt terug voor meer bedenktijd.' },
     bomb: { mount: bomb, round: 12, hard: true, how: 'Kies het goede antwoord voordat de lont op is. Tik, klik of druk 1 tot 5.' },
     boss: { mount: boss, round: 15, hard: false, how: 'Typ het antwoord en druk Enter. Elk goed antwoord is een klap voor de baas.' },
     build: { mount: build, round: 8, hard: true, how: 'Klik de blokjes in de goede volgorde (of druk 1 tot 9). Backspace = terug.' },
-    match: { mount: match, round: 18, hard: true, how: 'Tik een Nederlands woord en dan de betekenis. Elk goed paar laat de voorbeeldzin zien.' },
     contrast: { mount: contrast, round: 6, hard: true, how: 'Kies voor elke zin het goede woord (tik, of druk 1 tot 3 voor de eerste lege zin) en druk op Check. Daarna zie je de zinnen naast elkaar met het verschil in een tabel.' },
-    typ: { mount: typ, round: 10, hard: false, how: 'Zwaar: geen keuzes en geen blokjes. Typ het Nederlands en druk Enter. Hoofdletters en leestekens tellen niet, spelling wel. Dubbele punten per goed antwoord. Vast? Hint geeft je eerst de keuzes of de woorden, daarna de helft van elk woord (dan zonder dubbele punten).' },
+    typ: { mount: typ, round: 10, hard: false, how: 'Zwaar: geen keuzes en geen blokjes. Typ het Nederlands en druk Enter. Hoofdletters en leestekens tellen niet, spelling wel. Vast? Hint geeft je eerst de keuzes of de woorden, daarna de helft van elk woord.' },
     dictee: { mount: dictee, round: 8, hard: false, how: 'Luister naar de zin (Luister, of Langzaam) en typ wat je hoort. Hoofdletters en leestekens tellen niet, spelling wel.' },
     spreek: { mount: spreek, round: 6, hard: false, how: 'Druk op de microfoon en spreek de zin in. Je browser zet je stem om in tekst; daarna zie je welke woorden goed waren. Werkt in Chrome, Edge en Safari.' },
+    kaart: { mount: kaart, round: 12, hard: false, how: 'Bedenk het Nederlands, druk op Toon en zeg eerlijk of je het wist. Nog niet = het komt terug bij je fouten (kost geen hartje).' },
     lezen: { mount: lezen, round: 8, hard: false, how: 'Lees de tekst en kies het goede antwoord. Er is geen tijdslimiet: lees rustig.' },
   };
 })(window);
