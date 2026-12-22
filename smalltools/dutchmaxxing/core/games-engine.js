@@ -61,7 +61,8 @@
     hud();
     // the next item may need another engine (Dagmix, or a contrast set in a mix): swap engines and let the new one set up
     if (engineOf(this, this.items[this.i]) !== engineOf(this, this.items[this.i - 1]) ||
-      (this.mixed && this.items[this.i].gameId !== this.items[this.i - 1].gameId)) { mountEngine(this); return false; }
+      (this.mixed && this.items[this.i].gameId !== this.items[this.i - 1].gameId) ||
+      (this.game.id === 'mix' && this.items[this.i].topicId !== this.items[this.i - 1].topicId)) { mountEngine(this); return false; }
     if (this.mixed) mixTitle(this);
     return true;
   };
@@ -97,12 +98,35 @@
     $('#stage').className = 'stage stage-' + eng;
     $('#stageHow').textContent = ENGINES[eng].how;
     if (S.mixed) mixTitle(S);
+    // Dagmix: each new part waits for Speel, so you can read what the task is before a timer runs
+    if (S.game.id === 'mix') {
+      const sameBlock = x => x && engineOf(S, x) === eng && x.gameId === it.gameId && x.topicId === it.topicId;
+      let n = 0; for (let j = S.i; sameBlock(S.items[j]); j++) n++;
+      const parts = [], seenPart = new Set();
+      S.items.forEach(x => { const k = engineOf(S, x) + '|' + x.gameId + '|' + x.topicId; if (!seenPart.has(k)) { seenPart.add(k); parts.push(k); } });
+      const sc = topicScore(it.gameId, it.topicId), nMiss = S.items.slice(S.i, S.i + n).filter(x => Misses.list(it.gameId).includes(x.key)).length;
+      prompt.innerHTML = '';
+      current.engine = liveEngine = { stop() {} };
+      field.innerHTML = '<div class="mix-intro"><p class="mi-step">Onderwerp ' + (parts.indexOf(eng + '|' + it.gameId + '|' + it.topicId) + 1) + ' van ' + parts.length + ' &middot; ' + n + (n === 1 ? ' vraag' : ' vragen') + '</p>' +
+        '<h2>' + esc(it.topic || game.title) + '</h2><p class="mi-sub">' + esc(game.title) +
+        (sc.pct != null ? ' &middot; je score nu: ' + sc.pct + '%' : ' &middot; nog niet geoefend') + (nMiss ? ' &middot; ' + nMiss + ' van je fouten' : '') + '</p>' +
+        '<p class="mi-how"><b>Zo speel je:</b> ' + esc(ENGINES[eng].how) + '</p>' +
+        '<button type="button" class="btn btn-go mi-play">Speel</button></div>';
+      const btn = field.querySelector('.mi-play');
+      btn.onclick = () => {
+        if (!current || current.S !== S) return;
+        field.innerHTML = '';
+        current.engine = liveEngine = ENGINES[eng].mount(S, field, prompt, game);
+      };
+      btn.focus();
+      return;
+    }
     current.engine = liveEngine = ENGINES[eng].mount(S, field, prompt, game);
   }
   function mixTitle(S) {
     const g = GAMES.find(x => x.id === S.item().gameId);
     // Dagmix: the game of this question; a card: the subtopic of this question
-    const sub = S.game.id === 'kaart' ? S.item().topic : g && g.title;
+    const sub = S.game.id === 'kaart' || S.game.id === 'mix' ? S.item().topic : g && g.title;
     $('#stageTitle').textContent = S.game.title + (sub ? ': ' + sub : '') + (S.hard ? ' (zwaar)' : '');
   }
   // read-only hook for the dev smoke test (_dev/)
@@ -118,14 +142,14 @@
   const SKILLS = [
     { group: 'Woorden en werkwoorden', rows: [
       { title: 'Woordenschat', sub: 'Koppel Nederlandse woorden en uitdrukkingen aan hun betekenis', play: 'woordkoppel/woorden+uitdrukkingen', parts: ['woordkoppel/woorden', 'woordkoppel/uitdrukkingen'] },
-      { title: 'Woorden die op elkaar lijken', sub: 'Aankijken, opkijken, uitkijken, nakijken; kennen of weten; liggen of leggen: naast elkaar, met het verschil in een tabel', play: 'woordfamilies/werkwoorden+verwar', parts: ['woordfamilies/werkwoorden', 'woordfamilies/verwar'] },
+      { title: 'Woorden die op elkaar lijken', sub: 'Twee soorten: één werkwoord met andere voorvoegsels (aankijken, opkijken, nakijken) en woorden met bijna dezelfde betekenis (kennen of weten, liggen of leggen, al of nog). Je leert welk woord bij welke situatie past', play: 'woordfamilies/werkwoorden+verwar', parts: ['woordfamilies/werkwoorden', 'woordfamilies/verwar'] },
       { title: 'Woorden per situatie', sub: 'Kleding (kraag, knoop), uiterlijk (snor, baard), keuken (vaatwasser, afzuigkap), veiligheid, grafieken: om een foto of situatie te beschrijven', play: 'situaties', parts: ['situaties/kleding', 'situaties/uiterlijk', 'situaties/keuken', 'situaties/huis', 'situaties/lichaam-gezondheid', 'situaties/verkeer', 'situaties/werk-kantoor', 'situaties/veiligheid', 'situaties/school-opleiding', 'situaties/winkel-geld', 'situaties/gemeente-overheid', 'situaties/natuur-weer-milieu', 'situaties/vrije-tijd-sport', 'situaties/media-technologie', 'situaties/grafieken-cijfers'] },
       { title: 'Cijfers, grafieken en tabellen', sub: 'Optellen, aftrekken, vermenigvuldigen, delen; stijgen, dalen, verdubbelen, de piek, ruim de helft, uit de tabel blijkt dat ...', play: 'combinaties/grafiek', parts: ['combinaties/rekenen', 'combinaties/grafiek', 'situaties/grafieken-cijfers'] },
       { title: 'Veelgebruikte zinnen', sub: 'Kant-en-klare zinnen voor elke dag: Ik ben het ermee eens, Mijn band is lek, iets onder de knie krijgen', play: 'zinnen/alledaags', parts: ['zinnen/alledaags', 'zinnen/boek', 'zinnen/gesprek', 'zinnen/uitdrukkingen'] },
       { title: 'Spreken', sub: 'Uitspraak van lastige klanken, zelf een goede zin maken en uitspreken, en je mening geven: de browser luistert mee', play: 'spreken/voorlezen', parts: ['spreken/voorlezen', 'spreken/vertalen'] },
       { title: 'Woordcombinaties', sub: 'Een besluit nemen, een rol spelen; be- / ver- / ont-, -ing en -heid', play: 'combinaties', parts: ['combinaties/collocaties', 'combinaties/woordvorming'] },
       { title: 'De of het', sub: 'Het lidwoord bij elk zelfstandig naamwoord', play: 'snelrenner/de-het', parts: ['snelrenner/de-het'] },
-      { title: 'Sterke en zwakke werkwoorden', sub: "Stap 1: is het werkwoord zwak, sterk of gemengd? Stap 2: maak de verleden tijd en het deelwoord ('t kofschip of de klinker verandert)", play: 'werkwoordrenner/zwak-sterk', parts: ['werkwoordrenner/zwak-sterk', 'werkwoordbaas/zwak-sterk-rij', 'werkwoordbaas/sterk-zwak'] },
+      { title: 'Sterke en zwakke werkwoorden', sub: "Stap 1: kies de goede vorm (liep of loopte?). Stap 2: typ de verleden tijd en het deelwoord. Stap 3: typ één vorm", play: 'werkwoordrenner/zwak-sterk', parts: ['werkwoordrenner/zwak-sterk', 'werkwoordbaas/zwak-sterk-rij', 'werkwoordbaas/sterk-zwak'] },
       { title: 'Werkwoordstijden', sub: 'Presens, imperfectum, perfectum en plusquamperfectum: de vorm, en met Welke tijd? kies je de tijd bij de situatie.', play: 'werkwoordbaas/presens+imperfectum+perfectum+plusquamperfectum', parts: ['werkwoordbaas/presens', 'werkwoordbaas/imperfectum', 'werkwoordbaas/perfectum', 'werkwoordbaas/plusquamperfectum', 'werkwoordrenner/welke-tijd'], diff: 'werkwoordrenner/tijden-verschil' },
       { title: 'Hebben of zijn, had of was', sub: 'Het hulpwerkwoord in het perfectum (heb / ben) en het plusquamperfectum (had / was).', play: 'werkwoordrenner/hebben-zijn+had-was', parts: ['werkwoordrenner/hebben-zijn', 'werkwoordrenner/had-was'] },
       { title: 'Dictee', sub: 'Luister en typ: luisteren en spelling tegelijk', play: 'dictee/zinnen', parts: ['dictee/zinnen', 'dictee/boek'] },
@@ -528,40 +552,30 @@
     mountEngine(S);
   }
 
-  // Dagmix: one round across all games. Your saved mistakes first, then
-  // questions from topics you score low on, then a random spread.
+  // Dagmix: your 3 weakest topics (lowest score in Werk hieraan, within its level and group filters), 5 questions each,
+  // your saved mistakes of that topic first. Not enough played topics: topics you have not played yet fill up.
   const MIX_GAME = { id: 'mix', title: 'Dagmix', engine: 'mix', topics: [] };
-  const MIX_ORDER = ['runner', 'bomb', 'build', 'boss', 'contrast'];
+  const MIX_TOPICS = 3, MIX_PER = 5;
+  function mixPicks() {
+    const f = store.get('games.focusFilter', { hide: [] }), hide = new Set(f.hide);
+    const ok = focusEntries().filter(e => !hide.has(e.group) && !hide.has(e.lv) && e.g.engine !== 'spreek');
+    const weak = ok.filter(e => e.sc.pct != null && e.sc.pct < 100).sort((a, b) => a.sc.pct - b.sc.pct || b.sc.n - a.sc.n);
+    return weak.concat(ok.filter(e => e.sc.pct == null)).slice(0, MIX_TOPICS);
+  }
   async function startMix() {
     stopCurrent();
     let data;
     const nav = navSeq;
     try { data = await loadAll(); } catch (e) { showDataError(e); return; }
     if (nav !== navSeq) return;
-    const byGame = GAMES.filter(g => MIX_ORDER.includes(g.engine)).map(g => {
+    const items = mixPicks().flatMap(e => {
+      const missed = new Set(Misses.list(e.g.id));
       const seen = new Set();
-      const items = allItems(g, data).filter(it => !seen.has(it.key) && seen.add(it.key));
-      items.forEach(it => { it.gameId = g.id; it.engine = it.kind === 'set' ? 'contrast' : g.engine; });
-      return { g, items };
+      const list = shuffle(itemsFor(e.g, data, e.t.id)).filter(it => !seen.has(it.key) && seen.add(it.key));
+      return list.filter(it => missed.has(it.key)).concat(list.filter(it => !missed.has(it.key))).slice(0, MIX_PER)
+        .map(it => Object.assign(it, { gameId: e.g.id, engine: it.kind === 'set' ? 'contrast' : it.kind === 'card' ? 'kaart' : e.g.engine }));
     });
-    const N = 15, out = [], used = new Set();
-    const add = it => { const k = it.gameId + '|' + it.key; if (used.has(k) || out.length >= N) return; used.add(k); out.push(it); };
-    // 1. saved mistakes (at most 9, spread over games)
-    const missed = shuffle(byGame.flatMap(({ g, items }) => { const m = new Set(Misses.list(g.id)); return items.filter(it => m.has(it.key)); }));
-    missed.slice(0, 9).forEach(add);
-    // 2. topics with a low recent score
-    const weak = byGame.flatMap(({ g, items }) => g.topics.filter(t => { const l = Stats.level(Stats.get(g.id, t.id)); return l.cls === 'low' || l.cls === 'mid'; })
-      .map(t => items.filter(it => it.topicId === t.id)));
-    for (let i = 0; out.length < 12 && weak.length && i < 30; i++) { const l = weak[i % weak.length]; if (l.length) add(l[Math.floor(Math.random() * l.length)]); }
-    // 3. a random spread over games and topics
-    for (let i = 0; out.length < N && i < 200; i++) {
-      const { g, items } = byGame[Math.floor(Math.random() * byGame.length)];
-      const t = g.topics[Math.floor(Math.random() * g.topics.length)];
-      const l = items.filter(it => it.topicId === t.id);
-      if (l.length) add(l[Math.floor(Math.random() * l.length)]);
-    }
-    // same engine together, so the screen does not change after every question
-    const items = MIX_ORDER.flatMap(e => out.filter(it => it.engine === e));
+    if (!items.length) { location.hash = '#/'; return; }
     const S = new Session(MIX_GAME, items, 'mix');
     S.mixed = true;
     show('stage');
@@ -664,9 +678,8 @@
   document.addEventListener('toggle', e => { if (e.target.matches && e.target.matches('.ff-box')) store.set('games.filterOpen', e.target.open); }, true);
   function hubTodayHtml() {
     const streak = Stats.streak(), mixed = store.get('games.mixDays', {})[dayKey(new Date())];
-    const nMiss = Object.values(Misses.all()).reduce((a, l) => a + l.length, 0);
     return '<section class="hub-today slim"><div class="ht-text"><b>Dagmix</b> ' +
-      (mixed ? 'vandaag gedaan.' : '15 vragen: eerst je fouten' + (nMiss ? ' (' + nMiss + ')' : '') + ', dan je zwakke onderwerpen.') +
+      (mixed ? 'vandaag gedaan. ' : '') + 'Je ' + MIX_TOPICS + ' zwakste onderwerpen, ' + MIX_PER + ' vragen elk: ' + mixPicks().map(e => esc(e.t.label)).join('; ') + '.' +
       ' <span class="ht-streak-s">' + streak + ' ' + (streak === 1 ? 'dag' : 'dagen') + ' op rij</span></div>' +
       '<div class="ht-btns"><a class="btn btn-small btn-go" href="#/mix">Start</a><a class="btn btn-small btn-ghost" href="#/voortgang">Voortgang</a></div></section>';
   }

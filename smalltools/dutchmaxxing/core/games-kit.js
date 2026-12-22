@@ -163,8 +163,14 @@
   document.addEventListener('click', e => { const b = e.target.closest('[data-say]'); if (b) { e.preventDefault(); Speech.say(b.dataset.say); } });
 
   // ---------- shared bits ----------
+  // one gap: the whole answer; several gaps (werkte ___, ik heb ___): each gap gets its part of "werkte, gewerkt"
   function gapHtml(q, fill, cls) {
-    return q.replace('___', '<span class="gap ' + (cls || '') + '">' + (fill != null ? esc(fill) : '&nbsp;?&nbsp;') + '</span>');
+    const gap = f => '<span class="gap ' + (cls || '') + '">' + (f != null ? esc(f) : '&nbsp;?&nbsp;') + '</span>';
+    const n = q.split('___').length - 1;
+    const parts = fill != null ? String(fill).split(/\s*,\s*/) : [];
+    if (n < 2 || (fill != null && parts.length !== n)) return q.replace('___', gap(fill));
+    let i = 0;
+    return q.replace(/___/g, () => gap(fill != null ? parts[i++] : null));
   }
   function label(o) { return o === 'niets' ? '(niets)' : o; }
   function blob(color, extra) {

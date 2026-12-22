@@ -321,7 +321,6 @@
     return out;
   }
   // step 1 of the sterk/zwak card: what kind of verb is it? (zwak, sterk or gemengd)
-  const KIND_LAB = { zwak: 'zwak (regelmatig)', sterk: 'sterk (onregelmatig)', gemengd: 'gemengd' };
   const verbKind = v => v.pattern === 'regular' ? 'zwak' : v.pattern === 'mixed' ? 'gemengd' : 'sterk';
   const rowVerbs = verbs => verbs.filter(v => v.imp_s && v.imp_s !== '-' && v.pp && v.pp !== '-' && !/\s/.test(v.imp_s) && /heeft|is/.test(v.aux) && v.level !== 'C1' && v.pattern !== 'modal');
   function kindWhy(v) {
@@ -330,13 +329,40 @@
     if (k === 'gemengd') return 'Gemengd: één vorm is zwak, de andere sterk. ' + (/(de|te)$/.test(v.imp_s) ? 'De verleden tijd is zwak (<b>' + esc(v.imp_s) + '</b>), het deelwoord sterk (<b>' + esc(v.pp) + '</b>, op -en).' : 'De verleden tijd is sterk (<b>' + esc(v.imp_s) + '</b>), het deelwoord ' + (/[dt]$/.test(v.pp) ? 'zwak (<b>' + esc(v.pp) + '</b>, op -d / -t).' : '<b>' + esc(v.pp) + '</b>.')) + '<br>' + verbLine(v);
     return 'Sterk: de klinker verandert in de verleden tijd' + (/→/.test(v.pattern) ? ' (' + esc(v.pattern) + ')' : '') + ', zonder -de / -te. Dit moet je uit je hoofd leren.<br>' + verbLine(v);
   }
-  function verbKindItems(verbs) {
-    return rowVerbs(verbs).map(v => ({
-      kind: 'choice', key: 'vk:' + v.inf,
-      q: 'Wat voor werkwoord is dit? ' + vHint(v.inf, ''),
-      o: shuffle(Object.values(KIND_LAB)), a: KIND_LAB[verbKind(v)],
-      x: kindWhy(v), rule: verbKind(v) === 'zwak' ? "Zwak: stam + -de / -te ('t kofschip)" : verbKind(v) === 'gemengd' ? 'Gemengd: half zwak, half sterk' : 'Sterk: klinker verandert, leer de rij',
-    }));
+  // the stem of an infinitive: lopen → loop, zetten → zet, leven → leef, reizen → reis
+  function stemOf(inf) {
+    let st = inf.replace(/en$/, '');
+    if (/([bcdfgklmnprst])\1$/.test(st)) return st.slice(0, -1);
+    st = st.replace(/v$/, 'f').replace(/z$/, 's');
+    const m = st.match(/^(.*[^aeiou])([aeou])([^aeiouj])$/);
+    return m && !/[aeiou]$/.test(m[1]) ? m[1] + m[2] + m[2] + m[3] : st;
+  }
+  // step 1: choose the right form (verleden tijd or deelwoord) out of the mistakes learners make:
+  // a strong verb made weak (loopte, geloopt), the wrong kofschip ending (werkde), a weak participle made strong (gewerken)
+  function verbFormItems(verbs) {
+    return rowVerbs(verbs).map(v => {
+      // a weak verb's real stem comes from its past tense (luisteren → luister, not luisteer)
+      const k = verbKind(v), weakImp = /(de|te)$/.test(v.imp_s), pp = Math.random() < 0.5;
+      const st = k === 'zwak' && weakImp ? v.imp_s.slice(0, -2) : stemOf(v.inf);
+      const hardEnd = k === 'zwak' && weakImp ? /te$/.test(v.imp_s) : /(t|k|f|s|ch|p)$/.test(st) && !/[vz]en$/.test(v.inf);
+      const ge = /^ge/.test(v.pp) && !/^ge/.test(v.inf) ? 'ge' : '';
+      const a = pp ? v.pp : v.imp_s;
+      // raw = the stem spelled wrong (koken → kok-te instead of kook-te)
+      const raw = v.inf.replace(/en$/, ''), end = hardEnd ? 'te' : 'de', other = hardEnd ? 'de' : 'te';
+      const wrong = pp
+        ? (k === 'zwak' ? [ge + st + (hardEnd ? 'd' : 't'), ge + raw + (hardEnd ? 't' : 'd'), ge + st + 'en']
+          : [ge + st + (hardEnd ? 't' : 'd'), ge + st + 'en', ge + raw + 'en', ge + v.inf])
+        : (k === 'zwak' ? [st + other, raw + end, v.imp_p]
+          : [st + end, v.imp_s + end, v.imp_p]);
+      const o = shuffle([a].concat(shuffle([...new Set(wrong)].filter(w => w && w !== a)).slice(0, 2)));
+      const aux = /heeft/.test(v.aux) ? 'heb' : 'ben';
+      return {
+        kind: 'choice', key: 'vf:' + v.inf,
+        q: (pp ? '<b>ik ' + aux + '</b> ___' : 'gisteren &middot; <b>ik</b> ___') + ' ' + vHint(v.inf, pp ? ', voltooid deelwoord' : ', verleden tijd'),
+        o, a, x: kindWhy(v),
+        rule: k === 'zwak' ? "Zwak: stam + -de / -te ('t kofschip)" : k === 'gemengd' ? 'Gemengd: half zwak, half sterk' : 'Sterk: klinker verandert, leer de rij',
+      };
+    });
   }
   // step 2: type the whole row yourself: verleden tijd and voltooid deelwoord, with the right helper verb
   function verbRowItems(verbs) {
@@ -662,7 +688,7 @@
     { id: 'werkwoordrenner', group: 'Werkwoorden', engine: 'runner', title: 'Werkwoordrenner', sub: "Quick choices: d, t or dt ('t kofschip), hebben or zijn, had or was",
       topics: [
         { id: 'dt', label: 'd, t of dt: kies de spelling', build: d => dtItems(d.gram, d.verbs) },
-        { id: 'zwak-sterk', label: 'Zwak, sterk of gemengd?', build: d => verbKindItems(d.verbs) },
+        { id: 'zwak-sterk', label: 'Kies de goede vorm: liep of loopte, werkte of werkde?', build: d => verbFormItems(d.verbs) },
         { id: 'hebben-zijn', label: 'Hebben / zijn', build: d => hebbenZijnItems(d.verbs) },
         { id: 'had-was', label: 'Had / was', build: d => hadWasItems(d.verbs) },
         { id: 'welke-tijd', label: 'Welke tijd?', build: d => chooseItems(L(d.gram.tijd_kiezen), 'tk') },
@@ -813,7 +839,7 @@
     { id: 'woordfamilies', group: 'Woorden', engine: 'bomb', title: 'Woorden die op elkaar lijken', sub: 'Similar words side by side: one verb with different prefixes (aankijken, opkijken, uitkijken) and words learners mix up (kennen, weten, kunnen)',
       topics: [
         { id: 'werkwoorden', label: 'Eén werkwoord, andere voorvoegsels', round: 6, build: d => setItems(L(d.gram.wf_werkwoorden), 'wfw') },
-        { id: 'verwar', label: 'Woorden die je verwart', round: 6, build: d => setItems(L(d.gram.wf_verwar), 'wfv') },
+        { id: 'verwar', label: 'Bijna hetzelfde: kennen of weten, liggen of leggen, al of nog', round: 6, build: d => setItems(L(d.gram.wf_verwar), 'wfv') },
       ] },
     { id: 'opniveau', group: 'Woorden', engine: 'bomb', title: 'Op Niveau', sub: 'The words, idioms and verbs with a preposition of each Op Niveau chapter',
       topics: OP_NIVEAU.flatMap(([n, name]) => {
