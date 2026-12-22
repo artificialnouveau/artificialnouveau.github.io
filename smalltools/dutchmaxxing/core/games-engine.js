@@ -348,12 +348,21 @@
       '<div class="sk-more"><p>' + esc(row.sub) + '</p></div></details>' + (chips ? '<div class="sk-subs"><span class="sk-subs-h">Of apart:</span>' + chips + '</div>' : '') + '</li>';
   }
   // "Werk hieraan": every topic with its score, filterable by score band and group, resettable
-  // filter: games.focusFilter = { hide: [band or group names], all: show the whole list }
+  // filter: games.focusSel = { sel: [chosen levels and score bands], desc }. Nothing chosen in a row = all of that row;
+  // choosing chips narrows the list to them
   const BANDS = [
-    { id: 'b1', lab: '0 tot 69%', test: p => p != null && p < 70 },
-    { id: 'b70', lab: '70 tot 89%', test: p => p >= 70 && p < 90 }, { id: 'b90', lab: '90 tot 99%', test: p => p >= 90 && p < 100 },
-    { id: 'b100', lab: '100%', test: p => p === 100 }, { id: 'new', lab: 'Nog niet gespeeld', test: p => p == null },
+    { id: 'new', lab: 'Nog niet gespeeld', test: p => p == null },
+    { id: 'lt50', lab: '< 50%', test: p => p != null && p < 50 },
+    { id: 'ge50', lab: '≥ 50%', test: p => p != null && p >= 50 },
   ];
+  const LEVELS = ['A2', 'B1', 'B2'];
+  const focusSel = () => store.get('games.focusSel', { sel: [], desc: false });
+  // does entry e pass the chosen chips? dims: which rows to check (Dagmix ignores the score row)
+  function passesSel(e, sel, dims) {
+    const has = new Set(sel);
+    const row = (ids, v) => !ids.some(id => has.has(id)) || has.has(v);
+    return (!dims.includes('lv') || row(LEVELS, e.lv)) && (!dims.includes('band') || row(BANDS.map(b => b.id), e.band));
+  }
   // score over the last answers; with fewer than 5 answers still a %, marked as early
   // the normal score; a topic played only in Zwaar is listed by its Zwaar score
   function topicScore(gid, tid) {
@@ -374,23 +383,22 @@
   }
   // the topics that pass the level, score and group filters, weakest first (f.desc: strongest first); not played yet always last
   function focusList(all, f) {
-    const hide = new Set(f.hide), dir = f.desc ? -1 : 1;
-    return all.filter(e => !hide.has(e.band) && !hide.has(e.group) && !hide.has(e.lv))
+    const dir = f.desc ? -1 : 1;
+    return all.filter(e => passesSel(e, f.sel, ['lv', 'band']))
       .sort((a, b) => (a.sc.pct == null) - (b.sc.pct == null) || dir * ((a.sc.pct || 0) - (b.sc.pct || 0)) || b.sc.n - a.sc.n);
   }
   function hubFocusHtml() {
-    const f = store.get('games.focusFilter', { hide: ['new', 'b100'], all: false });
-    const hide = new Set(f.hide);
+    const f = focusSel(), on = new Set(f.sel);
     const all = focusEntries();
     const list = focusList(all, f);
     const misses = Misses.all(), withMiss = GAMES.filter(g => (misses[g.id] || []).length);
-    const count = id => all.filter(e => e.band === id || e.group === id || e.lv === id).length;
-    const chip = (id, lab) => '<button type="button" class="ff-chip' + (hide.has(id) ? ' off' : '') + '" data-ff="' + esc(id) + '" aria-pressed="' + !hide.has(id) + '">' + esc(lab) + ' <span>' + count(id) + '</span></button>';
+    const count = id => all.filter(e => e.band === id || e.lv === id).length;
+    const chip = (id, lab) => '<button type="button" class="ff-chip' + (on.has(id) ? ' on' : '') + '" data-ff="' + esc(id) + '" aria-pressed="' + on.has(id) + '">' + esc(lab) + ' <span>' + count(id) + '</span></button>';
     return '<section class="hub-focus"><div class="hf-box">' +
-      '<details class="ff-box"' + (store.get('games.filterOpen', false) ? ' open' : '') + '><summary class="btn btn-small btn-ghost">Filter' + (f.hide.length ? ' (' + f.hide.length + ' verborgen)' : '') + '</summary>' +
-      '<div class="ff-row"><span class="hf-ml">Niveau:</span>' + ['A2', 'B1', 'B2'].map(lv => chip(lv, lv)).join('') + '</div>' +
-      '<div class="ff-row"><span class="hf-ml">Score:</span>' + BANDS.map(b => chip(b.id, b.lab)).join('') + '</div>' +
-      '<div class="ff-row"><span class="hf-ml">Groep:</span>' + SKILLS.map(gr => chip(gr.group, gr.group)).join('') + '</div></details>' +
+      '<div class="ff-box">' +
+      '<div class="ff-row"><span class="hf-ml">Niveau:</span>' + LEVELS.map(lv => chip(lv, lv)).join('') + '</div>' +
+      '<div class="ff-row"><span class="hf-ml">Score:</span>' + BANDS.map(b => chip(b.id, b.lab)).join('') +
+      (f.sel.length ? '<button type="button" class="btn btn-small btn-ghost ff-clear" data-ffclear="1">Wis filters</button>' : '') + '</div></div>' +
       (list.length ? '<div class="hf-tools hf-tools-top"><label class="hf-all"><input type="checkbox" data-selall="1"> Alles selecteren (' + list.length + ')</label>' +
         '<button type="button" class="btn btn-small btn-ghost" data-ffsort="1" title="Sorteer op score">' + (f.desc ? 'Hoogste % eerst &darr;' : 'Laagste % eerst &uarr;') + '</button>' +
         '<span class="hf-sp"></span><button type="button" class="btn btn-small btn-ghost" data-reset="sel">Reset geselecteerde</button><button type="button" class="btn btn-small btn-ghost" data-reset="all">Reset alles</button></div>' : '') +
@@ -410,13 +418,14 @@
       '<a class="btn btn-small" href="#/spel/' + e.ref + '">Speel</a><a class="btn btn-small btn-ghost" href="#/regels/' + e.ref + '">Regel</a></li>';
   }
   // Per groep: a foldable section per group, inside it the topics under their card (De / het, Woorden per situatie ...).
-  // Cards keep the sort order of their first topic, so the weakest card comes first; folded groups are remembered.
+  // Cards go A2, B1, B2; within a level they keep the sort order of their first topic (weakest first); folded groups are remembered.
   function focusGroupsHtml(list) {
     const closed = new Set(store.get('games.focusClosed', []));
     return SKILLS.map(gr => {
       const es = list.filter(e => e.group === gr.group);
       if (!es.length) return '';
-      const rows = [...new Set(es.map(e => e.row))];
+      // cards from easy to hard (A2, B1, B2); within a level the weakest card first
+      const rows = [...new Set(es.map(e => e.row))].map((r, i) => [r, i]).sort((x, y) => cefrOf(x[0]).localeCompare(cefrOf(y[0])) || x[1] - y[1]).map(x => x[0]);
       return '<details class="hf-grp" data-grp="' + esc(gr.group) + '"' + (closed.has(gr.group) ? '' : ' open') + '><summary><span class="sk-caret" aria-hidden="true"></span><b>' + esc(gr.group) + '</b>' +
         '<span class="hf-gn">' + es.length + ' onderwerp' + (es.length === 1 ? '' : 'en') + '</span></summary>' +
         '<div class="hf-gtest">' + testBtn('groep', gr.group, 'Toets: alles uit ' + gr.group) + '</div>' +
@@ -443,11 +452,12 @@
   });
   // filter chips, show all, reset scores
   document.addEventListener('click', e => {
-    const c = e.target.closest('[data-ff], [data-ffsort], [data-reset]');
+    const c = e.target.closest('[data-ff], [data-ffsort], [data-ffclear], [data-reset]');
     if (!c || $('#hub').hidden) return;
-    const f = store.get('games.focusFilter', { hide: ['new', 'b100'], all: false });
-    if (c.dataset.ff != null) { const id = c.dataset.ff; f.hide = f.hide.includes(id) ? f.hide.filter(x => x !== id) : [...f.hide, id]; store.set('games.focusFilter', f); renderHub(); return; }
-    if (c.dataset.ffsort) { f.desc = !f.desc; store.set('games.focusFilter', f); renderHub(); return; }
+    const f = focusSel();
+    if (c.dataset.ff != null) { const id = c.dataset.ff; f.sel = f.sel.includes(id) ? f.sel.filter(x => x !== id) : [...f.sel, id]; store.set('games.focusSel', f); renderHub(); return; }
+    if (c.dataset.ffclear) { f.sel = []; store.set('games.focusSel', f); renderHub(); return; }
+    if (c.dataset.ffsort) { f.desc = !f.desc; store.set('games.focusSel', f); renderHub(); return; }
     // Alles selecteren covers every topic that passes the filters, also the ones folded away under Toon alle
     const selAll = $('[data-selall]') && $('[data-selall]').checked;
     const refs = c.dataset.reset === 'all' ? focusEntries().map(x => x.ref)
@@ -557,8 +567,8 @@
   const MIX_GAME = { id: 'mix', title: 'Dagmix', engine: 'mix', topics: [] };
   const MIX_TOPICS = 3, MIX_PER = 5;
   function mixPicks() {
-    const f = store.get('games.focusFilter', { hide: [] }), hide = new Set(f.hide);
-    const ok = focusEntries().filter(e => !hide.has(e.group) && !hide.has(e.lv) && e.g.engine !== 'spreek');
+    const sel = focusSel().sel;
+    const ok = focusEntries().filter(e => passesSel(e, sel, ['lv']) && e.g.engine !== 'spreek');
     const weak = ok.filter(e => e.sc.pct != null && e.sc.pct < 100).sort((a, b) => a.sc.pct - b.sc.pct || b.sc.n - a.sc.n);
     return weak.concat(ok.filter(e => e.sc.pct == null)).slice(0, MIX_TOPICS);
   }
@@ -675,7 +685,6 @@
     renderPanel();
   });
   document.addEventListener('input', e => { if (e.target.id === 'hubSearch') renderPanel(); });
-  document.addEventListener('toggle', e => { if (e.target.matches && e.target.matches('.ff-box')) store.set('games.filterOpen', e.target.open); }, true);
   function hubTodayHtml() {
     const streak = Stats.streak(), mixed = store.get('games.mixDays', {})[dayKey(new Date())];
     return '<section class="hub-today slim"><div class="ht-text"><b>Dagmix</b> ' +

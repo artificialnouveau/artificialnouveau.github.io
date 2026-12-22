@@ -736,3 +736,7 @@ h1, h2, h3, .sh-logo, .hud-title { font-family: 'Syne', sans-serif; font-weight:
 .mix-intro .mi-step { margin: 0; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: #666; }
 .mix-intro .mi-sub, .mix-intro .mi-topics, .mix-intro .mi-how { margin: 8px 0; line-height: 1.45; }
 .mix-intro .mi-play { margin-top: 12px; min-width: 140px; }
+.ff-chip.on { background: var(--ink); color: #fff; }
+.ff-chip.on span { color: #ddd; }
+.ff-box { padding: 10px 12px; border: 2px solid #e4e0d6; border-radius: 8px; margin-bottom: 10px; }
+.ff-clear { margin-left: 6px; }
