@@ -432,7 +432,7 @@
       const [h, z] = AUX_PQ[k];
       const a = v.aux === 'is' ? z : h;
       return {
-        kind: 'choice', key: 'hw:' + v.inf, q: '<b>' + k + '</b> al ___ ' + esc(v.pp) + ' ' + vHint(v.inf, ''),
+        kind: 'choice', key: 'hw:' + v.inf, q: '<b>' + k + '</b> ___ al ' + esc(v.pp) + ' ' + vHint(v.inf, ', plusquamperfectum: had / was'),
         o: [h, z], a, rule: v.aux === 'is' ? 'Was vergeten (beweging, verandering)' : 'Was gekozen waar had hoort',
         x: (v.aux === 'is'
           ? 'Was/waren: zelfde keuze als zijn in het perfectum (gaan, komen, worden, blijven...). '
@@ -447,7 +447,7 @@
       const [h, z] = AUX[k];
       const a = v.aux === 'is' ? z : h;
       return {
-        kind: 'choice', key: 'hz:' + v.inf, q: '<b>' + k + '</b> ___ ' + esc(v.pp) + ' ' + vHint(v.inf, ''),
+        kind: 'choice', key: 'hz:' + v.inf, q: '<b>' + k + '</b> ___ ' + esc(v.pp) + ' ' + vHint(v.inf, ', perfectum: heb / ben'),
         o: [h, z], a, rule: v.aux === 'is' ? 'Zijn vergeten (beweging, verandering)' : 'Zijn gekozen waar hebben hoort',
         x: v.aux === 'is'
           ? 'Zijn: verandering van plaats of toestand (gaan, komen, worden, blijven, sterven...). ' + verbLine(v)
@@ -708,8 +708,7 @@
       topics: [
         { id: 'dt', label: 'd, t of dt: kies de spelling', build: d => dtItems(d.gram, d.verbs) },
         { id: 'zwak-sterk', label: 'Kies de goede vorm: liep of loopte, werkte of werkde?', build: d => verbFormItems(d.verbs) },
-        { id: 'hebben-zijn', label: 'Hebben / zijn', build: d => hebbenZijnItems(d.verbs) },
-        { id: 'had-was', label: 'Had / was', build: d => hadWasItems(d.verbs) },
+        { id: 'hebben-zijn', label: 'Hebben of zijn: heb / ben en had / was', build: d => shuffle(hebbenZijnItems(d.verbs).concat(hadWasItems(d.verbs))) },
         { id: 'welke-tijd', label: 'Welke tijd?', build: d => chooseItems(L(d.gram.tijd_kiezen), 'tk') },
         { id: 'tijden-verschil', label: 'Verschil: tijden', round: 6, build: d => setItems(d.gram.tijden_contrast, 'tc') },
       ] },
