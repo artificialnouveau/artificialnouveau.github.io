@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   const { GAMES, loadAll, esc, itemsFor, allItems } = window.SpeelhalBanks;
-  const { el, RM, Sound, Misses, Patterns, patternOf, answerHtml, dayKey, Stats, Speech, plainText, sayBtn, sayText, gapHtml, label, blob, floatText, shake, loop, Pause, Feedback, showFeedback, explainHtml, ruleTable } = window.SpeelhalKit;
+  const { Sound, Misses, Patterns, answerHtml, dayKey, Stats, label, blob, Pause, Feedback, ruleTable } = window.SpeelhalKit;
   const ENGINES = window.SpeelhalEngines;
   const hasHard = g => ENGINES[g.engine].hard;
   const $ = (s, r) => (r || document).querySelector(s);
@@ -85,8 +85,10 @@
     if (S.hard && !it.sentences) return 'typ'; // typing a whole argument is not an exercise
     return S.mixed ? it.engine : S.game.engine;
   }
+  let liveEngine = null; // the engine on screen, stopped before another mounts (even if current was replaced)
   function mountEngine(S) {
-    if (current && current.engine) current.engine.stop();
+    if (liveEngine) liveEngine.stop();
+    if (current && current.engine && current.engine !== liveEngine) current.engine.stop();
     const it = S.item(), eng = engineOf(S, it);
     const game = S.mixed ? (GAMES.find(g => g.id === it.gameId) || S.game) : S.game;
     const field = $('#field'), prompt = $('#prompt');
@@ -95,7 +97,7 @@
     $('#stage').className = 'stage stage-' + eng;
     $('#stageHow').textContent = ENGINES[eng].how;
     if (S.mixed) mixTitle(S);
-    current.engine = ENGINES[eng].mount(S, field, prompt, game);
+    current.engine = liveEngine = ENGINES[eng].mount(S, field, prompt, game);
   }
   function mixTitle(S) {
     const g = GAMES.find(x => x.id === S.item().gameId);
@@ -189,7 +191,9 @@
     hard = !!hard && cardHasHard(row);
     stopCurrent();
     let data;
+    const nav = navSeq;
     try { data = await loadAll(); } catch (e) { showDataError(e); return; }
+    if (nav !== navSeq) return;
     // one shuffled list per subtopic, then take from each in turn so every subtopic gets its share
     const lists = row.parts.map(ref => {
       const { g, t } = partOf(ref); if (!t) return [];
@@ -201,10 +205,11 @@
     // the same kind of game together, so the screen does not change after every question
     const order = [...new Set(out.map(it => it.engine))];
     let items = order.flatMap(e => out.filter(it => it.engine === e));
-    if (hard) items = items.map(it => it.pair ? Object.assign({}, it.pair, { topicId: it.topicId, gameId: it.gameId, engine: it.engine }) : it);
+    if (hard) items = items.map(it => it.pair ? Object.assign({}, it.pair, { topic: it.topic, topicId: it.topicId, gameId: it.gameId, engine: it.engine }) : it);
     const S = new Session({ id: 'kaart', title: row.title, engine: 'mix', topics: [], slug }, items, 'kaart');
     S.mixed = true; S.hard = hard;
-    S.pool = items;
+    // Zwaar: other words with the same meaning count too, from every game in this card (as in a single game)
+    S.pool = hard ? rowGames(row).flatMap(id => allItems(GAMES.find(g => g.id === id), data).map(it => it.pair || it)) : items;
     show('stage');
     current = { S };
     hud();
@@ -383,6 +388,7 @@
     closeRuleSheet();
     if (current && current.S) current.S.stopped = true;
     if (current && current.engine) current.engine.stop();
+    if (liveEngine) { liveEngine.stop(); liveEngine = null; }
     current = null;
     const fb = $('#feedback'); fb.hidden = true; fb.innerHTML = ''; Feedback.go = null;
   }
@@ -396,7 +402,9 @@
     if (mode !== 'normal' && mode !== 'fouten' && !topic && !(multi && multi.length)) { location.hash = '#/spel/' + id; return; }
     stopCurrent();
     let data;
+    const nav = navSeq;
     try { data = await loadAll(); } catch (e) { showDataError(e); return; }
+    if (nav !== navSeq) return;
     let items;
     if (mode === 'fouten') {
       const keys = new Set(Misses.list(id));
@@ -412,7 +420,7 @@
     else items = itemsFor(game, data, null);
     if (!items.length) { alert('Hier staan nog geen oefeningen in.'); location.hash = '#/'; return; }
     // Zwaar on a word question: type the Dutch for the English (the pair it was made from)
-    if (hard) items = items.map(it => it.pair ? Object.assign({}, it.pair, { topicId: it.topicId, gameId: it.gameId }) : it);
+    if (hard) items = items.map(it => it.pair ? Object.assign({}, it.pair, { topic: it.topic, topicId: it.topicId, gameId: it.gameId }) : it);
     const pool = items;
     const n = topic && topic.round ? topic.round : ENGINES[hard ? 'typ' : game.engine].round;
     if (!topic && items.some(it => it.kind === 'set')) {
@@ -442,7 +450,9 @@
   async function startMix() {
     stopCurrent();
     let data;
+    const nav = navSeq;
     try { data = await loadAll(); } catch (e) { showDataError(e); return; }
+    if (nav !== navSeq) return;
     const byGame = GAMES.filter(g => MIX_ORDER.includes(g.engine)).map(g => {
       const seen = new Set();
       const items = allItems(g, data).filter(it => !seen.has(it.key) && seen.add(it.key));
@@ -643,7 +653,9 @@
     const game = GAMES.find(g => g.id === id);
     if (!game) { location.hash = '#/'; return; }
     let data;
+    const nav = navSeq;
     try { data = await loadAll(); } catch (e) { showDataError(e); return; }
+    if (nav !== navSeq) return;
     const rules = data.rules[id] || {};
     const top = Patterns.top(id, 2, 4);
     $('#rulesBox').innerHTML =
@@ -686,7 +698,9 @@
     b.setAttribute('aria-label', inHub ? 'Terug naar Dutchmaxxing' : 'Terug naar de Speelhal');
     b.innerHTML = '&larr;<span> ' + (inHub ? 'Dutchmaxxing' : 'Speelhal') + '</span>';
   }
+  let navSeq = 0; // bumped on every route; a page that was still loading checks it before it shows itself
   function route() {
+    navSeq++;
     backLink();
     if (location.hash === '#/mix') { startMix(); return; }
     const k = /^#\/kaart\/([\w-]+)(?:\/(zwaar))?$/.exec(location.hash);
@@ -706,7 +720,7 @@
   keyHandler = e => {
     if (!$('#ruleSheet').hidden) { if (e.key === 'Escape' || e.key === '?') { e.preventDefault(); closeRuleSheet(); } return; }
     if (e.key === '?' && current && !$('#stage').hidden && e.target.tagName !== 'INPUT' && e.target.tagName !== 'TEXTAREA') { e.preventDefault(); openRuleSheet(); return; }
-    if (Feedback.go && (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowRight')) { e.preventDefault(); Feedback.go(); return; }
+    if (Feedback.go && !$('#stage').hidden && (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowRight')) { e.preventDefault(); Feedback.go(); return; }
     if (e.key === 'Escape' && !$('#stage').hidden) { location.hash = '#/'; return; }
     if (e.target.tagName === 'INPUT') return;
     if (current && current.engine && !Feedback.go) current.engine.key(e);

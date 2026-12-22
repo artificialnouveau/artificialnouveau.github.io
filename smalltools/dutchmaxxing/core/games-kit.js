@@ -203,6 +203,8 @@
     $('#fbGo').onclick = go;
     $('#fbGo').focus({ preventScroll: true });
   }
+  // a delayed step of a game: skipped once that round was stopped (you left, or another game started)
+  function later(S, fn, ms) { return setTimeout(() => { if (!S.stopped) fn(); }, ms); }
   function showRight(item, correctHtml, onGo, note) {
     showFeedback(explainHtml(item, correctHtml, null, note ? '<div class="ty-note">' + esc(note) + '</div>' : ''), onGo, true);
   }
@@ -221,5 +223,5 @@
       '<tbody>' + tb.r.map(row => '<tr>' + row.map(c => '<td>' + c + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>';
   }
 
-  global.SpeelhalKit = { orderText, orderListHtml, el, RM, Sound, Misses, Patterns, patternOf, answerHtml, dayKey, Stats, Speech, plainText, sayBtn, sayText, gapHtml, label, blob, floatText, shake, loop, Pause, Feedback, showFeedback, showRight, explainHtml, ruleTable };
+  global.SpeelhalKit = { orderText, orderListHtml, el, RM, Sound, Misses, Patterns, patternOf, answerHtml, dayKey, Stats, Speech, plainText, sayBtn, sayText, gapHtml, label, blob, floatText, shake, loop, later, Pause, Feedback, showFeedback, showRight, explainHtml, ruleTable };
 })(window);

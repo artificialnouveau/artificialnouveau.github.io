@@ -5,7 +5,7 @@
 (function (global) {
   'use strict';
   const { esc } = global.SpeelhalBanks;
-  const { orderText, orderListHtml, el, RM, Sound, Misses, Patterns, patternOf, answerHtml, dayKey, Stats, Speech, plainText, sayBtn, sayText, gapHtml, label, blob, floatText, shake, loop, Feedback, showFeedback, showRight, explainHtml, ruleTable } = global.SpeelhalKit;
+  const { orderText, orderListHtml, el, RM, Sound, Misses, Patterns, patternOf, answerHtml, dayKey, Stats, Speech, plainText, sayBtn, sayText, gapHtml, label, blob, floatText, shake, loop, later, Feedback, showFeedback, showRight, explainHtml, ruleTable } = global.SpeelhalKit;
   const $ = (s, r) => (r || document).querySelector(s);
 
   // ======================================================================
@@ -49,14 +49,14 @@
         floatText(world, cheer, 'good', player.offsetLeft + 40, player.offsetTop - 30);
         player.classList.remove('hop'); void player.offsetWidth; player.classList.add('hop');
         prompt.querySelector('.q').innerHTML = gapHtml(it.q, label(it.a), 'filled');
-        setTimeout(() => showRight(it, gapHtml(it.q, label(it.a), 'filled'), () => { if (S.advance()) setup(); }), RM ? 150 : 450);
+        later(S, () => showRight(it, gapHtml(it.q, label(it.a), 'filled'), () => { if (S.advance()) setup(); }), RM ? 150 : 450);
       } else {
         doors[lane].classList.add('bad');
         doors[opts.indexOf(it.a)].classList.add('ok');
         shake(world); player.classList.add('ouch');
         S.wrong(it, label(chosen));
         prompt.querySelector('.q').innerHTML = gapHtml(it.q, label(it.a), 'filled');
-        setTimeout(() => {
+        later(S, () => {
           player.classList.remove('ouch');
           // last heart too: show the explanation first, game over comes after Verder
           showFeedback(explainHtml(it, gapHtml(it.q, label(it.a), 'filled'), label(chosen)), () => { if (S.advance()) setup(); });
@@ -121,7 +121,7 @@
         const cheer = S.right(it);
         floatText(stage, cheer, 'good', 20, 10);
         prompt.querySelector('.q').innerHTML = gapHtml(it.q, label(it.a), 'filled');
-        setTimeout(() => showRight(it, gapHtml(it.q, label(it.a), 'filled'), () => { if (S.advance()) setup(); }), RM ? 150 : 450);
+        later(S, () => showRight(it, gapHtml(it.q, label(it.a), 'filled'), () => { if (S.advance()) setup(); }), RM ? 150 : 450);
       } else explode(label(chosen), btns[i]);
     }
     function explode(given, btn) {
@@ -132,7 +132,7 @@
       bombEl.classList.add('boom'); shake(stage); Sound.bonk();
       S.wrong(it, given);
       prompt.querySelector('.q').innerHTML = gapHtml(it.q, label(it.a), 'filled');
-      setTimeout(() => {
+      later(S, () => {
         // last heart too: show the explanation first, game over comes after Verder
         showFeedback(explainHtml(it, gapHtml(it.q, label(it.a), 'filled'), given || '(te laat)'), () => { if (S.advance()) setup(); });
       }, 600);
@@ -186,7 +186,7 @@
       const b = $('.boss-blob', arena);
       b.className = 'blob ' + COLORS[bi % COLORS.length] + ' boss-blob';
       bossEl.classList.remove('ko'); bossEl.classList.add('enter');
-      setTimeout(() => bossEl.classList.remove('enter'), 600);
+      later(S, () => bossEl.classList.remove('enter'), 600);
       hpBar();
     }
     function hpBar() { $('.bs-hp i', arena).style.width = (hp / HP * 100) + '%'; }
@@ -211,7 +211,7 @@
         const cheer = S.right(it);
         shot.style.setProperty('--shot-x', Math.max(80, bossEl.offsetLeft - shot.offsetLeft + 30) + 'px');
         if (!RM) { shot.classList.remove('fly'); void shot.offsetWidth; shot.classList.add('fly'); }
-        setTimeout(() => {
+        later(S, () => {
           Sound.bonk(); hp--; hpBar(); shake(bossEl);
           floatText(arena, cheer, 'good', bossEl.offsetLeft + 40, bossEl.offsetTop + 10);
           if (r === 'accent') floatText(arena, 'let op: ' + it.show, 'warn', bossEl.offsetLeft - 60, bossEl.offsetTop + 60);
@@ -220,8 +220,8 @@
           if (hp <= 0) {
             bossEl.classList.add('ko'); Sound.win();
             floatText(arena, 'K.O.!', 'ko', arena.clientWidth / 2 - 60, 30);
-            setTimeout(() => { newBoss(S.items[S.i + 1]); next(); }, RM ? 400 : 1300);
-          } else setTimeout(next, RM ? 0 : 450);
+            later(S, () => { newBoss(S.items[S.i + 1]); next(); }, RM ? 400 : 1300);
+          } else later(S, next, RM ? 0 : 450);
         }, RM ? 0 : 280);
       } else miss(val);
     });
@@ -232,7 +232,7 @@
       shake(hero);
       S.wrong(it, given);
       prompt.querySelector('.q').innerHTML = gapHtml(it.q, it.show, 'filled');
-      setTimeout(() => {
+      later(S, () => {
         // last heart too: show the explanation first, game over comes after Verder
         showFeedback(explainHtml(it, '<b>' + esc(it.show) + '</b>', given || '(te laat)'), () => { if (S.advance()) setup(); });
       }, 450);
@@ -333,11 +333,11 @@
         const secs = (performance.now() - t0) / 1000;
         const cheer = S.right(it);
         floatText(wrap, cheer, 'good', wrap.clientWidth / 2, 0);
-        setTimeout(() => showRight(it, it.sentences ? orderListHtml(it) : '<b>' + esc(sentence) + '</b>', () => { if (S.advance()) setup(); }), RM ? 150 : 450);
+        later(S, () => showRight(it, it.sentences ? orderListHtml(it) : '<b>' + esc(sentence) + '</b>', () => { if (S.advance()) setup(); }), RM ? 150 : 450);
       } else {
         line.classList.add('bad'); shake(line);
         S.wrong(it, got.join(' '));
-        setTimeout(() => {
+        later(S, () => {
           // last heart too: show the explanation first, game over comes after Verder
           showFeedback(it.sentences
             ? explainHtml(it, orderListHtml(it, got), null, '<div class="fb-given">Rood = stond op een andere plek.</div>')
@@ -499,13 +499,13 @@
         if (it.kind === 'choice') prompt.querySelector('.q').innerHTML = gapHtml(it.q, label(it.a), 'filled');
         else prompt.querySelector('.q-hint').innerHTML = answerShown(it) + (note ? '<div class="ty-note">' + esc(note) + '</div>' : '');
         if (it.kind === 'choice' && note) prompt.querySelector('.q-hint').innerHTML = '<span class="ty-note">' + esc(note) + '</span>';
-        setTimeout(() => showRight(it, it.kind === 'choice' ? gapHtml(it.q, label(it.a), 'filled') : answerShown(it), () => { if (S.advance()) setup(); }, note), RM ? 150 : 450);
+        later(S, () => showRight(it, it.kind === 'choice' ? gapHtml(it.q, label(it.a), 'filled') : answerShown(it), () => { if (S.advance()) setup(); }, note), RM ? 150 : 450);
       } else {
         shake(wrap);
         const given = val == null ? '(weet ik niet)' : val.trim() || '(niets)';
         S.wrong(it, given);
         const extra = (it.kind === 'order' || it.kind === 'write') && val ? sentenceHint(it, val) : '';
-        setTimeout(() => {
+        later(S, () => {
           // last heart too: show the explanation first, game over comes after Verder
           showFeedback(explainHtml(it, answerShown(it), given, extra), () => { if (S.advance()) setup(); });
         }, 350);
@@ -571,7 +571,7 @@
       if (!S.hard && !ready()) return;
       live = false;
       const ok = it.parts.map((pt, i) => S.hard
-        ? (pt.a === 'niets' ? /^(-|niets)?$/i.test(picks[i]) : grade(picks[i], [pt.a], { punct: 'all' }))
+        ? (pt.a === 'niets' ? /^(-|–|niets|\(niets\)|0)?$/i.test(picks[i]) : grade(picks[i], [pt.a], { punct: 'all' }) || grade(picks[i], [pt.a], { punct: 'all', diacritics: true }))
         : picks[i] === pt.a);
       const all = ok.every(Boolean);
       if (all) S.right(it);
@@ -653,7 +653,7 @@
       prompt.innerHTML = '<div class="q">Dictee: typ wat je hoort</div><div class="q-hint">' + (Speech.ok ? 'Luister zo vaak als je wilt.' + (it.focus ? ' Let op: ' + esc(it.focus) + '.' : '') : 'Je browser heeft geen stem; de zin staat hieronder. Lees hem, verberg hem en typ hem uit je hoofd.<br><b>' + esc(it.text) + '</b>') + '</div>';
       input.value = ''; input.disabled = false; input.focus({ preventScroll: true });
       live = true;
-      setTimeout(() => Speech.say(it.text, 0.85), 250);
+      later(S, () => Speech.say(it.text, 0.85), 250);
     }
     function submit(val) {
       if (!live) return;
@@ -664,7 +664,7 @@
         const cheer = S.right(it);
         floatText(wrap, cheer, 'good', wrap.clientWidth / 2 - 30, -10);
         prompt.querySelector('.q-hint').innerHTML = '<b>' + esc(it.text) + '</b>' + (near ? '<div class="ty-note">Let op de accenten.</div>' : '');
-        setTimeout(() => showRight(it, '<b>' + esc(it.text) + '</b>', () => { if (S.advance()) setup(); }, near ? 'Let op de accenten.' : ''), RM ? 150 : 450);
+        later(S, () => showRight(it, '<b>' + esc(it.text) + '</b>', () => { if (S.advance()) setup(); }, near ? 'Let op de accenten.' : ''), RM ? 150 : 450);
       } else {
         shake(wrap);
         const given = val == null ? '(niet getypt)' : val.trim();
@@ -740,7 +740,10 @@
       };
       rec.start();
     }
+    // stop listening without the recognizer reporting back (after Weet ik niet, Klaar or a typed answer)
+    function hush() { if (rec) { rec.onend = null; rec.onresult = null; rec.abort(); rec = null; const b = $('[data-act="mic"]', wrap); if (b) b.classList.remove('on'); } }
     function evaluate(said) {
+      if (!live) return; // this question was already answered
       const it = S.item();
       heard = said;
       if (it.mode === 'opinion') {
@@ -755,7 +758,7 @@
         const cheer = S.right(it);
         floatText(wrap, cheer, 'good', wrap.clientWidth / 2 - 30, -10);
         $('.sp-heard', wrap).innerHTML = '<span class="sp-lab">Ik hoorde:</span> ' + esc(said) + '<div class="sp-res good">' + pct + '% van de woorden goed: ' + best.m.html + '</div>';
-        setTimeout(() => showRight(it, '<b>' + esc(best.t) + '</b>', () => { if (S.advance()) setup(); }, pct < 100 ? pct + '% van de woorden goed' : ''), RM ? 300 : 900);
+        later(S, () => showRight(it, '<b>' + esc(best.t) + '</b>', () => { if (S.advance()) setup(); }, pct < 100 ? pct + '% van de woorden goed' : ''), RM ? 300 : 900);
       } else {
         S.wrong(it, said);
         showFeedback('<div class="fb-answer">' + esc(best.t) + '</div>' + sayBtn(best.t) +
@@ -771,10 +774,10 @@
       if (act === 'mic') listen();
       else if (act === 'type') { const f = $('.sp-form', wrap); f.hidden = false; $('input', f).focus(); }
       else if (act === 'model') $('.sp-heard', wrap).insertAdjacentHTML('beforeend', '<div class="sp-model"><span class="sp-lab">Voorbeeld:</span> ' + esc(it.voorbeeld) + ' ' + sayBtn(it.voorbeeld) + '</div>');
-      else if (act === 'done' && live) { live = false; S.right(it); if (S.advance()) setup(); }
-      else if (act === 'skip' && live) { live = false; S.wrong(it, null); const t = targets(it)[0]; showFeedback('<div class="fb-answer">' + esc(t) + '</div>' + sayBtn(t), () => { if (S.advance()) setup(); }); }
+      else if (act === 'done' && live) { hush(); live = false; S.right(it); if (S.advance()) setup(); }
+      else if (act === 'skip' && live) { hush(); live = false; S.wrong(it, null); const t = targets(it)[0]; showFeedback('<div class="fb-answer">' + esc(t) + '</div>' + sayBtn(t), () => { if (S.advance()) setup(); }); }
     });
-    wrap.addEventListener('submit', e => { e.preventDefault(); const v = $('.sp-form input', wrap).value.trim(); if (v && live) evaluate(v); });
+    wrap.addEventListener('submit', e => { e.preventDefault(); const v = $('.sp-form input', wrap).value.trim(); if (v && live) { hush(); evaluate(v); } });
     setup();
     return { key() {}, stop() { live = false; if (rec) { rec.onend = null; rec.abort(); rec = null; } } };
   }
@@ -803,11 +806,11 @@
       btns[opts.indexOf(it.a)].classList.add('ok');
       if (opts[i] === it.a) {
         S.right(it);
-        setTimeout(() => showRight(it, esc(it.a), () => { if (S.advance()) setup(); }), RM ? 150 : 400);
+        later(S, () => showRight(it, esc(it.a), () => { if (S.advance()) setup(); }), RM ? 150 : 400);
       } else {
         btns[i].classList.add('bad');
         S.wrong(it, opts[i]);
-        setTimeout(() => showFeedback('<div class="fb-answer">' + esc(it.a) + '</div><div class="fb-given">Jij: <s>' + esc(opts[i]) + '</s></div>' + (it.x ? '<div class="fb-x">' + it.x + '</div>' : ''), () => { if (S.advance()) setup(); }), 400);
+        later(S, () => showFeedback('<div class="fb-answer">' + esc(it.a) + '</div><div class="fb-given">Jij: <s>' + esc(opts[i]) + '</s></div>' + (it.x ? '<div class="fb-x">' + it.x + '</div>' : ''), () => { if (S.advance()) setup(); }), 400);
       }
     }
     wrap.addEventListener('click', e => { const b = e.target.closest('.rd-opt'); if (b) choose(+b.dataset.i); });

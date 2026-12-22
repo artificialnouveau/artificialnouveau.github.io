@@ -169,13 +169,13 @@
       const sub = pick(SUBJ);
       const ans = arr(f[sub.k]);
       out.push({
-        kind: 'typed', key: 'pr:' + inf + ':' + sub.k, q: '<b>' + esc(sub.s) + '</b> ___ ' + vHint(inf, ''),
+        kind: 'typed', key: 'pr:' + inf, q: '<b>' + esc(sub.s) + '</b> ___ ' + vHint(inf, ''),
         a: ans, show: ans[0], x: dtExplain(inf, sub.k, ans[0], gram), rule: dtRule(inf, sub.k, gram),
       });
       const inv = pick([{ s: 'jij', k: 'jij_inv' }, { s: 'jij', k: 'jij_inv' }, { s: 'hij', k: 'hij' }, { s: 'u', k: 'u' }, { s: 'jullie', k: 'wij' }]);
       const ians = arr(f[inv.k]);
       out.push({
-        kind: 'typed', key: 'pri:' + inf + ':' + inv.k, q: 'Morgen ___ <b>' + esc(inv.s) + '</b> ... ' + vHint(inf, ', inversie'),
+        kind: 'typed', key: 'pri:' + inf, q: 'Morgen ___ <b>' + esc(inv.s) + '</b> ... ' + vHint(inf, ', inversie'),
         a: ians, show: ians[0], x: dtExplain(inf, inv.k, ians[0], gram), rule: dtRule(inf, inv.k, gram),
       });
     });
@@ -193,7 +193,7 @@
       const opts = uniq([f, stem, stem + 't', base + 't', base + 'dt']).filter(o => o !== stem + 'tt');
       const three = shuffle([f, ...shuffle(opts.filter(o => o !== f)).slice(0, 2)]);
       out.push({
-        kind: 'choice', key: 'dt:' + inf + ':' + c.k,
+        kind: 'choice', key: 'dt:' + inf,
         q: (c.inv ? 'Morgen ___ <b>jij</b> ...' : '<b>' + c.s + '</b> ___') + ' ' + vHint(inf, ''),
         o: three, a: f, x: dtExplain(inf, c.k, f, gram), rule: dtRule(inf, c.k, gram),
       });
@@ -225,7 +225,7 @@
       const sub = pick(PAST_SUBJ);
       const a = sub.p === 's' ? v.imp_s : v.imp_p;
       return {
-        kind: 'typed', key: 'imp:' + v.inf + ':' + sub.p, q: 'gisteren &middot; <b>' + esc(sub.s) + '</b> ___ ' + vHint(v.inf, ''),
+        kind: 'typed', key: 'imp:' + v.inf, q: 'gisteren &middot; <b>' + esc(sub.s) + '</b> ___ ' + vHint(v.inf, ''),
         a: [a], show: a, x: verbLine(v) + (/\s/.test(a) ? '<br>Scheidbaar: het deel achteraan staat aan het eind van de zin.' : ''),
         rule: /→/.test(v.pattern) ? 'Sterke verleden tijd (' + v.pattern + ')' : 'Onregelmatige verleden tijd',
         diagnose: g => {
@@ -252,7 +252,7 @@
       const k = pick(['ik', 'jij', 'hij', 'wij']);
       const ans = auxFor(v, k).map(a => a + ' ' + v.pp);
       return {
-        kind: 'typed', key: 'perf:' + v.inf + ':' + k, q: '<b>' + k + '</b> ___ ' + vHint(v.inf, ', perfectum'),
+        kind: 'typed', key: 'perf:' + v.inf, q: '<b>' + k + '</b> ___ ' + vHint(v.inf, ', perfectum'),
         a: ans, show: ans.join(' / '), x: verbLine(v) + (ans.length > 1 ? '<br>Allebei goed: met een richting of doel meestal zijn.' : ''),
         rule: 'Perfectum',
         diagnose: g => {
@@ -302,7 +302,7 @@
       const sub = pick(PAST_SUBJ), a = pp ? v.pp : sub.p === 's' ? v.imp_s : v.imp_p;
       const aux = /heeft/.test(v.aux) ? 'heeft' : 'is';
       out.push({
-        kind: 'typed', key: 'stt:' + v.inf + ':' + (pp ? 'pp' : 'imp'),
+        kind: 'typed', key: 'stt:' + v.inf,
         q: pp ? '<b>hij ' + aux + '</b> ___ ' + vHint(v.inf, ', voltooid deelwoord') : 'gisteren &middot; <b>' + esc(sub.s) + '</b> ___ ' + vHint(v.inf, ''),
         a: [a], show: a,
         x: regular ? kofschipX(v) : 'Sterk (onregelmatig) werkwoord: de klinker verandert' + (/→/.test(v.pattern) ? ' (' + esc(v.pattern) + ')' : '') + ' en er komt <b>geen</b> -de / -te. Leer de hele rij:<br>' + verbLine(v),
@@ -325,7 +325,7 @@
       const k = pick(Object.keys(AUX_PQ));
       const ans = auxPq(v, k).map(a => a + ' ' + v.pp);
       return {
-        kind: 'typed', key: 'pq:' + v.inf + ':' + k,
+        kind: 'typed', key: 'pq:' + v.inf,
         q: esc(pick(PQ_CONTEXT)) + ' &middot; <b>' + k + '</b> ___ ' + vHint(v.inf, ', plusquamperfectum'),
         a: ans, show: ans.join(' / '),
         x: verbLine(v) + '<br>Plusquamperfectum = had/hadden of was/waren + deelwoord: iets wat nog eerder gebeurde dan een ander moment in het verleden.' + (ans.length > 1 ? '<br>Allebei goed: met een richting of doel meestal was/waren.' : ''),
@@ -347,11 +347,16 @@
       };
     });
   }
+  // zijn-verbs and hebben-verbs taken in turn (both shuffled), then the rest: a round is half zijn, half hebben
+  function alternate(strict) {
+    const zijn = shuffle(strict.filter(v => v.aux === 'is')), heb = shuffle(strict.filter(v => v.aux === 'heeft'));
+    const out = [];
+    for (let i = 0; i < Math.max(zijn.length, heb.length); i++) { if (zijn[i]) out.push(zijn[i]); if (heb[i]) out.push(heb[i]); }
+    return out;
+  }
   function hadWasItems(verbs) {
     const strict = verbs.filter(v => (v.aux === 'heeft' || v.aux === 'is') && v.pp && v.pp !== '-');
-    const zijn = shuffle(strict.filter(v => v.aux === 'is'));
-    const heb = shuffle(strict.filter(v => v.aux === 'heeft')).slice(0, zijn.length);
-    return [...zijn, ...heb].map(v => {
+    return alternate(strict).map(v => {
       const k = pick(Object.keys(AUX_PQ));
       const [h, z] = AUX_PQ[k];
       const a = v.aux === 'is' ? z : h;
@@ -366,9 +371,7 @@
   }
   function hebbenZijnItems(verbs) {
     const strict = verbs.filter(v => (v.aux === 'heeft' || v.aux === 'is') && v.pp && v.pp !== '-');
-    const zijn = shuffle(strict.filter(v => v.aux === 'is'));
-    const heb = shuffle(strict.filter(v => v.aux === 'heeft')).slice(0, zijn.length);
-    return [...zijn, ...heb].map(v => {
+    return alternate(strict).map(v => {
       const k = pick(['ik', 'jij', 'hij', 'wij']);
       const [h, z] = AUX[k];
       const a = v.aux === 'is' ? z : h;
@@ -540,7 +543,7 @@
   }
   // reading: two texts per round, questions kept in order
   function readItems(list) {
-    return shuffle(L(list)).slice(0, 2).flatMap(tx => tx.questions.map((q, i) => ({
+    return shuffle(L(list)).flatMap(tx => tx.questions.map((q, i) => ({
       kind: 'read', key: 'lz:' + tx.title + ':' + i, title: tx.title, text: tx.text, textKey: tx.title, q: q.q, o: q.o, a: q.a, x: q.x || '', qi: i + 1, qn: tx.questions.length, rule: q.rule || 'Lezen: ' + tx.title,
     })));
   }
