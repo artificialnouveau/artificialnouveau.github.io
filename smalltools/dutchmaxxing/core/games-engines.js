@@ -172,12 +172,17 @@
     prompt.after(timer);
     const input = $('input', form), bossEl = $('.bs-boss', arena), shot = $('.bs-shot', arena), hero = $('.bs-hero', arena);
     let hp = HP, t = 0, T = 25000, live = false;
-    // a single topic starts with its own boss (bosses are listed in topic order)
-    let bi = Math.max(0, game.topics.findIndex(tp => tp.id === S.mode));
-
-    function newBoss() {
+    // the boss belongs to the topic of the question it guards (bosses are listed in topic order), so Presens + dt
+    // stays the dt-Draak; a boss you meet again gets a round number
+    let bi = 0;
+    const met = {};
+    function newBoss(item) {
       hp = HP;
-      $('.bs-name', arena).textContent = (game.bosses || ['De Baas'])[bi % (game.bosses || [1]).length];
+      const ti = Math.max(0, game.topics.findIndex(tp => tp.id === ((item || S.item() || {}).topicId)));
+      const name = (game.bosses || [])[ti] || 'De Baas';
+      met[name] = (met[name] || 0) + 1;
+      bi = ti;
+      $('.bs-name', arena).textContent = name + (met[name] > 1 ? ' (ronde ' + met[name] + ')' : '');
       const b = $('.boss-blob', arena);
       b.className = 'blob ' + COLORS[bi % COLORS.length] + ' boss-blob';
       bossEl.classList.remove('ko'); bossEl.classList.add('enter');
@@ -215,8 +220,7 @@
           if (hp <= 0) {
             bossEl.classList.add('ko'); Sound.win();
             floatText(arena, 'K.O.!', 'ko', arena.clientWidth / 2 - 60, 30);
-            bi++;
-            setTimeout(() => { newBoss(); next(); }, RM ? 400 : 1300);
+            setTimeout(() => { newBoss(S.items[S.i + 1]); next(); }, RM ? 400 : 1300);
           } else setTimeout(next, RM ? 0 : 450);
         }, RM ? 0 : 280);
       } else miss(val);

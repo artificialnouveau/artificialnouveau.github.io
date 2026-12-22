@@ -27,12 +27,23 @@
       fetchJSON('data/grammar-games.json'),
       fetchJSON('data/game-rules.json'),
       fetchJSON('data/phrases.json'),
-    ]).then(([[verbs, preps], vocab, gram, rules, phrases]) => ({ verbs, preps, vocab, gram, rules, phrases }));
+    ]).then(([[verbs, preps], vocab, gram, rules, phrases]) => {
+      // English for the verb hints: verbs.json first, then the vocabulary list
+      vocab.forEach(v => { const m = /^(?:zich )?([a-zë]+en|[a-z]+n)$/.exec(v.nl || ''); if (m && v.en && !VERB_EN[m[1]]) VERB_EN[m[1]] = v.en.split(' / ')[0]; });
+      verbs.forEach(v => { if (v.en) VERB_EN[v.inf] = v.en; });
+      return { verbs, preps, vocab, gram, rules, phrases };
+    });
     _data.catch(() => { _data = null; });
     return _data;
   }
 
   // ---------- helpers ----------
+  // verb hint: (lenen, perfectum) with the English below it, so you know what the verb means
+  const VERB_EN = { beantwoorden: 'to answer', landen: 'to land', horen: 'to hear', zenden: 'to send, to broadcast', wedden: 'to bet', bereiden: 'to prepare (food)' };
+  function vHint(inf, extra) {
+    const en = VERB_EN[inf];
+    return '<span class="q-hint">(' + esc(inf) + (extra || '') + ')</span>' + (en ? '<span class="q-verb-en">' + esc(en) + '</span>' : '');
+  }
   const PREPS = ['op', 'aan', 'van', 'met', 'voor', 'over', 'in', 'naar', 'om', 'bij', 'tegen', 'uit', 'tot', 'onder'];
   const CONFUSE = {
     aan: ['op', 'naar', 'over'], op: ['aan', 'naar', 'voor'], naar: ['voor', 'op', 'aan'], voor: ['naar', 'om', 'op'],
@@ -158,13 +169,13 @@
       const sub = pick(SUBJ);
       const ans = arr(f[sub.k]);
       out.push({
-        kind: 'typed', key: 'pr:' + inf + ':' + sub.k, q: '<b>' + esc(sub.s) + '</b> ___ <span class="q-hint">(' + esc(inf) + ')</span>',
+        kind: 'typed', key: 'pr:' + inf + ':' + sub.k, q: '<b>' + esc(sub.s) + '</b> ___ ' + vHint(inf, ''),
         a: ans, show: ans[0], x: dtExplain(inf, sub.k, ans[0], gram), rule: dtRule(inf, sub.k, gram),
       });
       const inv = pick([{ s: 'jij', k: 'jij_inv' }, { s: 'jij', k: 'jij_inv' }, { s: 'hij', k: 'hij' }, { s: 'u', k: 'u' }, { s: 'jullie', k: 'wij' }]);
       const ians = arr(f[inv.k]);
       out.push({
-        kind: 'typed', key: 'pri:' + inf + ':' + inv.k, q: 'Morgen ___ <b>' + esc(inv.s) + '</b> ... <span class="q-hint">(' + esc(inf) + ', inversie)</span>',
+        kind: 'typed', key: 'pri:' + inf + ':' + inv.k, q: 'Morgen ___ <b>' + esc(inv.s) + '</b> ... ' + vHint(inf, ', inversie'),
         a: ians, show: ians[0], x: dtExplain(inf, inv.k, ians[0], gram), rule: dtRule(inf, inv.k, gram),
       });
     });
@@ -183,7 +194,7 @@
       const three = shuffle([f, ...shuffle(opts.filter(o => o !== f)).slice(0, 2)]);
       out.push({
         kind: 'choice', key: 'dt:' + inf + ':' + c.k,
-        q: (c.inv ? 'Morgen ___ <b>jij</b> ...' : '<b>' + c.s + '</b> ___') + ' <span class="q-hint">(' + esc(inf) + ')</span>',
+        q: (c.inv ? 'Morgen ___ <b>jij</b> ...' : '<b>' + c.s + '</b> ___') + ' ' + vHint(inf, ''),
         o: three, a: f, x: dtExplain(inf, c.k, f, gram), rule: dtRule(inf, c.k, gram),
       });
     });
@@ -191,14 +202,14 @@
     verbs.filter(v => v.pattern === 'regular' && /[dt]$/.test(v.pp) && !/\s/.test(v.imp_s)).forEach(v => {
       const wrong = v.pp.slice(0, -1) + (v.pp.endsWith('d') ? 't' : 'd');
       out.push({
-        kind: 'choice', key: 'dtpp:' + v.inf, q: 'hij heeft ___ <span class="q-hint">(' + esc(v.inf) + ')</span>',
+        kind: 'choice', key: 'dtpp:' + v.inf, q: 'hij heeft ___ ' + vHint(v.inf, ''),
         o: shuffle([v.pp, wrong]), a: v.pp, rule: "'t Kofschip: deelwoord op -d of -t",
         x: "'t Kofschip: eindigt de stam op t, k, f, s, ch of p, dan -t; anders -d. " + esc(v.inf) + ' = ' + esc(v.pp) + '.',
       });
       if (/(de|te)$/.test(v.imp_s)) {
         const w2 = v.imp_s.slice(0, -2) + (v.imp_s.endsWith('de') ? 'te' : 'de');
         out.push({
-          kind: 'choice', key: 'dtimp:' + v.inf, q: 'gisteren ___ hij <span class="q-hint">(' + esc(v.inf) + ')</span>',
+          kind: 'choice', key: 'dtimp:' + v.inf, q: 'gisteren ___ hij ' + vHint(v.inf, ''),
           o: shuffle([v.imp_s, w2]), a: v.imp_s, rule: "'t Kofschip: verleden tijd -de of -te",
           x: "'t Kofschip: stam op t, k, f, s, ch, p = -te; anders -de. " + esc(v.inf) + ' = ' + esc(v.imp_s) + '.',
         });
@@ -214,7 +225,7 @@
       const sub = pick(PAST_SUBJ);
       const a = sub.p === 's' ? v.imp_s : v.imp_p;
       return {
-        kind: 'typed', key: 'imp:' + v.inf + ':' + sub.p, q: 'gisteren &middot; <b>' + esc(sub.s) + '</b> ___ <span class="q-hint">(' + esc(v.inf) + ')</span>',
+        kind: 'typed', key: 'imp:' + v.inf + ':' + sub.p, q: 'gisteren &middot; <b>' + esc(sub.s) + '</b> ___ ' + vHint(v.inf, ''),
         a: [a], show: a, x: verbLine(v) + (/\s/.test(a) ? '<br>Scheidbaar: het deel achteraan staat aan het eind van de zin.' : ''),
         rule: /→/.test(v.pattern) ? 'Sterke verleden tijd (' + v.pattern + ')' : 'Onregelmatige verleden tijd',
         diagnose: g => {
@@ -241,7 +252,7 @@
       const k = pick(['ik', 'jij', 'hij', 'wij']);
       const ans = auxFor(v, k).map(a => a + ' ' + v.pp);
       return {
-        kind: 'typed', key: 'perf:' + v.inf + ':' + k, q: '<b>' + k + '</b> ___ <span class="q-hint">(' + esc(v.inf) + ', perfectum)</span>',
+        kind: 'typed', key: 'perf:' + v.inf + ':' + k, q: '<b>' + k + '</b> ___ ' + vHint(v.inf, ', perfectum'),
         a: ans, show: ans.join(' / '), x: verbLine(v) + (ans.length > 1 ? '<br>Allebei goed: met een richting of doel meestal zijn.' : ''),
         rule: 'Perfectum',
         diagnose: g => {
@@ -292,7 +303,7 @@
       const aux = /heeft/.test(v.aux) ? 'heeft' : 'is';
       out.push({
         kind: 'typed', key: 'stt:' + v.inf + ':' + (pp ? 'pp' : 'imp'),
-        q: pp ? '<b>hij ' + aux + '</b> ___ <span class="q-hint">(' + esc(v.inf) + ', voltooid deelwoord)</span>' : 'gisteren &middot; <b>' + esc(sub.s) + '</b> ___ <span class="q-hint">(' + esc(v.inf) + ')</span>',
+        q: pp ? '<b>hij ' + aux + '</b> ___ ' + vHint(v.inf, ', voltooid deelwoord') : 'gisteren &middot; <b>' + esc(sub.s) + '</b> ___ ' + vHint(v.inf, ''),
         a: [a], show: a,
         x: regular ? kofschipX(v) : 'Sterk (onregelmatig) werkwoord: de klinker verandert' + (/→/.test(v.pattern) ? ' (' + esc(v.pattern) + ')' : '') + ' en er komt <b>geen</b> -de / -te. Leer de hele rij:<br>' + verbLine(v),
         rule: regular ? "Zwak: stam + -de / -te ('t kofschip)" : 'Sterk: klinker verandert, leer de rij',
@@ -315,7 +326,7 @@
       const ans = auxPq(v, k).map(a => a + ' ' + v.pp);
       return {
         kind: 'typed', key: 'pq:' + v.inf + ':' + k,
-        q: esc(pick(PQ_CONTEXT)) + ' &middot; <b>' + k + '</b> ___ <span class="q-hint">(' + esc(v.inf) + ', plusquamperfectum)</span>',
+        q: esc(pick(PQ_CONTEXT)) + ' &middot; <b>' + k + '</b> ___ ' + vHint(v.inf, ', plusquamperfectum'),
         a: ans, show: ans.join(' / '),
         x: verbLine(v) + '<br>Plusquamperfectum = had/hadden of was/waren + deelwoord: iets wat nog eerder gebeurde dan een ander moment in het verleden.' + (ans.length > 1 ? '<br>Allebei goed: met een richting of doel meestal was/waren.' : ''),
         rule: 'Plusquamperfectum',
@@ -345,7 +356,7 @@
       const [h, z] = AUX_PQ[k];
       const a = v.aux === 'is' ? z : h;
       return {
-        kind: 'choice', key: 'hw:' + v.inf, q: '<b>' + k + '</b> al ___ ' + esc(v.pp) + ' <span class="q-hint">(' + esc(v.inf) + ')</span>',
+        kind: 'choice', key: 'hw:' + v.inf, q: '<b>' + k + '</b> al ___ ' + esc(v.pp) + ' ' + vHint(v.inf, ''),
         o: [h, z], a, rule: v.aux === 'is' ? 'Was vergeten (beweging, verandering)' : 'Was gekozen waar had hoort',
         x: (v.aux === 'is'
           ? 'Was/waren: zelfde keuze als zijn in het perfectum (gaan, komen, worden, blijven...). '
@@ -362,7 +373,7 @@
       const [h, z] = AUX[k];
       const a = v.aux === 'is' ? z : h;
       return {
-        kind: 'choice', key: 'hz:' + v.inf, q: '<b>' + k + '</b> ___ ' + esc(v.pp) + ' <span class="q-hint">(' + esc(v.inf) + ')</span>',
+        kind: 'choice', key: 'hz:' + v.inf, q: '<b>' + k + '</b> ___ ' + esc(v.pp) + ' ' + vHint(v.inf, ''),
         o: [h, z], a, rule: v.aux === 'is' ? 'Zijn vergeten (beweging, verandering)' : 'Zijn gekozen waar hebben hoort',
         x: v.aux === 'is'
           ? 'Zijn: verandering van plaats of toestand (gaan, komen, worden, blijven, sterven...). ' + verbLine(v)
@@ -587,9 +598,9 @@
   const GAMES = [
     // Werkwoorden
     { id: 'werkwoordbaas', group: 'Werkwoorden', engine: 'boss', title: 'Werkwoordbaas', sub: 'Type the verb form: present tense and dt, past tense of strong verbs, perfectum, plusquamperfectum',
-      bosses: ['De dt-Draak', 'Graaf Imperfectum', 'Het Perfectum-Spook', 'Professor Plusquam'],
+      bosses: ['De dt-Draak', 'Graaf Imperfectum', 'Het Perfectum-Spook', 'Professor Plusquam', 'De Stam-Reus'],
       topics: [
-        { id: 'presens', label: 'Presens + dt', build: d => presensItems(d.gram) },
+        { id: 'presens', label: 'Presens: typ de vorm', build: d => presensItems(d.gram) },
         { id: 'imperfectum', label: 'Imperfectum', build: d => imperfectItems(d.verbs, true) },
         { id: 'perfectum', label: 'Perfectum', build: d => perfectItems(d.verbs) },
         { id: 'plusquamperfectum', label: 'Plusquamperfectum', build: d => plusquamItems(d.verbs) },
@@ -597,7 +608,7 @@
       ] },
     { id: 'werkwoordrenner', group: 'Werkwoorden', engine: 'runner', title: 'Werkwoordrenner', sub: "Quick choices: d, t or dt ('t kofschip), hebben or zijn, had or was",
       topics: [
-        { id: 'dt', label: 'd / t / dt', build: d => dtItems(d.gram, d.verbs) },
+        { id: 'dt', label: 'd, t of dt: kies de spelling', build: d => dtItems(d.gram, d.verbs) },
         { id: 'hebben-zijn', label: 'Hebben / zijn', build: d => hebbenZijnItems(d.verbs) },
         { id: 'had-was', label: 'Had / was', build: d => hadWasItems(d.verbs) },
         { id: 'welke-tijd', label: 'Welke tijd?', build: d => chooseItems(L(d.gram.tijd_kiezen), 'tk') },
