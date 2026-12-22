@@ -265,9 +265,9 @@
     $('#fbGo').focus({ preventScroll: true });
   }
   let feedbackGo = null;
-  function explainHtml(item, correctHtml, given) {
+  function explainHtml(item, correctHtml, given, extra) {
     return '<div class="fb-answer">' + correctHtml + '</div>' + sayBtn(sayText(item)) +
-      (given ? '<div class="fb-given">Jij: <s>' + esc(given) + '</s></div>' : '') +
+      (given ? '<div class="fb-given">Jij: <s>' + esc(given) + '</s></div>' : '') + (extra || '') +
       (item.x ? '<div class="fb-x">' + item.x + '</div>' : '') +
       (item.en ? '<div class="fb-en">' + esc(item.en) + '</div>' : '');
   }
@@ -510,6 +510,32 @@
   // ======================================================================
   // BUILD: put word blocks in the right order
   // ======================================================================
+  // Sentence builder feedback: which block is in the wrong place, and where it belongs
+  const NIET_RULE = 'Niet staat <b>na</b> het vervoegde werkwoord, een bepaald object (het boek) en tijd (morgen), en <b>v&oacute;&oacute;r</b> het deelwoord of de infinitief aan het eind, een voorzetsel(groep) en een bijvoeglijk naamwoord.';
+  function orderHint(correct, got) {
+    const n = correct.length;
+    if (got.length !== n) return '';
+    // one block moved: removing it leaves the rest in the right order
+    for (let k = 0; k < n; k++) {
+      const w = got[k];
+      const restGot = got.slice(0, k).concat(got.slice(k + 1));
+      const ci = correct.indexOf(w);
+      if (ci < 0) continue;
+      const restOk = correct.slice(0, ci).concat(correct.slice(ci + 1));
+      if (restGot.every((x, i) => x === restOk[i]) && got.some((x, i) => x !== correct[i])) {
+        const before = correct[ci - 1], after = correct[ci + 1];
+        const where = before && after ? 'tussen <b>' + esc(before) + '</b> en <b>' + esc(after) + '</b>'
+          : after ? 'v&oacute;&oacute;r <b>' + esc(after) + '</b>' : 'na <b>' + esc(before) + '</b>, aan het eind';
+        return '<div class="fb-x fb-where"><b>' + esc(w) + '</b> staat op de verkeerde plek: het hoort ' + where + '.' +
+          (/^niet$/i.test(w) ? '<br>' + NIET_RULE : '') + '</div>';
+      }
+    }
+    // several blocks: mark the ones that are not in their place
+    const marked = got.map((w, i) => w === correct[i] ? esc(w) : '<mark>' + esc(w) + '</mark>').join(' ');
+    return '<div class="fb-x fb-where">Op de verkeerde plek (rood): ' + marked + '.' +
+      (got.some((w, i) => /^niet$/i.test(w) && w !== correct[i]) ? '<br>' + NIET_RULE : '') + '</div>';
+  }
+
   function build(S, field, prompt) {
     const wrap = el('div', 'bd-wrap',
       '<div class="bd-line"></div><div class="bd-track"></div><div class="bd-tray"></div>' +
@@ -554,7 +580,7 @@
         S.wrong(it, got.join(' '));
         setTimeout(() => {
           // last heart too: show the explanation first, game over comes after Verder
-          showFeedback(explainHtml(it, '<b>' + esc(sentence) + '</b>', got.join(' ')), () => { if (S.advance()) setup(); });
+          showFeedback(explainHtml(it, '<b>' + esc(sentence) + '</b>', got.join(' '), orderHint(it.t, got)), () => { if (S.advance()) setup(); });
         }, 500);
       }
     }
