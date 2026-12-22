@@ -30,8 +30,7 @@
       <div class="hub-mascot"><div class="blob yellow happy"><span class="eye l"><i></i></span><span class="eye r"><i></i></span><span class="mouth"></span></div></div>
       <div>
         <h1>Wat wil je oefenen?</h1>
-        <p class="hub-level"><b>Niveau: B1 naar B2.</b> Gemaakt voor het Staatsexamen NT2 programma II (B2): schrijven, lezen, spreken en luisteren. De oefeningen gaan over de grammatica en woorden die je op B2 actief moet kunnen gebruiken.</p>
-        <p>Kies een onderwerp. Het percentage is je score over je laatste antwoorden: groen zit erin, geel bijna, rood blijven oefenen. Fouten worden bewaard, zodat je ze later apart kunt oefenen.</p>
+        <p class="hub-level"><b>B1 naar B2</b>, voor het Staatsexamen NT2 programma II: schrijven, lezen, spreken, luisteren. Het % is je score over je laatste antwoorden: <span class="lg-good">groen</span> zit erin, <span class="lg-mid">geel</span> bijna, <span class="lg-low">rood</span> blijven oefenen.</p>
       </div>
     </div>
     <div id="hubGroups"></div>
@@ -41,6 +40,7 @@
   <section id="stage" class="stage" hidden>
     <div class="hud">
       <a class="btn btn-small btn-ghost" href="#/" title="Stoppen (Esc)">Stop</a>
+      <button type="button" class="btn btn-small btn-ghost hud-rule" id="hudRule" title="Lees de regel; het spel wacht (toets ?)">Regel</button>
       <div class="hud-title" id="stageTitle"></div>
       <div class="hud-hearts" id="hudHearts"></div>
       <div class="hud-score"><span id="hudScore">0</span><span class="hud-combo" id="hudCombo"></span></div>
@@ -48,6 +48,7 @@
     </div>
     <div class="prompt" id="prompt" aria-live="polite"></div>
     <div class="field" id="field"></div>
+    <div class="rule-sheet" id="ruleSheet" role="dialog" aria-modal="true" aria-label="Regel" hidden></div>
     <p class="how" id="stageHow"></p>
     <div class="feedback" id="feedback" hidden role="dialog" aria-live="assertive"></div>
   </section>

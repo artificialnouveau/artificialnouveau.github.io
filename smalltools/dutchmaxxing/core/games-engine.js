@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   const { GAMES, loadAll, esc, itemsFor, allItems } = window.SpeelhalBanks;
-  const { el, RM, Sound, Misses, Patterns, patternOf, answerHtml, dayKey, Stats, Speech, plainText, sayBtn, sayText, gapHtml, label, blob, floatText, shake, loop, Feedback, showFeedback, explainHtml, ruleTable } = window.SpeelhalKit;
+  const { el, RM, Sound, Misses, Patterns, patternOf, answerHtml, dayKey, Stats, Speech, plainText, sayBtn, sayText, gapHtml, label, blob, floatText, shake, loop, Pause, Feedback, showFeedback, explainHtml, ruleTable } = window.SpeelhalKit;
   const ENGINES = window.SpeelhalEngines;
   const hasHard = g => ENGINES[g.engine].hard;
   const $ = (s, r) => (r || document).querySelector(s);
@@ -176,13 +176,14 @@
       return '<a class="chip sk-chip' + (pl.pct != null ? ' pg-' + pl.cls : '') + '" href="#/spel/' + ref + '">' + esc(t.label) + (pl.pct != null ? ' <b>' + pl.pct + '%</b>' : '') + '</a>';
     }).join('') + '</div>' : '';
     const ruleRef = row.parts[0];
-    return '<li class="sk-row">' +
-      '<div class="sk-main"><div class="sk-head"><h3>' + esc(row.title) + '</h3>' + scoreBadge(l, true) + zwaarBadge(skillLevel(row.parts, true)) + '</div>' +
-      '<p>' + esc(row.sub) + '</p>' + chips + '</div>' +
-      '<div class="sk-btns"><a class="btn" href="#/spel/' + row.play + '">Speel</a>' +
-      (g && hasHard(g) ? '<a class="btn btn-ghost btn-hard" href="#/spel/' + row.play + '/zwaar" title="Bonus: geen keuzes of blokjes, je typt het Nederlands zelf">Zwaar</a>' : '') +
-      (row.diff ? '<a class="btn btn-ghost" href="#/spel/' + row.diff + '" title="Zinnen naast elkaar: wat is het verschil?">Verschil</a>' : '') +
-      '<a class="btn btn-ghost" href="#/regels/' + ruleRef + '">Regel</a></div></li>';
+    // one line (title, score, buttons); tap the line for the description and the topic chips
+    return '<li class="sk-row"><details><summary>' +
+      '<span class="sk-head"><span class="sk-caret" aria-hidden="true"></span><h3>' + esc(row.title) + '</h3>' + scoreBadge(l, true) + zwaarBadge(skillLevel(row.parts, true)) + '</span>' +
+      '<span class="sk-btns"><a class="btn btn-small" href="#/spel/' + row.play + '">Speel</a>' +
+      (g && hasHard(g) ? '<a class="btn btn-small btn-ghost btn-hard" href="#/spel/' + row.play + '/zwaar" title="Bonus: geen keuzes of blokjes, je typt het Nederlands zelf">Zwaar</a>' : '') +
+      (row.diff ? '<a class="btn btn-small btn-ghost" href="#/spel/' + row.diff + '" title="Zinnen naast elkaar: wat is het verschil?">Verschil</a>' : '') +
+      '<a class="btn btn-small btn-ghost" href="#/regels/' + ruleRef + '">Regel</a></span></summary>' +
+      '<div class="sk-more"><p>' + esc(row.sub) + '</p>' + chips + '</div></details></li>';
   }
   // "Werk hieraan": every topic with its score, filterable by score band and group, resettable
   // filter: games.focusFilter = { hide: [band or group names], all: show the whole list }
@@ -224,9 +225,10 @@
     const misses = Misses.all(), withMiss = GAMES.filter(g => (misses[g.id] || []).length);
     const count = id => all.filter(e => e.band === id || e.group === id).length;
     const chip = (id, lab) => '<button type="button" class="ff-chip' + (hide.has(id) ? ' off' : '') + '" data-ff="' + esc(id) + '" aria-pressed="' + !hide.has(id) + '">' + esc(lab) + ' <span>' + count(id) + '</span></button>';
-    return '<section class="hub-focus"><div class="hc-top"><h2 class="hub-h">Werk hieraan</h2></div><div class="hf-box">' +
+    return '<section class="hub-focus"><div class="hf-box">' +
+      '<details class="ff-box"' + (store.get('games.filterOpen', false) ? ' open' : '') + '><summary class="btn btn-small btn-ghost">Filter' + (f.hide.length ? ' (' + f.hide.length + ' verborgen)' : '') + '</summary>' +
       '<div class="ff-row"><span class="hf-ml">Score:</span>' + BANDS.map(b => chip(b.id, b.lab)).join('') + '</div>' +
-      '<div class="ff-row"><span class="hf-ml">Groep:</span>' + SKILLS.map(gr => chip(gr.group, gr.group)).join('') + '</div>' +
+      '<div class="ff-row"><span class="hf-ml">Groep:</span>' + SKILLS.map(gr => chip(gr.group, gr.group)).join('') + '</div></details>' +
       (list.length ? '<div class="hf-tools hf-tools-top"><label class="hf-all"><input type="checkbox" data-selall="1"> Alles selecteren (' + list.length + ')</label>' +
         '<button type="button" class="btn btn-small btn-ghost" data-ffsort="1" title="Sorteer op score">' + (f.desc ? 'Hoogste % eerst &darr;' : 'Laagste % eerst &uarr;') + '</button>' +
         '<span class="hf-sp"></span><button type="button" class="btn btn-small btn-ghost" data-reset="sel">Reset geselecteerde</button><button type="button" class="btn btn-small btn-ghost" data-reset="all">Reset alles</button></div>' : '') +
@@ -267,11 +269,17 @@
     store.set('games.stats', st);
     renderHub();
   });
+  // Hub: a slim Dagmix bar, a search box, tabs (Werk hieraan + the SKILLS groups) and one panel.
+  // games.hubTab remembers the tab; typing in the search box shows matching cards from every group.
+  const TABS = [{ id: 'werk', label: 'Werk hieraan' }, ...SKILLS.map(gr => ({ id: gr.group, label: gr.group }))];
   function renderHub() {
     stopCurrent();
-    $('#hubGroups').innerHTML = hubTodayHtml() + hubFocusHtml() + SKILLS.map(gr =>
-      '<section class="hub-group"><h2 class="hub-h">' + esc(gr.group) + '</h2><ul class="sk-list">' + gr.rows.map(skillRowHtml).join('') + '</ul></section>').join('') +
-      hubCommonHtml();
+    const tab = currentTab();
+    $('#hubGroups').innerHTML = hubTodayHtml() +
+      '<div class="hub-find"><input id="hubSearch" type="search" autocomplete="off" maxlength="40" placeholder="Zoek een onderwerp: zou, er, kleding, passief ..." aria-label="Zoek een onderwerp"></div>' +
+      '<nav class="hub-tabs" role="tablist">' + TABS.map(t => '<button type="button" role="tab" class="hub-tab' + (t.id === tab ? ' on' : '') + '" aria-selected="' + (t.id === tab) + '" data-tab="' + esc(t.id) + '">' + esc(t.label) + '</button>').join('') + '</nav>' +
+      '<div id="hubPanel"></div>';
+    renderPanel();
     show('hub');
     pruneMisses().then(changed => { if (changed && !$('#hub').hidden) renderHub(); });
   }
@@ -296,6 +304,7 @@
   }
 
   function stopCurrent() {
+    closeRuleSheet();
     if (current && current.S) current.S.stopped = true;
     if (current && current.engine) current.engine.stop();
     current = null;
@@ -442,13 +451,38 @@
     ).join('') + '</ul>';
   }
   // hub: Dagmix, streak and the last weeks
+  function currentTab() { const t = store.get('games.hubTab', 'werk'); return TABS.some(x => x.id === t) ? t : 'werk'; }
+  const norm = t => String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  function renderPanel() {
+    const q = norm(($('#hubSearch') || {}).value || '').trim(), panel = $('#hubPanel');
+    $('#hubGroups').classList.toggle('searching', !!q);
+    if (q) {
+      const hits = SKILLS.flatMap(gr => gr.rows.filter(r => norm([r.title, r.sub, ...r.parts.map(ref => (partOf(ref).t || {}).label || '')].join(' ')).includes(q)));
+      panel.innerHTML = hits.length ? '<ul class="sk-list">' + hits.map(skillRowHtml).join('') + '</ul>' : '<p class="hc-note">Niets gevonden voor "' + esc(q) + '".</p>';
+      return;
+    }
+    const tab = currentTab();
+    if (tab === 'werk') { panel.innerHTML = hubFocusHtml() + hubCommonHtml(); return; }
+    const gr = SKILLS.find(g => g.group === tab);
+    panel.innerHTML = '<ul class="sk-list">' + gr.rows.map(skillRowHtml).join('') + '</ul>';
+  }
+  document.addEventListener('click', e => {
+    const t = e.target.closest('[data-tab]');
+    if (!t) return;
+    store.set('games.hubTab', t.dataset.tab);
+    const s = $('#hubSearch'); if (s) s.value = '';
+    document.querySelectorAll('.hub-tab').forEach(b => { const on = b === t; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+    renderPanel();
+  });
+  document.addEventListener('input', e => { if (e.target.id === 'hubSearch') renderPanel(); });
+  document.addEventListener('toggle', e => { if (e.target.matches && e.target.matches('.ff-box')) store.set('games.filterOpen', e.target.open); }, true);
   function hubTodayHtml() {
     const streak = Stats.streak(), mixed = store.get('games.mixDays', {})[dayKey(new Date())];
     const nMiss = Object.values(Misses.all()).reduce((a, l) => a + l.length, 0);
-    return '<section class="hub-today"><div class="ht-main"><h2>Dagmix</h2>' +
-      '<p>' + (mixed ? 'Vandaag gedaan. Nog een keer mag altijd.' : '15 vragen uit alle spellen: eerst je bewaarde fouten' + (nMiss ? ' (' + nMiss + ')' : '') + ', dan onderwerpen waar je score laag is.') + '</p>' +
-      '<div class="tile-btns"><a class="btn btn-go" href="#/mix">Start de dagmix</a><a class="btn btn-ghost" href="#/voortgang">Voortgang</a></div></div>' +
-      '<div class="ht-side"><div class="ht-streak"><b>' + streak + '</b><span>' + (streak === 1 ? 'dag' : 'dagen') + ' op rij</span></div>' + calendarHtml(5) + '</div></section>';
+    return '<section class="hub-today slim"><div class="ht-text"><b>Dagmix</b> ' +
+      (mixed ? 'vandaag gedaan.' : '15 vragen: eerst je fouten' + (nMiss ? ' (' + nMiss + ')' : '') + ', dan je zwakke onderwerpen.') +
+      ' <span class="ht-streak-s">' + streak + ' ' + (streak === 1 ? 'dag' : 'dagen') + ' op rij</span></div>' +
+      '<div class="ht-btns"><a class="btn btn-small btn-go" href="#/mix">Start</a><a class="btn btn-small btn-ghost" href="#/voortgang">Voortgang</a></div></section>';
   }
 
   // #/voortgang: every topic with its recent score
@@ -483,6 +517,49 @@
     ).join('') + '</ul></section>';
   }
 
+  // one topic's rule: tables, points, trick
+  function ruleBodyHtml(r) {
+    return (r.tables || []).map(ruleTable).join('') +
+      ((r.points || []).length ? '<ul>' + r.points.map(p => '<li>' + p + '</li>').join('') + '</ul>' : '') +
+      (r.trick ? '<div class="rule-trick"><span class="trick-lab">Trucje</span> ' + r.trick +
+        (r.ex ? '<div class="trick-ex"><span class="trick-ex-h">Bijvoorbeeld:</span> ' + r.ex + '</div>' : '') + '</div>' : '');
+  }
+
+  // Rule sheet during a game: the rule of the current question's topic, the game's other rules folded below.
+  // The game waits (Pause.on) until you close it.
+  let sheetFocus = null;
+  async function openRuleSheet() {
+    if (!current || !current.S || !current.S.item()) return;
+    const S = current.S, it = S.item();
+    const game = GAMES.find(g => g.id === (it.gameId || S.game.id)) || S.game;
+    const rules = (await loadAll()).rules[game.id] || {};
+    const here = game.topics.find(t => t.id === it.topicId && rules[t.id]);
+    const others = game.topics.filter(t => t !== here && rules[t.id]);
+    sheetFocus = document.activeElement;
+    Pause.on = true;
+    const sh = $('#ruleSheet');
+    sh.innerHTML = '<div class="rs-card"><div class="rs-top"><h2>' + (here ? 'Regel: ' + esc(here.label) : 'Regels: ' + esc(game.title)) + '</h2>' +
+      '<button type="button" class="btn btn-small" data-rs-close="1">Terug naar het spel</button></div>' +
+      (here ? ruleBodyHtml(rules[here.id]) : '') +
+      (others.length ? (here ? '<h3 class="rs-more-h">Andere regels van ' + esc(game.title) + '</h3>' : '') + others.map(t =>
+        '<details class="rs-more"' + (here || others.length > 1 ? '' : ' open') + '><summary>' + esc(t.label) + '</summary>' + ruleBodyHtml(rules[t.id]) + '</details>').join('') : '') +
+      (!here && !others.length ? '<p class="hc-note">Voor dit spel is er geen regelkaart.</p>' : '') + '</div>';
+    sh.hidden = false;
+    sh.querySelector('[data-rs-close]').focus();
+  }
+  function closeRuleSheet() {
+    const sh = $('#ruleSheet');
+    if (sh.hidden) return;
+    sh.hidden = true; sh.innerHTML = ''; Pause.on = false;
+    // back to the answer box when there is one (the Regel click itself took the focus)
+    const box = $('#stage').querySelector('input[type=text]:not([disabled]), textarea:not([disabled])');
+    if (box) box.focus(); else if (sheetFocus && document.contains(sheetFocus) && sheetFocus.id !== 'hudRule') sheetFocus.focus();
+  }
+  document.addEventListener('click', e => {
+    if (e.target.closest('#hudRule')) { openRuleSheet(); return; }
+    if (e.target.closest('[data-rs-close]') || e.target.id === 'ruleSheet') closeRuleSheet();
+  });
+
   // Rules page: #/regels/<game>[/<topic>]
   async function renderRules(id, topicId) {
     stopCurrent();
@@ -501,9 +578,7 @@
         const r = rules[t.id];
         if (!r) return '';
         const l = Stats.level(Stats.get(id, t.id));
-        return '<section class="rule-card" id="r-' + t.id + '"><h2>' + esc(t.label) + (l.pct != null ? ' <span class="pg-chip pg-' + l.cls + '">' + l.pct + '% &middot; ' + l.lab + '</span>' : '') + '</h2>' + (r.tables || []).map(ruleTable).join('') +
-          ((r.points || []).length ? '<ul>' + r.points.map(p => '<li>' + p + '</li>').join('') + '</ul>' : '') +
-          (r.trick ? '<div class="rule-trick"><span class="trick-lab">Trucje</span> ' + r.trick + '</div>' : '') +
+        return '<section class="rule-card" id="r-' + t.id + '"><h2>' + esc(t.label) + (l.pct != null ? ' <span class="pg-chip pg-' + l.cls + '">' + l.pct + '% &middot; ' + l.lab + '</span>' : '') + '</h2>' + ruleBodyHtml(r) +
           '<div class="rule-btns"><a class="btn" href="#/spel/' + id + '/' + t.id + '">Speel: ' + esc(t.label) + '</a>' +
           (hasHard(game) ? '<a class="btn btn-ghost btn-hard" href="' + playHref(id, t.id, true) + '">Zwaar</a>' : '') +
           (r.more || []).map(m => '<a class="btn btn-ghost" href="' + esc(m.href) + '">' + esc(m.label) + '</a>').join('') + '</div></section>';
@@ -550,6 +625,8 @@
 
   // ---------- global input ----------
   keyHandler = e => {
+    if (!$('#ruleSheet').hidden) { if (e.key === 'Escape' || e.key === '?') { e.preventDefault(); closeRuleSheet(); } return; }
+    if (e.key === '?' && current && !$('#stage').hidden && e.target.tagName !== 'INPUT' && e.target.tagName !== 'TEXTAREA') { e.preventDefault(); openRuleSheet(); return; }
     if (Feedback.go && (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowRight')) { e.preventDefault(); Feedback.go(); return; }
     if (e.key === 'Escape' && !$('#stage').hidden) { location.hash = '#/'; return; }
     if (e.target.tagName === 'INPUT') return;

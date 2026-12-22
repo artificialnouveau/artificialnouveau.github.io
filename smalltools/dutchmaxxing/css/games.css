@@ -681,3 +681,57 @@ h1, h2, h3, .sh-logo, .hud-title { font-family: 'Syne', sans-serif; font-weight:
 .sk-pct.sk-z { margin-left: 6px; font-size: 12px; background: var(--ink); color: #fff; border-color: var(--ink); }
 .sk-pct.sk-z.pg-low { background: #8e2a1f; } .sk-pct.sk-z.pg-mid { background: #8a6d00; } .sk-pct.sk-z.pg-good { background: #1f6a3c; }
 .hf-weak .sk-z { margin-left: 0; }
+
+/* ---------- hub layout: slim Dagmix, search, tabs, compact cards ---------- */
+.hub-intro { margin: 6px 0 12px; gap: 14px; }
+.hub-intro h1 { font-size: 32px; }
+.hub-mascot .blob { width: 64px; height: 58px; }
+.hub-level { display: block; font-size: 14px; padding: 6px 10px; }
+.lg-good, .lg-mid, .lg-low { font-weight: 700; padding: 0 4px; border-radius: 4px; }
+.lg-good { background: #c9efd6; } .lg-mid { background: #ffe9a3; } .lg-low { background: #fbcfca; }
+.hub-today.slim { flex-wrap: nowrap; align-items: center; gap: 12px; padding: 8px 12px; border-left-width: 10px; margin-bottom: 10px; }
+.hub-today.slim .ht-text { flex: 1; font-size: 14px; }
+.hub-today.slim .ht-text b { font: 800 17px 'Syne', sans-serif; margin-right: 4px; }
+.ht-streak-s { white-space: nowrap; font-weight: 700; color: #555; margin-left: 4px; }
+.ht-btns { display: flex; gap: 6px; flex-shrink: 0; }
+.hub-find input { width: 100%; font: 500 16px 'Space Grotesk', sans-serif; padding: 9px 12px; border: var(--line); border-radius: 12px; background: #fff; }
+.hub-tabs { display: flex; gap: 6px; overflow-x: auto; margin: 10px 0 12px; padding-bottom: 4px; scrollbar-width: thin; }
+.hub-tab { flex-shrink: 0; font: 700 14px 'Space Grotesk', sans-serif; padding: 7px 13px; border: 2px solid var(--ink); border-radius: 999px; background: #fff; cursor: pointer; white-space: nowrap; }
+.hub-tab.on { background: var(--ink); color: #fff; }
+#hubGroups.searching .hub-tabs { opacity: .45; }
+.sk-row { display: block; padding: 0; }
+.sk-row summary { display: flex; align-items: center; gap: 10px; padding: 10px 14px; cursor: pointer; list-style: none; }
+.sk-row summary::-webkit-details-marker { display: none; }
+.sk-row .sk-head { flex: 1; min-width: 0; flex-wrap: wrap; gap: 8px; }
+.sk-row .sk-head h3 { font-size: 17px; }
+.sk-row .sk-head .sk-pct { margin-left: 0; }
+.sk-caret { width: 0; height: 0; border-style: solid; border-width: 5px 0 5px 7px; border-color: transparent transparent transparent var(--ink); transition: transform .15s; flex-shrink: 0; }
+.sk-row details[open] .sk-caret { transform: rotate(90deg); }
+.sk-row .sk-btns { max-width: none; gap: 6px; }
+.sk-more { padding: 0 14px 12px 31px; display: flex; flex-direction: column; gap: 8px; }
+.sk-more p { margin: 0; font-size: 14px; color: #444; }
+.ff-box { margin-bottom: 6px; }
+.ff-box > summary { list-style: none; display: inline-flex; margin-bottom: 8px; cursor: pointer; }
+.ff-box > summary::-webkit-details-marker { display: none; }
+@media (max-width: 640px) {
+  .hub-intro h1 { font-size: 26px; }
+  .hub-mascot { display: none; }
+  .sk-row summary { flex-wrap: wrap; padding: 10px 12px; }
+  .sk-row .sk-btns { width: 100%; justify-content: flex-start; padding-left: 17px; }
+  .hub-today.slim { flex-wrap: wrap; }
+}
+
+/* ---------- rule sheet during a game ---------- */
+.rule-sheet { position: fixed; inset: 0; z-index: 60; background: rgba(17, 17, 17, .55); display: flex; align-items: flex-start; justify-content: center; padding: 4vh 12px; overflow-y: auto; }
+.rs-card { width: min(760px, 100%); background: var(--paper); border: var(--line); border-radius: var(--r); box-shadow: var(--pop); padding: 16px 18px 20px; }
+.rs-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; position: sticky; top: -4vh; background: var(--paper); padding: 6px 0; }
+.rs-top h2 { font-size: 22px; line-height: 1.1; }
+.rs-card ul { margin: 10px 0; padding-left: 20px; }
+.rs-card li { margin: 4px 0; }
+.rs-more-h { margin: 18px 0 6px; font-size: 16px; }
+.rs-more { border-top: 2px solid var(--ink); padding: 8px 0; }
+.rs-more > summary { cursor: pointer; font-weight: 700; }
+.hud-rule { flex-shrink: 0; }
+@media (max-width: 640px) { .rs-top { flex-wrap: wrap; } .rs-top h2 { font-size: 19px; } }
+.trick-ex { margin-top: 8px; padding-top: 8px; border-top: 2px dashed rgba(0,0,0,.25); }
+.trick-ex-h { font-weight: 700; margin-right: 4px; }

@@ -70,15 +70,30 @@
     };
   }
 
-  // de/het rule hint
-  function deHetHint(n, art) {
-    if (/(t?je|pje|kje)$/.test(n)) return 'Verkleinwoord (-je): altijd het.';
-    if (/isme$/.test(n)) return '-isme: altijd het.';
-    if (/(ment|um)$/.test(n) && art === 'het') return '-ment / -um: meestal het.';
-    if (/^ge.+(te|sel)?$/.test(n) && art === 'het' && /^ge/.test(n)) return 'Ge- woorden (gesprek, gevoel, gezin) zijn vaak het.';
-    if (/heid$/.test(n)) return '-heid: altijd de.';
-    if (/(ing|tie|sie|teit|ij|nis)$/.test(n) && art === 'de') return 'Woorden op -ing, -tie, -teit, -ij: de.';
-    return art === 'het' ? 'Het-woord: leer het lidwoord mee (zo\'n 1 op 3 woorden is het).' : 'De-woord (de meeste woorden zijn de).';
+  // de/het: why this article. A rule only when it holds for this word; a compound follows its last part
+  // (het huis, so het ziekenhuis); otherwise say plainly that there is no rule and the article is learned with the word.
+  function deHetHint(n, art, known) {
+    if (/(t?je|pje|kje)$/.test(n)) return 'Verkleinwoord (-je): altijd <b>het</b>, ook als het grote woord de is (de tafel, het tafeltje).';
+    if (/isme$/.test(n)) return 'Woorden op -isme zijn altijd <b>het</b> (het toerisme).';
+    if (/heid$/.test(n)) return 'Woorden op -heid zijn altijd <b>de</b> (de gezondheid).';
+    if (/ing$/.test(n) && art === 'de') return 'Woorden op -ing zijn <b>de</b> (de vergadering, de woning).';
+    if (/([ct]ie|sie|teit)$/.test(n) && art === 'de') return 'Woorden op -tie, -sie en -teit zijn <b>de</b> (de informatie, de kwaliteit).';
+    if (known) {
+      for (let i = 3; i <= n.length - 3; i++) {
+        const tail = n.slice(i), k = known.get(tail);
+        if (k && k.art === art) return 'Samengesteld woord: het laatste deel bepaalt het lidwoord. ' + art + ' ' + esc(tail) + ', dus ' + art + ' ' + esc(n) + '.';
+      }
+    }
+    if (art === 'het') {
+      if (/(ment|um|ium)$/.test(n)) return 'Woorden op -ment en -um zijn meestal <b>het</b> (het document, het museum).';
+      if (/sel$/.test(n)) return 'Woorden op -sel zijn meestal <b>het</b> (het voedsel, het raadsel).';
+      if (/^(ge|be|ver|ont)/.test(n)) return 'Zelfstandige naamwoorden die beginnen met ge-, be-, ver- of ont- zijn vaak <b>het</b> (het gesprek, het bezoek, het verhaal, het ontbijt).';
+      if (/en$/.test(n)) return 'Een werkwoord als zelfstandig naamwoord is altijd <b>het</b> (het eten, het leven). Kijk of dit er een is.';
+      return 'Hier helpt geen regel: <b>het ' + esc(n) + '</b> moet je gewoon onthouden. Leer het lidwoord altijd mee, als &eacute;&eacute;n geheel. Bij twijfel is <i>de</i> de beste gok, maar dit woord is een uitzondering.';
+    }
+    if (/(aar|eur|ist|or|ier)$/.test(n)) return 'Woorden voor personen en beroepen zijn <b>de</b> (de leraar, de chauffeur, de dokter).';
+    if (/(iek|ade|ude|ure|ine|theek|te|de)$/.test(n)) return 'Woorden op -iek, -ade, -ure, -ine, -theek, -te en -de zijn meestal <b>de</b> (de muziek, de lengte, de liefde).';
+    return 'Geen speciale regel: de meeste woorden zijn <b>de</b> (ongeveer 2 op 3), dus de is de beste gok als je het niet weet.';
   }
 
   // present tense
@@ -94,9 +109,26 @@
     return { ik: stem, jij: t, jij_inv: stem, u: t, hij: t, wij: inf };
   }
   const arr = v => Array.isArray(v) ? v : [v];
+  // how the stem is made, when it is more than "infinitive minus -en": v/z become f/s, a double consonant
+  // becomes single, a vowel is doubled to keep its sound
+  function stemHow(inf, stem) {
+    const base = inf.replace(/e?n$/, '');
+    if (base === stem) return '';
+    const steps = [];
+    if (/v$/.test(base) && /f$/.test(stem)) steps.push('v wordt f (een Nederlands woord eindigt nooit op v)');
+    if (/z$/.test(base) && /s$/.test(stem)) steps.push('z wordt s (een Nederlands woord eindigt nooit op z)');
+    if (/([bcdfgklmnprst])\1$/.test(base) && stem.length < base.length) steps.push('dubbele medeklinker wordt enkel (zeggen &rarr; zeg)');
+    if (stem.replace(/[fs]$/, '').length > base.replace(/[vz]$/, '').length) steps.push('de klinker wordt dubbel, zodat hij lang blijft klinken (lopen &rarr; loop)');
+    return steps.length ? 'Let op de stam: ' + esc(inf) + ' &rarr; <b>' + esc(stem) + '</b>: ' + steps.join(', en ') + '. ' : '';
+  }
   function dtExplain(inf, key, form, gram) {
     const stem = gram.presens.regular[inf];
     if (!stem) return inf + ' is onregelmatig: leer deze vormen uit je hoofd.';
+    const how = stemHow(inf, stem);
+    if (how && key !== 'wij') return how + dtExplainBase(inf, key, form, stem);
+    return dtExplainBase(inf, key, form, stem);
+  }
+  function dtExplainBase(inf, key, form, stem) {
     if (key === 'jij_inv' && stem.endsWith('t')) return 'Jij/je na het werkwoord: alleen de stam. De t hoort hier bij de stam (' + esc(stem) + ' jij).';
     if (key === 'jij_inv') return 'Jij/je <b>na</b> het werkwoord: alleen de stam, geen t (' + esc(stem) + ' jij).';
     if (key === 'ik') return 'Ik = de stam (' + esc(stem) + ').';
@@ -359,7 +391,7 @@
     gram.de_extra.forEach(n => { if (!seen.has(n)) seen.set(n, { art: 'de' }); });
     return [...seen].map(([n, { art, en }]) => ({
       kind: 'choice', key: 'dh:' + n, q: '___ ' + esc(n) + (en ? ' <span class="q-hint">' + esc(en.split(' / ')[0]) + '</span>' : ''),
-      o: ['de', 'het'], a: art, x: '<b>' + art + ' ' + esc(n) + '</b>. ' + deHetHint(n, art),
+      o: ['de', 'het'], a: art, x: '<b>' + art + ' ' + esc(n) + '</b>. ' + deHetHint(n, art, seen),
     }));
   }
 

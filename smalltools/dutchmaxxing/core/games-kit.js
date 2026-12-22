@@ -178,9 +178,11 @@
   }
   function shake(node) { if (RM) return; node.classList.remove('shake'); void node.offsetWidth; node.classList.add('shake'); }
   // dt-clamped animation loop (a hidden tab does not jump ahead)
+  // Pause.on: the rule sheet is open during a game, so moving games stand still
+  const Pause = { on: false };
   function loop(fn) {
     let last = performance.now(), id = 0, stopped = false;
-    function f(now) { if (stopped) return; const dt = Math.min(50, now - last); last = now; fn(dt); if (!stopped) id = requestAnimationFrame(f); }
+    function f(now) { if (stopped) return; const dt = Math.min(50, now - last); last = now; if (!Pause.on) fn(dt); if (!stopped) id = requestAnimationFrame(f); }
     id = requestAnimationFrame(f);
     return () => { stopped = true; cancelAnimationFrame(id); };
   }
@@ -219,5 +221,5 @@
       '<tbody>' + tb.r.map(row => '<tr>' + row.map(c => '<td>' + c + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>';
   }
 
-  global.SpeelhalKit = { orderText, orderListHtml, el, RM, Sound, Misses, Patterns, patternOf, answerHtml, dayKey, Stats, Speech, plainText, sayBtn, sayText, gapHtml, label, blob, floatText, shake, loop, Feedback, showFeedback, showRight, explainHtml, ruleTable };
+  global.SpeelhalKit = { orderText, orderListHtml, el, RM, Sound, Misses, Patterns, patternOf, answerHtml, dayKey, Stats, Speech, plainText, sayBtn, sayText, gapHtml, label, blob, floatText, shake, loop, Pause, Feedback, showFeedback, showRight, explainHtml, ruleTable };
 })(window);
