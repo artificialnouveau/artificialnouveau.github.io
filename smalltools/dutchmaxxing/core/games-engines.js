@@ -450,10 +450,39 @@
     const wrap = el('div', 'ty-wrap',
       '<form class="bs-form ty-form"><input id="tyInput" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="200">' +
       '<button class="btn" type="submit">Check <span class="kbd">Enter</span></button></form>' +
-      '<div class="ty-actions"><button class="btn btn-ghost btn-small" type="button" data-act="skip">Weet ik niet</button></div>');
+      '<div class="ty-actions"><button class="btn btn-ghost btn-small" type="button" data-act="hint">Hint</button><button class="btn btn-ghost btn-small" type="button" data-act="skip">Weet ik niet</button></div>');
     field.appendChild(wrap);
-    const form = $('form', wrap), input = $('input', wrap);
-    let live = false, t0 = 0;
+    const form = $('form', wrap), input = $('input', wrap), hintBtn = $('[data-act="hint"]', wrap);
+    let live = false, t0 = 0, hints = 0;
+
+    // Hint, in two steps: 1) what to choose from (the options, or the words of the sentence jumbled;
+    // for a word or a typed sentence the first letter of each word), 2) half of every word.
+    // A right answer after a hint still counts, without the Zwaar bonus.
+    const HINTS = 2;
+    function answerText(it) {
+      return it.kind === 'order' ? it.t.join(' ') : it.kind === 'pair' ? it.nl : it.kind === 'write' ? it.show : label(it.a);
+    }
+    function masked(text, half) {
+      return text.split(' ').map(w => {
+        const letters = [...w].filter(c => /\p{L}/u.test(c)).length;
+        let keep = half ? Math.ceil(letters / 2) : 1;
+        return [...w].map(c => !/\p{L}/u.test(c) ? c : keep-- > 0 ? c : '_').join('');
+      }).join('  ');
+    }
+    function hintHtml(it, step) {
+      if (step === 1 && it.kind === 'choice') return 'Kies uit: <b>' + shuffle(it.o).map(o => esc(label(o))).join('</b> / <b>') + '</b>';
+      if (step === 1 && it.kind === 'order') return 'De woorden: <b>' + shuffle(it.t.slice()).map(esc).join('</b> &middot; <b>') + '</b>';
+      return (step === 1 ? 'Eerste letters: ' : 'Half: ') + '<span class="ty-mask">' + esc(masked(answerText(it), step === 2)) + '</span>';
+    }
+    function giveHint() {
+      if (!live || hints >= HINTS) return;
+      hints++;
+      const box = $('.ty-hintbox', prompt) || prompt.appendChild(el('div', 'ty-hintbox'));
+      box.innerHTML = hintHtml(S.item(), hints);
+      hintBtn.textContent = hints < HINTS ? 'Meer hint' : 'Hint (op)';
+      hintBtn.disabled = hints >= HINTS;
+      input.focus({ preventScroll: true });
+    }
 
     function sentenceOf(it) { return orderText(it, it.t); }
     function setup() {
@@ -477,6 +506,7 @@
       }
       prompt.innerHTML = '<div class="q">' + q + '</div><div class="q-hint">' + hint + '</div>';
       input.value = ''; input.disabled = false; input.focus({ preventScroll: true });
+      hints = 0; hintBtn.textContent = 'Hint'; hintBtn.disabled = false;
       live = true; t0 = performance.now();
     }
     // 'ok' | 'accent' (right but accents off) | { note } (right, with a remark) | false
@@ -527,9 +557,10 @@
       if (r) {
         const secs = (performance.now() - t0) / 1000;
         // typing is harder than picking: double base points, plus a little for speed
-        const pts = S.right(it, 100 + Math.round(Math.max(0, 20 - secs) * 3));
+        const pts = S.right(it, hints ? 0 : 100 + Math.round(Math.max(0, 20 - secs) * 3));
         floatText(wrap, '+' + pts, 'good', wrap.clientWidth / 2 - 30, -10);
-        const note = r === 'accent' ? 'Let op de accenten: ' + (it.kind === 'pair' ? it.nl : it.kind === 'order' ? sentenceOf(it) : it.kind === 'write' ? it.show : it.a) : r.note;
+        const note = [r === 'accent' ? 'Let op de accenten: ' + (it.kind === 'pair' ? it.nl : it.kind === 'order' ? sentenceOf(it) : it.kind === 'write' ? it.show : it.a) : r.note,
+          hints ? 'Met hint: zonder hint krijg je dubbele punten.' : ''].filter(Boolean).join(' ');
         if (it.kind === 'choice') prompt.querySelector('.q').innerHTML = gapHtml(it.q, label(it.a), 'filled');
         else prompt.querySelector('.q-hint').innerHTML = answerShown(it) + (note ? '<div class="ty-note">' + esc(note) + '</div>' : '');
         if (it.kind === 'choice' && note) prompt.querySelector('.q-hint').innerHTML = '<span class="ty-note">' + esc(note) + '</span>';
@@ -553,7 +584,11 @@
       if (!input.value.trim() && !canEmpty) return;
       submit(input.value.trim() || canEmpty ? input.value : null);
     });
-    wrap.addEventListener('click', e => { const b = e.target.closest('[data-act="skip"]'); if (b) submit(null); });
+    wrap.addEventListener('click', e => {
+      const b = e.target.closest('[data-act]');
+      if (b && b.dataset.act === 'skip') submit(null);
+      else if (b && b.dataset.act === 'hint') giveHint();
+    });
     setup();
     return { key() {}, stop() {} };
   }
@@ -855,7 +890,7 @@
     build: { mount: build, round: 8, hard: true, how: 'Klik de blokjes in de goede volgorde (of druk 1 tot 9). Backspace = terug.' },
     match: { mount: match, round: 18, hard: true, how: 'Tik een Nederlands woord en dan de betekenis. Elk goed paar laat de voorbeeldzin zien.' },
     contrast: { mount: contrast, round: 6, hard: true, how: 'Kies voor elke zin het goede woord (tik, of druk 1 tot 3 voor de eerste lege zin) en druk op Check. Daarna zie je de zinnen naast elkaar met het verschil in een tabel.' },
-    typ: { mount: typ, round: 10, hard: false, how: 'Zwaar: geen keuzes en geen blokjes. Typ het Nederlands en druk Enter. Hoofdletters en leestekens tellen niet, spelling wel. Dubbele punten per goed antwoord.' },
+    typ: { mount: typ, round: 10, hard: false, how: 'Zwaar: geen keuzes en geen blokjes. Typ het Nederlands en druk Enter. Hoofdletters en leestekens tellen niet, spelling wel. Dubbele punten per goed antwoord. Vast? Hint geeft je eerst de keuzes of de woorden, daarna de helft van elk woord (dan zonder dubbele punten).' },
     dictee: { mount: dictee, round: 8, hard: false, how: 'Luister naar de zin (Luister, of Langzaam) en typ wat je hoort. Hoofdletters en leestekens tellen niet, spelling wel.' },
     spreek: { mount: spreek, round: 6, hard: false, how: 'Druk op de microfoon en spreek de zin in. Je browser zet je stem om in tekst; daarna zie je welke woorden goed waren. Werkt in Chrome, Edge en Safari.' },
     lezen: { mount: lezen, round: 8, hard: false, how: 'Lees de tekst en kies het goede antwoord. Er is geen tijdslimiet: lees rustig.' },
