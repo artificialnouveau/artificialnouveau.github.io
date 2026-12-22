@@ -8,7 +8,6 @@
   function el(tag, cls, html) { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
   const RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   const ROUND = { runner: 15, bomb: 12, boss: 15, build: 8, match: 18 };
-  const ENGINE_LABEL = { runner: 'Renner', bomb: 'Bom', boss: 'Baasgevecht', build: 'Bouwer', match: 'Koppelen' };
   const ENGINE_HOW = {
     runner: 'Tik op het goede poortje of druk 1, 2 of 3: je kiest meteen (sneller = meer punten). Toetsenbord: pijltje omhoog/omlaag wisselt van baan, rechts rent meteen door het poortje, links stapt terug voor meer bedenktijd.',
     match: 'Tik een Nederlands woord en dan de betekenis. Elk goed paar laat de voorbeeldzin zien.',
@@ -104,22 +103,6 @@
     if (it.kind === 'set') return it.parts.map(pt => gapHtml(esc(pt.q), label(pt.a), 'filled')).join('<br>');
     return it.kind === 'order' ? esc(it.t.join(' ')) + '.' : it.kind === 'typed' ? gapHtml(it.q, it.show, 'filled') : gapHtml(it.q, label(it.a), 'filled');
   }
-  // last rounds per game, for the "% goed" on the hub tiles
-  // games.rounds = { gameId: [{ c: correct, n: answered, z: 1 if zwaar, t }] } (newest last, max 10)
-  const Rounds = {
-    add(id, c, n, hard) {
-      if (!n) return;
-      const all = store.get('games.rounds', {}), l = all[id] || (all[id] = []);
-      l.push({ c, n, z: hard ? 1 : 0, t: Date.now() });
-      all[id] = l.slice(-10); store.set('games.rounds', all);
-    },
-    // % correct over the last k rounds of one kind (normal or zwaar)
-    pct(id, hard, k) {
-      const l = (store.get('games.rounds', {})[id] || []).filter(r => !!r.z === !!hard).slice(-(k || 5));
-      const n = l.reduce((a, r) => a + r.n, 0);
-      return n ? { pct: Math.round(l.reduce((a, r) => a + r.c, 0) / n * 100), rounds: l.length } : null;
-    },
-  };
   const Best = {
     get(id) { return (store.get('games.best', {})[id]) || 0; },
     set(id, v) { const b = store.get('games.best', {}); if (v > (b[id] || 0)) { b[id] = v; store.set('games.best', b); return true; } return false; },
@@ -954,42 +937,86 @@
   // ---------- screens ----------
   function show(id) { ['hub', 'stage', 'end', 'rules'].forEach(s => { $('#' + s).hidden = s !== id; }); window.scrollTo(0, 0); }
 
+  // ---------- hub: topics grouped by what you practise ----------
+  // Each row is one skill. Its parts are game topics ('game/topic'); play is the
+  // main route; chips play one part. A '+' in a route plays several topics of one game.
+  const SKILLS = [
+    { group: 'Woorden en werkwoorden', rows: [
+      { title: 'Woordenschat', sub: 'Koppel Nederlandse woorden aan hun betekenis', play: 'woordkoppel/h4+b2+uitdrukkingen', parts: ['woordkoppel/h4', 'woordkoppel/b2', 'woordkoppel/uitdrukkingen'] },
+      { title: 'De of het', sub: 'Het lidwoord bij elk zelfstandig naamwoord', play: 'snelrenner/de-het', parts: ['snelrenner/de-het'] },
+      { title: 'Werkwoorden vervoegen', sub: 'Typ de vorm: presens, imperfectum, perfectum, plusquamperfectum', play: 'werkwoordbaas', parts: ['werkwoordbaas/presens', 'werkwoordbaas/imperfectum', 'werkwoordbaas/perfectum', 'werkwoordbaas/plusquamperfectum'] },
+      { title: 'd / t, hebben / zijn, had / was', sub: 'Snelle keuzes bij werkwoordsvormen', play: 'werkwoordrenner', parts: ['werkwoordrenner/dt', 'werkwoordrenner/hebben-zijn', 'werkwoordrenner/had-was'] },
+      { title: 'Moet, hoeft of mag', sub: 'Modale werkwoorden, te / om te, zou / zal', play: 'modalen/modalen+te+zou', parts: ['modalen/modalen', 'modalen/te', 'modalen/zou'], diff: 'modalen/verschil' },
+      { title: 'Zich', sub: 'Wederkerende werkwoorden: me, je, zich, ons', play: 'grammatica/zich', parts: ['grammatica/zich'] },
+    ] },
+    { group: 'Kleine woorden', rows: [
+      { title: 'Voorzetsels', sub: 'Welk voorzetsel hoort bij welk werkwoord, los en in een zin', play: 'voorzetselrenner/werkwoorden+uitdrukkingen', parts: ['voorzetselrenner/werkwoorden', 'voorzetselrenner/uitdrukkingen', 'voorzetsels/valkuilen', 'voorzetsels/h4', 'voorzetsels/alle'], diff: 'voorzetselrenner/verschil' },
+      { title: 'Er', sub: 'Er, erop / eraan, er twee, en wanneer hem / het / ze of op hem', play: 'er', parts: ['er/er-of-niet', 'er/er-vz', 'er/verwijzen', 'er/er-getal'] },
+      { title: 'Die, dat, wat, waar', sub: 'Betrekkelijke voornaamwoorden en waar + voorzetsel', play: 'grammatica/die-dat+waar-vz', parts: ['grammatica/die-dat', 'grammatica/waar-vz'], diff: 'grammatica/verschil' },
+      { title: 'Zijn, haar, hun, hen', sub: 'Bezit (zijn / haar / hun) en hun / hen / ze', play: 'grammatica/zijn-haar+hun-hen', parts: ['grammatica/zijn-haar', 'grammatica/hun-hen'], diff: 'grammatica/verschil' },
+      { title: 'Niet / geen, dan / als, mooi / mooie', sub: 'Snelle keuzes tussen twee kleine woorden', play: 'snelrenner/niet-geen+dan-als+adjectief', parts: ['snelrenner/niet-geen', 'snelrenner/dan-als', 'snelrenner/adjectief'], diff: 'snelrenner/verschil' },
+      { title: 'Signaalwoorden', sub: 'Toen / als / of, en verbindingswoorden als bovendien, echter, daardoor', play: 'grammatica/toen-als', parts: ['grammatica/toen-als', 'schrijven/verbinders', 'schrijven/in-de-zin'], diff: 'grammatica/verschil' },
+    ] },
+    { group: 'Zinnen bouwen', rows: [
+      { title: 'Woordvolgorde', sub: 'Zet de woorden op hun plek: inversie, bijzinnen, scheidbare werkwoorden', play: 'zinnenbouwer/woordvolgorde+voegwoorden+scheidbaar', parts: ['zinnenbouwer/woordvolgorde', 'zinnenbouwer/voegwoorden', 'zinnenbouwer/scheidbaar'] },
+      { title: 'Het, er en niet in de zin', sub: 'Waar staan het, er, niet en het voorzetsel?', play: 'zinnenbouwer/het-er+er-splitsen', parts: ['zinnenbouwer/het-er', 'zinnenbouwer/er-splitsen'] },
+      { title: 'Passief', sub: 'Worden of zijn, en de vorm', play: 'grammatica/passief', parts: ['grammatica/passief'] },
+      { title: 'Formele brief', sub: 'Vaste zinnen voor het schrijfexamen', play: 'schrijven/brief', parts: ['schrijven/brief', 'woordkoppel/brief'] },
+    ] },
+  ];
+  const partOf = ref => { const [gid, tid] = ref.split('/'); const g = GAMES.find(x => x.id === gid); return { g, t: g && g.topics.find(x => x.id === tid) }; };
+  // one score for several topics: all their recent answers together
+  function skillLevel(parts) {
+    const xs = parts.map(r => Stats.get(...r.split('/'))).filter(Boolean);
+    if (!xs.length) return Stats.level(null);
+    return Stats.level({ h: xs.map(x => x.h).join(''), r: 0, w: 0 });
+  }
+  function scoreBadge(l, big) {
+    return l.pct == null ? '<span class="sk-pct none' + (big ? ' big' : '') + '" title="' + l.lab + '">&ndash;</span>'
+      : '<span class="sk-pct pg-' + l.cls + (big ? ' big' : '') + '" title="' + l.lab + ' (je laatste antwoorden)">' + l.pct + '%</span>';
+  }
+  function skillRowHtml(row) {
+    const [gid] = row.play.split('/'), g = GAMES.find(x => x.id === gid);
+    const l = skillLevel(row.parts);
+    const chips = row.parts.length > 1 ? '<div class="chips">' + row.parts.map(ref => {
+      const { g: pg, t } = partOf(ref); if (!t) return '';
+      const pl = Stats.level(Stats.get(pg.id, t.id));
+      return '<a class="chip sk-chip' + (pl.pct != null ? ' pg-' + pl.cls : '') + '" href="#/spel/' + ref + '">' + esc(t.label) + (pl.pct != null ? ' <b>' + pl.pct + '%</b>' : '') + '</a>';
+    }).join('') + '</div>' : '';
+    const ruleRef = row.parts[0];
+    return '<li class="sk-row">' +
+      '<div class="sk-main"><div class="sk-head"><h3>' + esc(row.title) + '</h3>' + scoreBadge(l, true) + '</div>' +
+      '<p>' + esc(row.sub) + '</p>' + chips + '</div>' +
+      '<div class="sk-btns"><a class="btn" href="#/spel/' + row.play + '">Speel</a>' +
+      (g && hasHard(g) ? '<a class="btn btn-ghost btn-hard" href="#/spel/' + row.play + '/zwaar" title="Bonus: geen keuzes of blokjes, je typt het Nederlands zelf">Zwaar</a>' : '') +
+      (row.diff ? '<a class="btn btn-ghost" href="#/spel/' + row.diff + '" title="Zinnen naast elkaar: wat is het verschil?">Verschil</a>' : '') +
+      '<a class="btn btn-ghost" href="#/regels/' + ruleRef + '">Regel</a></div></li>';
+  }
+  // "Werk hieraan": the weakest topics with enough answers, plus saved mistakes per game
+  function hubFocusHtml() {
+    const seen = new Set();
+    const weak = SKILLS.flatMap(gr => gr.rows.flatMap(r => r.parts)).filter(ref => !seen.has(ref) && seen.add(ref))
+      .map(ref => ({ ref, ...partOf(ref), l: Stats.level(Stats.get(...ref.split('/'))) }))
+      .filter(x => x.t && x.l.pct != null && x.l.pct < 90).sort((a, b) => a.l.pct - b.l.pct).slice(0, 3);
+    const misses = Misses.all();
+    const withMiss = GAMES.filter(g => (misses[g.id] || []).length);
+    if (!weak.length && !withMiss.length) return '';
+    return '<section class="hub-focus"><h2 class="hub-h">Werk hieraan</h2><div class="hf-box">' +
+      (weak.length ? '<ul class="hf-weak">' + weak.map(x =>
+        '<li>' + scoreBadge(x.l) + '<span class="hf-lab"><b>' + esc(x.t.label) + '</b><span class="hc-game">' + esc(x.g.title) + '</span></span>' +
+        '<a class="btn btn-small" href="#/spel/' + x.ref + '">Speel</a><a class="btn btn-small btn-ghost" href="#/regels/' + x.ref + '">Regel</a></li>').join('') + '</ul>'
+        : '<p class="hc-note">Nog geen zwakke onderwerpen. Speel een paar rondes, dan verschijnen ze hier.</p>') +
+      (withMiss.length ? '<div class="hf-miss"><span class="hf-ml">Bewaarde fouten oefenen:</span> ' + withMiss.map(g =>
+        '<a class="chip" href="#/spel/' + g.id + '/fouten">' + esc(g.title) + ' (' + misses[g.id].length + ')</a>').join('') + '</div>' : '') +
+      '</div></section>';
+  }
   function renderHub() {
     stopCurrent();
-    const groups = [...new Set(GAMES.map(g => g.group))];
-    const misses = Misses.all();
-    $('#hubGroups').innerHTML = hubTodayHtml() + hubCommonHtml() + groups.map(gr =>
-      '<section class="hub-group"><h2 class="hub-h">' + esc(gr) + '</h2><div class="tiles">' +
-      GAMES.filter(g => g.group === gr).map(g => {
-        const n = (misses[g.id] || []).length;
-        return '<article class="tile eng-' + g.engine + '">' +
-          '<div class="tile-top"><span class="badge">' + ENGINE_LABEL[g.engine] + '</span></div>' +
-          '<h3>' + esc(g.title) + '</h3><p>' + esc(g.sub) + '</p>' + tileScoreHtml(g) + tileWeakHtml(g) +
-          (g.topics.length > 1 ? '<div class="chips"><span class="chips-l">Of kies:</span>' + g.topics.map(t => '<a class="chip" href="#/spel/' + g.id + '/' + t.id + '">' + esc(t.label) + '</a>').join('') + '</div>' : '') +
-          '<div class="tile-btns"><a class="btn" href="#/spel/' + g.id + '">' + (g.topics.length > 1 ? 'Spelen (mix)' : 'Spelen') + '</a>' +
-          (hasHard(g) ? '<a class="btn btn-ghost btn-hard" href="' + playHref(g.id, null, true) + '" title="Bonus: geen keuzes of blokjes, je typt het Nederlands zelf">Zwaar</a>' : '') +
-          '<a class="btn btn-ghost" href="#/regels/' + g.id + '">Regels</a>' +
-          (n ? '<a class="btn btn-ghost" href="#/spel/' + g.id + '/fouten">Fouten (' + n + ')</a>' : '') + '</div></article>';
-      }).join('') + '</div></section>').join('');
+    $('#hubGroups').innerHTML = hubTodayHtml() + hubFocusHtml() + SKILLS.map(gr =>
+      '<section class="hub-group"><h2 class="hub-h">' + esc(gr.group) + '</h2><ul class="sk-list">' + gr.rows.map(skillRowHtml).join('') + '</ul></section>').join('') +
+      hubCommonHtml();
     show('hub');
     pruneMisses().then(changed => { if (changed && !$('#hub').hidden) renderHub(); });
-  }
-
-  // tile corner: % correct over the last 5 rounds (normal, and zwaar if played)
-  function tileScoreHtml(g) {
-    const a = Rounds.pct(g.id, false), z = Rounds.pct(g.id, true);
-    if (!a && !z) return '';
-    const cls = p => p >= 90 ? 'good' : p >= 70 ? 'mid' : 'low';
-    const one = (r, hard) => (hard ? 'zwaar ' : '') + '<span class="ts ts-' + cls(r.pct) + '">' + r.pct + '%</span>' +
-      ' <span class="ts-lab">(' + r.rounds + (r.rounds === 1 ? ' ronde' : ' rondes') + ')</span>';
-    return '<div class="tile-score">Goed in je laatste rondes: ' + [a && one(a, false), z && one(z, true)].filter(Boolean).join(' &middot; ') + '</div>';
-  }
-  // the topic with the lowest recent score (last 20 answers), if it is below 90%
-  function tileWeakHtml(g) {
-    const scored = g.topics.map(t => ({ t, l: Stats.level(Stats.get(g.id, t.id)) })).filter(x => x.l.pct != null && x.l.pct < 90);
-    if (!scored.length) return '';
-    const w = scored.sort((a, b) => a.l.pct - b.l.pct)[0];
-    return '<div class="tile-weak">Verbeteren: <a href="#/spel/' + g.id + '/' + w.t.id + '">' + esc(w.t.label) + '</a> <span class="pg-' + w.l.cls + '">' + w.l.pct + '%</span> &middot; <a href="#/regels/' + g.id + '/' + w.t.id + '">regel</a></div>';
   }
 
   // saved mistakes whose question no longer exists (removed or reworded) are dropped,
@@ -1021,8 +1048,9 @@
     const game = GAMES.find(g => g.id === id);
     if (!game) { location.hash = '#/'; return; }
     hard = !!hard && hasHard(game);
+    const multi = /\+/.test(mode) ? mode.split('+').map(m => game.topics.find(t => t.id === m)).filter(Boolean) : null;
     const topic = game.topics.find(t => t.id === mode) || null;
-    if (mode !== 'normal' && mode !== 'fouten' && !topic) { location.hash = '#/spel/' + id; return; }
+    if (mode !== 'normal' && mode !== 'fouten' && !topic && !(multi && multi.length)) { location.hash = '#/spel/' + id; return; }
     stopCurrent();
     let data;
     try { data = await loadAll(); } catch (e) { showDataError(e); return; }
@@ -1037,6 +1065,7 @@
         location.hash = '#/'; return;
       }
     } else if (topic) items = shuffle(itemsFor(game, data, topic.id));
+    else if (multi) items = itemsFor(Object.assign({}, game, { topics: multi }), data, null);
     else items = itemsFor(game, data, null);
     if (game.engine === 'match' && mode !== 'fouten') {
       // words you missed come back first (one board's worth), then new ones
@@ -1054,7 +1083,7 @@
     S.hard = hard;
     // for Zwaar: other words with the same meaning also count
     if (hard && game.engine === 'match') S.pool = allItems(game, data); else S.pool = pool;
-    $('#stageTitle').textContent = game.title + (mode === 'fouten' ? ': fouten' : topic && game.topics.length > 1 ? ': ' + topic.label : '') + (hard ? ' (zwaar)' : '');
+    $('#stageTitle').textContent = game.title + (mode === 'fouten' ? ': fouten' : topic && game.topics.length > 1 ? ': ' + topic.label : multi ? ': ' + multi.map(t => t.label).join(' + ') : '') + (hard ? ' (zwaar)' : '');
     show('stage');
     current = { S };
     hud();
@@ -1116,7 +1145,6 @@
     const total = S.log.length, pct = total ? S.correct / total : 0;
     const stars = S.hearts <= 0 ? (pct >= 0.5 ? 1 : 0) : pct >= 0.9 ? 3 : pct >= 0.7 ? 2 : 1;
     const record = S.mode !== 'fouten' && Best.set(S.game.id + (S.hard ? ':zwaar' : ''), S.score);
-    if (S.mode !== 'fouten' && S.game.id !== 'mix') Rounds.add(S.game.id, S.correct, total, S.hard);
     const isMix = S.game.id === 'mix';
     if (isMix && S.hearts > 0) { const m = store.get('games.mixDays', {}); m[dayKey(new Date())] = 1; store.set('games.mixDays', m); }
     if (stars >= 2) Sound.win();
@@ -1268,7 +1296,7 @@
     const r = /^#\/regels\/([\w-]+)(?:\/([\w-]+))?$/.exec(location.hash);
     if (r) { renderRules(r[1], r[2]); return; }
     // #/spel/<game>[/<topic>|/fouten][/zwaar]
-    const m = /^#\/spel\/([\w-]+)(?:\/([\w-]+))?(?:\/(zwaar))?$/.exec(location.hash);
+    const m = /^#\/spel\/([\w-]+)(?:\/([\w+-]+))?(?:\/(zwaar))?$/.exec(location.hash);
     if (!m) { renderHub(); return; }
     const hard = m[3] === 'zwaar' || m[2] === 'zwaar';
     startGame(m[1], m[2] && m[2] !== 'zwaar' ? m[2] : 'normal', hard);

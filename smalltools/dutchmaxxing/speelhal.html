@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F7D842">
+<title>DUTCHMAXXING Speelhal</title>
+<meta name="description" content="Arcade-spelletjes voor Nederlandse grammatica en woordenschat: er, moeten/hoeven, dt, de/het, vaste voorzetsels.">
+<link href="/assets/fonts/google/space-grotesk_syne_inter-a24ac2.css" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/games.css">
+<script src="core/store.js"></script>
+<script src="core/util.js"></script>
+<script src="core/data.js"></script>
+<script src="core/answer.js"></script>
+</head>
+<body>
+
+<header class="sh-header">
+  <a class="sh-back" href="./" aria-label="Terug naar Dutchmaxxing">&larr;<span> Dutchmaxxing</span></a>
+  <a class="sh-logo" href="#/">SPEELHAL</a>
+  <button class="btn btn-small" id="soundBtn" type="button" aria-pressed="true">Geluid aan</button>
+</header>
+
+<main>
+  <!-- Hub -->
+  <section id="hub">
+    <div class="hub-intro">
+      <div class="hub-mascot"><div class="blob yellow happy"><span class="eye l"><i></i></span><span class="eye r"><i></i></span><span class="mouth"></span></div></div>
+      <div>
+        <h1>Wat wil je oefenen?</h1>
+        <p>Kies een onderwerp. Het percentage is je score over je laatste antwoorden: groen zit erin, geel bijna, rood blijven oefenen. Fouten worden bewaard, zodat je ze later apart kunt oefenen.</p>
+      </div>
+    </div>
+    <div id="hubGroups"></div>
+  </section>
+
+  <!-- Playing -->
+  <section id="stage" class="stage" hidden>
+    <div class="hud">
+      <a class="btn btn-small btn-ghost" href="#/" title="Stoppen (Esc)">Stop</a>
+      <div class="hud-title" id="stageTitle"></div>
+      <div class="hud-hearts" id="hudHearts"></div>
+      <div class="hud-score"><span id="hudScore">0</span><span class="hud-combo" id="hudCombo"></span></div>
+      <div class="hud-prog" id="hudProg"></div>
+    </div>
+    <div class="prompt" id="prompt" aria-live="polite"></div>
+    <div class="field" id="field"></div>
+    <p class="how" id="stageHow"></p>
+    <div class="feedback" id="feedback" hidden role="dialog" aria-live="assertive"></div>
+  </section>
+
+  <!-- Rules per game -->
+  <section id="rules" hidden>
+    <div class="rules-box" id="rulesBox"></div>
+  </section>
+
+  <!-- Results -->
+  <section id="end" hidden>
+    <div class="end-box" id="endBox"></div>
+  </section>
+</main>
+
+<script src="core/games-banks.js"></script>
+<script src="core/games-engine.js"></script>
+</body>
+</html>
