@@ -51,10 +51,16 @@
     om: ['over', 'voor', 'naar'], bij: ['aan', 'met', 'in'], tegen: ['op', 'aan', 'voor'], uit: ['van', 'in', 'over'],
     tot: ['naar', 'aan', 'voor'], onder: ['aan', 'van', 'door'],
   };
-  function prepOptions(a) {
-    const pool = uniq([...(CONFUSE[a] || []), ...shuffle(PREPS)]).filter(p => p !== a);
+  // word + two prepositions that are both standard Dutch (bang voor / bang van): the other one is never a wrong option
+  const ALSO_OK = [[/\bdromen\b/, ['over', 'van']], [/\bhelpen\b/, ['met', 'bij']], [/\bleveren\b/, ['aan', 'naar']], [/\bwijzen\b/, ['naar', 'op']],
+    [/schakel(en|t)? over|overschakel/, ['op', 'naar']], [/afkomstig/, ['uit', 'van']], [/zorgen maken/, ['over', 'om']], [/\berger/, ['aan', 'over']],
+    [/\bbang\b/, ['voor', 'van']], [/\bstemmen\b/, ['op', 'voor']]];
+  const alsoOk = (phrase, a) => { const m = ALSO_OK.find(([re, ps]) => re.test(phrase || '') && ps.includes(a)); return m ? m[1].filter(x => x !== a) : []; };
+  function prepOptions(a, phrase) {
+    const also = alsoOk(phrase, a);
+    const pool = uniq([...(CONFUSE[a] || []), ...shuffle(PREPS)]).filter(p => p !== a && !also.includes(p));
     // two classic confusions + one random, so the set is not always the same
-    const conf = shuffle(CONFUSE[a] || []).slice(0, 2);
+    const conf = shuffle((CONFUSE[a] || []).filter(p => !also.includes(p))).slice(0, 2);
     const rest = pool.filter(p => !conf.includes(p));
     return shuffle([a, ...conf, rest[0]]);
   }
@@ -76,7 +82,7 @@
       hint = '<span class="q-hint">' + esc(en) + '</span>';
     }
     return {
-      kind: 'choice', key: 'vz:' + key, q: esc(q).replace('___', '___') + hint, o: prepOptions(prep), a: prep,
+      kind: 'choice', key: 'vz:' + key, q: esc(q).replace('___', '___') + hint, o: prepOptions(prep, phrase), a: prep,
       x: '<b>' + esc(phrase) + '</b> = ' + esc(en) + (example ? '<br>' + esc(example) : ''), en: exampleEn || '',
     };
   }
@@ -300,7 +306,7 @@
       if (!v) return;
       const regular = v.pattern === 'regular', pp = Math.random() < 0.5;
       const sub = pick(PAST_SUBJ), a = pp ? v.pp : sub.p === 's' ? v.imp_s : v.imp_p;
-      const aux = /heeft/.test(v.aux) ? 'heeft' : 'is';
+      const aux = /^is/.test(v.aux) ? 'is' : 'heeft';
       out.push({
         kind: 'typed', key: 'stt:' + v.inf,
         q: pp ? '<b>hij ' + aux + '</b> ___ ' + vHint(v.inf, ', voltooid deelwoord') : 'gisteren &middot; <b>' + esc(sub.s) + '</b> ___ ' + vHint(v.inf, ''),
@@ -322,7 +328,7 @@
   }
   // step 1 of the sterk/zwak card: what kind of verb is it? (zwak, sterk or gemengd)
   const verbKind = v => v.pattern === 'regular' ? 'zwak' : v.pattern === 'mixed' ? 'gemengd' : 'sterk';
-  const rowVerbs = verbs => verbs.filter(v => v.imp_s && v.imp_s !== '-' && v.pp && v.pp !== '-' && !/\s/.test(v.imp_s) && /heeft|is/.test(v.aux) && v.level !== 'C1' && v.pattern !== 'modal');
+  const rowVerbs = verbs => verbs.filter(v => v.imp_s && v.imp_s !== '-' && v.pp && v.pp !== '-' && !/\s/.test(v.imp_s) && /heeft|is/.test(v.aux) && v.level !== 'C1' && v.pattern !== 'modal' && !/oneself|remember/.test(v.en || ''));
   function kindWhy(v) {
     const k = verbKind(v);
     if (k === 'zwak') return 'Zwak: de klinker blijft hetzelfde en je plakt <b>-de / -te</b> aan de stam (deelwoord op <b>-d / -t</b>). ' + kofschipX(v).replace(/^Zwak \(regelmatig\) werkwoord\. /, '');
@@ -355,7 +361,7 @@
         : (k === 'zwak' ? [st + other, raw + end, v.imp_p]
           : [st + end, v.imp_s + end, v.imp_p]);
       const o = shuffle([a].concat(shuffle([...new Set(wrong)].filter(w => w && w !== a)).slice(0, 2)));
-      const aux = /heeft/.test(v.aux) ? 'heb' : 'ben';
+      const aux = /^is/.test(v.aux) ? 'ben' : 'heb';
       return {
         kind: 'choice', key: 'vf:' + v.inf,
         q: (pp ? '<b>ik ' + aux + '</b> ___' : 'gisteren &middot; <b>ik</b> ___') + ' ' + vHint(v.inf, pp ? ', voltooid deelwoord' : ', verleden tijd'),
@@ -367,12 +373,12 @@
   // step 2: type the whole row yourself: verleden tijd and voltooid deelwoord, with the right helper verb
   function verbRowItems(verbs) {
     return rowVerbs(verbs).map(v => {
-      const aux = /heeft/.test(v.aux) ? 'heb' : 'ben';
+      const aux = /^is/.test(v.aux) ? 'ben' : 'heb';
       const ans = [', ', ',', ' ', ' / ', '/', ' - '].map(sep => v.imp_s + sep + v.pp);
       const k = verbKind(v);
       return {
         kind: 'typed', key: 'vr:' + v.inf,
-        q: 'gisteren &middot; <b>ik</b> ___ &middot; <b>ik ' + aux + '</b> ___ ' + vHint(v.inf, '') + '<br><span class="q-hint">typ allebei, met een komma: ' + (k === 'zwak' ? 'werkte, gewerkt' : 'liep, gelopen') + '</span>',
+        q: 'gisteren &middot; <b>ik</b> ___ &middot; <b>ik ' + aux + '</b> ___ ' + vHint(v.inf, '') + '<br><span class="q-hint">typ allebei, met een komma: verleden tijd, deelwoord</span>',
         a: ans, show: v.imp_s + ', ' + v.pp,
         x: kindWhy(v), rule: k === 'zwak' ? "Zwak: stam + -de / -te ('t kofschip)" : k === 'gemengd' ? 'Gemengd: half zwak, half sterk' : 'Sterk: klinker verandert, leer de rij',
         diagnose: g => {
@@ -472,7 +478,8 @@
     const seen = new Map();
     vocab.forEach(v => {
       const m = /^(de|het) ([a-zëïéè]+)$/.exec(v.nl);
-      if (m && !seen.has(m[2])) seen.set(m[2], { art: m[1], en: v.en });
+      const plural = m && m[1] === 'de' && /^the \w+s\b/.test(v.en || '') && /(en|s)$/.test(m[2]);
+      if (m && !plural && !seen.has(m[2])) seen.set(m[2], { art: m[1], en: v.en });
     });
     gram.het_extra.forEach(n => { if (!seen.has(n)) seen.set(n, { art: 'het' }); });
     gram.de_extra.forEach(n => { if (!seen.has(n)) seen.set(n, { art: 'de' }); });
@@ -506,8 +513,9 @@
   function pairItems(vocab, filter) {
     const seen = new Set();
     return vocab.filter(filter).filter(v => v.en && !seen.has(v.nl) && seen.add(v.nl)).map(v => {
-      let enShort = v.en.split(' / ').slice(0, 2).join(' / ');
-      if (enShort.length > 42) enShort = v.en.split(' / ')[0];
+      const enPlain = v.en.replace(/\s*\([^)]*\)/g, '').trim() || v.en;
+      let enShort = enPlain.split(' / ').slice(0, 2).join(' / ');
+      if (enShort.length > 42) enShort = enPlain.split(' / ')[0];
       return {
         kind: 'pair', key: 'voc:' + v.nl, nl: v.nl, en: v.en, enShort, example: v.example || '', exampleEn: v.example_en || '', pos: posOf(v.tags),
         q: '<b>' + esc(v.nl) + '</b> = ' + esc(v.en), x: (v.note ? esc(v.note) : '') + (v.example ? '<br><i>' + esc(v.example) + '</i>' : ''),
@@ -596,13 +604,14 @@
         .map(o => ({ o, s: looksAlike(p.nl, o.nl) })).filter(x => x.s > 0).sort((x, y) => y.s - x.s);
       const others = shuffle(scored.slice(0, 5).map(x => x.o));
       if (others.length < 2) return { kind: 'card', key: p.key, pair: p, rule: p.rule, x: useHtml(p) + (p.x || ''), order: KIND_ORDER.indexOf(kind) };
-      const gap = kind !== 'phrase' && gapped(p.example, w);
+      const firstSentence = ex => { const parts = String(ex || '').split(/<br\s*\/?>|\n|\s+\/\s+/); return parts.find(x => gapped(x, w)) || parts[0]; };
+      const gap = kind !== 'phrase' && gapped(firstSentence(p.example), w);
       const pick2 = f => uniq(others.map(f)).filter(x => x.toLowerCase() !== f(p).toLowerCase()).slice(0, 2);
       let q, a, o;
       if (gap) {
         const cap = /^\p{Lu}/u.test(gap.surface), fit = x => cap ? x.charAt(0).toUpperCase() + x.slice(1) : x;
         a = gap.surface; o = [a, ...pick2(x => bareWord(x.nl)).map(fit)];
-        q = gap.q;
+        q = gap.q + ' <span class="q-hint">' + esc(p.enShort || p.en) + '</span>';
       } else {
         a = p.nl; o = [a, ...pick2(x => x.nl)];
         q = '<span class="q-en">' + esc(p.enShort || p.en) + '</span> in het Nederlands: ___';
@@ -682,7 +691,7 @@
     return d.preps.filter(filter || (() => true)).map(p => prepRunItem(p, byHead[headOf(p)]));
   }
   function prepRunItem(p, valid) {
-    const other = [...(valid || [])].filter(x => x !== p.prep);
+    const other = [...new Set([...(valid || []), ...alsoOk(p.phrase, p.prep)])].filter(x => x !== p.prep);
     const pool = [...shuffle(CONFUSE[p.prep] || []), ...shuffle(PREPS)].filter(x => x !== p.prep && !other.includes(x));
     const conf = [...new Set(pool)].slice(0, 2);
     const q = (blankWord(p.phrase, p.prep) || p.phrase + ' ___');

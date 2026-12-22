@@ -166,7 +166,16 @@
    ],
    "en": "There is no work tomorrow.",
    "x": "Passief zonder onderwerp: Er + wordt + ... + deelwoord. <b>Niet</b> staat na de tijd (morgen) en v&oacute;&oacute;r het deelwoord (gewerkt).",
-   "rule": "Er splitsen: er vooraan, voorzetsel achteraan"
+   "rule": "Er splitsen: er vooraan, voorzetsel achteraan",
+   "alt": [
+    [
+     "Morgen",
+     "wordt",
+     "er",
+     "niet",
+     "gewerkt"
+    ]
+   ]
   },
   {
    "t": [
@@ -485,7 +494,7 @@
    "o": [
     "mag",
     "hoef",
-    "moet"
+    "hoeft"
    ],
    "a": "mag",
    "x": "<b>Dat is onbeleefd</b>: het gaat om een verbod, dus <b>niet mogen</b>: Dat mag je niet zeggen. <s>hoef</s> niet = niet nodig, en vraagt te. <s>moet</s> niet klinkt als advies.",
@@ -514,7 +523,7 @@
    "en": "Last week we had to write a report."
   },
   {
-   "q": "Hij ___ morgen eigenlijk niet komen, maar hij komt toch.",
+   "q": "Hij ___ morgen eigenlijk niet te komen, maar hij komt toch.",
    "o": [
     "hoeft",
     "moet",
@@ -547,7 +556,16 @@
    ],
    "en": "Tomorrow I'm going to Amsterdam.",
    "x": "<b>Morgen</b> (een tijd) staat op plek 1. Het werkwoord blijft altijd op plek 2, dus het onderwerp komt erna: Morgen <b>ga ik</b>. Dat heet inversie.",
-   "rule": "Inversie: werkwoord op plek 2"
+   "rule": "Inversie: werkwoord op plek 2",
+   "alt": [
+    [
+     "Ik",
+     "ga",
+     "morgen",
+     "naar",
+     "Amsterdam"
+    ]
+   ]
   },
   {
    "t": [
@@ -559,7 +577,16 @@
    ],
    "en": "That's why I don't have time.",
    "x": "<b>Daarom</b> is een bijwoord op plek 1. Het werkwoord blijft op plek 2 en het onderwerp komt erna: Daarom <b>heb ik</b> geen tijd.",
-   "rule": "Inversie: werkwoord op plek 2"
+   "rule": "Inversie: werkwoord op plek 2",
+   "alt": [
+    [
+     "Ik",
+     "heb",
+     "daarom",
+     "geen",
+     "tijd"
+    ]
+   ]
   },
   {
    "t": [
@@ -573,7 +600,18 @@
    ],
    "en": "I'm staying home because I'm ill.",
    "x": "<b>omdat</b> begint een bijzin. In een bijzin staat het vervoegde werkwoord (<b>ben</b>) aan het eind: omdat ik ziek <b>ben</b>.",
-   "rule": "Bijzin: werkwoord aan het eind"
+   "rule": "Bijzin: werkwoord aan het eind",
+   "alt": [
+    [
+     "Omdat",
+     "ik",
+     "ziek",
+     "ben",
+     "blijf",
+     "ik",
+     "thuis"
+    ]
+   ]
   },
   {
    "t": [
@@ -690,7 +728,18 @@
    ],
    "en": "Although it was cold, we went swimming.",
    "x": "<b>Hoewel het koud was</b> is een bijzin (werkwoord <b>was</b> achteraan) op plek 1. Daarna meteen het werkwoord van de hoofdzin, dan het onderwerp: <b>gingen we</b> zwemmen.",
-   "rule": "Bijzin eerst, dan werkwoord + onderwerp"
+   "rule": "Bijzin eerst, dan werkwoord + onderwerp",
+   "alt": [
+    [
+     "We",
+     "gingen",
+     "zwemmen",
+     "hoewel",
+     "het",
+     "koud",
+     "was"
+    ]
+   ]
   },
   {
    "t": [
@@ -749,7 +798,16 @@
    ],
    "en": "Still, I want to try.",
    "x": "<b>Toch</b> is een bijwoord op plek 1: daarna meteen het werkwoord, dan het onderwerp: Toch <b>wil ik</b>. De infinitief (<b>proberen</b>) gaat naar het eind.",
-   "rule": "Inversie: werkwoord op plek 2"
+   "rule": "Inversie: werkwoord op plek 2",
+   "alt": [
+    [
+     "Ik",
+     "wil",
+     "het",
+     "toch",
+     "proberen"
+    ]
+   ]
   },
   {
    "t": [
@@ -777,7 +835,18 @@
    ],
    "en": "She called me when she got home.",
    "x": "Hoofdzin: <b>opbellen</b> is gescheiden: belde ... <b>op</b>. Bijzin met <b>toen</b>: het werkwoord achteraan en de delen aan elkaar: toen ze <b>thuiskwam</b>.",
-   "rule": "Scheidbaar werkwoord (hoofdzin apart, bijzin samen)"
+   "rule": "Scheidbaar werkwoord (hoofdzin apart, bijzin samen)",
+   "alt": [
+    [
+     "Toen",
+     "ze",
+     "thuiskwam",
+     "belde",
+     "ze",
+     "me",
+     "op"
+    ]
+   ]
   },
   {
    "t": [
@@ -901,6 +970,24 @@
      "ging",
      "ik",
      "slapen"
+    ],
+    [
+     "Ik",
+     "ging",
+     "slapen",
+     "nadat",
+     "ik",
+     "had",
+     "gegeten"
+    ],
+    [
+     "Ik",
+     "ging",
+     "slapen",
+     "nadat",
+     "ik",
+     "gegeten",
+     "had"
     ]
    ],
    "en": "After I had eaten, I went to sleep.",
@@ -947,7 +1034,7 @@
    "o": [
     "waarop",
     "die",
-    "waarin"
+    "waaraan"
    ],
    "a": "waarop",
    "x": "Het woord ervoor is <b>de stoel</b>, een ding, en het werkwoord is zitten <b>op</b>. Ding + voorzetsel = <b>waar + voorzetsel</b>: waarop. (Op die kan niet: na een voorzetsel gebruik je nooit die of dat.)",
@@ -957,7 +1044,7 @@
    "q": "Dat is iets ___ ik niet begrijp.",
    "o": [
     "wat",
-    "dat",
+    "waar",
     "die"
    ],
    "a": "wat",
@@ -1001,7 +1088,7 @@
    "q": "Het enige ___ ik wil, is slapen.",
    "o": [
     "wat",
-    "dat",
+    "waar",
     "die"
    ],
    "a": "wat",
@@ -1067,7 +1154,7 @@
    "q": "Dat is het mooiste ___ ik ooit heb gezien.",
    "o": [
     "wat",
-    "dat",
+    "waar",
     "die"
    ],
    "a": "wat",
@@ -1866,7 +1953,7 @@
    "q": "Jullie vergissen ___.",
    "o": [
     "je",
-    "zich",
+    "hun",
     "jullie"
    ],
    "a": "je",
@@ -2372,7 +2459,18 @@
    ],
    "en": "We talked about it yesterday.",
    "x": "Het hebben over = praten over. Volgorde in het midden: werkwoord (+ onderwerp) &rarr; <b>het</b> &rarr; <b>er</b> &rarr; tijd/niet/andere woorden &rarr; <b>voorzetsel</b> &rarr; laatste werkwoord.",
-   "rule": "Volgorde: het, er, ... voorzetsel"
+   "rule": "Volgorde: het, er, ... voorzetsel",
+   "alt": [
+    [
+     "Gisteren",
+     "hebben",
+     "we",
+     "het",
+     "er",
+     "over",
+     "gehad"
+    ]
+   ]
   },
   {
    "t": [
@@ -2561,7 +2659,16 @@
    ],
    "en": "I'll call you tomorrow.",
    "x": "Hoofdzin: het vervoegde deel (bel) op plek 2, het losse deel (op) helemaal achteraan.",
-   "rule": "Scheidbaar: hoofdzin uit elkaar, deel achteraan"
+   "rule": "Scheidbaar: hoofdzin uit elkaar, deel achteraan",
+   "alt": [
+    [
+     "Morgen",
+     "bel",
+     "ik",
+     "je",
+     "op"
+    ]
+   ]
   },
   {
    "t": [
@@ -2683,7 +2790,16 @@
    ],
    "en": "I called you yesterday.",
    "x": "Voltooid deelwoord van een scheidbaar werkwoord: eerst het losse deel, dan <b>ge</b>, dan het werkwoord, in één woord: op + ge + beld = <b>opgebeld</b>. Het deelwoord staat aan het eind.",
-   "rule": "Scheidbaar: deelwoord = deel + ge + werkwoord"
+   "rule": "Scheidbaar: deelwoord = deel + ge + werkwoord",
+   "alt": [
+    [
+     "Gisteren",
+     "heb",
+     "ik",
+     "je",
+     "opgebeld"
+    ]
+   ]
   },
   {
    "t": [
@@ -2728,6 +2844,26 @@
      "vroeg",
      "opgestaan",
      "ben"
+    ],
+    [
+     "Omdat",
+     "ik",
+     "vroeg",
+     "ben",
+     "opgestaan",
+     "ben",
+     "ik",
+     "moe"
+    ],
+    [
+     "Omdat",
+     "ik",
+     "vroeg",
+     "opgestaan",
+     "ben",
+     "ben",
+     "ik",
+     "moe"
     ]
    ],
    "en": "I'm tired because I got up early.",
@@ -2746,7 +2882,18 @@
    ],
    "en": "I'll try to call you tomorrow.",
    "x": "<b>proberen</b> vraagt te. Bij een scheidbaar werkwoord staat <b>te</b> tussen de delen: <b>op te bellen</b>, aan het eind van de zin.",
-   "rule": "Scheidbaar: te in het midden (op te bellen)"
+   "rule": "Scheidbaar: te in het midden (op te bellen)",
+   "alt": [
+    [
+     "Morgen",
+     "probeer",
+     "ik",
+     "je",
+     "op",
+     "te",
+     "bellen"
+    ]
+   ]
   },
   {
    "t": [
@@ -2774,7 +2921,16 @@
    ],
    "en": "I want to get up early tomorrow.",
    "x": "Na een modaal werkwoord (<b>wil</b>) komt de infinitief aan het eind, en een scheidbaar werkwoord blijft dan heel: <b>opstaan</b>.",
-   "rule": "Scheidbaar: na modaal werkwoord heel"
+   "rule": "Scheidbaar: na modaal werkwoord heel",
+   "alt": [
+    [
+     "Morgen",
+     "wil",
+     "ik",
+     "vroeg",
+     "opstaan"
+    ]
+   ]
   },
   {
    "t": [
@@ -2801,7 +2957,18 @@
    ],
    "en": "I'm staying home because I have a cold.",
    "x": "<b>omdat</b> begint een bijzin. In een bijzin gaat de persoonsvorm (<b>ben</b>) naar het eind: omdat ik verkouden <b>ben</b>. Vergelijk: want ik <b>ben</b> verkouden (want: gewone volgorde).",
-   "rule": "Omdat / hoewel / zodat / doordat: werkwoord achteraan"
+   "rule": "Omdat / hoewel / zodat / doordat: werkwoord achteraan",
+   "alt": [
+    [
+     "Omdat",
+     "ik",
+     "verkouden",
+     "ben",
+     "blijf",
+     "ik",
+     "thuis"
+    ]
+   ]
   },
   {
    "t": [
@@ -2880,7 +3047,17 @@
    ],
    "en": "Although it was raining, we went for a walk.",
    "x": "Hoewel-bijzin eerst (werkwoord regende achteraan), daarna meteen het werkwoord van de hoofdzin: gingen we.",
-   "rule": "Omdat / hoewel / zodat / doordat: werkwoord achteraan"
+   "rule": "Omdat / hoewel / zodat / doordat: werkwoord achteraan",
+   "alt": [
+    [
+     "We",
+     "gingen",
+     "wandelen",
+     "hoewel",
+     "het",
+     "regende"
+    ]
+   ]
   },
   {
    "t": [
@@ -2893,7 +3070,17 @@
    ],
    "en": "It was raining, yet we went for a walk.",
    "x": "<b>toch</b> is een bijwoord, geen voegwoord. Op plek 1 komt het werkwoord direct erna: toch <b>gingen we</b> wandelen. Vergelijk: maar <b>we gingen</b> (maar: gewone volgorde).",
-   "rule": "Daarom / toch / bovendien / daardoor / anders: inversie"
+   "rule": "Daarom / toch / bovendien / daardoor / anders: inversie",
+   "alt": [
+    [
+     "Het",
+     "regende",
+     "we",
+     "gingen",
+     "toch",
+     "wandelen"
+    ]
+   ]
   },
   {
    "t": [
@@ -2947,7 +3134,16 @@
    ],
    "en": "Moreover, it's too expensive.",
    "x": "<b>Bovendien</b> is een bijwoord. Staat het op plek 1, dan volgt meteen het werkwoord en daarna het onderwerp: Bovendien <b>is het</b> te duur.",
-   "rule": "Daarom / toch / bovendien / daardoor / anders: inversie"
+   "rule": "Daarom / toch / bovendien / daardoor / anders: inversie",
+   "alt": [
+    [
+     "Het",
+     "is",
+     "bovendien",
+     "te",
+     "duur"
+    ]
+   ]
   },
   {
    "t": [
@@ -3020,7 +3216,18 @@
    ],
    "en": "I'm hungry and I'm tired.",
    "x": "<b>en</b> is nevenschikkend: na en blijft de volgorde gewoon, onderwerp + werkwoord: en <b>ik ben</b> moe. Geen inversie, en het werkwoord gaat niet naar het eind.",
-   "rule": "Want / maar / en / of: gewone volgorde"
+   "rule": "Want / maar / en / of: gewone volgorde",
+   "alt": [
+    [
+     "Ik",
+     "ben",
+     "moe",
+     "en",
+     "ik",
+     "heb",
+     "honger"
+    ]
+   ]
   }
  ],
  "te_om": [
@@ -3398,7 +3605,7 @@
    "o": [
     "zou",
     "wordt",
-    "wil"
+    "zouden"
    ],
    "a": "zou",
    "x": "<b>Volgens de krant</b>: het nieuws is niet bevestigd. Met <b>zou</b> zeg je: het wordt gezegd, maar het is niet zeker (reportedly). <s>wil</s> gaat over een wens. <s>wordt aftreden</s> bestaat niet: na wordt komt een voltooid deelwoord. (Met zal zou je zeggen dat het zeker gebeurt; zou geeft de twijfel.)",
@@ -3639,7 +3846,7 @@
    "q": "Waar ben je bang ___?",
    "o": [
     "voor",
-    "van",
+    "op",
     "aan"
    ],
    "a": "voor",
@@ -3792,7 +3999,7 @@
    "en": "Who did you give the book to?"
   },
   {
-   "q": "Het doel ___ we werken, is duidelijk.",
+   "q": "Het doel ___ we toewerken, is duidelijk.",
    "o": [
     "waartoe",
     "waarnaar",
@@ -4086,7 +4293,7 @@
    "o": [
     "je",
     "jullie",
-    "zich"
+    "hun"
    ],
    "a": "je",
    "x": "<b>zich druk maken</b> (to worry, get worked up) is wederkerend: er hoort altijd een woord bij dat terugwijst naar het onderwerp. Het onderwerp is hier <b>jullie</b>, dus <b>je</b>: Jullie maken <b>je</b> druk.<br><span class=\"x-idea\">ik <b>me</b> &middot; jij <b>je</b> &middot; u <b>zich</b> (of u) &middot; hij / zij <b>zich</b> &middot; wij <b>ons</b> &middot; jullie <b>je</b> &middot; zij (mv) <b>zich</b></span>",
@@ -5503,7 +5710,7 @@
    "q": "De film was goed, maar ___ duurde wel drie uur.",
    "o": [
     "hij",
-    "het",
+    "hem",
     "ze"
    ],
    "a": "hij",
@@ -5620,7 +5827,7 @@
    "rule": "Persoon + voorzetsel: voorzetsel + hem / haar / hen"
   },
   {
-   "q": "Ben je tevreden met je nieuwe baan? Ja, ik ben ___ heel tevreden.",
+   "q": "Ben je tevreden met je nieuwe baan? Ja, ik ben ___ heel tevreden mee.",
    "o": [
     "er",
     "het",
@@ -6183,9 +6390,9 @@
    "verb": "denken (uitdrukking)",
    "parts": [
     {
-     "q": "Ik ga niet mee naar dat feest. Ik denk er niet ___!",
+     "q": "Als ik dit liedje hoor, moet ik altijd ___ mijn oma denken.",
      "a": "aan",
-     "en": "No way am I going to that party!"
+     "en": "When I hear this song, I always think of my grandma."
     }
    ],
    "o": [
@@ -6211,9 +6418,9 @@
    "verb": "praten",
    "parts": [
     {
-     "q": "Ik heb gisteren lang ___ mijn moeder gepraat.",
+     "q": "Mijn moeder belde gisteren. Ik heb een uur ___ haar gepraat.",
      "a": "met",
-     "en": "Yesterday I talked with my mother for a long time."
+     "en": "My mother called yesterday. I talked with her for an hour."
     },
     {
      "q": "We hebben de hele avond ___ de vakantie gepraat.",
@@ -6221,9 +6428,9 @@
      "en": "We talked about the holiday all evening."
     },
     {
-     "q": "Hij praat altijd ___ zijn hond alsof die hem begrijpt.",
+     "q": "Hij praat altijd hardop ___ zichzelf, ook als er niemand is.",
      "a": "tegen",
-     "en": "He always talks to his dog as if it understands him."
+     "en": "He always talks to himself out loud, even when nobody is there."
     }
    ],
    "o": [
@@ -6310,7 +6517,7 @@
    "o": [
     "voor",
     "over",
-    "om"
+    "aan"
    ],
    "table": [
     [
@@ -6462,7 +6669,7 @@
    "o": [
     "voor",
     "om",
-    "van"
+    "over"
    ],
    "table": [
     [
@@ -6735,9 +6942,9 @@
      "en": "When I was little, I lived in The Hague."
     },
     {
-     "q": "___ het regent, blijf ik thuis.",
+     "q": "___ ik tijd had, zou ik komen.",
      "a": "Als",
-     "en": "When (whenever) it rains, I stay home."
+     "en": "If I had time, I would come."
     },
     {
      "q": "___ kom je terug?",
@@ -10560,7 +10767,7 @@
    "rule": "zijn: resultaat (klaar, al gebeurd)"
   },
   {
-   "q": "Elk jaar ___ er in Nederland miljoenen bloemen geëxporteerd.",
+   "q": "Elk jaar ___ er uit Nederland miljoenen bloemen geëxporteerd.",
    "o": [
     "worden",
     "zijn",
@@ -12006,7 +12213,7 @@
    "o": [
     "Wanneer",
     "Toen",
-    "Sinds"
+    "Totdat"
    ],
    "a": "Wanneer",
    "x": "<b>Altijd</b> en de tegenwoordige tijd: dit gebeurt elke keer opnieuw. Dan gebruik je <b>wanneer</b> (of <b>als</b>). <b>Toen</b> is voor een keer in het verleden, en <b>sinds</b> geeft een begin dat tot nu doorloopt.",
@@ -12822,7 +13029,16 @@
     "we",
     "binnen"
    ],
-   "alt": [],
+   "alt": [
+    [
+     "We",
+     "bleven",
+     "binnen",
+     "omdat",
+     "het",
+     "regende"
+    ]
+   ],
    "en": "Because it was raining, we stayed inside.",
    "x": "<b>Omdat</b> begint een bijzin: het werkwoord <i>regende</i> staat aan het eind ervan. De bijzin is plaats 1 van de hele zin, dus daarna komt meteen het werkwoord: <i>bleven we</i>.",
    "rule": "Voegwoord vooraan: bijzin, dan inversie"
@@ -12859,7 +13075,16 @@
     "het",
     "regende"
    ],
-   "alt": [],
+   "alt": [
+    [
+     "Omdat",
+     "het",
+     "regende",
+     "bleven",
+     "we",
+     "binnen"
+    ]
+   ],
    "en": "We stayed inside because it was raining.",
    "x": "Eerst de hoofdzin met gewone volgorde (<i>we bleven binnen</i>), dan de bijzin met <b>omdat</b>. In de bijzin staat het werkwoord achteraan: <i>omdat het <b>regende</b></i>.",
    "rule": "Hoofdzin + bijzin: werkwoord achteraan"
@@ -12991,6 +13216,24 @@
      "ging",
      "hij",
      "slapen"
+    ],
+    [
+     "Hij",
+     "ging",
+     "slapen",
+     "nadat",
+     "hij",
+     "had",
+     "gegeten"
+    ],
+    [
+     "Hij",
+     "ging",
+     "slapen",
+     "nadat",
+     "hij",
+     "gegeten",
+     "had"
     ]
    ],
    "en": "After he had eaten, he went to sleep.",
@@ -13041,6 +13284,24 @@
      "hij",
      "gegeten",
      "had"
+    ],
+    [
+     "Nadat",
+     "hij",
+     "had",
+     "gegeten",
+     "ging",
+     "hij",
+     "slapen"
+    ],
+    [
+     "Nadat",
+     "hij",
+     "gegeten",
+     "had",
+     "ging",
+     "hij",
+     "slapen"
     ]
    ],
    "en": "He went to sleep after he had eaten.",
@@ -14077,7 +14338,7 @@
    "q": "U heeft de rekening niet op tijd betaald. ___ ontvangt u een herinnering.",
    "o": [
     "Daarom",
-    "Dus",
+    "Hoewel",
     "Want"
    ],
    "a": "Daarom",
@@ -14261,7 +14522,10 @@
    "q": "Je gaat naar huis. Eerst moet je de computer uitzetten. (Gebruik: voordat)",
    "a": [
     "Voordat je naar huis gaat, moet je de computer uitzetten.",
-    "Je moet de computer uitzetten, voordat je naar huis gaat."
+    "Je moet de computer uitzetten, voordat je naar huis gaat.",
+    "Voordat je naar huis gaat, moet je eerst de computer uitzetten.",
+    "Je moet eerst de computer uitzetten, voordat je naar huis gaat.",
+    "Je moet eerst de computer uitzetten voordat je naar huis gaat."
    ],
    "show": "Voordat je naar huis gaat, moet je de computer uitzetten.",
    "x": "<b>Voordat</b> begint een bijzin: <i>voordat je naar huis <b>gaat</b></i>. <i>Eerst</i> laat je weg. Na de bijzin volgt inversie: <b>moet je</b>.",
@@ -14285,7 +14549,9 @@
     "We gaan morgen naar het strand, tenzij het regent.",
     "Wij gaan morgen naar het strand, tenzij het regent.",
     "Tenzij het regent, gaan we morgen naar het strand.",
-    "Tenzij het regent, gaan wij morgen naar het strand."
+    "Tenzij het regent, gaan wij morgen naar het strand.",
+    "Morgen gaan we naar het strand, tenzij het regent.",
+    "Morgen gaan wij naar het strand, tenzij het regent."
    ],
    "show": "We gaan morgen naar het strand, tenzij het regent.",
    "x": "<b>Tenzij</b> betekent <i>als ... niet</i> (unless). Daarom laat je <i>niet</i> weg: <i>tenzij het <b>regent</b></i>, met het werkwoord aan het eind.",
@@ -14309,7 +14575,9 @@
     "Het regende hard, daarom bleven we binnen.",
     "Het regende hard, daarom bleven wij binnen.",
     "Het regende hard en daarom bleven we binnen.",
-    "Het regende hard en daarom bleven wij binnen."
+    "Het regende hard en daarom bleven wij binnen.",
+    "Het regende hard. Daarom bleven we binnen.",
+    "Het regende hard. Daarom bleven wij binnen."
    ],
    "show": "Het regende hard, daarom bleven we binnen.",
    "x": "<b>Daarom</b> is geen voegwoord maar een bijwoord. Het staat op de eerste plaats, dus het werkwoord komt direct erna: <b>daarom bleven we</b> (inversie).",
@@ -14320,7 +14588,8 @@
    "q": "De trein had vertraging. Ik miste mijn afspraak. (Gebruik: daardoor)",
    "a": [
     "De trein had vertraging, daardoor miste ik mijn afspraak.",
-    "De trein had vertraging en daardoor miste ik mijn afspraak."
+    "De trein had vertraging en daardoor miste ik mijn afspraak.",
+    "De trein had vertraging. Daardoor miste ik mijn afspraak."
    ],
    "show": "De trein had vertraging, daardoor miste ik mijn afspraak.",
    "x": "<b>Daardoor</b> geeft een gevolg en is een bijwoord: na daardoor komt eerst het werkwoord, dan het onderwerp: <b>daardoor miste ik</b>.",
@@ -14333,7 +14602,9 @@
     "Dit huis is groot, bovendien is het goedkoop.",
     "Dit huis is groot en bovendien is het goedkoop.",
     "Dit huis is groot en bovendien goedkoop.",
-    "Dit huis is groot, bovendien is het ook goedkoop."
+    "Dit huis is groot, bovendien is het ook goedkoop.",
+    "Dit huis is groot. Bovendien is het goedkoop.",
+    "Dit huis is groot. Bovendien is het ook goedkoop."
    ],
    "show": "Dit huis is groot, bovendien is het goedkoop.",
    "x": "<b>Bovendien</b> (moreover) voegt een extra argument toe. Op de eerste plaats krijg je inversie: <b>bovendien is het</b>.",
@@ -22983,15 +23254,15 @@
    "rule": "Vaste combinatie met plegen"
   },
   {
-   "q": "De agent mag alleen geweld ___ als het echt nodig is.",
+   "q": "Wie geweld ___ tegen een agent, krijgt een zware straf.",
    "o": [
-    "plegen",
-    "maken",
-    "geven"
+    "maakt",
+    "pleegt",
+    "geeft"
    ],
-   "a": "plegen",
+   "a": "pleegt",
    "x": "Je zegt <b>geweld plegen</b> (of <i>geweld gebruiken</i>). Engels <i>use violence</i>.",
-   "en": "The officer may only use violence when it is really necessary.",
+   "en": "Anyone who uses violence against a police officer gets a heavy sentence.",
    "rule": "Vaste combinatie met plegen"
   },
   {
@@ -23059,7 +23330,7 @@
    "o": [
     "plegen",
     "doen",
-    "geven"
+    "maken"
    ],
    "a": "plegen",
    "x": "Je zegt <b>euthanasie plegen</b> (of <i>toepassen</i>): de arts doet het. De patiënt <i>vraagt om</i> euthanasie.",
@@ -23130,7 +23401,7 @@
    "q": "Hij reed door rood en heeft dus een overtreding ___.",
    "o": [
     "begaan",
-    "gepleegd",
+    "gegeven",
     "gedaan"
    ],
    "a": "begaan",
@@ -23369,14 +23640,14 @@
    "rule": "Daarbij, daarnaast, daartegenover"
   },
   {
-   "q": "Wat vind je van het nieuwe plan? Ik ben ___ tegen.",
+   "q": "Wat vind je van het nieuwe plan? ___ ben ik tegen.",
    "o": [
-    "daar",
-    "dat",
-    "het"
+    "Daar",
+    "Dat",
+    "Het"
    ],
-   "a": "daar",
-   "x": "<b>tegen</b> iets zijn: <b>daartegen</b> of <b>daar ... tegen</b>: <i>Ik ben daar tegen.</i> Met minder nadruk: <i>Ik ben ertegen.</i>",
+   "a": "Daar",
+   "x": "<b>tegen</b> iets zijn. Met nadruk vooraan: <b>Daar</b> ben ik <b>tegen</b> (daar en het voorzetsel uit elkaar). Achter elkaar schrijf je het als één woord: <i>Ik ben daartegen.</i> Met minder nadruk: <i>Ik ben ertegen.</i>",
    "en": "What do you think of the new plan? I am against it.",
    "rule": "Daar + voorzetsel van het werkwoord"
   },
@@ -24033,7 +24304,7 @@
    "rule": "Gaan met een voorvoegsel"
   },
   {
-   "q": "Na tien jaar in Amsterdam wil ze ___ naar Suriname.",
+   "q": "Na tien jaar in Amsterdam wil ze ___ naar Suriname, waar ze geboren is.",
    "o": [
     "teruggaan",
     "weggaan",
@@ -24701,7 +24972,7 @@
    "o": [
     "om te kijken",
     "rond te kijken",
-    "op te kijken"
+    "toe te kijken"
    ],
    "a": "om te kijken",
    "en": "He walked away without looking back.",
@@ -24784,7 +25055,7 @@
    "q": "Toen hij de helikopter hoorde, keek hij ___.",
    "o": [
     "omhoog",
-    "op",
+    "toe",
     "uit"
    ],
    "a": "omhoog",
@@ -25002,7 +25273,7 @@
    "q": "Nieuwe medewerkers worden de eerste maand door een mentor ___.",
    "o": [
     "begeleid",
-    "opgeleid",
+    "afgeleid",
     "geleid"
    ],
    "a": "begeleid",
@@ -25101,7 +25372,7 @@
    "o": [
     "inlichtingen",
     "voorlichting",
-    "toelichting"
+    "verlichting"
    ],
    "a": "inlichtingen",
    "en": "For more information you can call customer service.",
@@ -25196,7 +25467,7 @@
    "q": "De overheid licht jongeren ___ over de gevaren van drugs.",
    "o": [
     "voor",
-    "in",
+    "uit",
     "op"
    ],
    "a": "voor",
@@ -25403,7 +25674,7 @@
    "o": [
     "opgeven",
     "overgeven",
-    "toegeven"
+    "nageven"
    ],
    "a": "opgeven",
    "en": "It's hard, but you mustn't give up!",
@@ -25948,7 +26219,7 @@
    "q": "Fijn dat je even wilt ___ over dit probleem.",
    "o": [
     "meedenken",
-    "nadenken",
+    "bedenken",
     "doordenken"
    ],
    "a": "meedenken",
@@ -26127,14 +26398,14 @@
    "rule": "Vangen met een voorvoegsel"
   },
   {
-   "q": "Met extra subsidie willen we de hogere kosten ___.",
+   "q": "Met een duidelijke handleiding willen we de meeste vragen vooraf ___.",
    "o": [
     "ondervangen",
     "vervangen",
-    "opvangen"
+    "ontvangen"
    ],
    "a": "ondervangen",
-   "en": "With extra subsidy we want to cover the higher costs.",
+   "en": "With clear instructions we want to anticipate most questions in advance.",
    "x": "<b>ondervangen</b> = een probleem van tevoren oplossen of opvangen: <i>overcome, deal with, offset</i>. Formeel; niet scheidbaar: <i>ondervangt, ondervangen</i>.",
    "rule": "Vangen met een voorvoegsel"
   },
@@ -26300,7 +26571,7 @@
    "q": "Ik heb nog maar één sleutel; ik laat er een paar ___.",
    "o": [
     "bijmaken",
-    "namaken",
+    "opmaken",
     "aanmaken"
    ],
    "a": "bijmaken",
@@ -26312,7 +26583,7 @@
    "q": "Na de scheiding heeft ze een moeilijke tijd ___.",
    "o": [
     "doorgemaakt",
-    "meegemaakt",
+    "afgemaakt",
     "overgemaakt"
    ],
    "a": "doorgemaakt",
@@ -26325,7 +26596,7 @@
    "o": [
     "opmaken",
     "aanmaken",
-    "klaarmaken"
+    "namaken"
    ],
    "a": "opmaken",
    "en": "Can you make up the bed for the guest?",
@@ -26665,7 +26936,7 @@
    "o": [
     "na",
     "voor",
-    "mee"
+    "af"
    ],
    "a": "na",
    "en": "My little son copies everything his father does.",
@@ -26769,13 +27040,13 @@
    "rule": "Doen met een voorvoegsel"
   },
   {
-   "q": "Doe de boodschappen maar in de tas: wil jij de melk ook ___?",
+   "q": "Doe de boodschappen maar in de tas: wil jij de melk er ook ___ doen?",
    "o": [
-    "indoen",
-    "bijdoen",
-    "opdoen"
+    "op",
+    "in",
+    "af"
    ],
-   "a": "indoen",
+   "a": "in",
    "en": "Put the groceries in the bag: will you put the milk in too?",
    "x": "<b>indoen</b> = erin doen (spreektaal): <i>put in</i>.",
    "rule": "Doen met een voorvoegsel"
@@ -26784,7 +27055,7 @@
    "q": "De soep is te flauw; doe er nog wat zout ___.",
    "o": [
     "bij",
-    "in",
+    "af",
     "op"
    ],
    "a": "bij",
@@ -27073,7 +27344,7 @@
    "rule": "Een grafiek of tabel beschrijven"
   },
   {
-   "q": "In de tweede ___ van de tabel staan de prijzen.",
+   "q": "In de tweede ___ van de tabel, van boven naar beneden, staan de prijzen.",
    "o": [
     "kolom",
     "rij",
@@ -27174,7 +27445,7 @@
    "q": "Zal ik koffie ___?",
    "o": [
     "zetten",
-    "opzetten",
+    "inzetten",
     "neerzetten"
    ],
    "a": "zetten",
@@ -27186,7 +27457,7 @@
    "q": "Wil je de boeken na gebruik ___ in de kast?",
    "o": [
     "terugzetten",
-    "wegzetten",
+    "aanzetten",
     "overzetten"
    ],
    "a": "terugzetten",
@@ -27354,7 +27625,7 @@
    "q": "Hij werd door de pers ___ als een leugenaar.",
    "o": [
     "weggezet",
-    "neergezet",
+    "voortgezet",
     "opgezet"
    ],
    "a": "weggezet",
@@ -27524,7 +27795,7 @@
    "q": "Ik haal mijn dochter om vier uur ___ van school.",
    "o": [
     "op",
-    "af",
+    "over",
     "in"
    ],
    "a": "op",
@@ -27646,7 +27917,7 @@
    "q": "Ik moet vanavond ___; het project moet morgen af.",
    "o": [
     "overwerken",
-    "doorwerken",
+    "meewerken",
     "uitwerken"
    ],
    "a": "overwerken",
@@ -27743,7 +28014,7 @@
    "o": [
     "bewerkt",
     "verwerkt",
-    "bijgewerkt"
+    "afgewerkt"
    ],
    "a": "bewerkt",
    "en": "I edited the photo so that it is lighter.",
@@ -28091,7 +28362,7 @@
    "rule": "Houden met een voorvoegsel"
   },
   {
-   "q": "Bij de stemming ___ drie leden zich van stemming.",
+   "q": "Drie leden ___ zich van stemming.",
    "o": [
     "onthielden",
     "behielden",
