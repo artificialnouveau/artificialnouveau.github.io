@@ -308,7 +308,7 @@
     // the same kind of game together, so the screen does not change after every question
     const order = [...new Set(out.map(it => it.engine))];
     let items = order.flatMap(e => out.filter(it => it.engine === e));
-    if (hard) items = items.map(it => it.pair ? Object.assign({}, it.pair, { topic: it.topic, topicId: it.topicId, gameId: it.gameId, engine: it.engine }) : it);
+    if (hard) items = items.map(it => it.zwaar || it.pair ? Object.assign({}, it.zwaar || it.pair, { topic: it.topic, topicId: it.topicId, gameId: it.gameId, engine: it.engine }) : it);
     const S = new Session({ id: 'kaart', title: (test ? (testKind === 'groep' ? 'Toets: alles uit ' : 'Toets: ') : '') + row.title, engine: 'mix', topics: [], slug, testKind }, items, 'kaart');
     S.mixed = true; S.hard = hard;
     if (test) { S.maxHearts = 0; S.hearts = Infinity; } // a test always runs to the end
@@ -539,7 +539,8 @@
     else items = itemsFor(game, data, null);
     if (!items.length) { alert('Hier staan nog geen oefeningen in.'); location.hash = '#/'; return; }
     // Zwaar on a word question: type the Dutch for the English (the pair it was made from)
-    if (hard) items = items.map(it => it.pair ? Object.assign({}, it.pair, { topic: it.topic, topicId: it.topicId, gameId: it.gameId }) : it);
+    // De / het: its own Zwaar question (it.zwaar: a whole phrase to type)
+    if (hard) items = items.map(it => it.zwaar || it.pair ? Object.assign({}, it.zwaar || it.pair, { topic: it.topic, topicId: it.topicId, gameId: it.gameId }) : it);
     const pool = items;
     const n = topic && topic.round ? topic.round : ENGINES[hard ? 'typ' : game.engine].round;
     if (!topic && items.some(it => it.kind === 'set')) {
@@ -554,7 +555,7 @@
     const S = new Session(game, items, mode);
     S.hard = hard;
     // for Zwaar: other words with the same meaning also count
-    S.pool = hard ? allItems(game, data).map(it => it.pair || it) : pool;
+    S.pool = hard ? allItems(game, data).map(it => it.zwaar || it.pair || it) : pool;
     $('#stageTitle').textContent = game.title + (mode === 'fouten' ? ': fouten' : topic && game.topics.length > 1 ? ': ' + topic.label : multi ? (multi.length > 2 ? ': ' + multi.length + ' onderwerpen door elkaar' : ': ' + multi.map(t => t.label).join(' + ')) : '') + (hard ? ' (zwaar)' : '');
     show('stage');
     current = { S };

@@ -479,7 +479,26 @@
     return [...seen].map(([n, { art, en }]) => ({
       kind: 'choice', key: 'dh:' + n, q: '___ ' + esc(n) + (en ? ' <span class="q-hint">' + esc(en.split(' / ')[0]) + '</span>' : ''),
       o: ['de', 'het'], a: art, x: '<b>' + art + ' ' + esc(n) + '</b>. ' + deHetHint(n, art, seen),
+      zwaar: deHetZwaar(n, art, en, seen),
     }));
+  }
+  // De / het Zwaar: type a whole phrase, so de or het decides the adjective and the word before it:
+  // een groot huis / een grote tafel (only een + het-woord has no -e); dit nieuwe huis / deze nieuwe tafel
+  const DH_ADJ = [['groot', 'grote'], ['klein', 'kleine'], ['nieuw', 'nieuwe'], ['oud', 'oude'], ['goed', 'goede'], ['ander', 'andere'], ['mooi', 'mooie'], ['belangrijk', 'belangrijke']];
+  function deHetZwaar(n, art, en, seen) {
+    const [adj, adjE] = pick(DH_ADJ), het = art === 'het', withEen = Math.random() < 0.6;
+    const ans = withEen ? 'een ' + (het ? adj : adjE) + ' ' + n : (het ? 'dit ' : 'deze ') + adjE + ' ' + n;
+    return {
+      kind: 'write', key: 'dh:' + n, html: true,
+      q: (withEen ? '<b>een</b> + <b>' + adj + '</b> + <b>' + esc(n) + '</b>' : '<b>dit / deze</b> + <b>' + adj + '</b> + <b>' + esc(n) + '</b>') +
+        (en ? ' <span class="q-hint">' + esc(en.split(' / ')[0]) + '</span>' : ''),
+      hint: withEen ? 'Typ de woorden als één stukje, met de goede vorm van het bijvoeglijk naamwoord.' : 'Kies dit of deze en typ het hele stukje.',
+      a: [ans], show: ans,
+      x: '<b>' + art + ' ' + esc(n) + '</b>. ' + deHetHint(n, art, seen) + '<br>' +
+        (withEen ? (het ? 'Een <b>het</b>-woord met <b>een</b>: het bijvoeglijk naamwoord krijgt <b>geen -e</b> (een ' + adj + ' ' + esc(n) + ').' : 'Een <b>de</b>-woord: het bijvoeglijk naamwoord krijgt altijd <b>-e</b> (een ' + adjE + ' ' + esc(n) + ').')
+          : (het ? '<b>Het</b>-woord: <b>dit</b> (dichtbij) / <b>dat</b> (ver weg).' : '<b>De</b>-woord: <b>deze</b> (dichtbij) / <b>die</b> (ver weg).') + ' Na dit / deze krijgt het bijvoeglijk naamwoord altijd <b>-e</b>.'),
+      rule: het ? 'Het-woord: een ' + adj + ', dit ' + adjE : 'De-woord: een ' + adjE + ', deze ' + adjE,
+    };
   }
 
   // NL <-> EN pairs for the matching game

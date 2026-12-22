@@ -430,7 +430,7 @@
         q = esc(it.en); hint = 'Typ het Nederlandse woord of de uitdrukking.';
         input.placeholder = 'Typ het Nederlands...';
       } else if (it.kind === 'write') {
-        q = esc(it.q); hint = it.hint || 'Typ de hele zin.';
+        q = it.html ? it.q : esc(it.q); hint = it.hint || 'Typ de hele zin.';
         input.placeholder = 'Typ de zin...';
       } else {
         q = gapHtml(it.q);
