@@ -183,7 +183,7 @@
     return '#/kaart/' + slugOf(row.title) + (hard ? '/zwaar' : '');
   }
   const cardHasHard = row => rowGames(row).every(id => { const g = GAMES.find(x => x.id === id); return g && hasHard(g); });
-  // Toets: a test over a card (all its topics) or a whole group (all its cards): questions spread evenly, it always runs
+  // Toets: a test over a card (all its topics) or a whole group ("Toets: alles uit <group>", all its cards): questions spread evenly, it always runs
   // to the end (no hearts), and the end screen gives the score per topic. #/toets/kaart/<slug>, #/toets/groep/<slug>
   const TEST_N = { kaart: 20, groep: 30 };
   function testOf(kind, slug) {
@@ -221,7 +221,7 @@
     const order = [...new Set(out.map(it => it.engine))];
     let items = order.flatMap(e => out.filter(it => it.engine === e));
     if (hard) items = items.map(it => it.pair ? Object.assign({}, it.pair, { topic: it.topic, topicId: it.topicId, gameId: it.gameId, engine: it.engine }) : it);
-    const S = new Session({ id: 'kaart', title: (test ? (testKind === 'groep' ? 'Hoofdstuktoets: ' : 'Toets: ') : '') + row.title, engine: 'mix', topics: [], slug, testKind }, items, 'kaart');
+    const S = new Session({ id: 'kaart', title: (test ? (testKind === 'groep' ? 'Toets: alles uit ' : 'Toets: ') : '') + row.title, engine: 'mix', topics: [], slug, testKind }, items, 'kaart');
     S.mixed = true; S.hard = hard;
     if (test) { S.maxHearts = 0; S.hearts = Infinity; } // a test always runs to the end
     // Zwaar: other words with the same meaning count too, from every game in this card (as in a single game)
@@ -237,7 +237,7 @@
       lab + (best != null ? ' <b>' + best + '%</b>' : '') + '</a>';
   }
   function groupTestHtml(gr) {
-    return '<div class="hub-test"><span><b>Hoofdstuktoets</b> ' + TEST_N.groep + ' vragen uit alle kaarten van ' + esc(gr.group) + ', met je score per onderwerp.</span>' + testBtn('groep', gr.group, 'Start de toets') + '</div>';
+    return '<div class="hub-test"><span><b>Toets: alles uit ' + esc(gr.group) + '</b><br>' + TEST_N.groep + ' vragen uit alle kaarten hieronder door elkaar. Geen game over; aan het eind zie je je score per onderwerp.</span>' + testBtn('groep', gr.group, 'Start de toets') + '</div>';
   }
   function skillRowHtml(row) {
     const [gid] = row.play.split('/'), g = GAMES.find(x => x.id === gid);
@@ -334,7 +334,7 @@
       const rows = [...new Set(es.map(e => e.row))];
       return '<details class="hf-grp" data-grp="' + esc(gr.group) + '"' + (closed.has(gr.group) ? '' : ' open') + '><summary><span class="sk-caret" aria-hidden="true"></span><b>' + esc(gr.group) + '</b>' +
         '<span class="hf-gn">' + es.length + ' onderwerp' + (es.length === 1 ? '' : 'en') + '</span></summary>' +
-        '<div class="hf-gtest">' + testBtn('groep', gr.group, 'Hoofdstuktoets') + '</div>' +
+        '<div class="hf-gtest">' + testBtn('groep', gr.group, 'Toets: alles uit ' + gr.group) + '</div>' +
         rows.map(title => {
           const row = gr.rows.find(r => r.title === title), many = row && row.parts.length > 1;
           return '<div class="hf-card"><div class="hf-card-h"><h4>' + esc(title) + '</h4>' +
