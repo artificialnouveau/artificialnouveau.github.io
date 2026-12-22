@@ -198,7 +198,7 @@
     'Woordenschat': 'B2', 'Woorden die op elkaar lijken': 'B1', 'Woorden per situatie': 'B1', 'Cijfers, grafieken en tabellen': 'B1', 'Veelgebruikte zinnen': 'B1', 'Spreken': 'B1',
     'Woordcombinaties': 'B2', 'Plegen': 'B2', 'Raken': 'B2', 'Gaan': 'B1', 'Stellen': 'B2', 'Kijken': 'B1', 'Leiden': 'B2', 'Lichten': 'B2',
     'Geven': 'B1', 'Staan': 'B1', 'Vallen': 'B1', 'Denken': 'B1', 'Vangen': 'B2', 'Maken': 'B1', 'Slaan': 'B1', 'Doen': 'B1', 'Zetten': 'B1', 'Halen': 'B1', 'Werken': 'B1', 'Lopen': 'B1', 'Houden': 'B1', 'Laten': 'B1',
-    'De of het': 'A2', 'Sterke en zwakke werkwoorden': 'A2', 'Werkwoordstijden': 'B1', 'Hebben of zijn, had of was': 'A2', 'Dictee': 'B1',
+    'De of het': 'A2', 'Sterke en zwakke werkwoorden': 'B1', 'Werkwoordstijden': 'B1', 'Hebben of zijn, had of was': 'A2', 'Dictee': 'B1',
     'Moet, hoeft of mag': 'B1', 'Zou(den)': 'B2', 'Zich': 'B1',
     'Conjuncties': 'B1', 'Omdat en daarom': 'B1', 'Signaalwoorden': 'B2', 'Lezen': 'B2', 'Voorzetsels': 'B1', 'Er': 'B2', 'Daar + voorzetsel': 'B2',
     'Betrekkelijke voornaamwoorden': 'B1', 'Vergelijken': 'A2', 'Zijn, haar, hun, hen': 'A2', 'Niet / geen, mooi / mooie': 'A2',
@@ -648,7 +648,9 @@
     const tab = currentTab();
     if (tab === 'werk') { panel.innerHTML = hubFocusHtml() + hubCommonHtml(); return; }
     const gr = SKILLS.find(g => g.group === tab);
-    panel.innerHTML = groupTestHtml(gr) + '<ul class="sk-list">' + gr.rows.map(skillRowHtml).join('') + '</ul>';
+    // easiest first: A2, then B1, then B2 (the order within a level stays as written)
+    const byLevel = gr.rows.map((r, i) => [r, i]).sort((x, y) => cefrOf(x[0].title).localeCompare(cefrOf(y[0].title)) || x[1] - y[1]).map(x => x[0]);
+    panel.innerHTML = groupTestHtml(gr) + '<ul class="sk-list">' + byLevel.map(skillRowHtml).join('') + '</ul>';
   }
   document.addEventListener('click', e => {
     const t = e.target.closest('[data-tab]');
@@ -709,6 +711,21 @@
         (r.ex ? '<div class="trick-ex"><span class="trick-ex-h">Bijvoorbeeld:</span> ' + r.ex + '</div>' : '') + '</div>' : '');
   }
 
+  // the tables of a topic's rule that are about this question: a word-set table by its title, else the tables
+  // whose first column holds the answer. null when that is all of them or none (then the sheet shows everything)
+  function questionTables(r, it) {
+    const tables = (r && r.tables) || [];
+    if (tables.length < 2 || !it) return null;
+    const plain = x => String(x || '').replace(/<[^>]+>/g, ' ').replace(/&[a-z]+;/g, ' ').toLowerCase().replace(/\s+/g, ' ').trim();
+    const title = plain(it.title);
+    let hit = title ? tables.filter(tb => plain(tb.t).startsWith(title)) : [];
+    if (!hit.length) {
+      const ans = [].concat(it.a || [], it.nl || [], it.show || []).map(plain).filter(a => a && a.length > 1);
+      const has = (cell, a) => new RegExp('(^|[^a-zà-ÿ])' + a.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '($|[^a-zà-ÿ])').test(plain(cell));
+      hit = tables.filter(tb => (tb.r || []).some(row => ans.some(a => has(row[0], a))));
+    }
+    return hit.length && hit.length < tables.length ? hit : null;
+  }
   // Rule sheet during a game: the rule of the current question's topic, the game's other rules folded below.
   // The game waits (Pause.on) until you close it.
   let sheetFocus = null;
@@ -724,7 +741,14 @@
     const sh = $('#ruleSheet');
     sh.innerHTML = '<div class="rs-card"><div class="rs-top"><h2>' + (here ? 'Regel: ' + esc(here.label) : 'Regels: ' + esc(game.title)) + '</h2>' +
       '<button type="button" class="btn btn-small" data-rs-close="1">Terug naar het spel</button></div>' +
-      (here ? ruleBodyHtml(rules[here.id]) : '') +
+      (here ? (() => {
+        // only the tables about this question, the rest of the topic folded away
+        const r = rules[here.id], hit = questionTables(r, it);
+        if (!hit) return ruleBodyHtml(r);
+        const rest = r.tables.filter(tb => !hit.includes(tb));
+        return ruleBodyHtml(Object.assign({}, r, { tables: hit })) +
+          '<details class="rs-more"><summary>Alle tabellen van ' + esc(here.label) + ' (' + rest.length + ' meer)</summary>' + rest.map(ruleTable).join('') + '</details>';
+      })() : '') +
       (others.length ? (here ? '<h3 class="rs-more-h">Andere regels van ' + esc(game.title) + '</h3>' : '') + others.map(t =>
         '<details class="rs-more"' + (here || others.length > 1 ? '' : ' open') + '><summary>' + esc(t.label) + '</summary>' + ruleBodyHtml(rules[t.id]) + '</details>').join('') : '') +
       (!here && !others.length ? '<p class="hc-note">Voor dit spel is er geen regelkaart.</p>' : '') + '</div>';
