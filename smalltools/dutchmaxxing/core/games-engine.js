@@ -10,7 +10,7 @@
   const ROUND = { runner: 15, bomb: 12, boss: 15, build: 8, match: 18 };
   const ENGINE_LABEL = { runner: 'Renner', bomb: 'Bom', boss: 'Baasgevecht', build: 'Bouwer', match: 'Koppelen' };
   const ENGINE_HOW = {
-    runner: 'Weet je het? Tik op het goede poortje of druk 1, 2 of 3: je kiest meteen (sneller = meer punten). Of wissel van baan met de pijltjes en wacht.',
+    runner: 'Tik op het goede poortje of druk 1, 2 of 3: je kiest meteen (sneller = meer punten). Toetsenbord: pijltje omhoog/omlaag wisselt van baan, rechts rent meteen door het poortje, links stapt terug voor meer bedenktijd.',
     match: 'Tik een Nederlands woord en dan de betekenis. Elk goed paar laat de voorbeeldzin zien.',
     bomb: 'Kies het goede antwoord voordat de lont op is. Tik, klik of druk 1 tot 5.',
     boss: 'Typ het antwoord en druk Enter. Elk goed antwoord is een klap voor de baas.',
@@ -256,7 +256,7 @@
   function showFeedback(html, onGo) {
     const fb = $('#feedback');
     fb.innerHTML = '<div class="fb-card"><div class="fb-title">Oeps!</div>' + html +
-      '<button class="btn btn-go" id="fbGo">Verder <span class="kbd">Enter</span></button></div>';
+      '<button class="btn btn-go" id="fbGo">Verder <span class="kbd">&rarr;</span></button></div>';
     fb.hidden = false;
     const t0 = performance.now();
     const go = () => { if (performance.now() - t0 < 300) return; fb.hidden = true; fb.innerHTML = ''; feedbackGo = null; onGo(); };
@@ -339,9 +339,6 @@
       const l = e.target.closest('.rn-lane, .rn-door');
       if (l && live) { e.preventDefault(); setLane(+l.dataset.l); go(); }
     });
-    const goBtn = el('button', 'btn btn-go rn-go', 'Ga! <span class="kbd">Enter</span>');
-    goBtn.type = 'button'; goBtn.onclick = go;
-    field.appendChild(goBtn);
     setup();
     return {
       key(e) {
@@ -349,7 +346,9 @@
         if (e.key === 'ArrowUp' || e.key === 'w') { setLane(lane - 1); e.preventDefault(); }
         else if (e.key === 'ArrowDown' || e.key === 's') { setLane(lane + 1); e.preventDefault(); }
         else if (/^[1-3]$/.test(e.key) && +e.key <= n) { setLane(+e.key - 1); go(); }
-        else if (e.key === 'Enter' || e.key === ' ') { go(); e.preventDefault(); }
+        else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'Enter' || e.key === ' ') { go(); e.preventDefault(); }
+        // left: step back from the gate for more thinking time
+        else if (e.key === 'ArrowLeft' || e.key === 'a') { prog = Math.max(0, prog - 0.25); place(); e.preventDefault(); }
       },
       stop() { stopLoop(); },
     };
@@ -863,6 +862,12 @@
   }
 
   // Rules page: #/regels/<game>[/<topic>]
+  // a rules table: { t: caption, h: [headers], r: [[cells]] }; cells may hold simple HTML (b, i, s)
+  function ruleTable(tb) {
+    return '<div class="rule-table-wrap">' + (tb.t ? '<h3>' + tb.t + '</h3>' : '') + '<table class="rule-table">' +
+      (tb.h ? '<thead><tr>' + tb.h.map(c => '<th>' + c + '</th>').join('') + '</tr></thead>' : '') +
+      '<tbody>' + tb.r.map(row => '<tr>' + row.map(c => '<td>' + c + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>';
+  }
   async function renderRules(id, topicId) {
     stopCurrent();
     const game = GAMES.find(g => g.id === id);
@@ -880,7 +885,8 @@
         const r = rules[t.id];
         if (!r) return '';
         const l = Stats.level(Stats.get(id, t.id));
-        return '<section class="rule-card" id="r-' + t.id + '"><h2>' + esc(t.label) + (l.pct != null ? ' <span class="pg-chip pg-' + l.cls + '">' + l.pct + '% &middot; ' + l.lab + '</span>' : '') + '</h2><ul>' + r.points.map(p => '<li>' + p + '</li>').join('') + '</ul>' +
+        return '<section class="rule-card" id="r-' + t.id + '"><h2>' + esc(t.label) + (l.pct != null ? ' <span class="pg-chip pg-' + l.cls + '">' + l.pct + '% &middot; ' + l.lab + '</span>' : '') + '</h2>' + (r.tables || []).map(ruleTable).join('') +
+          ((r.points || []).length ? '<ul>' + r.points.map(p => '<li>' + p + '</li>').join('') + '</ul>' : '') +
           (r.trick ? '<div class="rule-trick"><span class="trick-lab">Trucje</span> ' + r.trick + '</div>' : '') +
           '<div class="rule-btns"><a class="btn" href="#/spel/' + id + '/' + t.id + '">Speel: ' + esc(t.label) + '</a>' +
           (r.more || []).map(m => '<a class="btn btn-ghost" href="' + esc(m.href) + '">' + esc(m.label) + '</a>').join('') + '</div></section>';
@@ -900,7 +906,17 @@
     route();
   });
 
+  // top-left back link: hub goes back to Dutchmaxxing, everything else back to the hub
+  function backLink() {
+    const b = $('.sh-back'); if (!b) return;
+    const inHub = !location.hash || location.hash === '#' || location.hash === '#/';
+    b.href = inHub ? './' : '#/';
+    b.classList.toggle('to-hub', !inHub);
+    b.setAttribute('aria-label', inHub ? 'Terug naar Dutchmaxxing' : 'Terug naar de Speelhal');
+    b.innerHTML = '&larr;<span> ' + (inHub ? 'Dutchmaxxing' : 'Speelhal') + '</span>';
+  }
   function route() {
+    backLink();
     if (location.hash === '#/mix') { startMix(); return; }
     if (location.hash === '#/voortgang') { renderProgress(); return; }
     const r = /^#\/regels\/([\w-]+)(?:\/([\w-]+))?$/.exec(location.hash);
@@ -912,7 +928,7 @@
 
   // ---------- global input ----------
   keyHandler = e => {
-    if (feedbackGo && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); feedbackGo(); return; }
+    if (feedbackGo && (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowRight')) { e.preventDefault(); feedbackGo(); return; }
     if (e.key === 'Escape' && !$('#stage').hidden) { location.hash = '#/'; return; }
     if (e.target.tagName === 'INPUT') return;
     if (current && current.engine && !feedbackGo) current.engine.key(e);

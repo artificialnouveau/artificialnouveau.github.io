@@ -47,7 +47,7 @@ h1, h2, h3, .sh-logo, .hud-title { font-family: 'Syne', sans-serif; font-weight:
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
   padding: 10px 16px; background: var(--ink); color: #fff; border-bottom: 6px solid var(--mondrian-red);
 }
-.sh-back { color: #fff; text-decoration: none; font-weight: 600; font-size: 14px; }
+.sh-back { color: #fff; text-decoration: none; font-weight: 600; font-size: 14px; white-space: nowrap; }
 .sh-logo {
   color: var(--mondrian-yellow); text-decoration: none; font-size: 26px; letter-spacing: 3px;
   text-shadow: 3px 3px 0 var(--mondrian-red);
@@ -352,6 +352,14 @@ h1, h2, h3, .sh-logo, .hud-title { font-family: 'Syne', sans-serif; font-weight:
 .rule-card.flash { animation: flash 1.2s ease-out; }
 .rule-card h2 { font-size: 21px; margin-bottom: 8px; }
 .rule-card ul { padding-left: 20px; display: grid; gap: 7px; font-size: 16px; line-height: 1.5; }
+.rule-table-wrap { overflow-x: auto; margin: 4px 0 14px; -webkit-overflow-scrolling: touch; }
+.rule-table-wrap h3 { font-size: 15px; margin: 0 0 6px; }
+.rule-table { border-collapse: collapse; width: 100%; font-size: 15px; line-height: 1.4; border: 3px solid var(--ink); }
+.rule-table th { background: var(--ink); color: #fff; text-align: left; font-weight: 700; padding: 6px 10px; white-space: nowrap; }
+.rule-table td { padding: 6px 10px; border-top: 2px solid #ddd; vertical-align: top; }
+.rule-table tbody tr:nth-child(even) td { background: #f6f3e6; }
+.rule-table td:first-child { font-weight: 600; }
+.rule-card ul + .rule-table-wrap, .rule-table-wrap + ul { margin-top: 10px; }
 .rule-trick { margin-top: 12px; background: #fff6c2; border: 3px solid var(--ink); border-radius: 12px; padding: 10px 12px; font-size: 15px; line-height: 1.5; }
 .rule-trick .trick-lab { display: inline-block; font-weight: 700; background: var(--ink); color: var(--mondrian-yellow); border-radius: 6px; padding: 0 7px; margin-right: 6px; }
 .rule-btns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
@@ -445,6 +453,11 @@ h1, h2, h3, .sh-logo, .hud-title { font-family: 'Syne', sans-serif; font-weight:
   main { padding: 10px 10px 40px; }
   .sh-header { padding: 8px 10px; }
   .sh-back span { display: none; }
+  .sh-back.to-hub span { display: inline; }
+  .sh-back.to-hub { font-size: 13px; }
+  .rule-table { font-size: 14px; }
+  .rule-table th, .rule-table td { padding: 5px 7px; }
+  #soundBtn { white-space: nowrap; }
   .sh-logo { font-size: 21px; letter-spacing: 2px; }
   .hub-intro { gap: 12px; margin: 4px 0 10px; }
   .hub-intro h1 { font-size: 27px; }

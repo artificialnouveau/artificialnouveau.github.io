@@ -3,148 +3,784 @@
  "werkwoordbaas": {
   "presens": {
    "points": [
-    "<b>ik</b> = de stam: infinitief min <i>-en</i> (werken &rarr; werk, worden &rarr; word).",
+    "<b>Stam</b> = infinitief min <i>-en</i>: werken &rarr; werk, worden &rarr; word.",
     "Spelling van de stam: lange klinker blijft lang (lopen &rarr; loop), dubbele medeklinker wordt enkel (zitten &rarr; zit), v &rarr; f en z &rarr; s (geven &rarr; geef, verhuizen &rarr; verhuis).",
-    "<b>jij / u / hij / zij / het</b> = stam + t: werkt, <b>wordt</b>, <b>vindt</b>. Eindigt de stam al op t, dan geen extra t: zit, praat.",
-    "<b>Jij/je ná het werkwoord: geen t.</b> Word jij? Morgen vind je... Maar u en hij houden de t: Wordt u? Vindt hij?",
-    "<b>wij / jullie / zij</b> = de infinitief: werken, worden.",
-    "Onregelmatig: zijn (ben, bent, is), hebben (heb, hebt, heeft), kunnen (kan, kunt/kan), willen (wil, wilt/wil), zullen (zal, zult/zal), mogen (mag), gaan/staan/slaan/doen/zien/komen (ga, gaat)."
+    "Alleen <b>jij/je</b> verliest de t na het werkwoord. <b>U</b> en <b>hij</b> houden de t: Wordt u? Vindt hij?"
    ],
-   "trick": "De <b>loop-test</b>: zet <i>lopen</i> op dezelfde plek. Hoor je een t (hij loopt), schrijf dan stam + t (hij wordt). Geen t (ik loop, loop jij?), dan alleen de stam (ik word, word jij?)."
+   "trick": "De <b>loop-test</b>: zet <i>lopen</i> op dezelfde plek. Hoor je een t (hij loopt), schrijf dan stam + t (hij wordt). Geen t (ik loop, loop jij?), dan alleen de stam (ik word, word jij?).",
+   "tables": [
+    {
+     "t": "Regelmatig",
+     "h": [
+      "Wie",
+      "Regel",
+      "werken",
+      "worden",
+      "vinden"
+     ],
+     "r": [
+      [
+       "ik",
+       "stam",
+       "werk",
+       "word",
+       "vind"
+      ],
+      [
+       "jij, u, hij, zij, het",
+       "stam + t",
+       "werkt",
+       "wordt",
+       "vindt"
+      ],
+      [
+       "jij/je <i>na</i> het werkwoord",
+       "stam (geen t)",
+       "werk jij?",
+       "word jij?",
+       "vind je?"
+      ],
+      [
+       "wij, jullie, zij",
+       "infinitief",
+       "werken",
+       "worden",
+       "vinden"
+      ]
+     ]
+    },
+    {
+     "t": "Onregelmatig",
+     "h": [
+      "",
+      "ik",
+      "jij / u",
+      "hij / zij",
+      "wij / jullie / zij"
+     ],
+     "r": [
+      [
+       "zijn",
+       "ben",
+       "bent",
+       "is",
+       "zijn"
+      ],
+      [
+       "hebben",
+       "heb",
+       "hebt (u heeft)",
+       "heeft",
+       "hebben"
+      ],
+      [
+       "kunnen",
+       "kan",
+       "kunt / kan",
+       "kan",
+       "kunnen"
+      ],
+      [
+       "willen",
+       "wil",
+       "wilt / wil",
+       "wil",
+       "willen"
+      ],
+      [
+       "zullen",
+       "zal",
+       "zult / zal",
+       "zal",
+       "zullen"
+      ],
+      [
+       "mogen",
+       "mag",
+       "mag",
+       "mag",
+       "mogen"
+      ],
+      [
+       "gaan (staan, slaan, doen, zien)",
+       "ga",
+       "gaat",
+       "gaat",
+       "gaan"
+      ]
+     ]
+    }
+   ]
   },
   "imperfectum": {
    "points": [
     "<b>Zwakke werkwoorden</b>: stam + -te/-ten of -de/-den, volgens 't kofschip (zie de Werkwoordrenner).",
     "<b>Sterke werkwoorden</b>: de klinker verandert en het enkelvoud krijgt geen uitgang: lezen &rarr; las, schrijven &rarr; schreef.",
     "Meervoud = enkelvoud + en, met spellingregels: las &rarr; lazen, gaf &rarr; gaven, schreef &rarr; schreven.",
-    "Veelvoorkomende rijtjes: <b>ij-ee-e</b> blijven, bleef, gebleven; <b>ie-oo-o</b> kiezen, koos, gekozen; <b>i-o-o</b> beginnen, begon, begonnen; <b>e-a-e</b> eten, at, gegeten; <b>a-oe-a</b> dragen, droeg, gedragen.",
-    "Scheidbaar: het deel staat aan het eind van de zin: Ik <b>stond</b> om zeven uur <b>op</b>.",
-    "Echt onregelmatig, uit je hoofd: was/waren, had, ging, kwam, zag, deed, kon, mocht, moest, wilde."
+    "Scheidbaar: het deel staat aan het eind van de zin: Ik <b>stond</b> om zeven uur <b>op</b>."
    ],
-   "trick": "Leer sterke werkwoorden altijd als rijtje van drie (kiezen, koos, gekozen). Het rijtje laat ook het deelwoord zien, dus je oefent het perfectum gratis mee."
+   "trick": "Leer sterke werkwoorden altijd als rijtje van drie (kiezen, koos, gekozen). Het rijtje laat ook het deelwoord zien, dus je oefent het perfectum gratis mee.",
+   "tables": [
+    {
+     "t": "Rijtjes",
+     "h": [
+      "Patroon",
+      "Infinitief",
+      "Imperfectum (ev / mv)",
+      "Perfectum"
+     ],
+     "r": [
+      [
+       "zwak (-te)",
+       "werken",
+       "werkte / werkten",
+       "heeft gewerkt"
+      ],
+      [
+       "zwak (-de)",
+       "wonen",
+       "woonde / woonden",
+       "heeft gewoond"
+      ],
+      [
+       "ij &rarr; ee &rarr; e",
+       "blijven",
+       "bleef / bleven",
+       "is gebleven"
+      ],
+      [
+       "ie &rarr; oo &rarr; o",
+       "kiezen",
+       "koos / kozen",
+       "heeft gekozen"
+      ],
+      [
+       "i &rarr; o &rarr; o",
+       "beginnen",
+       "begon / begonnen",
+       "is begonnen"
+      ],
+      [
+       "e &rarr; a &rarr; e",
+       "eten",
+       "at / aten",
+       "heeft gegeten"
+      ],
+      [
+       "a &rarr; oe &rarr; a",
+       "dragen",
+       "droeg / droegen",
+       "heeft gedragen"
+      ]
+     ]
+    },
+    {
+     "t": "Echt onregelmatig: uit je hoofd",
+     "h": [
+      "Infinitief",
+      "Imperfectum (ev / mv)",
+      "Perfectum"
+     ],
+     "r": [
+      [
+       "zijn",
+       "was / waren",
+       "is geweest"
+      ],
+      [
+       "hebben",
+       "had / hadden",
+       "heeft gehad"
+      ],
+      [
+       "gaan",
+       "ging / gingen",
+       "is gegaan"
+      ],
+      [
+       "komen",
+       "kwam / kwamen",
+       "is gekomen"
+      ],
+      [
+       "zien",
+       "zag / zagen",
+       "heeft gezien"
+      ],
+      [
+       "doen",
+       "deed / deden",
+       "heeft gedaan"
+      ],
+      [
+       "kunnen",
+       "kon / konden",
+       "heeft gekund"
+      ],
+      [
+       "mogen",
+       "mocht / mochten",
+       "heeft gemogen"
+      ],
+      [
+       "moeten",
+       "moest / moesten",
+       "heeft gemoeten"
+      ],
+      [
+       "willen",
+       "wilde / wilden",
+       "heeft gewild"
+      ]
+     ]
+    }
+   ]
   },
   "perfectum": {
    "points": [
     "Perfectum = <b>hebben of zijn + voltooid deelwoord</b>, en het deelwoord staat aan het eind.",
-    "<b>Ben/heb + derde vorm, nooit de verleden tijd.</b> Elk werkwoord heeft drie vormen: werken, werkte, <b>gewerkt</b>; lezen, las, <b>gelezen</b>; vertrekken, vertrok, <b>vertrokken</b>. Imperfectum: ik vertrok. Perfectum: ik ben <b>vertrokken</b> (niet <s>ben vertrok</s>), net als Engels I left / I have left.",
-    "<b>Waar komt de -en vandaan?</b> Sterke werkwoorden (de klinker verandert) maken het deelwoord met ge + stam + <b>-en</b>: gelezen, gegeten, geschreven. Die -en is geen meervoud. Zwakke werkwoorden: ge + stam + t/d (gewerkt, gewoond).",
+    "De <b>-en</b> van een sterk deelwoord (gelezen, vertrokken) is <b>geen meervoud</b>: hij heeft beschreven, wij hebben beschreven. Alleen heeft/hebben verandert.",
     "<b>Verwarrend</b>: soms is het deelwoord gelijk aan het meervoud van de verleden tijd. Wij <b>vertrokken</b> (imperfectum, we left) en ik ben <b>vertrokken</b> (perfectum, I have left). Staat er ben/heb/is/heeft of had/was in de zin? Dan is het het deelwoord.",
     "<b>Zijn</b> bij verandering van plaats of toestand: gaan, komen, vertrekken, worden, blijven, sterven, beginnen. De meeste andere werkwoorden: <b>hebben</b>.",
-    "Lopen, fietsen, rijden: met een richting <b>zijn</b> (ik ben naar huis gelopen), zonder richting <b>hebben</b> (ik heb een uur gelopen).",
-    "Zwak deelwoord: ge + stam + t of d volgens 't kofschip: gewerkt, gewoond. Stam op d of t: niets extra (geantwoord, gezet).",
-    "<b>Geen ge-</b> bij be-, ge-, her-, ont-, ver-, er- en onscheidbaar onder-/over-: betaald, vergeten, onderzocht, overschreden.",
-    "Scheidbaar: ge in het midden: opgestaan, afgemaakt, aangetoond.",
-    "<b>Nooit de infinitief</b>: heeft verminderd (niet <s>verminderen</s>), is onderzocht.",
-    "Modaal + werkwoord: dubbele infinitief: ik heb <b>moeten</b> werken (niet <s>gemoeten</s>)."
+    "Lopen, fietsen, rijden: met een richting <b>zijn</b> (ik ben naar huis gelopen), zonder richting <b>hebben</b> (ik heb een uur gelopen)."
    ],
-   "trick": "Vraag jezelf: <i>is er iets veranderd of verplaatst?</i> Ja: zijn. Nee: hebben. En maak het deelwoord altijd af: ge...t/d of ge...en."
+   "trick": "Vraag jezelf: <i>is er iets veranderd of verplaatst?</i> Ja: zijn. Nee: hebben. En maak het deelwoord altijd af: ge...t/d of ge...en.",
+   "tables": [
+    {
+     "t": "Drie vormen: na ben/heb altijd de derde",
+     "h": [
+      "Type",
+      "Infinitief",
+      "Imperfectum",
+      "Perfectum"
+     ],
+     "r": [
+      [
+       "zwak",
+       "werken",
+       "werkte",
+       "heeft <b>gewerkt</b>"
+      ],
+      [
+       "zwak",
+       "bedoelen",
+       "bedoelde / bedoelden",
+       "heeft <b>bedoeld</b>"
+      ],
+      [
+       "sterk",
+       "lezen",
+       "las / lazen",
+       "heeft <b>gelezen</b>"
+      ],
+      [
+       "sterk",
+       "beschrijven",
+       "beschreef / beschreven",
+       "heeft <b>beschreven</b>"
+      ],
+      [
+       "sterk",
+       "vertrekken",
+       "vertrok / vertrokken",
+       "is <b>vertrokken</b>"
+      ]
+     ]
+    },
+    {
+     "t": "Zo maak je het deelwoord",
+     "h": [
+      "Soort",
+      "Regel",
+      "Voorbeelden"
+     ],
+     "r": [
+      [
+       "zwak (klinker blijft)",
+       "ge + stam + t/d ('t kofschip)",
+       "gewerkt, gewoond, geantwoord"
+      ],
+      [
+       "sterk (klinker verandert)",
+       "ge + stam + <b>-en</b>",
+       "gelezen, gegeten, geschreven"
+      ],
+      [
+       "be-, ge-, her-, ont-, ver-, er-",
+       "geen ge-",
+       "betaald, bedoeld, beschreven, vergeten, vertrokken"
+      ],
+      [
+       "onder-/over- (onscheidbaar)",
+       "geen ge-",
+       "onderzocht, overschreden"
+      ],
+      [
+       "scheidbaar",
+       "deel + ge + werkwoord",
+       "opgestaan, afgemaakt, aangetoond"
+      ]
+     ]
+    },
+    {
+     "t": "Zwak of sterk? Zeg het imperfectum met hij",
+     "h": [
+      "Hij ...",
+      "Type",
+      "Deelwoord eindigt op"
+     ],
+     "r": [
+      [
+       "bedoel<b>de</b>, werk<b>te</b> (-de / -te erbij)",
+       "zwak",
+       "-d / -t: bedoeld, gewerkt"
+      ],
+      [
+       "beschr<b>ee</b>f, vertr<b>o</b>k (klinker anders)",
+       "sterk",
+       "-en: beschreven, vertrokken"
+      ]
+     ]
+    },
+    {
+     "t": "Veelgemaakte fouten",
+     "h": [
+      "Fout",
+      "Goed",
+      "Waarom"
+     ],
+     "r": [
+      [
+       "<s>ik ben vertrok</s>",
+       "ik ben vertrokken",
+       "na ben/heb: deelwoord, geen verleden tijd"
+      ],
+      [
+       "<s>hij heeft bedoelden</s>",
+       "hij heeft bedoeld",
+       "bedoelden = wij-vorm verleden tijd"
+      ],
+      [
+       "<s>heeft verminderen</s>",
+       "heeft verminderd",
+       "nooit de infinitief"
+      ],
+      [
+       "<s>ik heb gemoeten werken</s>",
+       "ik heb moeten werken",
+       "modaal + werkwoord: dubbele infinitief"
+      ]
+     ]
+    }
+   ]
   },
   "plusquamperfectum": {
    "points": [
-    "Plusquamperfectum = <b>had/hadden of was/waren + voltooid deelwoord</b>. Het is de verleden tijd van het perfectum: heeft gewerkt &rarr; <b>had</b> gewerkt, is vertrokken &rarr; <b>was</b> vertrokken.",
+    "Plusquamperfectum = <b>had/hadden of was/waren + voltooid deelwoord</b>: de verleden tijd van het perfectum.",
     "Je gebruikt het voor iets wat <b>nog eerder</b> gebeurde dan een ander moment in het verleden: Toen ik aankwam, <b>was</b> de trein al <b>vertrokken</b>.",
-    "Enkelvoud: ik/jij/hij <b>had</b>, <b>was</b>. Meervoud: wij/jullie/zij <b>hadden</b>, <b>waren</b>.",
     "Had of was? Dezelfde keuze als hebben of zijn in het perfectum: verandering van plaats of toestand krijgt was (ik was gegaan, hij was geworden), de rest had (ik had gegeten).",
     "Het deelwoord is precies hetzelfde als in het perfectum en staat aan het eind: Ik had het boek al <b>gelezen</b>. Scheidbaar: ik was al <b>opgestaan</b>.",
     "Vaak met <b>al</b>, <b>nadat</b>, <b>toen</b> of <b>voordat</b>: Nadat hij <b>had gegeten</b>, ging hij weg.",
     "Ook voor wensen en onwerkelijke situaties: Als ik dat <b>had geweten</b>, <b>was</b> ik thuisgebleven (if I had known)."
    ],
-   "trick": "Maak eerst het perfectum (hij <i>is</i> vertrokken) en zet dan alleen het hulpwerkwoord in de verleden tijd: is &rarr; <b>was</b>, heeft &rarr; <b>had</b>. Het deelwoord verandert nooit."
+   "trick": "Maak eerst het perfectum (hij <i>is</i> vertrokken) en zet dan alleen het hulpwerkwoord in de verleden tijd: is &rarr; <b>was</b>, heeft &rarr; <b>had</b>. Het deelwoord verandert nooit.",
+   "tables": [
+    {
+     "t": "Van perfectum naar plusquamperfectum",
+     "h": [
+      "",
+      "Perfectum",
+      "Plusquamperfectum"
+     ],
+     "r": [
+      [
+       "ik (hebben)",
+       "ik heb gegeten",
+       "ik <b>had</b> gegeten"
+      ],
+      [
+       "hij (zijn)",
+       "hij is vertrokken",
+       "hij <b>was</b> vertrokken"
+      ],
+      [
+       "wij (hebben)",
+       "wij hebben gelezen",
+       "wij <b>hadden</b> gelezen"
+      ],
+      [
+       "zij mv (zijn)",
+       "zij zijn gegaan",
+       "zij <b>waren</b> gegaan"
+      ]
+     ]
+    }
+   ]
   }
  },
  "werkwoordrenner": {
   "dt": {
    "points": [
     "Presens: <b>hij/jij/u = stam + t</b> (hij wordt, jij vindt). Jij ná het werkwoord: alleen de stam (word jij).",
-    "Verleden tijd zwak: stam eindigt op een letter uit <b>'t kofschip</b> (t, k, f, s, ch, p)? Dan <b>-te</b> (werkte, maakte). Anders <b>-de</b> (woonde, speelde).",
-    "Deelwoord zwak: kofschip-letter? Dan <b>-t</b> (gewerkt). Anders <b>-d</b> (gewoond).",
-    "<b>Let op v en z</b>: kijk naar de infinitief, niet naar de stam. Leven (v) &rarr; leefde, geleefd. Verhuizen (z) &rarr; verhuisde, verhuisd.",
     "Stam op d of t: de uitgang komt er gewoon achter: antwoordde, zette, beantwoord, gezet."
    ],
-   "trick": "'t kofschip = <b>t k f s ch p</b> (ook 'soft ketchup'). Kofschip-letter: harde t. Anders: zachte d."
+   "trick": "'t kofschip = <b>t k f s ch p</b> (ook 'soft ketchup'). Kofschip-letter: harde t. Anders: zachte d.",
+   "tables": [
+    {
+     "t": "'t kofschip (t, k, f, s, ch, p)",
+     "h": [
+      "",
+      "Stam op kofschip-letter",
+      "Andere letter"
+     ],
+     "r": [
+      [
+       "Imperfectum",
+       "-te / -ten: werkte, maakte",
+       "-de / -den: woonde, speelde"
+      ],
+      [
+       "Deelwoord",
+       "-t: gewerkt, gemaakt",
+       "-d: gewoond, gespeeld"
+      ],
+      [
+       "v / z: kijk naar de infinitief",
+       "",
+       "leven &rarr; leefde, geleefd; verhuizen &rarr; verhuisde, verhuisd"
+      ]
+     ]
+    }
+   ]
   },
   "hebben-zijn": {
-   "points": [
-    "<b>Zijn</b>: verandering van plaats of toestand (gaan, komen, vertrekken, vallen, worden, blijven, sterven, groeien, beginnen, stoppen).",
-    "<b>Hebben</b>: alle andere werkwoorden, ook als er een object bij staat.",
-    "Beweging met richting of doel: zijn (ik ben naar Utrecht gefietst). Alleen de activiteit: hebben (ik heb gefietst).",
-    "Ook altijd zijn: zijn (ik ben geweest) en blijven (ik ben gebleven)."
-   ],
-   "trick": "Kun je er een <i>begin- en eindtoestand</i> bij denken (thuis &rarr; Utrecht, kind &rarr; volwassen)? Dan zijn."
+   "points": [],
+   "trick": "Kun je er een <i>begin- en eindtoestand</i> bij denken (thuis &rarr; Utrecht, kind &rarr; volwassen)? Dan zijn.",
+   "tables": [
+    {
+     "t": null,
+     "h": [
+      "Hulpwerkwoord",
+      "Wanneer",
+      "Voorbeelden"
+     ],
+     "r": [
+      [
+       "zijn",
+       "verandering van plaats",
+       "gaan, komen, vertrekken, vallen"
+      ],
+      [
+       "zijn",
+       "verandering van toestand",
+       "worden, sterven, groeien, beginnen, stoppen"
+      ],
+      [
+       "zijn",
+       "altijd",
+       "zijn (ik ben geweest), blijven (ik ben gebleven)"
+      ],
+      [
+       "hebben",
+       "alle andere werkwoorden, ook met een object",
+       "werken, eten, lezen, kopen"
+      ],
+      [
+       "zijn of hebben",
+       "beweging (lopen, fietsen, rijden)",
+       "met richting: ik <b>ben</b> naar Utrecht gefietst; zonder: ik <b>heb</b> gefietst"
+      ]
+     ]
+    }
+   ]
   },
   "had-was": {
    "points": [
-    "<b>Had/hadden</b> hoort bij werkwoorden die in het perfectum <i>hebben</i> krijgen: ik had gewerkt, wij hadden gegeten.",
-    "<b>Was/waren</b> hoort bij werkwoorden die in het perfectum <i>zijn</i> krijgen: verandering van plaats of toestand (gaan, komen, vertrekken, worden, blijven, sterven).",
-    "Enkelvoud had/was, meervoud hadden/waren. Jij en u: jij had, jij was (geen t)."
+    "Jij en u: jij had, jij was (geen t)."
    ],
-   "trick": "Zeg de zin eerst in het perfectum. Heb/heeft wordt had, ben/is wordt was."
+   "trick": "Zeg de zin eerst in het perfectum. Heb/heeft wordt had, ben/is wordt was.",
+   "tables": [
+    {
+     "t": null,
+     "h": [
+      "Perfectum met",
+      "Enkelvoud",
+      "Meervoud",
+      "Voorbeeld"
+     ],
+     "r": [
+      [
+       "hebben",
+       "had",
+       "hadden",
+       "ik had gewerkt, wij hadden gegeten"
+      ],
+      [
+       "zijn",
+       "was",
+       "waren",
+       "hij was vertrokken, zij waren gegaan"
+      ]
+     ]
+    }
+   ]
   }
  },
  "modalen": {
   "modalen": {
    "points": [
-    "<b>moeten</b> = must / have to, positief, <b>zonder te</b>: Ik moet werken.",
     "<b>niet hoeven te</b> = don't have to: Je hoeft niet te komen. Hoeven staat alleen bij een ontkenning of beperking: niet, geen, nooit, alleen (maar), maar, pas, en meestal met <b>te</b>.",
     "<b>Niet moeten</b> klinkt als 'niet willen': 'Ik moet geen koffie' = I don't want coffee.",
-    "<b>niet mogen</b> = must not / not allowed: Je mag hier niet roken.",
-    "Verleden tijd: moest/moesten, hoefde/hoefden, mocht/mochten.",
-    "Perfectum met een tweede werkwoord: <b>dubbele infinitief</b>: ik heb moeten werken, ik heb niet hoeven werken (niet <s>gemoeten</s>, <s>gehoefd</s>).",
-    "Should = <b>zou moeten</b>. Should have = <b>had moeten</b>.",
     "Korte antwoorden: Dat moet. / Dat hoeft niet. / Dat mag niet.",
     "Inversie met je/jij: <b>hoef je</b> (geen t), moet je, mag je."
    ],
-   "trick": "Engels <i>don't have to</i> = <b>hoeven niet te</b>. Engels <i>mustn't</i> = <b>mag niet</b>. Moeten gebruik je bijna alleen positief."
+   "trick": "Engels <i>don't have to</i> = <b>hoeven niet te</b>. Engels <i>mustn't</i> = <b>mag niet</b>. Moeten gebruik je bijna alleen positief.",
+   "tables": [
+    {
+     "t": "Engels naar Nederlands",
+     "h": [
+      "Engels",
+      "Nederlands",
+      "Voorbeeld"
+     ],
+     "r": [
+      [
+       "must / have to",
+       "moeten",
+       "Ik moet werken."
+      ],
+      [
+       "don't have to",
+       "niet hoeven te",
+       "Je hoeft niet te komen."
+      ],
+      [
+       "mustn't / not allowed",
+       "niet mogen",
+       "Je mag hier niet roken."
+      ],
+      [
+       "may / be allowed",
+       "mogen",
+       "Je mag naar huis."
+      ],
+      [
+       "should",
+       "zou moeten",
+       "Je zou meer moeten slapen."
+      ],
+      [
+       "should have",
+       "had moeten",
+       "Je had het moeten zeggen."
+      ]
+     ]
+    },
+    {
+     "t": "Verleden tijd",
+     "h": [
+      "Infinitief",
+      "Imperfectum (ev / mv)",
+      "Perfectum + werkwoord"
+     ],
+     "r": [
+      [
+       "moeten",
+       "moest / moesten",
+       "heb moeten werken"
+      ],
+      [
+       "hoeven",
+       "hoefde / hoefden",
+       "heb niet hoeven werken"
+      ],
+      [
+       "mogen",
+       "mocht / mochten",
+       "heb mogen gaan"
+      ]
+     ]
+    }
+   ]
   },
   "te": {
    "points": [
-    "<b>Geen te</b> na modale werkwoorden (moeten, kunnen, willen, mogen, zullen) en na <b>gaan, komen, blijven, laten, zien, horen</b>: ik ga zwemmen, ik laat mijn fiets repareren, ik hoor hem zingen.",
-    "<b>Wel te</b> na de meeste andere werkwoorden: proberen, beginnen, vergeten, weigeren, besluiten, lijken, schijnen, en <b>niet hoeven</b>: je hoeft niet te komen.",
-    "<b>Zitten, staan, liggen, lopen + te</b> = bezig zijn met: hij zit te lezen, ze staat te wachten.",
-    "<b>Om ... te</b> bij een doel (in order to): ik spaar <b>om</b> een auto <b>te</b> kopen. Ook na een zelfstandig naamwoord (tijd, zin, kans) en na <b>het is + bijvoeglijk naamwoord</b>: het is belangrijk om genoeg te slapen.",
-    "Na proberen, beginnen en besluiten mag om ook: ik probeer (om) te slapen. Bij een doel moet om.",
-    "<b>Scheidbaar werkwoord</b>: te staat tussen de delen: op <b>te</b> bellen, in <b>te</b> vullen, mee <b>te</b> nemen. Nooit 'te opbellen'."
+    "Na proberen, beginnen en besluiten mag om ook: ik probeer (om) te slapen. Bij een doel moet om."
    ],
-   "trick": "Kun je 'in order to' zeggen? Dan om ... te. Is het eerste werkwoord moeten/kunnen/gaan/komen/laten/zien/horen? Dan geen te. Anders meestal te."
+   "trick": "Kun je 'in order to' zeggen? Dan om ... te. Is het eerste werkwoord moeten/kunnen/gaan/komen/laten/zien/horen? Dan geen te. Anders meestal te.",
+   "tables": [
+    {
+     "t": null,
+     "h": [
+      "Wanneer",
+      "Vorm",
+      "Voorbeeld"
+     ],
+     "r": [
+      [
+       "na moeten, kunnen, willen, mogen, zullen, gaan, komen, blijven, laten, zien, horen",
+       "geen te",
+       "Ik ga zwemmen. Ik hoor hem zingen."
+      ],
+      [
+       "na proberen, beginnen, vergeten, weigeren, besluiten, lijken, schijnen, niet hoeven",
+       "te",
+       "Ik probeer te slapen. Je hoeft niet te komen."
+      ],
+      [
+       "zitten, staan, liggen, lopen (bezig zijn)",
+       "te",
+       "Hij zit te lezen."
+      ],
+      [
+       "doel (in order to), na tijd/zin/kans, na het is + bijvoeglijk nw",
+       "om ... te",
+       "Ik spaar om een auto te kopen."
+      ],
+      [
+       "scheidbaar werkwoord",
+       "te in het midden",
+       "op te bellen, in te vullen"
+      ]
+     ]
+    }
+   ]
   },
   "zou": {
    "points": [
-    "<b>Onwerkelijk nu</b>: als + verleden tijd, dan zou + infinitief: Als ik tijd <b>had</b>, <b>zou</b> ik sporten. Als ik jou <b>was</b>, ...",
-    "<b>Onwerkelijk verleden</b>: als ik het <b>had geweten</b>, <b>had</b> ik het anders gedaan / <b>was</b> ik niet gekomen. 'Zou ik gedaan' is fout.",
-    "<b>Beleefd</b>: Zou u ... willen / kunnen? Ik zou graag ... willen. <b>Advies</b>: je zou meer moeten slapen.",
-    "<b>Verleden toekomst</b>: Hij zei dat hij zou komen. Ze dacht dat het makkelijk zou zijn.",
-    "<b>Nieuws dat niet bevestigd is</b>: De minister zou aftreden (reportedly).",
-    "<b>Echte mogelijkheid</b>: geen zou. Als het morgen regent, blijven we thuis.",
-    "<b>Zal / zullen</b>: belofte (ik zal je bellen) en voorstel (zullen we gaan?)."
+    "<b>Onwerkelijk verleden</b>: als ik het <b>had geweten</b>, <b>had</b> ik het anders gedaan / <b>was</b> ik niet gekomen. 'Zou ik gedaan' is fout."
    ],
-   "trick": "Is het echt of kan het nog gebeuren? Presens. Is het alleen een idee, een wens of beleefdheid? Zou."
+   "trick": "Is het echt of kan het nog gebeuren? Presens. Is het alleen een idee, een wens of beleefdheid? Zou.",
+   "tables": [
+    {
+     "t": null,
+     "h": [
+      "Situatie",
+      "Vorm",
+      "Voorbeeld"
+     ],
+     "r": [
+      [
+       "onwerkelijk nu",
+       "als + verleden tijd, zou + infinitief",
+       "Als ik tijd had, zou ik sporten."
+      ],
+      [
+       "onwerkelijk verleden",
+       "als + had/was + deelwoord, had/was + deelwoord",
+       "Als ik het had geweten, was ik niet gekomen."
+      ],
+      [
+       "beleefd",
+       "zou ... willen / kunnen",
+       "Zou u de deur willen sluiten?"
+      ],
+      [
+       "advies",
+       "zou moeten",
+       "Je zou meer moeten slapen."
+      ],
+      [
+       "verleden toekomst",
+       "zou",
+       "Hij zei dat hij zou komen."
+      ],
+      [
+       "onbevestigd nieuws",
+       "zou",
+       "De minister zou aftreden."
+      ],
+      [
+       "echte mogelijkheid",
+       "presens, geen zou",
+       "Als het morgen regent, blijven we thuis."
+      ],
+      [
+       "belofte / voorstel",
+       "zal / zullen",
+       "Ik zal je bellen. Zullen we gaan?"
+      ]
+     ]
+    }
+   ]
   }
  },
  "er": {
   "er-of-niet": {
    "points": [
-    "<b>Onbepaald onderwerp</b> (een, geen, een getal, veel, of geen lidwoord): gebruik er. <i>Er</i> staat een man voor de deur. Gisteren was <i>er</i> een feest.",
-    "<b>Bepaald onderwerp</b> (de, het, dit, mijn, een naam): geen er. De man staat voor de deur.",
     "<b>Plaats</b> die al genoemd is: er = daar. Ben je in Japan geweest? Ja, ik ben <i>er</i> geweest.",
     "<b>Getal zonder zelfstandig naamwoord</b>: Hoeveel kinderen? Ze heeft <i>er</i> drie.",
     "<b>Ding na een voorzetsel</b>: er + voorzetsel. Ik denk <i>er</i> vaak <i>aan</i>.",
     "<b>Passief zonder onderwerp</b>: <i>Er</i> wordt hier niet gerookt."
    ],
-   "trick": "Vraag: <i>wat vervangt er?</i> Een plaats, een getal, een ding na een voorzetsel, of een 'onbekend' onderwerp. Vervangt het niets, en is het onderwerp bepaald? Dan geen er."
+   "trick": "Vraag: <i>wat vervangt er?</i> Een plaats, een getal, een ding na een voorzetsel, of een 'onbekend' onderwerp. Vervangt het niets, en is het onderwerp bepaald? Dan geen er.",
+   "tables": [
+    {
+     "t": null,
+     "h": [
+      "Onderwerp",
+      "Er?",
+      "Voorbeeld"
+     ],
+     "r": [
+      [
+       "onbepaald (een, geen, getal, veel, geen lidwoord)",
+       "<b>er</b>",
+       "Er staat een man voor de deur."
+      ],
+      [
+       "bepaald (de, het, dit, mijn, een naam)",
+       "geen er",
+       "De man staat voor de deur."
+      ]
+     ]
+    }
+   ]
   },
   "welke-er": {
-   "points": [
-    "<b>plaats</b>: er = daar. Ik woon <i>er</i> al vijf jaar.",
-    "<b>onderwerp</b>: er + onbepaald onderwerp. <i>Er</i> ligt sneeuw op het dak.",
-    "<b>hoeveelheid</b>: er + getal of genoeg/veel zonder zelfstandig naamwoord. Ik heb <i>er</i> twee.",
-    "<b>er + voorzetsel</b>: vervangt een ding na een voorzetsel. Ik reken <i>er</i> niet <i>op</i>. Met wordt mee: <i>er</i>... <i>mee</i>.",
-    "<b>passief</b>: er + worden + deelwoord, zonder onderwerp. <i>Er</i> wordt gedanst."
-   ],
+   "points": [],
    "trick": "Staat er een voorzetsel verderop in de zin (op, aan, over, mee)? Dan is het bijna altijd <b>er + voorzetsel</b>. Staat er worden + deelwoord? Dan <b>passief</b>.",
    "more": [
     {
      "href": "cheatsheets/passief-er.html",
      "label": "Spiekbriefje Passief & Er"
+    }
+   ],
+   "tables": [
+    {
+     "t": null,
+     "h": [
+      "Soort er",
+      "Wat doet het?",
+      "Voorbeeld"
+     ],
+     "r": [
+      [
+       "plaats",
+       "er = daar",
+       "Ik woon er al vijf jaar."
+      ],
+      [
+       "onderwerp",
+       "er + onbepaald onderwerp",
+       "Er ligt sneeuw op het dak."
+      ],
+      [
+       "hoeveelheid",
+       "er + getal / veel / genoeg",
+       "Ik heb er twee."
+      ],
+      [
+       "er + voorzetsel",
+       "vervangt een ding na een voorzetsel",
+       "Ik reken er niet op. Hij is er blij mee."
+      ],
+      [
+       "passief",
+       "er + worden + deelwoord, geen onderwerp",
+       "Er wordt gedanst."
+      ]
+     ]
     }
    ]
   }
@@ -152,13 +788,9 @@
  "zinnenbouwer": {
   "woordvolgorde": {
    "points": [
-    "<b>Hoofdzin</b>: het vervoegde werkwoord staat op plek 2. Begint de zin met iets anders dan het onderwerp, dan <b>inversie</b>: Morgen <b>ga ik</b>.",
-    "<b>Bijzin</b> (omdat, dat, als, hoewel, toen, of, die/dat, waarom...): <b>alle werkwoorden naar het eind</b>: ..., omdat ik ziek <b>ben</b>.",
-    "<b>Bijzin eerst</b>: de hele bijzin telt als plek 1, dus daarna werkwoord + onderwerp: Als het regent, <b>neem ik</b> de bus.",
     "<b>Want, maar, en, of</b>: gewone volgorde (want ik ben ziek). <b>Daarom, toch, daardoor, bovendien</b>: inversie (daarom ben ik thuis). Dus: allebei kan.",
     "<b>Scheidbaar werkwoord</b>: hoofdzin uit elkaar (ik sta om vijf uur <b>op</b>), bijzin aan elkaar en vervoegd (omdat ik om vijf uur <b>opsta</b>), na een modaal werkwoord heel (ik moet <b>opstaan</b>).",
-    "Infinitief en deelwoord gaan naar het eind: Ik heb het boek niet <b>gelezen</b>. Ik probeer Nederlands te <b>spreken</b>.",
-    "Middenveld: eerst tijd, dan manier, dan plaats (TMP): Ik ga morgen met de trein naar Utrecht."
+    "Infinitief en deelwoord gaan naar het eind: Ik heb het boek niet <b>gelezen</b>. Ik probeer Nederlands te <b>spreken</b>."
    ],
    "trick": "Zoek eerst het <b>vervoegde werkwoord</b>. Hoofdzin: plek 2. Bijzin: helemaal achteraan. Daarna pas de rest.",
    "more": [
@@ -170,24 +802,110 @@
      "href": "cheatsheets/dat-daar-omdat.html",
      "label": "Spiekbriefje Omdat/Daarom"
     }
+   ],
+   "tables": [
+    {
+     "t": null,
+     "h": [
+      "Zinstype",
+      "Volgorde",
+      "Voorbeeld"
+     ],
+     "r": [
+      [
+       "hoofdzin",
+       "onderwerp, <b>werkwoord</b>, rest",
+       "Ik ga morgen."
+      ],
+      [
+       "inversie",
+       "iets anders, <b>werkwoord</b>, onderwerp",
+       "Morgen ga ik."
+      ],
+      [
+       "bijzin",
+       "voegwoord, onderwerp, rest, <b>werkwoorden</b>",
+       "..., omdat ik ziek ben."
+      ],
+      [
+       "bijzin eerst",
+       "bijzin, <b>werkwoord</b>, onderwerp",
+       "Als het regent, neem ik de bus."
+      ]
+     ]
+    },
+    {
+     "t": "Middenveld: tijd, manier, plaats",
+     "h": [
+      "Onderwerp + ww",
+      "Tijd",
+      "Manier",
+      "Plaats",
+      "Eind"
+     ],
+     "r": [
+      [
+       "Ik ga",
+       "morgen",
+       "met de trein",
+       "naar Utrecht",
+       "."
+      ]
+     ]
+    }
    ]
   },
   "het-er": {
    "points": [
-    "Volgorde in het midden van de zin: <b>werkwoord (+ onderwerp) &rarr; het &rarr; er &rarr; tijd / niet / andere woorden &rarr; voorzetsel &rarr; laatste werkwoord</b>.",
     "<b>Het komt altijd vóór er</b>: Ik ben <b>het er</b> niet mee eens. Nooit <s>er het</s>.",
     "Er gaat naar voren, het voorzetsel naar achteren: We hebben het <b>er</b> gisteren met hem <b>over</b> gehad.",
     "Staan er en het voorzetsel naast elkaar, schrijf ze dan aan elkaar: Ben je het <b>ermee</b> eens? Met wordt mee, tot wordt toe.",
     "Met een zelfstandig naamwoord blijft het voorzetsel bij dat woord: Ze zijn het eens geworden <b>over de voorwaarden</b>. Vervang je 'de voorwaarden' door er, dan splitst het: Ze zijn het <b>er</b> eens <b>over</b> geworden.",
     "Vaste uitdrukkingen met het: het eens zijn met/over, het hebben over, het druk/moeilijk hebben met."
    ],
-   "trick": "Onthoud het als een treintje: <b>het-er</b> rijdt vooraan, het <b>voorzetsel</b> rijdt achteraan, vlak voor de laatste wagon (het werkwoord)."
+   "trick": "Onthoud het als een treintje: <b>het-er</b> rijdt vooraan, het <b>voorzetsel</b> rijdt achteraan, vlak voor de laatste wagon (het werkwoord).",
+   "tables": [
+    {
+     "t": "Volgorde",
+     "h": [
+      "Werkwoord (+ onderwerp)",
+      "het",
+      "er",
+      "tijd / niet / ...",
+      "voorzetsel",
+      "laatste werkwoord"
+     ],
+     "r": [
+      [
+       "Ik ben",
+       "het",
+       "er",
+       "niet",
+       "mee",
+       "eens."
+      ],
+      [
+       "We hebben",
+       "het",
+       "er",
+       "gisteren met hem",
+       "over",
+       "gehad."
+      ],
+      [
+       "Ze zijn",
+       "het",
+       "er",
+       "snel",
+       "over",
+       "eens geworden."
+      ]
+     ]
+    }
+   ]
   },
   "er-splitsen": {
    "points": [
-    "Er staat vlak na het vervoegde werkwoord (bij inversie na het onderwerp): Ik denk <b>er</b> vaak aan. Hoeveel heb je <b>er</b> gekocht?",
-    "Het voorzetsel staat vlak vóór de werkwoorden aan het eind: Ik heb er een uur <b>op</b> gewacht.",
-    "Zonder werkwoord aan het eind staat het voorzetsel helemaal achteraan: Ik heb er geen zin <b>in</b>.",
     "Met &rarr; mee, tot &rarr; toe: Hij is er blij <b>mee</b>.",
     "Daar en waar werken hetzelfde: <b>Daar</b> ben ik het niet <b>mee</b> eens. <b>Waar</b> denk je <b>aan</b>?"
    ],
@@ -197,16 +915,53 @@
      "href": "cheatsheets/passief-er.html",
      "label": "Spiekbriefje Passief & Er"
     }
+   ],
+   "tables": [
+    {
+     "t": "Er links, voorzetsel rechts",
+     "h": [
+      "Begin",
+      "er",
+      "ertussen",
+      "voorzetsel",
+      "werkwoord(en)"
+     ],
+     "r": [
+      [
+       "Ik denk",
+       "er",
+       "vaak",
+       "aan",
+       "."
+      ],
+      [
+       "Ik heb",
+       "er",
+       "een uur",
+       "op",
+       "gewacht."
+      ],
+      [
+       "Ik heb",
+       "er",
+       "geen zin",
+       "in",
+       "."
+      ],
+      [
+       "Hij is",
+       "er",
+       "niet blij",
+       "mee",
+       "."
+      ]
+     ]
+    }
    ]
   },
   "scheidbaar": {
    "points": [
-    "Het eerste deel (op, uit, aan, mee, terug, in, af...) krijgt de klemtoon: <b>op</b>bellen, <b>uit</b>nodigen. Be-, ge-, her-, ont-, ver- en er- zijn <b>niet</b> scheidbaar (vertrekken, beginnen).",
-    "<b>Hoofdzin</b>: uit elkaar, het losse deel helemaal achteraan: Ik bel je morgen <b>op</b>. Ook in de verleden tijd: Ze stond om zes uur <b>op</b>.",
-    "<b>Bijzin</b>: weer aan elkaar, aan het eind: ..., omdat ik je morgen <b>opbel</b>.",
-    "<b>Voltooid deelwoord</b>: deel + ge + werkwoord, één woord: <b>opgebeld</b>, <b>uitgenodigd</b>, <b>ingevuld</b>.",
-    "<b>Met te</b>: te in het midden: op <b>te</b> bellen, voor <b>te</b> bereiden.",
-    "<b>Na een modaal werkwoord</b> (wil, moet, kan): heel aan het eind: Ik wil vroeg <b>opstaan</b>."
+    "Het eerste deel (op, uit, aan, mee, terug, in, af...) krijgt de klemtoon: <b>op</b>bellen, <b>uit</b>nodigen. Be-, ge-, her-, ont-, ver- en er- zijn <b>niet</b> scheidbaar (vertrekken, beginnen)."
    ],
    "trick": "Vervoegd werkwoord op plek 2? Dan staat het losse deel achteraan. Staat het werkwoord zelf achteraan (bijzin, infinitief, deelwoord)? Dan zit alles aan elkaar.",
    "more": [
@@ -214,14 +969,52 @@
      "href": "cheatsheets/b1-zinnen.html",
      "label": "Spiekbriefje B1 zinnen"
     }
+   ],
+   "tables": [
+    {
+     "t": "opbellen",
+     "h": [
+      "Zinsvorm",
+      "Vorm",
+      "Voorbeeld"
+     ],
+     "r": [
+      [
+       "hoofdzin",
+       "bel ... <b>op</b>",
+       "Ik bel je morgen op."
+      ],
+      [
+       "verleden tijd",
+       "belde ... <b>op</b>",
+       "Ik belde je gisteren op."
+      ],
+      [
+       "bijzin",
+       "<b>opbel</b> (aan elkaar)",
+       "..., omdat ik je morgen opbel."
+      ],
+      [
+       "deelwoord",
+       "<b>opgebeld</b>",
+       "Ik heb je opgebeld."
+      ],
+      [
+       "met te",
+       "<b>op te bellen</b>",
+       "Ik probeer je op te bellen."
+      ],
+      [
+       "na modaal werkwoord",
+       "<b>opbellen</b>",
+       "Ik wil je opbellen."
+      ]
+     ]
+    }
    ]
   },
   "voegwoorden": {
    "points": [
-    "<b>En, maar, want, of</b> (nevenschikkend): gewone volgorde. ..., want ik <b>ben</b> moe.",
-    "<b>Omdat, hoewel, zodat, doordat, als, dat, terwijl, voordat, nadat</b> (onderschikkend): bijzin, alle werkwoorden naar het eind. ..., omdat ik moe <b>ben</b>.",
-    "<b>Daarom, toch, bovendien, daardoor, anders, dan, echter (vooraan)</b> zijn bijwoorden: ze tellen als plek 1, dus inversie. Daarom <b>ben ik</b> moe.",
-    "<b>Dus</b> mag allebei: dus ik ga / dus ga ik.",
     "Begint de zin met een bijzin, dan komt daarna meteen het werkwoord: Hoewel het regende, <b>gingen we</b> wandelen."
    ],
    "trick": "Want = gewoon. Omdat = werkwoord weg naar achteren. Daarom = werkwoord naar voren (plek 2).",
@@ -234,27 +1027,99 @@
      "href": "cheatsheets/dat-daar-omdat.html",
      "label": "Spiekbriefje Omdat/Daarom"
     }
+   ],
+   "tables": [
+    {
+     "t": null,
+     "h": [
+      "Soort",
+      "Woorden",
+      "Volgorde",
+      "Voorbeeld"
+     ],
+     "r": [
+      [
+       "nevenschikkend",
+       "en, maar, want, of",
+       "gewoon",
+       "..., want ik ben moe."
+      ],
+      [
+       "onderschikkend",
+       "omdat, hoewel, zodat, doordat, als, dat, terwijl, voordat, nadat",
+       "werkwoorden naar het eind",
+       "..., omdat ik moe ben."
+      ],
+      [
+       "bijwoord (vooraan)",
+       "daarom, toch, bovendien, daardoor, anders, dan, echter",
+       "inversie",
+       "Daarom ben ik moe."
+      ],
+      [
+       "dus",
+       "dus",
+       "allebei goed",
+       "dus ik ga / dus ga ik"
+      ]
+     ]
+    }
    ]
   }
  },
  "grammatica": {
   "die-dat": {
    "points": [
-    "<b>die</b>: na een de-woord en na elk meervoud (de man die..., de huizen die...).",
-    "<b>dat</b>: na een het-woord enkelvoud (het huis dat..., het meisje dat...).",
-    "<b>wat</b>: na alles, iets, niets, veel, weinig, het enige, het eerste, een overtreffende trap (het mooiste wat...), en als het over de hele zin gaat (Hij komt niet, wat ik jammer vind).",
-    "Voorzetsel + <b>persoon</b>: met wie, aan wie, voor wie (de collega met wie ik werk).",
     "Voorzetsel + <b>ding</b>: waar + voorzetsel: waarmee, waarover, waarop (de pen waarmee ik schrijf). Splitsen mag: de film waar ik je over vertelde.",
-    "<b>Plaats</b>: waar (de stad waar ik woon).",
     "In de betrekkelijke bijzin staat het werkwoord <b>aan het eind</b>."
    ],
-   "trick": "Kijk naar het woord <b>ervoor</b>: de/meervoud = die, het = dat, iets/alles/het mooiste = wat, een voorzetsel = wie (persoon) of waar- (ding)."
+   "trick": "Kijk naar het woord <b>ervoor</b>: de/meervoud = die, het = dat, iets/alles/het mooiste = wat, een voorzetsel = wie (persoon) of waar- (ding).",
+   "tables": [
+    {
+     "t": "Kijk naar het woord ervoor",
+     "h": [
+      "Woord ervoor",
+      "Gebruik",
+      "Voorbeeld"
+     ],
+     "r": [
+      [
+       "de-woord, elk meervoud",
+       "die",
+       "de man die ..., de huizen die ..."
+      ],
+      [
+       "het-woord enkelvoud",
+       "dat",
+       "het huis dat ..."
+      ],
+      [
+       "alles, iets, niets, veel, het enige, het mooiste, de hele zin",
+       "wat",
+       "alles wat ..., Hij komt niet, wat ik jammer vind."
+      ],
+      [
+       "voorzetsel + persoon",
+       "voorzetsel + wie",
+       "de collega met wie ik werk"
+      ],
+      [
+       "voorzetsel + ding",
+       "waar + voorzetsel",
+       "de pen waarmee ik schrijf"
+      ],
+      [
+       "plaats",
+       "waar",
+       "de stad waar ik woon"
+      ]
+     ]
+    }
+   ]
   },
   "passief": {
    "points": [
     "Passief = <b>worden + voltooid deelwoord</b>: De brief <b>wordt verstuurd</b>.",
-    "Verleden tijd: <b>werd/werden</b>. Klaar/voltooid: <b>is/zijn</b> + deelwoord: De brief is verstuurd.",
-    "Enkelvoud: wordt / werd / is. Meervoud: worden / werden / zijn.",
     "De dader krijgt <b>door</b> (nooit voor of van): gebouwd <b>door</b> een architect.",
     "Altijd het <b>deelwoord</b>, nooit de infinitief of een meervoudsvorm: gerepareerd, onderzocht, gebouwd (niet <s>gebouwden</s>).",
     "Geen onderwerp? Begin met <b>er</b>: Er wordt veel geklaagd."
@@ -265,33 +1130,127 @@
      "href": "cheatsheets/passief-er.html",
      "label": "Spiekbriefje Passief & Er"
     }
+   ],
+   "tables": [
+    {
+     "t": null,
+     "h": [
+      "",
+      "Presens",
+      "Verleden tijd",
+      "Voltooid"
+     ],
+     "r": [
+      [
+       "enkelvoud",
+       "wordt gebouwd",
+       "werd gebouwd",
+       "is gebouwd"
+      ],
+      [
+       "meervoud",
+       "worden gebouwd",
+       "werden gebouwd",
+       "zijn gebouwd"
+      ]
+     ]
+    }
    ]
   },
   "toen-als": {
-   "points": [
-    "<b>toen</b>: één keer of één periode in het verleden: Toen ik klein was, ... / Toen ik het nieuws hoorde, ...",
-    "<b>als</b>: voorwaarde (if), toekomst (when), of herhaling (whenever), ook herhaling in het verleden: Als ik vroeger ziek was, ...",
-    "<b>wanneer</b>: vraagwoord (Wanneer vertrekt de trein?), en mag ook in plaats van als bij toekomst of herhaling.",
-    "<b>of</b> = whether, bij een ja/nee-vraag in een bijzin: Ik weet niet <b>of</b> hij komt. Nooit 'als' in die betekenis."
-   ],
-   "trick": "Engels <i>when</i> in het verleden, één keer: <b>toen</b>. Engels <i>if/when</i> in de toekomst: <b>als</b>. Engels <i>if</i> = whether: <b>of</b>."
+   "points": [],
+   "trick": "Engels <i>when</i> in het verleden, één keer: <b>toen</b>. Engels <i>if/when</i> in de toekomst: <b>als</b>. Engels <i>if</i> = whether: <b>of</b>.",
+   "tables": [
+    {
+     "t": null,
+     "h": [
+      "Engels",
+      "Nederlands",
+      "Voorbeeld"
+     ],
+     "r": [
+      [
+       "when (verleden, één keer)",
+       "toen",
+       "Toen ik het nieuws hoorde, ..."
+      ],
+      [
+       "if / when (toekomst) / whenever",
+       "als",
+       "Als het regent, ... Als ik vroeger ziek was, ..."
+      ],
+      [
+       "when? (vraag)",
+       "wanneer",
+       "Wanneer vertrekt de trein?"
+      ],
+      [
+       "if = whether",
+       "of",
+       "Ik weet niet of hij komt."
+      ]
+     ]
+    }
+   ]
   },
   "zijn-haar": {
    "points": [
-    "<b>zijn</b>: van hij, en van een het-woord (het bedrijf heeft zijn winst verdubbeld).",
-    "<b>haar</b>: van zij (enkelvoud), en formeel van een de-woord als organisatie (de regering en haar plannen).",
-    "<b>hun</b>: van zij/ze meervoud (de kinderen en hun hond, Lisa en Tom in hun huis).",
-    "Wederkerend: ik <b>me</b>, jij <b>je</b>, u <b>zich</b> (of u), hij/zij/het <b>zich</b>, wij <b>ons</b>, jullie <b>je</b>, zij <b>zich</b>.",
     "Veel wederkerende werkwoorden: zich vergissen, zich schamen, zich haasten, zich herinneren, zich concentreren, zich voelen."
    ],
-   "trick": "Zoek de 'eigenaar': één man = zijn, één vrouw = haar, meer mensen = hun. Doet het onderwerp iets met zichzelf? Dan me/je/zich/ons."
+   "trick": "Zoek de 'eigenaar': één man = zijn, één vrouw = haar, meer mensen = hun. Doet het onderwerp iets met zichzelf? Dan me/je/zich/ons.",
+   "tables": [
+    {
+     "t": "Bezittelijk",
+     "h": [
+      "Van wie?",
+      "Woord",
+      "Voorbeeld"
+     ],
+     "r": [
+      [
+       "hij, een het-woord",
+       "zijn",
+       "het bedrijf en zijn winst"
+      ],
+      [
+       "zij (ev), formeel een de-woord (organisatie)",
+       "haar",
+       "de regering en haar plannen"
+      ],
+      [
+       "zij / ze (mv)",
+       "hun",
+       "de kinderen en hun hond"
+      ]
+     ]
+    },
+    {
+     "t": "Wederkerend",
+     "h": [
+      "ik",
+      "jij",
+      "u",
+      "hij / zij / het",
+      "wij",
+      "jullie",
+      "zij"
+     ],
+     "r": [
+      [
+       "me",
+       "je",
+       "zich / u",
+       "zich",
+       "ons",
+       "je",
+       "zich"
+      ]
+     ]
+    }
+   ]
   },
   "waar-vz": {
    "points": [
-    "Voorzetsel + <b>ding</b> in een vraag of bijzin: <b>waar + voorzetsel</b>: waarover, waarop, waaraan. Nooit 'over wat' of 'over dat'.",
-    "Voorzetsel + <b>persoon</b>: <b>voorzetsel + wie</b>: met wie, aan wie, voor wie. Nooit 'met die'.",
-    "<b>Met wordt mee</b>, <b>tot wordt toe</b>: waarmee, waartoe (nooit waarmet).",
-    "Waar en het voorzetsel mogen <b>uit elkaar</b>: Waar denk je <b>aan</b>? Waar ben je bang <b>voor</b>? Het voorzetsel gaat dan naar het eind, voor de werkwoorden.",
     "Het voorzetsel hoort bij het werkwoord: denken aan, wachten op, bang zijn voor, trots zijn op, lijken op, het eens zijn met."
    ],
    "trick": "Is het een mens? Voorzetsel + wie. Is het een ding of een idee? Waar + voorzetsel. Zelfde systeem als er + voorzetsel (eraan, erop).",
@@ -300,35 +1259,135 @@
      "href": "cheatsheets/passief-er.html",
      "label": "Spiekbriefje Er"
     }
+   ],
+   "tables": [
+    {
+     "t": null,
+     "h": [
+      "Gaat over",
+      "Vorm",
+      "Voorbeeld"
+     ],
+     "r": [
+      [
+       "een ding of idee",
+       "waar + voorzetsel",
+       "Waarover praat je? De pen waarmee ik schrijf."
+      ],
+      [
+       "een persoon",
+       "voorzetsel + wie",
+       "Met wie praat je? De collega met wie ik werk."
+      ],
+      [
+       "gesplitst",
+       "waar ... voorzetsel",
+       "Waar denk je aan? Waar ben je bang voor?"
+      ],
+      [
+       "met / tot",
+       "mee / toe",
+       "waarmee, waartoe (nooit waarmet)"
+      ]
+     ]
+    }
    ]
   },
   "hun-hen": {
    "points": [
-    "<b>Onderwerp</b>: zij of ze. 'Hun hebben' hoor je veel, maar het is fout.",
-    "<b>Hun</b> = bezit (hun huis) of meewerkend voorwerp <b>zonder</b> aan/voor: Ik geef <b>hun</b> een cadeau (= aan hen).",
-    "<b>Hen</b> = lijdend voorwerp (ik zie hen, ik help hen, ik bel hen) en <b>na een voorzetsel</b> (met hen, voor hen, aan hen).",
-    "<b>Ze</b> mag in spreektaal voor hun en hen, en is de enige vorm voor <b>dingen</b>: de sleutels? Ik vind ze niet.",
     "Let op: helpen, bellen en uitnodigen hebben een lijdend voorwerp: ik help hen (niet hun)."
    ],
-   "trick": "Kun je 'aan' ervoor zetten (aan hen)? Dan zonder aan: hun. Staat er al een voorzetsel, of is het 'wie zie / help / bel ik'? Hen. Twijfel in spreektaal: ze."
+   "trick": "Kun je 'aan' ervoor zetten (aan hen)? Dan zonder aan: hun. Staat er al een voorzetsel, of is het 'wie zie / help / bel ik'? Hen. Twijfel in spreektaal: ze.",
+   "tables": [
+    {
+     "t": null,
+     "h": [
+      "Functie",
+      "Vorm",
+      "Voorbeeld"
+     ],
+     "r": [
+      [
+       "onderwerp",
+       "zij / ze",
+       "Zij hebben gelijk. (niet <s>hun hebben</s>)"
+      ],
+      [
+       "bezit",
+       "hun",
+       "hun huis"
+      ],
+      [
+       "meewerkend voorwerp, zonder aan",
+       "hun",
+       "Ik geef hun een cadeau."
+      ],
+      [
+       "lijdend voorwerp",
+       "hen",
+       "Ik zie hen. Ik help hen."
+      ],
+      [
+       "na een voorzetsel",
+       "hen",
+       "met hen, voor hen, aan hen"
+      ],
+      [
+       "dingen, spreektaal",
+       "ze",
+       "De sleutels? Ik vind ze niet."
+      ]
+     ]
+    }
+   ]
   },
   "zich": {
    "points": [
-    "Vormen: ik <b>me</b>, jij <b>je</b>, u <b>zich</b> (of u), hij/zij/het <b>zich</b>, wij <b>ons</b>, jullie <b>je</b>, zij <b>zich</b>.",
     "Altijd wederkerend: zich herinneren, zich vergissen, zich schamen, zich haasten, zich verslapen, zich gedragen, zich ergeren aan, zich bemoeien met, zich interesseren voor, zich houden aan, zich vermaken, zich voorbereiden op.",
     "<b>Niet</b> wederkerend in het Nederlands (wel in andere talen): verhuizen, trouwen, douchen, stoppen met, opstaan, wakker worden.",
     "In de voltooide tijd staat zich na het hulpwerkwoord: ik heb <b>me</b> vergist, hij heeft <b>zich</b> verslapen.",
     "Mezelf / zichzelf alleen met nadruk of als het ook iemand anders kan zijn: ik zie mezelf in de spiegel."
    ],
-   "trick": "Leer de werkwoorden met zich erbij, net als een lidwoord: zich vergissen, niet vergissen. Staat er geen zich in de woordenlijst, dan ook niet in de zin."
+   "trick": "Leer de werkwoorden met zich erbij, net als een lidwoord: zich vergissen, niet vergissen. Staat er geen zich in de woordenlijst, dan ook niet in de zin.",
+   "tables": [
+    {
+     "t": null,
+     "h": [
+      "ik",
+      "jij",
+      "u",
+      "hij / zij / het",
+      "wij",
+      "jullie",
+      "zij"
+     ],
+     "r": [
+      [
+       "me",
+       "je",
+       "zich / u",
+       "zich",
+       "ons",
+       "je",
+       "zich"
+      ],
+      [
+       "ik vergis me",
+       "jij vergist je",
+       "u vergist zich",
+       "hij vergist zich",
+       "wij vergissen ons",
+       "jullie vergissen je",
+       "zij vergissen zich"
+      ]
+     ]
+    }
+   ]
   }
  },
  "snelrenner": {
   "de-het": {
    "points": [
-    "<b>Altijd het</b>: verkleinwoorden (-je, -tje, -pje): het huisje. Woorden op -isme en -um, meestal ook -ment. Talen (het Nederlands). Een infinitief als zelfstandig naamwoord (het eten).",
-    "<b>Altijd de</b>: woorden op -heid, -ing, -tie, -teit, -ij, meestal ook -nis. Alle meervouden (de huizen). Beroepen en personen (de leraar).",
-    "Vaak het: woorden met ge- en be- zonder uitgang (het gesprek, het gevoel, het begin, het besluit).",
     "Samenstelling: het <b>laatste</b> woord beslist: de fiets + het pad = <b>het</b> fietspad.",
     "Ongeveer twee op de drie woorden zijn de-woorden."
    ],
@@ -338,44 +1397,210 @@
      "href": "cheatsheets/de-het-vuistregels.html",
      "label": "De of Het? Vuistregels"
     }
+   ],
+   "tables": [
+    {
+     "t": null,
+     "h": [
+      "Kenmerk",
+      "Lidwoord",
+      "Voorbeeld"
+     ],
+     "r": [
+      [
+       "verkleinwoord (-je, -tje, -pje)",
+       "altijd het",
+       "het huisje"
+      ],
+      [
+       "-isme, -um (meestal -ment)",
+       "het",
+       "het museum, het moment"
+      ],
+      [
+       "taal, infinitief als zelfstandig nw",
+       "het",
+       "het Nederlands, het eten"
+      ],
+      [
+       "ge- / be- zonder uitgang",
+       "vaak het",
+       "het gesprek, het begin"
+      ],
+      [
+       "-heid, -ing, -tie, -teit, -ij (meestal -nis)",
+       "altijd de",
+       "de waarheid, de oefening"
+      ],
+      [
+       "meervoud, beroepen en personen",
+       "de",
+       "de huizen, de leraar"
+      ]
+     ]
+    }
    ]
   },
   "niet-geen": {
    "points": [
-    "<b>geen</b> = niet + een, of niet + een zelfstandig naamwoord zonder lidwoord: geen auto, geen tijd, geen kinderen, geen Spaans, geen dokter.",
-    "<b>niet</b> bij werkwoorden, bijvoeglijke naamwoorden, bijwoorden en bepaalde woorden (de, het, dit, mijn, namen): Ik ken die man niet. Dat is niet mijn fiets.",
     "Plaats van niet: <b>na</b> een bepaald object, <b>vóór</b> een bijvoeglijk naamwoord, een voorzetselgroep, een deelwoord of een infinitief: Ik heb het boek <b>niet</b> gelezen. Ik woon <b>niet</b> in Amsterdam."
    ],
-   "trick": "Kun je er 'een' of 'geen lidwoord' zien vóór het zelfstandig naamwoord? Dan <b>geen</b>. Staat er de, het, dit of mijn? Dan <b>niet</b>."
+   "trick": "Kun je er 'een' of 'geen lidwoord' zien vóór het zelfstandig naamwoord? Dan <b>geen</b>. Staat er de, het, dit of mijn? Dan <b>niet</b>.",
+   "tables": [
+    {
+     "t": null,
+     "h": [
+      "Situatie",
+      "Ontkenning",
+      "Voorbeeld"
+     ],
+     "r": [
+      [
+       "een + zelfstandig nw",
+       "geen",
+       "Ik heb geen auto."
+      ],
+      [
+       "zelfstandig nw zonder lidwoord",
+       "geen",
+       "geen tijd, geen kinderen, geen Spaans"
+      ],
+      [
+       "de, het, dit, mijn, een naam",
+       "niet",
+       "Dat is niet mijn fiets."
+      ],
+      [
+       "werkwoord, bijvoeglijk nw, bijwoord",
+       "niet",
+       "Ik werk niet. Het is niet duur."
+      ]
+     ]
+    }
+   ]
   },
   "adjectief": {
    "points": [
-    "<b>Met -e</b>: na de, het, dit, dat, die, deze en na bezittelijk (mijn, zijn): het mooie huis, mijn nieuwe boek.",
-    "<b>Met -e</b>: bij elk de-woord en elk meervoud, ook na een: een oude fiets, aardige mensen.",
-    "<b>Zonder -e</b>: een/geen/elk/veel + <b>het-woord enkelvoud</b>: een mooi huis, geen slecht idee. Ook het-woord zonder lidwoord: koud water.",
     "<b>Zonder -e</b> na zijn, worden, blijven, vinden: Het huis is mooi. Ik ben zwaar.",
     "Spelling: groot &rarr; grote en duur &rarr; dure (open lettergreep, één klinker), dik &rarr; dikke, lief &rarr; lieve, vies &rarr; vieze."
    ],
-   "trick": "Er is maar <b>één</b> situatie zonder -e voor een zelfstandig naamwoord: <b>een (of geen lidwoord) + het-woord enkelvoud</b>. Alle andere gevallen: -e."
+   "trick": "Er is maar <b>één</b> situatie zonder -e voor een zelfstandig naamwoord: <b>een (of geen lidwoord) + het-woord enkelvoud</b>. Alle andere gevallen: -e.",
+   "tables": [
+    {
+     "t": null,
+     "h": [
+      "",
+      "de-woord",
+      "het-woord"
+     ],
+     "r": [
+      [
+       "na de / het / dit / mijn",
+       "de oud<b>e</b> fiets",
+       "het oud<b>e</b> huis"
+      ],
+      [
+       "na een / geen / elk",
+       "een oud<b>e</b> fiets",
+       "een <b>oud</b> huis (geen -e)"
+      ],
+      [
+       "zonder lidwoord",
+       "koud<b>e</b> soep",
+       "<b>koud</b> water (geen -e)"
+      ],
+      [
+       "meervoud",
+       "oud<b>e</b> fietsen",
+       "oud<b>e</b> huizen"
+      ]
+     ]
+    }
+   ]
   },
   "dan-als": {
    "points": [
-    "<b>Dan</b> na een vergrotende trap: groter, beter, meer, minder, liever, ouder <b>dan</b>. Ook: anders dan.",
-    "<b>Als</b> bij gelijkheid: even groot <b>als</b>, (net) zo duur <b>als</b>, dezelfde / hetzelfde <b>als</b>.",
     "'Groter als' en 'meer als' hoor je in spreektaal, maar op het examen is het fout."
    ],
-   "trick": "Verschil? Dan. Gelijk? Als."
+   "trick": "Verschil? Dan. Gelijk? Als.",
+   "tables": [
+    {
+     "t": null,
+     "h": [
+      "",
+      "Woord",
+      "Voorbeeld"
+     ],
+     "r": [
+      [
+       "verschil (vergrotende trap, anders)",
+       "dan",
+       "groter dan, meer dan, anders dan"
+      ],
+      [
+       "gelijk",
+       "als",
+       "even groot als, zo duur als, hetzelfde als"
+      ]
+     ]
+    }
+   ]
   }
  },
  "voorzetsels": {
   "valkuilen": {
    "points": [
     "De <b>aan-groep</b>: denken, deelnemen, twijfelen, zich ergeren, gewend zijn, bijdragen, lijden (ziekte), wennen, zich aanpassen <b>aan</b>.",
-    "Andere valkuilen: zoeken <b>naar</b>, zorgen <b>voor</b>, klagen <b>over</b>, lachen <b>om</b>, bestaan <b>uit</b>, reageren <b>op</b>, hopen <b>op</b>, recht hebben <b>op</b>.",
-    "lijden <b>aan</b> een ziekte, lijden <b>onder</b> een situatie (het bedrijf lijdt onder de crisis).",
-    "Engels helpt niet: wait for = wachten <b>op</b>, look for = zoeken <b>naar</b>, depend on = afhangen <b>van</b>, interested in = geïnteresseerd <b>in</b>."
+    "Andere valkuilen: zoeken <b>naar</b>, zorgen <b>voor</b>, klagen <b>over</b>, lachen <b>om</b>, bestaan <b>uit</b>, reageren <b>op</b>, hopen <b>op</b>, recht hebben <b>op</b>."
    ],
-   "trick": "Leer werkwoord + voorzetsel als <b>één blok</b>, in een zin die je zelf zou zeggen (Ik denk vaak aan mijn familie). Herhaal het blok hardop."
+   "trick": "Leer werkwoord + voorzetsel als <b>één blok</b>, in een zin die je zelf zou zeggen (Ik denk vaak aan mijn familie). Herhaal het blok hardop.",
+   "tables": [
+    {
+     "t": "Engels helpt niet",
+     "h": [
+      "Engels",
+      "Nederlands"
+     ],
+     "r": [
+      [
+       "wait for",
+       "wachten op"
+      ],
+      [
+       "look for",
+       "zoeken naar"
+      ],
+      [
+       "depend on",
+       "afhangen van"
+      ],
+      [
+       "interested in",
+       "geïnteresseerd in"
+      ],
+      [
+       "take care of",
+       "zorgen voor"
+      ],
+      [
+       "consist of",
+       "bestaan uit"
+      ],
+      [
+       "laugh at",
+       "lachen om"
+      ],
+      [
+       "suffer from (illness)",
+       "lijden aan"
+      ],
+      [
+       "suffer from (situation)",
+       "lijden onder"
+      ]
+     ]
+    }
+   ]
   },
   "h4": {
    "points": [
@@ -388,8 +1613,6 @@
   "alle": {
    "points": [
     "Een vast voorzetsel hoort bij het werkwoord (of het bijvoeglijk naamwoord), niet bij de betekenis: wachten <b>op</b>, trots zijn <b>op</b>, bang zijn <b>voor</b>.",
-    "Met een ding als object: er + voorzetsel (ik wacht <b>erop</b>, ik denk er vaak <b>aan</b>). Met een persoon: voorzetsel + hem/haar/hen (ik wacht <b>op</b> hem).",
-    "In een vraag of bijzin: waar + voorzetsel (<b>Waar</b> wacht je <b>op</b>? De bus <b>waarop</b> ik wacht).",
     "Zelfde werkwoord, ander voorzetsel, andere betekenis: denken <b>aan</b> (think of) en denken <b>over</b> (think about, have an opinion); lijden <b>aan</b> en lijden <b>onder</b>."
    ],
    "trick": "Gebruik de <b>Voorzetsel Zoeker</b> op de Spiekbriefjes-tab als je twijfelt, en speel daarna 'Mijn valkuilen' om het vast te zetten.",
@@ -397,6 +1620,33 @@
     {
      "href": "./",
      "label": "Dutchmaxxing: Spiekbriefjes, Voorzetsels"
+    }
+   ],
+   "tables": [
+    {
+     "t": null,
+     "h": [
+      "Object",
+      "Vorm",
+      "Voorbeeld"
+     ],
+     "r": [
+      [
+       "ding",
+       "er + voorzetsel",
+       "Ik wacht erop. Ik denk er vaak aan."
+      ],
+      [
+       "persoon",
+       "voorzetsel + hem / haar / hen",
+       "Ik wacht op hem."
+      ],
+      [
+       "vraag of bijzin",
+       "waar + voorzetsel",
+       "Waar wacht je op? De bus waarop ik wacht."
+      ]
+     ]
     }
    ]
   }
@@ -415,10 +1665,36 @@
   "b2": {
    "points": [
     "Zelfde spel met de B2-woorden uit je lijst.",
-    "Let op lookalikes: verwachten (expect) / verdenken (suspect), maatschappij (society) / gemeenschap (community), beschikbaar (available) / verkrijgbaar (for sale).",
     "Woorden die je vaak verwisselt, verschijnen bij 'Je veelgemaakte fouten' op de beginpagina."
    ],
-   "trick": "Maak van een woord dat steeds terugkomt één eigen zin over je eigen leven. Persoonlijke zinnen blijven het best hangen."
+   "trick": "Maak van een woord dat steeds terugkomt één eigen zin over je eigen leven. Persoonlijke zinnen blijven het best hangen.",
+   "tables": [
+    {
+     "t": "Lookalikes",
+     "h": [
+      "Woord",
+      "Betekenis",
+      "Niet verwarren met"
+     ],
+     "r": [
+      [
+       "verwachten",
+       "to expect",
+       "verdenken (to suspect)"
+      ],
+      [
+       "maatschappij",
+       "society",
+       "gemeenschap (community)"
+      ],
+      [
+       "beschikbaar",
+       "available",
+       "verkrijgbaar (for sale)"
+      ]
+     ]
+    }
+   ]
   },
   "uitdrukkingen": {
    "points": [
@@ -445,13 +1721,7 @@
  "schrijven": {
   "verbinders": {
    "points": [
-    "Een goede tekst laat zien hoe zinnen samenhangen. Gebruik op B2 meer dan en, maar en omdat.",
-    "<b>Toevoeging</b>: bovendien, daarnaast, ook, tevens, verder.",
-    "<b>Tegenstelling</b>: maar, echter, toch, daarentegen, desondanks, desalniettemin, hoewel.",
-    "<b>Reden / oorzaak</b>: omdat, want, doordat, aangezien, namelijk (nooit vooraan).",
-    "<b>Gevolg / conclusie</b>: daarom, dus, daardoor, zodat, kortom, concluderend.",
-    "<b>Voorwaarde</b>: als, indien, mits (provided that), tenzij (unless).",
-    "Let op de woordvolgorde: na bovendien, daarom, toch, echter (vooraan) komt inversie; na hoewel, aangezien, doordat, zodat, mits, tenzij komt een bijzin."
+    "Een goede tekst laat zien hoe zinnen samenhangen. Gebruik op B2 meer dan en, maar en omdat."
    ],
    "trick": "Kies per alinea één woord voor de functie (bovendien voor een extra argument, echter voor de tegenkant, kortom voor het slot). Wissel af, en check de woordvolgorde.",
    "more": [
@@ -459,34 +1729,138 @@
      "href": "cheatsheets/conjuncties.html",
      "label": "Spiekbriefje Verbindingswoorden"
     }
+   ],
+   "tables": [
+    {
+     "t": "Functie en woordvolgorde",
+     "h": [
+      "Functie",
+      "Inversie (vooraan)",
+      "Bijzin (ww naar eind)",
+      "Gewone volgorde"
+     ],
+     "r": [
+      [
+       "toevoeging",
+       "bovendien, daarnaast, tevens, verder",
+       "",
+       "en, ook"
+      ],
+      [
+       "tegenstelling",
+       "echter, toch, daarentegen, desondanks, desalniettemin",
+       "hoewel",
+       "maar"
+      ],
+      [
+       "reden",
+       "",
+       "omdat, doordat, aangezien",
+       "want; namelijk (nooit vooraan)"
+      ],
+      [
+       "gevolg / conclusie",
+       "daarom, daardoor, kortom, concluderend",
+       "zodat",
+       "dus (ook inversie)"
+      ],
+      [
+       "voorwaarde",
+       "",
+       "als, indien, mits, tenzij",
+       ""
+      ]
+     ]
+    }
    ]
   },
   "functie": {
-   "points": [
-    "<b>Toevoeging</b>: nog een argument erbij (bovendien, daarnaast, tevens).",
-    "<b>Tegenstelling</b>: de andere kant (echter, daarentegen, desondanks, hoewel, desalniettemin).",
-    "<b>Reden</b>: waarom iets zo is (omdat, aangezien, doordat, namelijk).",
-    "<b>Gevolg / conclusie</b>: wat eruit volgt (daarom, daardoor, dus, kortom, concluderend).",
-    "<b>Voorwaarde</b>: alleen als iets gebeurt (als, indien, mits, tenzij)."
-   ],
+   "points": [],
    "trick": "Vraag: wat doet de zin na het woord met de zin ervoor? Meer van hetzelfde, het tegendeel, de reden, het gevolg, of een voorwaarde?",
    "more": [
     {
      "href": "cheatsheets/conjuncties.html",
      "label": "Spiekbriefje Verbindingswoorden"
     }
+   ],
+   "tables": [
+    {
+     "t": null,
+     "h": [
+      "Functie",
+      "Wat doet de zin?",
+      "Woorden"
+     ],
+     "r": [
+      [
+       "toevoeging",
+       "nog een argument erbij",
+       "bovendien, daarnaast, tevens"
+      ],
+      [
+       "tegenstelling",
+       "de andere kant",
+       "echter, daarentegen, desondanks, hoewel"
+      ],
+      [
+       "reden",
+       "waarom iets zo is",
+       "omdat, aangezien, doordat, namelijk"
+      ],
+      [
+       "gevolg / conclusie",
+       "wat eruit volgt",
+       "daarom, daardoor, dus, kortom"
+      ],
+      [
+       "voorwaarde",
+       "alleen als iets gebeurt",
+       "als, indien, mits, tenzij"
+      ]
+     ]
+    }
    ]
   },
   "brief": {
    "points": [
-    "<b>Aanhef</b>: Geachte heer, mevrouw, / Geachte mevrouw Jansen, (formeel). Beste ... alleen als je de persoon kent.",
-    "<b>Eerste zin</b>: Naar aanleiding van ... / Hierbij wil ik ... / Ik schrijf u in verband met ...",
-    "<b>Verzoek</b>: Ik verzoek u vriendelijk ... te ... / Ik zou het op prijs stellen als ...",
-    "<b>Slecht nieuws</b>: Helaas moet ik u meedelen dat ... / Tot mijn spijt ...",
-    "<b>Slot</b>: Mocht u nog vragen hebben, dan ... / In afwachting van uw reactie, / Bij voorbaat dank.",
-    "<b>Afsluiting</b>: Met vriendelijke groet, + je naam. Gebruik u en uw de hele brief."
+    "Gebruik <b>u</b> en <b>uw</b> in de hele brief."
    ],
-   "trick": "Een formele brief = aanhef, reden van schrijven, je punt, wat je wilt dat ze doen, slotzin, groet. Leer per stap één vaste zin uit je hoofd."
+   "trick": "Een formele brief = aanhef, reden van schrijven, je punt, wat je wilt dat ze doen, slotzin, groet. Leer per stap één vaste zin uit je hoofd.",
+   "tables": [
+    {
+     "t": null,
+     "h": [
+      "Stap",
+      "Vaste zin"
+     ],
+     "r": [
+      [
+       "aanhef",
+       "Geachte heer, mevrouw, / Geachte mevrouw Jansen, (Beste ... alleen als je de persoon kent)"
+      ],
+      [
+       "eerste zin",
+       "Naar aanleiding van ... / Hierbij wil ik ... / Ik schrijf u in verband met ..."
+      ],
+      [
+       "verzoek",
+       "Ik verzoek u vriendelijk ... te ... / Ik zou het op prijs stellen als ..."
+      ],
+      [
+       "slecht nieuws",
+       "Helaas moet ik u meedelen dat ... / Tot mijn spijt ..."
+      ],
+      [
+       "slot",
+       "Mocht u nog vragen hebben, dan ... / In afwachting van uw reactie, / Bij voorbaat dank."
+      ],
+      [
+       "afsluiting",
+       "Met vriendelijke groet, + je naam"
+      ]
+     ]
+    }
+   ]
   }
  }
 }
