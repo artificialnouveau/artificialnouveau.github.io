@@ -661,3 +661,6 @@ h1, h2, h3, .sh-logo, .hud-title { font-family: 'Syne', sans-serif; font-weight:
 /* the Goed! card after a right answer */
 .fb-card.fb-ok { border-color: #1f7a45; }
 .fb-ok .fb-title { color: #1f7a45; }
+.hf-tools-top { border-top: 0; border-bottom: 2px dashed #ddd; padding: 4px 0 8px; margin-bottom: 4px; }
+.hf-all { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 14px; cursor: pointer; }
+.hf-all input { width: 18px; height: 18px; accent-color: var(--mondrian-blue); }

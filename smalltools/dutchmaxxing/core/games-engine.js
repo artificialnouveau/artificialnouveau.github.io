@@ -204,12 +204,17 @@
     })));
     return out;
   }
+  // the topics that pass the score and group filters, weakest first
+  function focusList(all, f) {
+    const hide = new Set(f.hide);
+    return all.filter(e => !hide.has(e.band) && !hide.has(e.group))
+      .sort((a, b) => (a.sc.pct == null ? 101 : a.sc.pct) - (b.sc.pct == null ? 101 : b.sc.pct) || b.sc.n - a.sc.n);
+  }
   function hubFocusHtml() {
     const f = store.get('games.focusFilter', { hide: ['new', 'b100'], all: false });
     const hide = new Set(f.hide);
     const all = focusEntries();
-    const list = all.filter(e => !hide.has(e.band) && !hide.has(e.group))
-      .sort((a, b) => (a.sc.pct == null ? 101 : a.sc.pct) - (b.sc.pct == null ? 101 : b.sc.pct) || b.sc.n - a.sc.n);
+    const list = focusList(all, f);
     const shown = f.all ? list : list.slice(0, 8);
     const misses = Misses.all(), withMiss = GAMES.filter(g => (misses[g.id] || []).length);
     const count = id => all.filter(e => e.band === id || e.group === id).length;
@@ -217,18 +222,24 @@
     return '<section class="hub-focus"><div class="hc-top"><h2 class="hub-h">Werk hieraan</h2></div><div class="hf-box">' +
       '<div class="ff-row"><span class="hf-ml">Score:</span>' + BANDS.map(b => chip(b.id, b.lab)).join('') + '</div>' +
       '<div class="ff-row"><span class="hf-ml">Groep:</span>' + SKILLS.map(gr => chip(gr.group, gr.group)).join('') + '</div>' +
+      (list.length ? '<div class="hf-tools hf-tools-top"><label class="hf-all"><input type="checkbox" data-selall="1"> Alles selecteren (' + list.length + ')</label>' +
+        '<span class="hf-sp"></span><button type="button" class="btn btn-small btn-ghost" data-reset="sel">Reset geselecteerde</button><button type="button" class="btn btn-small btn-ghost" data-reset="all">Reset alles</button></div>' : '') +
       (shown.length ? '<ul class="hf-weak">' + shown.map(e =>
         '<li><label class="hf-sel"><input type="checkbox" data-sel="' + esc(e.ref) + '" aria-label="Selecteer ' + esc(e.t.label) + '"></label>' +
         (e.sc.pct == null ? '<span class="sk-pct none">nieuw</span>' : '<span class="sk-pct pg-' + e.sc.cls + '" title="' + e.sc.n + ' antwoorden">' + e.sc.pct + '%</span>') +
         '<span class="hf-lab"><b>' + esc(e.t.label) + '</b><span class="hc-game">' + esc(e.group) + ' &middot; ' + esc(e.row) + (e.sc.n && e.sc.n < 5 ? ' &middot; pas ' + e.sc.n + ' antwoord' + (e.sc.n === 1 ? '' : 'en') : '') + '</span></span>' +
         '<a class="btn btn-small" href="#/spel/' + e.ref + '">Speel</a><a class="btn btn-small btn-ghost" href="#/regels/' + e.ref + '">Regel</a></li>').join('') + '</ul>'
         : '<p class="hc-note">Niets te zien met deze filters.</p>') +
-      '<div class="hf-tools">' + (list.length > 8 ? '<button type="button" class="btn btn-small btn-ghost" data-ffall="1">' + (f.all ? 'Toon minder' : 'Toon alle ' + list.length) + '</button>' : '') +
-      '<span class="hf-sp"></span><button type="button" class="btn btn-small btn-ghost" data-reset="sel">Reset geselecteerde</button><button type="button" class="btn btn-small btn-ghost" data-reset="all">Reset alles</button></div>' +
+      (list.length > 8 ? '<div class="hf-tools"><button type="button" class="btn btn-small btn-ghost" data-ffall="1">' + (f.all ? 'Toon minder' : 'Toon alle ' + list.length) + '</button></div>' : '') +
       (withMiss.length ? '<div class="hf-miss"><span class="hf-ml">Bewaarde fouten oefenen:</span> ' + withMiss.map(g =>
         '<a class="chip" href="#/spel/' + g.id + '/fouten">' + esc(g.title) + ' (' + misses[g.id].length + ')</a>').join('') + '</div>' : '') +
       '</div></section>';
   }
+  // Alles selecteren ticks every row; unticking one row unticks Alles selecteren
+  document.addEventListener('change', e => {
+    if (e.target.matches('[data-selall]')) document.querySelectorAll('[data-sel]').forEach(x => { x.checked = e.target.checked; });
+    else if (e.target.matches('[data-sel]') && !e.target.checked && $('[data-selall]')) $('[data-selall]').checked = false;
+  });
   // filter chips, show all, reset scores
   document.addEventListener('click', e => {
     const c = e.target.closest('[data-ff], [data-ffall], [data-reset]');
@@ -236,7 +247,10 @@
     const f = store.get('games.focusFilter', { hide: ['new', 'b100'], all: false });
     if (c.dataset.ff != null) { const id = c.dataset.ff; f.hide = f.hide.includes(id) ? f.hide.filter(x => x !== id) : [...f.hide, id]; store.set('games.focusFilter', f); renderHub(); return; }
     if (c.dataset.ffall) { f.all = !f.all; store.set('games.focusFilter', f); renderHub(); return; }
-    const refs = c.dataset.reset === 'all' ? focusEntries().map(x => x.ref) : [...document.querySelectorAll('[data-sel]:checked')].map(x => x.dataset.sel);
+    // Alles selecteren covers every topic that passes the filters, also the ones folded away under Toon alle
+    const selAll = $('[data-selall]') && $('[data-selall]').checked;
+    const refs = c.dataset.reset === 'all' ? focusEntries().map(x => x.ref)
+      : selAll ? focusList(focusEntries(), f).map(x => x.ref) : [...document.querySelectorAll('[data-sel]:checked')].map(x => x.dataset.sel);
     if (!refs.length) { alert('Vink eerst een of meer onderwerpen aan.'); return; }
     if (!confirm(c.dataset.reset === 'all' ? 'De score van alle onderwerpen wissen? Ze beginnen dan opnieuw (je bewaarde fouten blijven).' : refs.length + ' onderwerp(en) opnieuw laten beginnen? De score wordt gewist (je bewaarde fouten blijven).')) return;
     const st = store.get('games.stats', {});
