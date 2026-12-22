@@ -612,6 +612,9 @@
       a.classList.remove('sel'); b.classList.remove('sel');
       if (a.dataset.i === b.dataset.i) {
         a.classList.add('ok', 'done'); b.classList.add('ok', 'done');
+        // keep the meaning on the board, in small text under each word
+        a.insertAdjacentHTML('beforeend', '<small class="mt-tr">' + esc(it.enShort) + '</small>');
+        b.insertAdjacentHTML('beforeend', '<small class="mt-tr">' + esc(it.nl) + '</small>');
         const pts = S.right(it);
         floatText(wrap, '+' + pts, 'good', a.offsetLeft + 20, a.offsetTop);
         note.innerHTML = '<b>' + esc(it.nl) + '</b> = ' + esc(it.en) + ' ' + sayBtn(it.nl) +

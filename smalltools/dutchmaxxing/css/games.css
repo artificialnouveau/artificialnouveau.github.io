@@ -245,7 +245,8 @@ h1, h2, h3, .sh-logo, .hud-title { font-family: 'Syne', sans-serif; font-weight:
 .mt-card:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
 .mt-card.sel { background: var(--mondrian-yellow); transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
 .mt-card.ok { background: var(--mondrian-green); color: #fff; animation: burst .35s var(--spring); }
-.mt-card.done { opacity: .35; pointer-events: none; box-shadow: none; }
+.mt-card.done { opacity: .75; pointer-events: none; box-shadow: none; }
+.mt-tr { display: block; font-size: 12px; font-weight: 500; line-height: 1.25; margin-top: 3px; opacity: .85; }
 .mt-card.bad { background: var(--mondrian-red); color: #fff; }
 .mt-note { min-height: 52px; margin-top: 14px; padding: 10px 12px; border-left: 6px solid var(--mondrian-blue); background: #f4f6fa; border-radius: 0 10px 10px 0; font-size: 15px; line-height: 1.45; }
 .mt-note:empty { visibility: hidden; }
