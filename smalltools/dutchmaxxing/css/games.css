@@ -232,6 +232,7 @@ h1, h2, h3, .sh-logo, .hud-title { font-family: 'Syne', sans-serif; font-weight:
 .hero-blob { width: 70px; height: 64px; }
 .bs-boss { position: absolute; right: 10%; bottom: 20px; display: flex; flex-direction: column; align-items: center; transition: transform .2s; }
 .bs-name { color: #fff; font: 800 16px 'Syne', sans-serif; margin-bottom: 4px; }
+.bs-name small { display: block; font: 600 11px 'Space Mono', monospace; letter-spacing: .06em; text-transform: uppercase; opacity: .75; }
 .bs-hp { width: 150px; height: 14px; border: 3px solid #fff; border-radius: 8px; background: #444; margin-bottom: 10px; overflow: hidden; }
 .bs-hp i { display: block; height: 100%; background: var(--mondrian-green); transition: width .3s; }
 .bs-body { position: relative; }

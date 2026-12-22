@@ -288,16 +288,6 @@
     return out;
   }
   // Sterk en zwak: regular and irregular verbs mixed, so you test the rule ('t kofschip) and the irregular rows
-  function kofschipX(v) {
-    const stem = v.imp_s.replace(/(de|te)$/, '');
-    const last = /ch$/.test(stem) ? 'ch' : stem.slice(-1);
-    const hard = /^(t|k|f|s|ch|p)$/.test(last);
-    const vz = /[vz]en$/.test(v.inf) && /[fs]$/.test(stem);
-    return 'Zwak (regelmatig) werkwoord. Stam: <b>' + esc(stem) + '</b>. ' +
-      (vz ? 'De stam eindigt op ' + last + ', maar de infinitief heeft een <b>' + (/ven$/.test(v.inf) ? 'v' : 'z') + '</b> (' + esc(v.inf) + '): daarom <b>-de / -d</b>.'
-        : 'Eindigt de stam op een letter uit \'t kofschip (t, k, f, s, ch, p)? ' + (hard ? '<b>Ja</b> (' + last + '): <b>-te / -t</b>.' : '<b>Nee</b> (' + esc(last) + '): <b>-de / -d</b>.')) +
-      '<br>' + verbLine(v);
-  }
   function stamItems(verbs) {
     const okv = verbs.filter(v => v.imp_s && v.imp_s !== '-' && v.pp && v.pp !== '-' && !/\s/.test(v.imp_s) && /heeft|is/.test(v.aux));
     const reg = shuffle(okv.filter(v => v.pattern === 'regular' && /(de|te)$/.test(v.imp_s))), irr = shuffle(okv.filter(v => v.pattern !== 'regular'));
@@ -311,7 +301,7 @@
         kind: 'typed', key: 'stt:' + v.inf,
         q: pp ? '<b>hij ' + aux + '</b> ___ ' + vHint(v.inf, ', voltooid deelwoord') : 'gisteren &middot; <b>' + esc(sub.s) + '</b> ___ ' + vHint(v.inf, ''),
         a: [a], show: a,
-        x: regular ? kofschipX(v) : 'Sterk (onregelmatig) werkwoord: de klinker verandert' + (/→/.test(v.pattern) ? ' (' + esc(v.pattern) + ')' : '') + ' en er komt <b>geen</b> -de / -te. Leer de hele rij:<br>' + verbLine(v),
+        x: kindWhy(v),
         rule: regular ? "Zwak: stam + -de / -te ('t kofschip)" : 'Sterk: klinker verandert, leer de rij',
         diagnose: g => {
           g = norm(g);
@@ -329,11 +319,55 @@
   // step 1 of the sterk/zwak card: what kind of verb is it? (zwak, sterk or gemengd)
   const verbKind = v => v.pattern === 'regular' ? 'zwak' : v.pattern === 'mixed' ? 'gemengd' : 'sterk';
   const rowVerbs = verbs => verbs.filter(v => v.imp_s && v.imp_s !== '-' && v.pp && v.pp !== '-' && !/\s/.test(v.imp_s) && /heeft|is/.test(v.aux) && v.level !== 'C1' && v.pattern !== 'modal' && !/oneself|remember/.test(v.en || ''));
+  // present tense: ik + stem, hij + stem + t; the few verbs whose stem the spelling rule gets wrong
+  const PRES_IRR = { zijn: ['ben', 'is'], hebben: ['heb', 'heeft'], komen: ['kom', 'komt'], eten: ['eet', 'eet'], doen: ['doe', 'doet'], zien: ['zie', 'ziet'], voorzien: ['voorzie', 'voorziet'] };
+  function presOf(v, st) {
+    if (PRES_IRR[v.inf]) return PRES_IRR[v.inf];
+    if (/aan$/.test(v.inf)) return [v.inf.slice(0, -2), v.inf.slice(0, -1) + 't'];
+    return [st, /t$/.test(st) ? st : st + 't'];
+  }
+  // why the stem is spelled the way it is: zetten → zet, leven → leef, registreren → registreer
+  function stemNote(inf, st) {
+    const raw = inf.replace(/en$/, '');
+    if (raw === st || /aan$/.test(inf) || PRES_IRR[inf]) return '';
+    const notes = [];
+    if (/([bcdfgklmnprst])\1$/.test(raw) && raw.slice(0, -1) === st) return 'twee dezelfde letters aan het eind worden er één';
+    if (/[vz]$/.test(raw) && /[fs]$/.test(st)) notes.push('aan het eind wordt ' + raw.slice(-1) + ' een ' + (raw.slice(-1) === 'v' ? 'f' : 's'));
+    const m = st.match(/([aeou])\1[^aeiou]+$/);
+    if (m && !raw.includes(m[1] + m[1])) notes.push('lange klank aan het eind, dus dubbel: <b>' + m[1] + m[1] + '</b>');
+    return notes.join('; ');
+  }
+  // the explanation after a sterk/zwak question: first the stem, then presens, imperfectum and perfectum, in that order
   function kindWhy(v) {
-    const k = verbKind(v);
-    if (k === 'zwak') return 'Zwak: de klinker blijft hetzelfde en je plakt <b>-de / -te</b> aan de stam (deelwoord op <b>-d / -t</b>). ' + kofschipX(v).replace(/^Zwak \(regelmatig\) werkwoord\. /, '');
-    if (k === 'gemengd') return 'Gemengd: één vorm is zwak, de andere sterk. ' + (/(de|te)$/.test(v.imp_s) ? 'De verleden tijd is zwak (<b>' + esc(v.imp_s) + '</b>), het deelwoord sterk (<b>' + esc(v.pp) + '</b>, op -en).' : 'De verleden tijd is sterk (<b>' + esc(v.imp_s) + '</b>), het deelwoord ' + (/[dt]$/.test(v.pp) ? 'zwak (<b>' + esc(v.pp) + '</b>, op -d / -t).' : '<b>' + esc(v.pp) + '</b>.')) + '<br>' + verbLine(v);
-    return 'Sterk: de klinker verandert in de verleden tijd' + (/→/.test(v.pattern) ? ' (' + esc(v.pattern) + ')' : '') + ', zonder -de / -te. Dit moet je uit je hoofd leren.<br>' + verbLine(v);
+    const k = verbKind(v), weakImp = /(de|te)$/.test(v.imp_s);
+    const st = k === 'zwak' && weakImp ? v.imp_s.slice(0, -2) : stemOf(v.inf);
+    const pres = presOf(v, st), note = stemNote(v.inf, st);
+    const aux = String(v.aux).split('/')[0];
+    const head = '<b>' + esc(v.inf) + '</b> is ' + (k === 'zwak' ? '<b>zwak</b> (regelmatig)' : k === 'gemengd' ? '<b>gemengd</b> (half zwak, half sterk)' : '<b>sterk</b> (onregelmatig)') + '.';
+    const s1 = (PRES_IRR[v.inf] || /aan$/.test(v.inf)) ? '1. Stam: <b>' + esc(pres[0]) + '</b> (kort werkwoord, leer de stam zo)' : '1. Stam: ' + esc(v.inf) + ' min -en = <b>' + esc(pres[0]) + '</b>' + (note ? ' (' + note + ')' : '');
+    const s2 = '2. Presens: ik <b>' + esc(pres[0]) + '</b>, hij <b>' + esc(pres[1]) + '</b>';
+    let s3, s4;
+    const ppEnd = v.pp.slice(-1), hasGe = /^ge/.test(v.pp) && !/^ge/.test(v.inf);
+    const geTxt = hasGe ? 'ge + ' : '';
+    if (weakImp) {
+      const last = /ch$/.test(st) ? 'ch' : st.slice(-1), hard = /te$/.test(v.imp_s);
+      const vz = !hard && /[fs]$/.test(st) && /[vz]en$/.test(v.inf);
+      s3 = '3. Imperfectum: stam + <b>-' + (hard ? 'te' : 'de') + '</b> (' + (vz ? 'eindigt op ' + last + ', maar ' + esc(v.inf) + ' heeft een ' + (/ven$/.test(v.inf) ? 'v' : 'z') + ', dus -de' : "laatste letter " + esc(last) + (hard ? " zit in 't kofschip" : " zit niet in 't kofschip")) + '): <b>' + esc(v.imp_s) + '</b>, wij <b>' + esc(v.imp_p) + '</b>';
+    } else if (/cht$/.test(v.imp_s)) {
+      s3 = '3. Imperfectum: onregelmatig, op <b>-cht</b>: <b>' + esc(v.imp_s) + '</b>, wij <b>' + esc(v.imp_p) + '</b>';
+    } else {
+      s3 = '3. Imperfectum: de klinker verandert' + (/→/.test(v.pattern) ? ' (' + esc(v.pattern) + ')' : '') + ', zonder -de / -te: <b>' + esc(v.imp_s) + '</b>, wij <b>' + esc(v.imp_p) + '</b>';
+    }
+    if (/cht$/.test(v.pp)) {
+      s4 = '4. Perfectum: hij ' + esc(aux) + ' + ' + (hasGe ? 'ge + ' : '') + 'dezelfde -cht-vorm: <b>' + esc(v.pp) + '</b>';
+    } else if (/[dt]$/.test(v.pp) && (k === 'zwak' || k === 'gemengd')) {
+      s4 = '4. Perfectum: hij ' + esc(aux) + ' + ' + geTxt + 'stam + ' + ppEnd + (/[dt]$/.test(st) ? ' (stam eindigt al op ' + st.slice(-1) + ': niets erbij)' : '') + ': <b>' + esc(v.pp) + '</b>';
+    } else {
+      s4 = '4. Perfectum: hij ' + esc(aux) + ' + ' + (hasGe ? 'ge- ... -en' : '... -en') + ' (sterk deelwoord): <b>' + esc(v.pp) + '</b>';
+    }
+    const pre = !hasGe && v.inf.match(/^(be|ge|her|ont|ver|er|over|onder|mis|vol|door|achter)/);
+    if (pre) s4 += ' (geen ge-: het begint met ' + pre[1] + '-)';
+    return head + '<br>' + [s1, s2, s3, s4].join('<br>');
   }
   // the stem of an infinitive: lopen → loop, zetten → zet, leven → leef, reizen → reis
   function stemOf(inf) {
@@ -715,7 +749,6 @@
   const GAMES = [
     // Werkwoorden
     { id: 'werkwoordbaas', group: 'Werkwoorden', engine: 'boss', title: 'Werkwoordbaas', sub: 'Type the verb form: present tense and dt, past tense of strong verbs, perfectum, plusquamperfectum',
-      bosses: ['De dt-Draak', 'Graaf Imperfectum', 'Het Perfectum-Spook', 'Professor Plusquam', 'De Stam-Reus'],
       topics: [
         { id: 'presens', label: 'Presens: typ de vorm', build: d => presensItems(d.gram) },
         { id: 'imperfectum', label: 'Imperfectum', build: d => imperfectItems(d.verbs, true) },
@@ -763,7 +796,6 @@
         { id: 'bijzin-werkwoorden', label: 'Werkwoorden achteraan (B2)', build: d => orderItems(L(d.gram.bijzin_werkwoorden), 'bzw') },
       ] },
     { id: 'vormbaas', group: 'Zinnen', engine: 'boss', title: 'Vormbaas', sub: 'Type the form yourself: groter, grotere, grootste',
-      bosses: ['De Vergelijker'],
       topics: [{ id: 'vergelijken', label: 'Vergelijken: typ de vorm zelf (groot → groter, grotere, grootste)', build: d => vglTypedItems(L(d.gram.vergelijken)) }] },
     { id: 'grammatica', group: 'Zinnen', engine: 'bomb', title: 'Grammaticabom', sub: 'Relative pronouns, waar + preposition, passive, toen/als/of, possessives, hun/hen, zich',
       topics: [

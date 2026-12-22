@@ -172,17 +172,18 @@
     prompt.after(timer);
     const input = $('input', form), bossEl = $('.bs-boss', arena), shot = $('.bs-shot', arena), hero = $('.bs-hero', arena);
     let hp = HP, t = 0, T = 25000, live = false;
-    // the boss belongs to the topic of the question it guards (bosses are listed in topic order), so Presens + dt
-    // stays the dt-Draak; a boss you meet again gets a round number
+    // the opponent is named after the topic of the question it guards (Presens, Imperfectum), so you see what you practise;
+    // a topic you meet again gets a round number
     let bi = 0;
     const met = {};
     function newBoss(item) {
       hp = HP;
       const ti = Math.max(0, game.topics.findIndex(tp => tp.id === ((item || S.item() || {}).topicId)));
-      const name = (game.bosses || [])[ti] || 'De Baas';
+      const lab = (item || S.item() || {}).topic || (game.topics[ti] || {}).label || game.title;
+      const name = String(lab).split(':')[0].trim();
       met[name] = (met[name] || 0) + 1;
       bi = ti;
-      $('.bs-name', arena).textContent = name + (met[name] > 1 ? ' (ronde ' + met[name] + ')' : '');
+      $('.bs-name', arena).innerHTML = '<small>Onderwerp</small> ' + esc(name) + (met[name] > 1 ? ' (ronde ' + met[name] + ')' : '');
       const b = $('.boss-blob', arena);
       b.className = 'blob ' + COLORS[bi % COLORS.length] + ' boss-blob';
       bossEl.classList.remove('ko'); bossEl.classList.add('enter');
