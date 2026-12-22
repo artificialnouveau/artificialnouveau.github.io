@@ -464,6 +464,17 @@
 
   // drop a question that is already in the list (two banks merged into one topic)
   const uniqQ = items => { const seen = new Set(); return items.filter(it => !seen.has(it.q) && seen.add(it.q)); };
+  // Vergelijken, typed: the base word is given (groot), you type the form the sentence needs (grotere, groter, grootste)
+  const VGL_BASE = { groot: 'groot', lang: 'lang', oudste: 'oud', slimste: 'slim', mooiste: 'mooi', lekkerder: 'lekker', duurder: 'duur', drukker: 'druk', beter: 'goed', beste: 'goed', betere: 'goed', liever: 'graag', liefst: 'graag', meeste: 'veel', minder: 'weinig', harder: 'hard' };
+  function vglTypedItems(list) {
+    return list.filter(it => it.q && !/^(dan|als|of)$/.test(it.a)).map(it => {
+      const hinted = /\(([a-z]+)\)\s*$/.exec(it.q), base = hinted ? hinted[1] : VGL_BASE[it.a];
+      if (!base) return null;
+      const q = hinted ? it.q.replace(/\s*\([a-z]+\)\s*$/, '') : it.q;
+      return { kind: 'typed', key: 'vglt:' + it.q, q: esc(q) + ' <span class="q-hint">(' + esc(base) + ')</span>', a: it.a === 'liefst' ? ['liefst', 'liefste'] : [it.a], show: it.a,
+        x: it.x || '', en: it.en || '', rule: it.rule || null };
+    }).filter(Boolean);
+  }
   function chooseItems(list, prefix, fixedOpts) {
     return list.map((it, i) => ({
       kind: 'choice', key: prefix + ':' + (it.q || i), q: it.q, o: shuffle(fixedOpts || it.o), a: it.a, x: it.x || '', en: it.en || '', rule: it.rule || null,
@@ -751,6 +762,9 @@
         { id: 'scheidbaar-zich', label: 'Scheidbaar + zich + voorzetsel', build: d => orderItems(L(d.gram.scheidbaar_zich), 'szo') },
         { id: 'bijzin-werkwoorden', label: 'Werkwoorden achteraan (B2)', build: d => orderItems(L(d.gram.bijzin_werkwoorden), 'bzw') },
       ] },
+    { id: 'vormbaas', group: 'Zinnen', engine: 'boss', title: 'Vormbaas', sub: 'Type the form yourself: groter, grotere, grootste',
+      bosses: ['De Vergelijker'],
+      topics: [{ id: 'vergelijken', label: 'Vergelijken: typ de vorm zelf (groot → groter, grotere, grootste)', build: d => vglTypedItems(L(d.gram.vergelijken)) }] },
     { id: 'grammatica', group: 'Zinnen', engine: 'bomb', title: 'Grammaticabom', sub: 'Relative pronouns, waar + preposition, passive, toen/als/of, possessives, hun/hen, zich',
       topics: [
         // die / dat / wat / waar, waar + voorzetsel and met wie in one topic; each bank keeps its own key prefix, so saved mistakes stay
@@ -760,7 +774,7 @@
         { id: 'hun-hen', label: 'Hun / hen / ze', build: d => chooseItems(d.gram.hun_hen, 'hh') },
         { id: 'zich', label: 'Zich (wederkerend)', build: d => chooseItems(d.gram.zich, 'zi') },
         { id: 'indirect', label: 'Indirecte rede', build: d => chooseItems(L(d.gram.indirect), 'ind') },
-        { id: 'vergelijken', label: 'Vergelijken', build: d => chooseItems(L(d.gram.vergelijken), 'vgl') },
+        { id: 'vergelijken', label: 'Vergelijken: kies de vorm, dan of als', build: d => shuffle(chooseItems(L(d.gram.vergelijken), 'vgl').concat(chooseItems(d.gram.dan_als, 'da'))) },
         { id: 'vergelijken-verschil', label: 'Verschil: even / -er / -st', round: 6, build: d => setItems(d.gram.vergelijken_contrast, 'vglc') },
         { id: 'scheidbaar-zich', label: 'Scheidbaar + zich (invullen)', build: d => chooseItems(L(d.gram.scheidbaar_zich_choice), 'szc') },
         { id: 'verschil', label: 'Verschil: zet naast elkaar', round: 6, build: d => setItems(d.gram.gram_contrast, 'gc') },
@@ -772,7 +786,6 @@
         { id: 'de-het', label: 'De / het', build: d => nounItems(d.vocab, d.gram) },
         { id: 'niet-geen', label: 'Niet / geen', build: d => chooseItems(d.gram.niet_geen, 'ng', ['niet', 'geen']) },
         { id: 'adjectief', label: 'Mooi / mooie', build: d => chooseItems(d.gram.adjectief_e, 'adj') },
-        { id: 'dan-als', label: 'Dan / als', build: d => chooseItems(d.gram.dan_als, 'da') },
         { id: 'verschil', label: 'Verschil: zet naast elkaar', round: 6, build: d => setItems(d.gram.snel_contrast, 'sc') },
       ] },
     { id: 'voorzetsels', group: 'Woorden', engine: 'bomb', title: 'Voorzetselbom', sub: 'Fixed prepositions',

@@ -190,7 +190,7 @@
       { title: 'Er', sub: 'Er, erop / eraan, er twee, en wanneer hem / het / ze of op hem', play: 'er', parts: ['er/er-of-niet', 'er/er-vz', 'er/verwijzen', 'er/er-getal'] },
       { title: 'Daar + voorzetsel', sub: 'Daarin, daarop, daarvan, daarmee, daaraan, daarbij, daarheen; daar ben ik het mee eens; daarna, daardoor, daarom', play: 'er/daar-vz', parts: ['er/daar-vz'] },
       { title: 'Betrekkelijke voornaamwoorden', sub: 'Die, dat, wat, waar, wie: de man die, het huis dat, alles wat, met wie, waarmee', play: 'grammatica/die-dat', parts: ['grammatica/die-dat'], diff: 'grammatica/verschil' },
-      { title: 'Vergelijken', sub: 'Even groot als, groter dan, het grootst; goed / beter / best, graag / liever / liefst', play: 'grammatica/vergelijken', parts: ['grammatica/vergelijken', 'snelrenner/dan-als'], diff: 'grammatica/vergelijken-verschil' },
+      { title: 'Vergelijken', sub: 'Stap 1: kies de vorm, dan of als. Stap 2: typ de vorm zelf (een groter huis, een duurdere fiets, het beste wat)', play: 'grammatica/vergelijken+vormbaas/vergelijken', parts: ['grammatica/vergelijken', 'vormbaas/vergelijken'], diff: 'grammatica/vergelijken-verschil' },
       { title: 'Zijn, haar, hun, hen', sub: 'Bezit (zijn / haar / hun) en hun / hen / ze', play: 'grammatica/zijn-haar+hun-hen', parts: ['grammatica/zijn-haar', 'grammatica/hun-hen'], diff: 'grammatica/verschil' },
       { title: 'Niet / geen, mooi / mooie', sub: 'Snelle keuzes tussen twee kleine woorden', play: 'snelrenner/niet-geen+adjectief', parts: ['snelrenner/niet-geen', 'snelrenner/adjectief'], diff: 'snelrenner/verschil' },
     ] },
@@ -225,7 +225,7 @@
     'De of het': 'A2', 'Sterke en zwakke werkwoorden': 'B1', 'Werkwoordstijden': 'B1', 'Hebben of zijn, had of was': 'A2', 'Dictee': 'B1',
     'Moet, hoeft of mag': 'B1', 'Zou(den)': 'B2', 'Zich': 'B1',
     'Conjuncties': 'B1', 'Omdat en daarom': 'B1', 'Signaalwoorden': 'B2', 'Lezen': 'B2', 'Voorzetsels': 'B1', 'Er': 'B2', 'Daar + voorzetsel': 'B2',
-    'Betrekkelijke voornaamwoorden': 'B1', 'Vergelijken': 'A2', 'Zijn, haar, hun, hen': 'A2', 'Niet / geen, mooi / mooie': 'A2',
+    'Betrekkelijke voornaamwoorden': 'B1', 'Vergelijken': 'B1', 'Zijn, haar, hun, hen': 'A2', 'Niet / geen, mooi / mooie': 'A2',
     'Woordvolgorde': 'A2', 'Scheidbaar + zich + voorzetsel': 'B2', 'Werkwoorden achteraan': 'B2', 'Het, er en niet in de zin': 'B2', 'Passief': 'B1',
     'Indirecte rede': 'B1', 'Zinnen combineren': 'B1', 'Een betoog opbouwen': 'B2', 'Formeel schrijven': 'B2',
   };
