@@ -511,7 +511,6 @@
   // BUILD: put word blocks in the right order
   // ======================================================================
   function build(S, field, prompt) {
-    const COLORS = ['red', 'blue', 'yellow', 'white'];
     const wrap = el('div', 'bd-wrap',
       '<div class="bd-line"></div><div class="bd-track"></div><div class="bd-tray"></div>' +
       '<div class="bd-actions"><button class="btn btn-ghost" type="button" data-act="reset">Opnieuw</button></div>');
@@ -521,8 +520,8 @@
 
     function setup() {
       const it = S.item();
-      prompt.innerHTML = '<div class="q">' + esc(it.en) + '</div><div class="q-hint">Bouw de zin. Het eerste woord staat er al.</div>';
-      const rest = it.t.slice(1).map((w, i) => ({ w, id: i, c: COLORS[i % COLORS.length] }));
+      prompt.innerHTML = '<div class="q">' + esc(it.en) + '</div><div class="q-hint">Bouw de zin. <span class="bd-key"><i class="k-locked"></i>staat er al</span> <span class="bd-key"><i class="k-placed"></i>geplaatst (tik om terug te leggen)</span> <span class="bd-key"><i class="k-tray"></i>nog plaatsen</span></div>';
+      const rest = it.t.slice(1).map((w, i) => ({ w, id: i }));
       do { pool = shuffle(rest); } while (rest.length > 1 && pool.every((p, i) => p.id === i));
       placed = []; live = true; t0 = performance.now();
       line.classList.remove('ok', 'bad', 'go');
@@ -531,9 +530,9 @@
     function render() {
       const it = S.item();
       line.innerHTML = '<span class="blk locked">' + esc(it.t[0]) + '</span>' +
-        placed.map((p, i) => '<button type="button" class="blk ' + p.c + '" data-pi="' + i + '">' + esc(p.w) + '</button>').join('') +
+        placed.map((p, i) => '<button type="button" class="blk placed" data-pi="' + i + '">' + esc(p.w) + '</button>').join('') +
         (pool.length ? '<span class="blk slot"></span>' : '');
-      tray.innerHTML = pool.map((p, i) => '<button type="button" class="blk ' + p.c + '" data-ti="' + i + '"><span class="kbd">' + (i < 9 ? i + 1 : '') + '</span>' + esc(p.w) + '</button>').join('');
+      tray.innerHTML = pool.map((p, i) => '<button type="button" class="blk" data-ti="' + i + '"><span class="kbd">' + (i < 9 ? i + 1 : '') + '</span>' + esc(p.w) + '</button>').join('');
     }
     function take(i) { if (!live || !pool[i]) return; placed.push(pool.splice(i, 1)[0]); render(); if (!pool.length) check(); }
     function back(i) { if (!live || !placed[i]) return; pool.push(...placed.splice(i, 1)); render(); }

@@ -122,108 +122,6 @@
    "en": "Is there any coffee left?"
   }
  ],
- "er_functie": [
-  {
-   "q": "Ik woon <b>er</b> al vijf jaar.",
-   "a": "plaats",
-   "x": "Er = daar (in die stad)."
-  },
-  {
-   "q": "<b>Er</b> staat een man voor de deur.",
-   "a": "onderwerp",
-   "x": "Er introduceert een onbepaald onderwerp (een man)."
-  },
-  {
-   "q": "Ik heb <b>er</b> twee gekocht.",
-   "a": "hoeveelheid",
-   "x": "Er + getal: twee van die dingen."
-  },
-  {
-   "q": "Ik reken <b>er</b> niet op.",
-   "a": "er + voorzetsel",
-   "x": "Rekenen op iets: erop, gesplitst."
-  },
-  {
-   "q": "<b>Er</b> wordt hard gewerkt.",
-   "a": "passief",
-   "x": "Passief zonder onderwerp: er + worden + deelwoord."
-  },
-  {
-   "q": "Ken je Groningen? Ik ben <b>er</b> vorig jaar geweest.",
-   "a": "plaats",
-   "x": "Er = in Groningen."
-  },
-  {
-   "q": "<b>Er</b> zijn veel problemen met de trein.",
-   "a": "onderwerp",
-   "x": "Onbepaald onderwerp (veel problemen)."
-  },
-  {
-   "q": "Hoeveel koekjes wil je? Ik wil <b>er</b> drie.",
-   "a": "hoeveelheid",
-   "x": "Drie koekjes: er + getal."
-  },
-  {
-   "q": "Ik heb <b>er</b> geen zin in.",
-   "a": "er + voorzetsel",
-   "x": "Zin hebben in iets: erin, gesplitst."
-  },
-  {
-   "q": "<b>Er</b> werd tot laat gedanst.",
-   "a": "passief",
-   "x": "Passief zonder onderwerp (verleden tijd: werd)."
-  },
-  {
-   "q": "Ze praat <b>er</b> vaak over.",
-   "a": "er + voorzetsel",
-   "x": "Praten over iets: erover, gesplitst."
-  },
-  {
-   "q": "<b>Er</b> is iets mis.",
-   "a": "onderwerp",
-   "x": "Onbepaald onderwerp (iets)."
-  },
-  {
-   "q": "Op deze school wordt <b>er</b> veel gesport.",
-   "a": "passief",
-   "x": "Passief zonder onderwerp."
-  },
-  {
-   "q": "Ik heb <b>er</b> maar één.",
-   "a": "hoeveelheid",
-   "x": "Er + getal (één)."
-  },
-  {
-   "q": "Waar is Tom? Hij is <b>er</b> niet.",
-   "a": "plaats",
-   "x": "Er = hier/daar."
-  },
-  {
-   "q": "Ik ben <b>er</b> trots op.",
-   "a": "er + voorzetsel",
-   "x": "Trots zijn op iets: erop, gesplitst."
-  },
-  {
-   "q": "<b>Er</b> ligt sneeuw op het dak.",
-   "a": "onderwerp",
-   "x": "Onbepaald onderwerp (sneeuw)."
-  },
-  {
-   "q": "<b>Er</b> moet nog veel gedaan worden.",
-   "a": "passief",
-   "x": "Passief met modaal werkwoord: er moet ... gedaan worden."
-  },
-  {
-   "q": "Hoeveel boeken heb je gelezen? Ik heb <b>er</b> tien gelezen.",
-   "a": "hoeveelheid",
-   "x": "Tien boeken: er + getal."
-  },
-  {
-   "q": "Hij is <b>er</b> heel blij mee.",
-   "a": "er + voorzetsel",
-   "x": "Blij zijn met iets: ermee (met wordt mee)."
-  }
- ],
  "er_bouwen": [
   {
    "t": [
@@ -4351,113 +4249,6 @@
    "rule": "Even / zo / net zo / dezelfde + als"
   }
  ],
- "verbinder_functie": [
-  {
-   "q": "Het huis is te klein. <b>Bovendien</b> is het te duur.",
-   "a": "toevoeging",
-   "x": "Bovendien = moreover: je voegt een argument toe. Inversie erna."
-  },
-  {
-   "q": "Ik spreek Engels. <b>Daarnaast</b> leer ik Nederlands.",
-   "a": "toevoeging",
-   "x": "Daarnaast = besides / in addition."
-  },
-  {
-   "q": "De cursus is gratis en <b>tevens</b> online te volgen.",
-   "a": "toevoeging",
-   "x": "Tevens = also (formeel)."
-  },
-  {
-   "q": "Het plan is goed. Het is <b>echter</b> te duur.",
-   "a": "tegenstelling",
-   "x": "Echter = however. Staat meestal na het werkwoord."
-  },
-  {
-   "q": "Jan houdt van sport; zijn broer <b>daarentegen</b> leest liever.",
-   "a": "tegenstelling",
-   "x": "Daarentegen = on the other hand."
-  },
-  {
-   "q": "Het regende. <b>Desondanks</b> gingen we wandelen.",
-   "a": "tegenstelling",
-   "x": "Desondanks = despite that. Inversie erna."
-  },
-  {
-   "q": "<b>Hoewel</b> hij moe was, ging hij door.",
-   "a": "tegenstelling",
-   "x": "Hoewel = although. Bijzin: werkwoord achteraan."
-  },
-  {
-   "q": "Het was een zware periode. <b>Desalniettemin</b> heeft ze het examen gehaald.",
-   "a": "tegenstelling",
-   "x": "Desalniettemin = nevertheless (formeel)."
-  },
-  {
-   "q": "Ik bleef thuis, <b>aangezien</b> ik ziek was.",
-   "a": "reden",
-   "x": "Aangezien = since / as. Bijzin."
-  },
-  {
-   "q": "Ik kom niet. Ik moet <b>namelijk</b> werken.",
-   "a": "reden",
-   "x": "Namelijk = you see / because. Nooit aan het begin van de zin."
-  },
-  {
-   "q": "De wegen zijn glad <b>doordat</b> het gevroren heeft.",
-   "a": "reden",
-   "x": "Doordat = because (oorzaak, zonder bedoeling). Bijzin."
-  },
-  {
-   "q": "<b>Omdat</b> de winkel dicht was, ging ik naar huis.",
-   "a": "reden",
-   "x": "Omdat = because. Bijzin."
-  },
-  {
-   "q": "De trein had vertraging. <b>Daardoor</b> kwam ik te laat.",
-   "a": "gevolg / conclusie",
-   "x": "Daardoor = as a result. Inversie erna."
-  },
-  {
-   "q": "Hij had niet geleerd, <b>dus</b> hij zakte.",
-   "a": "gevolg / conclusie",
-   "x": "Dus = so."
-  },
-  {
-   "q": "Het was duur, druk en koud. <b>Kortom</b>: geen succes.",
-   "a": "gevolg / conclusie",
-   "x": "Kortom = in short: een samenvatting aan het eind."
-  },
-  {
-   "q": "<b>Concluderend</b> kunnen we stellen dat het plan werkt.",
-   "a": "gevolg / conclusie",
-   "x": "Concluderend = in conclusion (slot van een tekst)."
-  },
-  {
-   "q": "<b>Daarom</b> kies ik voor de trein.",
-   "a": "gevolg / conclusie",
-   "x": "Daarom = that's why. Inversie erna."
-  },
-  {
-   "q": "Je mag mee, <b>mits</b> je op tijd bent.",
-   "a": "voorwaarde",
-   "x": "Mits = provided that."
-  },
-  {
-   "q": "We gaan wandelen, <b>tenzij</b> het regent.",
-   "a": "voorwaarde",
-   "x": "Tenzij = unless."
-  },
-  {
-   "q": "<b>Indien</b> u vragen heeft, kunt u bellen.",
-   "a": "voorwaarde",
-   "x": "Indien = if (formeel, in brieven)."
-  },
-  {
-   "q": "<b>Als</b> je wilt, kun je blijven eten.",
-   "a": "voorwaarde",
-   "x": "Als = if."
-  }
- ],
  "verbinders": [
   {
    "q": "Het plan is goed. Het is ___ te duur.",
@@ -5036,6 +4827,636 @@
    "nl": "iets voor lief nemen",
    "en": "to put up with something",
    "example": "De herrie van de buren neem ik maar voor lief."
+  }
+ ],
+ "er_vz": [
+  {
+   "q": "Wacht je op de bus? Ja, ik wacht ___.",
+   "o": [
+    "erop",
+    "op het",
+    "op hem"
+   ],
+   "a": "erop",
+   "x": "De bus is een ding: wachten op + ding = erop. Nooit 'op het'.",
+   "en": "Yes, I'm waiting for it.",
+   "rule": "Ding na een voorzetsel: er + voorzetsel"
+  },
+  {
+   "q": "Wacht je op Tom? Ja, ik wacht al een uur ___.",
+   "o": [
+    "op hem",
+    "erop",
+    "op het"
+   ],
+   "a": "op hem",
+   "x": "Tom is een persoon: voorzetsel + hem. Er is alleen voor dingen.",
+   "en": "Yes, I've been waiting for him for an hour.",
+   "rule": "Persoon: voorzetsel + hem / haar / hen"
+  },
+  {
+   "q": "Is hij trots op zijn dochter? Ja, hij is heel trots ___.",
+   "o": [
+    "op haar",
+    "erop",
+    "op het"
+   ],
+   "a": "op haar",
+   "x": "Zijn dochter is een persoon: op haar.",
+   "en": "Yes, he's very proud of her.",
+   "rule": "Persoon: voorzetsel + hem / haar / hen"
+  },
+  {
+   "q": "Heb je met je moeder gebeld? Ja, ik heb gisteren ___ gebeld.",
+   "o": [
+    "met haar",
+    "ermee",
+    "met het"
+   ],
+   "a": "met haar",
+   "x": "Persoon: met haar. Ermee is alleen voor dingen.",
+   "en": "Yes, I called her yesterday.",
+   "rule": "Persoon: voorzetsel + hem / haar / hen"
+  },
+  {
+   "q": "Ben je blij met je nieuwe fiets? Ja, ik ben er heel blij ___.",
+   "o": [
+    "mee",
+    "met",
+    "mede"
+   ],
+   "a": "mee",
+   "x": "Met wordt mee als het bij er hoort: er ... mee.",
+   "en": "Yes, I'm very happy with it.",
+   "rule": "Met wordt mee, tot wordt toe"
+  },
+  {
+   "q": "Ga je akkoord met de voorwaarden? Ja, ik ga ___ akkoord.",
+   "o": [
+    "ermee",
+    "met ze",
+    "met het"
+   ],
+   "a": "ermee",
+   "x": "Voorwaarden zijn dingen: er + met = ermee.",
+   "en": "Yes, I agree to them.",
+   "rule": "Met wordt mee, tot wordt toe"
+  },
+  {
+   "q": "Heb je zin in het feest? Ja, ik heb ___ veel zin in.",
+   "o": [
+    "er",
+    "het",
+    "hem"
+   ],
+   "a": "er",
+   "x": "Er staat vooraan, het voorzetsel (in) achteraan: ik heb er veel zin in.",
+   "en": "Yes, I'm really looking forward to it.",
+   "rule": "Er vooraan, voorzetsel achteraan"
+  },
+  {
+   "q": "Ben je het eens met dit plan? Nee, ik ben het ___ niet mee eens.",
+   "o": [
+    "er",
+    "het",
+    "dat"
+   ],
+   "a": "er",
+   "x": "Het eens zijn met: het + er vooraan, mee achteraan: ik ben het er niet mee eens.",
+   "en": "No, I don't agree with it.",
+   "rule": "Er vooraan, voorzetsel achteraan"
+  },
+  {
+   "q": "Praten jullie vaak over politiek? Ja, we praten ___ vaak over.",
+   "o": [
+    "er",
+    "het",
+    "ze"
+   ],
+   "a": "er",
+   "x": "Politiek is een ding: er ... over.",
+   "en": "Yes, we often talk about it.",
+   "rule": "Er vooraan, voorzetsel achteraan"
+  },
+  {
+   "q": "Heb je lang op de trein gewacht? Ja, ik heb ___ een half uur op gewacht.",
+   "o": [
+    "er",
+    "het",
+    "hem"
+   ],
+   "a": "er",
+   "x": "Er na het vervoegde werkwoord, op vlak voor gewacht.",
+   "en": "Yes, I waited half an hour for it.",
+   "rule": "Er vooraan, voorzetsel achteraan"
+  },
+  {
+   "q": "Weet je iets van die nieuwe regel? Nee, ik weet ___ niets van.",
+   "o": [
+    "er",
+    "het",
+    "die"
+   ],
+   "a": "er",
+   "x": "Er ... van: ik weet er niets van.",
+   "en": "No, I know nothing about it.",
+   "rule": "Er vooraan, voorzetsel achteraan"
+  },
+  {
+   "q": "Heb je over het voorstel nagedacht? Ja, ik heb ___ goed over nagedacht.",
+   "o": [
+    "er",
+    "het",
+    "hem"
+   ],
+   "a": "er",
+   "x": "Nadenken over + ding: er ... over.",
+   "en": "Yes, I've thought about it carefully.",
+   "rule": "Er vooraan, voorzetsel achteraan"
+  },
+  {
+   "q": "Heb je last van het lawaai? Ja, ik heb ___ veel last van.",
+   "o": [
+    "er",
+    "het",
+    "ze"
+   ],
+   "a": "er",
+   "x": "Last hebben van + ding: er ... van.",
+   "en": "Yes, it bothers me a lot.",
+   "rule": "Er vooraan, voorzetsel achteraan"
+  },
+  {
+   "q": "Heb je naar het nieuws gekeken? Ja, ik heb ___ gekeken.",
+   "o": [
+    "ernaar",
+    "naar het",
+    "er"
+   ],
+   "a": "ernaar",
+   "x": "Kijken naar + ding: ernaar. Het voorzetsel mag niet weg.",
+   "en": "Yes, I watched it.",
+   "rule": "Ding na een voorzetsel: er + voorzetsel"
+  },
+  {
+   "q": "Kan ik op je hulp rekenen? Ja, je kunt ___ rekenen.",
+   "o": [
+    "erop",
+    "op het",
+    "er"
+   ],
+   "a": "erop",
+   "x": "Rekenen op + ding: erop.",
+   "en": "Yes, you can count on it.",
+   "rule": "Ding na een voorzetsel: er + voorzetsel"
+  },
+  {
+   "q": "Doe je mee aan de wedstrijd? Ja, ik doe ___ mee.",
+   "o": [
+    "eraan",
+    "aan het",
+    "erin"
+   ],
+   "a": "eraan",
+   "x": "Meedoen aan + ding: ik doe eraan mee.",
+   "en": "Yes, I'm taking part in it.",
+   "rule": "Ding na een voorzetsel: er + voorzetsel"
+  },
+  {
+   "q": "Ben je bang voor de toets? Nee, ik ben ___ niet bang voor.",
+   "o": [
+    "er",
+    "het",
+    "hem"
+   ],
+   "a": "er",
+   "x": "Bang zijn voor + ding: er ... voor.",
+   "en": "No, I'm not afraid of it.",
+   "rule": "Er vooraan, voorzetsel achteraan"
+  },
+  {
+   "q": "Waar denk je aan? Ik denk ___ mijn vakantie.",
+   "o": [
+    "aan",
+    "eraan",
+    "erop"
+   ],
+   "a": "aan",
+   "x": "Het ding (mijn vakantie) staat er zelf: dan alleen het voorzetsel. Er vervangt het ding alleen als je het niet noemt.",
+   "en": "I'm thinking about my holiday.",
+   "rule": "Met een zelfstandig naamwoord: alleen het voorzetsel"
+  },
+  {
+   "q": "Ik wacht ___ de bus.",
+   "o": [
+    "op",
+    "erop",
+    "er op"
+   ],
+   "a": "op",
+   "x": "De bus wordt genoemd, dus geen er: wachten op de bus.",
+   "en": "I'm waiting for the bus.",
+   "rule": "Met een zelfstandig naamwoord: alleen het voorzetsel"
+  },
+  {
+   "q": "Hoe zit het met je huiswerk? Ik ben ___ klaar mee.",
+   "o": [
+    "er",
+    "het",
+    "ermee"
+   ],
+   "a": "er",
+   "x": "Klaar zijn met + ding: ik ben er klaar mee (er vooraan, mee achteraan).",
+   "en": "I'm done with it.",
+   "rule": "Er vooraan, voorzetsel achteraan"
+  }
+ ],
+ "er_getal_plaats": [
+  {
+   "q": "Hoeveel broers heb je? Ik heb ___ twee.",
+   "o": [
+    "er",
+    "ze",
+    "het"
+   ],
+   "a": "er",
+   "x": "Getal zonder zelfstandig naamwoord (twee broers): er.",
+   "en": "I have two.",
+   "rule": "Getal zonder zelfstandig naamwoord: er"
+  },
+  {
+   "q": "Hoeveel boeken heb je gelezen? Ik heb ___ vijf gelezen.",
+   "o": [
+    "er",
+    "ze",
+    "die"
+   ],
+   "a": "er",
+   "x": "Vijf (boeken): er + getal.",
+   "en": "I've read five.",
+   "rule": "Getal zonder zelfstandig naamwoord: er"
+  },
+  {
+   "q": "Hoeveel kaartjes wil je? Ik wil ___ graag twee.",
+   "o": [
+    "er",
+    "ze",
+    "het"
+   ],
+   "a": "er",
+   "x": "Twee (kaartjes): er.",
+   "en": "I'd like two.",
+   "rule": "Getal zonder zelfstandig naamwoord: er"
+  },
+  {
+   "q": "Hebben ze kinderen? Nee, ze hebben ___ geen.",
+   "o": [
+    "er",
+    "ze",
+    "niets"
+   ],
+   "a": "er",
+   "x": "Geen (kinderen) zonder zelfstandig naamwoord: er ... geen.",
+   "en": "No, they don't have any.",
+   "rule": "Getal zonder zelfstandig naamwoord: er"
+  },
+  {
+   "q": "Heb je veel vrienden in Utrecht? Ja, ik heb ___ veel.",
+   "o": [
+    "er",
+    "ze",
+    "het"
+   ],
+   "a": "er",
+   "x": "Veel zonder zelfstandig naamwoord: er.",
+   "en": "Yes, I have a lot.",
+   "rule": "Getal zonder zelfstandig naamwoord: er"
+  },
+  {
+   "q": "Hoeveel zussen heeft Sanne? Ze heeft ___.",
+   "o": [
+    "er twee",
+    "twee er",
+    "twee"
+   ],
+   "a": "er twee",
+   "x": "Een getal alleen kan niet: ze heeft er twee.",
+   "en": "She has two.",
+   "rule": "Getal zonder zelfstandig naamwoord: er"
+  },
+  {
+   "q": "Hoeveel vragen heb je nog? Ik heb ___ nog een paar.",
+   "o": [
+    "er",
+    "ze",
+    "die"
+   ],
+   "a": "er",
+   "x": "Een paar (vragen): er.",
+   "en": "I still have a few.",
+   "rule": "Getal zonder zelfstandig naamwoord: er"
+  },
+  {
+   "q": "Hoeveel heb je gekocht? Ik heb ___ gekocht.",
+   "o": [
+    "er drie",
+    "drie er",
+    "drie"
+   ],
+   "a": "er drie",
+   "x": "Er komt vóór het getal: ik heb er drie gekocht.",
+   "en": "I bought three.",
+   "rule": "Getal zonder zelfstandig naamwoord: er"
+  },
+  {
+   "q": "Ben je ooit in Japan geweest? Ja, ik ben ___ twee keer geweest.",
+   "o": [
+    "er",
+    "het",
+    "daarin"
+   ],
+   "a": "er",
+   "x": "Japan is al genoemd: er = daar.",
+   "en": "Yes, I've been there twice.",
+   "rule": "Plaats die al genoemd is: er = daar"
+  },
+  {
+   "q": "Woon je nog in Leiden? Ja, ik woon ___ nog steeds.",
+   "o": [
+    "er",
+    "het",
+    "hem"
+   ],
+   "a": "er",
+   "x": "Leiden is al genoemd: er = daar.",
+   "en": "Yes, I still live there.",
+   "rule": "Plaats die al genoemd is: er = daar"
+  },
+  {
+   "q": "Ga je morgen naar de markt? Ja, ik ga ___ morgen naartoe.",
+   "o": [
+    "er",
+    "het",
+    "hem"
+   ],
+   "a": "er",
+   "x": "Naar een plaats: er ... naartoe.",
+   "en": "Yes, I'm going there tomorrow.",
+   "rule": "Plaats die al genoemd is: er = daar"
+  },
+  {
+   "q": "Werk je nog bij die bank? Nee, ik werk ___ niet meer.",
+   "o": [
+    "er",
+    "het",
+    "hem"
+   ],
+   "a": "er",
+   "x": "De bank als plaats: er = daar.",
+   "en": "No, I don't work there any more.",
+   "rule": "Plaats die al genoemd is: er = daar"
+  },
+  {
+   "q": "Ken je dat restaurant? Ja, ik heb ___ vorige week gegeten.",
+   "o": [
+    "er",
+    "het",
+    "ze"
+   ],
+   "a": "er",
+   "x": "Het restaurant als plaats: er = daar.",
+   "en": "Yes, I ate there last week.",
+   "rule": "Plaats die al genoemd is: er = daar"
+  },
+  {
+   "q": "Ken je dat restaurant? Ja, ik vind ___ heel goed.",
+   "o": [
+    "het",
+    "er",
+    "ze"
+   ],
+   "a": "het",
+   "x": "Hier is het restaurant het lijdend voorwerp (wat vind je goed?), geen plaats: het.",
+   "en": "Yes, I think it's very good.",
+   "rule": "Geen plaats en geen getal: gewoon het / hem / ze"
+  },
+  {
+   "q": "___ wordt hier niet gerookt.",
+   "o": [
+    "Er",
+    "Het",
+    "Men"
+   ],
+   "a": "Er",
+   "x": "Passief zonder onderwerp aan het begin van de zin: er.",
+   "en": "There's no smoking here.",
+   "rule": "Passief zonder onderwerp: begin met er"
+  },
+  {
+   "q": "___ werd lang over het plan gepraat.",
+   "o": [
+    "Er",
+    "Het",
+    "Ze"
+   ],
+   "a": "Er",
+   "x": "Passief zonder onderwerp: begin met er.",
+   "en": "There was a long discussion about the plan.",
+   "rule": "Passief zonder onderwerp: begin met er"
+  }
+ ],
+ "verbinder_zin": [
+  {
+   "q": "Het regende hard. ___",
+   "o": [
+    "Toch gingen we wandelen.",
+    "Toch we gingen wandelen.",
+    "Toch we wandelen gingen."
+   ],
+   "a": "Toch gingen we wandelen.",
+   "x": "Toch vooraan telt als plek 1: daarna het werkwoord (gingen), dan het onderwerp (we).",
+   "en": "It was raining hard. Still, we went for a walk.",
+   "rule": "Bijwoord vooraan: inversie (werkwoord, dan onderwerp)"
+  },
+  {
+   "q": "Ik ben ziek. ___",
+   "o": [
+    "Daarom kom ik niet.",
+    "Daarom ik kom niet.",
+    "Daarom ik niet kom."
+   ],
+   "a": "Daarom kom ik niet.",
+   "x": "Daarom vooraan: inversie (kom ik).",
+   "en": "I'm ill. That's why I'm not coming.",
+   "rule": "Bijwoord vooraan: inversie (werkwoord, dan onderwerp)"
+  },
+  {
+   "q": "Het product is duur. ___",
+   "o": [
+    "Bovendien werkt het slecht.",
+    "Bovendien het werkt slecht.",
+    "Bovendien het slecht werkt."
+   ],
+   "a": "Bovendien werkt het slecht.",
+   "x": "Bovendien vooraan: inversie (werkt het).",
+   "en": "The product is expensive. Moreover, it works badly.",
+   "rule": "Bijwoord vooraan: inversie (werkwoord, dan onderwerp)"
+  },
+  {
+   "q": "Het plan is goed. ___",
+   "o": [
+    "Het is echter te duur.",
+    "Echter het is te duur.",
+    "Het echter is te duur."
+   ],
+   "a": "Het is echter te duur.",
+   "x": "Echter staat meestal na het werkwoord. Vooraan kan ook, maar dan met inversie: Echter is het te duur.",
+   "en": "The plan is good. It is, however, too expensive.",
+   "rule": "Bijwoord vooraan: inversie (werkwoord, dan onderwerp)"
+  },
+  {
+   "q": "We gingen wandelen, ___",
+   "o": [
+    "hoewel het hard regende.",
+    "hoewel regende het hard.",
+    "hoewel het regende hard."
+   ],
+   "a": "hoewel het hard regende.",
+   "x": "Hoewel begint een bijzin: het werkwoord (regende) gaat naar het eind.",
+   "en": "We went for a walk, although it was raining hard.",
+   "rule": "Bijzin: werkwoord naar het eind"
+  },
+  {
+   "q": "De trein had vertraging, ___",
+   "o": [
+    "zodat ik te laat kwam.",
+    "zodat kwam ik te laat.",
+    "zodat ik kwam te laat."
+   ],
+   "a": "zodat ik te laat kwam.",
+   "x": "Zodat begint een bijzin: werkwoord naar het eind.",
+   "en": "The train was delayed, so that I was late.",
+   "rule": "Bijzin: werkwoord naar het eind"
+  },
+  {
+   "q": "Ik leer Nederlands, ___",
+   "o": [
+    "aangezien ik in Nederland woon.",
+    "aangezien woon ik in Nederland.",
+    "aangezien ik woon in Nederland."
+   ],
+   "a": "aangezien ik in Nederland woon.",
+   "x": "Aangezien begint een bijzin: werkwoord naar het eind.",
+   "en": "I'm learning Dutch, since I live in the Netherlands.",
+   "rule": "Bijzin: werkwoord naar het eind"
+  },
+  {
+   "q": "Ik kom niet naar de les, ___",
+   "o": [
+    "want ik ben ziek.",
+    "want ben ik ziek.",
+    "want ik ziek ben."
+   ],
+   "a": "want ik ben ziek.",
+   "x": "Want: gewone volgorde (onderwerp, werkwoord). Geen inversie en geen bijzin.",
+   "en": "I'm not coming to class, because I'm ill.",
+   "rule": "En, maar, want, of: gewone volgorde"
+  },
+  {
+   "q": "Ik kom niet naar de les, ___",
+   "o": [
+    "omdat ik ziek ben.",
+    "omdat ik ben ziek.",
+    "omdat ben ik ziek."
+   ],
+   "a": "omdat ik ziek ben.",
+   "x": "Omdat begint een bijzin: werkwoord naar het eind. Vergelijk: want ik ben ziek.",
+   "en": "I'm not coming to class because I'm ill.",
+   "rule": "Bijzin: werkwoord naar het eind"
+  },
+  {
+   "q": "___ hij hard had gestudeerd, zakte hij voor het examen.",
+   "o": [
+    "Hoewel",
+    "Toch",
+    "Echter"
+   ],
+   "a": "Hoewel",
+   "x": "Het werkwoord staat aan het eind (had gestudeerd): dat is een bijzin, dus een voegwoord: hoewel.",
+   "en": "Although he had studied hard, he failed the exam.",
+   "rule": "Bijzin of bijwoord? Kies het woord dat bij de volgorde past"
+  },
+  {
+   "q": "Hij had hard gestudeerd. ___ zakte hij voor het examen.",
+   "o": [
+    "Toch",
+    "Hoewel",
+    "Omdat"
+   ],
+   "a": "Toch",
+   "x": "Na het woord komt meteen het werkwoord (zakte): dat is inversie, dus een bijwoord: toch.",
+   "en": "He had studied hard. Even so, he failed the exam.",
+   "rule": "Bijzin of bijwoord? Kies het woord dat bij de volgorde past"
+  },
+  {
+   "q": "___ de prijzen stijgen, kopen mensen minder.",
+   "o": [
+    "Doordat",
+    "Daardoor",
+    "Bovendien"
+   ],
+   "a": "Doordat",
+   "x": "Werkwoord aan het eind (stijgen): bijzin, dus doordat.",
+   "en": "Because prices are rising, people are buying less.",
+   "rule": "Bijzin of bijwoord? Kies het woord dat bij de volgorde past"
+  },
+  {
+   "q": "De prijzen stijgen. ___ kopen mensen minder.",
+   "o": [
+    "Daardoor",
+    "Doordat",
+    "Omdat"
+   ],
+   "a": "Daardoor",
+   "x": "Werkwoord meteen erna (kopen): bijwoord, dus daardoor.",
+   "en": "Prices are rising. As a result, people are buying less.",
+   "rule": "Bijzin of bijwoord? Kies het woord dat bij de volgorde past"
+  },
+  {
+   "q": "Ik woon in Nederland. ___ leer ik Nederlands.",
+   "o": [
+    "Daarom",
+    "Omdat",
+    "Want"
+   ],
+   "a": "Daarom",
+   "x": "Inversie (leer ik): bijwoord. Omdat en want passen niet in deze volgorde.",
+   "en": "I live in the Netherlands. That's why I'm learning Dutch.",
+   "rule": "Bijzin of bijwoord? Kies het woord dat bij de volgorde past"
+  },
+  {
+   "q": "Je mag mee, ___ je op tijd bent.",
+   "o": [
+    "mits",
+    "tenzij",
+    "toch"
+   ],
+   "a": "mits",
+   "x": "Mits = provided that: je mag mee als je op tijd bent. Bijzin: bent aan het eind.",
+   "en": "You can come along, provided you're on time.",
+   "rule": "Mits = op voorwaarde dat, tenzij = behalve als"
+  },
+  {
+   "q": "We gaan morgen naar het strand, ___ het regent.",
+   "o": [
+    "tenzij",
+    "mits",
+    "zodat"
+   ],
+   "a": "tenzij",
+   "x": "Tenzij = unless: we gaan, behalve als het regent.",
+   "en": "We're going to the beach tomorrow, unless it rains.",
+   "rule": "Mits = op voorwaarde dat, tenzij = behalve als"
   }
  ]
 }

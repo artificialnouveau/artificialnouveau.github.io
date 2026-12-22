@@ -375,10 +375,11 @@
       ] },
 
     // Zinnen
-    { id: 'er', group: 'Zinnen', engine: 'bomb', title: 'Er-bom', sub: 'Does the sentence need er, and which kind of er is it?',
+    { id: 'er', group: 'Zinnen', engine: 'bomb', title: 'Er-bom', sub: 'Use er: there is, erop / eraan / ermee, ik heb er twee, ik ben er geweest',
       topics: [
         { id: 'er-of-niet', label: 'Er of niets', build: d => chooseItems(d.gram.er_of_niet, 'ern', ['er', 'niets']) },
-        { id: 'welke-er', label: 'Welke er?', build: d => chooseItems(d.gram.er_functie, 'erf', ['plaats', 'onderwerp', 'hoeveelheid', 'er + voorzetsel', 'passief']) },
+        { id: 'er-vz', label: 'Er + voorzetsel', build: d => chooseItems(d.gram.er_vz, 'ervz') },
+        { id: 'er-getal', label: 'Er bij getal en plaats', build: d => chooseItems(d.gram.er_getal_plaats, 'ergp') },
       ] },
     { id: 'zinnenbouwer', group: 'Zinnen', engine: 'build', title: 'Zinnenbouwer', sub: 'Put the blocks in order: word order, split er, het / er / preposition, separable verbs, want / omdat / daarom',
       topics: [
@@ -425,10 +426,10 @@
       ] },
 
     // Examen
-    { id: 'schrijven', group: 'Examen', engine: 'bomb', title: 'Schrijfbom', sub: 'For the writing exam: linking words (bovendien, echter, daardoor) and fixed phrases for formal letters',
+    { id: 'schrijven', group: 'Examen', engine: 'bomb', title: 'Schrijfbom', sub: 'For the writing exam: linking words (bovendien, echter, daardoor), the word order after them, and fixed phrases for formal letters',
       topics: [
         { id: 'verbinders', label: 'Verbindingswoorden', build: d => chooseItems(d.gram.verbinders, 'vb') },
-        { id: 'functie', label: 'Wat doet dit woord?', build: d => chooseItems(d.gram.verbinder_functie, 'vbf', ['toevoeging', 'tegenstelling', 'reden', 'gevolg / conclusie', 'voorwaarde']) },
+        { id: 'in-de-zin', label: 'In de zin', build: d => chooseItems(d.gram.verbinder_zin, 'vbz') },
         { id: 'brief', label: 'Formele brief', build: d => chooseItems(d.gram.brief_zinnen, 'brf') },
       ] },
   ];

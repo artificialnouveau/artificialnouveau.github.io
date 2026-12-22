@@ -708,10 +708,7 @@
  "er": {
   "er-of-niet": {
    "points": [
-    "<b>Plaats</b> die al genoemd is: er = daar. Ben je in Japan geweest? Ja, ik ben <i>er</i> geweest.",
-    "<b>Getal zonder zelfstandig naamwoord</b>: Hoeveel kinderen? Ze heeft <i>er</i> drie.",
-    "<b>Ding na een voorzetsel</b>: er + voorzetsel. Ik denk <i>er</i> vaak <i>aan</i>.",
-    "<b>Passief zonder onderwerp</b>: <i>Er</i> wordt hier niet gerookt."
+    "Staat het onderwerp na het werkwoord? Dan staat er ook daar: Gisteren was <b>er</b> een feest."
    ],
    "trick": "Vraag: <i>wat vervangt er?</i> Een plaats, een getal, een ding na een voorzetsel, of een 'onbekend' onderwerp. Vervangt het niets, en is het onderwerp bepaald? Dan geen er.",
    "tables": [
@@ -737,52 +734,127 @@
     }
    ]
   },
-  "welke-er": {
-   "points": [],
-   "trick": "Staat er een voorzetsel verderop in de zin (op, aan, over, mee)? Dan is het bijna altijd <b>er + voorzetsel</b>. Staat er worden + deelwoord? Dan <b>passief</b>.",
+  "er-vz": {
+   "tables": [
+    {
+     "t": null,
+     "h": [
+      "Wat vervang je?",
+      "Vorm",
+      "Voorbeeld"
+     ],
+     "r": [
+      [
+       "een ding",
+       "<b>er + voorzetsel</b>",
+       "Wacht je op de bus? Ja, ik wacht <b>erop</b>."
+      ],
+      [
+       "een persoon",
+       "voorzetsel + hem / haar / hen",
+       "Wacht je op Tom? Ja, ik wacht <b>op hem</b>."
+      ],
+      [
+       "niets (het ding staat in de zin)",
+       "alleen het voorzetsel",
+       "Ik wacht <b>op</b> de bus."
+      ],
+      [
+       "met / tot",
+       "<b>mee / toe</b>",
+       "Ik ben er blij <b>mee</b>. (nooit <s>ermet</s>)"
+      ]
+     ]
+    },
+    {
+     "t": "Er splitst: er vooraan, voorzetsel achteraan",
+     "h": [
+      "Begin",
+      "er",
+      "ertussen",
+      "voorzetsel",
+      "eind"
+     ],
+     "r": [
+      [
+       "Ik heb",
+       "er",
+       "veel zin",
+       "in",
+       "."
+      ],
+      [
+       "Ik ben het",
+       "er",
+       "niet",
+       "mee",
+       "eens."
+      ],
+      [
+       "Ik heb",
+       "er",
+       "een half uur",
+       "op",
+       "gewacht."
+      ]
+     ]
+    }
+   ],
+   "points": [
+    "Nooit <s>op het</s>, <s>aan het</s>, <s>met het</s> voor een ding: altijd er + voorzetsel.",
+    "Aan elkaar (erop) of uit elkaar (er ... op) zijn allebei goed. Staat er iets tussen (niet, een uur, veel), dan uit elkaar."
+   ],
+   "trick": "Vraag: <i>is het een mens?</i> Ja: op hem / met haar. Nee: erop / ermee. Noem je het ding zelf? Dan geen er.",
    "more": [
     {
      "href": "cheatsheets/passief-er.html",
      "label": "Spiekbriefje Passief & Er"
     }
-   ],
+   ]
+  },
+  "er-getal": {
    "tables": [
     {
      "t": null,
      "h": [
-      "Soort er",
-      "Wat doet het?",
+      "Wanneer",
+      "Vorm",
       "Voorbeeld"
      ],
      "r": [
       [
-       "plaats",
-       "er = daar",
-       "Ik woon er al vijf jaar."
+       "getal, veel, geen, een paar zonder zelfstandig nw",
+       "<b>er</b> + getal",
+       "Hoeveel broers heb je? Ik heb <b>er</b> twee."
       ],
       [
-       "onderwerp",
-       "er + onbepaald onderwerp",
-       "Er ligt sneeuw op het dak."
+       "plaats die al genoemd is",
+       "<b>er</b> = daar",
+       "Ben je in Japan geweest? Ja, ik ben <b>er</b> geweest."
       ],
       [
-       "hoeveelheid",
-       "er + getal / veel / genoeg",
-       "Ik heb er twee."
+       "naar een plaats",
+       "er ... naartoe",
+       "Ik ga <b>er</b> morgen <b>naartoe</b>."
       ],
       [
-       "er + voorzetsel",
-       "vervangt een ding na een voorzetsel",
-       "Ik reken er niet op. Hij is er blij mee."
+       "passief zonder onderwerp, aan het begin",
+       "<b>Er</b> + worden + deelwoord",
+       "<b>Er</b> wordt hier niet gerookt."
       ],
       [
-       "passief",
-       "er + worden + deelwoord, geen onderwerp",
-       "Er wordt gedanst."
+       "het ding zelf (geen plaats, geen getal)",
+       "het / hem / ze",
+       "Ken je dat restaurant? Ja, ik vind <b>het</b> goed."
       ]
      ]
     }
-   ]
+   ],
+   "points": [
+    "Een getal alleen kan niet: <s>ik heb twee</s> &rarr; ik heb <b>er</b> twee. Er staat vóór het getal.",
+    "Ik ben er geweest, ik woon er, ik werk er niet meer: er staat vlak na het vervoegde werkwoord."
+   ],
+   "trick": "Hoor je in het Engels <i>there</i> (I've been there) of een getal zonder ding (I have two)? Dan er."
   }
  },
  "zinnenbouwer": {
@@ -1774,50 +1846,68 @@
     }
    ]
   },
-  "functie": {
-   "points": [],
-   "trick": "Vraag: wat doet de zin na het woord met de zin ervoor? Meer van hetzelfde, het tegendeel, de reden, het gevolg, of een voorwaarde?",
-   "more": [
-    {
-     "href": "cheatsheets/conjuncties.html",
-     "label": "Spiekbriefje Verbindingswoorden"
-    }
-   ],
+  "in-de-zin": {
    "tables": [
     {
      "t": null,
      "h": [
-      "Functie",
-      "Wat doet de zin?",
-      "Woorden"
+      "Soort woord",
+      "Volgorde",
+      "Goed",
+      "Fout"
      ],
      "r": [
       [
-       "toevoeging",
-       "nog een argument erbij",
-       "bovendien, daarnaast, tevens"
+       "bijwoord: toch, daarom, bovendien, daardoor, echter",
+       "inversie: werkwoord, dan onderwerp",
+       "Toch <b>gingen we</b> wandelen.",
+       "<s>Toch we gingen</s>"
       ],
       [
-       "tegenstelling",
-       "de andere kant",
-       "echter, daarentegen, desondanks, hoewel"
+       "voegwoord: hoewel, omdat, zodat, aangezien, doordat, mits, tenzij",
+       "bijzin: werkwoord naar het eind",
+       "..., hoewel het hard <b>regende</b>.",
+       "<s>hoewel regende het</s>"
       ],
       [
-       "reden",
-       "waarom iets zo is",
-       "omdat, aangezien, doordat, namelijk"
-      ],
-      [
-       "gevolg / conclusie",
-       "wat eruit volgt",
-       "daarom, daardoor, dus, kortom"
-      ],
-      [
-       "voorwaarde",
-       "alleen als iets gebeurt",
-       "als, indien, mits, tenzij"
+       "en, maar, want, of",
+       "gewone volgorde",
+       "..., want ik <b>ben</b> ziek.",
+       "<s>want ben ik ziek</s>"
       ]
      ]
+    },
+    {
+     "t": "Hetzelfde idee, twee volgordes",
+     "h": [
+      "Voegwoord (bijzin)",
+      "Bijwoord (inversie)"
+     ],
+     "r": [
+      [
+       "Hoewel hij hard had gestudeerd, zakte hij.",
+       "Hij had hard gestudeerd. Toch zakte hij."
+      ],
+      [
+       "Doordat de prijzen stijgen, kopen mensen minder.",
+       "De prijzen stijgen. Daardoor kopen mensen minder."
+      ],
+      [
+       "..., omdat ik ziek ben.",
+       "Ik ben ziek. Daarom kom ik niet."
+      ]
+     ]
+    }
+   ],
+   "points": [
+    "Echter staat meestal na het werkwoord: Het is <b>echter</b> te duur.",
+    "Mits = op voorwaarde dat (provided that). Tenzij = behalve als (unless)."
+   ],
+   "trick": "Kijk naar wat er na het lege vakje komt. Meteen een werkwoord? Dan een bijwoord (toch, daarom). Werkwoord aan het eind? Dan een voegwoord (hoewel, omdat).",
+   "more": [
+    {
+     "href": "cheatsheets/conjuncties.html",
+     "label": "Spiekbriefje Verbindingswoorden"
     }
    ]
   },

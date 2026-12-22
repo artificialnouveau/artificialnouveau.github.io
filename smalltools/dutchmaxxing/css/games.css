@@ -296,7 +296,10 @@ h1, h2, h3, .sh-logo, .hud-title { font-family: 'Syne', sans-serif; font-weight:
   border-radius: 10px; padding: 8px 12px; box-shadow: 3px 3px 0 var(--ink); cursor: pointer; touch-action: manipulation; display: inline-flex; gap: 6px; align-items: center;
   animation: pop .25s var(--spring);
 }
-.blk.red { background: #f7b3ba; } .blk.blue { background: #b9cff0; } .blk.yellow { background: #fbe98c; } .blk.white { background: #fff; }
+.blk.placed { background: #b9cff0; }
+.bd-key { display: inline-flex; align-items: center; gap: 4px; margin-left: 10px; white-space: nowrap; }
+.bd-key i { width: 14px; height: 14px; border: 2px solid var(--ink); border-radius: 4px; display: inline-block; }
+.bd-key .k-locked { background: var(--ink); } .bd-key .k-placed { background: #b9cff0; } .bd-key .k-tray { background: #fff; }
 .blk.locked { background: var(--ink); color: #fff; cursor: default; }
 .blk.slot { border-style: dashed; box-shadow: none; min-width: 60px; background: transparent; animation: none; cursor: default; }
 .blk .kbd { font-size: 10px; padding: 2px 4px; }
