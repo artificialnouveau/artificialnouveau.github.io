@@ -302,13 +302,11 @@
       const es = list.filter(e => e.group === gr.group);
       if (!es.length) return '';
       const rows = [...new Set(es.map(e => e.row))];
-      const played = es.filter(e => e.sc.pct != null);
-      const avg = played.length ? Math.round(played.reduce((a, e) => a + e.sc.pct, 0) / played.length) : null;
       return '<details class="hf-grp" data-grp="' + esc(gr.group) + '"' + (closed.has(gr.group) ? '' : ' open') + '><summary><span class="sk-caret" aria-hidden="true"></span><b>' + esc(gr.group) + '</b>' +
-        '<span class="hf-gn">' + es.length + ' onderwerp' + (es.length === 1 ? '' : 'en') + (avg != null ? ' &middot; gemiddeld ' + avg + '%' : '') + '</span></summary>' +
+        '<span class="hf-gn">' + es.length + ' onderwerp' + (es.length === 1 ? '' : 'en') + '</span></summary>' +
         rows.map(title => {
           const row = gr.rows.find(r => r.title === title), many = row && row.parts.length > 1;
-          return '<div class="hf-card"><div class="hf-card-h"><h4>' + esc(title) + '</h4>' + (row ? scoreBadge(skillLevel(row.parts)) : '') +
+          return '<div class="hf-card"><div class="hf-card-h"><h4>' + esc(title) + '</h4>' +
             (many ? '<a class="btn btn-small btn-ghost" href="' + cardHref(row) + '" title="Alle onderdelen van ' + esc(title) + ' door elkaar">Speel alles</a>' : '') + '</div>' +
             '<ul class="hf-weak">' + es.filter(e => e.row === title).map(e => focusItemHtml(e, false)).join('') + '</ul></div>';
         }).join('') +
