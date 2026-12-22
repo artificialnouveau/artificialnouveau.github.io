@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   const { GAMES, loadAll, esc, itemsFor, allItems } = window.SpeelhalBanks;
-  const { Sound, Misses, Patterns, answerHtml, dayKey, Stats, label, blob, Pause, Feedback, ruleTable } = window.SpeelhalKit;
+  const { Timer, Sound, Misses, Patterns, answerHtml, dayKey, Stats, label, blob, Pause, Feedback, ruleTable } = window.SpeelhalKit;
   const ENGINES = window.SpeelhalEngines;
   const hasHard = g => ENGINES[g.engine].hard;
   const $ = (s, r) => (r || document).querySelector(s);
@@ -77,6 +77,7 @@
     const c = $('#hudCombo');
     c.textContent = S.streak >= 3 ? S.streak + ' op rij' : '';
     c.className = 'hud-combo' + (S.streak >= 3 ? ' on' : '');
+    $('#hudHearts').setAttribute('aria-label', S.hearts + ' van ' + S.maxHearts + ' levens');
     $('#hudHearts').innerHTML = Array.from({ length: S.maxHearts }, (_, i) => i).map(i => '<span class="heart' + (i < S.hearts ? '' : ' lost') + '"></span>').join('');
     $('#hudProg').textContent = Math.min(S.i + 1, S.items.length) + '/' + S.items.length;
   }
@@ -151,6 +152,7 @@
       { title: 'Woordcombinaties', sub: 'Een besluit nemen, een rol spelen; be- / ver- / ont-, -ing en -heid', play: 'combinaties', parts: ['combinaties/collocaties', 'combinaties/woordvorming'] },
       { title: 'De of het', sub: 'Het lidwoord bij elk zelfstandig naamwoord', play: 'snelrenner/de-het', parts: ['snelrenner/de-het'] },
       { title: 'Sterke en zwakke werkwoorden', sub: "Stap 1: kies de goede vorm (liep of loopte?). Stap 2: typ de verleden tijd en het deelwoord. Stap 3: typ één vorm", play: 'werkwoordrenner/zwak-sterk', parts: ['werkwoordrenner/zwak-sterk', 'werkwoordbaas/zwak-sterk-rij', 'werkwoordbaas/sterk-zwak'] },
+      { title: 'Werkwoordregels toepassen', sub: 'Je ziet een regel en een werkwoord dat erbij past, en typt het imperfectum en het perfectum (koken: kookte, gekookt)', play: 'werkwoordbaas/regel-toepassen', parts: ['werkwoordbaas/regel-toepassen'] },
       { title: 'Werkwoordstijden', sub: 'Presens, imperfectum, perfectum en plusquamperfectum: de vorm, en met Welke tijd? kies je de tijd bij de situatie.', play: 'werkwoordbaas/presens+imperfectum+perfectum+plusquamperfectum', parts: ['werkwoordbaas/presens', 'werkwoordbaas/imperfectum', 'werkwoordbaas/perfectum', 'werkwoordbaas/plusquamperfectum', 'werkwoordrenner/welke-tijd'], diff: 'werkwoordrenner/tijden-verschil' },
       { title: 'Hebben of zijn, had of was', sub: 'Het hulpwerkwoord in het perfectum (heb / ben) en het plusquamperfectum (had / was).', play: 'werkwoordrenner/hebben-zijn', parts: ['werkwoordrenner/hebben-zijn'] },
       { title: 'Dictee', sub: 'Luister en typ: luisteren en spelling tegelijk', play: 'dictee/zinnen', parts: ['dictee/zinnen', 'dictee/boek'] },
@@ -223,7 +225,7 @@
     'Woordenschat': 'B2', 'Woorden die op elkaar lijken': 'B1', 'Woorden per situatie': 'B1', 'Cijfers, grafieken en tabellen': 'B1', 'Veelgebruikte zinnen': 'B1', 'Spreken': 'B1',
     'Woordcombinaties': 'B2', 'Plegen': 'B2', 'Raken': 'B2', 'Gaan': 'B1', 'Stellen': 'B2', 'Kijken': 'B1', 'Leiden': 'B2', 'Lichten': 'B2',
     'Geven': 'B1', 'Staan': 'B1', 'Vallen': 'B1', 'Denken': 'B1', 'Vangen': 'B2', 'Maken': 'B1', 'Slaan': 'B1', 'Doen': 'B1', 'Zetten': 'B1', 'Halen': 'B1', 'Werken': 'B1', 'Lopen': 'B1', 'Houden': 'B1', 'Laten': 'B1',
-    'De of het': 'A2', 'Sterke en zwakke werkwoorden': 'B1', 'Werkwoordstijden': 'B1', 'Hebben of zijn, had of was': 'A2', 'Dictee': 'B1',
+    'De of het': 'A2', 'Sterke en zwakke werkwoorden': 'B1', 'Werkwoordregels toepassen': 'B1', 'Werkwoordstijden': 'B1', 'Hebben of zijn, had of was': 'A2', 'Dictee': 'B1',
     'Moet, hoeft of mag': 'B1', 'Zou(den)': 'B2', 'Zich': 'B1',
     'Conjuncties': 'B1', 'Omdat en daarom': 'B1', 'Signaalwoorden': 'B2', 'Lezen': 'B2', 'Voorzetsels': 'B1', 'Er': 'B2', 'Daar + voorzetsel': 'B2',
     'Betrekkelijke voornaamwoorden': 'B1', 'Vergelijken': 'B1', 'Zijn, haar, hun, hen': 'A2', 'Niet / geen, mooi / mooie': 'A2',
@@ -617,9 +619,10 @@
       (testKind ? testTableHtml(S) : '') +
       (missed.length ? '<h3>Fouten van deze ronde</h3><ul class="end-miss">' + missed.map(l => {
         const it = l.item;
-        return '<li><div class="m-tag">' + esc(l.pattern) + (isMix ? ' ' + ruleLink(it.gameId, it.topic) : '') + '</div><div class="m-ans">' + answerHtml(it) + '</div>' +
-          (l.given ? '<div class="m-given">Jij: <s>' + esc(l.given) + '</s></div>' : '') +
-          (it.x ? '<div class="m-x">' + it.x + '</div>' : '') + '</li>';
+        return '<li><div class="m-top"><span class="m-tag">' + esc(l.pattern) + '</span>' + (isMix ? ruleLink(it.gameId, it.topic) : '') + '</div>' +
+          '<div class="m-row"><span class="m-lab">Goed</span><span class="m-ans">' + answerHtml(it) + '</span></div>' +
+          '<div class="m-row"><span class="m-lab">Jij</span><span class="m-given">' + (l.given ? '<s>' + esc(l.given) + '</s>' : '(niets)') + '</span></div>' +
+          (it.x ? '<details class="m-why"><summary>Waarom?</summary><div class="m-x">' + it.x + '</div></details>' : '') + '</li>';
       }).join('') + '</ul>' : '') +
       (isMix || isCard ? '' : commonHtml(S.game.id, new Set(missed.map(l => l.pattern)))) +
       '<div class="end-btns"><button class="btn" id="againBtn">' + (isMix ? 'Nog een mix' : 'Nog een keer') + '</button>' +
@@ -657,8 +660,8 @@
     }
     return '<h3>Je vaakst gemaakte fouten <span class="h-sub">(alle rondes van dit spel)</span></h3><ul class="end-common">' + top.map(([lab, p]) =>
       '<li><div class="c-head"><span class="c-n">' + p.n + 'x</span><b>' + esc(lab) + '</b>' + (thisRound.has(lab) ? '<span class="c-now">ook deze ronde</span>' : '') + ruleLink(gameId, p.topic) + '</div>' +
-      (p.x ? '<div class="m-x">' + p.x + '</div>' : '') +
-      '<div class="c-ex">' + p.ex.map(e => '<div>' + e.ans + (e.given ? ' <span class="m-given">jij: <s>' + esc(e.given) + '</s></span>' : '') + '</div>').join('') + '</div></li>'
+      '<div class="c-ex">' + p.ex.map(e => '<div class="m-row"><span class="m-ans">' + e.ans + '</span>' + (e.given ? '<span class="m-given">jij: <s>' + esc(e.given) + '</s></span>' : '') + '</div>').join('') + '</div>' +
+      (p.x ? '<details class="m-why"><summary>Waarom?</summary><div class="m-x">' + p.x + '</div></details>' : '') + '</li>'
     ).join('') + '</ul>';
   }
   // hub: Dagmix, streak and the last weeks
@@ -878,6 +881,9 @@
   function soundBtn() { const b = $('#soundBtn'); b.textContent = Sound.on ? 'Geluid aan' : 'Geluid uit'; b.setAttribute('aria-pressed', Sound.on); }
   $('#soundBtn').onclick = () => { Sound.on = !Sound.on; store.set('games.sound', Sound.on); soundBtn(); };
   soundBtn();
+  function timerBtn() { const b = $('#timerBtn'); b.textContent = Timer.on ? 'Tijd aan' : 'Tijd uit'; b.setAttribute('aria-pressed', Timer.on); document.body.classList.toggle('no-timer', !Timer.on); }
+  $('#timerBtn').onclick = () => { Timer.on = !Timer.on; store.set('games.timer', Timer.on); timerBtn(); };
+  timerBtn();
   window.addEventListener('hashchange', route);
   // a link to the page you are already on (Oefen mijn fouten after a fouten round) still starts it
   document.addEventListener('click', e => {

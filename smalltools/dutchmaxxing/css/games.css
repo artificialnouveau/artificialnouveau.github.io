@@ -36,7 +36,7 @@ h1, h2, h3, .sh-logo, .hud-title { font-family: 'Syne', sans-serif; font-weight:
 .btn:focus-visible { outline: 3px solid var(--mondrian-blue); outline-offset: 2px; }
 .btn-ghost { background: transparent; }
 .btn-small { font-size: 13px; padding: 6px 10px; }
-.btn-go { background: var(--mondrian-green); color: #fff; }
+.btn-go { background: #237047; color: #fff; }
 .kbd {
   display: inline-block; font: 700 11px 'Space Grotesk', sans-serif; line-height: 1;
   padding: 3px 5px; border: 2px solid currentColor; border-radius: 5px; opacity: .7;
@@ -252,6 +252,7 @@ h1, h2, h3, .sh-logo, .hud-title { font-family: 'Syne', sans-serif; font-weight:
   box-shadow: 3px 3px 0 var(--ink); min-width: 0;
 }
 .bs-form input:focus { outline: none; border-color: var(--mondrian-blue); }
+.bs-form input:focus-visible { outline: 3px solid var(--mondrian-blue); outline-offset: 2px; }
 
 /* ---------- build ---------- */
 .bd-wrap { position: relative; background: var(--paper); border: var(--line); border-radius: var(--r); box-shadow: var(--pop); padding: 18px 14px 14px; overflow: hidden; }
@@ -313,6 +314,22 @@ h1, h2, h3, .sh-logo, .hud-title { font-family: 'Syne', sans-serif; font-weight:
 .hc-lab { flex: 1; display: flex; flex-direction: column; }
 .hc-game { font-size: 12px; color: #666; }
 .end-miss .q-hint, .c-ex .q-hint { display: inline; margin-left: 6px; font-size: 13px; }
+/* mistake lists: every entry the same shape (Goed / Jij / Waarom?), instructions hidden, English inline */
+.end-miss .q-how, .c-ex .q-how { display: none; }
+.end-miss .q-verb-en, .c-ex .q-verb-en { display: inline; margin-left: 6px; font-size: 13px; }
+.end-miss .q-verb-en::before, .c-ex .q-verb-en::before { content: '\00b7\00a0'; }
+.m-top { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+.m-top .m-tag { margin-bottom: 0; }
+.m-row { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; line-height: 1.45; }
+.m-lab { flex: 0 0 44px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: #555; }
+.end-miss .m-given { font-size: 15px; color: #8a1c1c; }
+.end-miss .m-ans, .c-ex .m-ans { font-size: 15px; }
+.c-ex .m-row { gap: 12px; padding: 3px 0; border-bottom: 1px dashed #e2d9b8; }
+.c-ex .m-row:last-child { border-bottom: 0; }
+.m-why { margin-top: 6px; }
+.m-why summary { cursor: pointer; font-size: 13px; font-weight: 700; color: var(--mondrian-blue); width: max-content; }
+.m-why summary:focus-visible { outline: 3px solid var(--mondrian-blue); outline-offset: 2px; }
+.m-why .m-x { margin-top: 6px; line-height: 1.5; }
 .rule-link { font-size: 12px; font-weight: 700; color: var(--mondrian-blue); margin-left: auto; }
 .hc-game .rule-link { margin-left: 0; font-size: 12px; }
 
@@ -403,7 +420,7 @@ h1, h2, h3, .sh-logo, .hud-title { font-family: 'Syne', sans-serif; font-weight:
 .pg-low .pg-bar i { background: var(--mondrian-red); }
 .pg-pct { font-weight: 700; text-align: right; }
 .pg-lab { font-size: 13px; color: #444; }
-.pg-none .pg-lab { color: #888; }
+.pg-none .pg-lab { color: #5f5f5f; }
 .pg-chip { display: inline-block; vertical-align: middle; font: 700 12px 'Space Grotesk', sans-serif; border: 2px solid var(--ink); border-radius: 999px; padding: 1px 8px; margin-left: 6px; background: #f3f3f3; }
 .pg-chip.pg-good { background: #c9ecd6; } .pg-chip.pg-mid { background: #fff1a8; } .pg-chip.pg-low { background: #ffc9c4; }
 
@@ -425,7 +442,8 @@ h1, h2, h3, .sh-logo, .hud-title { font-family: 'Syne', sans-serif; font-weight:
   .sh-back.to-hub { font-size: 13px; }
   .rule-table { font-size: 14px; }
   .rule-table th, .rule-table td { padding: 5px 7px; }
-  #soundBtn { white-space: nowrap; }
+  #soundBtn, #timerBtn { white-space: nowrap; }
+  .sh-tools { gap: 6px; }
   .sh-logo { font-size: 21px; letter-spacing: 2px; }
   .hub-intro { gap: 12px; margin: 4px 0 10px; }
   .hub-intro h1 { font-size: 27px; }
@@ -550,7 +568,7 @@ h1, h2, h3, .sh-logo, .hud-title { font-family: 'Syne', sans-serif; font-weight:
 .sk-btns { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; flex-shrink: 0; max-width: 46%; }
 .sk-pct { margin-left: auto; font: 700 13px 'Space Grotesk', sans-serif; padding: 2px 9px; border: 2px solid var(--ink); border-radius: 999px; background: #f3f3f3; white-space: nowrap; }
 .sk-pct.big { font-size: 15px; }
-.sk-pct.none { color: #888; border-color: #bbb; }
+.sk-pct.none { color: #5f5f5f; border-color: #999; }
 .sk-pct.pg-good, .sk-chip.pg-good { background: #c9ecd6; }
 .sk-pct.pg-mid, .sk-chip.pg-mid { background: #fff1a8; }
 .sk-pct.pg-low, .sk-chip.pg-low { background: #ffc9c4; }
@@ -741,3 +759,20 @@ h1, h2, h3, .sh-logo, .hud-title { font-family: 'Syne', sans-serif; font-weight:
 .ff-chip.on span { color: #ddd; }
 .ff-box { padding: 10px 12px; border: 2px solid #e4e0d6; border-radius: 8px; margin-bottom: 10px; }
 .ff-clear { margin-left: 6px; }
+/* the step table under a verb answer (stam, presens, imperfectum, perfectum) */
+.why-table { margin: 8px 0 2px; font-size: 14px; background: #fff; color: var(--ink); }
+.why-table th, .why-table td { padding: 5px 8px; vertical-align: top; text-align: left; }
+.why-table td:first-child { white-space: nowrap; font-weight: 700; }
+.why-table td:last-child { white-space: nowrap; }
+@media (max-width: 560px) { .why-table td:last-child { white-space: normal; } .why-table { font-size: 13px; } }
+.q-rule { display: inline-block; font-size: 15px; font-weight: 500; background: #fffbe6; border: 2px solid var(--ink); border-radius: 8px; padding: 4px 10px; margin-bottom: 8px; line-height: 1.4; }
+.end-miss .q-rule, .c-ex .q-rule { display: none; }
+/* accessibility: header tools, keyboard focus on answer doors, no time limit */
+.sh-tools { display: flex; gap: 8px; align-items: center; }
+.rn-door:focus-visible { outline: 4px solid var(--mondrian-blue); outline-offset: 3px; }
+body.no-timer .timer, body.no-timer .bm-fuse { visibility: hidden; }
+@media (max-width: 430px) {
+  .sh-header { gap: 6px; }
+  .sh-logo { font-size: 17px; letter-spacing: 1px; text-shadow: 2px 2px 0 var(--mondrian-red); }
+  .sh-tools .btn-small { padding: 5px 8px; font-size: 12px; }
+}

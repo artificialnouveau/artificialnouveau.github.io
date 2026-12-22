@@ -8,6 +8,8 @@
   function el(tag, cls, html) { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
   const RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // ---------- time limit: off means the gate, fuse and boss timer wait for your answer ----------
+  const Timer = { on: store.get('games.timer', true) };
   // ---------- sound ----------
   const Sound = {
     ctx: null, on: store.get('games.sound', true),
@@ -239,5 +241,5 @@
       '<tbody>' + tb.r.map(row => '<tr>' + row.map(c => '<td>' + c + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>';
   }
 
-  global.SpeelhalKit = { orderText, orderListHtml, el, RM, Sound, Misses, Patterns, patternOf, answerHtml, dayKey, Stats, Speech, plainText, sayBtn, sayText, gapHtml, label, blob, floatText, shake, loop, later, Pause, Feedback, showFeedback, showRight, explainHtml, ruleTable };
+  global.SpeelhalKit = { Timer, orderText, orderListHtml, el, RM, Sound, Misses, Patterns, patternOf, answerHtml, dayKey, Stats, Speech, plainText, sayBtn, sayText, gapHtml, label, blob, floatText, shake, loop, later, Pause, Feedback, showFeedback, showRight, explainHtml, ruleTable };
 })(window);

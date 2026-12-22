@@ -5,7 +5,7 @@
 (function (global) {
   'use strict';
   const { esc } = global.SpeelhalBanks;
-  const { orderText, orderListHtml, el, RM, Sound, Misses, Patterns, patternOf, answerHtml, dayKey, Stats, Speech, plainText, sayBtn, sayText, gapHtml, label, blob, floatText, shake, loop, later, Feedback, showFeedback, showRight, explainHtml, ruleTable } = global.SpeelhalKit;
+  const { Timer, orderText, orderListHtml, el, RM, Sound, Misses, Patterns, patternOf, answerHtml, dayKey, Stats, Speech, plainText, sayBtn, sayText, gapHtml, label, blob, floatText, shake, loop, later, Feedback, showFeedback, showRight, explainHtml, ruleTable } = global.SpeelhalKit;
   const $ = (s, r) => (r || document).querySelector(s);
 
   // ======================================================================
@@ -26,7 +26,7 @@
       prompt.innerHTML = '<div class="q">' + gapHtml(it.q) + '</div>';
       lanesEl.innerHTML = opts.map((o, i) => '<div class="rn-lane" data-l="' + i + '"><span class="kbd">' + (i + 1) + '</span></div>').join('');
       lanesEl.style.gridTemplateRows = 'repeat(' + n + ',1fr)';
-      gate.innerHTML = opts.map((o, i) => '<div class="rn-door" data-l="' + i + '"><span>' + esc(label(o)) + '</span></div>').join('');
+      gate.innerHTML = opts.map((o, i) => '<div class="rn-door" role="button" tabindex="0" data-l="' + i + '" aria-label="Antwoord ' + (i + 1) + ': ' + esc(label(o)) + '"><span>' + esc(label(o)) + '</span></div>').join('');
       gate.style.gridTemplateRows = 'repeat(' + n + ',1fr)';
       gate.className = 'rn-gate';
       setLane(Math.min(lane, n - 1));
@@ -66,6 +66,7 @@
     const stopLoop = loop(dt => {
       if (!live) return;
       prog += dt / travel;
+      if (!Timer.on && prog > 0.8) { prog = 0.8; place(); return; }
       if (prog >= 1) { prog = 1; place(); resolve(); return; }
       place();
     });
@@ -74,6 +75,11 @@
     world.addEventListener('pointerdown', e => {
       const l = e.target.closest('.rn-lane, .rn-door');
       if (l && live) { e.preventDefault(); setLane(+l.dataset.l); go(); }
+    });
+    // a door that has keyboard focus answers with Enter or Space
+    gate.addEventListener('keydown', e => {
+      const d = e.target.closest('.rn-door');
+      if (d && live && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); e.stopPropagation(); setLane(+d.dataset.l); go(); }
     });
     setup();
     return {
@@ -139,7 +145,7 @@
     }
     optsEl.addEventListener('click', e => { const b = e.target.closest('.bm-opt'); if (b) choose(+b.dataset.i); });
     const stopLoop = loop(dt => {
-      if (!live) return;
+      if (!live || !Timer.on) return;
       t += dt;
       const left = Math.max(0, 1 - t / T);
       fuse.style.width = (left * 100) + '%';
@@ -239,7 +245,7 @@
       }, 450);
     }
     const stopLoop = loop(dt => {
-      if (!live) return;
+      if (!live || !Timer.on) return;
       t += dt;
       $('i', timer).style.width = Math.max(0, 100 - t / T * 100) + '%';
       if (t >= T) miss(input.value || null);
