@@ -617,3 +617,47 @@ h1, h2, h3, .sh-logo, .hud-title { font-family: 'Syne', sans-serif; font-weight:
   .sk-btns { max-width: none; justify-content: flex-start; }
   .sk-btns .btn { padding: 8px 12px; font-size: 14px; }
 }
+
+/* ---------- dictee, spreken, lezen ---------- */
+.dc-play { display: flex; gap: 10px; justify-content: center; margin-bottom: 12px; }
+.ty-alt { font-size: 13px; color: #555; margin-top: 4px; font-weight: 500; }
+.wm-ok { background: #dcf3e5; padding: 0 3px; border-radius: 4px; }
+.wm-miss { background: #fbd9d9; padding: 0 3px; border-radius: 4px; text-decoration: underline wavy #c0392b; }
+.sp-wrap { background: var(--paper); border: var(--line); border-radius: var(--r); box-shadow: var(--pop); padding: 16px; }
+.sp-mic { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.sp-btn { font-size: 18px; padding: 12px 20px; }
+.sp-btn .sp-dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: #fff; margin-right: 6px; vertical-align: middle; }
+.sp-btn.on { background: var(--mondrian-red); }
+.sp-btn.on .sp-dot { animation: pop .8s ease-in-out infinite alternate; }
+.sp-state { font-size: 14px; color: #555; }
+.sp-heard { margin-top: 12px; font-size: 17px; line-height: 1.5; }
+.sp-lab { font-size: 13px; font-weight: 700; color: #555; margin-right: 4px; }
+.sp-res { margin-top: 8px; font-size: 15px; }
+.sp-model { margin-top: 10px; padding: 10px 12px; background: #f6f1e4; border-radius: 10px; }
+.sp-phr { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.sp-phr .chip { cursor: default; font-weight: 500; }
+.rd-wrap { display: flex; flex-direction: column; gap: 14px; }
+.rd-text { background: var(--paper); border: var(--line); border-radius: var(--r); box-shadow: var(--pop); padding: 16px 18px; max-height: 46vh; overflow-y: auto; }
+.rd-text h3 { margin: 0 0 8px; }
+.rd-text p { margin: 0 0 10px; line-height: 1.6; font-size: 16px; }
+.rd-n { display: inline-block; min-width: 20px; margin-right: 6px; font-size: 12px; font-weight: 700; color: #fff; background: var(--ink); border-radius: 4px; text-align: center; }
+.rd-opts { display: flex; flex-direction: column; gap: 8px; }
+.rd-opt { text-align: left; width: 100%; }
+@media (max-width: 640px) { .rd-text { max-height: 40vh; padding: 12px; } .rd-text p { font-size: 15px; } }
+.rd-opt { font: 600 16px 'Space Grotesk', sans-serif; justify-content: flex-start; min-height: 0; text-align: left; }
+/* Werk hieraan filters */
+.ff-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 8px; }
+.ff-chip { font: 600 13px 'Space Grotesk', sans-serif; padding: 3px 10px; border: 2px solid var(--ink); border-radius: 999px; background: #fff; cursor: pointer; }
+.ff-chip span { font-size: 11px; color: #666; }
+.ff-chip.off { background: #eee; color: #888; border-color: #bbb; text-decoration: line-through; }
+.hf-sel input { width: 18px; height: 18px; accent-color: var(--mondrian-blue); }
+.hf-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 8px 0 4px; border-top: 2px dashed #ddd; }
+.hf-sp { flex: 1; }
+.hub-level { display: inline-block; background: #fff4c2; border: 2px solid var(--ink); border-radius: 10px; padding: 6px 12px; font-size: 15px; }
+.ord-sent { margin: 4px 0 0 18px; padding: 0; text-align: left; font-weight: 600; line-height: 1.45; }
+.ord-sent li { margin: 3px 0; }
+.ord-sent li.bad { color: #b02a1e; }
+.field-build .bd-tile, .field-build button { white-space: normal; }
+/* the Goed! card after a right answer */
+.fb-card.fb-ok { border-color: #1f7a45; }
+.fb-ok .fb-title { color: #1f7a45; }

@@ -1,0 +1,225 @@
+// Dutchmaxxing Speelhal: shared pieces for the engines and the hub. Saved state (misses, patterns,
+// scores, stats), sound and speech, the wrong-answer feedback card, and small HTML helpers.
+(function (global) {
+  'use strict';
+  const { esc } = global.SpeelhalBanks;
+  const $ = (s, r) => (r || document).querySelector(s);
+
+  function el(tag, cls, html) { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+  const RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ---------- sound ----------
+  const Sound = {
+    ctx: null, on: store.get('games.sound', true),
+    tone(freqs, dur, type, vol) {
+      if (!this.on) return;
+      try {
+        this.ctx = this.ctx || new (window.AudioContext || window.webkitAudioContext)();
+        const t0 = this.ctx.currentTime;
+        freqs.forEach((f, i) => {
+          const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+          o.type = type || 'square'; o.frequency.value = f;
+          g.gain.setValueAtTime(vol || 0.05, t0 + i * dur);
+          g.gain.exponentialRampToValueAtTime(0.0001, t0 + (i + 1) * dur);
+          o.connect(g); g.connect(this.ctx.destination);
+          o.start(t0 + i * dur); o.stop(t0 + (i + 1) * dur + 0.02);
+        });
+      } catch (e) { /* no audio */ }
+    },
+    good() { this.tone([660, 990], 0.08); },
+    bad() { this.tone([220, 150], 0.15, 'sawtooth', 0.04); },
+    bonk() { this.tone([140], 0.09, 'triangle', 0.15); },
+    win() { this.tone([523, 659, 784, 1046], 0.1); },
+  };
+
+  // ---------- misses + best scores ----------
+  const Misses = {
+    all() { return store.get('games.misses', {}); },
+    list(id) { return this.all()[id] || []; },
+    add(id, key) { const a = this.all(); a[id] = [...new Set([...(a[id] || []), key])]; store.set('games.misses', a); },
+    clear(id, key) { const a = this.all(); if (!a[id]) return; a[id] = a[id].filter(k => k !== key); store.set('games.misses', a); },
+  };
+  // Mistake patterns across rounds: which rule or which mix-up keeps coming back.
+  // games.patterns = { gameId: { label: { n, x, topic, last, ex: [{ ans, given }] } } }
+  const Patterns = {
+    all() { return store.get('games.patterns', {}); },
+    record(game, item, given) {
+      const label = patternOf(item, given);
+      const all = this.all(), g = all[game.id] || (all[game.id] = {});
+      const p = g[label] || (g[label] = { n: 0, ex: [] });
+      // remember which pattern this question fed, so a later correct answer can count it down
+      const k = store.get('games.patternKeys', {}); k[game.id + '|' + item.key] = label; store.set('games.patternKeys', k);
+      p.n++; p.last = Date.now(); p.x = item.x || ''; p.topic = item.topic || '';
+      const ans = answerHtml(item);
+      p.ex = [{ ans, given: given == null ? '' : String(given) }, ...p.ex.filter(e => e.ans !== ans)].slice(0, 3);
+      // keep the 40 most relevant patterns per game
+      const keys = Object.keys(g);
+      if (keys.length > 40) keys.sort((a, b) => (g[a].n - g[b].n) || (g[a].last - g[b].last)).slice(0, keys.length - 40).forEach(k => delete g[k]);
+      store.set('games.patterns', all);
+      return label;
+    },
+    // a correct answer on a question you once missed lowers that pattern by one
+    improve(gameId, item) {
+      const k = store.get('games.patternKeys', {}), id = gameId + '|' + item.key, label = k[id];
+      if (!label) return;
+      delete k[id]; store.set('games.patternKeys', k);
+      const all = this.all(), g = all[gameId];
+      if (!g || !g[label]) return;
+      if (--g[label].n <= 0) delete g[label];
+      store.set('games.patterns', all);
+    },
+    clear(gameId) {
+      if (!gameId) { store.remove('games.patterns'); store.remove('games.patternKeys'); store.remove('games.misses'); return; }
+      const all = this.all(); delete all[gameId]; store.set('games.patterns', all);
+      const k = store.get('games.patternKeys', {}); Object.keys(k).forEach(x => { if (x.startsWith(gameId + '|')) delete k[x]; }); store.set('games.patternKeys', k);
+      const m = Misses.all(); delete m[gameId]; store.set('games.misses', m);
+    },
+    top(gameId, min, max) {
+      const g = this.all()[gameId] || {};
+      return Object.entries(g).filter(([, p]) => p.n >= min).sort((a, b) => (b[1].n - a[1].n) || (b[1].last - a[1].last)).slice(0, max);
+    },
+  };
+  function patternOf(item, given) {
+    if (item.diagnose) { const d = item.diagnose(given); if (d) return d; }
+    if (item.rule) return item.rule;
+    if (item.kind === 'choice') return given == null ? 'Niet op tijd geantwoord' : label(given) + ' in plaats van ' + label(item.a);
+    return item.topic || 'Overig';
+  }
+  // an order item as text: words joined into one sentence, or (it.sentences) blocks that are sentences themselves
+  function orderText(it, toks) { return it.sentences ? toks.map(s => /[.!?:]$/.test(s) ? s : s + '.').join(' ') : toks.join(' ') + '.'; }
+  // sentence blocks in the correct order, the ones that were in another place marked
+  function orderListHtml(it, got) {
+    return '<ol class="ord-sent">' + it.t.map((s, i) => '<li' + (got && got[i] !== s ? ' class="bad"' : '') + '>' + esc(s) + '</li>').join('') + '</ol>';
+  }
+  function answerHtml(it) {
+    if (it.kind === 'pair') return it.q;
+    if (it.kind === 'set') return it.parts.map(pt => gapHtml(esc(pt.q), label(pt.a), 'filled')).join('<br>');
+    if (it.kind === 'write') return esc(it.show);
+    if (it.kind === 'dict') return esc(it.text);
+    if (it.kind === 'speak') return esc(it.show || it.text || it.stelling || '');
+    if (it.kind === 'read') return esc(it.q) + ' <b>' + esc(it.a) + '</b>';
+    return it.kind === 'order' ? esc(orderText(it, it.t)) : it.kind === 'typed' ? gapHtml(it.q, it.show, 'filled') : gapHtml(it.q, label(it.a), 'filled');
+  }
+  const Best = {
+    get(id) { return (store.get('games.best', {})[id]) || 0; },
+    set(id, v) { const b = store.get('games.best', {}); if (v > (b[id] || 0)) { b[id] = v; store.set('games.best', b); return true; } return false; },
+  };
+
+  // Days played and per-topic results, for the streak, the calendar and #/voortgang.
+  // games.days = { 'YYYY-MM-DD': answers }, games.mixDays = { 'YYYY-MM-DD': 1 },
+  // games.stats = { 'gameId|topicId': { r, w, h: last 20 results as '1'/'0', last } }
+  const dayKey = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  const Stats = {
+    note(gameId, item, ok) {
+      const days = store.get('games.days', {}), t = dayKey(new Date());
+      days[t] = (days[t] || 0) + 1; store.set('games.days', days);
+      if (!item.topicId) return;
+      const st = store.get('games.stats', {}), k = gameId + '|' + item.topicId;
+      const x = st[k] || (st[k] = { r: 0, w: 0, h: '' });
+      if (ok) x.r++; else x.w++;
+      x.h = (x.h + (ok ? '1' : '0')).slice(-20); x.last = Date.now();
+      store.set('games.stats', st);
+    },
+    get(gameId, topicId) { return store.get('games.stats', {})[gameId + '|' + topicId] || null; },
+    // consecutive days with play, counting back from today (or from yesterday if today is still empty)
+    streak() {
+      const days = store.get('games.days', {}), d = new Date();
+      if (!days[dayKey(d)]) d.setDate(d.getDate() - 1);
+      let n = 0;
+      while (days[dayKey(d)]) { n++; d.setDate(d.getDate() - 1); }
+      return n;
+    },
+    // recent accuracy (last 20 answers) and a plain-language verdict
+    level(x) {
+      if (!x || x.h.length < 5) return { pct: null, cls: 'none', lab: x ? 'Te weinig gespeeld' : 'Nog niet gespeeld' };
+      const pct = Math.round([...x.h].filter(c => c === '1').length / x.h.length * 100);
+      if (pct >= 90 && x.h.length >= 10) return { pct, cls: 'good', lab: 'Zit erin' };
+      if (pct >= 70) return { pct, cls: 'mid', lab: 'Bijna' };
+      return { pct, cls: 'low', lab: 'Blijven oefenen' };
+    },
+  };
+  // Dutch text to speech with the browser's own voices (no network, no key)
+  const Speech = {
+    ok: 'speechSynthesis' in window, voice: null,
+    pickVoice() { const vs = speechSynthesis.getVoices(); this.voice = vs.find(v => /^nl[-_]NL/i.test(v.lang)) || vs.find(v => /^nl/i.test(v.lang)) || null; },
+    say(text, rate) {
+      if (!this.ok || !text) return;
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'nl-NL'; u.rate = rate || 0.9;
+      if (this.voice) u.voice = this.voice;
+      speechSynthesis.speak(u);
+    },
+  };
+  if (Speech.ok) { Speech.pickVoice(); speechSynthesis.addEventListener && speechSynthesis.addEventListener('voiceschanged', () => Speech.pickVoice()); }
+  const plainText = html => {
+    const t = document.createElement('textarea');
+    t.innerHTML = String(html || '').replace(/<span class="q-hint">[\s\S]*?<\/span>/g, '').replace(/<[^>]+>/g, '');
+    return t.value.replace(/\s+/g, ' ').trim();
+  };
+  function sayBtn(text, lab) {
+    if (!Speech.ok || !text) return '';
+    return '<button type="button" class="say" data-say="' + esc(text) + '" title="Luister (Nederlandse stem)"><span class="say-ic" aria-hidden="true"></span>' + (lab || 'Luister') + '</button>';
+  }
+  function sayText(it) { return it.kind === 'pair' ? it.nl : plainText(answerHtml(it)); }
+  document.addEventListener('click', e => { const b = e.target.closest('[data-say]'); if (b) { e.preventDefault(); Speech.say(b.dataset.say); } });
+
+  // ---------- shared bits ----------
+  function gapHtml(q, fill, cls) {
+    return q.replace('___', '<span class="gap ' + (cls || '') + '">' + (fill != null ? esc(fill) : '&nbsp;?&nbsp;') + '</span>');
+  }
+  function label(o) { return o === 'niets' ? '(niets)' : o; }
+  function blob(color, extra) {
+    return '<div class="blob ' + (color || '') + ' ' + (extra || '') + '"><span class="eye l"><i></i></span><span class="eye r"><i></i></span><span class="mouth"></span></div>';
+  }
+  function floatText(parent, text, cls, x, y) {
+    const f = el('div', 'float ' + (cls || ''), esc(text));
+    if (x != null) { f.style.left = x + 'px'; f.style.top = y + 'px'; }
+    parent.appendChild(f);
+    setTimeout(() => f.remove(), 900);
+  }
+  function shake(node) { if (RM) return; node.classList.remove('shake'); void node.offsetWidth; node.classList.add('shake'); }
+  // dt-clamped animation loop (a hidden tab does not jump ahead)
+  function loop(fn) {
+    let last = performance.now(), id = 0, stopped = false;
+    function f(now) { if (stopped) return; const dt = Math.min(50, now - last); last = now; fn(dt); if (!stopped) id = requestAnimationFrame(f); }
+    id = requestAnimationFrame(f);
+    return () => { stopped = true; cancelAnimationFrame(id); };
+  }
+
+  // feedback after a wrong answer: correct answer, explanation, Continue
+  // Feedback.go is the pending Continue action (Enter / arrow keys call it); Feedback.final() is set by the
+  // session code and says whether this was the last heart, so the button reads Naar de uitslag
+  const Feedback = { go: null, final: () => false };
+  // ok: the "Goed!" card after a right answer (same card, green, so you can reread the sentence and why it is right)
+  function showFeedback(html, onGo, ok) {
+    const fb = $('#feedback');
+    fb.innerHTML = '<div class="fb-card' + (ok ? ' fb-ok' : '') + '"><div class="fb-title">' + (ok ? 'Goed!' : 'Oeps!') + '</div>' + html +
+      '<button class="btn btn-go" id="fbGo">' + (Feedback.final() ? 'Naar de uitslag' : 'Verder') + ' <span class="kbd">&rarr;</span></button></div>';
+    fb.hidden = false;
+    const t0 = performance.now();
+    const go = () => { if (performance.now() - t0 < 300) return; fb.hidden = true; fb.innerHTML = ''; Feedback.go = null; onGo(); };
+    Feedback.go = go;
+    $('#fbGo').onclick = go;
+    $('#fbGo').focus({ preventScroll: true });
+  }
+  function showRight(item, correctHtml, onGo, note) {
+    showFeedback(explainHtml(item, correctHtml, null, note ? '<div class="ty-note">' + esc(note) + '</div>' : ''), onGo, true);
+  }
+  function explainHtml(item, correctHtml, given, extra) {
+    return '<div class="fb-answer">' + correctHtml + '</div>' + sayBtn(sayText(item)) +
+      (given ? '<div class="fb-given">Jij: <s>' + esc(given) + '</s></div>' : '') + (extra || '') +
+      (item.x ? '<div class="fb-x">' + item.x + '</div>' : '') +
+      (item.en ? '<div class="fb-en">' + esc(item.en) + '</div>' : '');
+  }
+
+
+  // a rules table: { t: caption, h: [headers], r: [[cells]] }; cells may hold simple HTML (b, i, s)
+  function ruleTable(tb) {
+    return '<div class="rule-table-wrap">' + (tb.t ? '<h3>' + tb.t + '</h3>' : '') + '<table class="rule-table">' +
+      (tb.h ? '<thead><tr>' + tb.h.map(c => '<th>' + c + '</th>').join('') + '</tr></thead>' : '') +
+      '<tbody>' + tb.r.map(row => '<tr>' + row.map(c => '<td>' + c + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>';
+  }
+
+  global.SpeelhalKit = { orderText, orderListHtml, el, RM, Sound, Misses, Patterns, patternOf, answerHtml, Best, dayKey, Stats, Speech, plainText, sayBtn, sayText, gapHtml, label, blob, floatText, shake, loop, Feedback, showFeedback, showRight, explainHtml, ruleTable };
+})(window);
