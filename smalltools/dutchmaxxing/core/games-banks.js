@@ -228,6 +228,59 @@
       };
     });
   }
+  // plusquamperfectum: had/hadden or was/waren + voltooid deelwoord
+  const AUX_PQ = { ik: ['had', 'was'], jij: ['had', 'was'], hij: ['had', 'was'], wij: ['hadden', 'waren'], jullie: ['hadden', 'waren'] };
+  const PQ_CONTEXT = ['toen ik belde', 'voordat de les begon', 'toen we aankwamen', 'de avond ervoor', 'nadat het gebeurd was'];
+  function auxPq(v, k) {
+    const out = [];
+    if (/heeft/.test(v.aux)) out.push(AUX_PQ[k][0]);
+    if (/is/.test(v.aux)) out.push(AUX_PQ[k][1]);
+    return out;
+  }
+  function plusquamItems(verbs) {
+    return verbs.filter(v => v.pp && v.pp !== '-' && /heeft|is/.test(v.aux)).map(v => {
+      const k = pick(Object.keys(AUX_PQ));
+      const ans = auxPq(v, k).map(a => a + ' ' + v.pp);
+      return {
+        kind: 'typed', key: 'pq:' + v.inf + ':' + k,
+        q: esc(pick(PQ_CONTEXT)) + ' &middot; <b>' + k + '</b> ___ <span class="q-hint">(' + esc(v.inf) + ', plusquamperfectum)</span>',
+        a: ans, show: ans.join(' / '),
+        x: verbLine(v) + '<br>Plusquamperfectum = had/hadden of was/waren + deelwoord: iets wat nog eerder gebeurde dan een ander moment in het verleden.' + (ans.length > 1 ? '<br>Allebei goed: met een richting of doel meestal was/waren.' : ''),
+        rule: 'Plusquamperfectum',
+        diagnose: g => {
+          const parts = norm(g).split(' ');
+          const aux = parts[0], rest = parts.slice(1).join(' ');
+          const okAux = auxPq(v, k);
+          if (!okAux.includes(aux)) {
+            if (Object.values(AUX).flat().includes(aux)) return 'Perfectum in plaats van plusquamperfectum (heeft/is wordt had/was)';
+            if (AUX_PQ[k].includes(aux) && rest === v.pp) return 'Had en was verwisseld';
+            if (Object.values(AUX_PQ).flat().includes(aux)) return 'Had/hadden of was/waren: enkelvoud en meervoud verwisseld';
+          }
+          if (rest === norm(v.inf)) return 'Infinitief in plaats van voltooid deelwoord';
+          if (rest === norm(v.imp_s) || rest === norm(v.imp_p)) return 'Verleden tijd in plaats van voltooid deelwoord';
+          if (rest && rest !== v.pp) return 'Voltooid deelwoord fout';
+          return null;
+        },
+      };
+    });
+  }
+  function hadWasItems(verbs) {
+    const strict = verbs.filter(v => (v.aux === 'heeft' || v.aux === 'is') && v.pp && v.pp !== '-');
+    const zijn = shuffle(strict.filter(v => v.aux === 'is'));
+    const heb = shuffle(strict.filter(v => v.aux === 'heeft')).slice(0, zijn.length);
+    return [...zijn, ...heb].map(v => {
+      const k = pick(Object.keys(AUX_PQ));
+      const [h, z] = AUX_PQ[k];
+      const a = v.aux === 'is' ? z : h;
+      return {
+        kind: 'choice', key: 'hw:' + v.inf, q: '<b>' + k + '</b> al ___ ' + esc(v.pp) + ' <span class="q-hint">(' + esc(v.inf) + ')</span>',
+        o: [h, z], a, rule: v.aux === 'is' ? 'Was vergeten (beweging, verandering)' : 'Was gekozen waar had hoort',
+        x: (v.aux === 'is'
+          ? 'Was/waren: zelfde keuze als zijn in het perfectum (gaan, komen, worden, blijven...). '
+          : 'Had/hadden: zelfde keuze als hebben in het perfectum. ') + verbLine(v),
+      };
+    });
+  }
   function hebbenZijnItems(verbs) {
     const strict = verbs.filter(v => (v.aux === 'heeft' || v.aux === 'is') && v.pp && v.pp !== '-');
     const zijn = shuffle(strict.filter(v => v.aux === 'is'));
@@ -300,17 +353,19 @@
   const prepsAll = d => d.preps.map(p => prepItem(p.phrase, p.prep, p.example, p.en, p.example_en, p.id));
   const GAMES = [
     // Werkwoorden
-    { id: 'werkwoordbaas', group: 'Werkwoorden', engine: 'boss', title: 'Werkwoordbaas', sub: 'Type the verb form: present tense and dt, past tense of strong verbs, perfectum',
-      bosses: ['De dt-Draak', 'Graaf Imperfectum', 'Het Perfectum-Spook'],
+    { id: 'werkwoordbaas', group: 'Werkwoorden', engine: 'boss', title: 'Werkwoordbaas', sub: 'Type the verb form: present tense and dt, past tense of strong verbs, perfectum, plusquamperfectum',
+      bosses: ['De dt-Draak', 'Graaf Imperfectum', 'Het Perfectum-Spook', 'Professor Plusquam'],
       topics: [
         { id: 'presens', label: 'Presens + dt', build: d => presensItems(d.gram) },
         { id: 'imperfectum', label: 'Imperfectum', build: d => imperfectItems(d.verbs, true) },
         { id: 'perfectum', label: 'Perfectum', build: d => perfectItems(d.verbs) },
+        { id: 'plusquamperfectum', label: 'Plusquamperfectum', build: d => plusquamItems(d.verbs) },
       ] },
-    { id: 'werkwoordrenner', group: 'Werkwoorden', engine: 'runner', title: 'Werkwoordrenner', sub: "Quick choices: d, t or dt ('t kofschip), hebben or zijn",
+    { id: 'werkwoordrenner', group: 'Werkwoorden', engine: 'runner', title: 'Werkwoordrenner', sub: "Quick choices: d, t or dt ('t kofschip), hebben or zijn, had or was",
       topics: [
         { id: 'dt', label: 'd / t / dt', build: d => dtItems(d.gram, d.verbs) },
         { id: 'hebben-zijn', label: 'Hebben / zijn', build: d => hebbenZijnItems(d.verbs) },
+        { id: 'had-was', label: 'Had / was', build: d => hadWasItems(d.verbs) },
       ] },
     { id: 'modalen', group: 'Werkwoorden', engine: 'bomb', title: 'Moet, hoeft of mag?', sub: 'moeten / hoeven / mogen, te or om te or no te, zou and zal',
       topics: [
