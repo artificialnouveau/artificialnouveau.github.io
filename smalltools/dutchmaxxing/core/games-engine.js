@@ -116,10 +116,19 @@
   // Each row is one skill. Its parts are game topics ('game/topic'); play is the
   // main route; chips play one part. A '+' in a route plays several topics of one game.
   const SKILLS = [
+    { group: 'Op Niveau', rows: [
+      // one card per chapter of the book: its words, idioms and verbs with a preposition, and the grammar of the chapter (H6 to come)
+      { title: 'H1 Positief', sub: 'Karakter en positief denken; omdat / daarom, structuurwoorden, een wens met zou', play: 'opniveau/h1-woorden', parts: ['opniveau/h1-woorden', 'opniveau/h1-uitdrukkingen', 'opniveau/h1-voorzetsels', 'conjuncties/reden', 'zinnenbouwer/voegwoorden', 'schrijven/verbinders', 'zou/wens'] },
+      { title: 'H2 Sociaal', sub: 'Online, fietsetiquette, sociaal gedrag; passief met modaal, er, zou', play: 'opniveau/h2-woorden', parts: ['opniveau/h2-woorden', 'opniveau/h2-uitdrukkingen', 'opniveau/h2-voorzetsels', 'zou/onzeker', 'passief/modaal', 'er/er-of-niet', 'er/er-vz'] },
+      { title: 'H3 Progressief', sub: 'Er in alle vormen, passief, waar + voorzetsel, argumenteren', play: 'opniveau/h3-woorden', parts: ['opniveau/h3-woorden', 'opniveau/h3-uitdrukkingen', 'opniveau/h3-voorzetsels', 'er/er-vz', 'er/verwijzen', 'zinnenbouwer/het-er', 'zinnenbouwer/er-splitsen', 'passief/tijden', 'betoog/opbouw'] },
+      { title: 'H4 Internationaal', sub: 'Imperfectum, perfectum, plusquamperfectum, zou (irrealis), grafieken beschrijven', play: 'opniveau/h4-woorden', parts: ['opniveau/h4-woorden', 'opniveau/h4-uitdrukkingen', 'opniveau/h4-voorzetsels', 'werkwoordbaas/imperfectum', 'werkwoordbaas/perfectum', 'werkwoordbaas/plusquamperfectum', 'werkwoordrenner/welke-tijd', 'zou/irrealis', 'situaties/grafieken-cijfers', 'combinaties/grafiek'] },
+      { title: 'H5 Creatief', sub: 'Als ik jou was, die / dat / waar, zou bij onzekere informatie', play: 'opniveau/h5-woorden', parts: ['opniveau/h5-woorden', 'opniveau/h5-uitdrukkingen', 'zou/irrealis', 'zou/onzeker', 'grammatica/die-dat'] },
+    ] },
     { group: 'Woorden en werkwoorden', rows: [
       { title: 'Woordenschat', sub: 'Koppel Nederlandse woorden en uitdrukkingen aan hun betekenis', play: 'woordkoppel/woorden+uitdrukkingen', parts: ['woordkoppel/woorden', 'woordkoppel/uitdrukkingen'] },
       { title: 'Woorden die op elkaar lijken', sub: 'Aankijken, opkijken, uitkijken, nakijken; kennen of weten; liggen of leggen: naast elkaar, met het verschil in een tabel', play: 'woordfamilies/werkwoorden+verwar', parts: ['woordfamilies/werkwoorden', 'woordfamilies/verwar'] },
       { title: 'Woorden per situatie', sub: 'Kleding (kraag, knoop), uiterlijk (snor, baard), keuken (vaatwasser, afzuigkap), veiligheid, grafieken: om een foto of situatie te beschrijven', play: 'situaties', parts: ['situaties/kleding', 'situaties/uiterlijk', 'situaties/keuken', 'situaties/huis', 'situaties/lichaam-gezondheid', 'situaties/verkeer', 'situaties/werk-kantoor', 'situaties/veiligheid', 'situaties/school-opleiding', 'situaties/winkel-geld', 'situaties/gemeente-overheid', 'situaties/natuur-weer-milieu', 'situaties/vrije-tijd-sport', 'situaties/media-technologie', 'situaties/grafieken-cijfers'] },
+      { title: 'Cijfers, grafieken en tabellen', sub: 'Optellen, aftrekken, vermenigvuldigen, delen; stijgen, dalen, verdubbelen, de piek, ruim de helft, uit de tabel blijkt dat ...', play: 'combinaties/grafiek', parts: ['combinaties/rekenen', 'combinaties/grafiek', 'situaties/grafieken-cijfers'] },
       { title: 'Veelgebruikte zinnen', sub: 'Kant-en-klare zinnen voor elke dag: Ik ben het ermee eens, Mijn band is lek, iets onder de knie krijgen', play: 'zinnen/alledaags', parts: ['zinnen/alledaags', 'zinnen/boek', 'zinnen/gesprek', 'zinnen/uitdrukkingen'] },
       { title: 'Spreken', sub: 'Voorlezen en zeggen in het Nederlands, met spraakherkenning', play: 'spreken/voorlezen', parts: ['spreken/voorlezen', 'spreken/vertalen'] },
       { title: 'Woordcombinaties', sub: 'Een besluit nemen, een rol spelen; be- / ver- / ont-, -ing en -heid', play: 'combinaties', parts: ['combinaties/collocaties', 'combinaties/woordvorming'] },
@@ -132,14 +141,39 @@
       { title: 'Zou(den)', sub: 'Een wens, als ik ... had (irrealis), onzekere informatie, een advies, beleefd vragen', play: 'zou', parts: ['zou/wens', 'zou/irrealis', 'zou/onzeker', 'zou/advies', 'modalen/zou'], diff: 'zou/verschil' },
       { title: 'Zich', sub: 'Wederkerende werkwoorden: me, je, zich, ons', play: 'grammatica/zich', parts: ['grammatica/zich'] },
     ] },
+    { group: 'Werkwoordfamilies', rows: [
+      // one verb, many meanings: the prefixes of gaan, stellen, kijken ...; then plegen and raken with the words they go with
+      { title: 'Denken', sub: 'Meedenken, overdenken, nadenken, zich indenken, ruimdenkend, verdenken, herdenken, bedenken, doordenken, omdenken', play: 'combinaties/denken', parts: ['combinaties/denken'] },
+      { title: 'Doen', sub: 'Aandoen, opdoen, afdoen, tenietdoen, opendoen, dichtdoen, nadoen, uitdoen, overdoen, verdoen, voordoen, wegdoen, meedoen ...', play: 'combinaties/doen', parts: ['combinaties/doen'] },
+      { title: 'Gaan', sub: 'Langsgaan, meegaan, vergaan, doorgaan, teruggaan, weggaan, ontgaan, omgaan, uitgaan, opgaan: één werkwoord, veel betekenissen', play: 'combinaties/gaan', parts: ['combinaties/gaan'] },
+      { title: 'Geven', sub: 'Aangeven, zich begeven, meegeven, afgeven, doorgeven, nageven, overgeven, uitgeven, opgeven, vergeven, toegeven, vormgeven, lesgeven ...', play: 'combinaties/geven', parts: ['combinaties/geven'] },
+      { title: 'Halen', sub: 'Behalen, weghalen, herhalen, verhalen, inhalen, onderuithalen, afhalen, achterhalen, ophalen, ademhalen, overhalen', play: 'combinaties/halen', parts: ['combinaties/halen'] },
+      { title: 'Houden', sub: 'Zich verhouden tot, overhouden, afhouden, bijhouden, ophouden, behouden, aanhouden, achterhouden, inhouden, onthouden', play: 'combinaties/houden', parts: ['combinaties/houden'] },
+      { title: 'Kijken', sub: 'Toekijken, opkijken naar, zich verkijken, afkijken, uitkijken naar / voor, nakijken, omkijken, aankijken, wegkijken ...', play: 'combinaties/kijken', parts: ['combinaties/kijken'] },
+      { title: 'Laten', sub: 'Verlaten, zich verlaten op, vrijlaten, nalaten, achterlaten, loslaten, overlaten, zich uitlaten over, voorlaten, toelaten, zich inlaten met', play: 'combinaties/laten', parts: ['combinaties/laten'] },
+      { title: 'Leiden', sub: 'Leiden tot, herleiden, rondleiden, inleiding, aanleiding, omleiden, misleiden, afleiden, verleiden, begeleiden, opleiden', play: 'combinaties/leiden', parts: ['combinaties/leiden'] },
+      { title: 'Lichten', sub: 'Uitlichten, inlichten, verlichten, belichten, oplichten, onderbelicht, voorlichten, toelichten', play: 'combinaties/lichten', parts: ['combinaties/lichten'] },
+      { title: 'Lopen', sub: 'Rondlopen, overlopen, meelopen, doorlopen, verlopen, oplopen, achterlopen, omlopen, uitlopen, ontlopen', play: 'combinaties/lopen', parts: ['combinaties/lopen'] },
+      { title: 'Maken', sub: 'Namaken, overmaken, aanmaken, zich vermaken, meemaken, afmaken, doormaken, opmaken, klaarmaken, losmaken, uitmaken ...', play: 'combinaties/maken', parts: ['combinaties/maken'] },
+      { title: 'Slaan', sub: 'Beslaan, aanslaan, verslaan, doorslaan, toeslaan, omslaan, opslaan, afslaan, inslaan, overslaan', play: 'combinaties/slaan', parts: ['combinaties/slaan'] },
+      { title: 'Staan', sub: 'Openstaan, vaststaan, bestaan uit, doorstaan, afstaan, instaan voor, uitstaan, blootstaan aan, verstaan, opstaan', play: 'combinaties/staan', parts: ['combinaties/staan'] },
+      { title: 'Stellen', sub: 'Blootstellen, vooropstellen, uitstellen, vaststellen, voorstellen, teleurstellen, veronderstellen ...: één werkwoord, veel betekenissen', play: 'combinaties/stellen', parts: ['combinaties/stellen'] },
+      { title: 'Vallen', sub: 'Vervallen, aanvallen, omvallen, afvallen, bevallen, opvallen, overvallen, invallen, uitvallen, meevallen / tegenvallen', play: 'combinaties/vallen', parts: ['combinaties/vallen'] },
+      { title: 'Vangen', sub: 'Opvangen, ondervangen, afvangen, vervangen, ontvangen', play: 'combinaties/vangen', parts: ['combinaties/vangen'] },
+      { title: 'Werken', sub: 'Bijwerken, doorwerken, inwerken, afwerken, netwerken, overwerken, zich overwerken, uitwerken, meewerken, tegenwerken, verwerken, bewerken, samenwerken ...', play: 'combinaties/werken', parts: ['combinaties/werken'] },
+      { title: 'Zetten', sub: 'Terugzetten, doorzetten, zich verzetten, een afspraak verzetten, ontzettend, inzetten, bezet, aanzetten, uitzetten, opzetten, voortzetten, neerzetten ...', play: 'combinaties/zetten', parts: ['combinaties/zetten'] },
+      { title: 'Plegen', sub: 'Een misdaad, een aanslag, fraude, overspel, een telefoontje plegen: wat pleeg je, en wat niet?', play: 'combinaties/plegen', parts: ['combinaties/plegen'] },
+      { title: 'Raken', sub: 'Gewond, verliefd, gewend, verslaafd, onder de indruk raken: in een toestand komen, met het voorzetsel', play: 'combinaties/raken', parts: ['combinaties/raken'] },
+    ] },
     { group: 'Kleine woorden', rows: [
-      { title: 'Conjuncties', sub: 'Dus, want, toen, nadat, zodra, doordat, zodat, mits, tenzij, hoewel, naarmate ...', play: 'conjuncties/neven+tijd+reden+voorwaarde', parts: ['conjuncties/neven', 'conjuncties/tijd', 'conjuncties/reden', 'conjuncties/voorwaarde'], diff: 'conjuncties/verschil' },
-      { title: 'Omdat en daarom', sub: 'Omdat / daarom, doordat / daardoor, voordat / daarvoor, nadat / daarna: woord en woordvolgorde', play: 'conjuncties/adverbia', parts: ['conjuncties/adverbia', 'zinnenbouwer/bijwoorden', 'zinnenbouwer/voegwoorden'] },
+      { title: 'Conjuncties', sub: 'Dus, want, toen, nadat, zodra, doordat, zodat, mits, tenzij, hoewel, naarmate ...', play: 'conjuncties/tijd+reden+voorwaarde', parts: ['conjuncties/tijd', 'conjuncties/reden', 'conjuncties/voorwaarde'], diff: 'conjuncties/verschil' },
+      { title: 'Omdat en daarom', sub: 'Omdat / daarom, doordat / daardoor, voordat / daarvoor, nadat / daarna: woord en woordvolgorde', play: 'zinnenbouwer/voegwoorden', parts: ['zinnenbouwer/voegwoorden', 'conjuncties/reden'] },
       { title: 'Signaalwoorden', sub: 'Bovendien, echter, daardoor: in de zin en voor het schrijfexamen', play: 'schrijven/verbinders+in-de-zin', parts: ['schrijven/verbinders', 'schrijven/in-de-zin'] },
       { title: 'Lezen', sub: 'Korte teksten met examenvragen: hoofdgedachte, verwijswoorden, signaalwoorden', play: 'lezen/teksten', parts: ['lezen/teksten'] },
-      { title: 'Voorzetsels', sub: 'Welk voorzetsel hoort bij welk werkwoord, los en in een zin', play: 'voorzetselrenner/werkwoorden+uitdrukkingen', parts: ['voorzetselrenner/werkwoorden', 'voorzetselrenner/uitdrukkingen', 'voorzetsels/valkuilen', 'voorzetsels/h4', 'voorzetsels/alle'], diff: 'voorzetselrenner/verschil' },
+      { title: 'Voorzetsels', sub: 'Welk voorzetsel hoort bij welk werkwoord, los en in een zin', play: 'voorzetselrenner/werkwoorden+uitdrukkingen', parts: ['voorzetselrenner/werkwoorden', 'voorzetselrenner/uitdrukkingen', 'voorzetsels/valkuilen', 'voorzetsels/alle'], diff: 'voorzetselrenner/verschil' },
       { title: 'Er', sub: 'Er, erop / eraan, er twee, en wanneer hem / het / ze of op hem', play: 'er', parts: ['er/er-of-niet', 'er/er-vz', 'er/verwijzen', 'er/er-getal'] },
-      { title: 'Betrekkelijke voornaamwoorden', sub: 'Die, dat, wat, waar, wie: de man die, het huis dat, alles wat, met wie, waarmee', play: 'grammatica/die-dat+waar-vz+wie', parts: ['grammatica/die-dat', 'grammatica/waar-vz', 'grammatica/wie'], diff: 'grammatica/verschil' },
+      { title: 'Daar + voorzetsel', sub: 'Daarin, daarop, daarvan, daarmee, daaraan, daarbij, daarheen; daar ben ik het mee eens; daarna, daardoor, daarom', play: 'er/daar-vz', parts: ['er/daar-vz'] },
+      { title: 'Betrekkelijke voornaamwoorden', sub: 'Die, dat, wat, waar, wie: de man die, het huis dat, alles wat, met wie, waarmee', play: 'grammatica/die-dat', parts: ['grammatica/die-dat'], diff: 'grammatica/verschil' },
       { title: 'Vergelijken', sub: 'Even groot als, groter dan, het grootst; goed / beter / best, graag / liever / liefst', play: 'grammatica/vergelijken', parts: ['grammatica/vergelijken', 'snelrenner/dan-als'], diff: 'grammatica/vergelijken-verschil' },
       { title: 'Zijn, haar, hun, hen', sub: 'Bezit (zijn / haar / hun) en hun / hen / ze', play: 'grammatica/zijn-haar+hun-hen', parts: ['grammatica/zijn-haar', 'grammatica/hun-hen'], diff: 'grammatica/verschil' },
       { title: 'Niet / geen, mooi / mooie', sub: 'Snelle keuzes tussen twee kleine woorden', play: 'snelrenner/niet-geen+adjectief', parts: ['snelrenner/niet-geen', 'snelrenner/adjectief'], diff: 'snelrenner/verschil' },
@@ -158,6 +192,36 @@
   ];
   const partOf = ref => { const [gid, tid] = ref.split('/'); const g = GAMES.find(x => x.id === gid); return { g, t: g && g.topics.find(x => x.id === tid) }; };
   // one score for several topics: all their recent answers together
+  // CEFR level of each card, so you can see what to do first on the way to B2
+  const CEFR = {
+    'H1 Positief': 'B2', 'H2 Sociaal': 'B2', 'H3 Progressief': 'B2', 'H4 Internationaal': 'B2', 'H5 Creatief': 'B2',
+    'Woordenschat': 'B2', 'Woorden die op elkaar lijken': 'B1', 'Woorden per situatie': 'B1', 'Cijfers, grafieken en tabellen': 'B1', 'Veelgebruikte zinnen': 'B1', 'Spreken': 'B1',
+    'Woordcombinaties': 'B2', 'Plegen': 'B2', 'Raken': 'B2', 'Gaan': 'B1', 'Stellen': 'B2', 'Kijken': 'B1', 'Leiden': 'B2', 'Lichten': 'B2',
+    'Geven': 'B1', 'Staan': 'B1', 'Vallen': 'B1', 'Denken': 'B1', 'Vangen': 'B2', 'Maken': 'B1', 'Slaan': 'B1', 'Doen': 'B1', 'Zetten': 'B1', 'Halen': 'B1', 'Werken': 'B1', 'Lopen': 'B1', 'Houden': 'B1', 'Laten': 'B1',
+    'De of het': 'A2', 'Sterke en zwakke werkwoorden': 'A2', 'Werkwoordstijden': 'B1', 'Hebben of zijn, had of was': 'A2', 'Dictee': 'B1',
+    'Moet, hoeft of mag': 'B1', 'Zou(den)': 'B2', 'Zich': 'B1',
+    'Conjuncties': 'B1', 'Omdat en daarom': 'B1', 'Signaalwoorden': 'B2', 'Lezen': 'B2', 'Voorzetsels': 'B1', 'Er': 'B2', 'Daar + voorzetsel': 'B2',
+    'Betrekkelijke voornaamwoorden': 'B1', 'Vergelijken': 'A2', 'Zijn, haar, hun, hen': 'A2', 'Niet / geen, mooi / mooie': 'A2',
+    'Woordvolgorde': 'A2', 'Scheidbaar + zich + voorzetsel': 'B2', 'Werkwoorden achteraan': 'B2', 'Het, er en niet in de zin': 'B2', 'Passief': 'B1',
+    'Indirecte rede': 'B1', 'Zinnen combineren': 'B1', 'Een betoog opbouwen': 'B2', 'Formeel schrijven': 'B2',
+  };
+  const cefrOf = title => CEFR[title] || 'B1';
+  const cefrBadge = title => '<span class="sk-cefr cefr-' + cefrOf(title).toLowerCase() + '" title="Niveau ' + cefrOf(title) + '">' + cefrOf(title) + '</span>';
+  // your score per level: every topic you have answered, over all cards of that level (a topic in two cards counts once)
+  function cefrSummaryHtml() {
+    const lv = { A2: [], B1: [], B2: [] }, seen = new Set();
+    ALL_ROWS().forEach(row => row.parts.forEach(ref => {
+      if (seen.has(ref)) return; seen.add(ref);
+      const x = Stats.get(...ref.split('/'));
+      lv[cefrOf(row.title)].push(x ? Stats.level(x).pct : null);
+    }));
+    return '<div class="hub-cefr">' + Object.entries(lv).map(([k, xs]) => {
+      const done = xs.filter(x => x != null), pct = done.length ? Math.round(done.reduce((a, b) => a + b, 0) / done.length) : null;
+      const cls = pct == null ? 'none' : pct >= 90 ? 'good' : pct >= 70 ? 'mid' : 'low';
+      return '<div class="hc-lv"><span class="sk-cefr cefr-' + k.toLowerCase() + '">' + k + '</span><b class="sk-pct ' + (pct == null ? 'none' : 'pg-' + cls) + '">' + (pct == null ? 'nieuw' : pct + '%') + '</b>' +
+        '<span class="hc-n" title="' + done.length + ' van de ' + xs.length + ' onderwerpen van dit niveau geoefend">' + done.length + ' / ' + xs.length + ' geoefend</span></div>';
+    }).join('') + '</div>';
+  }
   function skillLevel(parts, hard) {
     const xs = parts.map(r => Stats.get(...r.split('/'), hard)).filter(Boolean);
     if (!xs.length) return Stats.level(null);
@@ -251,7 +315,7 @@
     // the card: title, score, Speel (alles) and Zwaar; below it the subcards (one chip per topic, each with its score);
     // tap the title for the description
     return '<li class="sk-row"><details><summary>' +
-      '<span class="sk-head"><span class="sk-caret" aria-hidden="true"></span><h3>' + esc(row.title) + '</h3>' + scoreBadge(l, true) + zwaarBadge(skillLevel(row.parts, true)) + '</span>' +
+      '<span class="sk-head"><span class="sk-caret" aria-hidden="true"></span><h3>' + esc(row.title) + '</h3>' + cefrBadge(row.title) + scoreBadge(l, true) + zwaarBadge(skillLevel(row.parts, true)) + '</span>' +
       '<span class="sk-btns"><a class="btn btn-small" href="' + cardHref(row) + '"' + (many ? ' title="Alle onderdelen door elkaar"' : '') + '>' + (many ? 'Speel alles' : 'Speel') + '</a>' +
       (cardHasHard(row) ? '<a class="btn btn-small btn-ghost btn-hard" href="' + cardHref(row, true) + '" title="Bonus: geen keuzes of blokjes, je typt het Nederlands zelf">Zwaar</a>' : '') +
       (row.diff ? '<a class="btn btn-small btn-ghost" href="#/spel/' + row.diff + '" title="Zinnen naast elkaar: wat is het verschil?">Verschil</a>' : '') +
@@ -294,8 +358,7 @@
     const f = store.get('games.focusFilter', { hide: ['new', 'b100'], all: false });
     const hide = new Set(f.hide);
     const all = focusEntries();
-    const list = focusList(all, f), grouped = f.view !== 'list';
-    const shown = f.all || grouped ? list : list.slice(0, 8);
+    const list = focusList(all, f);
     const misses = Misses.all(), withMiss = GAMES.filter(g => (misses[g.id] || []).length);
     const count = id => all.filter(e => e.band === id || e.group === id).length;
     const chip = (id, lab) => '<button type="button" class="ff-chip' + (hide.has(id) ? ' off' : '') + '" data-ff="' + esc(id) + '" aria-pressed="' + !hide.has(id) + '">' + esc(lab) + ' <span>' + count(id) + '</span></button>';
@@ -304,20 +367,17 @@
       '<div class="ff-row"><span class="hf-ml">Score:</span>' + BANDS.map(b => chip(b.id, b.lab)).join('') + '</div>' +
       '<div class="ff-row"><span class="hf-ml">Groep:</span>' + SKILLS.map(gr => chip(gr.group, gr.group)).join('') + '</div></details>' +
       (list.length ? '<div class="hf-tools hf-tools-top"><label class="hf-all"><input type="checkbox" data-selall="1"> Alles selecteren (' + list.length + ')</label>' +
-        '<button type="button" class="btn btn-small btn-ghost" data-ffview="1" title="Wissel tussen per groep en een lijst">' + (grouped ? 'Toon als lijst' : 'Toon per groep') + '</button>' +
         '<button type="button" class="btn btn-small btn-ghost" data-ffsort="1" title="Sorteer op score">' + (f.desc ? 'Hoogste % eerst &darr;' : 'Laagste % eerst &uarr;') + '</button>' +
         '<span class="hf-sp"></span><button type="button" class="btn btn-small btn-ghost" data-reset="sel">Reset geselecteerde</button><button type="button" class="btn btn-small btn-ghost" data-reset="all">Reset alles</button></div>' : '') +
-      (!shown.length ? '<p class="hc-note">Niets te zien met deze filters.</p>' : grouped ? focusGroupsHtml(shown) : '<ul class="hf-weak">' + shown.map(e => focusItemHtml(e, true)).join('') + '</ul>') +
-      (!grouped && list.length > 8 ? '<div class="hf-tools"><button type="button" class="btn btn-small btn-ghost" data-ffall="1">' + (f.all ? 'Toon minder' : 'Toon alle ' + list.length) + '</button></div>' : '') +
+      (!list.length ? '<p class="hc-note">Niets te zien met deze filters.</p>' : focusGroupsHtml(list)) +
       (withMiss.length ? '<div class="hf-miss"><span class="hf-ml">Bewaarde fouten oefenen:</span> ' + withMiss.map(g =>
         '<span class="hf-mg"><a class="chip" href="#/spel/' + g.id + '/fouten">' + esc(g.title) + ' (' + misses[g.id].length + ')</a>' +
         (hasHard(g) ? '<a class="chip chip-hard" href="#/spel/' + g.id + '/fouten/zwaar" title="Dezelfde fouten, maar typ het Nederlands zelf">zwaar</a>' : '') + '</span>').join('') + '</div>' : '') +
       '</div></section>';
   }
-  // one topic line; full: also say its group and card (the flat list), the grouped view shows those as headings
-  function focusItemHtml(e, full) {
-    const early = e.sc.n && e.sc.n < 5 ? 'pas ' + e.sc.n + ' antwoord' + (e.sc.n === 1 ? '' : 'en') : '';
-    const sub = full ? esc(e.group) + ' &middot; ' + esc(e.row) + (early ? ' &middot; ' + early : '') : early;
+  // one topic line (its group and card are the headings above it)
+  function focusItemHtml(e) {
+    const sub = e.sc.n && e.sc.n < 5 ? 'pas ' + e.sc.n + ' antwoord' + (e.sc.n === 1 ? '' : 'en') : '';
     return '<li><label class="hf-sel"><input type="checkbox" data-sel="' + esc(e.ref) + '" aria-label="Selecteer ' + esc(e.t.label) + '"></label>' +
       (e.sc.pct == null ? '<span class="sk-pct none">nieuw</span>' : '<span class="sk-pct pg-' + e.sc.cls + '" title="' + e.sc.n + ' antwoorden">' + e.sc.pct + '%</span>') +
       zwaarBadge(Stats.level(Stats.get(e.g.id, e.t.id, true))) +
@@ -337,9 +397,9 @@
         '<div class="hf-gtest">' + testBtn('groep', gr.group, 'Toets: alles uit ' + gr.group) + '</div>' +
         rows.map(title => {
           const row = gr.rows.find(r => r.title === title), many = row && row.parts.length > 1;
-          return '<div class="hf-card"><div class="hf-card-h"><h4>' + esc(title) + '</h4>' +
+          return '<div class="hf-card"><div class="hf-card-h"><h4>' + esc(title) + '</h4>' + cefrBadge(title) +
             (many ? '<a class="btn btn-small btn-ghost" href="' + cardHref(row) + '" title="Alle onderdelen van ' + esc(title) + ' door elkaar">Speel alles</a>' + testBtn('kaart', title, 'Toets') : '') + '</div>' +
-            '<ul class="hf-weak">' + es.filter(e => e.row === title).map(e => focusItemHtml(e, false)).join('') + '</ul></div>';
+            '<ul class="hf-weak">' + es.filter(e => e.row === title).map(focusItemHtml).join('') + '</ul></div>';
         }).join('') +
         '</details>';
     }).join('');
@@ -358,12 +418,10 @@
   });
   // filter chips, show all, reset scores
   document.addEventListener('click', e => {
-    const c = e.target.closest('[data-ff], [data-ffall], [data-ffsort], [data-ffview], [data-reset]');
+    const c = e.target.closest('[data-ff], [data-ffsort], [data-reset]');
     if (!c || $('#hub').hidden) return;
     const f = store.get('games.focusFilter', { hide: ['new', 'b100'], all: false });
     if (c.dataset.ff != null) { const id = c.dataset.ff; f.hide = f.hide.includes(id) ? f.hide.filter(x => x !== id) : [...f.hide, id]; store.set('games.focusFilter', f); renderHub(); return; }
-    if (c.dataset.ffall) { f.all = !f.all; store.set('games.focusFilter', f); renderHub(); return; }
-    if (c.dataset.ffview) { f.view = f.view === 'list' ? 'group' : 'list'; store.set('games.focusFilter', f); renderHub(); return; }
     if (c.dataset.ffsort) { f.desc = !f.desc; store.set('games.focusFilter', f); renderHub(); return; }
     // Alles selecteren covers every topic that passes the filters, also the ones folded away under Toon alle
     const selAll = $('[data-selall]') && $('[data-selall]').checked;
@@ -382,7 +440,7 @@
   function renderHub() {
     stopCurrent();
     const tab = currentTab();
-    $('#hubGroups').innerHTML = hubTodayHtml() +
+    $('#hubGroups').innerHTML = hubTodayHtml() + cefrSummaryHtml() +
       '<div class="hub-find"><input id="hubSearch" type="search" autocomplete="off" maxlength="40" placeholder="Zoek een onderwerp: zou, er, kleding, passief ..." aria-label="Zoek een onderwerp"></div>' +
       '<nav class="hub-tabs" role="tablist">' + TABS.map(t => '<button type="button" role="tab" class="hub-tab' + (t.id === tab ? ' on' : '') + '" aria-selected="' + (t.id === tab) + '" data-tab="' + esc(t.id) + '">' + esc(t.label) + '</button>').join('') + '</nav>' +
       '<div id="hubPanel"></div>';

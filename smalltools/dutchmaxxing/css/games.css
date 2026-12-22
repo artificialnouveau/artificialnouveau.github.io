@@ -718,3 +718,15 @@ h1, h2, h3, .sh-logo, .hud-title { font-family: 'Syne', sans-serif; font-weight:
 .hf-card-h .btn + .btn { margin-left: 0; }
 .test-table { margin: 6px 0 16px; }
 .test-table td:last-child { text-align: right; }
+.rule-table-wrap h3 .rt-rule { display: block; font: 400 14px/1.4 var(--font-mono, monospace); margin-top: 2px; }
+.rule-table .rt-en { display: block; color: #555; font-size: 0.92em; font-style: italic; }
+
+/* ---------- CEFR level per card ---------- */
+.sk-cefr { display: inline-block; font: 600 11px/1 var(--font-mono, monospace); letter-spacing: .04em; padding: 3px 5px; border-radius: 4px; border: 1px solid currentColor; vertical-align: middle; margin-left: 6px; }
+.cefr-a2 { color: #2e7d4f; }
+.cefr-b1 { color: #8a6d00; }
+.cefr-b2 { color: #b3261e; }
+.hub-cefr { display: flex; gap: 8px; margin: 0 0 12px; }
+.hub-cefr .hc-lv { flex: 1 1 0; min-width: 0; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 8px 12px; background: #fff; border: var(--line); border-radius: var(--r); }
+.hub-cefr .hc-lv .sk-cefr { margin-left: 0; font-size: 13px; }
+.hub-cefr .hc-n { flex-basis: 100%; font-size: 12px; color: #555; }

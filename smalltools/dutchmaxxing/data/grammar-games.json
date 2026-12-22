@@ -11808,176 +11808,6 @@
    "ch": 4
   }
  ],
- "conj_neven": [
-  {
-   "q": "Ik wilde naar het feest, ___ ik moest werken.",
-   "o": [
-    "maar",
-    "want",
-    "dus"
-   ],
-   "a": "maar",
-   "x": "<b>Maar</b> geeft een tegenstelling: je wilde wel, maar het ging niet. <b>Want</b> geeft een reden en <b>dus</b> een gevolg; werken is hier geen reden of gevolg van naar het feest willen.",
-   "en": "I wanted to go to the party, but I had to work.",
-   "rule": "Maar: tegenstelling"
-  },
-  {
-   "q": "Ze blijft vandaag thuis, ___ ze is ziek.",
-   "o": [
-    "want",
-    "omdat",
-    "dus"
-   ],
-   "a": "want",
-   "x": "Na het gat staat de normale volgorde <i>ze is</i>. Dat past bij <b>want</b>. Na <b>omdat</b> gaat het werkwoord naar het einde (<i>omdat ze ziek is</i>). <b>Dus</b> geeft een gevolg, maar ziek zijn is hier de reden.",
-   "en": "She is staying home today, because she is ill.",
-   "rule": "Want: reden, normale volgorde"
-  },
-  {
-   "q": "Het regent hard, ___ ik neem de auto.",
-   "o": [
-    "dus",
-    "want",
-    "maar"
-   ],
-   "a": "dus",
-   "x": "De regen is de oorzaak, de auto nemen is het gevolg: <b>dus</b>. Na dus mag de normale volgorde (<i>dus ik neem</i>) en ook inversie (<i>dus neem ik</i>). Met <b>want</b> zou de auto de reden voor de regen zijn.",
-   "en": "It is raining hard, so I'm taking the car.",
-   "rule": "Dus: gevolg (inversie mag)"
-  },
-  {
-   "q": "Kom je vanavond langs, ___ blijf je thuis?",
-   "o": [
-    "of",
-    "en",
-    "maar"
-   ],
-   "a": "of",
-   "x": "Je vraagt iemand te kiezen: langskomen of thuisblijven. Een keuze is <b>of</b>. Met <b>en</b> doe je allebei, maar je kunt niet tegelijk langskomen en thuisblijven.",
-   "en": "Are you coming over tonight, or are you staying home?",
-   "rule": "Of: keuze tussen twee dingen"
-  },
-  {
-   "q": "Ik heb eerst boodschappen gedaan ___ daarna heb ik gekookt.",
-   "o": [
-    "en",
-    "of",
-    "want"
-   ],
-   "a": "en",
-   "x": "Twee dingen die allebei gebeurd zijn, na elkaar: <b>en</b>. <b>Of</b> geeft een keuze, maar je hebt allebei gedaan. <b>Want</b> geeft een reden, en hier vertel je alleen de volgorde (eerst, daarna).",
-   "en": "First I did the shopping and then I cooked.",
-   "rule": "En: optelling, normale volgorde"
-  },
-  {
-   "q": "Hij is niet rijk, ___ hij is wel gelukkig.",
-   "o": [
-    "maar",
-    "dus",
-    "of"
-   ],
-   "a": "maar",
-   "x": "Het woord <b>wel</b> laat een tegenstelling zien: niet rijk, wel gelukkig. Een tegenstelling is <b>maar</b>. Met <b>dus</b> zou hij gelukkig zijn omdat hij niet rijk is.",
-   "en": "He is not rich, but he is happy.",
-   "rule": "Maar: tegenstelling"
-  },
-  {
-   "q": "Ik kan morgen niet komen, ___ ik heb een afspraak bij de tandarts.",
-   "o": [
-    "want",
-    "dus",
-    "maar"
-   ],
-   "a": "want",
-   "x": "De afspraak is de reden dat je niet kunt komen. Een reden met de normale volgorde (<i>ik heb</i>) is <b>want</b>. <b>Dus</b> draait het om: dan zou de afspraak het gevolg zijn van niet komen.",
-   "en": "I can't come tomorrow, because I have a dentist appointment.",
-   "rule": "Want: reden, normale volgorde"
-  },
-  {
-   "q": "De winkel was gesloten, ___ konden we geen brood kopen.",
-   "o": [
-    "dus",
-    "want",
-    "en"
-   ],
-   "a": "dus",
-   "x": "Kijk naar de volgorde: <i>konden we</i> (eerst werkwoord, dan onderwerp). Dat mag alleen na <b>dus</b>. Na <b>want</b> en <b>en</b> komt altijd eerst het onderwerp (<i>want we konden</i>, <i>en we konden</i>). Ook de betekenis is een gevolg.",
-   "en": "The shop was closed, so we couldn't buy bread.",
-   "rule": "Dus: gevolg (inversie mag)"
-  },
-  {
-   "q": "Mijn zus ___ ik gaan zaterdag naar Utrecht.",
-   "o": [
-    "en",
-    "of",
-    "maar"
-   ],
-   "a": "en",
-   "x": "Het werkwoord is <b>gaan</b> (meervoud): twee mensen gaan samen. Dat is <b>en</b>. Met <b>of</b> gaat maar een van de twee, en dan zou het werkwoord <i>ga</i> of <i>gaat</i> zijn.",
-   "en": "My sister and I are going to Utrecht on Saturday.",
-   "rule": "En: optelling, normale volgorde"
-  },
-  {
-   "q": "Ik neem een paraplu mee, ___ het gaat vanmiddag regenen.",
-   "o": [
-    "want",
-    "dus",
-    "omdat"
-   ],
-   "a": "want",
-   "x": "De regen is de reden voor de paraplu, en na het gat staat de normale volgorde <i>het gaat</i>. Dat past bij <b>want</b>. Na <b>omdat</b> komt het werkwoord achteraan (<i>omdat het vanmiddag gaat regenen</i>). <b>Dus</b> geeft een gevolg, geen reden.",
-   "en": "I'm taking an umbrella, because it is going to rain this afternoon.",
-   "rule": "Want: reden, normale volgorde"
-  },
-  {
-   "q": "Ze woont al tien jaar in Nederland, ___ ze spreekt goed Nederlands.",
-   "o": [
-    "dus",
-    "want",
-    "of"
-   ],
-   "a": "dus",
-   "x": "Tien jaar hier wonen is de oorzaak; goed Nederlands spreken is het gevolg: <b>dus</b>. Met <b>want</b> zou haar goede Nederlands de reden zijn dat ze hier woont, en <b>of</b> geeft een keuze.",
-   "en": "She has lived in the Netherlands for ten years, so she speaks Dutch well.",
-   "rule": "Dus: gevolg (inversie mag)"
-  },
-  {
-   "q": "Ik heb hard gestudeerd, ___ ik ben toch gezakt.",
-   "o": [
-    "maar",
-    "dus",
-    "want"
-   ],
-   "a": "maar",
-   "x": "Het woord <b>toch</b> laat zien dat het resultaat anders is dan je verwacht. Dat is een tegenstelling: <b>maar</b>. Met <b>dus</b> zou zakken het logische gevolg van hard studeren zijn.",
-   "en": "I studied hard, but I failed anyway.",
-   "rule": "Maar: tegenstelling"
-  },
-  {
-   "q": "Is dit jouw fiets, ___ is het die van je broer?",
-   "o": [
-    "of",
-    "en",
-    "want"
-   ],
-   "a": "of",
-   "x": "Het is de ene fiets of de andere: een keuze, dus <b>of</b>. Met <b>en</b> zou de fiets van jou en ook van je broer zijn, en <b>want</b> geeft een reden.",
-   "en": "Is this your bike, or is it your brother's?",
-   "rule": "Of: keuze tussen twee dingen"
-  },
-  {
-   "q": "Ze pakte haar tas ___ liep de deur uit.",
-   "o": [
-    "en",
-    "of",
-    "want"
-   ],
-   "a": "en",
-   "x": "Twee handelingen na elkaar, door dezelfde persoon: <b>en</b>. Na en mag je het onderwerp weglaten als het hetzelfde is (<i>en liep</i>). Na <b>want</b> kan dat niet, en <b>of</b> geeft een keuze.",
-   "en": "She grabbed her bag and walked out the door.",
-   "rule": "En: optelling, normale volgorde"
-  }
- ],
  "conj_tijd": [
   {
    "q": "___ ik klein was, woonde ik in Suriname.",
@@ -12436,6 +12266,78 @@
    "x": "Na het gat staat inversie: <i>kan ik</i>. Dat mag na <b>dus</b> (gevolg), niet na <b>want</b> (<i>want ik kan</i>) en niet na <b>doordat</b> (werkwoord achteraan). Ook de betekenis klopt: niet naar binnen kunnen is het gevolg.",
    "en": "I forgot my keys, so I can't get in.",
    "rule": "Dus: gevolg (inversie mag)"
+  },
+  {
+   "q": "Ze blijft vandaag thuis, ___ ze is ziek.",
+   "o": [
+    "want",
+    "omdat",
+    "dus"
+   ],
+   "a": "want",
+   "x": "Na het gat staat de normale volgorde <i>ze is</i>. Dat past bij <b>want</b>. Na <b>omdat</b> gaat het werkwoord naar het einde (<i>omdat ze ziek is</i>). <b>Dus</b> geeft een gevolg, maar ziek zijn is hier de reden.",
+   "en": "She is staying home today, because she is ill.",
+   "rule": "Want: reden, normale volgorde"
+  },
+  {
+   "q": "Het regent hard, ___ ik neem de auto.",
+   "o": [
+    "dus",
+    "want",
+    "maar"
+   ],
+   "a": "dus",
+   "x": "De regen is de oorzaak, de auto nemen is het gevolg: <b>dus</b>. Na dus mag de normale volgorde (<i>dus ik neem</i>) en ook inversie (<i>dus neem ik</i>). Met <b>want</b> zou de auto de reden voor de regen zijn.",
+   "en": "It is raining hard, so I'm taking the car.",
+   "rule": "Dus: gevolg (inversie mag)"
+  },
+  {
+   "q": "Ik kan morgen niet komen, ___ ik heb een afspraak bij de tandarts.",
+   "o": [
+    "want",
+    "dus",
+    "maar"
+   ],
+   "a": "want",
+   "x": "De afspraak is de reden dat je niet kunt komen. Een reden met de normale volgorde (<i>ik heb</i>) is <b>want</b>. <b>Dus</b> draait het om: dan zou de afspraak het gevolg zijn van niet komen.",
+   "en": "I can't come tomorrow, because I have a dentist appointment.",
+   "rule": "Want: reden, normale volgorde"
+  },
+  {
+   "q": "De winkel was gesloten, ___ konden we geen brood kopen.",
+   "o": [
+    "dus",
+    "want",
+    "en"
+   ],
+   "a": "dus",
+   "x": "Kijk naar de volgorde: <i>konden we</i> (eerst werkwoord, dan onderwerp). Dat mag alleen na <b>dus</b>. Na <b>want</b> en <b>en</b> komt altijd eerst het onderwerp (<i>want we konden</i>, <i>en we konden</i>). Ook de betekenis is een gevolg.",
+   "en": "The shop was closed, so we couldn't buy bread.",
+   "rule": "Dus: gevolg (inversie mag)"
+  },
+  {
+   "q": "Ik neem een paraplu mee, ___ het gaat vanmiddag regenen.",
+   "o": [
+    "want",
+    "dus",
+    "omdat"
+   ],
+   "a": "want",
+   "x": "De regen is de reden voor de paraplu, en na het gat staat de normale volgorde <i>het gaat</i>. Dat past bij <b>want</b>. Na <b>omdat</b> komt het werkwoord achteraan (<i>omdat het vanmiddag gaat regenen</i>). <b>Dus</b> geeft een gevolg, geen reden.",
+   "en": "I'm taking an umbrella, because it is going to rain this afternoon.",
+   "rule": "Want: reden, normale volgorde"
+  },
+  {
+   "q": "Ze woont al tien jaar in Nederland, ___ ze spreekt goed Nederlands.",
+   "o": [
+    "dus",
+    "want",
+    "of"
+   ],
+   "a": "dus",
+   "x": "Tien jaar hier wonen is de oorzaak; goed Nederlands spreken is het gevolg: <b>dus</b>. Met <b>want</b> zou haar goede Nederlands de reden zijn dat ze hier woont, en <b>of</b> geeft een keuze.",
+   "en": "She has lived in the Netherlands for ten years, so she speaks Dutch well.",
+   "rule": "Dus: gevolg (inversie mag)"
   }
  ],
  "conj_voorwaarde": [
@@ -12678,6 +12580,42 @@
    "x": "Je stelt een ja/nee-vraag (is de winkel open, ja of nee?) binnen een zin. Dan gebruik je <b>of</b> (whether). <b>Als</b> is hier een bekende fout (Engels 'if'). Met <b>dat</b> weet je het antwoord al.",
    "en": "Can you tell me whether the shop is open tomorrow?",
    "rule": "Of: ja/nee-vraag in een bijzin (whether)"
+  },
+  {
+   "q": "Ik wilde naar het feest, ___ ik moest werken.",
+   "o": [
+    "maar",
+    "want",
+    "dus"
+   ],
+   "a": "maar",
+   "x": "<b>Maar</b> geeft een tegenstelling: je wilde wel, maar het ging niet. <b>Want</b> geeft een reden en <b>dus</b> een gevolg; werken is hier geen reden of gevolg van naar het feest willen.",
+   "en": "I wanted to go to the party, but I had to work.",
+   "rule": "Maar: tegenstelling"
+  },
+  {
+   "q": "Hij is niet rijk, ___ hij is wel gelukkig.",
+   "o": [
+    "maar",
+    "dus",
+    "of"
+   ],
+   "a": "maar",
+   "x": "Het woord <b>wel</b> laat een tegenstelling zien: niet rijk, wel gelukkig. Een tegenstelling is <b>maar</b>. Met <b>dus</b> zou hij gelukkig zijn omdat hij niet rijk is.",
+   "en": "He is not rich, but he is happy.",
+   "rule": "Maar: tegenstelling"
+  },
+  {
+   "q": "Ik heb hard gestudeerd, ___ ik ben toch gezakt.",
+   "o": [
+    "maar",
+    "dus",
+    "want"
+   ],
+   "a": "maar",
+   "x": "Het woord <b>toch</b> laat zien dat het resultaat anders is dan je verwacht. Dat is een tegenstelling: <b>maar</b>. Met <b>dus</b> zou zakken het logische gevolg van hard studeren zijn.",
+   "en": "I studied hard, but I failed anyway.",
+   "rule": "Maar: tegenstelling"
   }
  ],
  "conj_adverbia": [
@@ -22922,5 +22860,5405 @@
    "use": "<i>iets</i> <b>niet meekrijgen</b> → Door het lawaai <b>kreeg</b> ik de helft <i>(iets)</i> <b>niet mee</b> <i>(mee gaat naar het eind)</i>. &middot; Met er: Ik <b>heb er niets van meegekregen</b>.",
    "lit": "<b>mee</b> (with) + <b>krijgen</b> (to get). Letterlijk: iets niet mee krijgen. Dus: iets niet horen of begrijpen (to miss, not catch)."
   }
- }
+ },
+ "coll_plegen": [
+  {
+   "q": "De politie denkt dat dezelfde man drie inbraken heeft ___.",
+   "o": [
+    "gepleegd",
+    "gedaan",
+    "gemaakt"
+   ],
+   "a": "gepleegd",
+   "x": "Je zegt <b>een inbraak plegen</b>. Engels <i>commit a burglary</i>; met <i>doen</i> of <i>maken</i> klinkt het als een letterlijke vertaling.",
+   "en": "The police think the same man committed three burglaries.",
+   "rule": "Vaste combinatie met plegen"
+  },
+  {
+   "q": "Twee mannen met een pistool hebben gisteren een overval ___ op een juwelier.",
+   "o": [
+    "gepleegd",
+    "gedaan",
+    "gegeven"
+   ],
+   "a": "gepleegd",
+   "x": "Je zegt <b>een overval plegen (op)</b>. Engels <i>carry out a robbery / hold-up</i>; met <i>doen</i> of <i>maken</i> klinkt het als een letterlijke vertaling.",
+   "en": "Two men with a gun robbed a jeweller yesterday.",
+   "rule": "Vaste combinatie met plegen"
+  },
+  {
+   "q": "Wie een misdrijf ___, kan in de gevangenis komen.",
+   "o": [
+    "pleegt",
+    "doet",
+    "maakt"
+   ],
+   "a": "pleegt",
+   "x": "Je zegt <b>een misdrijf plegen</b> (ook formeel: <i>begaan</i>). Een misdrijf is ernstig, een <i>overtreding</i> is licht.",
+   "en": "Anyone who commits a crime can end up in prison.",
+   "rule": "Vaste combinatie met plegen"
+  },
+  {
+   "q": "Hij heeft nooit een misdaad ___; hij is onschuldig.",
+   "o": [
+    "gepleegd",
+    "gemaakt",
+    "gedaan"
+   ],
+   "a": "gepleegd",
+   "x": "Je zegt <b>een misdaad plegen</b>. Engels <i>commit a crime</i>; met <i>doen</i> of <i>maken</i> klinkt het als een letterlijke vertaling.",
+   "en": "He never committed a crime; he is innocent.",
+   "rule": "Vaste combinatie met plegen"
+  },
+  {
+   "q": "De verdachte heeft de moord niet alleen ___.",
+   "o": [
+    "gepleegd",
+    "gedaan",
+    "gemaakt"
+   ],
+   "a": "gepleegd",
+   "x": "Je zegt <b>een moord plegen</b>. Engels <i>commit (a) murder</i>; met <i>doen</i> of <i>maken</i> klinkt het als een letterlijke vertaling.",
+   "en": "The suspect did not commit the murder alone.",
+   "rule": "Vaste combinatie met plegen"
+  },
+  {
+   "q": "In het station werd een aanslag ___; er vielen tien gewonden.",
+   "o": [
+    "gepleegd",
+    "gemaakt",
+    "gegeven"
+   ],
+   "a": "gepleegd",
+   "x": "Je zegt <b>een aanslag plegen (op)</b>. Engels <i>carry out an attack</i>; met <i>doen</i> of <i>maken</i> klinkt het als een letterlijke vertaling.",
+   "en": "An attack was carried out at the station; ten people were injured.",
+   "rule": "Vaste combinatie met plegen"
+  },
+  {
+   "q": "Ze heeft jarenlang fraude ___ met subsidies.",
+   "o": [
+    "gepleegd",
+    "gemaakt",
+    "gedaan"
+   ],
+   "a": "gepleegd",
+   "x": "Je zegt <b>fraude plegen</b>. Engels <i>commit fraud</i>; met <i>doen</i> of <i>maken</i> klinkt het als een letterlijke vertaling.",
+   "en": "For years she committed fraud with subsidies.",
+   "rule": "Vaste combinatie met plegen"
+  },
+  {
+   "q": "De verkoper heeft bedrog ___: de auto had veel meer kilometers gereden.",
+   "o": [
+    "gepleegd",
+    "gemaakt",
+    "gegeven"
+   ],
+   "a": "gepleegd",
+   "x": "Je zegt <b>bedrog plegen</b>. Engels <i>commit fraud / deceit</i>; met <i>doen</i> of <i>maken</i> klinkt het als een letterlijke vertaling.",
+   "en": "The seller committed fraud: the car had done far more kilometres.",
+   "rule": "Vaste combinatie met plegen"
+  },
+  {
+   "q": "Wie in een winkel iets meeneemt zonder te betalen, ___ diefstal.",
+   "o": [
+    "pleegt",
+    "doet",
+    "maakt"
+   ],
+   "a": "pleegt",
+   "x": "Je zegt <b>diefstal plegen</b>. Engels <i>commit theft</i>; met <i>doen</i> of <i>maken</i> klinkt het als een letterlijke vertaling.",
+   "en": "Anyone who takes something from a shop without paying commits theft.",
+   "rule": "Vaste combinatie met plegen"
+  },
+  {
+   "q": "Jongeren hebben vannacht vandalisme ___ in het park: alle banken zijn kapot.",
+   "o": [
+    "gepleegd",
+    "gemaakt",
+    "gedaan"
+   ],
+   "a": "gepleegd",
+   "x": "Je zegt <b>vandalisme plegen</b>. Engels <i>commit vandalism</i>; met <i>doen</i> of <i>maken</i> klinkt het als een letterlijke vertaling.",
+   "en": "Young people committed vandalism in the park last night: all the benches are broken.",
+   "rule": "Vaste combinatie met plegen"
+  },
+  {
+   "q": "De agent mag alleen geweld ___ als het echt nodig is.",
+   "o": [
+    "plegen",
+    "maken",
+    "geven"
+   ],
+   "a": "plegen",
+   "x": "Je zegt <b>geweld plegen</b> (of <i>geweld gebruiken</i>). Engels <i>use violence</i>.",
+   "en": "The officer may only use violence when it is really necessary.",
+   "rule": "Vaste combinatie met plegen"
+  },
+  {
+   "q": "Hij voelde zich verraden: zijn beste vriend had verraad ___.",
+   "o": [
+    "gepleegd",
+    "gedaan",
+    "gemaakt"
+   ],
+   "a": "gepleegd",
+   "x": "Je zegt <b>verraad plegen</b>. Engels <i>commit betrayal / treason</i>; met <i>doen</i> of <i>maken</i> klinkt het als een letterlijke vertaling.",
+   "en": "He felt betrayed: his best friend had committed treason / betrayal.",
+   "rule": "Vaste combinatie met plegen"
+  },
+  {
+   "q": "Ze ontdekte dat haar man overspel had ___.",
+   "o": [
+    "gepleegd",
+    "gedaan",
+    "gemaakt"
+   ],
+   "a": "gepleegd",
+   "x": "Je zegt <b>overspel plegen</b>. Engels <i>commit adultery</i>; met <i>doen</i> of <i>maken</i> klinkt het als een letterlijke vertaling.",
+   "en": "She discovered that her husband had committed adultery.",
+   "rule": "Vaste combinatie met plegen"
+  },
+  {
+   "q": "In de oorlog ___ veel mensen verzet tegen de bezetter.",
+   "o": [
+    "pleegden",
+    "deden",
+    "maakten"
+   ],
+   "a": "pleegden",
+   "x": "Je zegt <b>verzet plegen</b> (tegen), vooral over de Tweede Wereldoorlog. Vandaag zeg je vaker <i>zich verzetten tegen</i> of <i>verzet bieden</i>.",
+   "en": "During the war many people resisted the occupier.",
+   "rule": "Vaste combinatie met plegen"
+  },
+  {
+   "q": "Volgens de rechter had de broer eerwraak ___.",
+   "o": [
+    "gepleegd",
+    "gedaan",
+    "genomen"
+   ],
+   "a": "gepleegd",
+   "x": "Je zegt <b>eerwraak plegen</b>. Let op: <i>wraak nemen</i> is wel goed, maar <i>eerwraak</i> pleeg je.",
+   "en": "According to the judge the brother had committed an honour killing.",
+   "rule": "Vaste combinatie met plegen"
+  },
+  {
+   "q": "Hij heeft vorig jaar zelfmoord ___.",
+   "o": [
+    "gepleegd",
+    "gedaan",
+    "gemaakt"
+   ],
+   "a": "gepleegd",
+   "x": "Je zegt <b>zelfmoord plegen</b>. Netter en vaker in de media: <i>suïcide plegen</i> of <i>uit het leven stappen</i>.",
+   "en": "He took his own life last year.",
+   "rule": "Vaste combinatie met plegen"
+  },
+  {
+   "q": "In Nederland mag een arts onder strikte voorwaarden euthanasie ___.",
+   "o": [
+    "plegen",
+    "doen",
+    "geven"
+   ],
+   "a": "plegen",
+   "x": "Je zegt <b>euthanasie plegen</b> (of <i>toepassen</i>): de arts doet het. De patiënt <i>vraagt om</i> euthanasie.",
+   "en": "In the Netherlands a doctor may perform euthanasia under strict conditions.",
+   "rule": "Vaste combinatie met plegen"
+  },
+  {
+   "q": "Vroeger was het strafbaar om abortus te ___.",
+   "o": [
+    "plegen",
+    "maken",
+    "doen"
+   ],
+   "a": "plegen",
+   "x": "<b>Abortus plegen</b> is ouderwets (de arts doet het). Nu zeg je vaker <i>een abortus uitvoeren</i> (de arts) of <i>een abortus laten doen / ondergaan</i> (de vrouw).",
+   "en": "In the past it was a crime to perform an abortion.",
+   "rule": "Vaste combinatie met plegen"
+  },
+  {
+   "q": "Ik moet nog even een telefoontje ___ met de huisarts.",
+   "o": [
+    "plegen",
+    "maken",
+    "geven"
+   ],
+   "a": "plegen",
+   "x": "Je zegt <b>een telefoontje plegen</b> (licht grappig of formeel; gewoon is <i>even bellen</i>). <s>Een telefoontje maken</s> komt uit het Engels.",
+   "en": "I still have to make a quick phone call to the GP.",
+   "rule": "Vaste combinatie met plegen"
+  },
+  {
+   "q": "Wacht even, ik ga eerst een plasje ___.",
+   "o": [
+    "plegen",
+    "maken",
+    "geven"
+   ],
+   "a": "plegen",
+   "x": "<b>Een plasje plegen</b> is informeel en een beetje grappig. Gewoon is <i>plassen</i> of <i>naar de wc gaan</i>.",
+   "en": "Hang on, I am going to have a wee first.",
+   "rule": "Vaste combinatie met plegen"
+  },
+  {
+   "q": "Iedereen ___ weleens een fout.",
+   "o": [
+    "maakt",
+    "pleegt",
+    "doet"
+   ],
+   "a": "maakt",
+   "x": "Een <b>fout</b> is geen misdaad: <b>een fout maken</b>. Plegen gebruik je voor iets slechts of strafbaars, en in een paar vaste grappige combinaties.",
+   "en": "Everyone makes a mistake sometimes.",
+   "rule": "Niet met plegen"
+  },
+  {
+   "q": "De storm heeft veel schade ___.",
+   "o": [
+    "aangericht",
+    "gepleegd",
+    "gedaan"
+   ],
+   "a": "aangericht",
+   "x": "Je zegt <b>schade aanrichten</b> (of <i>veroorzaken</i>). Een storm doet het niet expres, dus geen <i>plegen</i>.",
+   "en": "The storm caused a lot of damage.",
+   "rule": "Niet met plegen"
+  },
+  {
+   "q": "Hij reed door rood en heeft dus een overtreding ___.",
+   "o": [
+    "begaan",
+    "gepleegd",
+    "gedaan"
+   ],
+   "a": "begaan",
+   "x": "Je zegt <b>een overtreding begaan</b> (of <i>maken</i>). Een overtreding is licht; <i>plegen</i> hoort bij misdaad, misdrijf, moord.",
+   "en": "He drove through a red light, so he committed a traffic offence.",
+   "rule": "Niet met plegen"
+  },
+  {
+   "q": "We hebben een lang gesprek ___ over de toekomst.",
+   "o": [
+    "gevoerd",
+    "gepleegd",
+    "gemaakt"
+   ],
+   "a": "gevoerd",
+   "x": "Je zegt <b>een gesprek voeren</b>. Een <i>telefoontje</i> kun je wel plegen, een <i>gesprek</i> voer je.",
+   "en": "We had a long conversation about the future.",
+   "rule": "Niet met plegen"
+  },
+  {
+   "q": "De directeur wil een poging ___ om de staking te stoppen.",
+   "o": [
+    "doen",
+    "plegen",
+    "maken"
+   ],
+   "a": "doen",
+   "x": "Je zegt <b>een poging doen</b> (of <i>wagen</i>). Een <i>aanslag</i> pleeg je, een <i>poging</i> doe je; maar: <i>een moordpoging plegen</i>.",
+   "en": "The director wants to make an attempt to stop the strike.",
+   "rule": "Niet met plegen"
+  }
+ ],
+ "daar_vz": [
+  {
+   "q": "Heb je de nieuwe doos? Ja, ___ zitten de boeken.",
+   "o": [
+    "daarin",
+    "daarop",
+    "daarvan"
+   ],
+   "a": "daarin",
+   "x": "<b>in</b> de doos: <b>daarin</b>. Daar + voorzetsel vervangt een ding (de doos) en wijst er met nadruk naar.",
+   "en": "Have you got the new box? Yes, the books are in it.",
+   "rule": "Plaats: daarin, daarop, daaronder"
+  },
+  {
+   "q": "Zie je die tafel? Leg je sleutels maar ___.",
+   "o": [
+    "daarop",
+    "daarin",
+    "daaraan"
+   ],
+   "a": "daarop",
+   "x": "<b>op</b> de tafel: <b>daarop</b>. Je zegt niet <s>op het</s> of <s>op dat</s> bij een ding.",
+   "en": "See that table? Just put your keys on it.",
+   "rule": "Plaats: daarin, daarop, daaronder"
+  },
+  {
+   "q": "Het nieuwe beleid? ___ ben ik het helemaal mee eens.",
+   "o": [
+    "Daar",
+    "Er",
+    "Dat"
+   ],
+   "a": "Daar",
+   "x": "<b>het eens zijn met</b> iets. Vooraan in de zin met nadruk: <b>Daar</b> ... <b>mee</b>. Het voorzetsel staat apart achteraan: <i>Daar ben ik het mee eens.</i> (<i>met</i> wordt <i>mee</i>.)",
+   "en": "The new policy? I completely agree with that.",
+   "rule": "Daar + voorzetsel van het werkwoord"
+  },
+  {
+   "q": "Daar ben ik het niet ___ eens.",
+   "o": [
+    "mee",
+    "met",
+    "van"
+   ],
+   "a": "mee",
+   "x": "Bij daar/er wordt <b>met</b> altijd <b>mee</b>: <i>daarmee</i>, <i>daar ... mee</i>. Net zo: <b>tot</b> wordt <b>toe</b> (<i>daartoe</i>).",
+   "en": "I don't agree with that.",
+   "rule": "Daar + voorzetsel van het werkwoord"
+  },
+  {
+   "q": "Hij heeft een nieuwe laptop gekocht, maar hij is er niet blij ___.",
+   "o": [
+    "mee",
+    "met",
+    "van"
+   ],
+   "a": "mee",
+   "x": "<b>blij zijn met</b>: er ... <b>mee</b>. Met wordt mee bij er en daar.",
+   "en": "He bought a new laptop, but he is not happy with it.",
+   "rule": "Daar + voorzetsel van het werkwoord"
+  },
+  {
+   "q": "Ze praat de hele dag over haar werk. Ik word moe ___.",
+   "o": [
+    "daarvan",
+    "daarmee",
+    "daarover"
+   ],
+   "a": "daarvan",
+   "x": "<b>moe worden van</b> iets: <b>daarvan</b>.",
+   "en": "She talks about her work all day. It makes me tired.",
+   "rule": "Daar + voorzetsel van het werkwoord"
+  },
+  {
+   "q": "Je wilt een hond? Denk ___ eerst goed over na.",
+   "o": [
+    "daar",
+    "dat",
+    "het"
+   ],
+   "a": "daar",
+   "x": "<b>nadenken over</b> iets: <b>daar ... over</b>. Met nadruk: <i>Daar moet je goed over nadenken.</i> <s>Denk dat over na</s> kan niet.",
+   "en": "You want a dog? Think about that carefully first.",
+   "rule": "Daar + voorzetsel van het werkwoord"
+  },
+  {
+   "q": "We gaan eerst eten en ___ naar de film.",
+   "o": [
+    "daarna",
+    "daarvoor",
+    "daardoor"
+   ],
+   "a": "daarna",
+   "x": "<b>daarna</b> = na dat (tijd): <i>after that</i>. <b>daarvoor</b> = voor dat: <i>before that</i>.",
+   "en": "We are going to eat first and after that to the film.",
+   "rule": "Tijd: daarna, daarvoor"
+  },
+  {
+   "q": "Om negen uur begint de les. ___ drink ik nog een kop koffie.",
+   "o": [
+    "Daarvoor",
+    "Daarna",
+    "Daarom"
+   ],
+   "a": "Daarvoor",
+   "x": "<b>daarvoor</b> = voor dat moment: <i>before that</i>. Na daarvoor vooraan komt inversie: <i>Daarvoor drink ik ...</i>",
+   "en": "Class starts at nine. Before that I have another cup of coffee.",
+   "rule": "Tijd: daarna, daarvoor"
+  },
+  {
+   "q": "Het regende de hele nacht. ___ stond de kelder onder water.",
+   "o": [
+    "Daardoor",
+    "Daarom",
+    "Daarna"
+   ],
+   "a": "Daardoor",
+   "x": "<b>daardoor</b> = door dat (een oorzaak, niemand kiest het): <i>as a result</i>. <b>daarom</b> = een bewuste reden: <i>Ik was ziek, daarom bleef ik thuis.</i>",
+   "en": "It rained all night. Because of that the basement was flooded.",
+   "rule": "Reden: daarom, daardoor"
+  },
+  {
+   "q": "Ik had geen tijd. ___ heb ik je niet gebeld.",
+   "o": [
+    "Daarom",
+    "Daardoor",
+    "Daarvan"
+   ],
+   "a": "Daarom",
+   "x": "<b>daarom</b> = om die reden, een keuze van iemand. <b>daardoor</b> = een oorzaak die gewoon gebeurt.",
+   "en": "I didn't have time. That is why I didn't call you.",
+   "rule": "Reden: daarom, daardoor"
+  },
+  {
+   "q": "Volgende week is het feest in Utrecht. Ga jij daar ook ___?",
+   "o": [
+    "heen",
+    "naar",
+    "mee"
+   ],
+   "a": "heen",
+   "x": "<b>naar</b> een plaats: <b>daarheen</b> of <b>daar ... heen</b>. <i>Naar</i> wordt <i>heen</i>: <i>Ik ga daar morgen heen.</i> (Ook: <i>Ik ga erheen.</i>)",
+   "en": "Next week there is a party in Utrecht. Are you going there too?",
+   "rule": "Daar + voorzetsel van het werkwoord"
+  },
+  {
+   "q": "Ik heb vijf jaar in Rotterdam gewoond, en ik denk nog vaak ___ terug.",
+   "o": [
+    "daaraan",
+    "daarop",
+    "daarover"
+   ],
+   "a": "daaraan",
+   "x": "<b>terugdenken aan</b> iets: <b>daaraan</b>.",
+   "en": "I lived in Rotterdam for five years, and I often think back to it.",
+   "rule": "Daar + voorzetsel van het werkwoord"
+  },
+  {
+   "q": "Je moet om acht uur thuis zijn. Hou je ___!",
+   "o": [
+    "daaraan",
+    "daarbij",
+    "daarmee"
+   ],
+   "a": "daaraan",
+   "x": "<b>zich houden aan</b> een afspraak: <b>daaraan</b>. Kort: <i>Hou je daaraan!</i>",
+   "en": "You have to be home at eight. Stick to that!",
+   "rule": "Daar + voorzetsel van het werkwoord"
+  },
+  {
+   "q": "Ik schrijf een sollicitatiebrief. Kun jij me ___ helpen?",
+   "o": [
+    "daarbij",
+    "daaraan",
+    "daarin"
+   ],
+   "a": "daarbij",
+   "x": "<b>helpen bij</b> iets: <b>daarbij</b> (of <i>daarmee</i>).",
+   "en": "I am writing an application letter. Can you help me with it?",
+   "rule": "Daar + voorzetsel van het werkwoord"
+  },
+  {
+   "q": "Het examen is moeilijk. ___ komt dat ik weinig tijd heb om te leren.",
+   "o": [
+    "Daarbij",
+    "Daarna",
+    "Daarvan"
+   ],
+   "a": "Daarbij",
+   "x": "<b>daarbij</b> kan ook <i>bovendien</i> betekenen: <i>on top of that</i>. <i>Daarbij komt dat ...</i> is een vaste uitdrukking.",
+   "en": "The exam is difficult. On top of that, I have little time to study.",
+   "rule": "Daarbij, daarnaast, daartegenover"
+  },
+  {
+   "q": "Hij werkt fulltime. ___ volgt hij ook nog een studie.",
+   "o": [
+    "Daarnaast",
+    "Daarna",
+    "Daardoor"
+   ],
+   "a": "Daarnaast",
+   "x": "<b>daarnaast</b> = <i>besides that, in addition</i>. Een signaalwoord voor een extra punt, net als <i>bovendien</i>.",
+   "en": "He works full time. Besides that, he is also following a course.",
+   "rule": "Daarbij, daarnaast, daartegenover"
+  },
+  {
+   "q": "Wat vind je van het nieuwe plan? Ik ben ___ tegen.",
+   "o": [
+    "daar",
+    "dat",
+    "het"
+   ],
+   "a": "daar",
+   "x": "<b>tegen</b> iets zijn: <b>daartegen</b> of <b>daar ... tegen</b>: <i>Ik ben daar tegen.</i> Met minder nadruk: <i>Ik ben ertegen.</i>",
+   "en": "What do you think of the new plan? I am against it.",
+   "rule": "Daar + voorzetsel van het werkwoord"
+  },
+  {
+   "q": "Dat is een interessant boek. ___ heb ik veel geleerd.",
+   "o": [
+    "Daarvan",
+    "Daarmee",
+    "Daarin"
+   ],
+   "a": "Daarvan",
+   "x": "<b>leren van</b> iets: <b>daarvan</b>.",
+   "en": "That is an interesting book. I learned a lot from it.",
+   "rule": "Daar + voorzetsel van het werkwoord"
+  },
+  {
+   "q": "Die kast is van hout. ___ maken ze ook tafels.",
+   "o": [
+    "Daarvan",
+    "Daarin",
+    "Daarop"
+   ],
+   "a": "Daarvan",
+   "x": "<b>maken van</b> een materiaal: <b>daarvan</b>. (Ook: <i>daaruit</i> bij <i>uit</i>: <i>Wat leid je daaruit af?</i>)",
+   "en": "That cupboard is made of wood. They also make tables out of it.",
+   "rule": "Daar + voorzetsel van het werkwoord"
+  },
+  {
+   "q": "Wat leid je ___ af? Dat de prijzen stijgen.",
+   "o": [
+    "daaruit",
+    "daarin",
+    "daarvan"
+   ],
+   "a": "daaruit",
+   "x": "<b>afleiden uit</b> iets: <b>daaruit</b>.",
+   "en": "What do you conclude from that? That prices are rising.",
+   "rule": "Daar + voorzetsel van het werkwoord"
+  },
+  {
+   "q": "Hij vroeg om meer salaris. ___ kreeg hij geen antwoord.",
+   "o": [
+    "Daarop",
+    "Daaraan",
+    "Daarin"
+   ],
+   "a": "Daarop",
+   "x": "<b>antwoord op</b> iets: <b>daarop</b>. Ook in tijd: <i>Kort daarop vertrok hij</i> (= kort daarna).",
+   "en": "He asked for more salary. He got no reply to that.",
+   "rule": "Daar + voorzetsel van het werkwoord"
+  },
+  {
+   "q": "De man ___ ik sprak, was heel aardig.",
+   "o": [
+    "met wie",
+    "daarmee",
+    "waarmee"
+   ],
+   "a": "met wie",
+   "x": "Bij een <b>persoon</b> gebruik je geen daar- of waar-woord: <b>met wie</b>, <i>met hem</i>. Daar + voorzetsel is voor dingen en ideeën.",
+   "en": "The man I spoke with was very nice.",
+   "rule": "Niet bij personen"
+  },
+  {
+   "q": "Mijn zus? Ik heb gisteren ___ gesproken.",
+   "o": [
+    "met haar",
+    "daarmee",
+    "ermee"
+   ],
+   "a": "met haar",
+   "x": "Een <b>persoon</b>: <b>met haar</b>, <b>met hem</b>. <s>Daarmee</s> en <s>ermee</s> gaan over dingen.",
+   "en": "My sister? I spoke with her yesterday.",
+   "rule": "Niet bij personen"
+  },
+  {
+   "q": "Het nieuwe rooster? ___ heb ik nog niets van gehoord.",
+   "o": [
+    "Daar",
+    "Dat",
+    "Er"
+   ],
+   "a": "Daar",
+   "x": "<b>horen van</b> iets, met nadruk vooraan: <b>Daar</b> heb ik nog niets <b>van</b> gehoord. <i>Er</i> kan niet vooraan als het nadruk heeft.",
+   "en": "The new timetable? I haven't heard anything about it yet.",
+   "rule": "Daar + voorzetsel van het werkwoord"
+  }
+ ],
+ "raken": [
+  {
+   "q": "Ze is diep ___ geraakt door zijn opmerking.",
+   "o": [
+    "gekwetst",
+    "geïnspireerd",
+    "bevriend"
+   ],
+   "a": "gekwetst",
+   "x": "<b>gekwetst raken</b> door = <i>get hurt (feelings)</i>. Gevoelens: <i>gekwetst</i>. Een lichaam raakt <i>gewond</i>. Raken krijgt <b>zijn</b> in het perfectum: <i>ik ben ... geraakt</i>.",
+   "en": "She was deeply hurt by his remark.",
+   "rule": "Raken + bijvoeglijk woord"
+  },
+  {
+   "q": "Na een paar maanden raakte ik ___ aan het Nederlandse weer.",
+   "o": [
+    "gewend",
+    "verslaafd",
+    "verliefd"
+   ],
+   "a": "gewend",
+   "x": "<b>gewend raken</b> aan = <i>get used to</i>. <b>gewend raken aan</b> iets. Ook: <i>wennen aan</i>. Raken krijgt <b>zijn</b> in het perfectum: <i>ik ben ... geraakt</i>.",
+   "en": "After a few months I got used to the Dutch weather.",
+   "rule": "Raken + bijvoeglijk woord"
+  },
+  {
+   "q": "De bladeren van de boom zijn ___ geraakt door een schimmel.",
+   "o": [
+    "aangetast",
+    "besmet",
+    "oververhit"
+   ],
+   "a": "aangetast",
+   "x": "<b>aangetast raken</b> door = <i>become affected / damaged</i>. Formeel, vaak over ziekte, gezondheid of schade. Ook vaak: <i>aangetast worden / zijn</i>. Raken krijgt <b>zijn</b> in het perfectum: <i>ik ben ... geraakt</i>.",
+   "en": "The leaves of the tree have been affected by a fungus.",
+   "rule": "Raken + bijvoeglijk woord"
+  },
+  {
+   "q": "Veel jongeren raken ___ aan hun telefoon.",
+   "o": [
+    "verslaafd",
+    "gewend",
+    "bevriend"
+   ],
+   "a": "verslaafd",
+   "x": "<b>verslaafd raken</b> aan = <i>become addicted to</i>. <b>verslaafd raken aan</b>: negatief. <i>Gewend raken aan</i> is neutraal. Raken krijgt <b>zijn</b> in het perfectum: <i>ik ben ... geraakt</i>.",
+   "en": "Many young people become addicted to their phones.",
+   "rule": "Raken + bijvoeglijk woord"
+  },
+  {
+   "q": "De vogel raakte ___ in een visnet.",
+   "o": [
+    "verstrikt",
+    "verslaafd",
+    "gewond"
+   ],
+   "a": "verstrikt",
+   "x": "<b>verstrikt raken</b> in = <i>get entangled / caught up in</i>. <b>verstrikt raken in</b> een net, maar ook figuurlijk: <i>verstrikt raken in regels / leugens</i>. Raken krijgt <b>zijn</b> in het perfectum: <i>ik ben ... geraakt</i>.",
+   "en": "The bird got entangled in a fishing net.",
+   "rule": "Raken + bijvoeglijk woord"
+  },
+  {
+   "q": "Hij raakte steeds meer ___ aan het lawaai van de buren.",
+   "o": [
+    "geërgerd",
+    "ontroerd",
+    "geïnteresseerd"
+   ],
+   "a": "geërgerd",
+   "x": "<b>geërgerd raken</b> aan = <i>get annoyed</i>. Vaker: <i>zich ergeren aan</i> (Ik erger me aan het lawaai). Raken krijgt <b>zijn</b> in het perfectum: <i>ik ben ... geraakt</i>.",
+   "en": "He became more and more annoyed by the neighbours' noise.",
+   "rule": "Raken + bijvoeglijk woord"
+  },
+  {
+   "q": "In de zomer raakt de motor van mijn oude auto snel ___.",
+   "o": [
+    "oververhit",
+    "oververmoeid",
+    "aangetast"
+   ],
+   "a": "oververhit",
+   "x": "<b>oververhit raken</b> = <i>overheat</i>. Machines, maar ook figuurlijk: <i>de woningmarkt raakt oververhit</i>. Raken krijgt <b>zijn</b> in het perfectum: <i>ik ben ... geraakt</i>.",
+   "en": "In summer the engine of my old car overheats quickly.",
+   "rule": "Raken + bijvoeglijk woord"
+  },
+  {
+   "q": "Het publiek raakte ___ door haar toespraak; veel mensen huilden.",
+   "o": [
+    "ontroerd",
+    "geërgerd",
+    "gefrustreerd"
+   ],
+   "a": "ontroerd",
+   "x": "<b>ontroerd raken</b> door = <i>be moved (emotionally)</i>. <b>ontroerd</b> = positief geraakt, vaak met tranen. Raken krijgt <b>zijn</b> in het perfectum: <i>ik ben ... geraakt</i>.",
+   "en": "The audience was moved by her speech; many people cried.",
+   "rule": "Raken + bijvoeglijk woord"
+  },
+  {
+   "q": "Na drie afwijzingen raakte hij ___ en stopte met solliciteren.",
+   "o": [
+    "ontmoedigd",
+    "geïnspireerd",
+    "overtuigd"
+   ],
+   "a": "ontmoedigd",
+   "x": "<b>ontmoedigd raken</b> = <i>become discouraged</i>. Het tegenovergestelde van <i>gemotiveerd</i>. Raken krijgt <b>zijn</b> in het perfectum: <i>ik ben ... geraakt</i>.",
+   "en": "After three rejections he became discouraged and stopped applying.",
+   "rule": "Raken + bijvoeglijk woord"
+  },
+  {
+   "q": "Patiënten met long covid raken snel ___.",
+   "o": [
+    "vermoeid",
+    "ontroerd",
+    "bevriend"
+   ],
+   "a": "vermoeid",
+   "x": "<b>vermoeid raken</b> = <i>become tired</i>. <b>vermoeid</b> is formeler dan <i>moe</i>. Gewoon: <i>snel moe worden</i>. Raken krijgt <b>zijn</b> in het perfectum: <i>ik ben ... geraakt</i>.",
+   "en": "Patients with long covid tire quickly.",
+   "rule": "Raken + bijvoeglijk woord"
+  },
+  {
+   "q": "Ze raakte erg ___ toen ze hoorde dat haar oma ziek was.",
+   "o": [
+    "bedroefd",
+    "verliefd",
+    "geïnspireerd"
+   ],
+   "a": "bedroefd",
+   "x": "<b>bedroefd raken</b> = <i>become sad</i>. Formeler en dieper dan <i>verdrietig</i>. Raken krijgt <b>zijn</b> in het perfectum: <i>ik ben ... geraakt</i>.",
+   "en": "She became very sad when she heard her grandmother was ill.",
+   "rule": "Raken + bijvoeglijk woord"
+  },
+  {
+   "q": "De schrijver raakte ___ door een reis naar Japan.",
+   "o": [
+    "geïnspireerd",
+    "ontmoedigd",
+    "geschokt"
+   ],
+   "a": "geïnspireerd",
+   "x": "<b>geïnspireerd raken</b> door = <i>become inspired</i>. <b>geïnspireerd raken door</b>. Let op de trema: geïnspireerd. Raken krijgt <b>zijn</b> in het perfectum: <i>ik ben ... geraakt</i>.",
+   "en": "The writer became inspired by a trip to Japan.",
+   "rule": "Raken + bijvoeglijk woord"
+  },
+  {
+   "q": "Op de middelbare school raakte ze ___ in politiek.",
+   "o": [
+    "geïnteresseerd",
+    "verslaafd",
+    "verliefd"
+   ],
+   "a": "geïnteresseerd",
+   "x": "<b>geïnteresseerd raken</b> in = <i>become interested</i>. <b>geïnteresseerd raken in</b> (niet <s>voor</s>). Raken krijgt <b>zijn</b> in het perfectum: <i>ik ben ... geraakt</i>.",
+   "en": "At secondary school she became interested in politics.",
+   "rule": "Raken + bijvoeglijk woord"
+  },
+  {
+   "q": "Wetenschappers raken ___ door de snelle stijging van de zeespiegel.",
+   "o": [
+    "gealarmeerd",
+    "ontroerd",
+    "bevriend"
+   ],
+   "a": "gealarmeerd",
+   "x": "<b>gealarmeerd raken</b> door = <i>become alarmed</i>. Formeel, krantentaal. Ook: <i>gealarmeerd zijn</i>. Raken krijgt <b>zijn</b> in het perfectum: <i>ik ben ... geraakt</i>.",
+   "en": "Scientists are becoming alarmed by the rapid rise in sea level.",
+   "rule": "Raken + bijvoeglijk woord"
+  },
+  {
+   "q": "Ik raakte echt ___ van zijn kennis.",
+   "o": [
+    "onder de indruk",
+    "buiten adem",
+    "van mijn stuk"
+   ],
+   "a": "onder de indruk",
+   "x": "<b>onder de indruk raken</b> van = <i>become impressed</i>. <b>onder de indruk raken / zijn van</b>. Raken krijgt <b>zijn</b> in het perfectum: <i>ik ben ... geraakt</i>.",
+   "en": "I was really impressed by his knowledge.",
+   "rule": "Raken + bijvoeglijk woord"
+  },
+  {
+   "q": "Op mijn cursus raakte ik ___ met een vrouw uit Brazilië.",
+   "o": [
+    "bevriend",
+    "verliefd",
+    "gewend"
+   ],
+   "a": "bevriend",
+   "x": "<b>bevriend raken</b> met = <i>become friends</i>. <b>bevriend raken met</b> iemand. Ook: <i>vrienden worden</i>. Raken krijgt <b>zijn</b> in het perfectum: <i>ik ben ... geraakt</i>.",
+   "en": "On my course I became friends with a woman from Brazil.",
+   "rule": "Raken + bijvoeglijk woord"
+  },
+  {
+   "q": "Hij raakte ___ door de lange wachtlijst bij de gemeente.",
+   "o": [
+    "gefrustreerd",
+    "geïnspireerd",
+    "ontroerd"
+   ],
+   "a": "gefrustreerd",
+   "x": "<b>gefrustreerd raken</b> door = <i>become frustrated</i>. Ook: <i>gefrustreerd raken over</i> iets. Raken krijgt <b>zijn</b> in het perfectum: <i>ik ben ... geraakt</i>.",
+   "en": "He became frustrated by the long waiting list at the municipality.",
+   "rule": "Raken + bijvoeglijk woord"
+  },
+  {
+   "q": "Het hele land raakte ___ door het nieuws over de aanslag.",
+   "o": [
+    "geschokt",
+    "geïnteresseerd",
+    "gewend"
+   ],
+   "a": "geschokt",
+   "x": "<b>geschokt raken</b> door = <i>be shocked</i>. Vaker: <i>geschokt zijn door</i>. Raken krijgt <b>zijn</b> in het perfectum: <i>ik ben ... geraakt</i>.",
+   "en": "The whole country was shocked by the news of the attack.",
+   "rule": "Raken + bijvoeglijk woord"
+  },
+  {
+   "q": "Ze raakte ___ op haar collega.",
+   "o": [
+    "verliefd",
+    "bevriend",
+    "geïnteresseerd"
+   ],
+   "a": "verliefd",
+   "x": "<b>verliefd raken</b> op = <i>fall in love</i>. <b>verliefd raken / worden op</b> iemand (niet <s>met</s>). Raken krijgt <b>zijn</b> in het perfectum: <i>ik ben ... geraakt</i>.",
+   "en": "She fell in love with her colleague.",
+   "rule": "Raken + bijvoeglijk woord"
+  },
+  {
+   "q": "Na het gesprek raakte ik ___ van zijn plan.",
+   "o": [
+    "overtuigd",
+    "ontmoedigd",
+    "geschokt"
+   ],
+   "a": "overtuigd",
+   "x": "<b>overtuigd raken</b> van = <i>become convinced</i>. <b>overtuigd raken / zijn van</b>. Raken krijgt <b>zijn</b> in het perfectum: <i>ik ben ... geraakt</i>.",
+   "en": "After the conversation I became convinced of his plan.",
+   "rule": "Raken + bijvoeglijk woord"
+  },
+  {
+   "q": "Tientallen mensen zijn ___ geraakt met het virus.",
+   "o": [
+    "besmet",
+    "aangetast",
+    "gewond"
+   ],
+   "a": "besmet",
+   "x": "<b>besmet raken</b> met = <i>become infected</i>. <b>besmet raken met</b> een virus. Ook: <i>besmet worden</i>. Raken krijgt <b>zijn</b> in het perfectum: <i>ik ben ... geraakt</i>.",
+   "en": "Dozens of people have been infected with the virus.",
+   "rule": "Raken + bijvoeglijk woord"
+  },
+  {
+   "q": "In de trein raakte ik ___ met een oude man.",
+   "o": [
+    "aan de praat",
+    "buiten adem",
+    "onder de indruk"
+   ],
+   "a": "aan de praat",
+   "x": "<b>aan de praat raken</b> met = <i>get talking</i>. <b>aan de praat raken met</b> iemand = <i>get chatting</i>. Ook over machines: <i>de auto aan de praat krijgen</i> (aan de gang). Raken krijgt <b>zijn</b> in het perfectum: <i>ik ben ... geraakt</i>.",
+   "en": "On the train I got talking with an old man.",
+   "rule": "Raken + bijvoeglijk woord"
+  },
+  {
+   "q": "Bij het ongeluk raakten twee fietsers ___.",
+   "o": [
+    "gewond",
+    "gekwetst",
+    "besmet"
+   ],
+   "a": "gewond",
+   "x": "<b>gewond raken</b> bij = <i>get injured</i>. <b>gewond raken</b> bij een ongeluk. Gevoelens: <i>gekwetst</i>. Raken krijgt <b>zijn</b> in het perfectum: <i>ik ben ... geraakt</i>.",
+   "en": "Two cyclists were injured in the accident.",
+   "rule": "Raken + bijvoeglijk woord"
+  },
+  {
+   "q": "Ze raakte ___ van haar tweede kind.",
+   "o": [
+    "zwanger",
+    "verliefd",
+    "vermoeid"
+   ],
+   "a": "zwanger",
+   "x": "<b>zwanger raken</b> van = <i>get pregnant</i>. Ook: <i>zwanger worden</i>. Raken krijgt <b>zijn</b> in het perfectum: <i>ik ben ... geraakt</i>.",
+   "en": "She got pregnant with her second child.",
+   "rule": "Raken + bijvoeglijk woord"
+  },
+  {
+   "q": "Na de trap naar de vierde verdieping raak ik altijd ___.",
+   "o": [
+    "buiten adem",
+    "van mijn stuk",
+    "onder de indruk"
+   ],
+   "a": "buiten adem",
+   "x": "<b>buiten adem raken</b> = <i>get out of breath</i>. Letterlijk: buiten (zonder) adem. Raken krijgt <b>zijn</b> in het perfectum: <i>ik ben ... geraakt</i>.",
+   "en": "After the stairs to the fourth floor I always get out of breath.",
+   "rule": "Raken + bijvoeglijk woord"
+  },
+  {
+   "q": "Hij raakte helemaal ___ door de moeilijke vraag.",
+   "o": [
+    "van zijn stuk",
+    "buiten adem",
+    "aan de praat"
+   ],
+   "a": "van zijn stuk",
+   "x": "<b>van zijn stuk raken</b> door = <i>get flustered / thrown</i>. <b>van zijn / haar / mijn stuk raken</b> = in de war, uit balans. Het bezittelijk woord past bij de persoon. Raken krijgt <b>zijn</b> in het perfectum: <i>ik ben ... geraakt</i>.",
+   "en": "He was completely thrown by the difficult question.",
+   "rule": "Raken + bijvoeglijk woord"
+  },
+  {
+   "q": "Door haar ziekte raakte ze ___ met haar studie.",
+   "o": [
+    "achter",
+    "gewend",
+    "bevriend"
+   ],
+   "a": "achter",
+   "x": "<b>achter raken</b> met = <i>fall behind</i>. <b>achter raken met</b> = achterstand krijgen. Ook: <i>achterop raken</i>. Raken krijgt <b>zijn</b> in het perfectum: <i>ik ben ... geraakt</i>.",
+   "en": "Because of her illness she fell behind with her studies.",
+   "rule": "Raken + bijvoeglijk woord"
+  },
+  {
+   "q": "Ben je al gewend geraakt ___ je nieuwe baan?",
+   "o": [
+    "aan",
+    "op",
+    "met"
+   ],
+   "a": "aan",
+   "x": "<b>gewend raken aan</b>. Leer het voorzetsel als vast deel van de combinatie.",
+   "en": "",
+   "rule": "Raken + voorzetsel"
+  },
+  {
+   "q": "Hij raakte verslaafd ___ gokken.",
+   "o": [
+    "aan",
+    "op",
+    "van"
+   ],
+   "a": "aan",
+   "x": "<b>verslaafd raken aan</b>. Leer het voorzetsel als vast deel van de combinatie.",
+   "en": "",
+   "rule": "Raken + voorzetsel"
+  },
+  {
+   "q": "Ze raakte verliefd ___ een Fransman.",
+   "o": [
+    "op",
+    "met",
+    "aan"
+   ],
+   "a": "op",
+   "x": "<b>verliefd raken op</b>. Leer het voorzetsel als vast deel van de combinatie.",
+   "en": "",
+   "rule": "Raken + voorzetsel"
+  },
+  {
+   "q": "Ik ben bevriend geraakt ___ mijn buurvrouw.",
+   "o": [
+    "met",
+    "van",
+    "aan"
+   ],
+   "a": "met",
+   "x": "<b>bevriend raken met</b>. Leer het voorzetsel als vast deel van de combinatie.",
+   "en": "",
+   "rule": "Raken + voorzetsel"
+  },
+  {
+   "q": "Hoe ben je geïnteresseerd geraakt ___ kunst?",
+   "o": [
+    "in",
+    "voor",
+    "aan"
+   ],
+   "a": "in",
+   "x": "<b>geïnteresseerd raken in</b>. Leer het voorzetsel als vast deel van de combinatie.",
+   "en": "",
+   "rule": "Raken + voorzetsel"
+  },
+  {
+   "q": "Iedereen raakte onder de indruk ___ haar verhaal.",
+   "o": [
+    "van",
+    "door",
+    "over"
+   ],
+   "a": "van",
+   "x": "<b>onder de indruk raken van</b>. Leer het voorzetsel als vast deel van de combinatie.",
+   "en": "",
+   "rule": "Raken + voorzetsel"
+  },
+  {
+   "q": "Hij raakte verstrikt ___ zijn eigen leugens.",
+   "o": [
+    "in",
+    "aan",
+    "met"
+   ],
+   "a": "in",
+   "x": "<b>verstrikt raken in</b>. Leer het voorzetsel als vast deel van de combinatie.",
+   "en": "",
+   "rule": "Raken + voorzetsel"
+  },
+  {
+   "q": "Langzaam raakte ik overtuigd ___ het nut van sporten.",
+   "o": [
+    "van",
+    "over",
+    "aan"
+   ],
+   "a": "van",
+   "x": "<b>overtuigd raken van</b>. Leer het voorzetsel als vast deel van de combinatie.",
+   "en": "",
+   "rule": "Raken + voorzetsel"
+  },
+  {
+   "q": "Hoe ben je besmet geraakt ___ dat virus?",
+   "o": [
+    "met",
+    "door",
+    "van"
+   ],
+   "a": "met",
+   "x": "<b>besmet raken met</b>. Leer het voorzetsel als vast deel van de combinatie.",
+   "en": "",
+   "rule": "Raken + voorzetsel"
+  },
+  {
+   "q": "Ik raak achter ___ mijn werk.",
+   "o": [
+    "met",
+    "op",
+    "van"
+   ],
+   "a": "met",
+   "x": "<b>achter raken met</b>. Leer het voorzetsel als vast deel van de combinatie.",
+   "en": "",
+   "rule": "Raken + voorzetsel"
+  },
+  {
+   "q": "Op het feest raakte ik aan de praat ___ de buurman.",
+   "o": [
+    "met",
+    "tegen",
+    "aan"
+   ],
+   "a": "met",
+   "x": "<b>aan de praat raken met</b>. Leer het voorzetsel als vast deel van de combinatie.",
+   "en": "",
+   "rule": "Raken + voorzetsel"
+  }
+ ],
+ "gaan": [
+  {
+   "q": "Ik ga morgen even bij mijn oma ___.",
+   "o": [
+    "langs",
+    "mee",
+    "door"
+   ],
+   "a": "langs",
+   "en": "I'll drop by my grandmother's tomorrow.",
+   "x": "<b>langsgaan (bij)</b> = op bezoek gaan, kort: <i>drop by</i>. Scheidbaar: in de hoofdzin staat het voorvoegsel achteraan. ",
+   "rule": "Gaan met een voorvoegsel"
+  },
+  {
+   "q": "Kun je op weg naar huis even bij de bakker ___?",
+   "o": [
+    "langsgaan",
+    "meegaan",
+    "opgaan"
+   ],
+   "a": "langsgaan",
+   "en": "Can you stop by the baker's on the way home?",
+   "x": "<b>langsgaan bij</b> = even naar een plek gaan. ",
+   "rule": "Gaan met een voorvoegsel"
+  },
+  {
+   "q": "We gaan naar het strand. Ga je ___?",
+   "o": [
+    "mee",
+    "langs",
+    "op"
+   ],
+   "a": "mee",
+   "en": "We're going to the beach. Are you coming along?",
+   "x": "<b>meegaan</b> = samen met iemand gaan: <i>come along</i>. Scheidbaar: in de hoofdzin staat het voorvoegsel achteraan. ",
+   "rule": "Gaan met een voorvoegsel"
+  },
+  {
+   "q": "Deze schoenen zijn duur, maar ze gaan wel tien jaar ___.",
+   "o": [
+    "mee",
+    "door",
+    "om"
+   ],
+   "a": "mee",
+   "en": "These shoes are expensive, but they last ten years.",
+   "x": "<b>lang meegaan</b> = lang goed blijven: <i>last</i>. Een tweede betekenis van meegaan. ",
+   "rule": "Gaan met een voorvoegsel"
+  },
+  {
+   "q": "Het schip is in de storm ___; niemand overleefde het.",
+   "o": [
+    "vergaan",
+    "weggegaan",
+    "ontgaan"
+   ],
+   "a": "vergaan",
+   "en": "The ship was wrecked in the storm; no one survived.",
+   "x": "<b>vergaan</b> = kapotgaan, verdwijnen: een schip vergaat, hout vergaat (rot). Niet scheidbaar: ver- en ont- blijven vast (geen ge- in het deelwoord: <i>is vergaan, is ontgaan</i>). ",
+   "rule": "Gaan met een voorvoegsel"
+  },
+  {
+   "q": "Hoe is het je in Canada ___? Heb je werk gevonden?",
+   "o": [
+    "vergaan",
+    "ontgaan",
+    "omgegaan"
+   ],
+   "a": "vergaan",
+   "en": "How did you get on in Canada? Did you find work?",
+   "x": "<b>Hoe is het je vergaan?</b> = hoe ging het met je (in die periode)? Niet scheidbaar: ver- en ont- blijven vast (geen ge- in het deelwoord: <i>is vergaan, is ontgaan</i>). ",
+   "rule": "Gaan met een voorvoegsel"
+  },
+  {
+   "q": "Ondanks de regen gaat het concert gewoon ___.",
+   "o": [
+    "door",
+    "op",
+    "om"
+   ],
+   "a": "door",
+   "en": "Despite the rain the concert is going ahead.",
+   "x": "<b>doorgaan</b> = plaatsvinden, niet afgezegd: <i>go ahead</i>. <i>Het feest gaat niet door</i> = het is afgezegd. Scheidbaar: in de hoofdzin staat het voorvoegsel achteraan. ",
+   "rule": "Gaan met een voorvoegsel"
+  },
+  {
+   "q": "Ga maar ___ met je verhaal, ik luister.",
+   "o": [
+    "door",
+    "mee",
+    "langs"
+   ],
+   "a": "door",
+   "en": "Go on with your story, I'm listening.",
+   "x": "<b>doorgaan (met)</b> = verder gaan: <i>continue</i>. Scheidbaar: in de hoofdzin staat het voorvoegsel achteraan. ",
+   "rule": "Gaan met een voorvoegsel"
+  },
+  {
+   "q": "Ik ben mijn tas vergeten; ik moet even ___ naar huis.",
+   "o": [
+    "terug",
+    "weg",
+    "op"
+   ],
+   "a": "terug",
+   "en": "I forgot my bag; I have to go back home.",
+   "x": "<b>teruggaan</b> = weer naar de plek waar je vandaan kwam. Scheidbaar: in de hoofdzin staat het voorvoegsel achteraan. ",
+   "rule": "Gaan met een voorvoegsel"
+  },
+  {
+   "q": "Na tien jaar in Amsterdam wil ze ___ naar Suriname.",
+   "o": [
+    "teruggaan",
+    "weggaan",
+    "uitgaan"
+   ],
+   "a": "teruggaan",
+   "en": "After ten years in Amsterdam she wants to go back to Suriname.",
+   "x": "<b>teruggaan naar</b> = <i>go back to</i>. ",
+   "rule": "Gaan met een voorvoegsel"
+  },
+  {
+   "q": "Het is al laat; ik ga ___.",
+   "o": [
+    "weg",
+    "uit",
+    "om"
+   ],
+   "a": "weg",
+   "en": "It's already late; I'm leaving.",
+   "x": "<b>weggaan</b> = vertrekken: <i>leave</i>. Scheidbaar: in de hoofdzin staat het voorvoegsel achteraan. ",
+   "rule": "Gaan met een voorvoegsel"
+  },
+  {
+   "q": "Ze is vorig jaar bij haar werkgever ___ omdat ze geen promotie kreeg.",
+   "o": [
+    "weggegaan",
+    "uitgegaan",
+    "opgegaan"
+   ],
+   "a": "weggegaan",
+   "en": "She left her employer last year because she didn't get a promotion.",
+   "x": "<b>weggaan bij</b> een bedrijf of een partner = vertrekken, stoppen. ",
+   "rule": "Gaan met een voorvoegsel"
+  },
+  {
+   "q": "Sorry, je naam is me even ___.",
+   "o": [
+    "ontgaan",
+    "vergaan",
+    "weggegaan"
+   ],
+   "a": "ontgaan",
+   "en": "Sorry, your name has slipped my mind.",
+   "x": "<b>Het is me ontgaan</b> = ik heb het niet gezien, gehoord of onthouden: <i>it escaped me</i>. Niet scheidbaar: ver- en ont- blijven vast (geen ge- in het deelwoord: <i>is vergaan, is ontgaan</i>). ",
+   "rule": "Gaan met een voorvoegsel"
+  },
+  {
+   "q": "Het verschil tussen de twee woorden ___ me helemaal.",
+   "o": [
+    "ontgaat",
+    "vergaat",
+    "gaat op"
+   ],
+   "a": "ontgaat",
+   "en": "The difference between the two words completely escapes me.",
+   "x": "<b>ontgaan</b>: iets ontgaat je = je snapt of ziet het niet. Niet scheidbaar: ver- en ont- blijven vast (geen ge- in het deelwoord: <i>is vergaan, is ontgaan</i>). ",
+   "rule": "Gaan met een voorvoegsel"
+  },
+  {
+   "q": "Hoe ga jij ___ met stress op je werk?",
+   "o": [
+    "om",
+    "op",
+    "uit"
+   ],
+   "a": "om",
+   "en": "How do you deal with stress at work?",
+   "x": "<b>omgaan met</b> = <i>deal with, cope with</i>; ook met mensen: <i>Hij kan goed met kinderen omgaan.</i> Scheidbaar: in de hoofdzin staat het voorvoegsel achteraan. ",
+   "rule": "Gaan met een voorvoegsel"
+  },
+  {
+   "q": "Hij kan niet goed ___ met kritiek.",
+   "o": [
+    "omgaan",
+    "opgaan",
+    "meegaan"
+   ],
+   "a": "omgaan",
+   "en": "He can't deal with criticism well.",
+   "x": "<b>omgaan met</b> kritiek, geld, stress, mensen. ",
+   "rule": "Gaan met een voorvoegsel"
+  },
+  {
+   "q": "Op vrijdagavond ga ik vaak met vrienden ___.",
+   "o": [
+    "uit",
+    "op",
+    "langs"
+   ],
+   "a": "uit",
+   "en": "On Friday evenings I often go out with friends.",
+   "x": "<b>uitgaan</b> = 's avonds naar een café of club: <i>go out</i>. Scheidbaar: in de hoofdzin staat het voorvoegsel achteraan. ",
+   "rule": "Gaan met een voorvoegsel"
+  },
+  {
+   "q": "Plotseling ging het licht ___ en was het donker.",
+   "o": [
+    "uit",
+    "weg",
+    "op"
+   ],
+   "a": "uit",
+   "en": "Suddenly the light went out and it was dark.",
+   "x": "<b>uitgaan</b> = stoppen met branden: het licht, de computer, het vuur gaat uit. ",
+   "rule": "Gaan met een voorvoegsel"
+  },
+  {
+   "q": "Bij deze berekening gaan we ___ van een inkomen van 3000 euro.",
+   "o": [
+    "uit",
+    "op",
+    "door"
+   ],
+   "a": "uit",
+   "en": "In this calculation we assume an income of 3000 euros.",
+   "x": "<b>uitgaan van</b> = aannemen, als basis nemen: <i>assume, start from</i>. Veel in formele teksten. ",
+   "rule": "Gaan met een voorvoegsel"
+  },
+  {
+   "q": "In de zomer gaat de zon al om vijf uur ___.",
+   "o": [
+    "op",
+    "uit",
+    "door"
+   ],
+   "a": "op",
+   "en": "In summer the sun already rises at five.",
+   "x": "<b>opgaan</b> = omhoog komen: de zon gaat op (en gaat onder). Scheidbaar: in de hoofdzin staat het voorvoegsel achteraan. ",
+   "rule": "Gaan met een voorvoegsel"
+  },
+  {
+   "q": "Dat argument gaat hier niet ___: de situatie is anders.",
+   "o": [
+    "op",
+    "door",
+    "om"
+   ],
+   "a": "op",
+   "en": "That argument doesn't apply here: the situation is different.",
+   "x": "<b>Dat gaat niet op</b> = dat geldt hier niet: <i>that doesn't hold / apply</i>. ",
+   "rule": "Gaan met een voorvoegsel"
+  },
+  {
+   "q": "In juni ga ik ___ voor mijn staatsexamen.",
+   "o": [
+    "op",
+    "door",
+    "mee"
+   ],
+   "a": "op",
+   "en": "In June I'm taking my state exam.",
+   "x": "<b>opgaan voor</b> een examen = het examen doen: <i>sit an exam</i>. ",
+   "rule": "Gaan met een voorvoegsel"
+  },
+  {
+   "q": "De leraar ging met zijn vinger ___ de regels van de tekst.",
+   "o": [
+    "langs",
+    "door",
+    "om"
+   ],
+   "a": "langs",
+   "en": "The teacher ran his finger along the lines of the text.",
+   "x": "<b>langsgaan</b> ook letterlijk: ergens langs bewegen. ",
+   "rule": "Gaan met een voorvoegsel"
+  },
+  {
+   "q": "Ik weet niet of ik vanavond kan; ik moet ___ of ik oppas heb.",
+   "o": [
+    "nagaan",
+    "omgaan",
+    "uitgaan"
+   ],
+   "a": "nagaan",
+   "en": "I don't know if I can make it tonight; I have to check whether I have a babysitter.",
+   "x": "<b>nagaan</b> = controleren, uitzoeken: <i>check, find out</i>. ",
+   "rule": "Gaan met een voorvoegsel"
+  }
+ ],
+ "stellen": [
+  {
+   "q": "Werknemers in die fabriek werden jarenlang ___ aan giftige stoffen.",
+   "o": [
+    "blootgesteld",
+    "vastgesteld",
+    "tentoongesteld"
+   ],
+   "a": "blootgesteld",
+   "en": "Workers in that factory were exposed to toxic substances for years.",
+   "x": "<b>blootstellen aan</b> = <i>expose to</i> (gevaar, stoffen, kritiek). Scheidbaar: <i>Je stelt je bloot aan risico's.</i>",
+   "rule": "Stellen met een voorvoegsel"
+  },
+  {
+   "q": "Laat ik ___ dat ik niet tegen het plan ben.",
+   "o": [
+    "vooropstellen",
+    "voorstellen",
+    "veronderstellen"
+   ],
+   "a": "vooropstellen",
+   "en": "Let me say first of all that I am not against the plan.",
+   "x": "<b>vooropstellen</b> = eerst en als belangrijkste zeggen: <i>to state at the outset</i>. Vaste zin: <i>Laat ik vooropstellen dat ...</i>",
+   "rule": "Stellen met een voorvoegsel"
+  },
+  {
+   "q": "Veiligheid staat bij ons voorop; dat ___ we altijd voorop.",
+   "o": [
+    "stellen",
+    "zetten",
+    "leggen"
+   ],
+   "a": "stellen",
+   "en": "Safety comes first for us; we always put that first.",
+   "x": "<b>iets vooropstellen</b> = het belangrijkst vinden.",
+   "rule": "Stellen met een voorvoegsel"
+  },
+  {
+   "q": "In de middeleeuwen werden misdadigers op het plein ___.",
+   "o": [
+    "terechtgesteld",
+    "tentoongesteld",
+    "vrijgesteld"
+   ],
+   "a": "terechtgesteld",
+   "en": "In the Middle Ages criminals were executed on the square.",
+   "x": "<b>terechtstellen</b> = de doodstraf uitvoeren: <i>execute</i>.",
+   "rule": "Stellen met een voorvoegsel"
+  },
+  {
+   "q": "Het museum stelt zijn nieuwe collectie vanaf mei ___.",
+   "o": [
+    "tentoon",
+    "voor",
+    "op"
+   ],
+   "a": "tentoon",
+   "en": "The museum is exhibiting its new collection from May.",
+   "x": "<b>tentoonstellen</b> = laten zien in een museum of op een beurs: <i>exhibit</i>. Daarvan: <i>de tentoonstelling</i>.",
+   "rule": "Stellen met een voorvoegsel"
+  },
+  {
+   "q": "De politie heeft het bewijs ___ voordat het weg kon raken.",
+   "o": [
+    "veiliggesteld",
+    "vastgesteld",
+    "blootgesteld"
+   ],
+   "a": "veiliggesteld",
+   "en": "The police secured the evidence before it could get lost.",
+   "x": "<b>veiligstellen</b> = beschermen, zorgen dat het niet verloren gaat: <i>secure, safeguard</i> (bewijs, gegevens, iemands toekomst).",
+   "rule": "Stellen met een voorvoegsel"
+  },
+  {
+   "q": "Met dit pensioen heeft ze haar toekomst ___.",
+   "o": [
+    "veiliggesteld",
+    "vooropgesteld",
+    "uitgesteld"
+   ],
+   "a": "veiliggesteld",
+   "en": "With this pension she has secured her future.",
+   "x": "<b>iemands toekomst / inkomen veiligstellen</b>. Ook: <i>zich veiligstellen</i> = zich indekken.",
+   "rule": "Stellen met een voorvoegsel"
+  },
+  {
+   "q": "De monteur heeft mijn fiets binnen een uur ___.",
+   "o": [
+    "hersteld",
+    "besteld",
+    "versteld"
+   ],
+   "a": "hersteld",
+   "en": "The mechanic repaired my bike within an hour.",
+   "x": "<b>herstellen</b> = repareren (formeel). Niet scheidbaar: <i>hij herstelt, hersteld</i>.",
+   "rule": "Stellen met een voorvoegsel"
+  },
+  {
+   "q": "Na de operatie duurde het drie maanden voordat hij helemaal ___ was.",
+   "o": [
+    "hersteld",
+    "gerustgesteld",
+    "afgesteld"
+   ],
+   "a": "hersteld",
+   "en": "After the operation it took three months before he had fully recovered.",
+   "x": "<b>herstellen (van)</b> = beter worden: <i>recover</i>. <i>Hij is hersteld van zijn ziekte.</i>",
+   "rule": "Stellen met een voorvoegsel"
+  },
+  {
+   "q": "Je kunt de taal van je telefoon veranderen bij de ___.",
+   "o": [
+    "instellingen",
+    "tentoonstellingen",
+    "voorstellingen"
+   ],
+   "a": "instellingen",
+   "en": "You can change the language of your phone in the settings.",
+   "x": "<b>de instellingen</b> = <i>settings</i> (van een telefoon, app). Ook: <i>een instelling</i> = een organisatie (school, ziekenhuis).",
+   "rule": "Stellen met een voorvoegsel"
+  },
+  {
+   "q": "Hoe stel ik de wekker op mijn telefoon ___?",
+   "o": [
+    "in",
+    "af",
+    "op"
+   ],
+   "a": "in",
+   "en": "How do I set the alarm on my phone?",
+   "x": "<b>instellen</b> = goed zetten: <i>set (up)</i>. Ook: <i>een commissie instellen</i> = oprichten.",
+   "rule": "Stellen met een voorvoegsel"
+  },
+  {
+   "q": "Studenten met een beperking kunnen ___ worden van dit vak.",
+   "o": [
+    "vrijgesteld",
+    "vastgesteld",
+    "uitgesteld"
+   ],
+   "a": "vrijgesteld",
+   "en": "Students with a disability can be exempted from this subject.",
+   "x": "<b>vrijstellen van</b> = niet hoeven doen: <i>exempt from</i>. Ook: <i>vrijgesteld van belasting</i>. De <i>vrijstelling</i>.",
+   "rule": "Stellen met een voorvoegsel"
+  },
+  {
+   "q": "Door de storm is de vlucht tot morgen ___.",
+   "o": [
+    "uitgesteld",
+    "opgesteld",
+    "afgesteld"
+   ],
+   "a": "uitgesteld",
+   "en": "Because of the storm the flight has been postponed until tomorrow.",
+   "x": "<b>uitstellen</b> = later doen: <i>postpone</i>. <i>Stel het niet uit!</i> Het <i>uitstel</i>.",
+   "rule": "Stellen met een voorvoegsel"
+  },
+  {
+   "q": "De coach heeft een sterk team ___ voor het toernooi.",
+   "o": [
+    "samengesteld",
+    "voorgesteld",
+    "bijgesteld"
+   ],
+   "a": "samengesteld",
+   "en": "The coach has put together a strong team for the tournament.",
+   "x": "<b>samenstellen</b> = uit delen maken: <i>compose, put together</i>. De <i>samenstelling</i>.",
+   "rule": "Stellen met een voorvoegsel"
+  },
+  {
+   "q": "De dokter stelde haar ___: het was niets ernstigs.",
+   "o": [
+    "gerust",
+    "teleur",
+    "voor"
+   ],
+   "a": "gerust",
+   "en": "The doctor reassured her: it was nothing serious.",
+   "x": "<b>geruststellen</b> = iemand minder ongerust maken: <i>reassure</i>.",
+   "rule": "Stellen met een voorvoegsel"
+  },
+  {
+   "q": "Ik moet nog een brief ___ aan de gemeente.",
+   "o": [
+    "opstellen",
+    "instellen",
+    "bijstellen"
+   ],
+   "a": "opstellen",
+   "en": "I still have to draw up a letter to the municipality.",
+   "x": "<b>opstellen</b> = schrijven (formeel): een brief, een contract, een plan.",
+   "rule": "Stellen met een voorvoegsel"
+  },
+  {
+   "q": "Hij stelde zich heel negatief ___ tijdens de vergadering.",
+   "o": [
+    "op",
+    "voor",
+    "in"
+   ],
+   "a": "op",
+   "en": "He was very negative during the meeting.",
+   "x": "<b>zich opstellen</b> = zich gedragen, een houding hebben: <i>Ze stelt zich positief op.</i>",
+   "rule": "Stellen met een voorvoegsel"
+  },
+  {
+   "q": "We ___ dat iedereen het reglement heeft gelezen.",
+   "o": [
+    "veronderstellen",
+    "vooropstellen",
+    "voorstellen"
+   ],
+   "a": "veronderstellen",
+   "en": "We assume that everyone has read the rules.",
+   "x": "<b>veronderstellen</b> = aannemen: <i>assume, presume</i>. Niet scheidbaar: <i>ik veronderstel, verondersteld</i>.",
+   "rule": "Stellen met een voorvoegsel"
+  },
+  {
+   "q": "Het resultaat van het examen heeft me erg ___.",
+   "o": [
+    "teleurgesteld",
+    "gerustgesteld",
+    "vastgesteld"
+   ],
+   "a": "teleurgesteld",
+   "en": "The exam result disappointed me a lot.",
+   "x": "<b>teleurstellen</b> = <i>disappoint</i>. Scheidbaar: <i>Je stelt me teleur.</i> Ik ben <i>teleurgesteld</i>.",
+   "rule": "Stellen met een voorvoegsel"
+  },
+  {
+   "q": "Kun je de stoel wat hoger ___? Ik zit te laag.",
+   "o": [
+    "verstellen",
+    "bestellen",
+    "herstellen"
+   ],
+   "a": "verstellen",
+   "en": "Can you adjust the chair a bit higher? I'm sitting too low.",
+   "x": "<b>verstellen</b> = anders zetten: <i>adjust</i> (een stoel, een spiegel); ook kleding: <i>een broek laten verstellen</i>. Vaste uitdrukking: <i>versteld staan</i> = heel verbaasd zijn.",
+   "rule": "Stellen met een voorvoegsel"
+  },
+  {
+   "q": "De garage heeft de remmen opnieuw ___.",
+   "o": [
+    "afgesteld",
+    "opgesteld",
+    "vrijgesteld"
+   ],
+   "a": "afgesteld",
+   "en": "The garage readjusted the brakes.",
+   "x": "<b>afstellen</b> = een machine precies goed zetten: <i>tune, adjust</i> (remmen, motor).",
+   "rule": "Stellen met een voorvoegsel"
+  },
+  {
+   "q": "Ik heb online een nieuwe jas ___.",
+   "o": [
+    "besteld",
+    "gesteld",
+    "hersteld"
+   ],
+   "a": "besteld",
+   "en": "I ordered a new coat online.",
+   "x": "<b>bestellen</b> = <i>order</i>. Niet scheidbaar: <i>ik bestel, besteld</i>.",
+   "rule": "Stellen met een voorvoegsel"
+  },
+  {
+   "q": "Door de crisis moest de regering haar verwachtingen ___.",
+   "o": [
+    "bijstellen",
+    "instellen",
+    "uitstellen"
+   ],
+   "a": "bijstellen",
+   "en": "Because of the crisis the government had to revise its expectations.",
+   "x": "<b>bijstellen</b> = een beetje aanpassen: <i>revise, adjust</i> (plannen, verwachtingen, cijfers).",
+   "rule": "Stellen met een voorvoegsel"
+  },
+  {
+   "q": "De arts heeft een longontsteking ___.",
+   "o": [
+    "vastgesteld",
+    "voorgesteld",
+    "opgesteld"
+   ],
+   "a": "vastgesteld",
+   "en": "The doctor diagnosed pneumonia.",
+   "x": "<b>vaststellen</b> = met zekerheid zeggen: <i>establish, determine, diagnose</i>. Ook: <i>een datum vaststellen</i>.",
+   "rule": "Stellen met een voorvoegsel"
+  },
+  {
+   "q": "Mag ik me even ___? Ik ben Sara, de nieuwe collega.",
+   "o": [
+    "voorstellen",
+    "opstellen",
+    "instellen"
+   ],
+   "a": "voorstellen",
+   "en": "May I introduce myself? I am Sara, the new colleague.",
+   "x": "<b>zich voorstellen</b> = zeggen wie je bent: <i>introduce oneself</i>.",
+   "rule": "Stellen met een voorvoegsel"
+  },
+  {
+   "q": "Ik ___ voor om morgen opnieuw te beginnen.",
+   "o": [
+    "stel",
+    "zet",
+    "leg"
+   ],
+   "a": "stel",
+   "en": "I suggest we start again tomorrow.",
+   "x": "<b>voorstellen</b> = een idee geven: <i>propose, suggest</i>. Het <i>voorstel</i>.",
+   "rule": "Stellen met een voorvoegsel"
+  },
+  {
+   "q": "Ik kan me niet ___ hoe het was om in de oorlog te leven.",
+   "o": [
+    "voorstellen",
+    "veronderstellen",
+    "vooropstellen"
+   ],
+   "a": "voorstellen",
+   "en": "I can't imagine what it was like to live in the war.",
+   "x": "<b>zich iets voorstellen</b> = in je hoofd zien: <i>imagine</i>. Let op: <i>me</i> is hier een meewerkend voorwerp (aan mezelf).",
+   "rule": "Stellen met een voorvoegsel"
+  },
+  {
+   "q": "Vrouwen werden vroeger op de arbeidsmarkt ___ bij mannen.",
+   "o": [
+    "achtergesteld",
+    "teleurgesteld",
+    "vrijgesteld"
+   ],
+   "a": "achtergesteld",
+   "en": "Women used to be disadvantaged compared with men on the job market.",
+   "x": "<b>achterstellen (bij)</b> = minder goed behandelen: <i>disadvantage, discriminate against</i>. Een <i>achtergestelde wijk</i> = arme wijk.",
+   "rule": "Stellen met een voorvoegsel"
+  }
+ ],
+ "kijken": [
+  {
+   "q": "De omstanders deden niets; ze stonden alleen maar ___.",
+   "o": [
+    "toe te kijken",
+    "rond te kijken",
+    "na te kijken"
+   ],
+   "a": "toe te kijken",
+   "en": "The bystanders did nothing; they just stood watching.",
+   "x": "<b>toekijken</b> = kijken zonder iets te doen: <i>look on, watch</i>. <i>Machteloos toekijken.</i>",
+   "rule": "Kijken met een voorvoegsel"
+  },
+  {
+   "q": "Kinderen kijken vaak ___ naar hun oudere broer of zus.",
+   "o": [
+    "op",
+    "neer",
+    "om"
+   ],
+   "a": "op",
+   "en": "Children often look up to their older brother or sister.",
+   "x": "<b>opkijken naar</b> iemand = bewonderen: <i>look up to</i>. Tegenovergestelde: <i>neerkijken op</i>.",
+   "rule": "Kijken met een voorvoegsel"
+  },
+  {
+   "q": "Ik keek er echt van ___ dat hij zo goed Nederlands spreekt.",
+   "o": [
+    "op",
+    "om",
+    "af"
+   ],
+   "a": "op",
+   "en": "I was really surprised that he speaks Dutch so well.",
+   "x": "<b>opkijken van</b> iets = verbaasd zijn: <i>be surprised by</i>.",
+   "rule": "Kijken met een voorvoegsel"
+  },
+  {
+   "q": "Ik heb me ___ op de afstand: het was veel verder dan ik dacht.",
+   "o": [
+    "verkeken",
+    "bekeken",
+    "afgekeken"
+   ],
+   "a": "verkeken",
+   "en": "I misjudged the distance: it was much further than I thought.",
+   "x": "<b>zich verkijken op</b> = verkeerd inschatten: <i>misjudge, underestimate</i>. Niet scheidbaar: <i>ik verkijk me, verkeken</i>.",
+   "rule": "Kijken met een voorvoegsel"
+  },
+  {
+   "q": "Hij werd betrapt omdat hij bij de toets had ___ bij zijn buurman.",
+   "o": [
+    "afgekeken",
+    "nagekeken",
+    "meegekeken"
+   ],
+   "a": "afgekeken",
+   "en": "He was caught because he had copied from his neighbour in the test.",
+   "x": "<b>afkijken (bij)</b> = spieken, iemands antwoorden overnemen: <i>copy, cheat</i>. Ook: iets <i>afkijken</i> = leren door te kijken.",
+   "rule": "Kijken met een voorvoegsel"
+  },
+  {
+   "q": "Je moet niet ___ op mensen die minder geld hebben.",
+   "o": [
+    "neerkijken",
+    "opkijken",
+    "omkijken"
+   ],
+   "a": "neerkijken",
+   "en": "You shouldn't look down on people who have less money.",
+   "x": "<b>neerkijken op</b> = minder vinden: <i>look down on</i>.",
+   "rule": "Kijken met een voorvoegsel"
+  },
+  {
+   "q": "Ik kijk ___ naar de zomervakantie!",
+   "o": [
+    "uit",
+    "op",
+    "om"
+   ],
+   "a": "uit",
+   "en": "I'm looking forward to the summer holiday!",
+   "x": "<b>uitkijken naar</b> = blij wachten op: <i>look forward to</i>.",
+   "rule": "Kijken met een voorvoegsel"
+  },
+  {
+   "q": "Kijk ___ voor de fietsers als je oversteekt!",
+   "o": [
+    "uit",
+    "om",
+    "rond"
+   ],
+   "a": "uit",
+   "en": "Watch out for the cyclists when you cross!",
+   "x": "<b>uitkijken (voor)</b> = oppassen: <i>watch out for</i>. Kort: <i>Kijk uit!</i>",
+   "rule": "Kijken met een voorvoegsel"
+  },
+  {
+   "q": "Ons appartement kijkt ___ op de rivier.",
+   "o": [
+    "uit",
+    "door",
+    "toe"
+   ],
+   "a": "uit",
+   "en": "Our flat overlooks the river.",
+   "x": "<b>uitkijken op</b> = uitzicht hebben op: <i>overlook, look out onto</i>.",
+   "rule": "Kijken met een voorvoegsel"
+  },
+  {
+   "q": "Ik heb de foto's van het feest nog niet ___.",
+   "o": [
+    "bekeken",
+    "verkeken",
+    "toegekeken"
+   ],
+   "a": "bekeken",
+   "en": "I haven't looked at the photos of the party yet.",
+   "x": "<b>bekijken</b> = goed kijken naar: <i>look at, view</i>. Niet scheidbaar: <i>ik bekijk, bekeken</i>. Ook: <i>We bekijken het nog</i> = we denken erover na.",
+   "rule": "Kijken met een voorvoegsel"
+  },
+  {
+   "q": "De docent moet vanavond nog veertig toetsen ___.",
+   "o": [
+    "nakijken",
+    "bekijken",
+    "doorkijken"
+   ],
+   "a": "nakijken",
+   "en": "The teacher still has to mark forty tests tonight.",
+   "x": "<b>nakijken</b> = controleren en een cijfer geven: <i>mark, check</i>. Ook: iemand <i>nakijken</i> = kijken als hij weggaat.",
+   "rule": "Kijken met een voorvoegsel"
+  },
+  {
+   "q": "Mag ik even ___ in de winkel? Ik weet nog niet wat ik wil.",
+   "o": [
+    "rondkijken",
+    "omkijken",
+    "toekijken"
+   ],
+   "a": "rondkijken",
+   "en": "May I just have a look around the shop? I don't know what I want yet.",
+   "x": "<b>rondkijken</b> = overal kijken: <i>look around, browse</i>.",
+   "rule": "Kijken met een voorvoegsel"
+  },
+  {
+   "q": "Hij liep weg zonder ___.",
+   "o": [
+    "om te kijken",
+    "rond te kijken",
+    "op te kijken"
+   ],
+   "a": "om te kijken",
+   "en": "He walked away without looking back.",
+   "x": "<b>omkijken</b> = achter je kijken: <i>look back (over your shoulder)</i>.",
+   "rule": "Kijken met een voorvoegsel"
+  },
+  {
+   "q": "Mijn kinderen zijn zelfstandig; ik hoef niet meer naar ze ___.",
+   "o": [
+    "om te kijken",
+    "uit te kijken",
+    "op te kijken"
+   ],
+   "a": "om te kijken",
+   "en": "My children are independent; I don't need to look after them anymore.",
+   "x": "<b>omkijken naar</b> iemand = zorgen voor: <i>look after, care about</i>. <i>Niemand kijkt naar hem om.</i>",
+   "rule": "Kijken met een voorvoegsel"
+  },
+  {
+   "q": "Mag ik even ___ in je boek? Ik heb het mijne vergeten.",
+   "o": [
+    "meekijken",
+    "afkijken",
+    "doorkijken"
+   ],
+   "a": "meekijken",
+   "en": "May I look on in your book? I forgot mine.",
+   "x": "<b>meekijken</b> = samen met iemand kijken: <i>look on with, share</i>. Op het werk: <i>Kun je even meekijken?</i> = helpen controleren.",
+   "rule": "Kijken met een voorvoegsel"
+  },
+  {
+   "q": "Als je iemand een hand geeft, moet je hem ook ___.",
+   "o": [
+    "aankijken",
+    "bekijken",
+    "nakijken"
+   ],
+   "a": "aankijken",
+   "en": "When you shake someone's hand, you should look them in the eye.",
+   "x": "<b>iemand aankijken</b> = in de ogen kijken: <i>look someone in the eye</i>.",
+   "rule": "Kijken met een voorvoegsel"
+  },
+  {
+   "q": "We weten het nog niet; we kijken het nog even ___.",
+   "o": [
+    "aan",
+    "na",
+    "toe"
+   ],
+   "a": "aan",
+   "en": "We don't know yet; we'll wait and see.",
+   "x": "<b>het (nog even) aankijken</b> = afwachten: <i>wait and see</i>.",
+   "rule": "Kijken met een voorvoegsel"
+  },
+  {
+   "q": "Als ik ___ op mijn studietijd, ben ik heel tevreden.",
+   "o": [
+    "terugkijk",
+    "omkijk",
+    "opkijk"
+   ],
+   "a": "terugkijk",
+   "en": "When I look back on my student days, I am very satisfied.",
+   "x": "<b>terugkijken op</b> = denken aan iets uit het verleden: <i>look back on</i>. Bijzin: werkwoord aan elkaar achteraan.",
+   "rule": "Kijken met een voorvoegsel"
+  },
+  {
+   "q": "Ik heb het rapport snel ___, maar nog niet goed gelezen.",
+   "o": [
+    "doorgekeken",
+    "nagekeken",
+    "afgekeken"
+   ],
+   "a": "doorgekeken",
+   "en": "I skimmed through the report, but haven't read it properly yet.",
+   "x": "<b>doorkijken</b> = snel lezen: <i>skim, look through</i>. <i>Een doorkijk</i> = een zicht door iets heen (in een huis, door bomen).",
+   "rule": "Kijken met een voorvoegsel"
+  },
+  {
+   "q": "Toen hij de helikopter hoorde, keek hij ___.",
+   "o": [
+    "omhoog",
+    "op",
+    "uit"
+   ],
+   "a": "omhoog",
+   "en": "When he heard the helicopter, he looked up.",
+   "x": "<b>omhoogkijken</b> = naar boven kijken (letterlijk). <i>Opkijken</i> kan ook letterlijk (van je boek), maar heeft daarnaast <i>bewonderen</i> en <i>verbaasd zijn</i>.",
+   "rule": "Kijken met een voorvoegsel"
+  },
+  {
+   "q": "Een goede manager moet ___ en plannen maken voor de komende jaren.",
+   "o": [
+    "vooruitkijken",
+    "terugkijken",
+    "omkijken"
+   ],
+   "a": "vooruitkijken",
+   "en": "A good manager has to look ahead and make plans for the coming years.",
+   "x": "<b>vooruitkijken</b> = aan de toekomst denken: <i>look ahead</i>.",
+   "rule": "Kijken met een voorvoegsel"
+  },
+  {
+   "q": "Hij kijkt niet ___ dan zijn neus lang is.",
+   "o": [
+    "verder",
+    "vooruit",
+    "om"
+   ],
+   "a": "verder",
+   "en": "He can't see beyond the end of his nose.",
+   "x": "<b>verderkijken</b> = verder denken of zoeken. Vaste uitdrukking: <i>niet verder kijken dan je neus lang is</i> = alleen aan nu en aan jezelf denken.",
+   "rule": "Kijken met een voorvoegsel"
+  },
+  {
+   "q": "Deze baan is niets voor mij; ik ga ___.",
+   "o": [
+    "verder kijken",
+    "vooruitkijken",
+    "toekijken"
+   ],
+   "a": "verder kijken",
+   "en": "This job isn't for me; I'm going to keep looking.",
+   "x": "<b>verder kijken</b> = blijven zoeken (naar iets anders).",
+   "rule": "Kijken met een voorvoegsel"
+  },
+  {
+   "q": "Bij een eng stuk in de film moet ik altijd ___.",
+   "o": [
+    "wegkijken",
+    "omkijken",
+    "uitkijken"
+   ],
+   "a": "wegkijken",
+   "en": "At a scary bit in the film I always have to look away.",
+   "x": "<b>wegkijken</b> = je ogen ergens van af draaien: <i>look away</i>. Ook figuurlijk: <i>wegkijken van een probleem</i> = het negeren.",
+   "rule": "Kijken met een voorvoegsel"
+  }
+ ],
+ "leiden": [
+  {
+   "q": "Stress op het werk kan ___ tot gezondheidsproblemen.",
+   "o": [
+    "leiden",
+    "afleiden",
+    "begeleiden"
+   ],
+   "a": "leiden",
+   "en": "Stress at work can lead to health problems.",
+   "x": "<b>leiden tot</b> = als gevolg hebben: <i>lead to</i>. Heel nuttig in een betoog.",
+   "rule": "Leiden met een voorvoegsel"
+  },
+  {
+   "q": "Zij ___ al tien jaar een groot bedrijf.",
+   "o": [
+    "leidt",
+    "begeleidt",
+    "opleidt"
+   ],
+   "a": "leidt",
+   "en": "She has been running a big company for ten years.",
+   "x": "<b>leiden</b> = de baas zijn van: <i>lead, run, manage</i>. De <i>leiding</i>, de <i>leider</i>.",
+   "rule": "Leiden met een voorvoegsel"
+  },
+  {
+   "q": "Uit de cijfers kun je ___ dat de werkloosheid daalt.",
+   "o": [
+    "afleiden",
+    "herleiden",
+    "misleiden"
+   ],
+   "a": "afleiden",
+   "en": "From the figures you can deduce that unemployment is falling.",
+   "x": "<b>afleiden uit</b> = concluderen: <i>deduce, infer from</i>. Belangrijk voor leesvragen: <i>Wat kun je uit alinea 2 afleiden?</i>",
+   "rule": "Leiden met een voorvoegsel"
+  },
+  {
+   "q": "Zet je telefoon uit; anders word je steeds ___.",
+   "o": [
+    "afgeleid",
+    "misleid",
+    "verleid"
+   ],
+   "a": "afgeleid",
+   "en": "Turn your phone off; otherwise you keep getting distracted.",
+   "x": "<b>afleiden</b> = je aandacht ergens anders heen brengen: <i>distract</i>. De <i>afleiding</i> = <i>distraction</i>.",
+   "rule": "Leiden met een voorvoegsel"
+  },
+  {
+   "q": "Je kunt die oude maat gemakkelijk ___ tot centimeters.",
+   "o": [
+    "herleiden",
+    "afleiden",
+    "omleiden"
+   ],
+   "a": "herleiden",
+   "en": "You can easily convert that old measurement to centimetres.",
+   "x": "<b>herleiden (tot)</b> = omrekenen of terugbrengen tot: <i>convert, reduce, trace back to</i>. Niet scheidbaar: <i>herleid</i>.",
+   "rule": "Leiden met een voorvoegsel"
+  },
+  {
+   "q": "Het probleem is te ___ tot één fout in de software.",
+   "o": [
+    "herleiden",
+    "leiden",
+    "afleiden"
+   ],
+   "a": "herleiden",
+   "en": "The problem can be traced back to one error in the software.",
+   "x": "<b>herleiden tot</b> = terugvoeren naar de oorzaak: <i>trace back to</i>.",
+   "rule": "Leiden met een voorvoegsel"
+  },
+  {
+   "q": "Een gids leidde de toeristen ___ door de oude stad.",
+   "o": [
+    "rond",
+    "af",
+    "om"
+   ],
+   "a": "rond",
+   "en": "A guide showed the tourists around the old city.",
+   "x": "<b>rondleiden</b> = iemand overal laten zien: <i>show around, give a tour</i>. De <i>rondleiding</i> = <i>guided tour</i>.",
+   "rule": "Leiden met een voorvoegsel"
+  },
+  {
+   "q": "In de ___ van je brief schrijf je waarom je schrijft.",
+   "o": [
+    "inleiding",
+    "aanleiding",
+    "opleiding"
+   ],
+   "a": "inleiding",
+   "en": "In the introduction of your letter you write why you are writing.",
+   "x": "<b>de inleiding</b> = het begin van een tekst of presentatie: <i>introduction</i>. Werkwoord: <i>inleiden</i>.",
+   "rule": "Leiden met een voorvoegsel"
+  },
+  {
+   "q": "Naar ___ van uw advertentie wil ik solliciteren naar de functie van assistent.",
+   "o": [
+    "aanleiding",
+    "inleiding",
+    "leiding"
+   ],
+   "a": "aanleiding",
+   "en": "In response to your advertisement I would like to apply for the position of assistant.",
+   "x": "<b>naar aanleiding van</b> = <i>in response to, following</i>. Vaste formele zin, perfect als eerste zin van een brief.",
+   "rule": "Leiden met een voorvoegsel"
+  },
+  {
+   "q": "Wat was de ___ voor de ruzie?",
+   "o": [
+    "aanleiding",
+    "afleiding",
+    "inleiding"
+   ],
+   "a": "aanleiding",
+   "en": "What caused the argument?",
+   "x": "<b>de aanleiding</b> = wat iets in gang zet: <i>cause, occasion, trigger</i>. Vaak is het een klein ding; de echte <i>oorzaak</i> zit dieper.",
+   "rule": "Leiden met een voorvoegsel"
+  },
+  {
+   "q": "Door de werkzaamheden wordt het verkeer via de ringweg ___.",
+   "o": [
+    "omgeleid",
+    "afgeleid",
+    "misleid"
+   ],
+   "a": "omgeleid",
+   "en": "Because of the roadworks the traffic is being diverted via the ring road.",
+   "x": "<b>omleiden</b> = via een andere weg sturen: <i>divert</i>. De <i>omleiding</i> = <i>diversion, detour</i>.",
+   "rule": "Leiden met een voorvoegsel"
+  },
+  {
+   "q": "De reclame ___ consumenten met valse beloften.",
+   "o": [
+    "misleidt",
+    "verleidt",
+    "begeleidt"
+   ],
+   "a": "misleidt",
+   "en": "The advertisement misleads consumers with false promises.",
+   "x": "<b>misleiden</b> = laten geloven wat niet waar is: <i>mislead</i>. Niet scheidbaar: <i>misleid</i>. Bijvoeglijk: <i>misleidend</i>.",
+   "rule": "Leiden met een voorvoegsel"
+  },
+  {
+   "q": "De geur van vers brood ___ me om toch iets te kopen.",
+   "o": [
+    "verleidde",
+    "misleidde",
+    "afleidde"
+   ],
+   "a": "verleidde",
+   "en": "The smell of fresh bread tempted me to buy something after all.",
+   "x": "<b>verleiden (tot)</b> = zo aantrekkelijk zijn dat iemand iets doet: <i>tempt, seduce</i>. De <i>verleiding</i> = <i>temptation</i>.",
+   "rule": "Leiden met een voorvoegsel"
+  },
+  {
+   "q": "Nieuwe medewerkers worden de eerste maand door een mentor ___.",
+   "o": [
+    "begeleid",
+    "opgeleid",
+    "geleid"
+   ],
+   "a": "begeleid",
+   "en": "New employees are supervised by a mentor in their first month.",
+   "x": "<b>begeleiden</b> = helpen en volgen: <i>guide, supervise, coach</i>. Niet scheidbaar: <i>begeleid</i>. De <i>begeleiding</i>.",
+   "rule": "Leiden met een voorvoegsel"
+  },
+  {
+   "q": "Ze ___ de zangeres op de piano.",
+   "o": [
+    "begeleidde",
+    "leidde",
+    "verleidde"
+   ],
+   "a": "begeleidde",
+   "en": "She accompanied the singer on the piano.",
+   "x": "<b>begeleiden</b> in muziek = <i>accompany</i>.",
+   "rule": "Leiden met een voorvoegsel"
+  },
+  {
+   "q": "Deze school leidt verpleegkundigen ___.",
+   "o": [
+    "op",
+    "af",
+    "om"
+   ],
+   "a": "op",
+   "en": "This school trains nurses.",
+   "x": "<b>opleiden</b> = leren voor een beroep: <i>train, educate</i>. De <i>opleiding</i> = <i>training, course of study</i>.",
+   "rule": "Leiden met een voorvoegsel"
+  },
+  {
+   "q": "Er is een groot tekort aan goed ___ personeel.",
+   "o": [
+    "opgeleid",
+    "begeleid",
+    "afgeleid"
+   ],
+   "a": "opgeleid",
+   "en": "There is a big shortage of well-trained staff.",
+   "x": "<b>opgeleid</b> = met een opleiding: <i>hoog opgeleid, laag opgeleid</i>.",
+   "rule": "Leiden met een voorvoegsel"
+  },
+  {
+   "q": "De voorzitter leidde de discussie ___ met een kort filmpje.",
+   "o": [
+    "in",
+    "op",
+    "rond"
+   ],
+   "a": "in",
+   "en": "The chair introduced the discussion with a short film.",
+   "x": "<b>inleiden</b> = beginnen en introduceren: <i>introduce, open</i>. Daarvan: <i>de inleiding</i>.",
+   "rule": "Leiden met een voorvoegsel"
+  }
+ ],
+ "lichten": [
+  {
+   "q": "De postbode komt de brievenbus om vijf uur ___.",
+   "o": [
+    "lichten",
+    "inlichten",
+    "toelichten"
+   ],
+   "a": "lichten",
+   "en": "The postman comes to empty the postbox at five o'clock.",
+   "x": "<b>lichten</b> = optillen of leegmaken: <i>de brievenbus lichten</i> (de post ophalen), <i>het anker lichten</i>. Ook: <i>het licht</i> = er komt licht (het wordt dag).",
+   "rule": "Lichten met een voorvoegsel"
+  },
+  {
+   "q": "In mijn presentatie wil ik één punt ___: de kosten.",
+   "o": [
+    "uitlichten",
+    "toelichten",
+    "belichten"
+   ],
+   "a": "uitlichten",
+   "en": "In my presentation I want to single out one point: the costs.",
+   "x": "<b>uitlichten</b> = apart naar voren halen: <i>highlight, single out</i>. Scheidbaar: <i>Ik licht één punt uit.</i>",
+   "rule": "Lichten met een voorvoegsel"
+  },
+  {
+   "q": "Wil je me ___ als er iets verandert?",
+   "o": [
+    "inlichten",
+    "voorlichten",
+    "oplichten"
+   ],
+   "a": "inlichten",
+   "en": "Will you let me know if anything changes?",
+   "x": "<b>iemand inlichten (over)</b> = informatie geven aan een persoon: <i>inform, notify</i>. De <i>inlichtingen</i> = <i>information</i>; <i>inlichtingendienst</i> = <i>intelligence service</i>.",
+   "rule": "Lichten met een voorvoegsel"
+  },
+  {
+   "q": "Voor meer ___ kunt u bellen met de klantenservice.",
+   "o": [
+    "inlichtingen",
+    "voorlichting",
+    "toelichting"
+   ],
+   "a": "inlichtingen",
+   "en": "For more information you can call customer service.",
+   "x": "<b>de inlichtingen</b> (meervoud) = <i>information</i>. Vaste zin in brieven: <i>Voor meer inlichtingen ...</i>",
+   "rule": "Lichten met een voorvoegsel"
+  },
+  {
+   "q": "Het plein wordt 's avonds ___ door honderden lampjes.",
+   "o": [
+    "verlicht",
+    "belicht",
+    "opgelicht"
+   ],
+   "a": "verlicht",
+   "en": "In the evening the square is lit by hundreds of little lights.",
+   "x": "<b>verlichten</b> = licht geven: <i>light, illuminate</i>. De <i>verlichting</i> = <i>lighting</i>. Niet scheidbaar.",
+   "rule": "Lichten met een voorvoegsel"
+  },
+  {
+   "q": "Deze medicijnen ___ de pijn, maar genezen de ziekte niet.",
+   "o": [
+    "verlichten",
+    "belichten",
+    "toelichten"
+   ],
+   "a": "verlichten",
+   "en": "These medicines relieve the pain, but don't cure the illness.",
+   "x": "<b>verlichten</b> = minder zwaar maken: <i>relieve, ease</i> (pijn, werkdruk). Je voelt je <i>opgelucht</i> of <i>verlicht</i>.",
+   "rule": "Lichten met een voorvoegsel"
+  },
+  {
+   "q": "Het artikel ___ het probleem van verschillende kanten.",
+   "o": [
+    "belicht",
+    "verlicht",
+    "licht uit"
+   ],
+   "a": "belicht",
+   "en": "The article examines the problem from different angles.",
+   "x": "<b>belichten</b> = laten zien, bespreken: <i>shed light on, examine</i>. Niet scheidbaar: <i>het onderwerp wordt belicht</i>.",
+   "rule": "Lichten met een voorvoegsel"
+  },
+  {
+   "q": "Mijn oma is ___ door een man die zei dat hij van de bank was.",
+   "o": [
+    "opgelicht",
+    "ingelicht",
+    "voorgelicht"
+   ],
+   "a": "opgelicht",
+   "en": "My grandmother was conned by a man who said he was from the bank.",
+   "x": "<b>oplichten</b> = bedriegen om geld: <i>con, swindle</i>. De <i>oplichter</i> = <i>con man</i>; de <i>oplichting</i> = <i>fraud</i>.",
+   "rule": "Lichten met een voorvoegsel"
+  },
+  {
+   "q": "Toen ze het nieuws hoorde, lichtte haar gezicht ___.",
+   "o": [
+    "op",
+    "uit",
+    "in"
+   ],
+   "a": "op",
+   "en": "When she heard the news, her face lit up.",
+   "x": "<b>oplichten</b> kan ook letterlijk: licht worden, gaan stralen: <i>light up</i>. Kijk naar de zin: is er geld en bedrog? Dan is het <i>bedriegen</i>.",
+   "rule": "Lichten met een voorvoegsel"
+  },
+  {
+   "q": "De foto is mislukt: hij is ___ en bijna helemaal wit.",
+   "o": [
+    "overbelicht",
+    "onderbelicht",
+    "verlicht"
+   ],
+   "a": "overbelicht",
+   "en": "The photo failed: it is overexposed and almost completely white.",
+   "x": "<b>overbelichten</b> = te veel licht (foto): <i>overexpose</i>. Figuurlijk: te veel aandacht geven.",
+   "rule": "Lichten met een voorvoegsel"
+  },
+  {
+   "q": "Eenzaamheid onder jongeren is een ___ probleem: er wordt te weinig over gesproken.",
+   "o": [
+    "onderbelicht",
+    "overbelicht",
+    "opgelicht"
+   ],
+   "a": "onderbelicht",
+   "en": "Loneliness among young people is an underexposed problem: it is talked about too little.",
+   "x": "<b>onderbelicht</b> = te weinig aandacht gekregen: <i>underexposed, neglected</i>. Veel gebruikt in kranten en betogen.",
+   "rule": "Lichten met een voorvoegsel"
+  },
+  {
+   "q": "De overheid licht jongeren ___ over de gevaren van drugs.",
+   "o": [
+    "voor",
+    "in",
+    "op"
+   ],
+   "a": "voor",
+   "en": "The government informs young people about the dangers of drugs.",
+   "x": "<b>voorlichten</b> = een groep informeren, uitleggen (vaak overheid of school): <i>educate, inform the public</i>. De <i>voorlichting</i>; <i>seksuele voorlichting</i> = <i>sex education</i>.",
+   "rule": "Lichten met een voorvoegsel"
+  },
+  {
+   "q": "Op school krijgen kinderen ___ over gezond eten.",
+   "o": [
+    "voorlichting",
+    "inlichtingen",
+    "verlichting"
+   ],
+   "a": "voorlichting",
+   "en": "At school children are taught about healthy eating.",
+   "x": "<b>de voorlichting</b> = informatie voor een grote groep: <i>public information, education</i>.",
+   "rule": "Lichten met een voorvoegsel"
+  },
+  {
+   "q": "Kunt u uw antwoord wat verder ___?",
+   "o": [
+    "toelichten",
+    "inlichten",
+    "uitlichten"
+   ],
+   "a": "toelichten",
+   "en": "Could you explain your answer a bit further?",
+   "x": "<b>toelichten</b> = uitleggen, duidelijker maken: <i>explain, clarify</i>. De <i>toelichting</i>. Heel bruikbaar in een spreekexamen.",
+   "rule": "Lichten met een voorvoegsel"
+  },
+  {
+   "q": "In de bijlage vindt u een korte ___ bij de cijfers.",
+   "o": [
+    "toelichting",
+    "inleiding",
+    "voorlichting"
+   ],
+   "a": "toelichting",
+   "en": "In the attachment you will find a short explanation of the figures.",
+   "x": "<b>de toelichting (bij)</b> = uitleg bij iets: <i>explanatory note</i>.",
+   "rule": "Lichten met een voorvoegsel"
+  }
+ ],
+ "geven": [
+  {
+   "q": "Kun je in de tekst ___ waar het fout gaat?",
+   "o": [
+    "aangeven",
+    "opgeven",
+    "ingeven"
+   ],
+   "a": "aangeven",
+   "en": "Can you indicate in the text where it goes wrong?",
+   "x": "<b>aangeven</b> = laten zien, zeggen: <i>indicate, point out</i>. Ook: <i>Geef het zout even aan</i> (pass).",
+   "rule": "Geven met een voorvoegsel"
+  },
+  {
+   "q": "Mijn fiets is gestolen; ik ga het ___ bij de politie.",
+   "o": [
+    "aangeven",
+    "opgeven",
+    "afgeven"
+   ],
+   "a": "aangeven",
+   "en": "My bike has been stolen; I'm going to report it to the police.",
+   "x": "<b>aangeven bij de politie</b> = melden: <i>report</i>. Ook: <i>aangifte doen</i>.",
+   "rule": "Geven met een voorvoegsel"
+  },
+  {
+   "q": "Na de vergadering begaf de minister zich ___ de pers.",
+   "o": [
+    "naar",
+    "op",
+    "aan"
+   ],
+   "a": "naar",
+   "en": "After the meeting the minister went to the press.",
+   "x": "<b>zich begeven naar</b> = gaan (formeel): <i>proceed to</i>. Niet scheidbaar: <i>begaf, begeven</i>.",
+   "rule": "Geven met een voorvoegsel"
+  },
+  {
+   "q": "Mijn oude auto heeft het gisteren ___.",
+   "o": [
+    "begeven",
+    "opgegeven",
+    "overgegeven"
+   ],
+   "a": "begeven",
+   "en": "My old car broke down yesterday.",
+   "x": "<b>het begeven</b> = kapotgaan: <i>break down, give out</i>. <i>Mijn knie begaf het.</i>",
+   "rule": "Geven met een voorvoegsel"
+  },
+  {
+   "q": "Mijn moeder gaf me altijd een broodje ___ voor de lunch.",
+   "o": [
+    "mee",
+    "af",
+    "door"
+   ],
+   "a": "mee",
+   "en": "My mother always gave me a sandwich to take for lunch.",
+   "x": "<b>meegeven</b> = iemand iets geven om mee te nemen: <i>give to take along</i>. Ook: <i>Ik wil je één advies meegeven.</i>",
+   "rule": "Geven met een voorvoegsel"
+  },
+  {
+   "q": "Kun je dit pakje bij de buren ___?",
+   "o": [
+    "afgeven",
+    "opgeven",
+    "uitgeven"
+   ],
+   "a": "afgeven",
+   "en": "Can you drop this parcel off at the neighbours'?",
+   "x": "<b>afgeven</b> = brengen, overhandigen: <i>drop off, hand in</i>.",
+   "rule": "Geven met een voorvoegsel"
+  },
+  {
+   "q": "Hij geeft altijd ___ op de politiek.",
+   "o": [
+    "af",
+    "toe",
+    "na"
+   ],
+   "a": "af",
+   "en": "He is always running down politics.",
+   "x": "<b>afgeven op</b> = negatief praten over: <i>criticise, run down</i>.",
+   "rule": "Geven met een voorvoegsel"
+  },
+  {
+   "q": "Wil jij het bericht aan de rest van het team ___?",
+   "o": [
+    "doorgeven",
+    "nageven",
+    "meegeven"
+   ],
+   "a": "doorgeven",
+   "en": "Will you pass the message on to the rest of the team?",
+   "x": "<b>doorgeven</b> = verder geven: <i>pass on</i>. Ook: <i>een adreswijziging doorgeven</i>.",
+   "rule": "Geven met een voorvoegsel"
+  },
+  {
+   "q": "Hij is niet aardig, maar dat moet je hem ___: hij werkt heel hard.",
+   "o": [
+    "nageven",
+    "toegeven",
+    "teruggeven"
+   ],
+   "a": "nageven",
+   "en": "He isn't nice, but you have to give him that: he works very hard.",
+   "x": "<b>iemand iets nageven</b> = eerlijk zeggen dat iemand iets goed doet: <i>give someone credit for</i>.",
+   "rule": "Geven met een voorvoegsel"
+  },
+  {
+   "q": "Na het eten werd ze misselijk en moest ze ___.",
+   "o": [
+    "overgeven",
+    "opgeven",
+    "uitgeven"
+   ],
+   "a": "overgeven",
+   "en": "After the meal she felt sick and had to vomit.",
+   "x": "<b>overgeven</b> = <i>vomit, be sick</i>.",
+   "rule": "Geven met een voorvoegsel"
+  },
+  {
+   "q": "Na drie dagen gaven de soldaten zich ___.",
+   "o": [
+    "over",
+    "op",
+    "toe"
+   ],
+   "a": "over",
+   "en": "After three days the soldiers surrendered.",
+   "x": "<b>zich overgeven</b> = stoppen met vechten: <i>surrender</i>.",
+   "rule": "Geven met een voorvoegsel"
+  },
+  {
+   "q": "Hoeveel geld geef jij per maand ___ aan boodschappen?",
+   "o": [
+    "uit",
+    "op",
+    "af"
+   ],
+   "a": "uit",
+   "en": "How much money do you spend on groceries each month?",
+   "x": "<b>uitgeven (aan)</b> = betalen: <i>spend</i>. De <i>uitgaven</i> = <i>expenses</i>.",
+   "rule": "Geven met een voorvoegsel"
+  },
+  {
+   "q": "Haar eerste roman werd in 2020 ___.",
+   "o": [
+    "uitgegeven",
+    "opgegeven",
+    "weggegeven"
+   ],
+   "a": "uitgegeven",
+   "en": "Her first novel was published in 2020.",
+   "x": "<b>uitgeven</b> ook = publiceren: <i>publish</i>. De <i>uitgever</i> = <i>publisher</i>.",
+   "rule": "Geven met een voorvoegsel"
+  },
+  {
+   "q": "Het is moeilijk, maar je mag niet ___!",
+   "o": [
+    "opgeven",
+    "overgeven",
+    "toegeven"
+   ],
+   "a": "opgeven",
+   "en": "It's hard, but you mustn't give up!",
+   "x": "<b>opgeven</b> = stoppen omdat het niet lukt: <i>give up</i>.",
+   "rule": "Geven met een voorvoegsel"
+  },
+  {
+   "q": "Ik heb me ___ voor de cursus Nederlands.",
+   "o": [
+    "opgegeven",
+    "aangegeven",
+    "ingegeven"
+   ],
+   "a": "opgegeven",
+   "en": "I have signed up for the Dutch course.",
+   "x": "<b>zich opgeven voor</b> = zich inschrijven: <i>sign up, register for</i>.",
+   "rule": "Geven met een voorvoegsel"
+  },
+  {
+   "q": "Mag ik je pen even lenen? Ik geef hem straks ___.",
+   "o": [
+    "terug",
+    "weg",
+    "na"
+   ],
+   "a": "terug",
+   "en": "May I borrow your pen? I'll give it back in a minute.",
+   "x": "<b>teruggeven</b> = <i>give back, return</i>. Ook: <i>Ik krijg 5 euro terug</i> (wisselgeld).",
+   "rule": "Geven met een voorvoegsel"
+  },
+  {
+   "q": "Ik heb al mijn oude kleren ___ aan een goed doel.",
+   "o": [
+    "weggegeven",
+    "uitgegeven",
+    "afgegeven"
+   ],
+   "a": "weggegeven",
+   "en": "I gave away all my old clothes to charity.",
+   "x": "<b>weggeven</b> = gratis geven: <i>give away</i>.",
+   "rule": "Geven met een voorvoegsel"
+  },
+  {
+   "q": "Kun je me ___ dat ik je verjaardag vergeten ben?",
+   "o": [
+    "vergeven",
+    "toegeven",
+    "nageven"
+   ],
+   "a": "vergeven",
+   "en": "Can you forgive me for forgetting your birthday?",
+   "x": "<b>vergeven</b> = <i>forgive</i>. Niet scheidbaar: <i>ik vergeef je, vergeven</i>. De <i>vergeving</i>.",
+   "rule": "Geven met een voorvoegsel"
+  },
+  {
+   "q": "In een sollicitatiegesprek wil je je niet te veel ___.",
+   "o": [
+    "blootgeven",
+    "overgeven",
+    "opgeven"
+   ],
+   "a": "blootgeven",
+   "en": "In a job interview you don't want to give too much of yourself away.",
+   "x": "<b>zich blootgeven</b> = laten zien wat je voelt of zwak bent: <i>expose oneself, show one's hand</i>.",
+   "rule": "Geven met een voorvoegsel"
+  },
+  {
+   "q": "Hij wilde niet ___ dat hij een fout had gemaakt.",
+   "o": [
+    "toegeven",
+    "nageven",
+    "aangeven"
+   ],
+   "a": "toegeven",
+   "en": "He didn't want to admit that he had made a mistake.",
+   "x": "<b>toegeven</b> = erkennen: <i>admit</i>. Vaste zin in een betoog: <i>Ik moet toegeven dat ...</i>",
+   "rule": "Geven met een voorvoegsel"
+  },
+  {
+   "q": "De ouders gaven uiteindelijk ___ aan het zeuren van hun kind.",
+   "o": [
+    "toe",
+    "op",
+    "over"
+   ],
+   "a": "toe",
+   "en": "In the end the parents gave in to their child's nagging.",
+   "x": "<b>toegeven aan</b> = niet meer weigeren: <i>give in to</i>.",
+   "rule": "Geven met een voorvoegsel"
+  },
+  {
+   "q": "Zijn beslissing was ___ door angst, niet door logica.",
+   "o": [
+    "ingegeven",
+    "aangegeven",
+    "opgegeven"
+   ],
+   "a": "ingegeven",
+   "en": "His decision was prompted by fear, not by logic.",
+   "x": "<b>ingegeven door</b> = veroorzaakt door een gevoel of idee: <i>prompted, inspired by</i>. Formeel.",
+   "rule": "Geven met een voorvoegsel"
+  },
+  {
+   "q": "Een ontwerper heeft de nieuwe website ___.",
+   "o": [
+    "vormgegeven",
+    "uitgegeven",
+    "aangegeven"
+   ],
+   "a": "vormgegeven",
+   "en": "A designer designed the new website.",
+   "x": "<b>vormgeven</b> = ontwerpen: <i>design, shape</i>. De <i>vormgever</i> = <i>designer</i>; de <i>vormgeving</i>.",
+   "rule": "Geven met een voorvoegsel"
+  },
+  {
+   "q": "Mijn zus ___ Engels op een middelbare school.",
+   "o": [
+    "geeft les in",
+    "geeft op",
+    "geeft uit"
+   ],
+   "a": "geeft les in",
+   "en": "My sister teaches English at a secondary school.",
+   "x": "<b>lesgeven (in)</b> = <i>teach</i>. Je geeft les <i>in</i> een vak, <i>aan</i> leerlingen.",
+   "rule": "Geven met een voorvoegsel"
+  }
+ ],
+ "staan": [
+  {
+   "q": "Ik sta ___ voor nieuwe ideeën; vertel maar!",
+   "o": [
+    "open",
+    "vast",
+    "in"
+   ],
+   "a": "open",
+   "en": "I'm open to new ideas; go ahead!",
+   "x": "<b>openstaan voor</b> = willen luisteren of proberen: <i>be open to</i>.",
+   "rule": "Staan met een voorvoegsel"
+  },
+  {
+   "q": "Deze rekening staat nog ___; u moet nog 50 euro betalen.",
+   "o": [
+    "open",
+    "uit",
+    "af"
+   ],
+   "a": "open",
+   "en": "This bill is still outstanding; you still have to pay 50 euros.",
+   "x": "<b>openstaan</b> bij geld = nog niet betaald: <i>outstanding, unpaid</i>. Ook: <i>de deur staat open</i>.",
+   "rule": "Staan met een voorvoegsel"
+  },
+  {
+   "q": "Het staat ___ dat het klimaat verandert.",
+   "o": [
+    "vast",
+    "open",
+    "in"
+   ],
+   "a": "vast",
+   "en": "It is certain that the climate is changing.",
+   "x": "<b>vaststaan</b> = zeker zijn: <i>be certain, be fixed</i>. Vaste zin: <i>Het staat vast dat ...</i> De datum <i>staat vast</i>.",
+   "rule": "Staan met een voorvoegsel"
+  },
+  {
+   "q": "Geloof jij dat spoken ___?",
+   "o": [
+    "bestaan",
+    "verstaan",
+    "opstaan"
+   ],
+   "a": "bestaan",
+   "en": "Do you believe that ghosts exist?",
+   "x": "<b>bestaan</b> = er zijn: <i>exist</i>. Niet scheidbaar: <i>bestond, heeft bestaan</i>.",
+   "rule": "Staan met een voorvoegsel"
+  },
+  {
+   "q": "Het team ___ uit vijf vrouwen en drie mannen.",
+   "o": [
+    "bestaat",
+    "staat",
+    "verstaat"
+   ],
+   "a": "bestaat",
+   "en": "The team consists of five women and three men.",
+   "x": "<b>bestaan uit</b> = <i>consist of</i>. Heel nuttig bij grafieken en beschrijvingen.",
+   "rule": "Staan met een voorvoegsel"
+  },
+  {
+   "q": "Het nieuwe medicijn heeft alle tests goed ___.",
+   "o": [
+    "doorstaan",
+    "bestaan",
+    "afgestaan"
+   ],
+   "a": "doorstaan",
+   "en": "The new medicine passed all the tests well.",
+   "x": "<b>doorstaan</b> = met succes door een moeilijke situatie komen: <i>withstand, endure, pass</i>. Niet scheidbaar (klemtoon op <i>staan</i>): <i>doorstond, heeft doorstaan</i>.",
+   "rule": "Staan met een voorvoegsel"
+  },
+  {
+   "q": "Hij heeft een nier ___ aan zijn broer.",
+   "o": [
+    "afgestaan",
+    "doorstaan",
+    "ingestaan"
+   ],
+   "a": "afgestaan",
+   "en": "He donated a kidney to his brother.",
+   "x": "<b>afstaan (aan)</b> = iets van jezelf aan een ander geven: <i>give up, cede, donate</i>. <i>Hij stond zijn plaats af aan een oude vrouw.</i>",
+   "rule": "Staan met een voorvoegsel"
+  },
+  {
+   "q": "Ik ken haar goed; ik sta ___ voor haar eerlijkheid.",
+   "o": [
+    "in",
+    "open",
+    "vast"
+   ],
+   "a": "in",
+   "en": "I know her well; I vouch for her honesty.",
+   "x": "<b>instaan voor</b> = garanderen: <i>vouch for, guarantee</i>. <i>Ik sta er niet voor in</i> = ik garandeer het niet.",
+   "rule": "Staan met een voorvoegsel"
+  },
+  {
+   "q": "Ik kan die man echt niet ___: hij is zo arrogant.",
+   "o": [
+    "uitstaan",
+    "verstaan",
+    "doorstaan"
+   ],
+   "a": "uitstaan",
+   "en": "I really can't stand that man: he is so arrogant.",
+   "x": "<b>iemand niet kunnen uitstaan</b> = een hekel hebben aan: <i>can't stand</i>. Bijna altijd met <i>niet kunnen</i>.",
+   "rule": "Staan met een voorvoegsel"
+  },
+  {
+   "q": "Ik heb niets met die zaak ___ te staan.",
+   "o": [
+    "uit",
+    "af",
+    "in"
+   ],
+   "a": "uit",
+   "en": "I have nothing to do with that matter.",
+   "x": "<b>niets uit te staan hebben met</b> = niets te maken hebben met: <i>have nothing to do with</i>.",
+   "rule": "Staan met een voorvoegsel"
+  },
+  {
+   "q": "Mensen die in die fabriek werken, staan ___ aan veel lawaai.",
+   "o": [
+    "bloot",
+    "open",
+    "uit"
+   ],
+   "a": "bloot",
+   "en": "People who work in that factory are exposed to a lot of noise.",
+   "x": "<b>blootstaan aan</b> = <i>be exposed to</i> (toestand). Vergelijk: <i>blootstellen aan</i> = iemand <i>exposen</i> (handeling).",
+   "rule": "Staan met een voorvoegsel"
+  },
+  {
+   "q": "Ik kan je niet ___; de muziek is te hard.",
+   "o": [
+    "verstaan",
+    "begrijpen",
+    "bestaan"
+   ],
+   "a": "verstaan",
+   "en": "I can't hear you; the music is too loud.",
+   "x": "<b>verstaan</b> = de woorden horen en herkennen: <i>hear (clearly), catch</i>. <b>begrijpen</b> = de betekenis snappen.",
+   "rule": "Staan met een voorvoegsel"
+  },
+  {
+   "q": "Wat ___ jij onder een goede werkgever?",
+   "o": [
+    "versta",
+    "begrijp",
+    "sta"
+   ],
+   "a": "versta",
+   "en": "What do you mean by a good employer?",
+   "x": "<b>verstaan onder</b> = bedoelen met: <i>mean by, understand by</i>. Formeel en goed voor een betoog.",
+   "rule": "Staan met een voorvoegsel"
+  },
+  {
+   "q": "Ik sta elke dag om zes uur ___.",
+   "o": [
+    "op",
+    "af",
+    "uit"
+   ],
+   "a": "op",
+   "en": "I get up at six every day.",
+   "x": "<b>opstaan</b> = uit bed komen, gaan staan: <i>get up, stand up</i>.",
+   "rule": "Staan met een voorvoegsel"
+  },
+  {
+   "q": "Het volk stond ___ tegen de dictator.",
+   "o": [
+    "op",
+    "in",
+    "af"
+   ],
+   "a": "op",
+   "en": "The people rose up against the dictator.",
+   "x": "<b>opstaan tegen</b> = in opstand komen: <i>rise up against</i>. De <i>opstand</i>.",
+   "rule": "Staan met een voorvoegsel"
+  },
+  {
+   "q": "Mijn naam ___ niet op de lijst.",
+   "o": [
+    "staat",
+    "bestaat",
+    "verstaat"
+   ],
+   "a": "staat",
+   "en": "My name isn't on the list.",
+   "x": "<b>staan</b> = op een plek geschreven zijn of rechtop zijn. <i>Het staat in de krant.</i> <i>Dat staat je goed</i> = dat past bij je.",
+   "rule": "Staan met een voorvoegsel"
+  }
+ ],
+ "vallen": [
+  {
+   "q": "Pas op, je ___ bijna van de trap!",
+   "o": [
+    "valt",
+    "vervalt",
+    "bevalt"
+   ],
+   "a": "valt",
+   "en": "Careful, you nearly fell down the stairs!",
+   "x": "<b>vallen</b> = <i>fall</i>. Perfectum met zijn: <i>Ik ben gevallen.</i> Ook: <i>Het valt me zwaar</i> = het is moeilijk voor me.",
+   "rule": "Vallen met een voorvoegsel"
+  },
+  {
+   "q": "Uw parkeervergunning ___ op 31 december.",
+   "o": [
+    "vervalt",
+    "valt uit",
+    "valt af"
+   ],
+   "a": "vervalt",
+   "en": "Your parking permit expires on 31 December.",
+   "x": "<b>vervallen</b> = niet meer geldig zijn: <i>expire, lapse</i>. De <i>vervaldatum</i> = <i>expiry date</i>. Niet scheidbaar.",
+   "rule": "Vallen met een voorvoegsel"
+  },
+  {
+   "q": "Ze wonen in een oud, ___ huis zonder verwarming.",
+   "o": [
+    "vervallen",
+    "overvallen",
+    "uitgevallen"
+   ],
+   "a": "vervallen",
+   "en": "They live in an old, dilapidated house without heating.",
+   "x": "<b>vervallen</b> als bijvoeglijk woord = in slechte staat: <i>dilapidated, run-down</i>.",
+   "rule": "Vallen met een voorvoegsel"
+  },
+  {
+   "q": "De hond viel de postbode ___.",
+   "o": [
+    "aan",
+    "op",
+    "in"
+   ],
+   "a": "aan",
+   "en": "The dog attacked the postman.",
+   "x": "<b>aanvallen</b> = <i>attack</i>. De <i>aanval</i>. Tegenovergestelde: <i>verdedigen</i>.",
+   "rule": "Vallen met een voorvoegsel"
+  },
+  {
+   "q": "Door de harde wind zijn veel fietsen ___.",
+   "o": [
+    "omgevallen",
+    "afgevallen",
+    "uitgevallen"
+   ],
+   "a": "omgevallen",
+   "en": "Because of the strong wind lots of bikes fell over.",
+   "x": "<b>omvallen</b> = van rechtop naar plat vallen: <i>fall over, topple</i>.",
+   "rule": "Vallen met een voorvoegsel"
+  },
+  {
+   "q": "Sinds ik elke dag fiets, ben ik vijf kilo ___.",
+   "o": [
+    "afgevallen",
+    "uitgevallen",
+    "meegevallen"
+   ],
+   "a": "afgevallen",
+   "en": "Since I started cycling every day, I have lost five kilos.",
+   "x": "<b>afvallen</b> = gewicht verliezen: <i>lose weight</i>. Tegenovergestelde: <i>aankomen</i>. Ook: in een wedstrijd <i>afvallen</i> = <i>be eliminated</i>.",
+   "rule": "Vallen met een voorvoegsel"
+  },
+  {
+   "q": "Mijn zus is gisteren ___ van een gezonde dochter.",
+   "o": [
+    "bevallen",
+    "overvallen",
+    "vervallen"
+   ],
+   "a": "bevallen",
+   "en": "My sister gave birth to a healthy daughter yesterday.",
+   "x": "<b>bevallen (van)</b> = een kind krijgen: <i>give birth (to)</i>. De <i>bevalling</i>. Niet scheidbaar.",
+   "rule": "Vallen met een voorvoegsel"
+  },
+  {
+   "q": "Hoe ___ je nieuwe baan? Heel goed, dank je.",
+   "o": [
+    "bevalt",
+    "valt op",
+    "valt mee"
+   ],
+   "a": "bevalt",
+   "en": "How do you like your new job? Very much, thanks.",
+   "x": "<b>bevallen</b> = goed vinden, aanstaan: <i>Het bevalt me goed</i> = <i>I like it</i>. Het ding is het onderwerp, jij het meewerkend voorwerp.",
+   "rule": "Vallen met een voorvoegsel"
+  },
+  {
+   "q": "Het viel me ___ dat er steeds meer mensen thuiswerken.",
+   "o": [
+    "op",
+    "in",
+    "mee"
+   ],
+   "a": "op",
+   "en": "It struck me that more and more people are working from home.",
+   "x": "<b>opvallen</b> = je merkt het: <i>strike, be noticeable</i>. <i>Het valt me op dat ...</i>; <i>opvallend</i> = <i>striking</i>.",
+   "rule": "Vallen met een voorvoegsel"
+  },
+  {
+   "q": "Gisteravond is de supermarkt ___ door twee gewapende mannen.",
+   "o": [
+    "overvallen",
+    "aangevallen",
+    "uitgevallen"
+   ],
+   "a": "overvallen",
+   "en": "Last night the supermarket was robbed by two armed men.",
+   "x": "<b>overvallen</b> = met geweld beroven: <i>hold up, rob</i>. De <i>overval</i>. Niet scheidbaar: <i>overviel, overvallen</i>. Ook: <i>overvallen worden door regen</i> = verrast worden.",
+   "rule": "Vallen met een voorvoegsel"
+  },
+  {
+   "q": "Meneer De Vries is ziek, dus mevrouw Bakker valt vandaag voor hem ___.",
+   "o": [
+    "in",
+    "af",
+    "uit"
+   ],
+   "a": "in",
+   "en": "Mr De Vries is ill, so Mrs Bakker is standing in for him today.",
+   "x": "<b>invallen (voor)</b> = iemands werk tijdelijk doen: <i>stand in, substitute</i>. De <i>invaller</i>.",
+   "rule": "Vallen met een voorvoegsel"
+  },
+  {
+   "q": "Plotseling viel het me ___ waar ik mijn sleutels had gelaten.",
+   "o": [
+    "in",
+    "op",
+    "mee"
+   ],
+   "a": "in",
+   "en": "Suddenly it occurred to me where I had left my keys.",
+   "x": "<b>Het valt me in</b> = ik bedenk het ineens: <i>it occurs to me</i>. De <i>inval</i> = een idee; ook: een militaire <i>inval</i> (invasion).",
+   "rule": "Vallen met een voorvoegsel"
+  },
+  {
+   "q": "De trein van 8.15 uur valt vandaag ___.",
+   "o": [
+    "uit",
+    "af",
+    "om"
+   ],
+   "a": "uit",
+   "en": "The 8.15 train is cancelled today.",
+   "x": "<b>uitvallen</b> = niet doorgaan: <i>be cancelled</i>. Ook: <i>de stroom valt uit</i> (power cut); <i>uitvallen door ziekte</i> (drop out).",
+   "rule": "Vallen met een voorvoegsel"
+  },
+  {
+   "q": "Het examen viel ___: het was veel makkelijker dan ik dacht.",
+   "o": [
+    "mee",
+    "tegen",
+    "op"
+   ],
+   "a": "mee",
+   "en": "The exam turned out better than expected: it was much easier than I thought.",
+   "x": "<b>meevallen</b> = beter zijn dan je verwachtte. <b>tegenvallen</b> = slechter. <i>Het valt mee!</i> = <i>it's not as bad as I thought</i>.",
+   "rule": "Vallen met een voorvoegsel"
+  },
+  {
+   "q": "De film viel ___; ik had er veel meer van verwacht.",
+   "o": [
+    "tegen",
+    "mee",
+    "af"
+   ],
+   "a": "tegen",
+   "en": "The film was disappointing; I had expected much more from it.",
+   "x": "<b>tegenvallen</b> = slechter dan verwacht: <i>be disappointing</i>. Het tegenovergestelde van <i>meevallen</i>.",
+   "rule": "Vallen met een voorvoegsel"
+  },
+  {
+   "q": "Dat valt ___! Ik dacht dat het veel erger zou zijn.",
+   "o": [
+    "mee",
+    "tegen",
+    "op"
+   ],
+   "a": "mee",
+   "en": "That's not so bad! I thought it would be much worse.",
+   "x": "<b>Het valt mee</b> = het is minder erg dan gedacht.",
+   "rule": "Vallen met een voorvoegsel"
+  }
+ ],
+ "denken": [
+  {
+   "q": "Ik denk vaak ___ mijn familie in Brazilië.",
+   "o": [
+    "aan",
+    "over",
+    "van"
+   ],
+   "a": "aan",
+   "en": "I often think of my family in Brazil.",
+   "x": "<b>denken aan</b> = in je hoofd hebben: <i>think of</i>. <b>denken over / van</b> = een mening hebben: <i>Wat denk je ervan?</i>",
+   "rule": "Denken met een voorvoegsel"
+  },
+  {
+   "q": "Wat ___ jij van het nieuwe plan?",
+   "o": [
+    "denk",
+    "bedenk",
+    "verdenk"
+   ],
+   "a": "denk",
+   "en": "What do you think of the new plan?",
+   "x": "<b>denken van</b> = vinden: <i>think of (opinion)</i>.",
+   "rule": "Denken met een voorvoegsel"
+  },
+  {
+   "q": "Fijn dat je even wilt ___ over dit probleem.",
+   "o": [
+    "meedenken",
+    "nadenken",
+    "doordenken"
+   ],
+   "a": "meedenken",
+   "en": "Nice that you want to think along about this problem.",
+   "x": "<b>meedenken</b> = samen met iemand nadenken en helpen: <i>think along, brainstorm with</i>. Op het werk: <i>Kun je even meedenken?</i>",
+   "rule": "Denken met een voorvoegsel"
+  },
+  {
+   "q": "Ik heb de hele nacht ___ over zijn vraag.",
+   "o": [
+    "nagedacht",
+    "meegedacht",
+    "bedacht"
+   ],
+   "a": "nagedacht",
+   "en": "I thought about his question all night.",
+   "x": "<b>nadenken over</b> = goed denken: <i>think about, consider</i>. <i>Daar moet ik even over nadenken.</i>",
+   "rule": "Denken met een voorvoegsel"
+  },
+  {
+   "q": "De oude man ___ zijn leven in stilte.",
+   "o": [
+    "overdacht",
+    "bedacht",
+    "verdacht"
+   ],
+   "a": "overdacht",
+   "en": "The old man reflected on his life in silence.",
+   "x": "<b>overdenken</b> = rustig nadenken over: <i>reflect on, contemplate</i>. Formeel en niet scheidbaar: <i>overdacht</i>.",
+   "rule": "Denken met een voorvoegsel"
+  },
+  {
+   "q": "Ik kan me goed ___ dat je boos bent.",
+   "o": [
+    "indenken",
+    "bedenken",
+    "nadenken"
+   ],
+   "a": "indenken",
+   "en": "I can well imagine that you are angry.",
+   "x": "<b>zich indenken</b> = zich voorstellen, begrip hebben: <i>imagine, understand</i>. <i>Ik kan me indenken dat ...</i>; <i>zich indenken in iemands situatie</i>.",
+   "rule": "Denken met een voorvoegsel"
+  },
+  {
+   "q": "Mijn oma is heel ___: ze accepteert iedereen zoals hij is.",
+   "o": [
+    "ruimdenkend",
+    "doordacht",
+    "verdacht"
+   ],
+   "a": "ruimdenkend",
+   "en": "My grandmother is very open-minded: she accepts everyone as they are.",
+   "x": "<b>ruimdenkend</b> = open, tolerant: <i>open-minded, broad-minded</i>. Tegenovergestelde: <i>bekrompen</i>.",
+   "rule": "Denken met een voorvoegsel"
+  },
+  {
+   "q": "De buurman wordt ___ van diefstal.",
+   "o": [
+    "verdacht",
+    "bedacht",
+    "overdacht"
+   ],
+   "a": "verdacht",
+   "en": "The neighbour is suspected of theft.",
+   "x": "<b>verdenken van</b> = denken dat iemand schuldig is: <i>suspect of</i>. De <i>verdachte</i> = <i>suspect</i>; de <i>verdenking</i>.",
+   "rule": "Denken met een voorvoegsel"
+  },
+  {
+   "q": "Op 4 mei ___ we de slachtoffers van de oorlog.",
+   "o": [
+    "herdenken",
+    "bedenken",
+    "verdenken"
+   ],
+   "a": "herdenken",
+   "en": "On 4 May we commemorate the victims of the war.",
+   "x": "<b>herdenken</b> = met respect aan de doden denken: <i>commemorate</i>. De <i>Dodenherdenking</i>. Niet scheidbaar.",
+   "rule": "Denken met een voorvoegsel"
+  },
+  {
+   "q": "Wie heeft dit slimme plan ___?",
+   "o": [
+    "bedacht",
+    "herdacht",
+    "overdacht"
+   ],
+   "a": "bedacht",
+   "en": "Who came up with this clever plan?",
+   "x": "<b>bedenken</b> = een idee maken: <i>think up, come up with</i>. Niet scheidbaar: <i>ik bedenk, bedacht</i>.",
+   "rule": "Denken met een voorvoegsel"
+  },
+  {
+   "q": "Eerst wilde hij mee, maar toen ___ hij zich.",
+   "o": [
+    "bedacht",
+    "verdacht",
+    "herdacht"
+   ],
+   "a": "bedacht",
+   "en": "At first he wanted to come, but then he changed his mind.",
+   "x": "<b>zich bedenken</b> = van mening veranderen: <i>change one's mind</i>.",
+   "rule": "Denken met een voorvoegsel"
+  },
+  {
+   "q": "Je moet zo'n besluit goed ___ voordat je het neemt.",
+   "o": [
+    "doordenken",
+    "meedenken",
+    "omdenken"
+   ],
+   "a": "doordenken",
+   "en": "You should think such a decision through before you take it.",
+   "x": "<b>doordenken</b> = tot het einde denken: <i>think through</i>. Bijvoeglijk: <i>een goed doordacht plan</i>.",
+   "rule": "Denken met een voorvoegsel"
+  },
+  {
+   "q": "Bij ___ zie je een probleem als een kans.",
+   "o": [
+    "omdenken",
+    "nadenken",
+    "doordenken"
+   ],
+   "a": "omdenken",
+   "en": "In reframing, you see a problem as an opportunity.",
+   "x": "<b>omdenken</b> = anders, positief naar een probleem kijken: <i>reframe</i>. Een modern woord, vaak in werk en coaching.",
+   "rule": "Denken met een voorvoegsel"
+  },
+  {
+   "q": "Het plan was niet goed ___; er ging van alles mis.",
+   "o": [
+    "doordacht",
+    "bedacht",
+    "herdacht"
+   ],
+   "a": "doordacht",
+   "en": "The plan hadn't been thought through properly; everything went wrong.",
+   "x": "<b>doordacht</b> = goed overdacht: <i>well thought-out</i>. <i>Een ondoordacht besluit</i> = <i>a rash decision</i>.",
+   "rule": "Denken met een voorvoegsel"
+  }
+ ],
+ "vangen": [
+  {
+   "q": "De keeper ___ de bal met één hand.",
+   "o": [
+    "ving",
+    "ontving",
+    "verving"
+   ],
+   "a": "ving",
+   "en": "The goalkeeper caught the ball with one hand.",
+   "x": "<b>vangen</b> = <i>catch</i>. Sterk werkwoord: <i>ving, gevangen</i>. De <i>gevangene</i> = <i>prisoner</i>.",
+   "rule": "Vangen met een voorvoegsel"
+  },
+  {
+   "q": "Mijn buurvrouw vangt mijn kinderen ___ als ik moet werken.",
+   "o": [
+    "op",
+    "af",
+    "onder"
+   ],
+   "a": "op",
+   "en": "My neighbour looks after my children when I have to work.",
+   "x": "<b>opvangen</b> = zorgen voor: <i>take care of, receive</i>. De <i>kinderopvang</i> = <i>childcare</i>; <i>opvang voor vluchtelingen</i>.",
+   "rule": "Vangen met een voorvoegsel"
+  },
+  {
+   "q": "Ik heb een stukje van hun gesprek ___.",
+   "o": [
+    "opgevangen",
+    "ontvangen",
+    "afgevangen"
+   ],
+   "a": "opgevangen",
+   "en": "I overheard part of their conversation.",
+   "x": "<b>opvangen</b> ook = toevallig horen: <i>overhear, pick up</i>. En: <i>de val opvangen</i> = de klap zacht maken.",
+   "rule": "Vangen met een voorvoegsel"
+  },
+  {
+   "q": "Met extra subsidie willen we de hogere kosten ___.",
+   "o": [
+    "ondervangen",
+    "vervangen",
+    "opvangen"
+   ],
+   "a": "ondervangen",
+   "en": "With extra subsidy we want to cover the higher costs.",
+   "x": "<b>ondervangen</b> = een probleem van tevoren oplossen of opvangen: <i>overcome, deal with, offset</i>. Formeel; niet scheidbaar: <i>ondervangt, ondervangen</i>.",
+   "rule": "Vangen met een voorvoegsel"
+  },
+  {
+   "q": "Het bezwaar van de bewoners kan worden ___ door een geluidsmuur.",
+   "o": [
+    "ondervangen",
+    "ontvangen",
+    "gevangen"
+   ],
+   "a": "ondervangen",
+   "en": "The residents' objection can be met by a noise barrier.",
+   "x": "<b>een bezwaar / probleem ondervangen</b> = oplossen. Goed woord voor een betoog of formele brief.",
+   "rule": "Vangen met een voorvoegsel"
+  },
+  {
+   "q": "Het filter vangt de meeste spam ___ voordat die in je inbox komt.",
+   "o": [
+    "af",
+    "op",
+    "onder"
+   ],
+   "a": "af",
+   "en": "The filter catches most spam before it reaches your inbox.",
+   "x": "<b>afvangen</b> = onderscheppen, tegenhouden voordat het verder gaat: <i>intercept, catch</i>. Scheidbaar: <i>vangt ... af</i>.",
+   "rule": "Vangen met een voorvoegsel"
+  },
+  {
+   "q": "De software moet die fout ___, zodat het programma niet crasht.",
+   "o": [
+    "afvangen",
+    "vervangen",
+    "ontvangen"
+   ],
+   "a": "afvangen",
+   "en": "The software has to catch that error so the program doesn't crash.",
+   "x": "<b>afvangen</b> = op tijd tegenhouden en opvangen: <i>catch, intercept</i>.",
+   "rule": "Vangen met een voorvoegsel"
+  },
+  {
+   "q": "De lamp is kapot; ik moet hem ___.",
+   "o": [
+    "vervangen",
+    "ontvangen",
+    "opvangen"
+   ],
+   "a": "vervangen",
+   "en": "The lamp is broken; I have to replace it.",
+   "x": "<b>vervangen (door)</b> = iets anders ervoor in de plaats zetten: <i>replace (with)</i>. Niet scheidbaar: <i>verving, vervangen</i>.",
+   "rule": "Vangen met een voorvoegsel"
+  },
+  {
+   "q": "Mevrouw Smit is ziek; wie ___ haar vandaag?",
+   "o": [
+    "vervangt",
+    "ontvangt",
+    "vangt op"
+   ],
+   "a": "vervangt",
+   "en": "Mrs Smit is ill; who is replacing her today?",
+   "x": "<b>iemand vervangen</b> = iemands werk tijdelijk doen: <i>replace, stand in for</i>. De <i>vervanger</i>. Ook: <i>invallen voor</i>.",
+   "rule": "Vangen met een voorvoegsel"
+  },
+  {
+   "q": "Ik heb uw brief van 3 maart in goede orde ___.",
+   "o": [
+    "ontvangen",
+    "opgevangen",
+    "vervangen"
+   ],
+   "a": "ontvangen",
+   "en": "I have duly received your letter of 3 March.",
+   "x": "<b>ontvangen</b> = krijgen (formeel): <i>receive</i>. Vaste zin in brieven: <i>in goede orde ontvangen</i>. De <i>ontvangst</i>.",
+   "rule": "Vangen met een voorvoegsel"
+  },
+  {
+   "q": "De gasten werden hartelijk ___ door de gastvrouw.",
+   "o": [
+    "ontvangen",
+    "opgevangen",
+    "gevangen"
+   ],
+   "a": "ontvangen",
+   "en": "The guests were warmly welcomed by the hostess.",
+   "x": "<b>ontvangen</b> ook = verwelkomen: <i>welcome, receive (guests)</i>.",
+   "rule": "Vangen met een voorvoegsel"
+  }
+ ],
+ "maken": [
+  {
+   "q": "Die tas is geen echte Gucci; hij is ___.",
+   "o": [
+    "nagemaakt",
+    "aangemaakt",
+    "opgemaakt"
+   ],
+   "a": "nagemaakt",
+   "en": "That bag isn't a real Gucci; it's a fake.",
+   "x": "<b>namaken</b> = kopiëren: <i>copy, imitate, counterfeit</i>. Het <i>namaak</i> = <i>fake</i>.",
+   "rule": "Maken met een voorvoegsel"
+  },
+  {
+   "q": "Ik heb het geld gisteren naar je rekening ___.",
+   "o": [
+    "overgemaakt",
+    "doorgemaakt",
+    "bijgemaakt"
+   ],
+   "a": "overgemaakt",
+   "en": "I transferred the money to your account yesterday.",
+   "x": "<b>overmaken</b> = geld naar een rekening sturen: <i>transfer</i>.",
+   "rule": "Maken met een voorvoegsel"
+  },
+  {
+   "q": "Om in te loggen moet je eerst een account ___.",
+   "o": [
+    "aanmaken",
+    "opmaken",
+    "namaken"
+   ],
+   "a": "aanmaken",
+   "en": "To log in you first have to create an account.",
+   "x": "<b>aanmaken</b> = maken, instellen: <i>create (an account), light (a fire), mix (a sauce)</i>.",
+   "rule": "Maken met een voorvoegsel"
+  },
+  {
+   "q": "De kinderen ___ zich prima met hun nieuwe spelletje.",
+   "o": [
+    "vermaken",
+    "maken",
+    "opmaken"
+   ],
+   "a": "vermaken",
+   "en": "The children are amusing themselves well with their new game.",
+   "x": "<b>zich vermaken</b> = plezier hebben: <i>amuse oneself, have fun</i>. Niet scheidbaar. Het <i>vermaak</i> = <i>entertainment</i>.",
+   "rule": "Maken met een voorvoegsel"
+  },
+  {
+   "q": "Mijn opa heeft de oorlog nog ___.",
+   "o": [
+    "meegemaakt",
+    "doorgemaakt",
+    "afgemaakt"
+   ],
+   "a": "meegemaakt",
+   "en": "My grandfather lived through the war.",
+   "x": "<b>meemaken</b> = beleven: <i>experience, live through</i>. <i>Wat heb je allemaal meegemaakt!</i>",
+   "rule": "Maken met een voorvoegsel"
+  },
+  {
+   "q": "Ik moet eerst mijn huiswerk ___ voordat ik mag gamen.",
+   "o": [
+    "afmaken",
+    "opmaken",
+    "uitmaken"
+   ],
+   "a": "afmaken",
+   "en": "I have to finish my homework before I'm allowed to game.",
+   "x": "<b>afmaken</b> = helemaal klaar maken: <i>finish, complete</i>.",
+   "rule": "Maken met een voorvoegsel"
+  },
+  {
+   "q": "Ik heb nog maar één sleutel; ik laat er een paar ___.",
+   "o": [
+    "bijmaken",
+    "namaken",
+    "aanmaken"
+   ],
+   "a": "bijmaken",
+   "en": "I only have one key; I'm having a few more made.",
+   "x": "<b>bijmaken</b> = extra maken: <i>make more, have copies made</i>. Een sleutel <i>laten bijmaken</i>.",
+   "rule": "Maken met een voorvoegsel"
+  },
+  {
+   "q": "Na de scheiding heeft ze een moeilijke tijd ___.",
+   "o": [
+    "doorgemaakt",
+    "meegemaakt",
+    "overgemaakt"
+   ],
+   "a": "doorgemaakt",
+   "en": "After the divorce she went through a difficult time.",
+   "x": "<b>doormaken</b> = een moeilijke periode beleven: <i>go through</i>. Vergelijk: <i>meemaken</i> = beleven (neutraal).",
+   "rule": "Maken met een voorvoegsel"
+  },
+  {
+   "q": "Kun je het bed even ___ voor de logé?",
+   "o": [
+    "opmaken",
+    "aanmaken",
+    "klaarmaken"
+   ],
+   "a": "opmaken",
+   "en": "Can you make up the bed for the guest?",
+   "x": "<b>opmaken</b> = netjes maken (het bed), make-up opdoen (<i>zich opmaken</i>), helemaal gebruiken (<i>het geld is op</i>).",
+   "rule": "Maken met een voorvoegsel"
+  },
+  {
+   "q": "Uit zijn reactie kon ik ___ dat hij boos was.",
+   "o": [
+    "opmaken",
+    "uitmaken",
+    "afmaken"
+   ],
+   "a": "opmaken",
+   "en": "From his reaction I could tell that he was angry.",
+   "x": "<b>opmaken uit</b> = concluderen: <i>gather, conclude from</i>. Lijkt op <i>afleiden uit</i>.",
+   "rule": "Maken met een voorvoegsel"
+  },
+  {
+   "q": "Ik ga het eten ___; over een halfuur kunnen we eten.",
+   "o": [
+    "klaarmaken",
+    "opmaken",
+    "aanmaken"
+   ],
+   "a": "klaarmaken",
+   "en": "I'm going to prepare the food; we can eat in half an hour.",
+   "x": "<b>klaarmaken</b> = voorbereiden: <i>prepare, get ready</i>.",
+   "rule": "Maken met een voorvoegsel"
+  },
+  {
+   "q": "Wil je het raam even ___? Het tocht.",
+   "o": [
+    "dichtmaken",
+    "losmaken",
+    "opmaken"
+   ],
+   "a": "dichtmaken",
+   "en": "Would you close the window? There's a draught.",
+   "x": "<b>dichtmaken</b> = sluiten: <i>close, shut</i>. Ook: <i>je jas dichtmaken</i>.",
+   "rule": "Maken met een voorvoegsel"
+  },
+  {
+   "q": "Ik krijg de knoop in mijn veter niet ___.",
+   "o": [
+    "los",
+    "dicht",
+    "af"
+   ],
+   "a": "los",
+   "en": "I can't get the knot in my shoelace undone.",
+   "x": "<b>losmaken</b> = openmaken, loslaten: <i>undo, loosen</i>. Figuurlijk: <i>Die film maakte veel bij me los</i> = riep veel gevoelens op.",
+   "rule": "Maken met een voorvoegsel"
+  },
+  {
+   "q": "Na drie jaar heeft ze het ___ met haar vriend.",
+   "o": [
+    "uitgemaakt",
+    "afgemaakt",
+    "opgemaakt"
+   ],
+   "a": "uitgemaakt",
+   "en": "After three years she broke up with her boyfriend.",
+   "x": "<b>het uitmaken (met)</b> = de relatie beëindigen: <i>break up with</i>.",
+   "rule": "Maken met een voorvoegsel"
+  },
+  {
+   "q": "Het maakt me niet ___ of we vandaag of morgen gaan.",
+   "o": [
+    "uit",
+    "op",
+    "af"
+   ],
+   "a": "uit",
+   "en": "It doesn't matter to me whether we go today or tomorrow.",
+   "x": "<b>Het maakt niet uit</b> = het is niet belangrijk: <i>it doesn't matter</i>. Ook: <i>uitmaken</i> = bepalen: <i>Dat maak ik zelf wel uit.</i>",
+   "rule": "Maken met een voorvoegsel"
+  }
+ ],
+ "slaan": [
+  {
+   "q": "Je mag andere kinderen niet ___!",
+   "o": [
+    "slaan",
+    "verslaan",
+    "afslaan"
+   ],
+   "a": "slaan",
+   "en": "You mustn't hit other children!",
+   "x": "<b>slaan</b> = <i>hit, beat</i>. Sterk: <i>sloeg, geslagen</i>. Ook: <i>de klok slaat twaalf</i>.",
+   "rule": "Slaan met een voorvoegsel"
+  },
+  {
+   "q": "Als ik binnenkom uit de kou, ___ mijn bril.",
+   "o": [
+    "beslaat",
+    "slaat aan",
+    "slaat om"
+   ],
+   "a": "beslaat",
+   "en": "When I come in from the cold, my glasses steam up.",
+   "x": "<b>beslaan</b> = nat worden van damp: <i>steam up, fog up</i>. Ook: <i>Het verslag beslaat tien pagina's</i> = neemt in. Niet scheidbaar.",
+   "rule": "Slaan met een voorvoegsel"
+  },
+  {
+   "q": "Het nieuwe idee sloeg meteen ___ bij de jongeren.",
+   "o": [
+    "aan",
+    "om",
+    "toe"
+   ],
+   "a": "aan",
+   "en": "The new idea immediately caught on with young people.",
+   "x": "<b>aanslaan</b> = succes hebben: <i>catch on</i>. Ook: <i>de motor slaat aan</i> (starts). De <i>aanslag</i> = belastingbrief, of <i>attack</i>.",
+   "rule": "Slaan met een voorvoegsel"
+  },
+  {
+   "q": "Ajax heeft PSV gisteren met 3-1 ___.",
+   "o": [
+    "verslagen",
+    "afgeslagen",
+    "overgeslagen"
+   ],
+   "a": "verslagen",
+   "en": "Ajax beat PSV 3-1 yesterday.",
+   "x": "<b>verslaan</b> = winnen van: <i>defeat, beat</i>. Niet scheidbaar: <i>versloeg, verslagen</i>. Ook bijvoeglijk: <i>verslagen</i> = heel verdrietig.",
+   "rule": "Slaan met een voorvoegsel"
+  },
+  {
+   "q": "Door de storm zijn de stoppen ___; we zitten in het donker.",
+   "o": [
+    "doorgeslagen",
+    "omgeslagen",
+    "ingeslagen"
+   ],
+   "a": "doorgeslagen",
+   "en": "Because of the storm the fuses have blown; we're sitting in the dark.",
+   "x": "<b>doorslaan</b> = kapotgaan (stoppen), te ver gaan: <i>De discussie sloeg door</i> = werd overdreven; een verdachte <i>slaat door</i> = vertelt alles.",
+   "rule": "Slaan met een voorvoegsel"
+  },
+  {
+   "q": "Het noodlot sloeg ___: hij kreeg een ongeluk op zijn verjaardag.",
+   "o": [
+    "toe",
+    "aan",
+    "om"
+   ],
+   "a": "toe",
+   "en": "Fate struck: he had an accident on his birthday.",
+   "x": "<b>toeslaan</b> = plotseling gebeuren of aanvallen: <i>strike</i>. <i>De dief sloeg toe toen niemand keek.</i>",
+   "rule": "Slaan met een voorvoegsel"
+  },
+  {
+   "q": "In de middag sloeg het weer ___ en begon het te regenen.",
+   "o": [
+    "om",
+    "aan",
+    "door"
+   ],
+   "a": "om",
+   "en": "In the afternoon the weather turned and it started to rain.",
+   "x": "<b>omslaan</b> = plotseling veranderen: <i>turn, change</i>. Ook: <i>een bladzijde omslaan</i>; een boot <i>slaat om</i> (capsizes). De <i>omslag</i>.",
+   "rule": "Slaan met een voorvoegsel"
+  },
+  {
+   "q": "Vergeet niet je document ___ voordat je de computer uitzet.",
+   "o": [
+    "op te slaan",
+    "in te slaan",
+    "af te slaan"
+   ],
+   "a": "op te slaan",
+   "en": "Don't forget to save your document before you switch off the computer.",
+   "x": "<b>opslaan</b> = bewaren: <i>save (a file), store</i>. De <i>opslag</i> = <i>storage</i>.",
+   "rule": "Slaan met een voorvoegsel"
+  },
+  {
+   "q": "Bij de kerk moet je links ___.",
+   "o": [
+    "afslaan",
+    "omslaan",
+    "inslaan"
+   ],
+   "a": "afslaan",
+   "en": "At the church you have to turn left.",
+   "x": "<b>afslaan</b> = een andere weg nemen: <i>turn (off)</i>. <i>Sla de tweede straat rechts af.</i> De <i>afslag</i> = <i>exit</i>.",
+   "rule": "Slaan met een voorvoegsel"
+  },
+  {
+   "q": "Hij kreeg een goede baan aangeboden, maar hij sloeg het aanbod ___.",
+   "o": [
+    "af",
+    "over",
+    "om"
+   ],
+   "a": "af",
+   "en": "He was offered a good job, but he turned the offer down.",
+   "x": "<b>afslaan</b> ook = weigeren: <i>turn down, decline</i>. En: <i>de motor slaat af</i> = stopt.",
+   "rule": "Slaan met een voorvoegsel"
+  },
+  {
+   "q": "Gisteren is de bliksem in een boerderij ___.",
+   "o": [
+    "ingeslagen",
+    "toegeslagen",
+    "doorgeslagen"
+   ],
+   "a": "ingeslagen",
+   "en": "Yesterday lightning struck a farm.",
+   "x": "<b>inslaan</b> = met kracht binnenkomen: de bliksem <i>slaat in</i>; een raam <i>inslaan</i> (smash). Ook: <i>voedsel inslaan</i> = veel kopen (<i>stock up</i>); <i>een weg inslaan</i> = kiezen.",
+   "rule": "Slaan met een voorvoegsel"
+  },
+  {
+   "q": "Voor de storm sloegen veel mensen water en eten ___.",
+   "o": [
+    "in",
+    "op",
+    "aan"
+   ],
+   "a": "in",
+   "en": "Before the storm many people stocked up on water and food.",
+   "x": "<b>inslaan</b> = een voorraad kopen: <i>stock up on</i>.",
+   "rule": "Slaan met een voorvoegsel"
+  },
+  {
+   "q": "Je mag deze vraag ___ als je het antwoord niet weet.",
+   "o": [
+    "overslaan",
+    "afslaan",
+    "omslaan"
+   ],
+   "a": "overslaan",
+   "en": "You may skip this question if you don't know the answer.",
+   "x": "<b>overslaan</b> = niet doen, niet lezen: <i>skip, miss out</i>. Scheidbaar: <i>Ik sla het ontbijt over.</i>",
+   "rule": "Slaan met een voorvoegsel"
+  }
+ ],
+ "doen": [
+  {
+   "q": "Doe je jas ___, het is koud buiten.",
+   "o": [
+    "aan",
+    "uit",
+    "op"
+   ],
+   "a": "aan",
+   "en": "Put your coat on, it's cold outside.",
+   "x": "<b>aandoen</b> = kleren aantrekken: <i>put on</i>; ook het licht <i>aandoen</i> (switch on). Tegenovergestelde: <i>uitdoen</i>.",
+   "rule": "Doen met een voorvoegsel"
+  },
+  {
+   "q": "Hoe kon je me dat ___? Ik vertrouwde je!",
+   "o": [
+    "aandoen",
+    "afdoen",
+    "nadoen"
+   ],
+   "a": "aandoen",
+   "en": "How could you do that to me? I trusted you!",
+   "x": "<b>iemand iets aandoen</b> = iemand pijn doen of iets slechts doen: <i>do to someone</i>. <i>Doe jezelf niets aan.</i>",
+   "rule": "Doen met een voorvoegsel"
+  },
+  {
+   "q": "Tijdens mijn stage heb ik veel ervaring ___.",
+   "o": [
+    "opgedaan",
+    "aangedaan",
+    "gedaan"
+   ],
+   "a": "opgedaan",
+   "en": "During my internship I gained a lot of experience.",
+   "x": "<b>ervaring / kennis opdoen</b> = krijgen: <i>gain experience</i>. Ook: <i>een griep opdoen</i> = krijgen.",
+   "rule": "Doen met een voorvoegsel"
+  },
+  {
+   "q": "Doe je bril even ___, dan kan ik je ogen zien.",
+   "o": [
+    "af",
+    "uit",
+    "weg"
+   ],
+   "a": "af",
+   "en": "Take your glasses off for a moment, so I can see your eyes.",
+   "x": "<b>afdoen</b> = afnemen: <i>take off</i> (bril, sieraden). <i>Uitdoen</i> gebruik je bij kleren.",
+   "rule": "Doen met een voorvoegsel"
+  },
+  {
+   "q": "Die kleine fout doet niets ___ aan de kwaliteit van je werk.",
+   "o": [
+    "af",
+    "toe",
+    "teniet"
+   ],
+   "a": "af",
+   "en": "That small mistake doesn't detract from the quality of your work.",
+   "x": "<b>afdoen aan</b> = minder maken: <i>detract from</i>. Vaste zin: <i>Dat doet er niets aan af.</i>",
+   "rule": "Doen met een voorvoegsel"
+  },
+  {
+   "q": "Eén slechte beslissing kan alle goede resultaten ___.",
+   "o": [
+    "tenietdoen",
+    "overdoen",
+    "wegdoen"
+   ],
+   "a": "tenietdoen",
+   "en": "One bad decision can undo all the good results.",
+   "x": "<b>tenietdoen</b> = ongedaan maken, waardeloos maken: <i>nullify, undo, cancel out</i>. Formeel; scheidbaar: <i>doet ... teniet</i>.",
+   "rule": "Doen met een voorvoegsel"
+  },
+  {
+   "q": "Er wordt gebeld; wil jij even ___?",
+   "o": [
+    "opendoen",
+    "dichtdoen",
+    "aandoen"
+   ],
+   "a": "opendoen",
+   "en": "Someone's at the door; will you get it?",
+   "x": "<b>opendoen</b> = openen, vooral de deur: <i>open (the door), answer the door</i>.",
+   "rule": "Doen met een voorvoegsel"
+  },
+  {
+   "q": "Doe je ogen ___ en probeer te slapen.",
+   "o": [
+    "dicht",
+    "af",
+    "uit"
+   ],
+   "a": "dicht",
+   "en": "Close your eyes and try to sleep.",
+   "x": "<b>dichtdoen</b> = sluiten: <i>close, shut</i>.",
+   "rule": "Doen met een voorvoegsel"
+  },
+  {
+   "q": "Mijn zoontje doet alles ___ wat zijn vader doet.",
+   "o": [
+    "na",
+    "voor",
+    "mee"
+   ],
+   "a": "na",
+   "en": "My little son copies everything his father does.",
+   "x": "<b>nadoen</b> = imiteren: <i>copy, imitate</i>. Ook: een stem <i>nadoen</i> (do an impression).",
+   "rule": "Doen met een voorvoegsel"
+  },
+  {
+   "q": "Doe het licht ___ als je de kamer uitgaat.",
+   "o": [
+    "uit",
+    "af",
+    "dicht"
+   ],
+   "a": "uit",
+   "en": "Turn the light off when you leave the room.",
+   "x": "<b>uitdoen</b> = uitzetten (licht, apparaat), uittrekken (kleren): <i>switch off, take off</i>.",
+   "rule": "Doen met een voorvoegsel"
+  },
+  {
+   "q": "De toets ging slecht; mag ik hem ___?",
+   "o": [
+    "overdoen",
+    "nadoen",
+    "terugdoen"
+   ],
+   "a": "overdoen",
+   "en": "The test went badly; may I redo it?",
+   "x": "<b>overdoen</b> = nog een keer doen: <i>redo, do over</i>. Ook: <i>iets overdoen aan iemand</i> = verkopen.",
+   "rule": "Doen met een voorvoegsel"
+  },
+  {
+   "q": "Je ___ je tijd met die stomme spelletjes.",
+   "o": [
+    "verdoet",
+    "doet over",
+    "doet weg"
+   ],
+   "a": "verdoet",
+   "en": "You're wasting your time on those stupid games.",
+   "x": "<b>verdoen</b> = verspillen: <i>waste</i>. Niet scheidbaar: <i>verdeed, verdaan</i>.",
+   "rule": "Doen met een voorvoegsel"
+  },
+  {
+   "q": "De leraar doet de oefening eerst ___, daarna doen de leerlingen het zelf.",
+   "o": [
+    "voor",
+    "na",
+    "mee"
+   ],
+   "a": "voor",
+   "en": "The teacher demonstrates the exercise first, then the pupils do it themselves.",
+   "x": "<b>voordoen</b> = laten zien hoe het moet: <i>demonstrate, show how</i>.",
+   "rule": "Doen met een voorvoegsel"
+  },
+  {
+   "q": "Als zich een probleem ___, bel me dan meteen.",
+   "o": [
+    "voordoet",
+    "opdoet",
+    "aandoet"
+   ],
+   "a": "voordoet",
+   "en": "If a problem arises, call me straight away.",
+   "x": "<b>zich voordoen</b> = gebeuren: <i>occur, arise</i>. Formeel. Ook: <i>zich voordoen als</i> = doen alsof je iemand anders bent (<i>pose as</i>).",
+   "rule": "Doen met een voorvoegsel"
+  },
+  {
+   "q": "Hij heeft me zo vaak geholpen; nu wil ik iets ___ voor hem.",
+   "o": [
+    "terugdoen",
+    "overdoen",
+    "bijdoen"
+   ],
+   "a": "terugdoen",
+   "en": "He has helped me so often; now I want to do something for him in return.",
+   "x": "<b>iets terugdoen</b> = iets doen in ruil: <i>do something in return</i>. Ook: <i>Doe het boek terug in de kast.</i>",
+   "rule": "Doen met een voorvoegsel"
+  },
+  {
+   "q": "Ik ga mijn oude bank ___; hij is helemaal versleten.",
+   "o": [
+    "wegdoen",
+    "afdoen",
+    "uitdoen"
+   ],
+   "a": "wegdoen",
+   "en": "I'm going to get rid of my old sofa; it's completely worn out.",
+   "x": "<b>wegdoen</b> = weggooien, weggeven of verkopen: <i>get rid of</i>.",
+   "rule": "Doen met een voorvoegsel"
+  },
+  {
+   "q": "Doe jij ook ___ aan de loterij?",
+   "o": [
+    "mee",
+    "na",
+    "voor"
+   ],
+   "a": "mee",
+   "en": "Are you taking part in the lottery too?",
+   "x": "<b>meedoen aan / met</b> = deelnemen: <i>take part in, join in</i>. <i>meedoen aan een wedstrijd</i>; <i>meedoen met de anderen</i>.",
+   "rule": "Doen met een voorvoegsel"
+  },
+  {
+   "q": "Doe de boodschappen maar in de tas: wil jij de melk ook ___?",
+   "o": [
+    "indoen",
+    "bijdoen",
+    "opdoen"
+   ],
+   "a": "indoen",
+   "en": "Put the groceries in the bag: will you put the milk in too?",
+   "x": "<b>indoen</b> = erin doen (spreektaal): <i>put in</i>.",
+   "rule": "Doen met een voorvoegsel"
+  },
+  {
+   "q": "De soep is te flauw; doe er nog wat zout ___.",
+   "o": [
+    "bij",
+    "in",
+    "op"
+   ],
+   "a": "bij",
+   "en": "The soup is too bland; add some more salt.",
+   "x": "<b>bijdoen</b> = toevoegen: <i>add</i>. Spreektaal; formeel: <i>toevoegen</i>.",
+   "rule": "Doen met een voorvoegsel"
+  }
+ ],
+ "rekenen": [
+  {
+   "q": "Als je 7 en 5 ___, krijg je 12.",
+   "o": [
+    "optelt",
+    "aftrekt",
+    "deelt"
+   ],
+   "a": "optelt",
+   "en": "If you add 7 and 5, you get 12.",
+   "x": "<b>optellen</b> = <i>add</i>: 7 <b>plus</b> 5 <b>is</b> 12. De uitkomst is de <i>som</i>. Scheidbaar: <i>Ik tel het op.</i>",
+   "rule": "Rekenen"
+  },
+  {
+   "q": "Als je 3 ___ van 10, houd je 7 over.",
+   "o": [
+    "aftrekt",
+    "optelt",
+    "vermenigvuldigt"
+   ],
+   "a": "aftrekt",
+   "en": "If you subtract 3 from 10, you are left with 7.",
+   "x": "<b>aftrekken (van)</b> = <i>subtract (from)</i>: 10 <b>min</b> 3 is 7. De uitkomst is het <i>verschil</i>.",
+   "rule": "Rekenen"
+  },
+  {
+   "q": "Als je 6 met 4 ___, krijg je 24.",
+   "o": [
+    "vermenigvuldigt",
+    "deelt",
+    "optelt"
+   ],
+   "a": "vermenigvuldigt",
+   "en": "If you multiply 6 by 4, you get 24.",
+   "x": "<b>vermenigvuldigen met</b> = <i>multiply by</i>: 6 <b>keer</b> 4 (of 6 <b>maal</b> 4) is 24. Niet scheidbaar.",
+   "rule": "Rekenen"
+  },
+  {
+   "q": "Als je 20 door 4 ___, krijg je 5.",
+   "o": [
+    "deelt",
+    "vermenigvuldigt",
+    "aftrekt"
+   ],
+   "a": "deelt",
+   "en": "If you divide 20 by 4, you get 5.",
+   "x": "<b>delen door</b> = <i>divide by</i>: 20 <b>gedeeld door</b> 4 is 5.",
+   "rule": "Rekenen"
+  },
+  {
+   "q": "Hoeveel is negen ___ drie? Drie.",
+   "o": [
+    "gedeeld door",
+    "keer",
+    "min"
+   ],
+   "a": "gedeeld door",
+   "en": "How much is nine divided by three? Three.",
+   "x": "9 : 3 = 3, zeg je: <b>negen gedeeld door drie is drie</b>.",
+   "rule": "Rekenen"
+  },
+  {
+   "q": "Hoeveel is acht ___ acht? Vierenzestig.",
+   "o": [
+    "keer",
+    "plus",
+    "gedeeld door"
+   ],
+   "a": "keer",
+   "en": "How much is eight times eight? Sixty-four.",
+   "x": "8 × 8 = 64: <b>acht keer acht</b> (of <i>maal</i>). Ook: <i>acht in het kwadraat</i>.",
+   "rule": "Rekenen"
+  },
+  {
+   "q": "Het bedrag was 19,87 euro; ik heb het ___ op 20 euro.",
+   "o": [
+    "afgerond",
+    "geschat",
+    "opgeteld"
+   ],
+   "a": "afgerond",
+   "en": "The amount was 19.87 euros; I rounded it to 20 euros.",
+   "x": "<b>afronden (op)</b> = <i>round (to)</i>: naar boven of naar beneden afronden.",
+   "rule": "Rekenen"
+  },
+  {
+   "q": "Ik weet het niet precies, maar ik ___ dat het ongeveer 300 mensen waren.",
+   "o": [
+    "schat",
+    "reken",
+    "tel op"
+   ],
+   "a": "schat",
+   "en": "I don't know exactly, but I estimate it was about 300 people.",
+   "x": "<b>schatten</b> = <i>estimate</i>. De <i>schatting</i>. <i>Naar schatting</i> = <i>an estimated</i>.",
+   "rule": "Rekenen"
+  },
+  {
+   "q": "In de breuk 3/4 is 4 de ___.",
+   "o": [
+    "noemer",
+    "teller",
+    "som"
+   ],
+   "a": "noemer",
+   "en": "In the fraction 3/4, 4 is the denominator.",
+   "x": "Een <b>breuk</b> (<i>fraction</i>) heeft een <b>teller</b> (boven, <i>numerator</i>) en een <b>noemer</b> (onder, <i>denominator</i>). 3/4 = <i>drie vierde</i> of <i>driekwart</i>.",
+   "rule": "Rekenen"
+  },
+  {
+   "q": "Op de toets had hij een 6,5: zes ___ vijf.",
+   "o": [
+    "komma",
+    "punt",
+    "en"
+   ],
+   "a": "komma",
+   "en": "On the test he got 6.5: six point five.",
+   "x": "In het Nederlands schrijf je een <b>komma</b>: <i>6,5</i> = <i>zes komma vijf</i>. Een punt gebruik je voor duizendtallen: <i>1.000</i>.",
+   "rule": "Rekenen"
+  },
+  {
+   "q": "Het ___ van 4, 6 en 8 is 6.",
+   "o": [
+    "gemiddelde",
+    "verschil",
+    "totaal"
+   ],
+   "a": "gemiddelde",
+   "en": "The average of 4, 6 and 8 is 6.",
+   "x": "<b>het gemiddelde</b> = <i>average, mean</i>: alles optellen en delen door het aantal. <i>Gemiddeld</i> = <i>on average</i>.",
+   "rule": "Rekenen"
+  },
+  {
+   "q": "Bij elkaar opgeteld komt het ___ op 450 euro.",
+   "o": [
+    "totaal",
+    "gemiddelde",
+    "aandeel"
+   ],
+   "a": "totaal",
+   "en": "Added together, the total comes to 450 euros.",
+   "x": "<b>het totaal</b> = <i>total</i>. <i>In totaal</i>; <i>het komt op</i> = <i>it comes to</i>.",
+   "rule": "Rekenen"
+  },
+  {
+   "q": "De rente steeg van 2 naar 3 procent: dat is een stijging van één ___.",
+   "o": [
+    "procentpunt",
+    "procent",
+    "punt"
+   ],
+   "a": "procentpunt",
+   "en": "Interest rose from 2 to 3 percent: that is an increase of one percentage point.",
+   "x": "Van 2% naar 3% = <b>één procentpunt</b> erbij, maar <b>50 procent</b> hoger. Een bekende valkuil in kranten.",
+   "rule": "Rekenen"
+  }
+ ],
+ "grafiek_beschrijven": [
+  {
+   "q": "In de grafiek zie je dat het aantal fietsers elk jaar ___.",
+   "o": [
+    "stijgt",
+    "daalt",
+    "halveert"
+   ],
+   "a": "stijgt",
+   "en": "In the graph you can see that the number of cyclists rises every year.",
+   "x": "<b>stijgen</b> = omhoog gaan: <i>rise</i>. Ook: <i>toenemen</i> (increase), <i>groeien</i>. Het naamwoord: <i>de stijging</i>.",
+   "rule": "Een grafiek of tabel beschrijven"
+  },
+  {
+   "q": "Het aantal rokers is sinds 2000 sterk ___.",
+   "o": [
+    "gedaald",
+    "gestegen",
+    "verdubbeld"
+   ],
+   "a": "gedaald",
+   "en": "The number of smokers has fallen sharply since 2000.",
+   "x": "<b>dalen</b> = omlaag gaan: <i>fall, drop</i>. Ook: <i>afnemen</i>, <i>teruglopen</i>. Het naamwoord: <i>de daling</i>.",
+   "rule": "Een grafiek of tabel beschrijven"
+  },
+  {
+   "q": "De prijzen zijn in vijf jaar ___: van 10 naar 20 euro.",
+   "o": [
+    "verdubbeld",
+    "gehalveerd",
+    "gedaald"
+   ],
+   "a": "verdubbeld",
+   "en": "Prices have doubled in five years: from 10 to 20 euros.",
+   "x": "<b>verdubbelen</b> = twee keer zo veel worden: <i>double</i>. Tegenovergestelde: <i>halveren</i> (<i>halve</i>). <i>Verdrievoudigen</i> = drie keer zo veel.",
+   "rule": "Een grafiek of tabel beschrijven"
+  },
+  {
+   "q": "Het aantal bezoekers ___ sterk: het ene jaar veel, het andere jaar weinig.",
+   "o": [
+    "schommelt",
+    "stijgt",
+    "blijft gelijk"
+   ],
+   "a": "schommelt",
+   "en": "The number of visitors fluctuates strongly: many one year, few the next.",
+   "x": "<b>schommelen</b> = op en neer gaan: <i>fluctuate</i>.",
+   "rule": "Een grafiek of tabel beschrijven"
+  },
+  {
+   "q": "Tussen 2015 en 2020 bleef het aantal leerlingen ___.",
+   "o": [
+    "gelijk",
+    "stijgen",
+    "dalen"
+   ],
+   "a": "gelijk",
+   "en": "Between 2015 and 2020 the number of pupils stayed the same.",
+   "x": "<b>gelijk blijven</b> = niet veranderen: <i>remain the same, stay level</i>. Ook: <i>stabiel blijven</i>.",
+   "rule": "Een grafiek of tabel beschrijven"
+  },
+  {
+   "q": "In 2019 bereikte de werkloosheid haar ___: 8 procent.",
+   "o": [
+    "hoogtepunt",
+    "dieptepunt",
+    "gemiddelde"
+   ],
+   "a": "hoogtepunt",
+   "en": "In 2019 unemployment reached its peak: 8 percent.",
+   "x": "<b>het hoogtepunt / de piek</b> = het hoogste punt: <i>peak</i>. <b>het dieptepunt</b> = het laagste punt: <i>low point</i>.",
+   "rule": "Een grafiek of tabel beschrijven"
+  },
+  {
+   "q": "De omzet steeg ___ 20 procent, van 100.000 naar 120.000 euro.",
+   "o": [
+    "met",
+    "tot",
+    "naar"
+   ],
+   "a": "met",
+   "en": "Turnover rose by 20 percent, from 100,000 to 120,000 euros.",
+   "x": "Stijgen <b>met</b> = hoeveel erbij komt (<i>by</i>); stijgen <b>van ... naar / tot</b> = begin en eind (<i>from ... to</i>).",
+   "rule": "Een grafiek of tabel beschrijven"
+  },
+  {
+   "q": "De prijs daalde ___ 5 euro naar 4 euro.",
+   "o": [
+    "van",
+    "met",
+    "tot"
+   ],
+   "a": "van",
+   "en": "The price fell from 5 euros to 4 euros.",
+   "x": "<b>van</b> 5 <b>naar</b> (of <b>tot</b>) 4: het begin en het eind. <b>met</b> 1 euro: het verschil.",
+   "rule": "Een grafiek of tabel beschrijven"
+  },
+  {
+   "q": "Op de horizontale ___ staan de jaren, op de verticale ___ het aantal.",
+   "o": [
+    "as",
+    "lijn",
+    "kolom"
+   ],
+   "a": "as",
+   "en": "The years are on the horizontal axis, the number on the vertical axis.",
+   "x": "<b>de as</b> (mv. <i>de assen</i>) = <i>axis</i>: de x-as en de y-as.",
+   "rule": "Een grafiek of tabel beschrijven"
+  },
+  {
+   "q": "In een ___ zie je in één oogopslag welk deel van de taart elke groep heeft.",
+   "o": [
+    "cirkeldiagram",
+    "staafdiagram",
+    "lijngrafiek"
+   ],
+   "a": "cirkeldiagram",
+   "en": "In a pie chart you can see at a glance which slice of the pie each group has.",
+   "x": "<b>het cirkeldiagram</b> = <i>pie chart</i>; <b>het staafdiagram</b> = <i>bar chart</i>; <b>de lijngrafiek</b> = <i>line graph</i>.",
+   "rule": "Een grafiek of tabel beschrijven"
+  },
+  {
+   "q": "In de tweede ___ van de tabel staan de prijzen.",
+   "o": [
+    "kolom",
+    "rij",
+    "as"
+   ],
+   "a": "kolom",
+   "en": "The prices are in the second column of the table.",
+   "x": "Een tabel heeft <b>kolommen</b> (van boven naar beneden, <i>columns</i>) en <b>rijen</b> (van links naar rechts, <i>rows</i>).",
+   "rule": "Een grafiek of tabel beschrijven"
+  },
+  {
+   "q": "Ruim ___ van de ondervraagden, 52 procent, is tegen het plan.",
+   "o": [
+    "de helft",
+    "een kwart",
+    "een derde"
+   ],
+   "a": "de helft",
+   "en": "Just over half of the respondents, 52 percent, are against the plan.",
+   "x": "<b>ruim</b> = iets meer dan (<i>just over</i>); <b>bijna / nét niet</b> = iets minder. 52% = <i>ruim de helft</i>; 48% = <i>bijna de helft</i>.",
+   "rule": "Een grafiek of tabel beschrijven"
+  },
+  {
+   "q": "Een ___ van de Nederlanders, 65 procent, fietst elke week.",
+   "o": [
+    "meerderheid",
+    "minderheid",
+    "helft"
+   ],
+   "a": "meerderheid",
+   "en": "A majority of Dutch people, 65 percent, cycle every week.",
+   "x": "<b>de meerderheid</b> = meer dan de helft (<i>majority</i>); <b>de minderheid</b> = minder dan de helft. <i>Het merendeel</i> = het grootste deel.",
+   "rule": "Een grafiek of tabel beschrijven"
+  },
+  {
+   "q": "Het ___ van vrouwen in de politiek is de laatste jaren gegroeid.",
+   "o": [
+    "aandeel",
+    "totaal",
+    "gemiddelde"
+   ],
+   "a": "aandeel",
+   "en": "The share of women in politics has grown in recent years.",
+   "x": "<b>het aandeel</b> = het deel van het geheel: <i>share, proportion</i>.",
+   "rule": "Een grafiek of tabel beschrijven"
+  },
+  {
+   "q": "___ 2020 is het aantal thuiswerkers sterk toegenomen.",
+   "o": [
+    "Sinds",
+    "Tot",
+    "Over"
+   ],
+   "a": "Sinds",
+   "en": "Since 2020 the number of people working from home has increased sharply.",
+   "x": "Tijd in een grafiek: <b>sinds</b> 2020 (vanaf toen tot nu), <b>tussen</b> 2015 <b>en</b> 2020, <b>van</b> 2015 <b>tot</b> 2020, <b>in</b> de periode ...",
+   "rule": "Een grafiek of tabel beschrijven"
+  },
+  {
+   "q": "___ 2018 was het aantal twee keer zo hoog.",
+   "o": [
+    "Ten opzichte van",
+    "Volgens",
+    "Dankzij"
+   ],
+   "a": "Ten opzichte van",
+   "en": "Compared with 2018, the number was twice as high.",
+   "x": "<b>ten opzichte van</b> = vergeleken met: <i>compared with, relative to</i>. Formeel, perfect bij grafieken.",
+   "rule": "Een grafiek of tabel beschrijven"
+  },
+  {
+   "q": "___ het CBS woont 20 procent van de Nederlanders alleen.",
+   "o": [
+    "Volgens",
+    "Ten opzichte van",
+    "Door"
+   ],
+   "a": "Volgens",
+   "en": "According to Statistics Netherlands, 20 percent of Dutch people live alone.",
+   "x": "<b>volgens</b> = <i>according to</i>: de bron noemen. <i>Uit de cijfers blijkt dat ...</i> = <i>the figures show that</i>.",
+   "rule": "Een grafiek of tabel beschrijven"
+  },
+  {
+   "q": "Uit de tabel ___ dat jongeren minder tv kijken dan ouderen.",
+   "o": [
+    "blijkt",
+    "lijkt",
+    "stijgt"
+   ],
+   "a": "blijkt",
+   "en": "The table shows that young people watch less TV than older people.",
+   "x": "<b>Uit ... blijkt dat</b> = het is te zien in: <i>it shows / appears from</i>. Vaste zin bij grafieken en tabellen.",
+   "rule": "Een grafiek of tabel beschrijven"
+  }
+ ],
+ "zetten": [
+  {
+   "q": "Zal ik koffie ___?",
+   "o": [
+    "zetten",
+    "opzetten",
+    "neerzetten"
+   ],
+   "a": "zetten",
+   "en": "Shall I make some coffee?",
+   "x": "<b>zetten</b> = plaatsen: <i>put, place</i>. Vast: <i>koffie / thee zetten</i> (make), <i>een handtekening zetten</i> (sign).",
+   "rule": "Zetten met een voorvoegsel"
+  },
+  {
+   "q": "Wil je de boeken na gebruik ___ in de kast?",
+   "o": [
+    "terugzetten",
+    "wegzetten",
+    "overzetten"
+   ],
+   "a": "terugzetten",
+   "en": "Will you put the books back in the cupboard after use?",
+   "x": "<b>terugzetten</b> = weer op zijn plaats zetten: <i>put back</i>; ook: <i>de klok terugzetten</i>, <i>een telefoon terugzetten naar fabrieksinstellingen</i> (reset).",
+   "rule": "Zetten met een voorvoegsel"
+  },
+  {
+   "q": "Het was zwaar, maar ze heeft ___ en haar diploma gehaald.",
+   "o": [
+    "doorgezet",
+    "voortgezet",
+    "ingezet"
+   ],
+   "a": "doorgezet",
+   "en": "It was hard, but she persevered and got her diploma.",
+   "x": "<b>doorzetten</b> = niet opgeven: <i>persevere, keep going</i>. Het <i>doorzettingsvermogen</i> = <i>perseverance</i>. Ook: <i>een plan doorzetten</i> = toch uitvoeren.",
+   "rule": "Zetten met een voorvoegsel"
+  },
+  {
+   "q": "De bewoners ___ zich tegen de bouw van de flat.",
+   "o": [
+    "verzetten",
+    "zetten",
+    "bezetten"
+   ],
+   "a": "verzetten",
+   "en": "The residents are resisting the construction of the block of flats.",
+   "x": "<b>zich verzetten tegen</b> = <i>resist, oppose</i>. Het <i>verzet</i> = <i>resistance</i>. Niet scheidbaar.",
+   "rule": "Zetten met een voorvoegsel"
+  },
+  {
+   "q": "Ik kan morgen niet; kunnen we de afspraak ___ naar vrijdag?",
+   "o": [
+    "verzetten",
+    "uitzetten",
+    "voortzetten"
+   ],
+   "a": "verzetten",
+   "en": "I can't make tomorrow; can we move the appointment to Friday?",
+   "x": "<b>een afspraak verzetten</b> = naar een andere tijd zetten: <i>reschedule, move</i>. Ook: <i>veel werk verzetten</i> = veel doen.",
+   "rule": "Zetten met een voorvoegsel"
+  },
+  {
+   "q": "Het was ___ druk in de stad.",
+   "o": [
+    "ontzettend",
+    "bezet",
+    "verzet"
+   ],
+   "a": "ontzettend",
+   "en": "It was terribly busy in town.",
+   "x": "<b>ontzettend</b> = heel erg: <i>terribly, extremely</i>. <i>Ontzettend leuk, ontzettend moe.</i> (Het werkwoord <i>ontzetten</i> = <i>horrify</i>; <i>ontzet</i> = geschokt.)",
+   "rule": "Zetten met een voorvoegsel"
+  },
+  {
+   "q": "Ze zet zich al jaren ___ voor de rechten van vluchtelingen.",
+   "o": [
+    "in",
+    "op",
+    "door"
+   ],
+   "a": "in",
+   "en": "She has been committed to refugees' rights for years.",
+   "x": "<b>zich inzetten voor</b> = hard werken voor: <i>commit oneself to, campaign for</i>. De <i>inzet</i> = <i>commitment, effort</i>.",
+   "rule": "Zetten met een voorvoegsel"
+  },
+  {
+   "q": "De gemeente zet extra politie ___ tijdens de feestdagen.",
+   "o": [
+    "in",
+    "aan",
+    "uit"
+   ],
+   "a": "in",
+   "en": "The municipality deploys extra police during the holidays.",
+   "x": "<b>inzetten</b> = gebruiken voor een doel: <i>deploy, use</i>. <i>Technologie inzetten</i>.",
+   "rule": "Zetten met een voorvoegsel"
+  },
+  {
+   "q": "Sorry, deze stoel is ___.",
+   "o": [
+    "bezet",
+    "ingezet",
+    "verzet"
+   ],
+   "a": "bezet",
+   "en": "Sorry, this seat is taken.",
+   "x": "<b>bezet</b> = er zit al iemand, in gebruik: <i>taken, occupied, engaged</i> (ook de telefoon, de wc). <b>bezetten</b> = innemen: <i>occupy</i>; de <i>bezetting</i> (de Duitse bezetting).",
+   "rule": "Zetten met een voorvoegsel"
+  },
+  {
+   "q": "Kun je de tv even ___? Het journaal begint.",
+   "o": [
+    "aanzetten",
+    "uitzetten",
+    "opzetten"
+   ],
+   "a": "aanzetten",
+   "en": "Can you turn on the TV? The news is starting.",
+   "x": "<b>aanzetten</b> = aandoen: <i>switch on</i>. Tegenovergestelde: <i>uitzetten</i>.",
+   "rule": "Zetten met een voorvoegsel"
+  },
+  {
+   "q": "De muziek zette de mensen ___ tot dansen.",
+   "o": [
+    "aan",
+    "op",
+    "in"
+   ],
+   "a": "aan",
+   "en": "The music got the people dancing.",
+   "x": "<b>aanzetten tot</b> = iemand iets laten doen: <i>prompt, incite</i>. <i>aanzetten tot geweld</i> = <i>incite violence</i>.",
+   "rule": "Zetten met een voorvoegsel"
+  },
+  {
+   "q": "Vergeet niet de verwarming ___ als je weggaat.",
+   "o": [
+    "uit te zetten",
+    "aan te zetten",
+    "op te zetten"
+   ],
+   "a": "uit te zetten",
+   "en": "Don't forget to turn off the heating when you leave.",
+   "x": "<b>uitzetten</b> = uitdoen: <i>switch off, turn off</i>.",
+   "rule": "Zetten met een voorvoegsel"
+  },
+  {
+   "q": "Metaal ___ als het warm wordt.",
+   "o": [
+    "zet uit",
+    "zet op",
+    "zet in"
+   ],
+   "a": "zet uit",
+   "en": "Metal expands when it gets warm.",
+   "x": "<b>uitzetten</b> ook = groter worden: <i>expand</i>. Tegenovergestelde: <i>krimpen</i>. En: <i>uitzetten</i> = het land uit sturen (<i>deport, evict</i>).",
+   "rule": "Zetten met een voorvoegsel"
+  },
+  {
+   "q": "De veerboot zette ons ___ naar de overkant.",
+   "o": [
+    "over",
+    "op",
+    "door"
+   ],
+   "a": "over",
+   "en": "The ferry took us across to the other side.",
+   "x": "<b>overzetten</b> = naar de andere kant brengen: <i>ferry across</i>. Ook: <i>bestanden overzetten</i> = <i>transfer files</i>.",
+   "rule": "Zetten met een voorvoegsel"
+  },
+  {
+   "q": "Hij wil een eigen bedrijf ___.",
+   "o": [
+    "opzetten",
+    "voortzetten",
+    "neerzetten"
+   ],
+   "a": "opzetten",
+   "en": "He wants to set up his own business.",
+   "x": "<b>opzetten</b> = beginnen, organiseren: <i>set up, start</i>. Ook: <i>een bril / hoed opzetten</i> (put on), <i>iemand opzetten tegen</i> (turn against).",
+   "rule": "Zetten met een voorvoegsel"
+  },
+  {
+   "q": "Hij werd door de pers ___ als een leugenaar.",
+   "o": [
+    "weggezet",
+    "neergezet",
+    "opgezet"
+   ],
+   "a": "weggezet",
+   "en": "He was dismissed by the press as a liar.",
+   "x": "<b>iemand wegzetten als</b> = negatief neerzetten: <i>dismiss, brand as</i>. Letterlijk: <i>de spullen wegzetten</i> = opruimen (<i>put away</i>).",
+   "rule": "Zetten met een voorvoegsel"
+  },
+  {
+   "q": "Na de pauze zetten we de vergadering ___.",
+   "o": [
+    "voort",
+    "door",
+    "terug"
+   ],
+   "a": "voort",
+   "en": "After the break we will continue the meeting.",
+   "x": "<b>voortzetten</b> = verder gaan met: <i>continue, carry on</i> (formeel). Het <i>voortgezet onderwijs</i> = <i>secondary education</i>.",
+   "rule": "Zetten met een voorvoegsel"
+  },
+  {
+   "q": "Zet die zware doos maar daar ___.",
+   "o": [
+    "neer",
+    "weg",
+    "op"
+   ],
+   "a": "neer",
+   "en": "Just put that heavy box down there.",
+   "x": "<b>neerzetten</b> = op de grond of tafel zetten: <i>put down</i>. Figuurlijk: <i>een goede prestatie neerzetten</i> = goed presteren.",
+   "rule": "Zetten met een voorvoegsel"
+  }
+ ],
+ "halen": [
+  {
+   "q": "Als we nu vertrekken, ___ we de trein van 8 uur nog.",
+   "o": [
+    "halen",
+    "ophalen",
+    "inhalen"
+   ],
+   "a": "halen",
+   "en": "If we leave now, we'll still catch the 8 o'clock train.",
+   "x": "<b>halen</b> = op tijd zijn voor: <i>catch</i> (de trein, de deadline). Ook: <i>een diploma halen</i> (get, pass), <i>brood halen</i> (fetch).",
+   "rule": "Halen met een voorvoegsel"
+  },
+  {
+   "q": "Ze heeft vorig jaar haar diploma ___ met mooie cijfers.",
+   "o": [
+    "behaald",
+    "achterhaald",
+    "herhaald"
+   ],
+   "a": "behaald",
+   "en": "She obtained her diploma last year with good marks.",
+   "x": "<b>behalen</b> = halen (formeel): <i>achieve, obtain</i>. <i>Een diploma / resultaat / overwinning behalen.</i> Niet scheidbaar.",
+   "rule": "Halen met een voorvoegsel"
+  },
+  {
+   "q": "Kun je je fiets hier ___? Hij staat voor de deur.",
+   "o": [
+    "weghalen",
+    "afhalen",
+    "overhalen"
+   ],
+   "a": "weghalen",
+   "en": "Can you remove your bike from here? It's in front of the door.",
+   "x": "<b>weghalen</b> = ergens vandaan halen: <i>remove, take away</i>.",
+   "rule": "Halen met een voorvoegsel"
+  },
+  {
+   "q": "Kunt u de vraag ___? Ik heb hem niet goed gehoord.",
+   "o": [
+    "herhalen",
+    "verhalen",
+    "ophalen"
+   ],
+   "a": "herhalen",
+   "en": "Could you repeat the question? I didn't hear it properly.",
+   "x": "<b>herhalen</b> = nog een keer zeggen of doen: <i>repeat</i>. Niet scheidbaar. De <i>herhaling</i>; <i>de herhaling is de moeder van de wetenschap</i>.",
+   "rule": "Halen met een voorvoegsel"
+  },
+  {
+   "q": "De verzekeraar wil de schade ___ op de bestuurder.",
+   "o": [
+    "verhalen",
+    "behalen",
+    "achterhalen"
+   ],
+   "a": "verhalen",
+   "en": "The insurer wants to recover the damages from the driver.",
+   "x": "<b>verhalen op</b> = de kosten laten betalen door: <i>recover (costs) from</i>. Formeel. Let op: <i>de verhalen</i> is ook het meervoud van <i>het verhaal</i>.",
+   "rule": "Halen met een voorvoegsel"
+  },
+  {
+   "q": "Je mag hier niet ___: er is een doorgetrokken streep.",
+   "o": [
+    "inhalen",
+    "ophalen",
+    "afhalen"
+   ],
+   "a": "inhalen",
+   "en": "You mustn't overtake here: there is a solid line.",
+   "x": "<b>inhalen</b> = voorbijgaan in het verkeer: <i>overtake</i>.",
+   "rule": "Halen met een voorvoegsel"
+  },
+  {
+   "q": "Ik was een week ziek; nu moet ik mijn achterstand ___.",
+   "o": [
+    "inhalen",
+    "ophalen",
+    "weghalen"
+   ],
+   "a": "inhalen",
+   "en": "I was ill for a week; now I have to catch up on my backlog.",
+   "x": "<b>inhalen</b> ook = iets doen wat je gemist hebt: <i>catch up on, make up</i>. <i>Een les inhalen, slaap inhalen.</i>",
+   "rule": "Halen met een voorvoegsel"
+  },
+  {
+   "q": "De advocaat haalde het argument van de tegenpartij helemaal ___.",
+   "o": [
+    "onderuit",
+    "in",
+    "op"
+   ],
+   "a": "onderuit",
+   "en": "The lawyer completely demolished the other side's argument.",
+   "x": "<b>onderuithalen</b> = laten vallen (letterlijk, bij voetbal) of figuurlijk kapot maken: <i>trip up, demolish (an argument)</i>.",
+   "rule": "Halen met een voorvoegsel"
+  },
+  {
+   "q": "Je pakket ligt klaar; je kunt het bij het postkantoor ___.",
+   "o": [
+    "afhalen",
+    "overhalen",
+    "herhalen"
+   ],
+   "a": "afhalen",
+   "en": "Your parcel is ready; you can pick it up at the post office.",
+   "x": "<b>afhalen</b> = ergens ophalen: <i>collect, pick up</i>. De <i>afhaalmaaltijd</i> = <i>takeaway</i>. Ook: <i>het bed afhalen</i> = de lakens eraf halen.",
+   "rule": "Halen met een voorvoegsel"
+  },
+  {
+   "q": "De politie probeert te ___ wie de dader is.",
+   "o": [
+    "achterhalen",
+    "behalen",
+    "verhalen"
+   ],
+   "a": "achterhalen",
+   "en": "The police are trying to find out who the culprit is.",
+   "x": "<b>achterhalen</b> = uitzoeken: <i>find out, trace</i>. Niet scheidbaar. <i>Achterhaald</i> = verouderd (<i>outdated</i>).",
+   "rule": "Halen met een voorvoegsel"
+  },
+  {
+   "q": "Die ideeën zijn al lang ___; niemand gelooft dat nog.",
+   "o": [
+    "achterhaald",
+    "behaald",
+    "opgehaald"
+   ],
+   "a": "achterhaald",
+   "en": "Those ideas have long been outdated; nobody believes that anymore.",
+   "x": "<b>achterhaald</b> = niet meer actueel: <i>outdated, obsolete</i>.",
+   "rule": "Halen met een voorvoegsel"
+  },
+  {
+   "q": "Ik haal mijn dochter om vier uur ___ van school.",
+   "o": [
+    "op",
+    "af",
+    "in"
+   ],
+   "a": "op",
+   "en": "I pick up my daughter from school at four o'clock.",
+   "x": "<b>ophalen</b> = gaan halen: <i>pick up, collect</i>. Ook: <i>geld ophalen</i> (raise), <i>herinneringen ophalen</i> (reminisce), <i>kennis ophalen</i> (refresh).",
+   "rule": "Halen met een voorvoegsel"
+  },
+  {
+   "q": "Met dit concert hebben we 5000 euro ___ voor het goede doel.",
+   "o": [
+    "opgehaald",
+    "behaald",
+    "afgehaald"
+   ],
+   "a": "opgehaald",
+   "en": "With this concert we raised 5,000 euros for charity.",
+   "x": "<b>geld ophalen</b> = verzamelen: <i>raise money</i>.",
+   "rule": "Halen met een voorvoegsel"
+  },
+  {
+   "q": "Rustig blijven en diep ___.",
+   "o": [
+    "ademhalen",
+    "ophalen",
+    "inhalen"
+   ],
+   "a": "ademhalen",
+   "en": "Stay calm and breathe deeply.",
+   "x": "<b>ademhalen</b> = <i>breathe</i>. Scheidbaar: <i>Haal diep adem.</i> De <i>ademhaling</i>.",
+   "rule": "Halen met een voorvoegsel"
+  },
+  {
+   "q": "Ik wilde niet mee, maar mijn vriendin heeft me ___.",
+   "o": [
+    "overgehaald",
+    "ingehaald",
+    "opgehaald"
+   ],
+   "a": "overgehaald",
+   "en": "I didn't want to come, but my friend talked me into it.",
+   "x": "<b>overhalen (om te)</b> = overtuigen: <i>persuade, talk into</i>. <i>Ze haalde me over om mee te gaan.</i>",
+   "rule": "Halen met een voorvoegsel"
+  }
+ ],
+ "werken": [
+  {
+   "q": "Ik moet mijn administratie nog ___; ik loop twee maanden achter.",
+   "o": [
+    "bijwerken",
+    "afwerken",
+    "bewerken"
+   ],
+   "a": "bijwerken",
+   "en": "I still have to bring my paperwork up to date; I'm two months behind.",
+   "x": "<b>bijwerken</b> = up-to-date maken: <i>update, catch up on, touch up</i>. <i>Je Nederlands bijwerken</i> = opfrissen.",
+   "rule": "Werken met een voorvoegsel"
+  },
+  {
+   "q": "We werken ___ tot het af is, ook als het laat wordt.",
+   "o": [
+    "door",
+    "mee",
+    "over"
+   ],
+   "a": "door",
+   "en": "We'll keep working until it's done, even if it gets late.",
+   "x": "<b>doorwerken</b> = blijven werken, zonder pauze: <i>keep working, work through</i>. Ook: <i>De crisis werkt door in de prijzen</i> = heeft nog effect.",
+   "rule": "Werken met een voorvoegsel"
+  },
+  {
+   "q": "De crisis werkte nog jaren ___ in de economie.",
+   "o": [
+    "door",
+    "mee",
+    "uit"
+   ],
+   "a": "door",
+   "en": "The crisis continued to affect the economy for years.",
+   "x": "<b>doorwerken in</b> = effect blijven hebben: <i>have a lasting effect on</i>.",
+   "rule": "Werken met een voorvoegsel"
+  },
+  {
+   "q": "De eerste week word je ___ door een ervaren collega.",
+   "o": [
+    "ingewerkt",
+    "bewerkt",
+    "uitgewerkt"
+   ],
+   "a": "ingewerkt",
+   "en": "The first week you will be shown the ropes by an experienced colleague.",
+   "x": "<b>inwerken</b> = een nieuwe medewerker leren hoe het werk gaat: <i>train, induct, show the ropes</i>. De <i>inwerkperiode</i>.",
+   "rule": "Werken met een voorvoegsel"
+  },
+  {
+   "q": "De keuken is bijna klaar; alleen de details moeten nog ___ worden.",
+   "o": [
+    "afgewerkt",
+    "bijgewerkt",
+    "ingewerkt"
+   ],
+   "a": "afgewerkt",
+   "en": "The kitchen is almost finished; only the details still need finishing off.",
+   "x": "<b>afwerken</b> = helemaal klaar maken: <i>finish (off), complete</i>. De <i>afwerking</i> = <i>finish</i>. Ook: <i>een lijst afwerken</i> = alles doen.",
+   "rule": "Werken met een voorvoegsel"
+  },
+  {
+   "q": "Op die conferentie kun je goed ___: je ontmoet veel mensen uit je vak.",
+   "o": [
+    "netwerken",
+    "samenwerken",
+    "meewerken"
+   ],
+   "a": "netwerken",
+   "en": "At that conference you can network well: you meet lots of people in your field.",
+   "x": "<b>netwerken</b> = contacten leggen voor je werk: <i>network</i>. Niet scheidbaar: <i>ik netwerk, genetwerkt</i>.",
+   "rule": "Werken met een voorvoegsel"
+  },
+  {
+   "q": "Ik moet vanavond ___; het project moet morgen af.",
+   "o": [
+    "overwerken",
+    "doorwerken",
+    "uitwerken"
+   ],
+   "a": "overwerken",
+   "en": "I have to work overtime tonight; the project has to be done tomorrow.",
+   "x": "<b>overwerken</b> (klemtoon op OVER) = langer werken dan normaal: <i>work overtime</i>. Scheidbaar: <i>Ik werk over. Ik heb overgewerkt.</i> Het <i>overwerk</i>.",
+   "rule": "Werken met een voorvoegsel"
+  },
+  {
+   "q": "Na maanden zonder vakantie is ze helemaal ___.",
+   "o": [
+    "overwerkt",
+    "overgewerkt",
+    "uitgewerkt"
+   ],
+   "a": "overwerkt",
+   "en": "After months without a holiday she is completely overworked.",
+   "x": "<b>zich overwerken</b> (klemtoon op WERKEN) = te hard werken: <i>overwork oneself</i>. Niet scheidbaar: <i>overwerkt</i> = burn-out-achtig moe. Vergelijk: <i>overgewerkt</i> = overuren gemaakt.",
+   "rule": "Werken met een voorvoegsel"
+  },
+  {
+   "q": "Het idee is goed, maar je moet het nog verder ___.",
+   "o": [
+    "uitwerken",
+    "afwerken",
+    "bewerken"
+   ],
+   "a": "uitwerken",
+   "en": "The idea is good, but you still have to work it out in more detail.",
+   "x": "<b>uitwerken</b> = in detail maken: <i>work out, elaborate, develop</i>. De <i>uitwerking</i> = <i>elaboration</i>; ook <i>effect</i>: <i>Het had een goede uitwerking.</i>",
+   "rule": "Werken met een voorvoegsel"
+  },
+  {
+   "q": "Na twee uur werkte de verdoving ___ en kreeg ik pijn.",
+   "o": [
+    "uit",
+    "na",
+    "door"
+   ],
+   "a": "uit",
+   "en": "After two hours the anaesthetic wore off and I started to feel pain.",
+   "x": "<b>uitwerken</b> ook = stoppen met werken (medicijn, verdoving): <i>wear off</i>.",
+   "rule": "Werken met een voorvoegsel"
+  },
+  {
+   "q": "Alle getuigen willen ___ aan het onderzoek.",
+   "o": [
+    "meewerken",
+    "samenwerken",
+    "tegenwerken"
+   ],
+   "a": "meewerken",
+   "en": "All the witnesses want to cooperate with the investigation.",
+   "x": "<b>meewerken aan</b> = helpen, je bijdrage leveren: <i>cooperate with, contribute to</i>. <i>Het weer werkte niet mee</i> = was slecht.",
+   "rule": "Werken met een voorvoegsel"
+  },
+  {
+   "q": "Mijn baas werkt me ___: ik krijg nooit de informatie die ik nodig heb.",
+   "o": [
+    "tegen",
+    "mee",
+    "bij"
+   ],
+   "a": "tegen",
+   "en": "My boss works against me: I never get the information I need.",
+   "x": "<b>tegenwerken</b> = moeilijk maken, dwarsliggen: <i>obstruct, work against</i>. Tegenovergestelde: <i>meewerken</i>.",
+   "rule": "Werken met een voorvoegsel"
+  },
+  {
+   "q": "Het duurt lang om het verlies van een ouder te ___.",
+   "o": [
+    "verwerken",
+    "bewerken",
+    "afwerken"
+   ],
+   "a": "verwerken",
+   "en": "It takes a long time to come to terms with the loss of a parent.",
+   "x": "<b>verwerken</b> = een emotie een plaats geven: <i>come to terms with, process</i>. Ook: <i>gegevens / afval verwerken</i> (process). Niet scheidbaar. De <i>verwerking</i>.",
+   "rule": "Werken met een voorvoegsel"
+  },
+  {
+   "q": "De slaappil werkte de volgende ochtend nog ___: ik was suf.",
+   "o": [
+    "na",
+    "uit",
+    "over"
+   ],
+   "a": "na",
+   "en": "The sleeping pill still had an after-effect the next morning: I was drowsy.",
+   "x": "<b>nawerken</b> = later nog effect hebben: <i>have an after-effect</i>. De <i>nawerking</i>.",
+   "rule": "Werken met een voorvoegsel"
+  },
+  {
+   "q": "Ik heb de foto even ___ zodat hij lichter is.",
+   "o": [
+    "bewerkt",
+    "verwerkt",
+    "bijgewerkt"
+   ],
+   "a": "bewerkt",
+   "en": "I edited the photo so that it is lighter.",
+   "x": "<b>bewerken</b> = veranderen, aanpassen: <i>edit, adapt</i> (een foto, tekst, boek voor film); ook land <i>bewerken</i> (cultivate). Niet scheidbaar. De <i>bewerking</i>.",
+   "rule": "Werken met een voorvoegsel"
+  },
+  {
+   "q": "Voor dit project moeten twee afdelingen ___.",
+   "o": [
+    "samenwerken",
+    "meewerken",
+    "netwerken"
+   ],
+   "a": "samenwerken",
+   "en": "Two departments have to work together on this project.",
+   "x": "<b>samenwerken (met)</b> = samen aan iets werken: <i>collaborate, cooperate</i>. De <i>samenwerking</i>. Scheidbaar: <i>We werken samen.</i>",
+   "rule": "Werken met een voorvoegsel"
+  }
+ ],
+ "lopen": [
+  {
+   "q": "We hebben de hele middag door de oude stad ___.",
+   "o": [
+    "rondgelopen",
+    "omgelopen",
+    "doorgelopen"
+   ],
+   "a": "rondgelopen",
+   "en": "We walked around the old city all afternoon.",
+   "x": "<b>rondlopen</b> = zonder doel overal lopen: <i>walk around</i>. Ook: <i>Ik loop al weken rond met dat idee</i> = ik denk er al weken aan.",
+   "rule": "Lopen met een voorvoegsel"
+  },
+  {
+   "q": "Pas op, het bad loopt ___!",
+   "o": [
+    "over",
+    "uit",
+    "op"
+   ],
+   "a": "over",
+   "en": "Watch out, the bath is overflowing!",
+   "x": "<b>overlopen</b> = te vol worden: <i>overflow</i>. Ook: <i>overlopen naar de vijand / een andere partij</i> (defect). De <i>overloper</i>.",
+   "rule": "Lopen met een voorvoegsel"
+  },
+  {
+   "q": "Mag ik een stukje met je ___ naar het station?",
+   "o": [
+    "meelopen",
+    "rondlopen",
+    "omlopen"
+   ],
+   "a": "meelopen",
+   "en": "May I walk part of the way to the station with you?",
+   "x": "<b>meelopen</b> = samen lopen: <i>walk along with</i>. Ook: <i>een meeloper</i> = iemand die zonder eigen mening de groep volgt.",
+   "rule": "Lopen met een voorvoegsel"
+  },
+  {
+   "q": "Niet stoppen, gewoon ___!",
+   "o": [
+    "doorlopen",
+    "uitlopen",
+    "oplopen"
+   ],
+   "a": "doorlopen",
+   "en": "Don't stop, just keep walking!",
+   "x": "<b>doorlopen</b> (klemtoon op DOOR) = verder lopen: <i>keep walking, move on</i>. Scheidbaar: <i>Loop door!</i>",
+   "rule": "Lopen met een voorvoegsel"
+  },
+  {
+   "q": "Ze heeft de opleiding in drie jaar ___.",
+   "o": [
+    "doorlopen",
+    "verlopen",
+    "ontlopen"
+   ],
+   "a": "doorlopen",
+   "en": "She completed the course in three years.",
+   "x": "<b>doorlopen</b> (klemtoon op LOPEN) = helemaal afmaken: <i>go through, complete</i>. Niet scheidbaar: <i>doorliep, heeft doorlopen</i>.",
+   "rule": "Lopen met een voorvoegsel"
+  },
+  {
+   "q": "Mijn paspoort is ___; ik moet een nieuw aanvragen.",
+   "o": [
+    "verlopen",
+    "ontlopen",
+    "uitgelopen"
+   ],
+   "a": "verlopen",
+   "en": "My passport has expired; I have to apply for a new one.",
+   "x": "<b>verlopen</b> = niet meer geldig zijn: <i>expire</i>. Niet scheidbaar.",
+   "rule": "Lopen met een voorvoegsel"
+  },
+  {
+   "q": "Hoe is het sollicitatiegesprek ___? Heel goed!",
+   "o": [
+    "verlopen",
+    "doorlopen",
+    "opgelopen"
+   ],
+   "a": "verlopen",
+   "en": "How did the job interview go? Very well!",
+   "x": "<b>verlopen</b> ook = gaan, gebeuren: <i>go, proceed</i>. <i>Alles verliep volgens plan.</i> Het <i>verloop</i> = <i>course</i>.",
+   "rule": "Lopen met een voorvoegsel"
+  },
+  {
+   "q": "De spanning tussen de twee landen loopt steeds verder ___.",
+   "o": [
+    "op",
+    "uit",
+    "over"
+   ],
+   "a": "op",
+   "en": "The tension between the two countries keeps rising.",
+   "x": "<b>oplopen</b> = stijgen: <i>rise, increase</i>. <i>De kosten lopen op tot een miljoen.</i>",
+   "rule": "Lopen met een voorvoegsel"
+  },
+  {
+   "q": "Bij de wedstrijd heeft hij een blessure ___.",
+   "o": [
+    "opgelopen",
+    "uitgelopen",
+    "verlopen"
+   ],
+   "a": "opgelopen",
+   "en": "He picked up an injury in the match.",
+   "x": "<b>oplopen</b> ook = krijgen (iets vervelends): <i>incur, pick up</i>. <i>Een blessure, vertraging, schade oplopen.</i>",
+   "rule": "Lopen met een voorvoegsel"
+  },
+  {
+   "q": "Mijn horloge loopt vijf minuten ___.",
+   "o": [
+    "achter",
+    "om",
+    "uit"
+   ],
+   "a": "achter",
+   "en": "My watch is five minutes slow.",
+   "x": "<b>achterlopen</b> = niet bij zijn: <i>be slow (clock), be behind</i>. Tegenovergestelde: <i>voorlopen</i>. Ook: <i>achterlopen met je werk</i>.",
+   "rule": "Lopen met een voorvoegsel"
+  },
+  {
+   "q": "De brug is dicht, dus we moeten ___ via het park.",
+   "o": [
+    "omlopen",
+    "rondlopen",
+    "doorlopen"
+   ],
+   "a": "omlopen",
+   "en": "The bridge is closed, so we have to walk the long way round via the park.",
+   "x": "<b>omlopen</b> = een langere weg lopen: <i>make a detour, go the long way round</i>.",
+   "rule": "Lopen met een voorvoegsel"
+  },
+  {
+   "q": "De vergadering liep een uur ___, dus ik kwam te laat thuis.",
+   "o": [
+    "uit",
+    "op",
+    "over"
+   ],
+   "a": "uit",
+   "en": "The meeting ran an hour over, so I got home late.",
+   "x": "<b>uitlopen</b> = langer duren dan gepland: <i>overrun, run late</i>. <i>De trein loopt tien minuten uit.</i>",
+   "rule": "Lopen met een voorvoegsel"
+  },
+  {
+   "q": "De discussie liep ___ op een flinke ruzie.",
+   "o": [
+    "uit",
+    "op",
+    "door"
+   ],
+   "a": "uit",
+   "en": "The discussion ended in a big argument.",
+   "x": "<b>uitlopen op</b> = als resultaat hebben: <i>end in, result in</i>.",
+   "rule": "Lopen met een voorvoegsel"
+  },
+  {
+   "q": "Sinds de ruzie ___ hij me: hij kijkt me niet eens aan.",
+   "o": [
+    "ontloopt",
+    "verloopt",
+    "doorloopt"
+   ],
+   "a": "ontloopt",
+   "en": "Since the argument he has been avoiding me: he won't even look at me.",
+   "x": "<b>ontlopen</b> = vermijden: <i>avoid</i>. Niet scheidbaar. <i>Je kunt je verantwoordelijkheid niet ontlopen.</i> <i>Ze ontlopen elkaar niet veel</i> = ze lijken op elkaar.",
+   "rule": "Lopen met een voorvoegsel"
+  }
+ ],
+ "houden": [
+  {
+   "q": "Ik ___ echt van Nederlandse kaas.",
+   "o": [
+    "houd",
+    "onthoud",
+    "behoud"
+   ],
+   "a": "houd",
+   "en": "I really love Dutch cheese.",
+   "x": "<b>houden van</b> = graag hebben: <i>love, like</i>. <b>houden</b> = bewaren: <i>keep</i> (<i>Mag ik dit houden?</i>). <i>Ik houd / ik hou</i>: allebei goed.",
+   "rule": "Houden met een voorvoegsel"
+  },
+  {
+   "q": "Het aantal mannen ___ zich tot het aantal vrouwen als drie tot twee.",
+   "o": [
+    "verhoudt",
+    "behoudt",
+    "onthoudt"
+   ],
+   "a": "verhoudt",
+   "en": "The number of men relates to the number of women as three to two.",
+   "x": "<b>zich verhouden tot</b> = in verhouding staan tot: <i>relate to, compare to</i>. Formeel, ook bij grafieken. De <i>verhouding</i> = <i>ratio, relationship</i>.",
+   "rule": "Houden met een voorvoegsel"
+  },
+  {
+   "q": "Na de vakantie hield ik nog 50 euro ___.",
+   "o": [
+    "over",
+    "op",
+    "af"
+   ],
+   "a": "over",
+   "en": "After the holiday I had 50 euros left over.",
+   "x": "<b>overhouden</b> = over hebben: <i>have left (over)</i>. <i>Hij hield er een litteken aan over</i> = kreeg blijvend.",
+   "rule": "Houden met een voorvoegsel"
+  },
+  {
+   "q": "Je telefoon houdt je ___ van je huiswerk.",
+   "o": [
+    "af",
+    "op",
+    "in"
+   ],
+   "a": "af",
+   "en": "Your phone keeps you from your homework.",
+   "x": "<b>afhouden van</b> = tegenhouden, afleiden: <i>keep from</i>. <i>Ik wil je niet van je werk afhouden.</i>",
+   "rule": "Houden met een voorvoegsel"
+  },
+  {
+   "q": "Ik houd een dagboek ___ over mijn reis.",
+   "o": [
+    "bij",
+    "op",
+    "aan"
+   ],
+   "a": "bij",
+   "en": "I keep a diary of my trip.",
+   "x": "<b>bijhouden</b> = regelmatig noteren: <i>keep (a record), keep track of</i>. Ook: <i>iemand bijhouden</i> = even snel gaan (<i>keep up with</i>); <i>het nieuws bijhouden</i>.",
+   "rule": "Houden met een voorvoegsel"
+  },
+  {
+   "q": "Hij is vorig jaar ___ met roken.",
+   "o": [
+    "opgehouden",
+    "afgehouden",
+    "aangehouden"
+   ],
+   "a": "opgehouden",
+   "en": "He stopped smoking last year.",
+   "x": "<b>ophouden (met)</b> = stoppen: <i>stop, quit</i>. <i>Hou op!</i> = stop! Ook: <i>opgehouden worden</i> = vertraagd worden (<i>held up</i>).",
+   "rule": "Houden met een voorvoegsel"
+  },
+  {
+   "q": "Het bedrijf wil al zijn medewerkers ___ ondanks de crisis.",
+   "o": [
+    "behouden",
+    "onthouden",
+    "achterhouden"
+   ],
+   "a": "behouden",
+   "en": "The company wants to keep all its employees despite the crisis.",
+   "x": "<b>behouden</b> = houden, niet kwijtraken: <i>retain, preserve</i>. Formeel; niet scheidbaar. <i>Het behoud van de natuur</i> = <i>conservation</i>.",
+   "rule": "Houden met een voorvoegsel"
+  },
+  {
+   "q": "De politie heeft twee verdachten ___.",
+   "o": [
+    "aangehouden",
+    "opgehouden",
+    "behouden"
+   ],
+   "a": "aangehouden",
+   "en": "The police have arrested two suspects.",
+   "x": "<b>aanhouden</b> = arresteren: <i>arrest, detain</i>. De <i>aanhouding</i>.",
+   "rule": "Houden met een voorvoegsel"
+  },
+  {
+   "q": "Het slechte weer houdt nog de hele week ___.",
+   "o": [
+    "aan",
+    "op",
+    "in"
+   ],
+   "a": "aan",
+   "en": "The bad weather will continue all week.",
+   "x": "<b>aanhouden</b> ook = doorgaan, blijven: <i>continue, persist</i>. <i>Aanhoudende regen</i>. En: <i>je jas aanhouden</i> = niet uittrekken.",
+   "rule": "Houden met een voorvoegsel"
+  },
+  {
+   "q": "De getuige werd ervan verdacht informatie ___ te houden.",
+   "o": [
+    "achter",
+    "in",
+    "af"
+   ],
+   "a": "achter",
+   "en": "The witness was suspected of withholding information.",
+   "x": "<b>achterhouden</b> = niet geven of vertellen: <i>withhold, keep back</i>.",
+   "rule": "Houden met een voorvoegsel"
+  },
+  {
+   "q": "Wat houdt dat precies ___, een vaste aanstelling?",
+   "o": [
+    "in",
+    "aan",
+    "op"
+   ],
+   "a": "in",
+   "en": "What exactly does that mean, a permanent appointment?",
+   "x": "<b>inhouden</b> = betekenen: <i>mean, involve</i>. <i>Wat houdt het werk in?</i> De <i>inhoud</i> = <i>content(s)</i>.",
+   "rule": "Houden met een voorvoegsel"
+  },
+  {
+   "q": "Ze kon haar tranen niet meer ___.",
+   "o": [
+    "inhouden",
+    "behouden",
+    "achterhouden"
+   ],
+   "a": "inhouden",
+   "en": "She couldn't hold back her tears any longer.",
+   "x": "<b>inhouden</b> ook = tegenhouden (gevoel, adem): <i>hold back, hold in</i>. En: geld <i>inhouden</i> op je salaris = <i>deduct</i>.",
+   "rule": "Houden met een voorvoegsel"
+  },
+  {
+   "q": "Ik kan zijn naam nooit ___.",
+   "o": [
+    "onthouden",
+    "behouden",
+    "inhouden"
+   ],
+   "a": "onthouden",
+   "en": "I can never remember his name.",
+   "x": "<b>onthouden</b> = in je geheugen houden: <i>remember</i>. Niet scheidbaar: <i>onthield, onthouden</i>. <i>Onthoud dat!</i>",
+   "rule": "Houden met een voorvoegsel"
+  },
+  {
+   "q": "Bij de stemming ___ drie leden zich van stemming.",
+   "o": [
+    "onthielden",
+    "behielden",
+    "hielden op"
+   ],
+   "a": "onthielden",
+   "en": "In the vote three members abstained.",
+   "x": "<b>zich onthouden van</b> = niet doen: <i>abstain from</i>. Formeel, vooral politiek: <i>zich van stemming onthouden</i>.",
+   "rule": "Houden met een voorvoegsel"
+  }
+ ],
+ "laten": [
+  {
+   "q": "Ik ___ mijn fiets morgen repareren.",
+   "o": [
+    "laat",
+    "verlaat",
+    "toelaat"
+   ],
+   "a": "laat",
+   "en": "I'm having my bike repaired tomorrow.",
+   "x": "<b>laten</b> + infinitief = iemand anders het laten doen: <i>have something done</i>. Ook: <i>Laat maar!</i> = <i>never mind</i>; <i>laten vallen</i> = <i>drop</i>.",
+   "rule": "Laten met een voorvoegsel"
+  },
+  {
+   "q": "Bij brand moet u het gebouw direct ___.",
+   "o": [
+    "verlaten",
+    "achterlaten",
+    "uitlaten"
+   ],
+   "a": "verlaten",
+   "en": "In case of fire you must leave the building immediately.",
+   "x": "<b>verlaten</b> = weggaan uit: <i>leave</i> (formeel). Niet scheidbaar: <i>verliet, verlaten</i>. Bijvoeglijk: <i>een verlaten straat</i> = <i>deserted</i>.",
+   "rule": "Laten met een voorvoegsel"
+  },
+  {
+   "q": "Je kunt je op hem ___: hij doet altijd wat hij belooft.",
+   "o": [
+    "verlaten",
+    "toelaten",
+    "inlaten"
+   ],
+   "a": "verlaten",
+   "en": "You can rely on him: he always does what he promises.",
+   "x": "<b>zich verlaten op</b> = vertrouwen op: <i>rely on</i>. Formeel.",
+   "rule": "Laten met een voorvoegsel"
+  },
+  {
+   "q": "Na vijf jaar cel werd hij eindelijk ___.",
+   "o": [
+    "vrijgelaten",
+    "losgelaten",
+    "nagelaten"
+   ],
+   "a": "vrijgelaten",
+   "en": "After five years in prison he was finally released.",
+   "x": "<b>vrijlaten</b> = uit de gevangenis laten gaan: <i>release, set free</i>. De <i>vrijlating</i>.",
+   "rule": "Laten met een voorvoegsel"
+  },
+  {
+   "q": "Toen hij stierf, liet hij zijn kinderen een groot huis ___.",
+   "o": [
+    "na",
+    "achter",
+    "over"
+   ],
+   "a": "na",
+   "en": "When he died, he left his children a big house.",
+   "x": "<b>nalaten</b> = na je dood geven: <i>leave, bequeath</i>. De <i>nalatenschap</i>. Ook: <i>Hij liet na te bellen</i> = deed het niet (<i>failed to</i>).",
+   "rule": "Laten met een voorvoegsel"
+  },
+  {
+   "q": "Laat geen waardevolle spullen ___ in de auto.",
+   "o": [
+    "achter",
+    "los",
+    "over"
+   ],
+   "a": "achter",
+   "en": "Don't leave any valuables behind in the car.",
+   "x": "<b>achterlaten</b> = laten liggen of blijven als je weggaat: <i>leave behind</i>. <i>Een bericht achterlaten</i> = <i>leave a message</i>.",
+   "rule": "Laten met een voorvoegsel"
+  },
+  {
+   "q": "Je moet het verleden ___ en verder gaan met je leven.",
+   "o": [
+    "loslaten",
+    "vrijlaten",
+    "toelaten"
+   ],
+   "a": "loslaten",
+   "en": "You have to let go of the past and move on with your life.",
+   "x": "<b>loslaten</b> = niet meer vasthouden: <i>let go (of)</i>. Letterlijk (<i>laat mijn hand los</i>) en figuurlijk.",
+   "rule": "Laten met een voorvoegsel"
+  },
+  {
+   "q": "Laat het maar aan mij ___; ik regel het wel.",
+   "o": [
+    "over",
+    "toe",
+    "na"
+   ],
+   "a": "over",
+   "en": "Leave it to me; I'll sort it out.",
+   "x": "<b>overlaten aan</b> = iemand anders laten beslissen of doen: <i>leave to</i>. Ook: <i>Dat laat te wensen over</i> = het is niet goed genoeg.",
+   "rule": "Laten met een voorvoegsel"
+  },
+  {
+   "q": "De minister wilde zich niet ___ over de zaak.",
+   "o": [
+    "uitlaten",
+    "inlaten",
+    "verlaten"
+   ],
+   "a": "uitlaten",
+   "en": "The minister did not want to comment on the matter.",
+   "x": "<b>zich uitlaten over</b> = je mening geven: <i>comment on, express a view on</i>. Formeel.",
+   "rule": "Laten met een voorvoegsel"
+  },
+  {
+   "q": "Ik moet de hond nog even ___.",
+   "o": [
+    "uitlaten",
+    "loslaten",
+    "vrijlaten"
+   ],
+   "a": "uitlaten",
+   "en": "I still have to walk the dog.",
+   "x": "<b>de hond uitlaten</b> = met de hond naar buiten gaan: <i>walk the dog</i>.",
+   "rule": "Laten met een voorvoegsel"
+  },
+  {
+   "q": "U heeft maar twee dingen; zal ik u even ___?",
+   "o": [
+    "voorlaten",
+    "toelaten",
+    "overlaten"
+   ],
+   "a": "voorlaten",
+   "en": "You only have two items; shall I let you go first?",
+   "x": "<b>iemand voorlaten</b> = iemand eerst laten gaan: <i>let someone go first</i> (in de rij, bij de kassa).",
+   "rule": "Laten met een voorvoegsel"
+  },
+  {
+   "q": "Ze is ___ tot de opleiding geneeskunde.",
+   "o": [
+    "toegelaten",
+    "voorgelaten",
+    "ingelaten"
+   ],
+   "a": "toegelaten",
+   "en": "She has been admitted to the medical degree.",
+   "x": "<b>toelaten (tot)</b> = binnenlaten, toestaan: <i>admit, allow</i>. De <i>toelating</i> = <i>admission</i>. <i>Dat kan ik niet toelaten</i> = toestaan.",
+   "rule": "Laten met een voorvoegsel"
+  },
+  {
+   "q": "Je moet je niet ___ met die criminelen.",
+   "o": [
+    "inlaten",
+    "uitlaten",
+    "verlaten"
+   ],
+   "a": "inlaten",
+   "en": "You shouldn't get involved with those criminals.",
+   "x": "<b>zich inlaten met</b> = contact hebben met (iets of iemand slechts): <i>get involved with, associate with</i>.",
+   "rule": "Laten met een voorvoegsel"
+  }
+ ]
 }
