@@ -645,6 +645,75 @@
   // Woorden per situatie: concrete words for describing a picture or understanding an exam text (data: thema_<id>)
   // Op Niveau chapters (H6 comes when its words are in vocabulary.json)
   const OP_NIVEAU = [[1, 'Positief'], [2, 'Sociaal'], [3, 'Progressief'], [4, 'Internationaal'], [5, 'Creatief']];
+  // Op Niveau irregular verbs per chapter: the lists Onregelmatige werkwoorden (H3 p.133, H4) plus the irregular
+  // verbs inside the chapter's preposition list. [infinitief, imperfectum ev, mv, hulpwerkwoord, deelwoord, English, voorbeeld]
+  const ONREG_OP_NIVEAU = {
+    3: [
+      ['verstaan', 'verstond', 'verstonden', 'heeft', 'verstaan', 'to understand (hear)', 'Sorry, ik kon je niet verstaan.'],
+      ['bewegen', 'bewoog', 'bewogen', 'heeft', 'bewogen', 'to move', 'Hij bewoog zich langzaam door de kamer.'],
+      ['bewijzen', 'bewees', 'bewezen', 'heeft', 'bewezen', 'to prove', 'Kun je bewijzen dat je gelijk hebt?'],
+      ['blazen', 'blies', 'bliezen', 'heeft', 'geblazen', 'to blow', 'De wind blies hard.'],
+      ['knijpen', 'kneep', 'knepen', 'heeft', 'geknepen', 'to pinch / squeeze', 'Ze kneep even in zijn arm.'],
+      ['spijten', 'speet', 'speten', 'heeft', 'gespeten', 'to regret (het spijt me)', 'Het speet hem dat hij te laat was.'],
+      ['verwerpen', 'verwierp', 'verwierpen', 'heeft', 'verworpen', 'to reject', 'De Tweede Kamer verwierp het voorstel.'],
+      ['wrijven', 'wreef', 'wreven', 'heeft', 'gewreven', 'to rub', 'Hij wreef in zijn ogen van vermoeidheid.'],
+      ['zwerven', 'zwierf', 'zwierven', 'heeft', 'gezworven', 'to wander / roam', 'Hij zwierf jarenlang door Europa.'],
+      ['begraven', 'begroef', 'begroeven', 'heeft', 'begraven', 'to bury', 'Ze hebben de hond in de tuin begraven.'],
+      ['vouwen', 'vouwde', 'vouwden', 'heeft', 'gevouwen', 'to fold (gemengd: deelwoord op -en)', 'Ze vouwde de brief dubbel.'],
+      ['ontkomen (aan)', 'ontkwam', 'ontkwamen', 'is', 'ontkomen', 'to escape / avoid', 'Je ontkomt niet aan de afwas.'],
+      ['uitgaan (van)', 'ging uit', 'gingen uit', 'is', 'uitgegaan', 'to assume', 'Ze ging ervan uit dat hij zou helpen.'],
+      ['toekomen (aan)', 'kwam toe', 'kwamen toe', 'is', 'toegekomen', 'to get round to', 'Ik kom niet toe aan het opruimen.'],
+      ['zich onderscheiden (van)', 'onderscheidde', 'onderscheidden', 'heeft', 'onderscheiden', 'to differ from (gemengd)', 'Dit product onderscheidt zich van de rest.'],
+    ],
+    4: [
+      ['gelden (voor)', 'gold', 'golden', 'heeft', 'gegolden', 'to apply / be valid', 'Vroeger gold er een andere norm.'],
+      ['gieten', 'goot', 'goten', 'heeft', 'gegoten', 'to pour', 'Het goot van de regen toen we aankwamen.'],
+      ['krimpen', 'kromp', 'krompen', 'is', 'gekrompen', 'to shrink', 'De trui is gekrompen in de was.'],
+      ['meten', 'mat', 'maten', 'heeft', 'gemeten', 'to measure', 'De dokter mat mijn bloeddruk.'],
+      ['sluipen', 'sloop', 'slopen', 'heeft/is', 'geslopen', 'to sneak', 'De kat sloop geruisloos door de tuin.'],
+      ['spuiten', 'spoot', 'spoten', 'heeft', 'gespoten', 'to spray', 'De brandweer spoot water op het vuur.'],
+      ['opspuiten', 'spoot op', 'spoten op', 'heeft', 'opgespoten', 'to reclaim land with sand', 'Er werd een eiland van zand opgespoten.'],
+      ['kiezen (voor)', 'koos', 'kozen', 'heeft', 'gekozen', 'to choose', 'Ze koos voor een carrière in de zorg.'],
+      ['lijden (onder)', 'leed', 'leden', 'heeft', 'geleden', 'to suffer', 'Het bedrijf leed onder de slechte economie.'],
+      ['stijgen', 'steeg', 'stegen', 'is', 'gestegen', 'to rise', 'Het aantal studenten is gestegen.'],
+      ['toenemen', 'nam toe', 'namen toe', 'is', 'toegenomen', 'to increase', 'Het aantal nam sterk toe.'],
+      ['afnemen', 'nam af', 'namen af', 'is', 'afgenomen', 'to decrease', 'Het aantal is licht afgenomen.'],
+      ['gelijk blijven', 'bleef gelijk', 'bleven gelijk', 'is', 'gelijk gebleven', 'to stay the same', 'De prijs is gelijk gebleven.'],
+      ['blijken (uit)', 'bleek', 'bleken', 'is', 'gebleken', 'to turn out / appear', 'Uit de grafiek bleek dat het aantal steeg.'],
+      ['onderbreken', 'onderbrak', 'onderbraken', 'heeft', 'onderbroken', 'to interrupt', 'Hij onderbrak de spreker.'],
+      ['overschrijden', 'overschreed', 'overschreden', 'heeft', 'overschreden', 'to exceed / cross', 'Ze overschreden de grens.'],
+      ['terugschuiven', 'schoof terug', 'schoven terug', 'heeft/is', 'teruggeschoven', 'to push back', 'Hij schoof zijn stoel terug.'],
+      ['toegeven (aan)', 'gaf toe', 'gaven toe', 'heeft', 'toegegeven', 'to admit / give in', 'Ik gaf toe dat ik fout zat.'],
+      ['omgaan (met)', 'ging om', 'gingen om', 'is', 'omgegaan', 'to deal with', 'Hoe ging je om met de stress?'],
+      ['omspringen (met)', 'sprong om', 'sprongen om', 'is', 'omgesprongen', 'to handle', 'Hij sprong zorgvuldig om met zijn spullen.'],
+      ['in aanraking komen (met)', 'kwam in aanraking', 'kwamen in aanraking', 'is', 'in aanraking gekomen', 'to come into contact with', 'Op mijn werk kwam ik in aanraking met andere talen.'],
+    ],
+  };
+  // type the row: imperfectum and perfectum with its helper verb (koos, heeft gekozen)
+  function onregOpNiveauItems(ch) {
+    return (ONREG_OP_NIVEAU[ch] || []).map(([inf, s, p, aux, pp, en, ex]) => {
+      const auxes = aux.split('/');
+      const ans = [];
+      auxes.forEach(a => [', ', ' / ', ' '].forEach(sep => ans.push(s + sep + a + ' ' + pp)));
+      return {
+        kind: 'typed', key: 'onon:' + inf, title: 'H' + ch + ' onregelmatig',
+        q: '<b>' + esc(inf) + '</b> <span class="q-hint">' + esc(en) + '</span>' +
+          '<span class="q-how"><br><span class="q-hint">typ: imperfectum, perfectum met heeft of is (bv. koos, heeft gekozen)</span></span>',
+        a: ans, show: s + ', ' + auxes[0] + ' ' + pp,
+        x: '<b>' + esc(inf) + '</b>: ' + esc(s) + ' / ' + esc(p) + ' &middot; ' + esc(aux) + ' ' + esc(pp) + '<br><i>' + esc(ex) + '</i>',
+        rule: 'Onregelmatig: leer de rij',
+        diagnose: g => {
+          const n = norm(g).replace(/[,/]/g, ' ').replace(/\s+/g, ' ');
+          const impOk = n.startsWith(norm(s) + ' '), ppOk = n.endsWith(' ' + norm(pp));
+          if (impOk && !ppOk) return 'Perfectum fout';
+          if (!impOk && ppOk && !auxes.some(a => n.endsWith(a + ' ' + norm(pp)))) return 'Hulpwerkwoord: heeft of is?';
+          if (!impOk && ppOk) return 'Imperfectum fout';
+          if (impOk && ppOk) return 'Hulpwerkwoord: heeft of is?';
+          return null;
+        },
+      };
+    });
+  }
   const THEMES = [
     ['kleding', 'Kleding'],
     ['uiterlijk', 'Uiterlijk'],
@@ -821,6 +890,8 @@
         { id: 'zwak-sterk-rij', label: 'De hele rij typen: werkte, gewerkt / liep, gelopen', build: d => verbRowItems(d.verbs) },
         { id: 'sterk-zwak', label: 'Eén vorm typen: sterk en zwak door elkaar', build: d => stamItems(d.verbs) },
         { id: 'regel-toepassen', label: 'Regel toepassen: typ imperfectum en perfectum', build: d => ruleApplyItems(d.verbs) },
+        { id: 'h3-onregelmatig', label: 'Op Niveau H3: onregelmatige werkwoorden', build: () => onregOpNiveauItems(3) },
+        { id: 'h4-onregelmatig', label: 'Op Niveau H4: onregelmatige werkwoorden', build: () => onregOpNiveauItems(4) },
       ] },
     { id: 'werkwoordrenner', group: 'Werkwoorden', engine: 'runner', title: 'Werkwoordrenner', sub: "Quick choices: d, t or dt ('t kofschip), hebben or zijn, had or was",
       topics: [
@@ -1026,5 +1097,5 @@
   function allItems(game, d) { return game.topics.flatMap(t => tagged(t, d)); }
   function tagged(t, d) { return t.build(d).map(it => { it.topic = t.label; it.topicId = t.id; return it; }); }
 
-  global.SpeelhalBanks = { GAMES, loadAll, esc, itemsFor, allItems };
+  global.SpeelhalBanks = { GAMES, loadAll, esc, itemsFor, allItems, ONREG_OP_NIVEAU };
 })(window);

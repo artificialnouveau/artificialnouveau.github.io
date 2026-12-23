@@ -136,7 +136,7 @@
   window.SpeelhalCurrentItems = () => (current ? current.S.items : null);
 
   // ---------- screens ----------
-  function show(id) { ['hub', 'stage', 'end', 'rules'].forEach(s => { $('#' + s).hidden = s !== id; }); window.scrollTo(0, 0); }
+  function show(id) { ['hub', 'stage', 'end', 'rules', 'party'].forEach(s => { $('#' + s).hidden = s !== id; }); window.scrollTo(0, 0); }
 
   // ---------- hub: topics grouped by what you practise ----------
   // Each row is one skill. Its parts are game topics ('game/topic'); play is the
@@ -212,8 +212,10 @@
       // one card per chapter of the book: its words, idioms and verbs with a preposition, and the grammar of the chapter (H6 to come)
       { title: 'H1 Positief', sub: 'Karakter en positief denken; omdat / daarom, structuurwoorden, een wens met zou', play: 'opniveau/h1-woorden', parts: ['opniveau/h1-woorden', 'opniveau/h1-uitdrukkingen', 'opniveau/h1-voorzetsels', 'conjuncties/reden', 'zinnenbouwer/voegwoorden', 'schrijven/verbinders', 'zou/wens'] },
       { title: 'H2 Sociaal', sub: 'Online, fietsetiquette, sociaal gedrag; passief met modaal, er, zou', play: 'opniveau/h2-woorden', parts: ['opniveau/h2-woorden', 'opniveau/h2-uitdrukkingen', 'opniveau/h2-voorzetsels', 'zou/onzeker', 'passief/modaal', 'er/er-of-niet', 'er/er-vz'] },
-      { title: 'H3 Progressief', sub: 'Er in alle vormen, passief, waar + voorzetsel, argumenteren', play: 'opniveau/h3-woorden', parts: ['opniveau/h3-woorden', 'opniveau/h3-uitdrukkingen', 'opniveau/h3-voorzetsels', 'er/er-vz', 'er/verwijzen', 'zinnenbouwer/het-er', 'zinnenbouwer/er-splitsen', 'passief/tijden', 'betoog/opbouw'] },
-      { title: 'H4 Internationaal', sub: 'Imperfectum, perfectum, plusquamperfectum, zou (irrealis), grafieken beschrijven', play: 'opniveau/h4-woorden', parts: ['opniveau/h4-woorden', 'opniveau/h4-uitdrukkingen', 'opniveau/h4-voorzetsels', 'werkwoordbaas/imperfectum', 'werkwoordbaas/perfectum', 'werkwoordbaas/plusquamperfectum', 'werkwoordrenner/welke-tijd', 'zou/irrealis', 'situaties/grafieken-cijfers', 'combinaties/grafiek'] },
+      { title: 'H3 Progressief', sub: 'Er in alle vormen, passief, waar + voorzetsel, argumenteren', play: 'opniveau/h3-woorden', parts: ['opniveau/h3-woorden', 'opniveau/h3-uitdrukkingen', 'opniveau/h3-voorzetsels', 'werkwoordbaas/h3-onregelmatig', 'er/er-vz', 'er/verwijzen', 'zinnenbouwer/het-er', 'zinnenbouwer/er-splitsen', 'passief/tijden', 'betoog/opbouw'] },
+      { title: 'H4 Internationaal', sub: 'Imperfectum, perfectum, plusquamperfectum, zou (irrealis), grafieken beschrijven', play: 'opniveau/h4-woorden', parts: ['opniveau/h4-woorden', 'opniveau/h4-uitdrukkingen', 'opniveau/h4-voorzetsels', 'werkwoordbaas/h4-onregelmatig', 'werkwoordbaas/imperfectum', 'werkwoordbaas/perfectum', 'werkwoordbaas/plusquamperfectum', 'werkwoordrenner/welke-tijd', 'zou/irrealis', 'situaties/grafieken-cijfers', 'combinaties/grafiek'] },
+      // review of H3 and H4 for the Party & taal lesson: vocabulary, verb + preposition and irregular verbs, mixed
+      { title: 'Party & taal: herhaling H3 en H4', sub: 'Herhalingsopdracht: de woorden en uitdrukkingen van H3 en H4, werkwoorden met een vast voorzetsel en de onregelmatige werkwoorden (typ: koos, heeft gekozen). Speel alles mengt ze; Toets geeft 20 vragen zonder game over.', play: 'opniveau/h3-woorden', parts: ['opniveau/h3-woorden', 'opniveau/h4-woorden', 'opniveau/h3-uitdrukkingen', 'opniveau/h4-uitdrukkingen', 'opniveau/h3-voorzetsels', 'opniveau/h4-voorzetsels', 'werkwoordbaas/h3-onregelmatig', 'werkwoordbaas/h4-onregelmatig'] },
       { title: 'H5 Creatief', sub: 'Als ik jou was, die / dat / waar, zou bij onzekere informatie', play: 'opniveau/h5-woorden', parts: ['opniveau/h5-woorden', 'opniveau/h5-uitdrukkingen', 'zou/irrealis', 'zou/onzeker', 'grammatica/die-dat'] },
     ] },
   ];
@@ -221,7 +223,7 @@
   // one score for several topics: all their recent answers together
   // CEFR level of each card, so you can see what to do first on the way to B2
   const CEFR = {
-    'H1 Positief': 'B2', 'H2 Sociaal': 'B2', 'H3 Progressief': 'B2', 'H4 Internationaal': 'B2', 'H5 Creatief': 'B2',
+    'H1 Positief': 'B2', 'H2 Sociaal': 'B2', 'H3 Progressief': 'B2', 'H4 Internationaal': 'B2', 'Party & taal: herhaling H3 en H4': 'B2', 'H5 Creatief': 'B2',
     'Woordenschat': 'B2', 'Woorden die op elkaar lijken': 'B1', 'Woorden per situatie': 'B1', 'Cijfers, grafieken en tabellen': 'B1', 'Veelgebruikte zinnen': 'B1', 'Spreken': 'B1',
     'Woordcombinaties': 'B2', 'Plegen': 'B2', 'Raken': 'B2', 'Gaan': 'B1', 'Stellen': 'B2', 'Kijken': 'B1', 'Leiden': 'B2', 'Lichten': 'B2',
     'Geven': 'B1', 'Staan': 'B1', 'Vallen': 'B1', 'Denken': 'B1', 'Vangen': 'B2', 'Maken': 'B1', 'Slaan': 'B1', 'Doen': 'B1', 'Zetten': 'B1', 'Halen': 'B1', 'Werken': 'B1', 'Lopen': 'B1', 'Houden': 'B1', 'Laten': 'B1',
@@ -475,7 +477,7 @@
   });
   // Hub: a slim Dagmix bar, a search box, tabs (Werk hieraan + the SKILLS groups) and one panel.
   // games.hubTab remembers the tab; typing in the search box shows matching cards from every group.
-  const TABS = [{ id: 'werk', label: 'Werk hieraan' }, ...SKILLS.map(gr => ({ id: gr.group, label: gr.group }))];
+  const TABS = [{ id: 'werk', label: 'Werk hieraan' }, ...SKILLS.map(gr => ({ id: gr.group, label: gr.group })), { id: 'samen', label: 'Samen spelen' }];
   function renderHub() {
     stopCurrent();
     const tab = currentTab();
@@ -507,7 +509,19 @@
     return changed;
   }
 
+  // Samen spelen (core/games-party.js): group games outside the session, nothing is scored or saved
+  async function startParty(id) {
+    stopCurrent();
+    let data;
+    const nav = navSeq;
+    try { data = await loadAll(); } catch (e) { showDataError(e); return; }
+    if (nav !== navSeq) return;
+    store.set('games.hubTab', 'samen'); // Stop brings you back to the Samen spelen tab
+    if (!window.SpeelhalParty.start(id, data, $('#party'))) { location.hash = '#/'; return; }
+    show('party');
+  }
   function stopCurrent() {
+    if (window.SpeelhalParty) window.SpeelhalParty.stop();
     closeRuleSheet();
     if (current && current.S) current.S.stopped = true;
     if (current && current.engine) current.engine.stop();
@@ -677,6 +691,7 @@
     }
     const tab = currentTab();
     if (tab === 'werk') { panel.innerHTML = hubFocusHtml() + hubCommonHtml(); return; }
+    if (tab === 'samen') { panel.innerHTML = window.SpeelhalParty.panelHtml(); return; }
     const gr = SKILLS.find(g => g.group === tab);
     // easiest first: A2, then B1, then B2 (the order within a level stays as written)
     const byLevel = gr.rows.map((r, i) => [r, i]).sort((x, y) => cefrOf(x[0].title).localeCompare(cefrOf(y[0].title)) || x[1] - y[1]).map(x => x[0]);
@@ -857,6 +872,8 @@
     const tt = /^#\/toets\/(kaart|groep)\/([\w-]+)$/.exec(location.hash);
     if (tt) { startCard(tt[2], false, tt[1]); return; }
     if (location.hash === '#/voortgang') { renderProgress(); return; }
+    const sp = /^#\/samen\/([\w-]+)$/.exec(location.hash);
+    if (sp) { startParty(sp[1]); return; }
     const r = /^#\/regels\/([\w-]+)(?:\/([\w-]+))?$/.exec(location.hash);
     if (r) { renderRules(r[1], r[2]); return; }
     // #/spel/<game>[/<topic>|/fouten][/zwaar]
@@ -872,7 +889,7 @@
     if (!$('#ruleSheet').hidden) { if (e.key === 'Escape' || e.key === '?') { e.preventDefault(); closeRuleSheet(); } return; }
     if (e.key === '?' && current && !$('#stage').hidden && e.target.tagName !== 'INPUT' && e.target.tagName !== 'TEXTAREA') { e.preventDefault(); openRuleSheet(); return; }
     if (Feedback.go && !$('#stage').hidden && (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowRight')) { e.preventDefault(); Feedback.go(); return; }
-    if (e.key === 'Escape' && !$('#stage').hidden) { location.hash = '#/'; return; }
+    if (e.key === 'Escape' && (!$('#stage').hidden || !$('#party').hidden)) { location.hash = '#/'; return; }
     if (e.target.tagName === 'INPUT') return;
     if (current && current.engine && !Feedback.go) current.engine.key(e);
   };
