@@ -89,7 +89,6 @@ code{background:#f2f2f2;padding:0 3px;border-radius:2px;font-size:12px;font-fami
   <button class="btn" onclick="window.print()">Print / Sla op als PDF</button>
   <label><input type="checkbox" id="lvB1" onchange="renderVocab()"> B1</label>
   <label><input type="checkbox" id="lvB2" checked onchange="renderVocab()"> B2 (kern)</label>
-  <label><input type="checkbox" id="lvC1" checked onchange="renderVocab()"> C1 (gevorderd)</label>
   <span class="sp"></span>
   <a href="studieplan.html">&larr; Studieplan</a>
 </div>
@@ -280,11 +279,11 @@ function wtype(w){
   return 'Overig';
 }
 const TYPE_ORDER=['Werkwoorden','Zelfstandige naamwoorden','Bijvoeglijke naamwoorden','Bijwoorden','Verbindingswoorden','Voorzetsels','Uitdrukkingen','Overig'];
-const LVL_LABEL={B1:'B1 (basis)',B2:'B2 (kern)',C1:'C1 (gevorderd)'};
+const LVL_LABEL={B1:'B1 (basis)',B2:'B2 (kern)'};
 
 function renderVocab(){
   const root=document.getElementById('vocab'); if(!VOCAB) return;
-  const levels=['B1','B2','C1'].filter(l=>document.getElementById('lv'+l).checked);
+  const levels=['B1','B2'].filter(l=>document.getElementById('lv'+l).checked);
   if(!levels.length){ root.innerHTML='<div class="loading">Kies minstens één niveau hierboven.</div>'; return; }
   let html='';
   levels.forEach((lvl,li)=>{

@@ -21,7 +21,7 @@ const VT_THEMES = [
 ];
 const VT_OVERIG = 'Algemeen';
 const VT_ORDER = VT_THEMES.map(t => t.label).concat(VT_OVERIG);
-const VT_LVLS = ['B1','B2','C1'];
+const VT_LVLS = ['B1','B2'];
 const VT_CHUNK = 20;
 function vtLoad(){ return store.get('vocabThemesDone', {}); }
 function vtSave(){ store.set('vocabThemesDone', VT_DONE); }
@@ -29,11 +29,10 @@ function vtDkey(l,t){ return l + '|' + t; }
 function vtEsc(s){ return String(s).replace(/'/g, "\\'"); }
 function vtShortEn(en){ return en ? en.split('/')[0].split(';')[0].split('(')[0].trim() : en; }
 function vtThemeOf(w){ const t = w.tags || []; for (const th of VT_THEMES){ if (th.tags.some(x => t.includes(x))) return th.label; } return VT_OVERIG; }
-// Levels follow corpus frequency (wordfreq Zipf of the headword): B1 = top ~3.000 words, B2 = ~3.000-8.000, C1 = rarer.
+// Levels follow corpus frequency (wordfreq Zipf of the headword): B1 = top ~3.000 words, B2 = everything rarer.
 const VT_BANDS = {
   B1: '<b>B1</b>: de ongeveer 3.000 meest gebruikte woorden van het Nederlands.',
-  B2: '<b>B2</b>: de woorden op plek ~3.000 tot ~8.000 in frequentie, plus alle woorden uit <b>Op Niveau</b>.',
-  C1: '<b>C1</b>: minder frequente woorden (voorbij de top ~8.000).'
+  B2: '<b>B2</b>: alle minder frequente woorden (voorbij de top ~3.000), plus alle woorden uit <b>Op Niveau</b>.'
 };
 let VT_LEVEL = (() => { const l = store.get('vocabLevel', 'B1'); return VT_LVLS.includes(l) ? l : 'B1'; })();
 function vtLevels(){ return [VT_LEVEL]; }

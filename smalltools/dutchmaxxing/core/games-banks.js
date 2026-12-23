@@ -321,7 +321,7 @@
   }
   // step 1 of the sterk/zwak card: what kind of verb is it? (zwak, sterk or gemengd)
   const verbKind = v => v.pattern === 'regular' ? 'zwak' : v.pattern === 'mixed' ? 'gemengd' : 'sterk';
-  const rowVerbs = verbs => verbs.filter(v => v.imp_s && v.imp_s !== '-' && v.pp && v.pp !== '-' && !/\s/.test(v.imp_s) && /heeft|is/.test(v.aux) && v.level !== 'C1' && v.pattern !== 'modal' && !/oneself|remember/.test(v.en || '') && !IMPERSONAL.test(v.inf));
+  const rowVerbs = verbs => verbs.filter(v => v.imp_s && v.imp_s !== '-' && v.pp && v.pp !== '-' && !/\s/.test(v.imp_s) && /heeft|is/.test(v.aux) && v.pattern !== 'modal' && !/oneself|remember/.test(v.en || '') && !IMPERSONAL.test(v.inf));
   // verbs without an ik-form (het gebeurt, het regent): no 'ik' questions
   const IMPERSONAL = /^(gebeuren|regenen|sneeuwen|vriezen|dooien|onweren|lukken|mislukken|bevallen|ontbreken|schelen)$/;
   // present tense: ik + stem, hij + stem + t; the few verbs whose stem the spelling rule gets wrong

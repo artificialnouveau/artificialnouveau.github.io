@@ -391,7 +391,7 @@ function onRenderSetup() {
       <div class="on-row">
         <span class="on-row-label">Niveau</span>
         <div class="on-chip-row">
-          ${['A2', 'B1', 'B2', 'C1'].map(lvl => `
+          ${['A2', 'B1', 'B2'].map(lvl => `
             <button class="on-chip ${onState.levels.has(lvl) ? 'active' : ''}" onclick="onToggleLevel('${lvl}')">${lvl}</button>
           `).join('')}
         </div>

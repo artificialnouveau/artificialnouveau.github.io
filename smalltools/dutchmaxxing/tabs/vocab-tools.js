@@ -7,7 +7,7 @@
 
 const PM_BASE_VERBS = ['denken','doen','gaan','geven','halen','houden','kijken','laten','leggen','leiden','lichten','lopen','maken','slaan','staan','stellen','vallen','vangen','werken','zetten'];
 const PM_PREFIXES = ['aan','af','be','bij','door','her','in','mee','na','neer','om','ont','op','over','samen','terug','uit','ver','voor','weg'];
-const PM_LEVEL_COLORS = { A2: '#2d8a56', B1: 'var(--mondrian-blue)', B2: '#e67e22', C1: '#D40920' };
+const PM_LEVEL_COLORS = { A2: '#2d8a56', B1: 'var(--mondrian-blue)', B2: '#e67e22' };
 let pmMatrixData = null; // { [prefix]: { [base]: wordObj } }
 let pmHighlightRow = null;
 let pmHighlightCol = null;
@@ -328,7 +328,7 @@ function renderWoordboomTheme(themeTag) {
   }
 
   // Sort by level then alphabetically
-  var levelOrder = ['A2','B1','B2','C1'];
+  var levelOrder = ['A2','B1','B2'];
   words.sort(function(a, b) {
     var d = levelOrder.indexOf(a.level) - levelOrder.indexOf(b.level);
     return d !== 0 ? d : a.nl.localeCompare(b.nl);
@@ -460,7 +460,7 @@ async function initWoordfamilies() {
   });
   // Sort families by size
   const sorted = Object.entries(families).sort((a,b) => b[1].length - a[1].length);
-  const levelColors = { A2: '#2d8a56', B1: 'var(--mondrian-blue)', B2: '#e67e22', C1: '#D40920' };
+  const levelColors = { A2: '#2d8a56', B1: 'var(--mondrian-blue)', B2: '#e67e22' };
   const familyColors = TAG_COLORS;
 
   let html = '<div class="wf-grid">';
@@ -468,7 +468,7 @@ async function initWoordfamilies() {
     const name = fam.replace('-familie', '');
     const color = familyColors[fam] || '#333';
     // Sort words by level then alphabetically
-    const levelOrder = ['A2','B1','B2','C1'];
+    const levelOrder = ['A2','B1','B2'];
     words.sort((a,b) => {
       const d = levelOrder.indexOf(a.level) - levelOrder.indexOf(b.level);
       return d !== 0 ? d : a.nl.localeCompare(b.nl);
@@ -661,12 +661,12 @@ function toggleAllWtExportCards(on) {
 function exportWoordboomPDF() {
   var siteUrl = 'artificialnouveau.com/smalltools/dutchmaxxing';
   var lc = PM_LEVEL_COLORS;
-  var levelOrder = ['A2','B1','B2','C1'];
+  var levelOrder = ['A2','B1','B2'];
 
   // Read filter state from export panel
   var activeLevels = [];
   document.querySelectorAll('.wt-export-lvl-btn.active').forEach(function(b) { activeLevels.push(b.dataset.lvl); });
-  if (activeLevels.length === 0) activeLevels = ['A2','B1','B2','C1'];
+  if (activeLevels.length === 0) activeLevels = ['A2','B1','B2'];
 
   var activeCards = new Set();
   document.querySelectorAll('.wt-export-card-btn.active').forEach(function(b) { activeCards.add(b.dataset.card); });
@@ -745,7 +745,7 @@ function exportWoordboomPDF() {
     if (card) { themeCards += card; themeCount++; }
   });
 
-  var levelLabel = activeLevels.length === 4 ? 'A2\u2013C1' : activeLevels.join(', ');
+  var levelLabel = activeLevels.length === 3 ? 'A2\u2013B2' : activeLevels.join(', ');
 
   var css = ''
     + 'body{font-family:Inter,sans-serif;max-width:1000px;margin:0 auto;padding:30px 20px;color:#111;font-size:10px;}'
