@@ -912,6 +912,44 @@
       return Object.assign({ kind: 'opdracht', key: prefix + ':' + it.title, rule: it.type === 'spreken' ? 'Spreken (getypt)' : 'Schrijven' }, it, { words: it.words.concat(extra) });
     });
   }
+  // Meervoud typen: de vriendin -> vriendinnen. Hand-written bank (every rule) plus the plurals given in vocabulary notes.
+  // '-' = geen meervoud. Apostrophes count here (auto's, not autos).
+  function plurItem(nl, plurals, en, x, rule, key) {
+    const none = plurals[0] === '-';
+    const a = none ? ['-', 'geen', 'geen meervoud', 'niets'] : plurals.flatMap(p => [p, 'de ' + p]);
+    return {
+      kind: 'write', html: true, keepPunct: true, key,
+      q: '<b>' + esc(nl) + '</b> &rarr; <b>de</b> <span class="q-gap">___</span> <span class="q-br">(meervoud' + (en ? ' · ' + esc(en) : '') + ')</span>',
+      a, show: none ? '- (geen meervoud)' : plurals[0], x: x || '', rule,
+      hint: 'Typ het meervoud. Bestaat er geen meervoud? Typ een streepje (-).', placeholder: 'Typ het meervoud...',
+    };
+  }
+  function plurBank(mv) {
+    const R = (mv && mv.rules) || {};
+    return L(mv && mv.words).map(w => plurItem(w.nl, w.a, w.en, (R[w.rule] ? '<b>' + esc(R[w.rule].t) + '</b>: ' : '') + w.x, 'Meervoud: ' + (R[w.rule] || {}).t, 'mv:' + w.nl));
+  }
+  function plurKind(head, pl) {
+    if (/'s$/.test(pl)) return 'apo';
+    if (/ën$/.test(pl)) return 'trema';
+    if (/heden$/.test(pl) && /heid$/.test(head)) return 'heid';
+    if (/s$/.test(pl) && pl.slice(0, -1) === head) return 's';
+    if (/eren$/.test(pl) && pl.slice(0, -4) === head) return 'eren';
+    if (pl === head + head.slice(-1) + 'en') return 'dubbel';
+    if (/v en$/.test(pl.slice(0, -2) + ' en') && /f$/.test(head)) return 'fv';
+    if (/zen$/.test(pl) && /s$/.test(head)) return 'sz';
+    const lv = /(aa|ee|oo|uu)([^aeiou])$/.exec(head);
+    if (lv && pl === head.slice(0, lv.index + 1) + lv[2] + 'en') return 'enkel';
+    return 'en';
+  }
+  function plurFromVocab(vocab, mv) {
+    const R = (mv && mv.rules) || {}, seen = new Set(L(mv && mv.words).map(w => w.nl));
+    return vocab.filter(v => (v.tags || []).includes('zelfstandig') && !seen.has(v.nl)).map(v => {
+      const m = /[Mm]eervoud:\s*(?:de\s+)?([\p{L}'-]+)/u.exec(v.note || '');
+      if (!m || /\s/.test(wordHead(v.nl)) || m[1].length < 3) return null;
+      const r = R[plurKind(wordHead(v.nl), m[1])] || {};
+      return plurItem(v.nl, [m[1]], String(v.en || '').split(' / ')[0], (r.t ? '<b>' + esc(r.t) + '</b>: ' + r.x : ''), 'Meervoud: ' + (r.t || '-en'), 'mvw:' + v.nl);
+    }).filter(Boolean);
+  }
   function writeItems(list, prefix) {
     return L(list).map(it => ({ kind: 'write', key: prefix + ':' + it.q, q: it.q, a: it.a, show: it.show || it.a[0], x: it.x || '', en: it.en || '', rule: it.rule || null, hint: it.hint || '' }));
   }
@@ -1176,6 +1214,12 @@
       topics: [
         ...OP_NIVEAU.map(([n, name]) => ({ id: 'h' + n, label: 'Op Niveau H' + n + ' ' + name + ': typ het woord in de zin', build: d => wordTypeItems(d.vocab, d.verbs, inChapter(n), 'wt') })),
         { id: 'alle', label: 'Alle woorden uit je woordenlijst', build: d => wordTypeItems(d.vocab, d.verbs, () => true, 'wt') },
+      ] },
+    { id: 'meervoud', group: 'Woorden', engine: 'typ', title: 'Meervoud', sub: 'Type the plural: -en, -s, \'s, -ën, -eren, spelling changes (vriendinnen, bomen, brieven) and words with no plural',
+      how: 'Typ het meervoud en druk Enter (de mag erbij). Geen meervoud? Typ een streepje (-). Hint: eerst de eerste letters, dan de helft. Na elk antwoord zie je de regel.',
+      topics: [
+        { id: 'regels', label: 'Meervoud: alle regels (vriendinnen, bomen, auto\'s, kinderen, geen meervoud)', build: d => plurBank(d.gram.meervoud) },
+        { id: 'woordenlijst', label: 'Meervoud: woorden uit je woordenlijst', build: d => plurFromVocab(d.vocab, d.gram.meervoud) },
       ] },
     { id: 'vervoegen', group: 'Werkwoorden', engine: 'typ', title: 'Vul in en vervoeg', sub: 'Type the verb phrase in the right form and order: Gisteren ___ niet aan de afwas (ik · ontkomen aan · imperfectum). Hint helps.',
       how: 'Typ alleen wat er op ___ hoort (het werkwoord, en wat er tussen staat) en druk Enter. Hoofdletters en leestekens tellen niet, spelling wel. Hint: eerst de eerste letters, dan de helft van elk woord. Weet ik niet: je ziet het antwoord (telt als fout).',

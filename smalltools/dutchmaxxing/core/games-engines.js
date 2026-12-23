@@ -454,7 +454,8 @@
     // 'ok' | 'accent' (right but accents off) | { note } (right, with a remark) | false
     function judge(it, val) {
       const v = val.trim();
-      const tryBoth = list => grade(v, list, NORM) ? 'ok' : grade(v, list, Object.assign({ diacritics: true }, NORM)) ? 'accent' : false;
+      const N = it.keepPunct ? { punct: 'trailing' } : NORM; // keepPunct: the apostrophe counts (auto's)
+      const tryBoth = list => grade(v, list, N) ? 'ok' : grade(v, list, Object.assign({ diacritics: true }, N)) ? 'accent' : false;
       if (it.kind === 'order') return tryBoth([it.t, ...(it.alt || [])].map(s => s.join(' ')));
       if (it.kind === 'write') return tryBoth(it.a);
       if (it.kind === 'pair') {
