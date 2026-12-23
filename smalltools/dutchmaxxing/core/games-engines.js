@@ -438,7 +438,7 @@
         input.placeholder = 'Typ het Nederlands...';
       } else if (it.kind === 'write') {
         q = it.html ? it.q : esc(it.q); hint = it.hint || 'Typ de hele zin.';
-        input.placeholder = 'Typ de zin...';
+        input.placeholder = it.placeholder || 'Typ de zin...';
       } else {
         q = gapHtml(it.q);
         const long = String(it.a).split(' ').length > 2;
@@ -869,6 +869,108 @@
     };
   }
 
+  // ======================================================================
+  // OPDRACHT: a free B2 exam task (schrijven, or spreken practised by typing). Live help while you type:
+  // the target words light up when you use them, word count, linking words; sentence starters on request.
+  // Then a checklist of the task points, the model answer, and you say yourself how it went.
+  // Your last text per task is kept (games.opdrachten), so you can improve it next time.
+  // ======================================================================
+  const LINKERS = ['want', 'omdat', 'doordat', 'daarom', 'daardoor', 'bovendien', 'echter', 'hoewel', 'toch', 'dus', 'kortom', 'ten eerste', 'ten tweede',
+    'ten slotte', 'enerzijds', 'anderzijds', 'aan de ene kant', 'aan de andere kant', 'zodat', 'terwijl', 'nadat', 'voordat', 'uiteindelijk', 'daarnaast',
+    'volgens mij', 'als ik jou was', 'opvallend is', 'tot slot', 'al met al', 'maar', 'toen'];
+  function opdracht(S, field, prompt) {
+    const wrap = el('div', 'op-wrap');
+    field.appendChild(wrap);
+    let live = false;
+    const saved = () => store.get('games.opdrachten', {});
+    const wordCount = t => (t.trim().match(/[\p{L}\d'-]+/gu) || []).length;
+    const used = (w, t) => { try { return new RegExp(w.re, 'iu').test(t); } catch (e) { return false; } };
+    const linkersIn = t => { const low = ' ' + t.toLowerCase().replace(/[^\p{L}\s]/gu, ' ').replace(/\s+/g, ' ') + ' '; return LINKERS.filter(l => low.includes(' ' + l + ' ')); };
+    function setup() {
+      const it = S.item();
+      live = true;
+      const tag = it.type === 'spreken' ? 'Spreken: typ wat je zou zeggen' : 'Schrijven';
+      prompt.innerHTML = '<div class="op-tag op-' + esc(it.type) + '">' + tag + '</div><div class="q op-title">' + esc(it.title) + '</div>' +
+        '<p class="op-q">' + esc(it.q) + '</p><ul class="op-points">' + it.points.map(p => '<li>' + esc(p) + '</li>').join('') + '</ul>';
+      const prev = saved()[it.key];
+      wrap.innerHTML =
+        '<div class="op-words"><span class="op-h">Gebruik er minstens 3:</span>' + it.words.map((w, i) => '<span class="op-w" data-w="' + i + '">' + esc(w.w) + '</span>').join('') + '</div>' +
+        '<textarea class="op-text" rows="9" spellcheck="false" autocapitalize="sentences" placeholder="' + (it.type === 'spreken' ? 'Typ wat je zou zeggen, in hele zinnen...' : 'Typ je tekst...') + '"></textarea>' +
+        '<div class="op-meter"><span class="op-count">0 / ' + it.min + ' woorden</span><span class="op-link">0 signaalwoorden</span></div>' +
+        '<div class="op-btns"><button type="button" class="btn btn-ghost btn-small" data-act="start">Hulp: zinsbegin</button>' +
+        (prev ? '<button type="button" class="btn btn-ghost btn-small" data-act="prev">Mijn vorige versie</button>' : '') +
+        '<button type="button" class="btn btn-go" data-act="done">Klaar: vergelijk</button></div><div class="op-help" hidden></div>';
+      const ta = $('.op-text', wrap);
+      ta.addEventListener('input', meter);
+      ta.focus({ preventScroll: true });
+    }
+    function meter() {
+      const it = S.item(), t = $('.op-text', wrap).value, n = wordCount(t), ls = linkersIn(t);
+      it.words.forEach((w, i) => $('[data-w="' + i + '"]', wrap).classList.toggle('on', used(w, t)));
+      const c = $('.op-count', wrap);
+      c.textContent = n + ' / ' + it.min + ' woorden'; c.classList.toggle('ok', n >= it.min);
+      const l = $('.op-link', wrap);
+      l.textContent = ls.length + ' signaalwoord' + (ls.length === 1 ? '' : 'en') + (ls.length ? ': ' + ls.join(', ') : ''); l.classList.toggle('ok', ls.length >= 3);
+    }
+    function help(kind) {
+      const it = S.item(), box = $('.op-help', wrap);
+      box.hidden = false;
+      box.innerHTML = kind === 'prev'
+        ? '<b>Je vorige versie</b> (tik om hem in je tekst te zetten):<div class="op-prev" role="button" tabindex="0">' + esc(saved()[it.key]).replace(/\n/g, '<br>') + '</div>'
+        : '<b>Zinsbegin</b> (tik om toe te voegen):<div class="op-starts">' + it.starters.map((s, i) => '<button type="button" class="chip" data-s="' + i + '">' + esc(s) + '</button>').join('') + '</div>';
+    }
+    function addText(t) {
+      const ta = $('.op-text', wrap);
+      ta.value = ta.value + (ta.value && !/\s$/.test(ta.value) ? ' ' : '') + t + (/[.,:]$/.test(t) && !/\.\.\.$/.test(t) ? '\n' : ' ');
+      ta.focus(); meter();
+    }
+    function done() {
+      if (!live) return;
+      const it = S.item(), ta = $('.op-text', wrap), t = ta.value.trim();
+      if (!t) { ta.focus(); return; }
+      live = false;
+      const all = saved(); all[it.key] = t; store.set('games.opdrachten', all);
+      const n = wordCount(t), hit = it.words.filter(w => used(w, t)), ls = linkersIn(t);
+      ta.readOnly = true;
+      $('.op-btns', wrap).remove(); $('.op-help', wrap).remove();
+      wrap.insertAdjacentHTML('beforeend', '<div class="op-review">' +
+        '<div class="op-stats"><span class="' + (n >= it.min ? 'ok' : 'no') + '">' + n + ' woorden (doel ' + it.min + ')</span>' +
+        '<span class="' + (hit.length >= 3 ? 'ok' : 'no') + '">' + hit.length + ' van ' + it.words.length + ' woorden gebruikt</span>' +
+        '<span class="' + (ls.length >= 3 ? 'ok' : 'no') + '">' + ls.length + ' signaalwoorden</span></div>' +
+        '<p class="op-h">Heb je alles gedaan? Vink af:</p><ul class="op-check">' + it.points.map((p, i) => '<li><label><input type="checkbox" data-c="' + i + '"> ' + esc(p) + '</label></li>').join('') + '</ul>' +
+        '<details class="op-model" open><summary>Voorbeeldantwoord ' + sayBtn(it.model, 'Luister') + '</summary><div class="op-model-t">' + esc(it.model).replace(/\n/g, '<br>') + '</div></details>' +
+        (it.x ? '<div class="fb-x">' + it.x + '</div>' : '') +
+        '<p class="op-h">Vergelijk je tekst met het voorbeeld. Hoe ging het?</p>' +
+        '<div class="op-btns"><button type="button" class="btn btn-go" data-act="good">Goed gelukt <span class="kbd">1</span></button>' +
+        '<button type="button" class="btn btn-ghost" data-act="again">Nog oefenen <span class="kbd">2</span></button></div></div>');
+    }
+    function mark(ok) {
+      const it = S.item();
+      if (!$('.op-review', wrap) || wrap.dataset.marked === S.i + '') return;
+      wrap.dataset.marked = S.i + '';
+      if (ok) S.right(it); else S.wrong(it, null, true);
+      if (S.advance()) setup();
+    }
+    wrap.addEventListener('click', e => {
+      const s = e.target.closest('[data-s]'); if (s) { addText(S.item().starters[+s.dataset.s]); return; }
+      if (e.target.closest('.op-prev')) { const ta = $('.op-text', wrap); ta.value = saved()[S.item().key] || ''; ta.focus(); meter(); return; }
+      const b = e.target.closest('[data-act]'); if (!b) return;
+      const a = b.dataset.act;
+      if (a === 'start' || a === 'prev') help(a);
+      else if (a === 'done') done();
+      else if (a === 'good' || a === 'again') mark(a === 'good');
+    });
+    setup();
+    return {
+      key(e) {
+        if (e.target.tagName === 'TEXTAREA') return;
+        if ($('.op-review', wrap) && e.key === '1') mark(true);
+        else if ($('.op-review', wrap) && e.key === '2') mark(false);
+      },
+      stop() {},
+    };
+  }
+
   // Every engine with what the rest of the Speelhal needs to know about it:
   // how (the help line under the game), round (questions per round), hard (offers the Zwaar mode, which plays with typ)
   global.SpeelhalEngines = {
@@ -881,6 +983,7 @@
     dictee: { mount: dictee, round: 8, hard: false, how: 'Luister naar de zin (Luister, of Langzaam) en typ wat je hoort. Hoofdletters en leestekens tellen niet, spelling wel.' },
     spreek: { mount: spreek, round: 6, hard: false, how: 'Druk op de microfoon en spreek de zin in. Je browser zet je stem om in tekst; daarna zie je welke woorden goed waren. Werkt in Chrome, Edge en Safari.' },
     kaart: { mount: kaart, round: 12, hard: false, how: 'Bedenk het Nederlands, druk op Toon en zeg eerlijk of je het wist. Nog niet = het komt terug bij je fouten (kost geen hartje).' },
+    opdracht: { mount: opdracht, round: 2, hard: false, how: 'Typ je tekst. De woorden lichten op als je ze gebruikt; Hulp geeft je een zinsbegin. Daarna vergelijk je met het voorbeeld en zeg je zelf hoe het ging (Nog oefenen kost geen hartje).' },
     lezen: { mount: lezen, round: 8, hard: false, how: 'Lees de tekst en kies het goede antwoord. Er is geen tijdslimiet: lees rustig.' },
   };
 })(window);

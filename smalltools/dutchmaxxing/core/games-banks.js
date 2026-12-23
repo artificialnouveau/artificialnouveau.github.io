@@ -681,6 +681,8 @@
       ['gelijk blijven', 'bleef gelijk', 'bleven gelijk', 'is', 'gelijk gebleven', 'to stay the same', 'De prijs is gelijk gebleven.'],
       ['blijken (uit)', 'bleek', 'bleken', 'is', 'gebleken', 'to turn out / appear', 'Uit de grafiek bleek dat het aantal steeg.'],
       ['waarnemen', 'nam waar', 'namen waar', 'heeft', 'waargenomen', 'to observe / perceive', 'De politie nam verdacht gedrag waar.'],
+      ['opvangen', 'ving op', 'vingen op', 'heeft', 'opgevangen', 'to catch / take in / overhear', 'Tijdens de pauze ving ik een gesprek op.'],
+      ['doornemen', 'nam door', 'namen door', 'heeft', 'doorgenomen', 'to go through / go over', 'Gisteravond namen we de tactiek door.'],
       ['onderbreken', 'onderbrak', 'onderbraken', 'heeft', 'onderbroken', 'to interrupt', 'Hij onderbrak de spreker.'],
       ['overschrijden', 'overschreed', 'overschreden', 'heeft', 'overschreden', 'to exceed / cross', 'Ze overschreden de grens.'],
       ['terugschuiven', 'schoof terug', 'schoven terug', 'heeft/is', 'teruggeschoven', 'to push back', 'Hij schoof zijn stoel terug.'],
@@ -808,6 +810,20 @@
 
   // B2 skills: typed sentences, dictation, speaking and reading
   const L = x => x || [];
+  // Vervoegen: a sentence with a gap and the phrase in brackets (ik · ontkomen aan · imperfectum); type the conjugated part.
+  // Played with the typ engine, so Hint (first letters, then half of each word) and the missing-words feedback come with it.
+  function vervoegItems(list, prefix) {
+    return L(list).map(it => ({
+      kind: 'write', html: true, key: prefix + ':' + it.q + '|' + it.br,
+      q: esc(it.q).replace('___', '<span class="q-gap">___</span>') + ' <span class="q-br">(' + esc(it.br) + ')</span>',
+      a: it.a, show: it.show || it.a[0], x: it.x || '', en: it.en || '', rule: it.rule || null,
+      hint: 'Typ wat er op ___ hoort, in de goede vorm en volgorde. Vast? Druk op Hint.', placeholder: 'Typ wat er op ___ hoort...',
+    }));
+  }
+  // Examenopdracht: a free B2 writing or speaking task, typed, with live help (engine opdracht)
+  function opdrachtItems(list, prefix) {
+    return L(list).map(it => Object.assign({ kind: 'opdracht', key: prefix + ':' + it.title, rule: it.type === 'spreken' ? 'Spreken (getypt)' : 'Schrijven' }, it));
+  }
   function writeItems(list, prefix) {
     return L(list).map(it => ({ kind: 'write', key: prefix + ':' + it.q, q: it.q, a: it.a, show: it.show || it.a[0], x: it.x || '', en: it.en || '', rule: it.rule || null, hint: it.hint || '' }));
   }
@@ -1065,6 +1081,14 @@
       }) },
     { id: 'situaties', group: 'Woorden', engine: 'bomb', title: 'Woorden per situatie', sub: 'Concrete words for describing a picture or a situation: clothing, appearance, the kitchen, safety, graphs and more',
       topics: THEMES.map(([id, label]) => ({ id, label, build: words(d => bankPairs(L(d.gram['thema_' + id]), 'th-' + id)) })) },
+    { id: 'vervoegen', group: 'Werkwoorden', engine: 'typ', title: 'Vul in en vervoeg', sub: 'Type the verb phrase in the right form and order: Gisteren ___ niet aan de afwas (ik · ontkomen aan · imperfectum). Hint helps.',
+      how: 'Typ alleen wat er op ___ hoort (het werkwoord, en wat er tussen staat) en druk Enter. Hoofdletters en leestekens tellen niet, spelling wel. Hint: eerst de eerste letters, dan de helft van elk woord. Weet ik niet: je ziet het antwoord (telt als fout).',
+      topics: [
+        { id: 'h3-zinnen', label: 'Op Niveau H3: vul in en vervoeg', build: d => vervoegItems(d.gram.zin_vervoegen_h3, 'vv3') },
+        { id: 'h4-zinnen', label: 'Op Niveau H4: vul in en vervoeg', build: d => vervoegItems(d.gram.zin_vervoegen_h4, 'vv4') },
+      ] },
+    { id: 'examenopdracht', group: 'Examen', engine: 'opdracht', title: 'Examenopdracht', sub: 'A B2 writing or speaking task, typed: target words light up as you use them, word count, linking words, sentence starters and a model answer',
+      topics: [{ id: 'h3-h4', label: 'Op Niveau H3 en H4: schrijven en spreken (typen)', build: d => opdrachtItems(d.gram.examen_opdracht_h34, 'exo') }] },
     { id: 'combineren', group: 'Examen', engine: 'typ', title: 'Zinnen combineren', sub: 'Join two sentences with a linking word and type the result',
       topics: [{ id: 'combineren', label: 'Twee zinnen, één zin', build: d => writeItems(d.gram.combineren, 'cmb') }] },
     { id: 'dictee', group: 'Examen', engine: 'dictee', title: 'Dictee', sub: 'Listen to a sentence and type it: listening and spelling at once',

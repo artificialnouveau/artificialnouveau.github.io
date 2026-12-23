@@ -98,7 +98,9 @@
     $('.timer') && $('.timer').remove();
     field.innerHTML = ''; field.className = 'field field-' + eng;
     $('#stage').className = 'stage stage-' + eng;
-    $('#stageHow').textContent = ENGINES[eng].how;
+    // a game may explain itself (game.how) when it plays on its own engine; Zwaar keeps the typ explanation
+    const how = game.how && game.engine === eng ? game.how : ENGINES[eng].how;
+    $('#stageHow').textContent = how;
     if (S.mixed) mixTitle(S);
     // Dagmix: each new part waits for Speel, so you can read what the task is before a timer runs
     if (S.game.id === 'mix') {
@@ -112,7 +114,7 @@
       field.innerHTML = '<div class="mix-intro"><p class="mi-step">Onderwerp ' + (parts.indexOf(eng + '|' + it.gameId + '|' + it.topicId) + 1) + ' van ' + parts.length + ' &middot; ' + n + (n === 1 ? ' vraag' : ' vragen') + '</p>' +
         '<h2>' + esc(it.topic || game.title) + '</h2><p class="mi-sub">' + esc(game.title) +
         (sc.pct != null ? ' &middot; je score nu: ' + sc.pct + '%' : ' &middot; nog niet geoefend') + (nMiss ? ' &middot; ' + nMiss + ' van je fouten' : '') + '</p>' +
-        '<p class="mi-how"><b>Zo speel je:</b> ' + esc(ENGINES[eng].how) + '</p>' +
+        '<p class="mi-how"><b>Zo speel je:</b> ' + esc(how) + '</p>' +
         '<button type="button" class="btn btn-go mi-play">Speel</button></div>';
       const btn = field.querySelector('.mi-play');
       btn.onclick = () => {
@@ -212,10 +214,10 @@
       // one card per chapter of the book: its words, idioms and verbs with a preposition, and the grammar of the chapter (H6 to come)
       { title: 'H1 Positief', sub: 'Karakter en positief denken; omdat / daarom, structuurwoorden, een wens met zou', play: 'opniveau/h1-woorden', parts: ['opniveau/h1-woorden', 'opniveau/h1-uitdrukkingen', 'opniveau/h1-voorzetsels', 'conjuncties/reden', 'zinnenbouwer/voegwoorden', 'schrijven/verbinders', 'zou/wens'] },
       { title: 'H2 Sociaal', sub: 'Online, fietsetiquette, sociaal gedrag; passief met modaal, er, zou', play: 'opniveau/h2-woorden', parts: ['opniveau/h2-woorden', 'opniveau/h2-uitdrukkingen', 'opniveau/h2-voorzetsels', 'zou/onzeker', 'passief/modaal', 'er/er-of-niet', 'er/er-vz'] },
-      { title: 'H3 Progressief', sub: 'Er in alle vormen, passief, waar + voorzetsel, argumenteren', play: 'opniveau/h3-woorden', parts: ['opniveau/h3-woorden', 'opniveau/h3-uitdrukkingen', 'opniveau/h3-voorzetsels', 'werkwoordbaas/h3-onregelmatig', 'er/er-vz', 'er/verwijzen', 'zinnenbouwer/het-er', 'zinnenbouwer/er-splitsen', 'passief/tijden', 'betoog/opbouw'] },
-      { title: 'H4 Internationaal', sub: 'Imperfectum, perfectum, plusquamperfectum, zou (irrealis), grafieken beschrijven', play: 'opniveau/h4-woorden', parts: ['opniveau/h4-woorden', 'opniveau/h4-uitdrukkingen', 'opniveau/h4-voorzetsels', 'werkwoordbaas/h4-onregelmatig', 'werkwoordbaas/imperfectum', 'werkwoordbaas/perfectum', 'werkwoordbaas/plusquamperfectum', 'werkwoordrenner/welke-tijd', 'zou/irrealis', 'situaties/grafieken-cijfers', 'combinaties/grafiek'] },
+      { title: 'H3 Progressief', sub: 'Er in alle vormen, passief, waar + voorzetsel, argumenteren', play: 'opniveau/h3-woorden', parts: ['opniveau/h3-woorden', 'opniveau/h3-uitdrukkingen', 'opniveau/h3-voorzetsels', 'werkwoordbaas/h3-onregelmatig', 'vervoegen/h3-zinnen', 'er/er-vz', 'er/verwijzen', 'zinnenbouwer/het-er', 'zinnenbouwer/er-splitsen', 'passief/tijden', 'betoog/opbouw'] },
+      { title: 'H4 Internationaal', sub: 'Imperfectum, perfectum, plusquamperfectum, zou (irrealis), grafieken beschrijven', play: 'opniveau/h4-woorden', parts: ['opniveau/h4-woorden', 'opniveau/h4-uitdrukkingen', 'opniveau/h4-voorzetsels', 'werkwoordbaas/h4-onregelmatig', 'vervoegen/h4-zinnen', 'werkwoordbaas/imperfectum', 'werkwoordbaas/perfectum', 'werkwoordbaas/plusquamperfectum', 'werkwoordrenner/welke-tijd', 'zou/irrealis', 'situaties/grafieken-cijfers', 'combinaties/grafiek'] },
       // review of H3 and H4 for the Party & taal lesson: vocabulary, verb + preposition and irregular verbs, mixed
-      { title: 'Party & taal: herhaling H3 en H4', sub: 'Herhalingsopdracht: de woorden en uitdrukkingen van H3 en H4, werkwoorden met een vast voorzetsel en de onregelmatige werkwoorden (typ: koos, heeft gekozen). Speel alles mengt ze; Toets geeft 20 vragen zonder game over.', play: 'opniveau/h3-woorden', parts: ['opniveau/h3-woorden', 'opniveau/h4-woorden', 'opniveau/h3-uitdrukkingen', 'opniveau/h4-uitdrukkingen', 'opniveau/h3-voorzetsels', 'opniveau/h4-voorzetsels', 'werkwoordbaas/h3-onregelmatig', 'werkwoordbaas/h4-onregelmatig'] },
+      { title: 'Party & taal: herhaling H3 en H4', sub: 'Herhalingsopdracht: de woorden en uitdrukkingen van H3 en H4, werkwoorden met een vast voorzetsel en de onregelmatige werkwoorden (typ: koos, heeft gekozen). Daarna typ je zinnen af (vul in en vervoeg, met hint) en je eindigt met een examenopdracht: schrijven of spreken, getypt. Toets geeft 20 vragen zonder game over.', play: 'opniveau/h3-woorden', parts: ['opniveau/h3-woorden', 'opniveau/h4-woorden', 'opniveau/h3-uitdrukkingen', 'opniveau/h4-uitdrukkingen', 'opniveau/h3-voorzetsels', 'opniveau/h4-voorzetsels', 'werkwoordbaas/h3-onregelmatig', 'werkwoordbaas/h4-onregelmatig', 'vervoegen/h3-zinnen', 'vervoegen/h4-zinnen', 'examenopdracht/h3-h4'] },
       { title: 'H5 Creatief', sub: 'Als ik jou was, die / dat / waar, zou bij onzekere informatie', play: 'opniveau/h5-woorden', parts: ['opniveau/h5-woorden', 'opniveau/h5-uitdrukkingen', 'zou/irrealis', 'zou/onzeker', 'grammatica/die-dat'] },
     ] },
   ];
@@ -311,8 +313,11 @@
     const out = takeTurns(lists, N);
     if (!out.length) { alert('Hier staan nog geen oefeningen in.'); location.hash = '#/'; return; }
     // the same kind of game together, so the screen does not change after every question
-    const order = [...new Set(out.map(it => it.engine))];
+    const order = [...new Set(out.map(it => it.engine))].filter(e => e !== 'opdracht');
     let items = order.flatMap(e => out.filter(it => it.engine === e));
+    // an exam task (Examenopdracht) is the finale: one, at the end
+    const finale = out.find(it => it.engine === 'opdracht');
+    if (finale) items.push(finale);
     if (hard) items = items.map(it => it.zwaar || it.pair ? Object.assign({}, it.zwaar || it.pair, { topic: it.topic, topicId: it.topicId, gameId: it.gameId, engine: it.engine }) : it);
     const S = new Session({ id: 'kaart', title: (test ? (testKind === 'groep' ? 'Toets: alles uit ' : 'Toets: ') : '') + row.title, engine: 'mix', topics: [], slug, testKind }, items, 'kaart');
     S.mixed = true; S.hard = hard;

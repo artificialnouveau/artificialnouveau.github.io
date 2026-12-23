@@ -826,3 +826,34 @@ body.no-timer .timer, body.no-timer .bm-fuse { visibility: hidden; }
   .pt-inf { font-size: 34px; }
   .pt-timer { font-size: 46px; }
 }
+
+/* ---------- Vul in en vervoeg (typ engine, write items) ---------- */
+.q-gap { display: inline-block; min-width: 3.2em; border-bottom: 3px solid var(--ink); color: var(--mondrian-blue); text-align: center; }
+.q-br { display: inline-block; font-size: .72em; font-weight: 600; color: var(--mondrian-blue); white-space: normal; }
+
+/* ---------- Examenopdracht (engine opdracht) ---------- */
+.op-tag { display: inline-block; align-self: flex-start; width: fit-content; font: 700 11px 'Space Grotesk', sans-serif; text-transform: uppercase; letter-spacing: .06em; padding: 3px 8px; border: 2px solid var(--ink); border-radius: 6px; background: var(--mondrian-yellow); margin-bottom: 6px; }
+.op-tag.op-spreken { background: var(--mondrian-blue); color: #fff; }
+.op-title { margin-bottom: 6px; }
+.op-q { font-size: 15px; line-height: 1.5; margin: 0 0 8px; }
+.op-points { margin: 0 0 4px 20px; font-size: 14px; display: grid; gap: 2px; }
+.op-wrap { background: var(--paper); border: var(--line); border-radius: var(--r); box-shadow: var(--pop); padding: 14px; display: grid; gap: 10px; }
+.op-words { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 13px; }
+.op-h { font-size: 13px; font-weight: 700; margin: 0; }
+.op-w { padding: 3px 9px; border: 2px solid var(--ink); border-radius: 999px; background: #fff; font-weight: 600; }
+.op-w.on { background: #237047; color: #fff; }
+.op-text { width: 100%; font: 16px/1.55 'Inter', system-ui, sans-serif; padding: 10px 12px; border: 3px solid var(--ink); border-radius: 12px; resize: vertical; min-height: 180px; }
+.op-text:focus-visible { outline: 3px solid var(--mondrian-blue); outline-offset: 2px; }
+.op-text[readonly] { background: #f6f6f6; }
+.op-meter, .op-stats { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 13px; font-weight: 600; }
+.op-meter .ok, .op-stats .ok { color: #237047; }
+.op-stats .no { color: var(--mondrian-red); }
+.op-btns { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+.op-help { border-top: 2px dashed var(--ink); padding-top: 8px; font-size: 14px; }
+.op-starts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.op-prev { margin-top: 6px; padding: 8px 10px; border: 2px solid var(--ink); border-radius: 10px; background: #fffbe6; cursor: pointer; font-size: 14px; }
+.op-review { display: grid; gap: 10px; border-top: 3px solid var(--ink); padding-top: 10px; }
+.op-check { list-style: none; display: grid; gap: 4px; font-size: 14px; }
+.op-check input { margin-right: 6px; accent-color: #237047; }
+.op-model summary { cursor: pointer; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+.op-model-t { margin-top: 8px; padding: 10px 12px; border-left: 6px solid var(--mondrian-blue); background: #f0f4ff; font-size: 15px; line-height: 1.55; }
