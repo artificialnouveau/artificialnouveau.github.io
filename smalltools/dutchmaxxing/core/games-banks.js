@@ -692,14 +692,94 @@
       ['in aanraking komen (met)', 'kwam in aanraking', 'kwamen in aanraking', 'is', 'in aanraking gekomen', 'to come into contact with', 'Op mijn werk kwam ik in aanraking met andere talen.'],
     ],
   };
+  // ---------- the whole vocabulary list as typing practice ----------
+  // Which Op Niveau chapters a word belongs to (tags op-niveau-h<n> and op-niveau-h<n>-...)
+  const chaptersOf = v => [...new Set((v.tags || []).map(t => (/^op-niveau-h(\d)(?:-|$)/.exec(t) || [])[1]).filter(Boolean).map(Number))];
+  const inChapter = n => v => n === 0 ? true : chaptersOf(v).includes(n);
+  // dictionary form without article, zich or a bracketed preposition: 'de stof' -> stof, 'toegeven (aan)' -> toegeven
+  const wordHead = nl => String(nl || '').replace(/\s*\([^)]*\)/g, '').replace(/^(de|het|een|zich)\s+/i, '').trim();
+  // present-tense stem for a regular verb (only used to find the word in its example sentence, never as an answer)
+  function stemGuess(inf) {
+    let b = inf.replace(/en$/, ''); if (b === inf) return null;
+    const pre = (/^(be|ge|her|ont|ver|er)(?=[^aeiou])/.exec(b) || [''])[0], core = b.slice(pre.length);
+    if (/([bcdfgklmnprst])\1$/.test(core)) b = b.slice(0, -1);
+    else if (/[^aeiou][aeou][^aeiouwj]$/.test(core) && !/^.*[aeiou].*[^aeiou]e[lrn]$/.test(core)) b = b.replace(/([aeou])([^aeiou])$/, '$1$1$2');
+    return b.replace(/v$/, 'f').replace(/z$/, 's');
+  }
+  let _verbMap = null, _verbSrc = null;
+  function verbMap(verbs) {
+    if (_verbMap && _verbSrc === verbs) return _verbMap;
+    _verbSrc = verbs; _verbMap = new Map();
+    (verbs || []).forEach(v => { if (v.pp && v.pp !== '-') _verbMap.set(v.inf, { inf: v.inf, s: v.imp_s, p: v.imp_p, aux: v.aux, pp: v.pp, en: v.en }); });
+    Object.values(ONREG_OP_NIVEAU).flat().forEach(([inf, s, p, aux, pp, en]) => _verbMap.set(wordHead(inf), { inf: wordHead(inf), s, p, aux, pp, en }));
+    return _verbMap;
+  }
+  // every form a word can take in a sentence, most specific first
+  function formsOf(v, verbs) {
+    const head = wordHead(v.nl), out = [head];
+    if (/\s/.test(head)) return out;
+    const tags = v.tags || [];
+    if (tags.includes('werkwoord')) {
+      const f = verbMap(verbs).get(head);
+      if (f) out.push(f.pp, f.s, f.p);
+      const st = stemGuess(head);
+      if (st && !tags.includes('scheidbaar')) out.push(st + (/t$/.test(st) ? '' : 't'), st);
+    } else if (tags.includes('zelfstandig')) out.push(head + 'en', head + 's');
+    else if (tags.includes('bijvoeglijk')) out.push(head + 'e');
+    return [...new Set(out.filter(x => x && !/\s/.test(x) || x === head))];
+  }
+  const reWord = w => new RegExp('(^|[^\\p{L}])(' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')(?![\\p{L}])', 'giu');
+  // Woorden typen: the example sentence of a word with the word blanked. A verb shows its infinitive in brackets and you type
+  // the form the sentence needs (bewoog); a word in its dictionary form shows the English, so you recall the Dutch.
+  // The answer is always the text of the example itself.
+  function wordTypeItems(vocab, verbs, filter, prefix) {
+    const seen = new Set();
+    return vocab.filter(filter).map(v => {
+      if (!v.example || !v.nl || seen.has(v.nl) || /\.\.\.|\//.test(v.nl) || /<|___/.test(v.example)) return null;
+      const ex = v.example;
+      for (const f of formsOf(v, verbs)) {
+        if (!f || f.length < 2) continue;
+        const ms = [...ex.matchAll(reWord(f))];
+        if (ms.length !== 1) continue;
+        seen.add(v.nl);
+        const m = ms[0], at = m.index + m[1].length, got = m[2];
+        const enShort = String(v.en || '').split(' / ').slice(0, 2).join(' / ');
+        const same = got.toLowerCase() === wordHead(v.nl).toLowerCase();
+        const br = same ? enShort : wordHead(v.nl) + ' · ' + enShort;
+        const vf = (v.tags || []).includes('werkwoord') && verbMap(verbs).get(wordHead(v.nl));
+        return {
+          kind: 'write', html: true, key: prefix + ':' + v.nl,
+          q: esc(ex.slice(0, at)) + '<span class="q-gap">___</span>' + esc(ex.slice(at + got.length)) + ' <span class="q-br">(' + esc(br) + ')</span>',
+          a: [got], show: got,
+          x: '<b>' + esc(v.nl) + '</b> = ' + esc(v.en || '') + (vf ? '<br>' + esc(vf.inf) + ': ' + esc(vf.s) + ' / ' + esc(vf.p) + ' &middot; ' + esc(vf.aux) + ' ' + esc(vf.pp) : '') +
+            (v.note ? '<br><span class="x-note">' + esc(v.note.length > 220 ? v.note.slice(0, 217) + '...' : v.note) + '</span>' : ''),
+          en: v.example_en || '', rule: same ? 'Woord: ' + v.nl : 'Vorm in de zin: ' + wordHead(v.nl),
+          hint: same ? 'Welk Nederlands woord hoort op ___? De betekenis staat tussen haakjes.' : 'Typ de vorm die de zin nodig heeft (het woord staat tussen haakjes).',
+          placeholder: 'Typ wat er op ___ hoort...',
+        };
+      }
+      return null;
+    }).filter(Boolean);
+  }
+  // Werkwoorden typen per chapter: every verb of the chapter with known forms (verbs.json and the Op Niveau lists)
+  function chapterVerbRows(vocab, verbs, n) {
+    const seen = new Set(), out = [];
+    vocab.filter(v => (v.tags || []).includes('werkwoord') && inChapter(n)(v)).forEach(v => {
+      const f = verbMap(verbs).get(wordHead(v.nl));
+      if (!f || seen.has(f.inf)) return;
+      seen.add(f.inf);
+      out.push([v.nl.replace(/^zich\s+/, 'zich '), f.s, f.p, f.aux, f.pp, f.en || v.en, v.example || '']);
+    });
+    return out;
+  }
   // type the row: imperfectum and perfectum with its helper verb (koos, heeft gekozen)
-  function onregOpNiveauItems(ch) {
-    return (ONREG_OP_NIVEAU[ch] || []).map(([inf, s, p, aux, pp, en, ex]) => {
+  function onregOpNiveauItems(ch, rows, what) {
+    return (rows || ONREG_OP_NIVEAU[ch] || []).map(([inf, s, p, aux, pp, en, ex]) => {
       const auxes = aux.split('/');
       const ans = [];
       auxes.forEach(a => [', ', ' / ', ' '].forEach(sep => ans.push(s + sep + a + ' ' + pp)));
       return {
-        kind: 'typed', key: 'onon:' + inf, title: 'H' + ch + ' onregelmatig',
+        kind: 'typed', key: 'onon:' + inf, title: (ch ? 'H' + ch + ' ' : '') + (what || 'onregelmatig'),
         q: '<b>' + esc(inf) + '</b> <span class="q-hint">' + esc(en) + '</span>' +
           '<span class="q-how"><br><span class="q-hint">typ: imperfectum, perfectum met heeft of is (bv. koos, heeft gekozen)</span></span>',
         a: ans, show: s + ', ' + auxes[0] + ' ' + pp,
@@ -821,8 +901,16 @@
     }));
   }
   // Examenopdracht: a free B2 writing or speaking task, typed, with live help (engine opdracht)
-  function opdrachtItems(list, prefix) {
-    return L(list).map(it => Object.assign({ kind: 'opdracht', key: prefix + ':' + it.title, rule: it.type === 'spreken' ? 'Spreken (getypt)' : 'Schrijven' }, it));
+  // each task also asks for 3 random words from the whole vocabulary list (new ones every round)
+  function opdrachtItems(list, prefix, d) {
+    const pool = (d && d.vocab || []).filter(v => v.nl && v.example && wordHead(v.nl).length >= 4 && !/\.\.\.|\//.test(v.nl) && (v.level === 'B1' || v.level === 'B2' || chaptersOf(v).length));
+    return L(list).map(it => {
+      const extra = shuffle(pool).filter(v => !it.words.some(w => w.w === v.nl)).slice(0, 3).map(v => ({
+        w: v.nl, extra: true, en: v.en || '',
+        re: '(^|[^\\p{L}])(' + formsOf(v, d.verbs).map(f => f.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')(?![\\p{L}])',
+      }));
+      return Object.assign({ kind: 'opdracht', key: prefix + ':' + it.title, rule: it.type === 'spreken' ? 'Spreken (getypt)' : 'Schrijven' }, it, { words: it.words.concat(extra) });
+    });
   }
   function writeItems(list, prefix) {
     return L(list).map(it => ({ kind: 'write', key: prefix + ':' + it.q, q: it.q, a: it.a, show: it.show || it.a[0], x: it.x || '', en: it.en || '', rule: it.rule || null, hint: it.hint || '' }));
@@ -909,6 +997,8 @@
         { id: 'regel-toepassen', label: 'Regel toepassen: typ imperfectum en perfectum', build: d => ruleApplyItems(d.verbs) },
         { id: 'h3-onregelmatig', label: 'Op Niveau H3: onregelmatige werkwoorden', build: () => onregOpNiveauItems(3) },
         { id: 'h4-onregelmatig', label: 'Op Niveau H4: onregelmatige werkwoorden', build: () => onregOpNiveauItems(4) },
+        ...OP_NIVEAU.map(([n, name]) => ({ id: 'h' + n + '-werkwoorden', label: 'Op Niveau H' + n + ' ' + name + ': alle werkwoorden typen', build: d => onregOpNiveauItems(n, chapterVerbRows(d.vocab, d.verbs, n), 'werkwoorden') })),
+        { id: 'alle-werkwoorden', label: 'Alle werkwoorden uit je woordenlijst typen', build: d => onregOpNiveauItems(0, chapterVerbRows(d.vocab, d.verbs, 0), 'werkwoorden') },
       ] },
     { id: 'werkwoordrenner', group: 'Werkwoorden', engine: 'runner', title: 'Werkwoordrenner', sub: "Quick choices: d, t or dt ('t kofschip), hebben or zijn, had or was",
       topics: [
@@ -1081,6 +1171,12 @@
       }) },
     { id: 'situaties', group: 'Woorden', engine: 'bomb', title: 'Woorden per situatie', sub: 'Concrete words for describing a picture or a situation: clothing, appearance, the kitchen, safety, graphs and more',
       topics: THEMES.map(([id, label]) => ({ id, label, build: words(d => bankPairs(L(d.gram['thema_' + id]), 'th-' + id)) })) },
+    { id: 'woordtypen', group: 'Woorden', engine: 'typ', title: 'Woorden typen', sub: 'Every word of your vocabulary list in its example sentence: type the word, or the form the sentence needs (bewegen: bewoog)',
+      how: 'Typ wat er op ___ hoort en druk Enter. Tussen haakjes: de betekenis, of het woord als de zin een andere vorm nodig heeft (bewegen: bewoog). Hint: eerst de eerste letters, dan de helft. Weet ik niet: je ziet het antwoord (telt als fout).',
+      topics: [
+        ...OP_NIVEAU.map(([n, name]) => ({ id: 'h' + n, label: 'Op Niveau H' + n + ' ' + name + ': typ het woord in de zin', build: d => wordTypeItems(d.vocab, d.verbs, inChapter(n), 'wt') })),
+        { id: 'alle', label: 'Alle woorden uit je woordenlijst', build: d => wordTypeItems(d.vocab, d.verbs, () => true, 'wt') },
+      ] },
     { id: 'vervoegen', group: 'Werkwoorden', engine: 'typ', title: 'Vul in en vervoeg', sub: 'Type the verb phrase in the right form and order: Gisteren ___ niet aan de afwas (ik · ontkomen aan · imperfectum). Hint helps.',
       how: 'Typ alleen wat er op ___ hoort (het werkwoord, en wat er tussen staat) en druk Enter. Hoofdletters en leestekens tellen niet, spelling wel. Hint: eerst de eerste letters, dan de helft van elk woord. Weet ik niet: je ziet het antwoord (telt als fout).',
       topics: [
@@ -1088,7 +1184,7 @@
         { id: 'h4-zinnen', label: 'Op Niveau H4: vul in en vervoeg', build: d => vervoegItems(d.gram.zin_vervoegen_h4, 'vv4') },
       ] },
     { id: 'examenopdracht', group: 'Examen', engine: 'opdracht', title: 'Examenopdracht', sub: 'A B2 writing or speaking task, typed: target words light up as you use them, word count, linking words, sentence starters and a model answer',
-      topics: [{ id: 'h3-h4', label: 'Op Niveau H3 en H4: schrijven en spreken (typen)', build: d => opdrachtItems(d.gram.examen_opdracht_h34, 'exo') }] },
+      topics: [{ id: 'h3-h4', label: 'Op Niveau H3 en H4: schrijven en spreken (typen)', build: d => opdrachtItems(d.gram.examen_opdracht_h34, 'exo', d) }] },
     { id: 'combineren', group: 'Examen', engine: 'typ', title: 'Zinnen combineren', sub: 'Join two sentences with a linking word and type the result',
       topics: [{ id: 'combineren', label: 'Twee zinnen, één zin', build: d => writeItems(d.gram.combineren, 'cmb') }] },
     { id: 'dictee', group: 'Examen', engine: 'dictee', title: 'Dictee', sub: 'Listen to a sentence and type it: listening and spelling at once',
@@ -1122,5 +1218,5 @@
   function allItems(game, d) { return game.topics.flatMap(t => tagged(t, d)); }
   function tagged(t, d) { return t.build(d).map(it => { it.topic = t.label; it.topicId = t.id; return it; }); }
 
-  global.SpeelhalBanks = { GAMES, loadAll, esc, itemsFor, allItems, ONREG_OP_NIVEAU };
+  global.SpeelhalBanks = { GAMES, loadAll, esc, itemsFor, allItems, ONREG_OP_NIVEAU, formsOf, chaptersOf };
 })(window);

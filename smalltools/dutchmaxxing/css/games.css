@@ -857,3 +857,6 @@ body.no-timer .timer, body.no-timer .bm-fuse { visibility: hidden; }
 .op-check input { margin-right: 6px; accent-color: #237047; }
 .op-model summary { cursor: pointer; font-weight: 700; display: flex; align-items: center; gap: 10px; }
 .op-model-t { margin-top: 8px; padding: 10px 12px; border-left: 6px solid var(--mondrian-blue); background: #f0f4ff; font-size: 15px; line-height: 1.55; }
+.op-w-x { border-style: dashed; }
+.op-w-x small { font-weight: 400; opacity: .75; }
+.x-note { font-size: 13px; opacity: .85; }

@@ -894,7 +894,8 @@
         '<p class="op-q">' + esc(it.q) + '</p><ul class="op-points">' + it.points.map(p => '<li>' + esc(p) + '</li>').join('') + '</ul>';
       const prev = saved()[it.key];
       wrap.innerHTML =
-        '<div class="op-words"><span class="op-h">Gebruik er minstens 3:</span>' + it.words.map((w, i) => '<span class="op-w" data-w="' + i + '">' + esc(w.w) + '</span>').join('') + '</div>' +
+        '<div class="op-words"><span class="op-h">Gebruik er minstens 3:</span>' + it.words.map((w, i) => w.extra ? '' : '<span class="op-w" data-w="' + i + '">' + esc(w.w) + '</span>').join('') + '</div>' +
+        (it.words.some(w => w.extra) ? '<div class="op-words"><span class="op-h">Uit je woordenlijst (bonus):</span>' + it.words.map((w, i) => w.extra ? '<span class="op-w op-w-x" data-w="' + i + '" title="' + esc(w.en) + '">' + esc(w.w) + ' <small>' + esc(String(w.en).split(' / ')[0]) + '</small></span>' : '').join('') + '</div>' : '') +
         '<textarea class="op-text" rows="9" spellcheck="false" autocapitalize="sentences" placeholder="' + (it.type === 'spreken' ? 'Typ wat je zou zeggen, in hele zinnen...' : 'Typ je tekst...') + '"></textarea>' +
         '<div class="op-meter"><span class="op-count">0 / ' + it.min + ' woorden</span><span class="op-link">0 signaalwoorden</span></div>' +
         '<div class="op-btns"><button type="button" class="btn btn-ghost btn-small" data-act="start">Hulp: zinsbegin</button>' +
@@ -930,12 +931,13 @@
       if (!t) { ta.focus(); return; }
       live = false;
       const all = saved(); all[it.key] = t; store.set('games.opdrachten', all);
-      const n = wordCount(t), hit = it.words.filter(w => used(w, t)), ls = linkersIn(t);
+      const n = wordCount(t), core = it.words.filter(w => !w.extra), hit = core.filter(w => used(w, t)), bonus = it.words.filter(w => w.extra && used(w, t)), ls = linkersIn(t);
       ta.readOnly = true;
       $('.op-btns', wrap).remove(); $('.op-help', wrap).remove();
       wrap.insertAdjacentHTML('beforeend', '<div class="op-review">' +
         '<div class="op-stats"><span class="' + (n >= it.min ? 'ok' : 'no') + '">' + n + ' woorden (doel ' + it.min + ')</span>' +
-        '<span class="' + (hit.length >= 3 ? 'ok' : 'no') + '">' + hit.length + ' van ' + it.words.length + ' woorden gebruikt</span>' +
+        '<span class="' + (hit.length >= 3 ? 'ok' : 'no') + '">' + hit.length + ' van ' + core.length + ' woorden gebruikt</span>' +
+        (it.words.length > core.length ? '<span class="' + (bonus.length ? 'ok' : '') + '">' + bonus.length + ' bonuswoord' + (bonus.length === 1 ? '' : 'en') + '</span>' : '') +
         '<span class="' + (ls.length >= 3 ? 'ok' : 'no') + '">' + ls.length + ' signaalwoorden</span></div>' +
         '<p class="op-h">Heb je alles gedaan? Vink af:</p><ul class="op-check">' + it.points.map((p, i) => '<li><label><input type="checkbox" data-c="' + i + '"> ' + esc(p) + '</label></li>').join('') + '</ul>' +
         '<details class="op-model" open><summary>Voorbeeldantwoord ' + sayBtn(it.model, 'Luister') + '</summary><div class="op-model-t">' + esc(it.model).replace(/\n/g, '<br>') + '</div></details>' +
