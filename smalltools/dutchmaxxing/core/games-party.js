@@ -5,13 +5,11 @@
 // irregular verbs from the Op Niveau lists in games-banks.js (H3, H4), otherwise strong verbs from verbs.json.
 (function (global) {
   'use strict';
-  const { esc, ONREG_OP_NIVEAU } = global.SpeelhalBanks;
+  const { esc, ONREG_OP_NIVEAU, OP_NIVEAU, PREPS, chaptersOf, isPrepTag } = global.SpeelhalBanks;
   const { Sound } = global.SpeelhalKit;
   const $ = (s, r) => (r || document).querySelector(s);
-  const shuffleA = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
-  const pickN = (a, n) => shuffleA(a).slice(0, n);
-  const PREPS = ['op', 'aan', 'van', 'met', 'voor', 'over', 'in', 'naar', 'om', 'bij', 'tegen', 'uit', 'tot', 'onder'];
-  const CHAPTERS = [[1, 'Positief'], [2, 'Sociaal'], [3, 'Progressief'], [4, 'Internationaal'], [5, 'Creatief'], [0, 'Alle woorden uit je woordenlijst']];
+  const pickN = (a, n) => shuffle(a).slice(0, n); // shuffle from util.js returns a copy
+  const CHAPTERS = [...OP_NIVEAU, [0, 'Alle woorden uit je woordenlijst']];
 
   const GAMES = [
     { id: 'dertig', title: '30 seconden', who: '2 teams', sub: 'Eén speler legt 5 woorden uit in het Nederlands, zonder het woord zelf te zeggen en zonder Engels. Het team raadt. 5 rondes per team.' },
@@ -21,8 +19,7 @@
 
   // chapters for the group games, remembered
   const chosen = () => { const c = store.get('games.partyCh', [3, 4]); return Array.isArray(c) && c.length ? c : [3, 4]; };
-  const inCh = (v, chs) => chs.includes(0) || (v.tags || []).some(t => chs.some(n => t === 'op-niveau-h' + n || t.startsWith('op-niveau-h' + n + '-')));
-  const isPrepTag = t => /^op-niveau-h\d-prep(osities)?$/.test(t);
+  const inCh = (v, chs) => chs.includes(0) || chaptersOf(v).some(n => chs.includes(n));
   function pools(d) {
     const chs = chosen();
     const seen = new Set();
@@ -132,7 +129,7 @@
       $('[data-pt="go"]', root).onclick = play;
     }
     function play() {
-      const verbs = shuffleA(P.verbs);
+      const verbs = shuffle(P.verbs);
       let i = 0;
       const cur = () => verbs[i % verbs.length];
       const draw = () => {
@@ -200,5 +197,5 @@
     return true;
   }
 
-  global.SpeelhalParty = { GAMES, panelHtml, start, stop };
+  global.SpeelhalParty = { panelHtml, start, stop };
 })(window);

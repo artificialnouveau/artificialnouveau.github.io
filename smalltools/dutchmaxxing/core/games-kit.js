@@ -101,8 +101,10 @@
     if (it.kind === 'dict') return esc(it.text);
     if (it.kind === 'speak') return esc(it.show || it.text || it.stelling || '');
     if (it.kind === 'read') return esc(it.q) + ' <b>' + esc(it.a) + '</b>';
-    return it.kind === 'order' ? esc(orderText(it, it.t)) : it.kind === 'typed' ? gapHtml(it.q, it.show, 'filled') : gapHtml(it.q, label(it.a), 'filled');
+    return it.kind === 'order' ? esc(orderText(it, it.t)) : it.kind === 'typed' ? filledHtml(it) : gapHtml(it.q, label(it.a), 'filled');
   }
+  // a typed item with the answer in place: in its ___, or after the question when there is no gap (koos, heeft gekozen)
+  function filledHtml(it) { return /___/.test(it.q) ? gapHtml(it.q, it.show, 'filled') : it.q + ' <b>' + esc(it.show) + '</b>'; }
 
   // Days played and per-topic results, for the streak, the calendar and #/voortgang.
   // games.days = { 'YYYY-MM-DD': answers }, games.mixDays = { 'YYYY-MM-DD': 1 },
@@ -241,5 +243,5 @@
       '<tbody>' + tb.r.map(row => '<tr>' + row.map(c => '<td>' + c + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>';
   }
 
-  global.SpeelhalKit = { Timer, orderText, orderListHtml, el, RM, Sound, Misses, Patterns, patternOf, answerHtml, dayKey, Stats, Speech, plainText, sayBtn, sayText, gapHtml, label, blob, floatText, shake, loop, later, Pause, Feedback, showFeedback, showRight, explainHtml, ruleTable };
+  global.SpeelhalKit = { Timer, orderText, orderListHtml, el, RM, Sound, Misses, Patterns, answerHtml, dayKey, Stats, Speech, sayBtn, gapHtml, filledHtml, label, blob, floatText, shake, loop, later, Pause, Feedback, showFeedback, showRight, explainHtml, ruleTable };
 })(window);

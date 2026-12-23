@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   const { GAMES, loadAll, esc, itemsFor, allItems } = window.SpeelhalBanks;
-  const { Timer, Sound, Misses, Patterns, answerHtml, dayKey, Stats, label, blob, Pause, Feedback, ruleTable } = window.SpeelhalKit;
+  const { Timer, Sound, Misses, Patterns, answerHtml, dayKey, Stats, blob, Pause, Feedback, ruleTable } = window.SpeelhalKit;
   const ENGINES = window.SpeelhalEngines;
   const hasHard = g => ENGINES[g.engine].hard;
   const $ = (s, r) => (r || document).querySelector(s);
@@ -110,7 +110,7 @@
       S.items.forEach(x => { const k = engineOf(S, x) + '|' + x.gameId + '|' + x.topicId; if (!seenPart.has(k)) { seenPart.add(k); parts.push(k); } });
       const sc = topicScore(it.gameId, it.topicId), nMiss = S.items.slice(S.i, S.i + n).filter(x => Misses.list(it.gameId).includes(x.key)).length;
       prompt.innerHTML = '';
-      current.engine = liveEngine = { stop() {} };
+      current.engine = liveEngine = { stop() {}, key() {} };
       field.innerHTML = '<div class="mix-intro"><p class="mi-step">Onderwerp ' + (parts.indexOf(eng + '|' + it.gameId + '|' + it.topicId) + 1) + ' van ' + parts.length + ' &middot; ' + n + (n === 1 ? ' vraag' : ' vragen') + '</p>' +
         '<h2>' + esc(it.topic || game.title) + '</h2><p class="mi-sub">' + esc(game.title) +
         (sc.pct != null ? ' &middot; je score nu: ' + sc.pct + '%' : ' &middot; nog niet geoefend') + (nMiss ? ' &middot; ' + nMiss + ' van je fouten' : '') + '</p>' +
@@ -133,9 +133,6 @@
     const sub = S.game.id === 'kaart' || S.game.id === 'mix' ? S.item().topic : g && g.title;
     $('#stageTitle').textContent = S.game.title + (sub ? ': ' + sub : '') + (S.hard ? ' (zwaar)' : '');
   }
-  // read-only hook for the dev smoke test (_dev/)
-  window.SpeelhalCurrentItem = () => (current ? current.S.item() : null);
-  window.SpeelhalCurrentItems = () => (current ? current.S.items : null);
 
   // ---------- screens ----------
   function show(id) { ['hub', 'stage', 'end', 'rules', 'party'].forEach(s => { $('#' + s).hidden = s !== id; }); window.scrollTo(0, 0); }
@@ -145,81 +142,81 @@
   // main route; chips play one part. A '+' in a route plays several topics of one game.
   const SKILLS = [
     { group: 'Woorden en werkwoorden', rows: [
-      { title: 'Woordenschat', sub: 'Koppel Nederlandse woorden en uitdrukkingen aan hun betekenis', play: 'woordkoppel/woorden+uitdrukkingen', parts: ['woordkoppel/woorden', 'woordkoppel/uitdrukkingen', 'woordtypen/alle', 'werkwoordbaas/alle-werkwoorden'] },
-      { title: 'Woorden die op elkaar lijken', sub: 'Twee soorten: één werkwoord met andere voorvoegsels (aankijken, opkijken, nakijken) en woorden met bijna dezelfde betekenis (kennen of weten, liggen of leggen, al of nog). Je leert welk woord bij welke situatie past', play: 'woordfamilies/werkwoorden+verwar', parts: ['woordfamilies/werkwoorden', 'woordfamilies/verwar'] },
-      { title: 'Woorden per situatie', sub: 'Kleding (kraag, knoop), uiterlijk (snor, baard), keuken (vaatwasser, afzuigkap), veiligheid, grafieken: om een foto of situatie te beschrijven', play: 'situaties', parts: ['situaties/kleding', 'situaties/uiterlijk', 'situaties/keuken', 'situaties/huis', 'situaties/lichaam-gezondheid', 'situaties/verkeer', 'situaties/werk-kantoor', 'situaties/veiligheid', 'situaties/school-opleiding', 'situaties/winkel-geld', 'situaties/gemeente-overheid', 'situaties/natuur-weer-milieu', 'situaties/vrije-tijd-sport', 'situaties/media-technologie', 'situaties/grafieken-cijfers'] },
-      { title: 'Cijfers, grafieken en tabellen', sub: 'Optellen, aftrekken, vermenigvuldigen, delen; stijgen, dalen, verdubbelen, de piek, ruim de helft, uit de tabel blijkt dat ...', play: 'combinaties/grafiek', parts: ['combinaties/rekenen', 'combinaties/grafiek', 'situaties/grafieken-cijfers'] },
-      { title: 'Veelgebruikte zinnen', sub: 'Kant-en-klare zinnen voor elke dag: Ik ben het ermee eens, Mijn band is lek, iets onder de knie krijgen', play: 'zinnen/alledaags', parts: ['zinnen/alledaags', 'zinnen/boek', 'zinnen/gesprek', 'zinnen/uitdrukkingen'] },
-      { title: 'Spreken', sub: 'Uitspraak van lastige klanken, zelf een goede zin maken en uitspreken, en je mening geven: de browser luistert mee', play: 'spreken/voorlezen', parts: ['spreken/voorlezen', 'spreken/vertalen'] },
-      { title: 'Woordcombinaties', sub: 'Een besluit nemen, een rol spelen; be- / ver- / ont-, -ing en -heid', play: 'combinaties', parts: ['combinaties/collocaties', 'combinaties/woordvorming'] },
-      { title: 'De of het', sub: 'Het lidwoord bij elk zelfstandig naamwoord', play: 'snelrenner/de-het', parts: ['snelrenner/de-het'] },
-      { title: 'Meervoud', sub: 'Typ het meervoud: -en of -s, \'s en -ën, de spelling (vriendinnen, bomen, brieven, huizen), -eren (kinderen) en woorden zonder meervoud (het geld)', play: 'meervoud/regels', parts: ['meervoud/regels', 'meervoud/woordenlijst'] },
-      { title: 'Sterke en zwakke werkwoorden', sub: "Stap 1: kies de goede vorm (liep of loopte?). Stap 2: typ de verleden tijd en het deelwoord. Stap 3: typ één vorm", play: 'werkwoordrenner/zwak-sterk', parts: ['werkwoordrenner/zwak-sterk', 'werkwoordbaas/zwak-sterk-rij', 'werkwoordbaas/sterk-zwak'] },
-      { title: 'Werkwoordregels toepassen', sub: 'Je ziet een regel en een werkwoord dat erbij past, en typt het imperfectum en het perfectum (koken: kookte, gekookt)', play: 'werkwoordbaas/regel-toepassen', parts: ['werkwoordbaas/regel-toepassen'] },
-      { title: 'Werkwoordstijden', sub: 'Presens, imperfectum, perfectum en plusquamperfectum: de vorm, en met Welke tijd? kies je de tijd bij de situatie.', play: 'werkwoordbaas/presens+imperfectum+perfectum+plusquamperfectum', parts: ['werkwoordbaas/presens', 'werkwoordbaas/imperfectum', 'werkwoordbaas/perfectum', 'werkwoordbaas/plusquamperfectum', 'werkwoordrenner/welke-tijd'], diff: 'werkwoordrenner/tijden-verschil' },
-      { title: 'Hebben of zijn, had of was', sub: 'Het hulpwerkwoord in het perfectum (heb / ben) en het plusquamperfectum (had / was).', play: 'werkwoordrenner/hebben-zijn', parts: ['werkwoordrenner/hebben-zijn'] },
-      { title: 'Dictee', sub: 'Luister en typ: luisteren en spelling tegelijk', play: 'dictee/zinnen', parts: ['dictee/zinnen', 'dictee/boek'] },
-      { title: 'Moet, hoeft of mag', sub: 'Modale werkwoorden en te / om te', play: 'modalen/modalen+te', parts: ['modalen/modalen', 'modalen/te'], diff: 'modalen/verschil' },
-      { title: 'Zou(den)', sub: 'Een wens, als ik ... had (irrealis), onzekere informatie, een advies, beleefd vragen', play: 'zou', parts: ['zou/wens', 'zou/irrealis', 'zou/onzeker', 'zou/advies', 'modalen/zou'], diff: 'zou/verschil' },
-      { title: 'Zich', sub: 'Wederkerende werkwoorden: me, je, zich, ons', play: 'grammatica/zich', parts: ['grammatica/zich'] },
+      { title: 'Woordenschat', sub: 'Koppel Nederlandse woorden en uitdrukkingen aan hun betekenis', parts: ['woordkoppel/woorden', 'woordkoppel/uitdrukkingen', 'woordtypen/alle', 'werkwoordbaas/alle-werkwoorden'] },
+      { title: 'Woorden die op elkaar lijken', sub: 'Twee soorten: één werkwoord met andere voorvoegsels (aankijken, opkijken, nakijken) en woorden met bijna dezelfde betekenis (kennen of weten, liggen of leggen, al of nog). Je leert welk woord bij welke situatie past', parts: ['woordfamilies/werkwoorden', 'woordfamilies/verwar'] },
+      { title: 'Woorden per situatie', sub: 'Kleding (kraag, knoop), uiterlijk (snor, baard), keuken (vaatwasser, afzuigkap), veiligheid, grafieken: om een foto of situatie te beschrijven', parts: ['situaties/kleding', 'situaties/uiterlijk', 'situaties/keuken', 'situaties/huis', 'situaties/lichaam-gezondheid', 'situaties/verkeer', 'situaties/werk-kantoor', 'situaties/veiligheid', 'situaties/school-opleiding', 'situaties/winkel-geld', 'situaties/gemeente-overheid', 'situaties/natuur-weer-milieu', 'situaties/vrije-tijd-sport', 'situaties/media-technologie', 'situaties/grafieken-cijfers'] },
+      { title: 'Cijfers, grafieken en tabellen', sub: 'Optellen, aftrekken, vermenigvuldigen, delen; stijgen, dalen, verdubbelen, de piek, ruim de helft, uit de tabel blijkt dat ...', parts: ['combinaties/rekenen', 'combinaties/grafiek', 'situaties/grafieken-cijfers'] },
+      { title: 'Veelgebruikte zinnen', sub: 'Kant-en-klare zinnen voor elke dag: Ik ben het ermee eens, Mijn band is lek, iets onder de knie krijgen', parts: ['zinnen/alledaags', 'zinnen/boek', 'zinnen/gesprek', 'zinnen/uitdrukkingen'] },
+      { title: 'Spreken', sub: 'Uitspraak van lastige klanken, zelf een goede zin maken en uitspreken, en je mening geven: de browser luistert mee', parts: ['spreken/voorlezen', 'spreken/vertalen'] },
+      { title: 'Woordcombinaties', sub: 'Een besluit nemen, een rol spelen; be- / ver- / ont-, -ing en -heid', parts: ['combinaties/collocaties', 'combinaties/woordvorming'] },
+      { title: 'De of het', sub: 'Het lidwoord bij elk zelfstandig naamwoord', parts: ['snelrenner/de-het'] },
+      { title: 'Meervoud', sub: 'Typ het meervoud: -en of -s, \'s en -ën, de spelling (vriendinnen, bomen, brieven, huizen), -eren (kinderen) en woorden zonder meervoud (het geld)', parts: ['meervoud/regels', 'meervoud/woordenlijst'] },
+      { title: 'Sterke en zwakke werkwoorden', sub: "Stap 1: kies de goede vorm (liep of loopte?). Stap 2: typ de verleden tijd en het deelwoord. Stap 3: typ één vorm", parts: ['werkwoordrenner/zwak-sterk', 'werkwoordbaas/zwak-sterk-rij', 'werkwoordbaas/sterk-zwak', 'werkwoordrenner/dt'] },
+      { title: 'Werkwoordregels toepassen', sub: 'Je ziet een regel en een werkwoord dat erbij past, en typt het imperfectum en het perfectum (koken: kookte, gekookt)', parts: ['werkwoordbaas/regel-toepassen'] },
+      { title: 'Werkwoordstijden', sub: 'Presens, imperfectum, perfectum en plusquamperfectum: de vorm, en met Welke tijd? kies je de tijd bij de situatie.', parts: ['werkwoordbaas/presens', 'werkwoordbaas/imperfectum', 'werkwoordbaas/perfectum', 'werkwoordbaas/plusquamperfectum', 'werkwoordrenner/welke-tijd'], diff: 'werkwoordrenner/tijden-verschil' },
+      { title: 'Hebben of zijn, had of was', sub: 'Het hulpwerkwoord in het perfectum (heb / ben) en het plusquamperfectum (had / was).', parts: ['werkwoordrenner/hebben-zijn'] },
+      { title: 'Dictee', sub: 'Luister en typ: luisteren en spelling tegelijk', parts: ['dictee/zinnen', 'dictee/boek'] },
+      { title: 'Moet, hoeft of mag', sub: 'Modale werkwoorden en te / om te', parts: ['modalen/modalen', 'modalen/te'], diff: 'modalen/verschil' },
+      { title: 'Zou(den)', sub: 'Een wens, als ik ... had (irrealis), onzekere informatie, een advies, beleefd vragen', parts: ['zou/wens', 'zou/irrealis', 'zou/onzeker', 'zou/advies', 'modalen/zou'], diff: 'zou/verschil' },
+      { title: 'Zich', sub: 'Wederkerende werkwoorden: me, je, zich, ons', parts: ['grammatica/zich'] },
     ] },
     { group: 'Werkwoordfamilies', rows: [
       // one verb, many meanings: the prefixes of gaan, stellen, kijken ...; then plegen and raken with the words they go with
-      { title: 'Denken', sub: 'Meedenken, overdenken, nadenken, zich indenken, ruimdenkend, verdenken, herdenken, bedenken, doordenken, omdenken', play: 'combinaties/denken', parts: ['combinaties/denken'] },
-      { title: 'Doen', sub: 'Aandoen, opdoen, afdoen, tenietdoen, opendoen, dichtdoen, nadoen, uitdoen, overdoen, verdoen, voordoen, wegdoen, meedoen ...', play: 'combinaties/doen', parts: ['combinaties/doen'] },
-      { title: 'Gaan', sub: 'Langsgaan, meegaan, vergaan, doorgaan, teruggaan, weggaan, ontgaan, omgaan, uitgaan, opgaan: één werkwoord, veel betekenissen', play: 'combinaties/gaan', parts: ['combinaties/gaan'] },
-      { title: 'Geven', sub: 'Aangeven, zich begeven, meegeven, afgeven, doorgeven, nageven, overgeven, uitgeven, opgeven, vergeven, toegeven, vormgeven, lesgeven ...', play: 'combinaties/geven', parts: ['combinaties/geven'] },
-      { title: 'Halen', sub: 'Behalen, weghalen, herhalen, verhalen, inhalen, onderuithalen, afhalen, achterhalen, ophalen, ademhalen, overhalen', play: 'combinaties/halen', parts: ['combinaties/halen'] },
-      { title: 'Houden', sub: 'Zich verhouden tot, overhouden, afhouden, bijhouden, ophouden, behouden, aanhouden, achterhouden, inhouden, onthouden', play: 'combinaties/houden', parts: ['combinaties/houden'] },
-      { title: 'Kijken', sub: 'Toekijken, opkijken naar, zich verkijken, afkijken, uitkijken naar / voor, nakijken, omkijken, aankijken, wegkijken ...', play: 'combinaties/kijken', parts: ['combinaties/kijken'] },
-      { title: 'Laten', sub: 'Verlaten, zich verlaten op, vrijlaten, nalaten, achterlaten, loslaten, overlaten, zich uitlaten over, voorlaten, toelaten, zich inlaten met', play: 'combinaties/laten', parts: ['combinaties/laten'] },
-      { title: 'Leiden', sub: 'Leiden tot, herleiden, rondleiden, inleiding, aanleiding, omleiden, misleiden, afleiden, verleiden, begeleiden, opleiden', play: 'combinaties/leiden', parts: ['combinaties/leiden'] },
-      { title: 'Lichten', sub: 'Uitlichten, inlichten, verlichten, belichten, oplichten, onderbelicht, voorlichten, toelichten', play: 'combinaties/lichten', parts: ['combinaties/lichten'] },
-      { title: 'Lopen', sub: 'Rondlopen, overlopen, meelopen, doorlopen, verlopen, oplopen, achterlopen, omlopen, uitlopen, ontlopen', play: 'combinaties/lopen', parts: ['combinaties/lopen'] },
-      { title: 'Maken', sub: 'Namaken, overmaken, aanmaken, zich vermaken, meemaken, afmaken, doormaken, opmaken, klaarmaken, losmaken, uitmaken ...', play: 'combinaties/maken', parts: ['combinaties/maken'] },
-      { title: 'Slaan', sub: 'Beslaan, aanslaan, verslaan, doorslaan, toeslaan, omslaan, opslaan, afslaan, inslaan, overslaan', play: 'combinaties/slaan', parts: ['combinaties/slaan'] },
-      { title: 'Staan', sub: 'Openstaan, vaststaan, bestaan uit, doorstaan, afstaan, instaan voor, uitstaan, blootstaan aan, verstaan, opstaan', play: 'combinaties/staan', parts: ['combinaties/staan'] },
-      { title: 'Stellen', sub: 'Blootstellen, vooropstellen, uitstellen, vaststellen, voorstellen, teleurstellen, veronderstellen ...: één werkwoord, veel betekenissen', play: 'combinaties/stellen', parts: ['combinaties/stellen'] },
-      { title: 'Vallen', sub: 'Vervallen, aanvallen, omvallen, afvallen, bevallen, opvallen, overvallen, invallen, uitvallen, meevallen / tegenvallen', play: 'combinaties/vallen', parts: ['combinaties/vallen'] },
-      { title: 'Vangen', sub: 'Opvangen, ondervangen, afvangen, vervangen, ontvangen', play: 'combinaties/vangen', parts: ['combinaties/vangen'] },
-      { title: 'Werken', sub: 'Bijwerken, doorwerken, inwerken, afwerken, netwerken, overwerken, zich overwerken, uitwerken, meewerken, tegenwerken, verwerken, bewerken, samenwerken ...', play: 'combinaties/werken', parts: ['combinaties/werken'] },
-      { title: 'Zetten', sub: 'Terugzetten, doorzetten, zich verzetten, een afspraak verzetten, ontzettend, inzetten, bezet, aanzetten, uitzetten, opzetten, voortzetten, neerzetten ...', play: 'combinaties/zetten', parts: ['combinaties/zetten'] },
-      { title: 'Plegen', sub: 'Een misdaad, een aanslag, fraude, overspel, een telefoontje plegen: wat pleeg je, en wat niet?', play: 'combinaties/plegen', parts: ['combinaties/plegen'] },
-      { title: 'Raken', sub: 'Gewond, verliefd, gewend, verslaafd, onder de indruk raken: in een toestand komen, met het voorzetsel', play: 'combinaties/raken', parts: ['combinaties/raken'] },
+      { title: 'Denken', sub: 'Meedenken, overdenken, nadenken, zich indenken, ruimdenkend, verdenken, herdenken, bedenken, doordenken, omdenken', parts: ['combinaties/denken'] },
+      { title: 'Doen', sub: 'Aandoen, opdoen, afdoen, tenietdoen, opendoen, dichtdoen, nadoen, uitdoen, overdoen, verdoen, voordoen, wegdoen, meedoen ...', parts: ['combinaties/doen'] },
+      { title: 'Gaan', sub: 'Langsgaan, meegaan, vergaan, doorgaan, teruggaan, weggaan, ontgaan, omgaan, uitgaan, opgaan: één werkwoord, veel betekenissen', parts: ['combinaties/gaan'] },
+      { title: 'Geven', sub: 'Aangeven, zich begeven, meegeven, afgeven, doorgeven, nageven, overgeven, uitgeven, opgeven, vergeven, toegeven, vormgeven, lesgeven ...', parts: ['combinaties/geven'] },
+      { title: 'Halen', sub: 'Behalen, weghalen, herhalen, verhalen, inhalen, onderuithalen, afhalen, achterhalen, ophalen, ademhalen, overhalen', parts: ['combinaties/halen'] },
+      { title: 'Houden', sub: 'Zich verhouden tot, overhouden, afhouden, bijhouden, ophouden, behouden, aanhouden, achterhouden, inhouden, onthouden', parts: ['combinaties/houden'] },
+      { title: 'Kijken', sub: 'Toekijken, opkijken naar, zich verkijken, afkijken, uitkijken naar / voor, nakijken, omkijken, aankijken, wegkijken ...', parts: ['combinaties/kijken'] },
+      { title: 'Laten', sub: 'Verlaten, zich verlaten op, vrijlaten, nalaten, achterlaten, loslaten, overlaten, zich uitlaten over, voorlaten, toelaten, zich inlaten met', parts: ['combinaties/laten'] },
+      { title: 'Leiden', sub: 'Leiden tot, herleiden, rondleiden, inleiding, aanleiding, omleiden, misleiden, afleiden, verleiden, begeleiden, opleiden', parts: ['combinaties/leiden'] },
+      { title: 'Lichten', sub: 'Uitlichten, inlichten, verlichten, belichten, oplichten, onderbelicht, voorlichten, toelichten', parts: ['combinaties/lichten'] },
+      { title: 'Lopen', sub: 'Rondlopen, overlopen, meelopen, doorlopen, verlopen, oplopen, achterlopen, omlopen, uitlopen, ontlopen', parts: ['combinaties/lopen'] },
+      { title: 'Maken', sub: 'Namaken, overmaken, aanmaken, zich vermaken, meemaken, afmaken, doormaken, opmaken, klaarmaken, losmaken, uitmaken ...', parts: ['combinaties/maken'] },
+      { title: 'Slaan', sub: 'Beslaan, aanslaan, verslaan, doorslaan, toeslaan, omslaan, opslaan, afslaan, inslaan, overslaan', parts: ['combinaties/slaan'] },
+      { title: 'Staan', sub: 'Openstaan, vaststaan, bestaan uit, doorstaan, afstaan, instaan voor, uitstaan, blootstaan aan, verstaan, opstaan', parts: ['combinaties/staan'] },
+      { title: 'Stellen', sub: 'Blootstellen, vooropstellen, uitstellen, vaststellen, voorstellen, teleurstellen, veronderstellen ...: één werkwoord, veel betekenissen', parts: ['combinaties/stellen'] },
+      { title: 'Vallen', sub: 'Vervallen, aanvallen, omvallen, afvallen, bevallen, opvallen, overvallen, invallen, uitvallen, meevallen / tegenvallen', parts: ['combinaties/vallen'] },
+      { title: 'Vangen', sub: 'Opvangen, ondervangen, afvangen, vervangen, ontvangen', parts: ['combinaties/vangen'] },
+      { title: 'Werken', sub: 'Bijwerken, doorwerken, inwerken, afwerken, netwerken, overwerken, zich overwerken, uitwerken, meewerken, tegenwerken, verwerken, bewerken, samenwerken ...', parts: ['combinaties/werken'] },
+      { title: 'Zetten', sub: 'Terugzetten, doorzetten, zich verzetten, een afspraak verzetten, ontzettend, inzetten, bezet, aanzetten, uitzetten, opzetten, voortzetten, neerzetten ...', parts: ['combinaties/zetten'] },
+      { title: 'Plegen', sub: 'Een misdaad, een aanslag, fraude, overspel, een telefoontje plegen: wat pleeg je, en wat niet?', parts: ['combinaties/plegen'] },
+      { title: 'Raken', sub: 'Gewond, verliefd, gewend, verslaafd, onder de indruk raken: in een toestand komen, met het voorzetsel', parts: ['combinaties/raken'] },
     ] },
     { group: 'Kleine woorden', rows: [
-      { title: 'Conjuncties', sub: 'Dus, want, toen, nadat, zodra, doordat, zodat, mits, tenzij, hoewel, naarmate ...', play: 'conjuncties/tijd+reden+voorwaarde', parts: ['conjuncties/tijd', 'conjuncties/reden', 'conjuncties/voorwaarde'], diff: 'conjuncties/verschil' },
-      { title: 'Omdat en daarom', sub: 'Omdat / daarom, doordat / daardoor, voordat / daarvoor, nadat / daarna: woord en woordvolgorde', play: 'zinnenbouwer/voegwoorden', parts: ['zinnenbouwer/voegwoorden', 'conjuncties/reden'] },
-      { title: 'Signaalwoorden', sub: 'Bovendien, echter, daardoor: in de zin en voor het schrijfexamen', play: 'schrijven/verbinders+in-de-zin', parts: ['schrijven/verbinders', 'schrijven/in-de-zin'] },
-      { title: 'Lezen', sub: 'Korte teksten met examenvragen: hoofdgedachte, verwijswoorden, signaalwoorden', play: 'lezen/teksten', parts: ['lezen/teksten'] },
-      { title: 'Voorzetsels', sub: 'Welk voorzetsel hoort bij welk werkwoord, los en in een zin', play: 'voorzetselrenner/werkwoorden+uitdrukkingen', parts: ['voorzetselrenner/werkwoorden', 'voorzetselrenner/uitdrukkingen', 'voorzetsels/valkuilen', 'voorzetsels/alle'], diff: 'voorzetselrenner/verschil' },
-      { title: 'Er', sub: 'Er, erop / eraan, er twee, en wanneer hem / het / ze of op hem', play: 'er', parts: ['er/er-of-niet', 'er/er-vz', 'er/verwijzen', 'er/er-getal'] },
-      { title: 'Daar + voorzetsel', sub: 'Daarin, daarop, daarvan, daarmee, daaraan, daarbij, daarheen; daar ben ik het mee eens; daarna, daardoor, daarom', play: 'er/daar-vz', parts: ['er/daar-vz'] },
-      { title: 'Betrekkelijke voornaamwoorden', sub: 'Die, dat, wat, waar, wie: de man die, het huis dat, alles wat, met wie, waarmee', play: 'grammatica/die-dat', parts: ['grammatica/die-dat'], diff: 'grammatica/verschil' },
-      { title: 'Vergelijken', sub: 'Stap 1: kies de vorm, dan of als. Stap 2: typ de vorm zelf (een groter huis, een duurdere fiets, het beste wat)', play: 'grammatica/vergelijken+vormbaas/vergelijken', parts: ['grammatica/vergelijken', 'vormbaas/vergelijken'], diff: 'grammatica/vergelijken-verschil' },
-      { title: 'Zijn, haar, hun, hen', sub: 'Bezit (zijn / haar / hun) en hun / hen / ze', play: 'grammatica/zijn-haar+hun-hen', parts: ['grammatica/zijn-haar', 'grammatica/hun-hen'], diff: 'grammatica/verschil' },
-      { title: 'Niet / geen, mooi / mooie', sub: 'Snelle keuzes tussen twee kleine woorden', play: 'snelrenner/niet-geen+adjectief', parts: ['snelrenner/niet-geen', 'snelrenner/adjectief'], diff: 'snelrenner/verschil' },
+      { title: 'Conjuncties', sub: 'Dus, want, toen, nadat, zodra, doordat, zodat, mits, tenzij, hoewel, naarmate ...', parts: ['conjuncties/tijd', 'conjuncties/reden', 'conjuncties/voorwaarde'], diff: 'conjuncties/verschil' },
+      { title: 'Omdat en daarom', sub: 'Omdat / daarom, doordat / daardoor, voordat / daarvoor, nadat / daarna: woord en woordvolgorde', parts: ['zinnenbouwer/voegwoorden', 'conjuncties/reden'] },
+      { title: 'Signaalwoorden', sub: 'Bovendien, echter, daardoor: in de zin en voor het schrijfexamen', parts: ['schrijven/verbinders', 'schrijven/in-de-zin'] },
+      { title: 'Lezen', sub: 'Korte teksten met examenvragen: hoofdgedachte, verwijswoorden, signaalwoorden', parts: ['lezen/teksten'] },
+      { title: 'Voorzetsels', sub: 'Welk voorzetsel hoort bij welk werkwoord, los en in een zin', parts: ['voorzetselrenner/werkwoorden', 'voorzetselrenner/uitdrukkingen', 'voorzetsels/valkuilen', 'voorzetsels/alle'], diff: 'voorzetselrenner/verschil' },
+      { title: 'Er', sub: 'Er, erop / eraan, er twee, en wanneer hem / het / ze of op hem', parts: ['er/er-of-niet', 'er/er-vz', 'er/verwijzen', 'er/er-getal'] },
+      { title: 'Daar + voorzetsel', sub: 'Daarin, daarop, daarvan, daarmee, daaraan, daarbij, daarheen; daar ben ik het mee eens; daarna, daardoor, daarom', parts: ['er/daar-vz'] },
+      { title: 'Betrekkelijke voornaamwoorden', sub: 'Die, dat, wat, waar, wie: de man die, het huis dat, alles wat, met wie, waarmee', parts: ['grammatica/die-dat'], diff: 'grammatica/verschil' },
+      { title: 'Vergelijken', sub: 'Stap 1: kies de vorm, dan of als. Stap 2: typ de vorm zelf (een groter huis, een duurdere fiets, het beste wat)', parts: ['grammatica/vergelijken', 'vormbaas/vergelijken'], diff: 'grammatica/vergelijken-verschil' },
+      { title: 'Zijn, haar, hun, hen', sub: 'Bezit (zijn / haar / hun) en hun / hen / ze', parts: ['grammatica/zijn-haar', 'grammatica/hun-hen'], diff: 'grammatica/verschil' },
+      { title: 'Niet / geen, mooi / mooie', sub: 'Snelle keuzes tussen twee kleine woorden', parts: ['snelrenner/niet-geen', 'snelrenner/adjectief'], diff: 'snelrenner/verschil' },
     ] },
     { group: 'Zinnen bouwen', rows: [
-      { title: 'Woordvolgorde', sub: 'Inversie, bijzinnen en scheidbare werkwoorden: zet de woorden op hun plek', play: 'zinnenbouwer/woordvolgorde+scheidbaar', parts: ['zinnenbouwer/woordvolgorde', 'zinnenbouwer/scheidbaar'] },
-      { title: 'Scheidbaar + zich + voorzetsel', sub: 'Ik bereid me voor op ..., Ik heb me aangemeld voor ...', play: 'zinnenbouwer/scheidbaar-zich', parts: ['zinnenbouwer/scheidbaar-zich', 'grammatica/scheidbaar-zich'] },
-      { title: 'Werkwoorden achteraan', sub: 'B2: dat hij het had kunnen weten, omdat ik het niet heb kunnen vinden', play: 'zinnenbouwer/bijzin-werkwoorden', parts: ['zinnenbouwer/bijzin-werkwoorden'] },
-      { title: 'Het, er en niet in de zin', sub: 'Waar staan het, er, niet en het voorzetsel?', play: 'zinnenbouwer/het-er+er-splitsen', parts: ['zinnenbouwer/het-er', 'zinnenbouwer/er-splitsen'] },
-      { title: 'Passief', sub: 'In alle tijden, met kan / moet / zou kunnen, worden of zijn, en door', play: 'passief', parts: ['passief/tijden', 'passief/modaal', 'passief/worden-zijn', 'passief/door', 'grammatica/passief'] },
-      { title: 'Indirecte rede', sub: 'Hij zegt dat hij moe is; ze vroeg of ik kwam', play: 'grammatica/indirect', parts: ['grammatica/indirect'] },
-      { title: 'Zinnen combineren', sub: 'Maak van twee zinnen één zin met hoewel, doordat, zodat ... en typ hem', play: 'combineren/combineren', parts: ['combineren/combineren'] },
-      { title: 'Een betoog opbouwen', sub: 'Ten eerste, ten tweede, ten slotte; bovendien, aan de andere kant, kortom; en een standpunt verdedigen', play: 'betoog/opbouw', parts: ['betoog/opbouw', 'zinnenbouwer/betoog', 'zinnenbouwer/betoog-structuur', 'spreken/betoog', 'spreken/mening'], diff: 'betoog/verschil' },
-      { title: 'Formeel schrijven', sub: 'Formele woorden en vaste zinnen voor brieven en e-mails', play: 'schrijven/formeel+brief', parts: ['schrijven/formeel', 'schrijven/brief', 'woordkoppel/brief'] },
+      { title: 'Woordvolgorde', sub: 'Inversie, bijzinnen en scheidbare werkwoorden: zet de woorden op hun plek', parts: ['zinnenbouwer/woordvolgorde', 'zinnenbouwer/scheidbaar'] },
+      { title: 'Scheidbaar + zich + voorzetsel', sub: 'Ik bereid me voor op ..., Ik heb me aangemeld voor ...', parts: ['zinnenbouwer/scheidbaar-zich', 'grammatica/scheidbaar-zich'] },
+      { title: 'Werkwoorden achteraan', sub: 'B2: dat hij het had kunnen weten, omdat ik het niet heb kunnen vinden', parts: ['zinnenbouwer/bijzin-werkwoorden'] },
+      { title: 'Het, er en niet in de zin', sub: 'Waar staan het, er, niet en het voorzetsel?', parts: ['zinnenbouwer/het-er', 'zinnenbouwer/er-splitsen'] },
+      { title: 'Passief', sub: 'In alle tijden, met kan / moet / zou kunnen, worden of zijn, en door', parts: ['passief/tijden', 'passief/modaal', 'passief/worden-zijn', 'passief/door', 'grammatica/passief'] },
+      { title: 'Indirecte rede', sub: 'Hij zegt dat hij moe is; ze vroeg of ik kwam', parts: ['grammatica/indirect'] },
+      { title: 'Zinnen combineren', sub: 'Maak van twee zinnen één zin met hoewel, doordat, zodat ... en typ hem', parts: ['combineren/combineren'] },
+      { title: 'Een betoog opbouwen', sub: 'Ten eerste, ten tweede, ten slotte; bovendien, aan de andere kant, kortom; en een standpunt verdedigen', parts: ['betoog/opbouw', 'zinnenbouwer/betoog', 'zinnenbouwer/betoog-structuur', 'spreken/betoog', 'spreken/mening'], diff: 'betoog/verschil' },
+      { title: 'Formeel schrijven', sub: 'Formele woorden en vaste zinnen voor brieven en e-mails', parts: ['schrijven/formeel', 'schrijven/brief', 'woordkoppel/brief'] },
     ] },
     { group: 'Op Niveau', rows: [
       // one card per chapter of the book: its words, idioms and verbs with a preposition, and the grammar of the chapter (H6 to come)
-      { title: 'H1 Positief', sub: 'Karakter en positief denken; omdat / daarom, structuurwoorden, een wens met zou', play: 'opniveau/h1-woorden', parts: ['opniveau/h1-woorden', 'woordtypen/h1', 'werkwoordbaas/h1-werkwoorden', 'opniveau/h1-uitdrukkingen', 'opniveau/h1-voorzetsels', 'conjuncties/reden', 'zinnenbouwer/voegwoorden', 'schrijven/verbinders', 'zou/wens'] },
-      { title: 'H2 Sociaal', sub: 'Online, fietsetiquette, sociaal gedrag; passief met modaal, er, zou', play: 'opniveau/h2-woorden', parts: ['opniveau/h2-woorden', 'woordtypen/h2', 'werkwoordbaas/h2-werkwoorden', 'opniveau/h2-uitdrukkingen', 'opniveau/h2-voorzetsels', 'zou/onzeker', 'passief/modaal', 'er/er-of-niet', 'er/er-vz'] },
-      { title: 'H3 Progressief', sub: 'Er in alle vormen, passief, waar + voorzetsel, argumenteren', play: 'opniveau/h3-woorden', parts: ['opniveau/h3-woorden', 'woordtypen/h3', 'werkwoordbaas/h3-werkwoorden', 'opniveau/h3-uitdrukkingen', 'opniveau/h3-voorzetsels', 'werkwoordbaas/h3-onregelmatig', 'vervoegen/h3-zinnen', 'er/er-vz', 'er/verwijzen', 'zinnenbouwer/het-er', 'zinnenbouwer/er-splitsen', 'passief/tijden', 'betoog/opbouw'] },
-      { title: 'H4 Internationaal', sub: 'Imperfectum, perfectum, plusquamperfectum, zou (irrealis), grafieken beschrijven', play: 'opniveau/h4-woorden', parts: ['opniveau/h4-woorden', 'woordtypen/h4', 'werkwoordbaas/h4-werkwoorden', 'opniveau/h4-uitdrukkingen', 'opniveau/h4-voorzetsels', 'werkwoordbaas/h4-onregelmatig', 'vervoegen/h4-zinnen', 'werkwoordbaas/imperfectum', 'werkwoordbaas/perfectum', 'werkwoordbaas/plusquamperfectum', 'werkwoordrenner/welke-tijd', 'zou/irrealis', 'situaties/grafieken-cijfers', 'combinaties/grafiek'] },
+      { title: 'H1 Positief', sub: 'Karakter en positief denken; omdat / daarom, structuurwoorden, een wens met zou', parts: ['opniveau/h1-woorden', 'woordtypen/h1', 'werkwoordbaas/h1-werkwoorden', 'opniveau/h1-uitdrukkingen', 'opniveau/h1-voorzetsels', 'conjuncties/reden', 'zinnenbouwer/voegwoorden', 'schrijven/verbinders', 'zou/wens'] },
+      { title: 'H2 Sociaal', sub: 'Online, fietsetiquette, sociaal gedrag; passief met modaal, er, zou', parts: ['opniveau/h2-woorden', 'woordtypen/h2', 'werkwoordbaas/h2-werkwoorden', 'opniveau/h2-uitdrukkingen', 'opniveau/h2-voorzetsels', 'zou/onzeker', 'passief/modaal', 'er/er-of-niet', 'er/er-vz'] },
+      { title: 'H3 Progressief', sub: 'Er in alle vormen, passief, waar + voorzetsel, argumenteren', parts: ['opniveau/h3-woorden', 'woordtypen/h3', 'werkwoordbaas/h3-werkwoorden', 'opniveau/h3-uitdrukkingen', 'opniveau/h3-voorzetsels', 'werkwoordbaas/h3-onregelmatig', 'vervoegen/h3-zinnen', 'er/er-vz', 'er/verwijzen', 'zinnenbouwer/het-er', 'zinnenbouwer/er-splitsen', 'er/daar-vz', 'grammatica/die-dat', 'passief/tijden', 'betoog/opbouw'] },
+      { title: 'H4 Internationaal', sub: 'Imperfectum, perfectum, plusquamperfectum, zou (irrealis), grafieken beschrijven', parts: ['opniveau/h4-woorden', 'woordtypen/h4', 'werkwoordbaas/h4-werkwoorden', 'opniveau/h4-uitdrukkingen', 'opniveau/h4-voorzetsels', 'werkwoordbaas/h4-onregelmatig', 'vervoegen/h4-zinnen', 'werkwoordbaas/imperfectum', 'werkwoordbaas/perfectum', 'werkwoordbaas/plusquamperfectum', 'werkwoordrenner/welke-tijd', 'zou/irrealis', 'situaties/grafieken-cijfers', 'combinaties/grafiek'] },
       // review of H3 and H4 for the Party & taal lesson: vocabulary, verb + preposition and irregular verbs, mixed
-      { title: 'Party & taal: herhaling H3 en H4', sub: 'Herhalingsopdracht: de woorden en uitdrukkingen van H3 en H4, werkwoorden met een vast voorzetsel en de onregelmatige werkwoorden (typ: koos, heeft gekozen). Daarna typ je zinnen af (vul in en vervoeg, met hint) en je eindigt met een examenopdracht: schrijven of spreken, getypt. Toets geeft 20 vragen zonder game over.', play: 'opniveau/h3-woorden', parts: ['opniveau/h3-woorden', 'opniveau/h4-woorden', 'opniveau/h3-uitdrukkingen', 'opniveau/h4-uitdrukkingen', 'opniveau/h3-voorzetsels', 'opniveau/h4-voorzetsels', 'werkwoordbaas/h3-onregelmatig', 'werkwoordbaas/h4-onregelmatig', 'vervoegen/h3-zinnen', 'vervoegen/h4-zinnen', 'woordtypen/h3', 'woordtypen/h4', 'werkwoordbaas/h3-werkwoorden', 'werkwoordbaas/h4-werkwoorden', 'examenopdracht/h3-h4'] },
-      { title: 'H5 Creatief', sub: 'Als ik jou was, die / dat / waar, zou bij onzekere informatie', play: 'opniveau/h5-woorden', parts: ['opniveau/h5-woorden', 'woordtypen/h5', 'werkwoordbaas/h5-werkwoorden', 'opniveau/h5-uitdrukkingen', 'zou/irrealis', 'zou/onzeker', 'grammatica/die-dat'] },
+      { title: 'Party & taal: herhaling H3 en H4', sub: 'Herhalingsopdracht: de woorden en uitdrukkingen van H3 en H4, werkwoorden met een vast voorzetsel en de onregelmatige werkwoorden (typ: koos, heeft gekozen). Daarna typ je zinnen af (vul in en vervoeg, met hint) en je eindigt met een examenopdracht: schrijven of spreken, getypt. Toets geeft 20 vragen zonder game over.', parts: ['opniveau/h3-woorden', 'opniveau/h4-woorden', 'opniveau/h3-uitdrukkingen', 'opniveau/h4-uitdrukkingen', 'opniveau/h3-voorzetsels', 'opniveau/h4-voorzetsels', 'werkwoordbaas/h3-onregelmatig', 'werkwoordbaas/h4-onregelmatig', 'vervoegen/h3-zinnen', 'vervoegen/h4-zinnen', 'woordtypen/h3', 'woordtypen/h4', 'werkwoordbaas/h3-werkwoorden', 'werkwoordbaas/h4-werkwoorden', 'examenopdracht/h3-h4'] },
+      { title: 'H5 Creatief', sub: 'Als ik jou was, die / dat / waar, zou bij onzekere informatie', parts: ['opniveau/h5-woorden', 'woordtypen/h5', 'werkwoordbaas/h5-werkwoorden', 'opniveau/h5-uitdrukkingen', 'opniveau/h5-voorzetsels', 'zou/advies', 'zou/irrealis', 'zou/onzeker', 'grammatica/die-dat'] },
     ] },
   ];
   const partOf = ref => { const [gid, tid] = ref.split('/'); const g = GAMES.find(x => x.id === gid); return { g, t: g && g.topics.find(x => x.id === tid) }; };
@@ -301,7 +298,7 @@
     // one shuffled list per subtopic, then take from each in turn so every subtopic gets its share
     const partList = ref => {
       const { g, t } = partOf(ref); if (!t) return [];
-      return shuffle(itemsFor(g, data, t.id)).map(it => Object.assign(it, { gameId: g.id, engine: it.kind === 'set' ? 'contrast' : it.kind === 'card' ? 'kaart' : g.engine }));
+      return (t.keepOrder ? itemsFor(g, data, t.id) : shuffle(itemsFor(g, data, t.id))).map(it => Object.assign(it, { gameId: g.id, engine: it.kind === 'set' ? 'contrast' : it.kind === 'card' ? 'kaart' : g.engine }));
     };
     const takeTurns = (lists, n) => {
       const res = [];
@@ -310,7 +307,8 @@
     };
     // a group test spreads over the cards first (a card with 15 topics does not take over), then over each card's topics
     const N = test ? TEST_N[testKind] : 15;
-    const lists = (test && testKind === 'groep' ? test.rows.map(r => takeTurns(r.parts.map(partList).filter(l => l.length), 99)) : row.parts.map(partList)).filter(l => l.length);
+    const oneTask = l => (l[0] && l[0].engine === 'opdracht' ? l.slice(0, 1) : l); // one exam task, so the round keeps its length
+    const lists = (test && testKind === 'groep' ? test.rows.map(r => takeTurns(r.parts.map(partList).map(oneTask).filter(l => l.length), 99)) : row.parts.map(partList).map(oneTask)).filter(l => l.length);
     const out = takeTurns(lists, N);
     if (!out.length) { alert('Hier staan nog geen oefeningen in.'); location.hash = '#/'; return; }
     // the same kind of game together, so the screen does not change after every question
@@ -339,7 +337,6 @@
     return '<div class="hub-test"><span><b>Toets: alles uit ' + esc(gr.group) + '</b><br>' + TEST_N.groep + ' vragen uit alle kaarten hieronder door elkaar. Geen game over; aan het eind zie je je score per onderwerp.</span>' + testBtn('groep', gr.group, 'Start de toets') + '</div>';
   }
   function skillRowHtml(row) {
-    const [gid] = row.play.split('/'), g = GAMES.find(x => x.id === gid);
     const l = skillLevel(row.parts);
     const chips = row.parts.length > 1 ? '<div class="chips">' + row.parts.map(ref => {
       const { g: pg, t } = partOf(ref); if (!t) return '';
@@ -606,7 +603,7 @@
     const items = mixPicks().flatMap(e => {
       const missed = new Set(Misses.list(e.g.id));
       const seen = new Set();
-      const list = shuffle(itemsFor(e.g, data, e.t.id)).filter(it => !seen.has(it.key) && seen.add(it.key));
+      const list = (e.t.keepOrder ? itemsFor(e.g, data, e.t.id) : shuffle(itemsFor(e.g, data, e.t.id))).filter(it => !seen.has(it.key) && seen.add(it.key));
       return list.filter(it => missed.has(it.key)).concat(list.filter(it => !missed.has(it.key))).slice(0, MIX_PER)
         .map(it => Object.assign(it, { gameId: e.g.id, engine: it.kind === 'set' ? 'contrast' : it.kind === 'card' ? 'kaart' : e.g.engine }));
     });
@@ -790,6 +787,7 @@
     const sh = $('#ruleSheet');
     sh.innerHTML = '<div class="rs-card"><div class="rs-top"><h2>' + (here ? 'Regel: ' + esc(here.label) : 'Regels: ' + esc(game.title)) + '</h2>' +
       '<button type="button" class="btn btn-small" data-rs-close="1">Terug naar het spel</button></div>' +
+      (!here && rules['*'] ? ruleBodyHtml(rules['*']) : '') +
       (here ? (() => {
         // only the tables about this question, the rest of the topic folded away
         const r = rules[here.id], hit = questionTables(r, it);
@@ -800,7 +798,7 @@
       })() : '') +
       (others.length ? (here ? '<h3 class="rs-more-h">Andere regels van ' + esc(game.title) + '</h3>' : '') + others.map(t =>
         '<details class="rs-more"' + (here || others.length > 1 ? '' : ' open') + '><summary>' + esc(t.label) + '</summary>' + ruleBodyHtml(rules[t.id]) + '</details>').join('') : '') +
-      (!here && !others.length ? '<p class="hc-note">Voor dit spel is er geen regelkaart.</p>' : '') + '</div>';
+      (!here && !others.length && !rules['*'] ? '<p class="hc-note">Voor dit spel is er geen regelkaart.</p>' : '') + '</div>';
     sh.hidden = false;
     sh.querySelector('[data-rs-close]').focus();
   }
@@ -833,6 +831,8 @@
       (top.length ? '<div class="rules-mine"><h2>Hier ga jij vaak de mist in</h2><ul>' + top.map(([lab, p]) =>
         '<li><span class="c-n">' + p.n + 'x</span> ' + esc(lab) + '</li>').join('') + '</ul>' +
         '<button type="button" class="btn btn-small" data-clear="' + id + '">Wis fouten van dit spel</button></div>' : '') +
+      // '*' = how the whole game works, for topics without a rule card of their own
+      (rules['*'] ? '<section class="rule-card" id="r-all"><h2>Zo werkt het</h2>' + ruleBodyHtml(rules['*']) + '</section>' : '') +
       game.topics.map(t => {
         const r = rules[t.id];
         if (!r) return '';
@@ -843,7 +843,7 @@
           (r.more || []).map(m => '<a class="btn btn-ghost" href="' + esc(m.href) + '">' + esc(m.label) + '</a>').join('') + '</div></section>';
       }).join('');
     show('rules');
-    if (topicId) { const sec = document.getElementById('r-' + topicId); if (sec) { sec.classList.add('flash'); sec.scrollIntoView({ block: 'start' }); } }
+    if (topicId) { const sec = document.getElementById('r-' + topicId) || document.getElementById('r-all'); if (sec) { sec.classList.add('flash'); sec.scrollIntoView({ block: 'start' }); } }
   }
 
   // "Wis" buttons (hub: all games, rules page: one game)

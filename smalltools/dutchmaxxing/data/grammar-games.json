@@ -387,7 +387,7 @@
     "wil"
    ],
    "a": "zou",
-   "x": "<b>eigenlijk ... moeten drinken</b>: een advies (you should). Advies = <b>zou</b> + moeten: Je zou meer water moeten drinken. <s>zal</s> is een belofte of voorspelling, <s>wil</s> gaat over een wens.",
+   "x": "<b>eigenlijk ... moeten drinken</b>: een advies (you should). Advies = <b>zou</b> + moeten: Je zou meer water moeten drinken. <s>zal</s> is een belofte of voorspelling, <s>zouden</s> is meervoud, en de minister is één persoon.",
    "en": "You should actually drink more water."
   },
   {
@@ -530,7 +530,7 @@
     "mag"
    ],
    "a": "hoeft",
-   "x": "'Hoeft ... niet komen' (zonder te) is spreektaal; met te is formeel: 'hoeft niet te komen'. Moeten ontkend klinkt als 'niet willen'.",
+   "x": "'Hoeft ... niet komen' (zonder te) is spreektaal; met te is formeel: 'hoeft niet te komen'. <s>moet</s> en <s>mag</s> gaan nooit met te.",
    "en": "He doesn't actually have to come tomorrow."
   },
   {
@@ -895,7 +895,16 @@
    ],
    "en": "The house is being painted by my father.",
    "x": "Passief: <b>wordt</b> op plek 2, het voltooid deelwoord (<b>geverfd</b>) aan het eind. De dader met <b>door</b> (door mijn vader) staat in het midden.",
-   "rule": "Passief: deelwoord aan het eind"
+   "rule": "Passief: deelwoord aan het eind",
+   "alt": [
+    [
+     "Het huis",
+     "wordt",
+     "geverfd",
+     "door",
+     "mijn vader"
+    ]
+   ]
   },
   {
    "t": [
@@ -1048,7 +1057,7 @@
     "die"
    ],
    "a": "wat",
-   "x": "Na <b>iets</b> (en alles, niets, veel) gebruik je <b>wat</b>: iets <b>wat</b> ik niet begrijp. <s>die</s> en <s>dat</s> verwijzen naar een gewoon de- of het-woord, en iets is dat niet.",
+   "x": "Na <b>iets</b> (en alles, niets, veel) gebruik je <b>wat</b>: iets <b>wat</b> ik niet begrijp. <s>die</s> kan niet na iets. (Iets <i>dat</i> hoor en lees je ook en is niet fout, maar wat is gewoner.)",
    "en": "That's something I don't understand."
   },
   {
@@ -3596,7 +3605,7 @@
     "Wil"
    ],
    "a": "Zou",
-   "x": "Een <b>beleefd verzoek</b> aan <b>u</b>: <b>Zou</b> u ... willen doen? <s>Zal</s> u is fout (zal gebruik je voor een aanbod: Zal ik het raam dichtdoen?). <s>Wil</s> u is fout: bij u is het wilt u.",
+   "x": "Een <b>beleefd verzoek</b> aan <b>u</b>: <b>Zou</b> u ... willen doen? <s>Zal</s> u is fout (zal gebruik je voor een aanbod: Zal ik het raam dichtdoen?). <s>Wil</s> u ... willen kan niet: dan staat willen er twee keer.",
    "rule": "Zou: beleefd verzoek of advies",
    "en": "Would you close the window?"
   },
@@ -3608,7 +3617,7 @@
     "zouden"
    ],
    "a": "zou",
-   "x": "<b>Volgens de krant</b>: het nieuws is niet bevestigd. Met <b>zou</b> zeg je: het wordt gezegd, maar het is niet zeker (reportedly). <s>wil</s> gaat over een wens. <s>wordt aftreden</s> bestaat niet: na wordt komt een voltooid deelwoord. (Met zal zou je zeggen dat het zeker gebeurt; zou geeft de twijfel.)",
+   "x": "<b>Volgens de krant</b>: het nieuws is niet bevestigd. Met <b>zou</b> zeg je: het wordt gezegd, maar het is niet zeker (reportedly). <s>zouden</s> is meervoud, en de minister is één persoon. <s>wordt aftreden</s> bestaat niet: na wordt komt een voltooid deelwoord. (Met zal zou je zeggen dat het zeker gebeurt; zou geeft de twijfel.)",
    "rule": "Zou: verleden toekomst / onbevestigd nieuws",
    "en": "According to the paper, the minister is to resign."
   },
@@ -7556,7 +7565,7 @@
     "langst"
    ],
    "a": "lang",
-   "x": "<b>Niet zo ... als</b> werkt als even ... als: basisvorm. Langer hoort bij dan (Hij is minder lang dan ...).",
+   "x": "<b>Niet zo ... als</b> werkt als even ... als: basisvorm. Langer hoort bij dan (Zijn broer is langer dan hij).",
    "en": "He is not as tall as his brother.",
    "rule": "Gelijk: even / net zo + basisvorm + als"
   },
@@ -9519,7 +9528,7 @@
     "zul"
    ],
    "a": "zou",
-   "x": "Na <b>zei</b> (verleden tijd) wordt <b>zal</b> meestal <b>zou</b>: hij zou komen. <s>zouden</s> is meervoud, en <s>zul</s> hoort bij jij (jij zult/zul).",
+   "x": "Na <b>zei</b> (verleden tijd) wordt <b>zal</b> meestal <b>zou</b>: hij zou komen. <s>zouden</s> is meervoud, en <s>zul</s> hoort alleen bij jij/je na het werkwoord (zul je).",
    "en": "He said: 'I will come.' He said that he would come.",
    "rule": "indirecte rede: na zei/vroeg vaak verleden tijd"
   },
@@ -9836,7 +9845,7 @@
    ],
    "a": "was",
    "x": "<b>Zijn</b> maakt het perfectum met zijn: is geweest, was geweest. In het verleden, niet echt: <b>was geweest</b>. <s>had geweest</s> bestaat niet. <s>is</s> is presens.",
-   "en": "If the train had been on time, we would have made the film.",
+   "en": "If the train had been on time, we would have made it to the film.",
    "rule": "verleden niet echt: had/was + deelwoord"
   },
   {
@@ -12384,7 +12393,7 @@
     "Totdat"
    ],
    "a": "Terwijl",
-   "x": "Lezen en koffie drinken gebeuren tegelijk: <b>terwijl</b>. <b>Totdat</b> zou betekenen dat hij koffie dronk tot het moment dat hij ging lezen, en <b>sinds</b> geeft een begin dat tot nu doorloopt.",
+   "x": "Lezen en koffie drinken gebeuren tegelijk: <b>terwijl</b>. <b>Totdat</b> zou betekenen dat hij koffie dronk tot het moment dat hij ging lezen, en <b>totdat</b> geeft een eindpunt.",
    "en": "While he read the newspaper, he drank his coffee.",
    "rule": "Terwijl: op hetzelfde moment"
   },
@@ -12396,7 +12405,7 @@
     "Totdat"
    ],
    "a": "Wanneer",
-   "x": "<b>Altijd</b> en de tegenwoordige tijd: dit gebeurt elke keer opnieuw. Dan gebruik je <b>wanneer</b> (of <b>als</b>). <b>Toen</b> is voor een keer in het verleden, en <b>sinds</b> geeft een begin dat tot nu doorloopt.",
+   "x": "<b>Altijd</b> en de tegenwoordige tijd: dit gebeurt elke keer opnieuw. Dan gebruik je <b>wanneer</b> (of <b>als</b>). <b>Toen</b> is voor een keer in het verleden, en <b>totdat</b> geeft een eindpunt.",
    "en": "Whenever the weather is nice, we always eat outside.",
    "rule": "Wanneer: elke keer dat, of later"
   },
@@ -12748,7 +12757,7 @@
     "ofschoon"
    ],
    "a": "indien",
-   "x": "De reservering vervalt in een situatie: als u niet betaalt. Dat is <b>indien</b> (= als). <b>Mits</b> gebruik je bij iets wat mag of doorgaat onder een voorwaarde (<i>u mag komen, mits...</i>), niet met <i>niet</i> erin. <b>Ofschoon</b> betekent hoewel.",
+   "x": "De reservering vervalt in een situatie: als u niet betaalt. Dat is <b>indien</b> (= als). <b>Mits</b> noemt een voorwaarde waaronder iets mag of doorgaat (<i>u mag komen, mits u betaalt</i>); hier gaat het om wat er gebeurt als u niet betaalt, dus <b>indien</b>. <b>Ofschoon</b> betekent hoewel.",
    "en": "The reservation lapses if you do not pay within two days.",
    "rule": "Indien: formeel als"
   },
@@ -13279,7 +13288,17 @@
     "ik",
     "te laat"
    ],
-   "alt": [],
+   "alt": [
+    [
+     "Ik",
+     "kwam",
+     "te laat",
+     "doordat",
+     "de trein",
+     "vertraging",
+     "had"
+    ]
+   ],
    "en": "Because the train was delayed, I was late.",
    "x": "<b>Doordat</b> begint een bijzin met het werkwoord achteraan (<i>vertraging <b>had</b></i>). Daarna volgt de hoofdzin met inversie, want de bijzin staat op plaats 1: <i><b>kwam ik</b> te laat</i>.",
    "rule": "Voegwoord vooraan: bijzin, dan inversie"
@@ -13319,7 +13338,17 @@
     "vertraging",
     "had"
    ],
-   "alt": [],
+   "alt": [
+    [
+     "Doordat",
+     "de trein",
+     "vertraging",
+     "had",
+     "kwam",
+     "ik",
+     "te laat"
+    ]
+   ],
    "en": "I was late because the train was delayed.",
    "x": "Hoofdzin eerst, gewone volgorde (<i>ik kwam te laat</i>). Dan de bijzin met <b>doordat</b>: het werkwoord <i>had</i> gaat helemaal naar het einde.",
    "rule": "Hoofdzin + bijzin: werkwoord achteraan"
@@ -13333,7 +13362,16 @@
     "we",
     "popcorn"
    ],
-   "alt": [],
+   "alt": [
+    [
+     "We",
+     "kopen",
+     "popcorn",
+     "voordat",
+     "de film",
+     "begint"
+    ]
+   ],
    "en": "Before the film starts, we'll buy popcorn.",
    "x": "<b>Voordat</b> begint een bijzin: <i>voordat de film <b>begint</b></i> (werkwoord achteraan). De bijzin staat op plaats 1, dus de hoofdzin begint met het werkwoord: <i><b>kopen we</b> popcorn</i>.",
    "rule": "Voegwoord vooraan: bijzin, dan inversie"
@@ -13372,7 +13410,16 @@
     "de film",
     "begint"
    ],
-   "alt": [],
+   "alt": [
+    [
+     "Voordat",
+     "de film",
+     "begint",
+     "eten",
+     "we",
+     "pizza"
+    ]
+   ],
    "en": "We'll eat pizza before the film starts.",
    "x": "Hoofdzin met gewone volgorde (<i>we eten pizza</i>), dan de bijzin met <b>voordat</b>. In de bijzin staat het werkwoord <i>begint</i> achteraan.",
    "rule": "Hoofdzin + bijzin: werkwoord achteraan"
@@ -14098,7 +14145,7 @@
     "nemen"
    ],
    "a": "maken",
-   "x": "De vaste combinatie is <b>gebruik maken van</b> iets. <i>Doen</i> en <i>nemen</i> passen niet.",
+   "x": "De vaste combinatie is <b>gebruikmaken van</b> (aan elkaar; los: <i>ik maak gebruik van</i>) iets. <i>Doen</i> en <i>nemen</i> passen niet.",
    "en": "You can use the wifi in the library for free.",
    "rule": "Vaste combinatie met maken"
   },
@@ -14522,7 +14569,7 @@
     "Want"
    ],
    "a": "Daarom",
-   "x": "<b>Daarom</b> (of heel formeel <b>derhalve</b>) past in een formele brief en geeft een gevolg; daarna komt inversie: <i>ontvangt u</i>. <i>Dus</i> is spreektaal, <i>want</i> geeft een reden en heeft geen inversie.",
+   "x": "<b>Daarom</b> (of heel formeel <b>derhalve</b>) past in een formele brief en geeft een gevolg; daarna komt inversie: <i>ontvangt u</i>. <i>Hoewel</i> begint een bijzin met een tegenstelling, en <i>want</i> geeft een reden en heeft geen inversie.",
    "en": "You did not pay the bill on time. Therefore you will receive a reminder.",
    "rule": "Formele signaalwoorden: echter, daarom"
   },
@@ -20790,7 +20837,7 @@
     "betekenis",
     "voorbeeld"
    ],
-   "x": "Bij <b>'dank je wel'</b> geef je de precieze woorden: zeggen. Bij <b>verhalen</b> vertel je iets langs: vertellen. Bij <b>vijf talen</b> gaat het om een taal: spreken. Bij <b>gezellig ... de hele avond</b> is het een informeel gesprek: praten.",
+   "x": "Bij <b>'dank je wel'</b> geef je de precieze woorden: zeggen. Bij <b>verhalen</b> vertel je iets langers: vertellen. Bij <b>vijf talen</b> gaat het om een taal: spreken. Bij <b>gezellig ... de hele avond</b> is het een informeel gesprek: praten.",
    "rule": "zeggen: woorden, vertellen: verhaal, praten: gesprek"
   },
   {
@@ -21738,7 +21785,7 @@
   },
   "iets onder de knie krijgen": {
    "use": "<b>iets</b> <i>(wat je leert)</i> <b>onder de knie krijgen</b> → Ik <b>heb de grammatica</b> <i>(iets)</i> eindelijk <b>onder de knie gekregen</b> <i>(perfectum)</i>. &middot; Met om te: moeilijk <b>om onder de knie te krijgen</b>.",
-   "lit": "<b>de knie</b> = knee. Beeld: een ruiter krijgt het paard onder zijn knieen en heeft het onder controle. Dus: iets leren beheersen."
+   "lit": "<b>de knie</b> = knee. Beeld: een ruiter krijgt het paard onder zijn knieën en heeft het onder controle. Dus: iets leren beheersen."
   },
   "dat viel me op / mee / tegen": {
    "use": "<b>iets valt</b> + me/je/haar + <b>op / mee / tegen</b> <i>(scheidbaar)</i> → Het examen <b>viel me mee</b>, maar de uitslag <b>viel me tegen</b>. Wat <b>me opviel</b> <i>(bijzin: opviel heel)</i>, was de lange tekst.",
@@ -21778,7 +21825,7 @@
    "lit": "<b>de automatische piloot</b> = autopilot in een vliegtuig. Dus: iets doen zonder na te denken."
   },
   "als het ware": {
-   "lit": "Letterlijk: als het waar zou zijn (as if it were). Dus: bij wijze van spreken."
+   "lit": "Letterlijk: als het zo zou zijn (ware = oude aanvoegende wijs van zijn: as it were). Dus: bij wijze van spreken."
   },
   "voor de deur staan": {
    "use": "<b>iets staat voor de deur</b> → <b>De examens</b> <i>(onderwerp)</i> <b>staan voor de deur</b> <i>(meervoud)</i>. &middot; Enkelvoud: De vakantie <b>staat voor de deur</b>.",
@@ -21828,7 +21875,7 @@
    "lit": "<b>eens</b> = hier: een, eensgezind (of one mind). Letterlijk: een mening worden."
   },
   "het oneens zijn met iemand": {
-   "use": "<b>het oneens zijn met</b> + iemand/iets → Ik <b>ben het</b> vaak <b>oneens met</b> mijn broer. &middot; Met iets: Ik <b>ben het er</b> <b>mee oneens</b> <i>(met dat → ermee)</i>."
+   "use": "<b>het oneens zijn met</b> + iemand/iets → Ik <b>ben het</b> vaak <b>oneens met</b> mijn broer. &middot; Met iets: Ik <b>ben het ermee oneens</b> <i>(met dat → ermee)</i>."
   },
   "Dat klopt niet": {
    "lit": "<b>kloppen</b> = hier: overeenkomen, juist zijn (to add up), zoals een rekensom die klopt."
@@ -21852,7 +21899,7 @@
   },
   "aangifte doen": {
    "use": "<b>aangifte doen</b> (<b>van</b> + misdaad) → Na de inbraak <b>hebben</b> we meteen <b>aangifte gedaan</b> <i>(perfectum)</i>. &middot; Met wat: Ik <b>doe aangifte van</b> diefstal.",
-   "lit": "<b>aangeven</b> = melden (to report). <b>de aangifte</b> = de officiele melding bij de politie (of de belasting)."
+   "lit": "<b>aangeven</b> = melden (to report). <b>de aangifte</b> = de officiële melding bij de politie (of de belasting)."
   },
   "Ik zit vol": {
    "lit": "<b>vol zitten</b> = geen plek meer hebben. Agenda: geen tijd meer. Eten: geen ruimte meer in je maag."
@@ -21870,7 +21917,7 @@
    "use": "<b>zich ziek melden</b> <i>(zich: ik → me, zij → zich)</i> → Ze <b>heeft zich</b> vanochtend <b>ziek gemeld</b> <i>(perfectum)</i>. &middot; Met ik: Ik <b>meld me ziek</b>."
   },
   "een dag vrij nemen": {
-   "use": "<b>een dag vrij nemen</b> <i>(vrij blijft bij nemen)</i> → Ik <b>neem</b> vrijdag <b>een dag vrij</b>. &middot; Perfectum: Ik <b>heb</b> vorige week <b>een dag vrij genomen</b>."
+   "use": "<b>een dag vrij nemen</b> <i>(vrij blijft bij nemen)</i> → Ik <b>neem</b> vrijdag <b>een dag vrij</b>. &middot; Perfectum: Ik <b>heb</b> vorige week <b>een dag vrijgenomen</b>."
   },
   "Ik loop wat achter": {
    "lit": "<b>achterlopen</b> = achter de rest lopen (to lag behind), zoals een klok die achterloopt. Met wat: Ik <b>loop achter met</b> mijn mail."
@@ -22171,7 +22218,7 @@
   },
   "iets onder de knie hebben": {
    "use": "<b>iets onder de knie hebben</b> → Ze <b>heeft de grammatica</b> <i>(iets)</i> nu echt <b>onder de knie</b>. &middot; Verleden: Ik <b>had</b> het snel <b>onder de knie</b>.",
-   "lit": "Beeld: een ruiter heeft het paard onder zijn knieen en beheerst het. Dus: iets goed kunnen."
+   "lit": "Beeld: een ruiter heeft het paard onder zijn knieën en beheerst het. Dus: iets goed kunnen."
   },
   "de draad kwijt zijn": {
    "use": "<b>de draad</b> (<b>van</b> iets) <b>kwijt zijn/raken</b> → Na een uur <b>was</b> ik <b>de draad van</b> het verhaal <b>kwijt</b>.",
@@ -23978,14 +24025,14 @@
    "rule": "Raken + bijvoeglijk woord"
   },
   {
-   "q": "Hij raakte steeds meer ___ aan het lawaai van de buren.",
+   "q": "Hij raakte steeds meer ___ door het lawaai van de buren.",
    "o": [
     "geërgerd",
     "ontroerd",
     "geïnteresseerd"
    ],
    "a": "geërgerd",
-   "x": "<b>geërgerd raken</b> aan = <i>get annoyed</i>. Vaker: <i>zich ergeren aan</i> (Ik erger me aan het lawaai). Raken krijgt <b>zijn</b> in het perfectum: <i>ik ben ... geraakt</i>.",
+   "x": "<b>geërgerd raken</b> door = <i>get annoyed</i>. Vaker: <i>zich ergeren aan</i> (Ik erger me aan het lawaai). Raken krijgt <b>zijn</b> in het perfectum: <i>ik ben ... geraakt</i>.",
    "en": "He became more and more annoyed by the neighbours' noise.",
    "rule": "Raken + bijvoeglijk woord"
   },
@@ -24746,7 +24793,7 @@
    ],
    "a": "veiliggesteld",
    "en": "With this pension she has secured her future.",
-   "x": "<b>iemands toekomst / inkomen veiligstellen</b>. Ook: <i>zich veiligstellen</i> = zich indekken.",
+   "x": "<b>iemands toekomst / inkomen veiligstellen</b>.",
    "rule": "Stellen met een voorvoegsel"
   },
   {
@@ -25527,8 +25574,8 @@
    "q": "In mijn presentatie wil ik één punt ___: de kosten.",
    "o": [
     "uitlichten",
-    "toelichten",
-    "belichten"
+    "inlichten",
+    "oplichten"
    ],
    "a": "uitlichten",
    "en": "In my presentation I want to single out one point: the costs.",
@@ -26185,7 +26232,7 @@
     "bevalt"
    ],
    "a": "valt",
-   "en": "Careful, you nearly fell down the stairs!",
+   "en": "Careful, you're about to fall down the stairs!",
    "x": "<b>vallen</b> = <i>fall</i>. Perfectum met zijn: <i>Ik ben gevallen.</i> Ook: <i>Het valt me zwaar</i> = het is moeilijk voor me.",
    "rule": "Vallen met een voorvoegsel"
   },
@@ -26684,7 +26731,7 @@
    ],
    "a": "nagemaakt",
    "en": "That bag isn't a real Gucci; it's a fake.",
-   "x": "<b>namaken</b> = kopiëren: <i>copy, imitate, counterfeit</i>. Het <i>namaak</i> = <i>fake</i>.",
+   "x": "<b>namaken</b> = kopiëren: <i>copy, imitate, counterfeit</i>. De <i>namaak</i> = <i>fake</i>.",
    "rule": "Maken met een voorvoegsel"
   },
   {
@@ -27455,8 +27502,8 @@
    "q": "Tussen 2015 en 2020 bleef het aantal leerlingen ___.",
    "o": [
     "gelijk",
-    "stijgen",
-    "dalen"
+    "gestegen",
+    "gedaald"
    ],
    "a": "gelijk",
    "en": "Between 2015 and 2020 the number of pupils stayed the same.",
@@ -28930,7 +28977,8 @@
    "q": "De brief ___",
    "br": "door de directeur ondertekenen · passief, perfectum",
    "a": [
-    "is door de directeur ondertekend"
+    "is door de directeur ondertekend",
+    "is ondertekend door de directeur"
    ],
    "show": "is door de directeur ondertekend",
    "x": "Passief perfectum: <b>zijn</b> + voltooid deelwoord. <b>Ondertekenen</b> is niet scheidbaar: ondertekende, ondertekend (geen ge-).",
@@ -29068,7 +29116,8 @@
    "q": "Steeds meer mensen ___ elektrisch rijden.",
    "br": "overschakelen op · perfectum",
    "a": [
-    "zijn overgeschakeld op"
+    "zijn overgeschakeld op",
+    "hebben overgeschakeld op"
    ],
    "show": "zijn overgeschakeld op",
    "x": "<b>Overschakelen</b> is scheidbaar; een verandering, dus <b>zijn</b>: zijn overgeschakeld.",
@@ -29095,7 +29144,7 @@
    ],
    "show": "vervreemd zijn geraakt van",
    "x": "<b>Raken</b> (= worden) krijgt <b>zijn</b>. Bijzin: de werkwoorden achteraan; voorzetsel + object mag erachter.",
-   "en": "I know that many emigrants become estranged from their mother tongue after years.",
+   "en": "I know that many emigrants have become estranged from their mother tongue after years.",
    "rule": "Bijzin: werkwoorden achteraan"
   },
   {
@@ -29198,7 +29247,7 @@
    "rule": "Zwak: stam + -de / -te ('t kofschip)"
   },
   {
-   "q": "Tijdens de pauze ___ toevallig ___",
+   "q": "Tijdens de pauze ___",
    "br": "ik · een gesprek opvangen · imperfectum",
    "a": [
     "ving ik toevallig een gesprek op"
@@ -29427,7 +29476,7 @@
     },
     {
      "w": "verwachten",
-     "re": "\\b(verwacht|verwachten|verwachtte)\\b"
+     "re": "\\b(verwacht|verwachten|verwachtte|verwachtten)\\b"
     },
     {
      "w": "bovendien",
@@ -29543,11 +29592,11 @@
     },
     {
      "w": "vooroordeel",
-     "re": "\\bvooroorde(el|elen)\\b"
+     "re": "\\bvooroorde(el|len)\\b"
     },
     {
      "w": "het ligt eraan",
-     "re": "\\bligt eraan\\b"
+     "re": "\\bligt er\\b.{0,30}\\baan\\b|\\bligt eraan\\b"
     },
     {
      "w": "suggereren",
@@ -29586,11 +29635,11 @@
     },
     {
      "w": "toenemen",
-     "re": "\\b(neemt toe|nam toe|namen toe|toegenomen|toename)\\b"
+     "re": "\\b(neemt|nam|namen|nemen)\\b.{0,30}\\btoe\\b|\\btoe(nemen|neemt|nam|namen|genomen|name)\\b"
     },
     {
      "w": "dalen / afnemen",
-     "re": "\\b(daalt|daalde|gedaald|neemt af|nam af|afgenomen|daling)\\b"
+     "re": "\\b(dalen|daalt|daalde|daalden|gedaald|daling|afnemen|afneemt|afnam|afnamen|afgenomen|afname)\\b|\\b(neemt|nam|namen|nemen)\\b.{0,30}\\baf\\b"
     },
     {
      "w": "uit de cijfers blijkt dat",
@@ -29606,7 +29655,7 @@
     },
     {
      "w": "waarnemen",
-     "re": "\\bwaar(te)?nemen\\b|\\bwaargenomen\\b|\\b(neem|neemt|nam|namen)\\b.{0,30}\\bwaar\\b"
+     "re": "\\bwaar(te)?nemen\\b|\\bwaargenomen\\b|\\b(neem|neemt|nemen|nam|namen)\\b.{0,30}\\bwaar\\b"
     },
     {
      "w": "suggereren",
@@ -29639,7 +29688,7 @@
    "words": [
     {
      "w": "omgaan met",
-     "re": "\\b(omgaan|omgegaan|ga om|gaat om|ging om|gingen om)\\b"
+     "re": "\\b(omgaan|omgegaan|omging|omgingen|omgaat)\\b|\\b(ga|gaat|gaan|ging|gingen)\\b.{0,30}\\bom\\b(?!\\s+te\\b)|\\bom te gaan\\b"
     },
     {
      "w": "zich aanpassen aan",
@@ -29655,7 +29704,7 @@
     },
     {
      "w": "toegeven",
-     "re": "\\b(toegeven|gaf toe|geef toe|toegegeven)\\b"
+     "re": "\\b(toegeven|toegegeven|toegeeft|toegaf)\\b|\\b(geef|geeft|geven|gaf|gaven)\\b.{0,30}\\btoe\\b"
     },
     {
      "w": "uiteindelijk",
@@ -29768,7 +29817,7 @@
     },
     {
      "w": "het ligt eraan",
-     "re": "\\bligt eraan\\b|\\bhangt ervan af\\b"
+     "re": "\\bligt er\\b.{0,30}\\baan\\b|\\bligt er\\b.{0,30}\\baan\\b|\\bligt eraan\\b|\\bhangt er\\b.{0,30}\\baf\\b|\\bhangt ervan af\\b"
     },
     {
      "w": "eerst",
@@ -29811,7 +29860,7 @@
     },
     {
      "w": "toenemen",
-     "re": "\\b(neemt toe|nam toe|toegenomen|toename)\\b"
+     "re": "\\b(neemt|nam|namen|nemen)\\b.{0,30}\\btoe\\b|\\btoe(nemen|neemt|nam|namen|genomen|name)\\b"
     },
     {
      "w": "het percentage",
@@ -29839,7 +29888,7 @@
     "Dat komt volgens mij doordat ...",
     "Ik vind dat ..."
    ],
-   "model": "Deze cijfers gaan over werknemers die op hun werk vaak Engels spreken. In 2010 was dat 25 procent. Het percentage is daarna steeds gestegen: in 2015 was het 32 procent en in 2022 al 41 procent. Opvallend is dat het in twaalf jaar bijna verdubbeld is. Dat komt volgens mij doordat er steeds meer internationale bedrijven en buitenlandse collega's zijn. Ik vind het goed dat mensen Engels kunnen, maar ik hoop wel dat Nederlands de belangrijkste taal op het werk blijft.",
+   "model": "Deze cijfers gaan over werknemers die op hun werk vaak Engels spreken. In 2010 was dat 25 procent. Het percentage is daarna steeds gestegen: in 2015 was het 32 procent en in 2022 al 41 procent. Opvallend is dat het in twaalf jaar met zestien procentpunten gestegen is. Dat komt volgens mij doordat er steeds meer internationale bedrijven en buitenlandse collega's zijn. Ik vind het goed dat mensen Engels kunnen, maar ik hoop wel dat Nederlands de belangrijkste taal op het werk blijft.",
    "x": "Bij het spreken over cijfers: noem het onderwerp, beschrijf de trend met getallen, geef een verklaring met <i>doordat</i> en je mening."
   }
  ],
@@ -29860,7 +29909,7 @@
    },
    "fv": {
     "t": "-en, f wordt v",
-    "x": "Na een lange klank wordt <b>f</b> een <b>v</b> (de brief, de brie<b>v</b>en). Net als bij werkwoorden: leef, leven."
+    "x": "Na een lange klank of na <b>l</b> of <b>r</b> wordt <b>f</b> een <b>v</b> (de brief, de brie<b>v</b>en; de wolf, de wol<b>v</b>en). Net als bij werkwoorden: leef, leven."
    },
    "sz": {
     "t": "-en, s wordt z",
@@ -30172,7 +30221,7 @@
     ],
     "rule": "fv",
     "en": "the letter",
-    "x": "Na een lange klank wordt <b>f</b> een <b>v</b> (de brief, de brie<b>v</b>en). Net als bij werkwoorden: leef, leven."
+    "x": "Na een lange klank of na <b>l</b> of <b>r</b> wordt <b>f</b> een <b>v</b> (de brief, de brie<b>v</b>en; de wolf, de wol<b>v</b>en). Net als bij werkwoorden: leef, leven."
    },
    {
     "nl": "de duif",
@@ -30181,7 +30230,7 @@
     ],
     "rule": "fv",
     "en": "the pigeon",
-    "x": "Na een lange klank wordt <b>f</b> een <b>v</b> (de brief, de brie<b>v</b>en). Net als bij werkwoorden: leef, leven."
+    "x": "Na een lange klank of na <b>l</b> of <b>r</b> wordt <b>f</b> een <b>v</b> (de brief, de brie<b>v</b>en; de wolf, de wol<b>v</b>en). Net als bij werkwoorden: leef, leven."
    },
    {
     "nl": "de wolf",
@@ -30190,7 +30239,7 @@
     ],
     "rule": "fv",
     "en": "the wolf",
-    "x": "Na een lange klank wordt <b>f</b> een <b>v</b> (de brief, de brie<b>v</b>en). Net als bij werkwoorden: leef, leven."
+    "x": "Na een lange klank of na <b>l</b> of <b>r</b> wordt <b>f</b> een <b>v</b> (de brief, de brie<b>v</b>en; de wolf, de wol<b>v</b>en). Net als bij werkwoorden: leef, leven."
    },
    {
     "nl": "de golf",
@@ -30199,7 +30248,7 @@
     ],
     "rule": "fv",
     "en": "the wave",
-    "x": "Na een lange klank wordt <b>f</b> een <b>v</b> (de brief, de brie<b>v</b>en). Net als bij werkwoorden: leef, leven."
+    "x": "Na een lange klank of na <b>l</b> of <b>r</b> wordt <b>f</b> een <b>v</b> (de brief, de brie<b>v</b>en; de wolf, de wol<b>v</b>en). Net als bij werkwoorden: leef, leven."
    },
    {
     "nl": "de druif",
@@ -30208,7 +30257,7 @@
     ],
     "rule": "fv",
     "en": "the grape",
-    "x": "Na een lange klank wordt <b>f</b> een <b>v</b> (de brief, de brie<b>v</b>en). Net als bij werkwoorden: leef, leven."
+    "x": "Na een lange klank of na <b>l</b> of <b>r</b> wordt <b>f</b> een <b>v</b> (de brief, de brie<b>v</b>en; de wolf, de wol<b>v</b>en). Net als bij werkwoorden: leef, leven."
    },
    {
     "nl": "de dief",
@@ -30217,7 +30266,7 @@
     ],
     "rule": "fv",
     "en": "the thief",
-    "x": "Na een lange klank wordt <b>f</b> een <b>v</b> (de brief, de brie<b>v</b>en). Net als bij werkwoorden: leef, leven."
+    "x": "Na een lange klank of na <b>l</b> of <b>r</b> wordt <b>f</b> een <b>v</b> (de brief, de brie<b>v</b>en; de wolf, de wol<b>v</b>en). Net als bij werkwoorden: leef, leven."
    },
    {
     "nl": "het huis",
@@ -30663,7 +30712,8 @@
    {
     "nl": "het spel",
     "a": [
-     "spellen"
+     "spellen",
+     "spelen"
     ],
     "rule": "dubbel",
     "en": "the game",
@@ -30838,12 +30888,12 @@
     "x": "Dit woord heeft <b>geen meervoud</b>: een stof of massa, of iets dat je niet kunt tellen (het geld, de melk). Typ dan een streepje (-). Wil je toch tellen, gebruik dan een ander woord (het bedrag, de bedragen)."
    },
    {
-    "nl": "de schade",
+    "nl": "het verkeer",
     "a": [
      "-"
     ],
     "rule": "geen",
-    "en": "damage",
+    "en": "traffic",
     "x": "Dit woord heeft <b>geen meervoud</b>: een stof of massa, of iets dat je niet kunt tellen (het geld, de melk). Typ dan een streepje (-). Wil je toch tellen, gebruik dan een ander woord (het bedrag, de bedragen)."
    },
    {

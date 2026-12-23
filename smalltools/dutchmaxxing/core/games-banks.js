@@ -8,8 +8,11 @@
 //
 //   pair:   { kind:'pair',   key, nl, en, enShort, example }
 //
-// GAMES lists every game: id, engine (runner | bomb | boss | build | match), group,
-// title, sub (English), and build(data) -> items.
+//   write:  { kind:'write',  key, q (html, often with a ___ gap), a:[accepted], show, hint, x }  (typ engine)
+//   also: set (contrast), card (kaart), dict (dictee), speak (spreek), read (lezen), opdracht (exam task)
+//
+// GAMES lists every game: id, engine (runner | bomb | boss | build | typ | contrast | kaart | dictee | spreek | lezen | opdracht),
+// group and sub (notes for whoever edits this file; the hub cards live in games-engine.js), and topics[].build(data) -> items.
 (function (global) {
   'use strict';
 
@@ -82,7 +85,7 @@
       hint = '<span class="q-hint">' + esc(en) + '</span>';
     }
     return {
-      kind: 'choice', key: 'vz:' + key, q: esc(q).replace('___', '___') + hint, o: prepOptions(prep, phrase), a: prep,
+      kind: 'choice', key: 'vz:' + key, q: esc(q) + hint, o: prepOptions(prep, phrase), a: prep,
       x: '<b>' + esc(phrase) + '</b> = ' + esc(en) + (example ? '<br>' + esc(example) : ''), en: exampleEn || '',
     };
   }
@@ -90,7 +93,7 @@
   // de/het: why this article. A rule only when it holds for this word; a compound follows its last part
   // (het huis, so het ziekenhuis); otherwise say plainly that there is no rule and the article is learned with the word.
   function deHetHint(n, art, known) {
-    if (/(t?je|pje|kje)$/.test(n)) return 'Verkleinwoord (-je): altijd <b>het</b>, ook als het grote woord de is (de tafel, het tafeltje).';
+    if (/je$/.test(n)) return 'Verkleinwoord (-je): altijd <b>het</b>, ook als het grote woord de is (de tafel, het tafeltje).';
     if (/isme$/.test(n)) return 'Woorden op -isme zijn altijd <b>het</b> (het toerisme).';
     if (/heid$/.test(n)) return 'Woorden op -heid zijn altijd <b>de</b> (de gezondheid).';
     if (/ing$/.test(n) && art === 'de') return 'Woorden op -ing zijn <b>de</b> (de vergadering, de woning).';
@@ -115,7 +118,7 @@
 
   // present tense
   const SUBJ = [
-    { s: 'ik', k: 'ik' }, { s: 'jij', k: 'jij' }, { s: 'u', k: 'u' }, { s: 'hij', k: 'hij' }, { s: 'zij (she)', k: 'hij', plain: 'zij' },
+    { s: 'ik', k: 'ik' }, { s: 'jij', k: 'jij' }, { s: 'u', k: 'u' }, { s: 'hij', k: 'hij' }, { s: 'zij (she)', k: 'hij' },
     { s: 'het kind', k: 'hij' }, { s: 'wij', k: 'wij' }, { s: 'jullie', k: 'wij' }, { s: 'de kinderen', k: 'wij' },
   ];
   function presentForms(inf, gram) {
@@ -443,7 +446,6 @@
     { id: 'dubbel', t: 'Stap 1', rule: 'Stam: twee dezelfde letters aan het eind worden <b>één</b> (zetten → zet → zette).' },
     { id: 'vz', t: 'Stap 1', rule: 'Stam: v wordt <b>f</b>, z wordt <b>s</b>, maar toch <b>-de</b> (leven → leef → leefde).' },
     { id: 'geenge', t: 'Zwak', rule: 'Geen <b>ge-</b> als het werkwoord begint met be-, ge-, her-, ont-, ver- of er- (betalen → betaald).' },
-    { id: 'sterk', t: 'Sterk', rule: null },
     { id: 'gem-en', t: 'Gemengd', rule: 'Gemengd: imperfectum <b>zwak</b> (-de / -te), deelwoord op <b>-en</b> (lachen · lachte · gelachen).' },
     { id: 'gem-vr', t: 'Gemengd', rule: 'Gemengd: imperfectum <b>sterk</b>, deelwoord <b>zwak</b> (vragen · vroeg · gevraagd).' },
     { id: 'cht', t: 'Gemengd', rule: 'Alles op <b>-cht</b>: andere klinker, imperfectum en deelwoord op -cht (brengen · bracht · gebracht).' },
@@ -619,14 +621,21 @@
 
   // NL <-> EN pairs for the matching game
   const isIdiom = v => v.tags.some(t => /idioom|uitdrukking/.test(t)) || v.pos === 'idiom';
+  // a word that is in the list twice (flexibel in H1 and H2, beslaan with two meanings) gets a key per entry
+  // (counted over the whole list, so the key does not depend on the chapter filter)
+  const _keys = new WeakMap();
+  const seenKey = vocab => {
+    if (!_keys.has(vocab)) { const n = new Map(), m = new Map(); vocab.forEach(v => { const c = n.get(v.nl) || 0; n.set(v.nl, c + 1); m.set(v, c ? v.nl + '#' + (c + 1) : v.nl); }); _keys.set(vocab, m); }
+    const m = _keys.get(vocab); return v => m.get(v) || v.nl;
+  };
   function pairItems(vocab, filter) {
-    const seen = new Set();
-    return vocab.filter(filter).filter(v => v.en && !seen.has(v.nl) && seen.add(v.nl)).map(v => {
+    const seen = new Set(), keyOf = seenKey(vocab);
+    return vocab.filter(filter).filter(v => v.en && !seen.has(v.nl + '|' + v.example) && seen.add(v.nl + '|' + v.example)).map(v => {
       const enPlain = v.en.replace(/\s*\([^)]*\)/g, '').trim() || v.en;
       let enShort = enPlain.split(' / ').slice(0, 2).join(' / ');
       if (enShort.length > 42) enShort = enPlain.split(' / ')[0];
       return {
-        kind: 'pair', key: 'voc:' + v.nl, nl: v.nl, en: v.en, enShort, example: v.example || '', exampleEn: v.example_en || '', pos: posOf(v.tags),
+        kind: 'pair', key: 'voc:' + keyOf(v), nl: v.nl, en: v.en, enShort, example: v.example || '', exampleEn: v.example_en || '', pos: posOf(v.tags),
         q: '<b>' + esc(v.nl) + '</b> = ' + esc(v.en), x: (v.note ? esc(v.note) : '') + (v.example ? '<br><i>' + esc(v.example) + '</i>' : ''),
         rule: 'Woord: ' + v.nl,
       };
@@ -695,6 +704,7 @@
   // ---------- the whole vocabulary list as typing practice ----------
   // Which Op Niveau chapters a word belongs to (tags op-niveau-h<n> and op-niveau-h<n>-...)
   const chaptersOf = v => [...new Set((v.tags || []).map(t => (/^op-niveau-h(\d)(?:-|$)/.exec(t) || [])[1]).filter(Boolean).map(Number))];
+  const isPrepTag = t => /^op-niveau-h\d-prep(osities)?$/.test(t);
   const inChapter = n => v => n === 0 ? true : chaptersOf(v).includes(n);
   // dictionary form without article, zich or a bracketed preposition: 'de stof' -> stof, 'toegeven (aan)' -> toegeven
   const wordHead = nl => String(nl || '').replace(/\s*\([^)]*\)/g, '').replace(/^(de|het|een|zich)\s+/i, '').trim();
@@ -733,22 +743,22 @@
   // the form the sentence needs (bewoog); a word in its dictionary form shows the English, so you recall the Dutch.
   // The answer is always the text of the example itself.
   function wordTypeItems(vocab, verbs, filter, prefix) {
-    const seen = new Set();
+    const seen = new Set(), keyOf = seenKey(vocab);
     return vocab.filter(filter).map(v => {
-      if (!v.example || !v.nl || seen.has(v.nl) || /\.\.\.|\//.test(v.nl) || /<|___/.test(v.example)) return null;
+      if (!v.example || !v.nl || seen.has(v.nl + '|' + v.example) || /\.\.\.|\//.test(v.nl) || /<|___/.test(v.example)) return null;
       const ex = v.example;
       for (const f of formsOf(v, verbs)) {
         if (!f || f.length < 2) continue;
         const ms = [...ex.matchAll(reWord(f))];
         if (ms.length !== 1) continue;
-        seen.add(v.nl);
+        seen.add(v.nl + '|' + v.example);
         const m = ms[0], at = m.index + m[1].length, got = m[2];
         const enShort = String(v.en || '').split(' / ').slice(0, 2).join(' / ');
         const same = got.toLowerCase() === wordHead(v.nl).toLowerCase();
         const br = same ? enShort : wordHead(v.nl) + ' · ' + enShort;
         const vf = (v.tags || []).includes('werkwoord') && verbMap(verbs).get(wordHead(v.nl));
         return {
-          kind: 'write', html: true, key: prefix + ':' + v.nl,
+          kind: 'write', html: true, key: prefix + ':' + keyOf(v),
           q: esc(ex.slice(0, at)) + '<span class="q-gap">___</span>' + esc(ex.slice(at + got.length)) + ' <span class="q-br">(' + esc(br) + ')</span>',
           a: [got], show: got,
           x: '<b>' + esc(v.nl) + '</b> = ' + esc(v.en || '') + (vf ? '<br>' + esc(vf.inf) + ': ' + esc(vf.s) + ' / ' + esc(vf.p) + ' &middot; ' + esc(vf.aux) + ' ' + esc(vf.pp) : '') +
@@ -777,7 +787,7 @@
     return (rows || ONREG_OP_NIVEAU[ch] || []).map(([inf, s, p, aux, pp, en, ex]) => {
       const auxes = aux.split('/');
       const ans = [];
-      auxes.forEach(a => [', ', ' / ', ' '].forEach(sep => ans.push(s + sep + a + ' ' + pp)));
+      auxes.forEach(a => [', ', ',', ' / ', '/', ' '].forEach(sep => ans.push(s + sep + a + ' ' + pp)));
       return {
         kind: 'typed', key: 'onon:' + inf, title: (ch ? 'H' + ch + ' ' : '') + (what || 'onregelmatig'),
         q: '<b>' + esc(inf) + '</b> <span class="q-hint">' + esc(en) + '</span>' +
@@ -935,7 +945,7 @@
     if (/s$/.test(pl) && pl.slice(0, -1) === head) return 's';
     if (/eren$/.test(pl) && pl.slice(0, -4) === head) return 'eren';
     if (pl === head + head.slice(-1) + 'en') return 'dubbel';
-    if (/v en$/.test(pl.slice(0, -2) + ' en') && /f$/.test(head)) return 'fv';
+    if (/ven$/.test(pl) && /f$/.test(head)) return 'fv';
     if (/zen$/.test(pl) && /s$/.test(head)) return 'sz';
     const lv = /(aa|ee|oo|uu)([^aeiou])$/.exec(head);
     if (lv && pl === head.slice(0, lv.index + 1) + lv[2] + 'en') return 'enkel';
@@ -944,10 +954,12 @@
   function plurFromVocab(vocab, mv) {
     const R = (mv && mv.rules) || {}, seen = new Set(L(mv && mv.words).map(w => w.nl));
     return vocab.filter(v => (v.tags || []).includes('zelfstandig') && !seen.has(v.nl)).map(v => {
-      const m = /[Mm]eervoud:\s*(?:de\s+)?([\p{L}'-]+)/u.exec(v.note || '');
+      const m = /[Mm]eervoud:\s*(?:de\s+)?([\p{L}'-]+)(?:\s*\(?\s*of\s+(?:de\s+)?([\p{L}'-]+))?/u.exec(v.note || '');
       if (!m || /\s/.test(wordHead(v.nl)) || m[1].length < 3) return null;
+      // a second plural: 'stofwisselingsziekten (of -ziektes)': a leading - replaces the end of the first one
+      const alt = m[2] && (m[2][0] === '-' ? m[1].slice(0, m[1].lastIndexOf(m[2].slice(1, 4))) + m[2].slice(1) : m[2]);
       const r = R[plurKind(wordHead(v.nl), m[1])] || {};
-      return plurItem(v.nl, [m[1]], String(v.en || '').split(' / ')[0], (r.t ? '<b>' + esc(r.t) + '</b>: ' + r.x : ''), 'Meervoud: ' + (r.t || '-en'), 'mvw:' + v.nl);
+      return plurItem(v.nl, alt && alt !== m[1] ? [m[1], alt] : [m[1]], String(v.en || '').split(' / ')[0], (r.t ? '<b>' + esc(r.t) + '</b>: ' + r.x : ''), 'Meervoud: ' + (r.t || '-en'), 'mvw:' + v.nl);
     }).filter(Boolean);
   }
   function writeItems(list, prefix) {
@@ -1114,7 +1126,7 @@
       ] },
     { id: 'woordkoppel', group: 'Woorden', engine: 'bomb', title: 'Woordkoppel', sub: 'Use each word: fill it into its example sentence, or pick the Dutch for the English. The wrong options are words of the same kind.',
       topics: [
-        { id: 'woorden', label: 'Woorden', build: words(d => pairItems(d.vocab, v => (v.tags.includes('op-niveau') || v.level === 'B2') && !isIdiom(v))) },
+        { id: 'woorden', label: 'Woorden (je hele woordenlijst)', build: words(d => pairItems(d.vocab, v => !isIdiom(v))) },
         { id: 'uitdrukkingen', label: 'Uitdrukkingen', build: words(d => [...pairItems(d.vocab, isIdiom), ...bankPairs(d.gram.uitdrukkingen, 'uitd')]) },
         { id: 'brief', label: 'Briefzinnen', build: words(d => bankPairs(d.gram.brief_paren, 'brp')) },
       ] },
@@ -1196,8 +1208,7 @@
       ] },
     { id: 'opniveau', group: 'Woorden', engine: 'bomb', title: 'Op Niveau', sub: 'The words, idioms and verbs with a preposition of each Op Niveau chapter',
       topics: OP_NIVEAU.flatMap(([n, name]) => {
-        const inCh = v => v.tags.some(t => t === 'op-niveau-h' + n || t.startsWith('op-niveau-h' + n + '-'));
-        const isPrepTag = t => /^op-niveau-h\d-prep(osities)?$/.test(t);
+        const inCh = v => chaptersOf(v).includes(n);
         return [
           { id: 'h' + n + '-woorden', label: 'H' + n + ' ' + name + ': woorden', build: words(d => pairItems(d.vocab, v => inCh(v) && !isIdiom(v))) },
           { id: 'h' + n + '-uitdrukkingen', label: 'H' + n + ' ' + name + ': uitdrukkingen', build: words(d => pairItems(d.vocab, v => inCh(v) && isIdiom(v))) },
@@ -1262,5 +1273,5 @@
   function allItems(game, d) { return game.topics.flatMap(t => tagged(t, d)); }
   function tagged(t, d) { return t.build(d).map(it => { it.topic = t.label; it.topicId = t.id; return it; }); }
 
-  global.SpeelhalBanks = { GAMES, loadAll, esc, itemsFor, allItems, ONREG_OP_NIVEAU, formsOf, chaptersOf };
+  global.SpeelhalBanks = { GAMES, loadAll, esc, itemsFor, allItems, ONREG_OP_NIVEAU, OP_NIVEAU, PREPS, chaptersOf, isPrepTag };
 })(window);

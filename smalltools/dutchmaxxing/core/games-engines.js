@@ -5,7 +5,7 @@
 (function (global) {
   'use strict';
   const { esc } = global.SpeelhalBanks;
-  const { Timer, orderText, orderListHtml, el, RM, Sound, Misses, Patterns, patternOf, answerHtml, dayKey, Stats, Speech, plainText, sayBtn, sayText, gapHtml, label, blob, floatText, shake, loop, later, Feedback, showFeedback, showRight, explainHtml, ruleTable } = global.SpeelhalKit;
+  const { Timer, orderText, orderListHtml, el, RM, Sound, Speech, sayBtn, gapHtml, filledHtml, label, blob, floatText, shake, loop, later, Feedback, showFeedback, showRight, explainHtml, ruleTable } = global.SpeelhalKit;
   const $ = (s, r) => (r || document).querySelector(s);
 
   // ======================================================================
@@ -222,8 +222,8 @@
           Sound.bonk(); hp--; hpBar(); shake(bossEl);
           floatText(arena, cheer, 'good', bossEl.offsetLeft + 40, bossEl.offsetTop + 10);
           if (r === 'accent') floatText(arena, 'let op: ' + it.show, 'warn', bossEl.offsetLeft - 60, bossEl.offsetTop + 60);
-          prompt.querySelector('.q').innerHTML = gapHtml(it.q, it.show, 'filled');
-          const next = () => showRight(it, gapHtml(it.q, it.show, 'filled'), () => { if (S.advance()) setup(); }, r === 'accent' ? 'Let op de accenten: ' + it.show : '');
+          prompt.querySelector('.q').innerHTML = filledHtml(it);
+          const next = () => showRight(it, filledHtml(it), () => { if (S.advance()) setup(); }, r === 'accent' ? 'Let op de accenten: ' + it.show : '');
           if (hp <= 0) {
             bossEl.classList.add('ko'); Sound.win();
             floatText(arena, 'K.O.!', 'ko', arena.clientWidth / 2 - 60, 30);
@@ -309,14 +309,14 @@
       '<div class="bd-actions"><button class="btn btn-ghost" type="button" data-act="reset">Opnieuw</button></div>');
     field.appendChild(wrap);
     const line = $('.bd-line', wrap), tray = $('.bd-tray', wrap);
-    let placed = [], pool = [], live = false, t0 = 0;
+    let placed = [], pool = [], live = false;
 
     function setup() {
       const it = S.item();
       prompt.innerHTML = '<div class="q">' + esc(it.en) + '</div><div class="q-hint">Bouw de zin. <span class="bd-key"><i class="k-locked"></i>staat er al</span> <span class="bd-key"><i class="k-placed"></i>geplaatst (tik om terug te leggen)</span> <span class="bd-key"><i class="k-tray"></i>nog plaatsen</span></div>';
       const rest = it.t.slice(1).map((w, i) => ({ w, id: i }));
       do { pool = shuffle(rest); } while (rest.length > 1 && pool.every((p, i) => p.id === i));
-      placed = []; live = true; t0 = performance.now();
+      placed = []; live = true;
       line.classList.remove('ok', 'bad', 'go');
       render();
     }
@@ -337,7 +337,6 @@
       const sentence = orderText(it, it.t);
       if (ok) {
         line.classList.add('ok');
-        const secs = (performance.now() - t0) / 1000;
         const cheer = S.right(it);
         floatText(wrap, cheer, 'good', wrap.clientWidth / 2, 0);
         later(S, () => showRight(it, it.sentences ? orderListHtml(it) : '<b>' + esc(sentence) + '</b>', () => { if (S.advance()) setup(); }), RM ? 150 : 450);
@@ -395,7 +394,7 @@
       '<div class="ty-actions"><button class="btn btn-ghost btn-small" type="button" data-act="hint">Hint</button><button class="btn btn-ghost btn-small" type="button" data-act="skip">Weet ik niet</button></div>');
     field.appendChild(wrap);
     const form = $('form', wrap), input = $('input', wrap), hintBtn = $('[data-act="hint"]', wrap);
-    let live = false, t0 = 0, hints = 0;
+    let live = false, hints = 0;
 
     // Hint, in two steps: 1) what to choose from (the options, or the words of the sentence jumbled;
     // for a word or a typed sentence the first letter of each word), 2) half of every word.
@@ -449,7 +448,7 @@
       prompt.innerHTML = '<div class="q">' + q + '</div><div class="q-hint">' + hint + '</div>';
       input.value = ''; input.disabled = false; input.focus({ preventScroll: true });
       hints = 0; hintBtn.textContent = 'Hint'; hintBtn.disabled = false;
-      live = true; t0 = performance.now();
+      live = true;
     }
     // 'ok' | 'accent' (right but accents off) | { note } (right, with a remark) | false
     function judge(it, val) {
@@ -498,8 +497,6 @@
       const it = S.item(), r = val == null ? false : judge(it, val);
       live = false; input.disabled = true;
       if (r) {
-        const secs = (performance.now() - t0) / 1000;
-        // typing is harder than picking: double base points, plus a little for speed
         const cheer = S.right(it, hints > 0);
         floatText(wrap, cheer, 'good', wrap.clientWidth / 2 - 30, -10);
         const note = [r === 'accent' ? 'Let op de accenten: ' + (it.kind === 'pair' ? it.nl : it.kind === 'order' ? sentenceOf(it) : it.kind === 'write' ? it.show : it.a) : r.note,
