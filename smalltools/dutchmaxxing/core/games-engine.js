@@ -135,7 +135,7 @@
   }
 
   // ---------- screens ----------
-  function show(id) { ['hub', 'stage', 'end', 'rules', 'party'].forEach(s => { $('#' + s).hidden = s !== id; }); window.scrollTo(0, 0); }
+  function show(id) { ['hub', 'stage', 'end', 'rules', 'party', 'story'].forEach(s => { $('#' + s).hidden = s !== id; }); window.scrollTo(0, 0); }
 
   // ---------- hub: topics grouped by what you practise ----------
   // Each row is one skill. Its parts are game topics ('game/topic'); play is the
@@ -480,7 +480,7 @@
   });
   // Hub: a slim Dagmix bar, a search box, tabs (Werk hieraan + the SKILLS groups) and one panel.
   // games.hubTab remembers the tab; typing in the search box shows matching cards from every group.
-  const TABS = [{ id: 'werk', label: 'Werk hieraan' }, ...SKILLS.map(gr => ({ id: gr.group, label: gr.group })), { id: 'samen', label: 'Samen spelen' }];
+  const TABS = [{ id: 'werk', label: 'Werk hieraan' }, ...SKILLS.map(gr => ({ id: gr.group, label: gr.group })), { id: 'verhaal', label: 'Verhaal' }, { id: 'samen', label: 'Samen spelen' }];
   function renderHub() {
     stopCurrent();
     const tab = currentTab();
@@ -523,8 +523,17 @@
     if (!window.SpeelhalParty.start(id, data, $('#party'))) { location.hash = '#/'; return; }
     show('party');
   }
+  // Verhaal (core/games-story.js): the story game, saved per episode; /nieuw starts the episode again
+  function startStory(id, fresh) {
+    stopCurrent();
+    store.set('games.hubTab', 'verhaal');
+    if (!window.SpeelhalStory.start(id, $('#story'), fresh)) { location.hash = '#/'; return; }
+    if (fresh) history.replaceState(null, '', '#/verhaal/' + id); // a reload continues instead of starting over
+    show('story');
+  }
   function stopCurrent() {
     if (window.SpeelhalParty) window.SpeelhalParty.stop();
+    if (window.SpeelhalStory) window.SpeelhalStory.stop();
     closeRuleSheet();
     if (current && current.S) current.S.stopped = true;
     if (current && current.engine) current.engine.stop();
@@ -695,6 +704,7 @@
     const tab = currentTab();
     if (tab === 'werk') { panel.innerHTML = hubFocusHtml() + hubCommonHtml(); return; }
     if (tab === 'samen') { panel.innerHTML = window.SpeelhalParty.panelHtml(); return; }
+    if (tab === 'verhaal') { panel.innerHTML = window.SpeelhalStory.panelHtml(); return; }
     const gr = SKILLS.find(g => g.group === tab);
     // easiest first: A2, then B1, then B2 (the order within a level stays as written)
     const byLevel = gr.rows.map((r, i) => [r, i]).sort((x, y) => cefrOf(x[0].title).localeCompare(cefrOf(y[0].title)) || x[1] - y[1]).map(x => x[0]);
@@ -880,6 +890,8 @@
     if (location.hash === '#/voortgang') { renderProgress(); return; }
     const sp = /^#\/samen\/([\w-]+)$/.exec(location.hash);
     if (sp) { startParty(sp[1]); return; }
+    const vh = /^#\/verhaal\/([\w-]+)(?:\/(nieuw))?$/.exec(location.hash);
+    if (vh) { startStory(vh[1], !!vh[2]); return; }
     const r = /^#\/regels\/([\w-]+)(?:\/([\w-]+))?$/.exec(location.hash);
     if (r) { renderRules(r[1], r[2]); return; }
     // #/spel/<game>[/<topic>|/fouten][/zwaar]
@@ -895,7 +907,7 @@
     if (!$('#ruleSheet').hidden) { if (e.key === 'Escape' || e.key === '?') { e.preventDefault(); closeRuleSheet(); } return; }
     if (e.key === '?' && current && !$('#stage').hidden && e.target.tagName !== 'INPUT' && e.target.tagName !== 'TEXTAREA') { e.preventDefault(); openRuleSheet(); return; }
     if (Feedback.go && !$('#stage').hidden && (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowRight')) { e.preventDefault(); Feedback.go(); return; }
-    if (e.key === 'Escape' && (!$('#stage').hidden || !$('#party').hidden)) { location.hash = '#/'; return; }
+    if (e.key === 'Escape' && (!$('#stage').hidden || !$('#party').hidden || !$('#story').hidden)) { location.hash = '#/'; return; }
     if (e.target.tagName === 'INPUT') return;
     if (current && current.engine && !Feedback.go) current.engine.key(e);
   };
