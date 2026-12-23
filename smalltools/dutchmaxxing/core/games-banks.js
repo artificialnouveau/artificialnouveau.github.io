@@ -680,6 +680,7 @@
       ['afnemen', 'nam af', 'namen af', 'is', 'afgenomen', 'to decrease', 'Het aantal is licht afgenomen.'],
       ['gelijk blijven', 'bleef gelijk', 'bleven gelijk', 'is', 'gelijk gebleven', 'to stay the same', 'De prijs is gelijk gebleven.'],
       ['blijken (uit)', 'bleek', 'bleken', 'is', 'gebleken', 'to turn out / appear', 'Uit de grafiek bleek dat het aantal steeg.'],
+      ['waarnemen', 'nam waar', 'namen waar', 'heeft', 'waargenomen', 'to observe / perceive', 'De politie nam verdacht gedrag waar.'],
       ['onderbreken', 'onderbrak', 'onderbraken', 'heeft', 'onderbroken', 'to interrupt', 'Hij onderbrak de spreker.'],
       ['overschrijden', 'overschreed', 'overschreden', 'heeft', 'overschreden', 'to exceed / cross', 'Ze overschreden de grens.'],
       ['terugschuiven', 'schoof terug', 'schoven terug', 'heeft/is', 'teruggeschoven', 'to push back', 'Hij schoof zijn stoel terug.'],
