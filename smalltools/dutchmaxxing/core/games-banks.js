@@ -1029,9 +1029,9 @@
           x: '<b>' + esc(v.nl) + '</b> = ' + esc(v.en || '') + (vf ? '<br>' + esc(vf.inf) + ': ' + esc(vf.s) + ' / ' + esc(vf.p) + ' &middot; ' + esc(vf.aux) + ' ' + esc(vf.pp) : '') +
             (v.note ? '<br><span class="x-note">' + esc(v.note.length > 220 ? v.note.slice(0, 217) + '...' : v.note) + '</span>' : ''),
           en: v.example_en || '', rule: same || c.multi ? 'Woord: ' + v.nl : 'Vorm in de zin: ' + wordHead(v.nl),
-          hint: same ? 'Welk Nederlands woord hoort op ___? De betekenis staat tussen haakjes.' : c.multi ? 'Welk woord van de uitdrukking hoort op ___? De uitdrukking staat tussen haakjes.'
+          hint: same ? 'Welk Nederlands woord hoort op de lege plek? De betekenis staat tussen haakjes.' : c.multi ? 'Welk woord van de uitdrukking hoort op de lege plek? De uitdrukking staat tussen haakjes.'
             : c.after ? 'Typ de vorm van het werkwoord; het losse deel (' + c.after + ') staat al in de zin.' : 'Typ de vorm die de zin nodig heeft (het woord staat tussen haakjes).',
-          placeholder: 'Typ wat er op ___ hoort...',
+          placeholder: 'Typ wat er op de lege plek hoort...',
         };
       }
       return null;
@@ -1200,7 +1200,7 @@
           kind: 'write', html: true, eng: 'typ', key: p.key, pair: p, rule: p.rule, order: KIND_ORDER.indexOf(kind),
           q: g.q.replace('___', '<span class="q-gap">___</span>') + ' <span class="q-br">(' + esc(p.enShort || p.en) + ')</span>',
           a: [g.surface], show: g.surface, x, en: p.exampleEn || '',
-          hint: 'Welk Nederlands woord hoort op ___? De betekenis staat tussen haakjes.', placeholder: 'Typ wat er op ___ hoort...',
+          hint: 'Welk Nederlands woord hoort op de lege plek? De betekenis staat tussen haakjes.', placeholder: 'Typ wat er op de lege plek hoort...',
         };
       }
       const gap = kind !== 'phrase' && gapped(firstSentence(p.example), w);
@@ -1234,7 +1234,7 @@
       kind: 'write', html: true, key: prefix + ':' + it.q + '|' + it.br,
       q: esc(it.q).replace('___', '<span class="q-gap">___</span>') + ' <span class="q-br">(' + esc(it.br) + ')</span>',
       a: it.a, show: it.show || it.a[0], x: it.x || '', en: it.en || '', rule: it.rule || null,
-      hint: 'Typ wat er op ___ hoort, in de goede vorm en volgorde. Vast? Druk op Hint.', placeholder: 'Typ wat er op ___ hoort...',
+      hint: 'Typ wat er op de lege plek hoort, in de goede vorm en volgorde. Vast? Druk op Hint.', placeholder: 'Typ wat er op de lege plek hoort...',
     }));
   }
   // Examenopdracht: a free B2 writing or speaking task, typed, with live help (engine opdracht)
@@ -1883,7 +1883,7 @@
     { id: 'situaties', group: 'Woorden', engine: 'bomb', title: 'Woorden per situatie', sub: 'Concrete words for describing a picture or a situation: clothing, appearance, the kitchen, safety, graphs and more',
       topics: THEMES.map(([id, label]) => ({ id, label, build: words(d => bankPairs(L(d.gram['thema_' + id]), 'th-' + id).concat(pairItems(d.vocab, v => vocThemeOf(v) === id))) })) },
     { id: 'woordtypen', group: 'Woorden', engine: 'typ', title: 'Woorden typen', sub: 'Every word of an Op Niveau chapter in its example sentence (type the word, or the form the sentence needs: bewegen, bewoog), and every verb as a row (koos, heeft gekozen)',
-      how: 'Typ wat er op ___ hoort en druk Enter. Tussen haakjes: de betekenis, of het woord als de zin een andere vorm nodig heeft (bewegen: bewoog). Zie je alleen een werkwoord? Typ dan de rij: imperfectum en perfectum (koos, heeft gekozen). Hint: eerst de eerste letters, dan de helft. Weet ik niet: je ziet het antwoord (telt als fout).',
+      how: 'Typ wat er op de lege plek hoort en druk Enter. Tussen haakjes: de betekenis, of het woord als de zin een andere vorm nodig heeft (bewegen: bewoog). Zie je alleen een werkwoord? Typ dan de rij: imperfectum en perfectum (koos, heeft gekozen). Hint: eerst de eerste letters, dan de helft. Weet ik niet: je ziet het antwoord (telt als fout).',
       topics: [
         ...OP_NIVEAU.map(([n, name]) => ({ id: 'h' + n, label: 'Op Niveau H' + n + ' ' + name + ': typ de woorden in de zin en de verleden tijd van de werkwoorden', build: d => wordTypeItems(d.vocab, d.verbs, inChapter(n), 'wt').concat(verbRowWriteItems(chapterVerbRows(d.vocab, d.verbs, n))) })),
       ] },
@@ -1894,7 +1894,7 @@
         { id: 'verkleinwoord', label: 'Verkleinwoorden: huisje, autootje, boompje, balletje, koninkje', build: d => verkBank(d.gram.verkleinwoord) },
       ] },
     { id: 'vervoegen', group: 'Werkwoorden', engine: 'typ', title: 'Vul in en vervoeg', sub: 'Type the verb phrase in the right form and order: Gisteren ___ niet aan de afwas (ik · ontkomen aan · imperfectum). Hint helps.',
-      how: 'Typ alleen wat er op ___ hoort (het werkwoord, en wat er tussen staat) en druk Enter. Hoofdletters en leestekens tellen niet, spelling wel. Hint: eerst de eerste letters, dan de helft van elk woord. Weet ik niet: je ziet het antwoord (telt als fout).',
+      how: 'Typ alleen wat er op de lege plek hoort (het werkwoord, en wat er tussen staat) en druk Enter. Hoofdletters en leestekens tellen niet, spelling wel. Hint: eerst de eerste letters, dan de helft van elk woord. Weet ik niet: je ziet het antwoord (telt als fout).',
       topics: [
         { id: 'gebiedende-wijs', label: 'Gebiedende wijs: Doe het raam dicht. Wacht u hier maar.', build: d => writeItems(L(d.gram.gebiedende_wijs), 'gbw') },
         { id: 'h3-zinnen', label: 'Op Niveau H3: vul in en vervoeg', build: d => vervoegItems(d.gram.zin_vervoegen_h3, 'vv3') },

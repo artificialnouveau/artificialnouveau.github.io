@@ -816,7 +816,7 @@ body.no-timer .timer, body.no-timer .bm-fuse { visibility: hidden; }
 }
 
 /* ---------- Vul in en vervoeg (typ engine, write items) ---------- */
-.q-gap { display: inline-block; min-width: 3.2em; border-bottom: 3px solid var(--ink); color: var(--mondrian-blue); text-align: center; }
+.q-gap { display: inline-block; min-width: 3.2em; border-bottom: 3px solid var(--ink); color: transparent; text-align: center; user-select: none; }
 .q-br { display: inline-block; font-size: .72em; font-weight: 600; color: var(--mondrian-blue); white-space: normal; }
 
 /* ---------- Examenopdracht (engine opdracht) ---------- */
