@@ -7,6 +7,8 @@
   const { Timer, Sound, Misses, Patterns, answerHtml, dayKey, Stats, blob, Pause, Feedback, ruleTable } = window.SpeelhalKit;
   const ENGINES = window.SpeelhalEngines;
   const hasHard = g => ENGINES[g.engine].hard;
+  // a topic can opt out of Zwaar (noHard: de / het typed with its adjective was not useful)
+  const modeNoHard = (g, mode) => String(mode || '').split('+').some(m => (g.topics.find(t => t.id === m) || {}).noHard);
   const $ = (s, r) => (r || document).querySelector(s);
   function calendarHtml(weeks) {
     const days = store.get('games.days', {});
@@ -223,7 +225,7 @@
     if (gs.length === 1) return playHref(gs[0], row.parts.map(r => r.split('/')[1]).join('+'), hard);
     return '#/kaart/' + slugOf(row.title) + (hard ? '/zwaar' : '');
   }
-  const cardHasHard = row => rowGames(row).every(id => { const g = GAMES.find(x => x.id === id); return g && hasHard(g); });
+  const cardHasHard = row => rowGames(row).every(id => { const g = GAMES.find(x => x.id === id); return g && hasHard(g); }) && !row.parts.some(r => { const [gid, tid] = r.split('/'); const g = GAMES.find(x => x.id === gid); return g && modeNoHard(g, tid); });
   // Toets: a test over a card (all its topics) or a whole group ("Toets: alles uit <group>", all its cards): questions spread evenly, it always runs
   // to the end (no hearts), and the end screen gives the score per topic. #/toets/kaart/<slug>, #/toets/groep/<slug>
   const TEST_N = { kaart: 20, groep: 30 };
@@ -265,7 +267,7 @@
     // an exam task (Examenopdracht) is the finale: one, at the end
     const finale = out.find(it => it.engine === 'opdracht');
     if (finale) items.push(finale);
-    if (hard) items = items.map(it => it.zwaar || it.pair ? Object.assign({}, it.zwaar || it.pair, { topic: it.topic, topicId: it.topicId, gameId: it.gameId, engine: it.engine }) : it);
+    if (hard) items = items.map(it => it.pair ? Object.assign({}, it.pair, { topic: it.topic, topicId: it.topicId, gameId: it.gameId, engine: it.engine }) : it);
     const S = new Session({ id: 'kaart', title: (test ? (testKind === 'groep' ? 'Toets: alles uit ' : 'Toets: ') : '') + row.title, engine: null, topics: [], slug, testKind } /* each item names its engine */, items, 'kaart');
     S.mixed = true; S.hard = hard;
     if (test) { S.maxHearts = 0; S.hearts = Infinity; } // a test always runs to the end
@@ -482,7 +484,7 @@
   async function startGame(id, mode, hard) {
     const game = GAMES.find(g => g.id === id);
     if (!game) { location.hash = '#/'; return; }
-    hard = !!hard && hasHard(game);
+    hard = !!hard && hasHard(game) && !modeNoHard(game, mode);
     const multi = /\+/.test(mode) ? mode.split('+').map(m => game.topics.find(t => t.id === m)).filter(Boolean) : null;
     const topic = game.topics.find(t => t.id === mode) || null;
     if (mode !== 'normal' && mode !== 'fouten' && !topic && !(multi && multi.length)) { location.hash = '#/spel/' + id; return; }
@@ -505,9 +507,8 @@
     else if (multi) items = itemsFor(Object.assign({}, game, { topics: multi }), data, null);
     else items = itemsFor(game, data, null);
     if (!items.length) { alert('Hier staan nog geen oefeningen in.'); location.hash = '#/'; return; }
-    // Zwaar on a word question: type the Dutch for the English (the pair it was made from)
-    // De / het: its own Zwaar question (it.zwaar: a whole phrase to type)
-    if (hard) items = items.map(it => it.zwaar || it.pair ? Object.assign({}, it.zwaar || it.pair, { topic: it.topic, topicId: it.topicId, gameId: it.gameId }) : it);
+    // Zwaar on a word question: type the Dutch for the English (the pair it was made from); topics without Zwaar (de / het) stay out
+    if (hard) items = items.filter(it => !modeNoHard(game, it.topicId)).map(it => it.pair ? Object.assign({}, it.pair, { topic: it.topic, topicId: it.topicId, gameId: it.gameId }) : it);
     const pool = items;
     const n = topic && topic.round ? topic.round : ENGINES[hard ? 'typ' : game.engine].round;
     if (!topic && items.some(it => it.kind === 'set')) {
@@ -522,7 +523,7 @@
     const S = new Session(game, items, mode);
     S.hard = hard;
     // for Zwaar: other words with the same meaning also count
-    S.pool = hard ? allItems(game, data).map(it => it.zwaar || it.pair || it) : pool;
+    S.pool = hard ? allItems(game, data).filter(it => !modeNoHard(game, it.topicId)).map(it => it.pair || it) : pool;
     stageTitle(game.title, mode === 'fouten' ? 'Je fouten' : topic && game.topics.length > 1 ? topic.label : multi ? (multi.length > 2 ? multi.length + ' onderwerpen door elkaar' : multi.map(t => t.label).join(' + ')) : '', hard);
     show('stage');
     current = { S };
@@ -557,7 +558,7 @@
       (isCard ? '' : commonHtml(S.game.id, new Set(missed.map(l => l.pattern)))) +
       '<div class="end-btns"><button class="btn" id="againBtn">Nog een keer</button>' +
       (isCard && !testKind && cardHasHard(ALL_ROWS().find(r => slugOf(r.title) === S.game.slug) || { parts: [] }) ? '<a class="btn btn-ghost' + (S.hard ? '' : ' btn-hard') + '" href="#/kaart/' + S.game.slug + (S.hard ? '' : '/zwaar') + '">' + (S.hard ? 'Normaal spelen' : 'Probeer zwaar') + '</a>' : '') +
-      (!isCard && hasHard(S.game) ? '<a class="btn btn-ghost' + (S.hard ? '' : ' btn-hard') + '" href="' + playHref(S.game.id, S.mode === 'normal' ? null : S.mode, !S.hard) + '">' + (S.hard ? 'Normaal spelen' : 'Probeer zwaar') + '</a>' : '') +
+      (!isCard && hasHard(S.game) && !modeNoHard(S.game, S.mode) ? '<a class="btn btn-ghost' + (S.hard ? '' : ' btn-hard') + '" href="' + playHref(S.game.id, S.mode === 'normal' ? null : S.mode, !S.hard) + '">' + (S.hard ? 'Normaal spelen' : 'Probeer zwaar') + '</a>' : '') +
       (!isCard && Misses.list(S.game.id).length ? '<a class="btn btn-ghost" href="' + playHref(S.game.id, 'fouten', S.hard) + '">Oefen mijn fouten' + (S.hard ? ' (zwaar)' : '') + '</a>' : '') +
       (isCard ? '<a class="btn btn-ghost" href="#/voortgang">Voortgang</a>' : '<a class="btn btn-ghost" href="#/regels/' + S.game.id + '">Regels van dit spel</a>') +
       '<a class="btn btn-ghost" href="#/">Naar de speelhal</a></div>';
@@ -774,7 +775,7 @@
         return '<section class="rule-card" id="r-' + t.id + '"><h2>' + esc(t.label) + (l.pct != null ? ' <span class="pg-chip pg-' + l.cls + '">' + l.pct + '% &middot; ' + l.lab + '</span>' : '') + '</h2>' +
           (r.mixed ? t.parts.filter(p => rules[p.id]).map(p => '<h3 class="rule-part" id="r-' + p.id + '">' + esc(p.label) + '</h3>' + ruleBodyHtml(rules[p.id])).join('') : ruleBodyHtml(r)) +
           '<div class="rule-btns"><a class="btn" href="#/spel/' + id + '/' + t.id + '">Speel: ' + esc(t.label) + '</a>' +
-          (hasHard(game) ? '<a class="btn btn-ghost btn-hard" href="' + playHref(id, t.id, true) + '">Zwaar</a>' : '') +
+          (hasHard(game) && !t.noHard ? '<a class="btn btn-ghost btn-hard" href="' + playHref(id, t.id, true) + '">Zwaar</a>' : '') +
           (r.more || []).map(m => '<a class="btn btn-ghost" href="' + esc(m.href) + '">' + esc(m.label) + '</a>').join('') + '</div></section>';
       }).join('');
     show('rules');
