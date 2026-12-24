@@ -219,7 +219,7 @@
       const cls = pct == null ? 'none' : pct >= 90 ? 'good' : pct >= 70 ? 'mid' : 'low';
       return '<div class="hc-lv"><span class="sk-cefr cefr-' + k.toLowerCase() + '">' + k + '</span><b class="sk-pct ' + (pct == null ? 'none' : 'pg-' + cls) + '">' + (pct == null ? 'nieuw' : pct + '%') + '</b>' +
         '<span class="hc-n" title="' + done.length + ' van de ' + xs.length + ' oefeningen van dit niveau geoefend">' + done.length + ' / ' + xs.length + ' geoefend</span></div>';
-    }).join('') + '</div>';
+    }).join('') + '<a class="btn btn-small btn-ghost hc-prog" href="#/voortgang">Voortgang</a></div>';
   }
   function skillLevel(parts, hard) {
     const xs = parts.map(r => Stats.get(...r.split('/'), hard)).filter(Boolean);
@@ -463,7 +463,7 @@
   function renderHub() {
     stopCurrent();
     const tab = currentTab();
-    $('#hubGroups').innerHTML = hubTodayHtml() + cefrSummaryHtml() +
+    $('#hubGroups').innerHTML = cefrSummaryHtml() +
       '<div class="hub-find"><input id="hubSearch" type="search" autocomplete="off" maxlength="40" placeholder="Zoek een onderwerp: zou, er, kleding, passief ..." aria-label="Zoek een onderwerp"></div>' +
       '<nav class="hub-tabs" role="tablist">' + TABS.map(t => '<button type="button" role="tab" class="hub-tab' + (t.id === tab ? ' on' : '') + '" aria-selected="' + (t.id === tab) + '" data-tab="' + esc(t.id) + '">' + esc(t.label) + '</button>').join('') + '</nav>' +
       '<div id="hubPanel"></div>';
@@ -700,19 +700,13 @@
   document.addEventListener('input', e => { if (e.target.id === 'hubSearch') renderPanel(); });
   // Quick drills: vervoegen, at the top of Werk hieraan: one rule of the recipe per button, 10 quick questions
   function quickDrillsHtml() {
-    const q = QUICK_DRILLS[0], l = Stats.level(Stats.get('werkwoordbaas', q.id));
-    return '<section class="hub-quick"><h2>Quick drills: werkwoordstijden</h2>' +
-      '<p>Geen zinnen, alleen de werkwoorden. Regelmatig of onregelmatig? Daarna typ je imperfectum, perfectum en plusquamperfectum (schreef, heeft geschreven, had geschreven). Bij een lastige stam, een sterk of een gemengd werkwoord zie je bovenaan de regel. 10 werkwoorden per ronde.</p>' +
-      '<a class="btn" href="#/spel/werkwoordbaas/' + q.id + '">Start' + (l.pct != null ? ' <b class="hq-pct">' + l.pct + '%</b>' : '') + '</a></section>';
+    return '<section class="hub-quick"><h2>Quick drills</h2><p>Korte reflexen, geen zinnen: één regel per drill, snel achter elkaar. Bovenaan zie je de regel als hij helpt.</p><div class="hq-list">' +
+      QUICK_DRILLS.map(q => { const l = Stats.level(Stats.get(q.game, q.id)); return '<a class="hq-card" href="#/spel/' + q.game + '/' + q.id + '"><b>' + esc(q.short) + (l.pct != null ? ' <span class="hq-pct">' + l.pct + '%</span>' : '') + '</b><span>' + esc(q.ex) + '</span></a>'; }).join('') +
+      '</div></section>';
   }
 
-  function hubTodayHtml() {
-    const streak = Stats.streak(), mixed = store.get('games.mixDays', {})[dayKey(new Date())];
-    return '<section class="hub-today slim"><div class="ht-text"><b>Dagmix</b> ' +
-      (mixed ? 'vandaag gedaan. ' : '') + 'Je ' + MIX_TOPICS + ' zwakste onderwerpen, ' + MIX_PER + ' vragen elk: ' + mixPicks().map(e => esc(e.t.label)).join('; ') + '.' +
-      ' <span class="ht-streak-s">' + streak + ' ' + (streak === 1 ? 'dag' : 'dagen') + ' op rij</span></div>' +
-      '<div class="ht-btns"><a class="btn btn-small btn-go" href="#/mix">Start</a><a class="btn btn-small btn-ghost" href="#/voortgang">Voortgang</a></div></section>';
-  }
+
+
 
   // #/voortgang: every topic with its recent score
   function renderProgress() {

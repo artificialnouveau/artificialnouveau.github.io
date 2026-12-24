@@ -246,6 +246,9 @@
     }
     const stopLoop = loop(dt => {
       if (!live || !Timer.on) return;
+      // the three-form typing drills (werkte, heeft gewerkt, had gewerkt): no clock
+      const cur = S.item(); timer.style.visibility = cur && cur.noTimer ? 'hidden' : '';
+      if (cur && cur.noTimer) return;
       t += dt;
       $('i', timer).style.width = Math.max(0, 100 - t / T * 100) + '%';
       if (t >= T) miss(input.value || null);
