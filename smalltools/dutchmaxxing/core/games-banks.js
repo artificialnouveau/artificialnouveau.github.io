@@ -539,6 +539,36 @@
   }
   // step 1: choose the right form (verleden tijd or deelwoord) out of the mistakes learners make:
   // a strong verb made weak (loopte, geloopt), the wrong kofschip ending (werkde), a weak participle made strong (gewerken)
+  // Welke tijd? Every explanation ends with the same checklist, the step of this sentence marked, so you learn how to tell
+  const TIJD_STEPS = [
+    ['presens', '<b>Nu, altijd, of iets wat nog duurt</b> (sinds, al drie jaar)? Of later, met een tijdwoord (morgen)? <b>Presens</b>: hij werkt.'],
+    ['imperfectum', '<b>Een verhaal of beschrijving in het verleden</b>: wat toen gebeurde, hoe het was, een gewoonte vroeger (toen, vroeger, elke dag, gisteren in een verhaal). <b>Imperfectum</b>: hij werkte.'],
+    ['perfectum', '<b>Gebeurd en klaar, en dat telt nu</b>, of je noemt het los zonder verhaal (al, net, ooit, nog nooit, vandaag, dit jaar). <b>Perfectum</b>: hij heeft gewerkt.'],
+    ['plusquamperfectum', '<b>Eerder dan een ander moment in het verleden</b>: er staat al een verleden tijd in de zin, en dit gebeurde daarvóór (toen ... al, voordat, nadat, de dag ervoor). <b>Plusquamperfectum</b>: hij had gewerkt.'],
+    ['toekomst', '<b>Later</b> dan nu (<b>zal</b>, gaat) of later dan een moment in het verleden (<b>zou</b>).'],
+  ];
+  function tijdSteps(it) {
+    const r = String(it.rule || '').toLowerCase();
+    const here = /^plusq/.test(r) ? 'plusquamperfectum' : /^perfectum/.test(r) ? 'perfectum' : /^imperfectum/.test(r) ? 'imperfectum' : /^presens/.test(r) ? 'presens' : /^(zou|zullen)/.test(r) ? 'toekomst' : '';
+    return Object.assign({}, it, { x: (it.x || '') + '<div class="tijd-steps"><b>Zo herken je de tijd</b> (stel de vragen van boven naar beneden):<ol>' +
+      TIJD_STEPS.map(([k, t]) => '<li' + (k === here ? ' class="on"' : '') + '>' + t + (k === here ? ' <span class="ts-here">deze zin</span>' : '') + '</li>').join('') + '</ol></div>' });
+  }
+  // Toekomst: the same idea, a checklist of the ways to talk about later, this sentence's way marked; for zou the English test
+  const TOEKOMST_STEPS = [
+    ['presens', '<b>Presens + een tijdwoord</b> (morgen, volgende week, over twee weken, als / wanneer): de gewoonste manier. Morgen <b>begin</b> ik om tien uur.'],
+    ['gaan', '<b>gaan + infinitief</b>: een plan, of iets wat je ziet aankomen. Ik <b>ga</b> volgend jaar Spaans leren.'],
+    ['zal', '<b>zal / zullen</b>: een belofte (ik zal je helpen), een aanbod of voorstel (Zal ik ...? Zullen we ...?), een vermoeden (hij zal wel in de file staan) of een formele voorspelling.'],
+    ['zou', '<b>zou / zouden</b>: de toekomst <b>gezien vanuit het verleden</b>. De zin vertelt over toen (zei, dacht, beloofde, wist niet), en wat volgt lag toen nog in de toekomst. Vaak ging het daarna niet door.'],
+  ];
+  function toekomstSteps(it) {
+    const r = String(it.rule || '').toLowerCase();
+    const here = /^zou/.test(r) ? 'zou' : /^(zullen|zal)/.test(r) ? 'zal' : /^gaan/.test(r) ? 'gaan' : /^presens/.test(r) ? 'presens' : '';
+    // zou: the English has would where now it would be will; zal and gaat look forward from now
+    const eng = here === 'zou' ? '<p class="ts-eng"><b>Test met het Engels:</b> ' + (it.en ? '<i>' + esc(it.en) + '</i> ' : '') + 'In het Engels staat <b>would</b>, niet <i>will</i>. ' +
+      '<b>zal</b> = will en <b>gaat</b> = is going to: allebei kijken ze vooruit vanuit <b>nu</b>. <b>zou</b> = would: vooruit vanuit <b>toen</b>. Staat het hoofdwerkwoord in het verleden (zei, dacht, had gedacht, beloofde), dan is het <b>zou</b>.</p>' : '';
+    return Object.assign({}, it, { x: (it.x || '') + eng + '<div class="tijd-steps"><b>Zo kies je de vorm voor later</b>:<ol>' +
+      TOEKOMST_STEPS.map(([k, t]) => '<li' + (k === here ? ' class="on"' : '') + '>' + t + (k === here ? ' <span class="ts-here">deze zin</span>' : '') + '</li>').join('') + '</ol></div>' });
+  }
   function verbFormItems(verbs) {
     return rowVerbs(verbs).map(v => {
       // a weak verb's real stem comes from its past tense (luisteren → luister, not luisteer)
@@ -1704,8 +1734,8 @@
         { id: 'dt', label: 'd, t of dt: kies de spelling', build: d => dtItems(d.gram, d.verbs) },
         { id: 'zwak-sterk', label: 'Kies de goede vorm: liep of loopte, werkte of werkde?', build: d => verbFormItems(d.verbs) },
         { id: 'hebben-zijn', label: 'Hebben of zijn: heb / ben en had / was', build: d => shuffle(hebbenZijnItems(d.verbs).concat(hadWasItems(d.verbs))) },
-        { id: 'welke-tijd', label: 'Welke tijd?', build: d => chooseItems(L(d.gram.tijd_kiezen), 'tk') },
-        { id: 'toekomst', label: 'Toekomst: zal, gaat of zou + infinitief', build: d => chooseItems(L(d.gram.futurum), 'fut') },
+        { id: 'welke-tijd', label: 'Welke tijd?', build: d => chooseItems(L(d.gram.tijd_kiezen), 'tk').map(tijdSteps) },
+        { id: 'toekomst', label: 'Toekomst: zal, gaat of zou + infinitief', build: d => chooseItems(L(d.gram.futurum), 'fut').map(toekomstSteps) },
         { id: 'tijden-verschil', label: 'Verschil: tijden', round: 6, build: d => setItems(d.gram.tijden_contrast, 'tc') },
       ] },
     { id: 'modalen', group: 'Werkwoorden', engine: 'bomb', title: 'Moet, hoeft of mag?', sub: 'moeten / hoeven / mogen, te or om te or no te',

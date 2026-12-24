@@ -1021,3 +1021,10 @@ body.no-timer .timer, body.no-timer .bm-fuse { visibility: hidden; }
 .bm-stage.calm .bm-bomb { display: none; }
 .bm-chart { margin-top: 14px; }
 .ct-mean { font-size: 17px; }
+/* Welke tijd: the checklist under every explanation, this sentence's step marked */
+.tijd-steps { margin-top: 10px; font-size: 14px; }
+.tijd-steps ol { margin: 6px 0 0 20px; display: grid; gap: 4px; }
+.tijd-steps li { color: #555; }
+.tijd-steps li.on { color: var(--ink); background: #fff3b0; border-radius: 4px; padding: 2px 6px; }
+.ts-here { font: 700 11px 'Space Mono', monospace; background: var(--ink); color: #fff; border-radius: 4px; padding: 1px 5px; margin-left: 4px; }
+.ts-eng { margin: 8px 0 0; font-size: 14px; }
