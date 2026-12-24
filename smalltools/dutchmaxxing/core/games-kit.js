@@ -246,10 +246,12 @@
     showFeedback(explainHtml(item, correctHtml, null, note ? '<div class="ty-note">' + esc(note) + '</div>' : ''), onGo, true);
   }
   function explainHtml(item, correctHtml, given, extra) {
-    return '<div class="fb-answer">' + correctHtml + '</div>' + sayBtn(sayText(item)) +
+    // the English right under the Dutch answer; for word choices a table of every option with its English
+    return '<div class="fb-answer">' + correctHtml + '</div>' + (item.en ? '<div class="fb-en fb-en-top">' + esc(item.en) + '</div>' : '') + sayBtn(sayText(item)) +
       (given ? '<div class="fb-given">Jij: <s>' + esc(given) + '</s></div>' : '') + (extra || '') +
       (item.x ? '<div class="fb-x">' + item.x + '</div>' : '') +
-      (item.en ? '<div class="fb-en">' + esc(item.en) + '</div>' : '');
+      (item.gloss && item.gloss.length ? '<table class="rule-table fb-gloss"><thead><tr><th>Nederlands</th><th>Engels</th></tr></thead><tbody>' +
+        item.gloss.map(([nl, en]) => '<tr' + (nl === label(item.a) ? ' class="on"' : '') + '><td><b>' + esc(nl) + '</b></td><td>' + esc(en) + '</td></tr>').join('') + '</tbody></table>' : '');
   }
 
 

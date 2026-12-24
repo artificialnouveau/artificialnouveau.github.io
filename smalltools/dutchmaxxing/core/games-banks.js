@@ -34,6 +34,9 @@
       // English for the verb hints: verbs.json first, then the vocabulary list
       vocab.forEach(v => { const m = /^(?:zich )?([a-zë]+en|[a-z]+n)$/.exec(v.nl || ''); if (m && v.en && !VERB_EN[m[1]]) VERB_EN[m[1]] = v.en.split(' / ')[0]; });
       verbs.forEach(v => { if (v.en) VERB_EN[v.inf] = v.en; VERB_BY_INF[v.inf] = v; });
+      // Dutch word -> English, for the word table under a word choice (gloss)
+      vocab.forEach(v => { const k = glossKey(v.nl); if (k && v.en && !GLOSS[k]) GLOSS[k] = String(v.en).split(' / ')[0]; });
+      verbs.forEach(v => { if (v.en && !GLOSS[v.inf]) GLOSS[v.inf] = v.en; });
       Object.assign(VERB_ZIN, gram.verb_zin || {});
       Object.assign(VERB_ZIN_EN, gram.verb_en || {});
       return { verbs, preps, vocab, gram, rules, phrases };
@@ -325,6 +328,8 @@
   const PAST_SUBJ = [{ s: 'ik', p: 's' }, { s: 'jij', p: 's' }, { s: 'hij', p: 's' }, { s: 'zij (she)', p: 's' }, { s: 'wij', p: 'p' }, { s: 'jullie', p: 'p' }, { s: 'ze (they)', p: 'p' }];
   // a verb made of a prefix and another verb in the list (verslaan = ver + slaan, aankomen = aan + komen)
   const VERB_BY_INF = {};
+  const GLOSS = {};
+  const glossKey = w => String(w || '').toLowerCase().replace(/^(de|het|een|zich|iets|iemand)\s+/, '').replace(/\s*\(.*\)\s*$/, '').trim();
   const INSEP = ['ver', 'be', 'ont', 'her', 'ge', 'er'];
   const SEP = ['terug', 'tegen', 'samen', 'binnen', 'buiten', 'voor', 'door', 'over', 'onder', 'mee', 'aan', 'toe', 'weg', 'neer', 'vast', 'los', 'bij', 'af', 'op', 'uit', 'in', 'na', 'om'];
   function baseVerb(v) {
@@ -1330,9 +1335,12 @@
         a = p.nl; o = [a, ...wrong];
         q = '<span class="q-en">' + esc(p.enShort || p.en) + '</span> in het Nederlands: ___';
       }
+      // every option with its English (the table under the answer), from the words these options came from
+      const enOf = t => { const l = t.toLowerCase(), m = [p, ...pool].find(z => z.nl.toLowerCase() === l || bareWord(z.nl).toLowerCase() === l); return m ? m.enShort || m.en : ''; };
+      const gloss = o.map(t => [t, enOf(t) || GLOSS[glossKey(t)] || '(geen vertaling)']);
       return {
         kind: 'choice', grad: true, typed, key: p.key, q, o: shuffle(o), a, pair: p, rule: p.rule, order: KIND_ORDER.indexOf(kind),
-        x, en: inSentence ? p.exampleEn || '' : '',
+        x, en: inSentence ? p.exampleEn || '' : '', gloss,
       };
     });
   }
@@ -2124,7 +2132,15 @@
     return out;
   }
   function allItems(game, d) { return game.topics.flatMap(t => tagged(t, d)); }
-  function tagged(t, d) { return t.build(d).map(it => { it.topic = t.label; it.topicId = t.id; return it; }); }
+  function tagged(t, d) { return t.build(d).map(it => { it.topic = t.label; it.topicId = t.id; if (!it.gloss) addGloss(it); return it; }); }
+  // a word choice (options of one to three words): every option with its English, when at least two are known
+  function addGloss(it) {
+    if (it.kind !== 'choice' || !Array.isArray(it.o) || it.o.length < 2) return;
+    const opts = it.o.map(o => String(o).replace(/<[^>]+>/g, '').trim());
+    if (opts.some(o => !o || o.split(/\s+/).length > 3)) return;
+    const rows = opts.map(o => [o, GLOSS[glossKey(o)] || '']);
+    if (rows.filter(r => r[1]).length >= 2) it.gloss = rows.map(r => [r[0], r[1] || '(geen vertaling)']);
+  }
 
   // Zwaar (type it all yourself) only where the questions are whole sentences; topics of single words or forms
   // (de / het, verb forms, adjective -e, verb + preposition lists, vocabulary words, short reactions) have no Zwaar

@@ -774,7 +774,7 @@
         const m = val ? wordMatch(it.text, val) : null;
         showFeedback('<div class="fb-answer">' + esc(it.text) + '</div>' + sayBtn(it.text) +
           (val ? '<div class="fb-given">Jij: ' + esc(given) + '</div><div class="fb-x fb-where">Woord voor woord (rood = fout of gemist): ' + m.html + (m.extra.length ? '<br>Anders geschreven of te veel: <s>' + m.extra.map(esc).join(', ') + '</s>' : '') + '</div>' : '') +
-          (it.focus ? '<div class="fb-x">Let op: ' + esc(it.focus) + '</div>' : '') + (it.en ? '<div class="fb-en">' + esc(it.en) + '</div>' : ''),
+          (it.focus ? '<div class="fb-x">Let op: ' + esc(it.focus) + '</div>' : '') + (it.en ? '<div class="fb-en fb-en-top">' + esc(it.en) + '</div>' : ''),
           () => { if (S.advance()) setup(); });
       }
     }
