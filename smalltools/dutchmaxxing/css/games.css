@@ -570,13 +570,12 @@ h1, h2, h3, .sh-logo, .hud-title { font-family: 'Syne', sans-serif; font-weight:
 .sk-pct { margin-left: auto; font: 700 13px 'Space Grotesk', sans-serif; padding: 2px 9px; border: 2px solid var(--ink); border-radius: 999px; background: #f3f3f3; white-space: nowrap; }
 .sk-pct.big { font-size: 15px; }
 .sk-pct.none { color: #5f5f5f; border-color: #999; }
-.sk-pct.pg-good, .sk-chip.pg-good { background: #c9ecd6; }
-.sk-pct.pg-mid, .sk-chip.pg-mid { background: #fff1a8; }
-.sk-pct.pg-low, .sk-chip.pg-low { background: #ffc9c4; }
-.sk-chip b { font-size: 11px; }
+.sk-pct.pg-good { background: #c9ecd6; }
+.sk-pct.pg-mid { background: #fff1a8; }
+.sk-pct.pg-low { background: #ffc9c4; }
 .hub-focus { margin-bottom: 26px; }
 .hf-box { background: var(--paper); border: var(--line); border-radius: var(--r); box-shadow: var(--pop); padding: 10px 16px; }
-.hf-weak { list-style: none; margin: 0; padding: 0; }
+.hf-weak { list-style: none; margin: 0; padding: 0 12px; }
 .hf-weak li { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 2px dashed #ddd; }
 .hf-weak li:last-child { border-bottom: 0; }
 .hf-weak .sk-pct { margin-left: 0; }
@@ -717,25 +716,13 @@ h1, h2, h3, .sh-logo, .hud-title { font-family: 'Syne', sans-serif; font-weight:
 .hf-grp[open] > summary .sk-caret { transform: rotate(90deg); }
 .hf-grp > summary b { font: 800 16px 'Syne', sans-serif; }
 .hf-gn { margin-left: auto; font-size: 13px; color: #555; white-space: nowrap; }
-.hf-card { padding: 6px 12px 4px; }
-.hf-card + .hf-card { border-top: 1px dashed rgba(0,0,0,.2); }
-.hf-card h4 { margin: 4px 0 2px; font: 700 14px 'Space Grotesk', sans-serif; color: #444; text-transform: none; }
-.hf-card .hf-weak { margin: 0; }
 @media (max-width: 640px) { .hf-grp > summary { flex-wrap: wrap; } .hf-gn { margin-left: 25px; width: 100%; white-space: normal; } }
-.sk-subs { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 0 14px 10px 31px; margin-top: -2px; }
-.sk-subs .chips { display: contents; }
-.sk-subs-h { font-size: 12px; font-weight: 700; color: #666; margin-right: 2px; }
-.hf-card-h { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 4px 0 2px; }
-.hf-card-h h4 { margin: 0; }
-.hf-card-h .btn { margin-left: auto; }
-@media (max-width: 640px) { .sk-subs { padding-left: 12px; } }
 
 /* ---------- Toets ---------- */
 .hub-test { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 0 0 12px; padding: 10px 14px; background: #fff; border: var(--line); border-radius: var(--r); box-shadow: var(--pop); border-left: 10px solid var(--mondrian-blue, #1f4e9c); }
 .hub-test > span { flex: 1; min-width: 200px; font-size: 14px; }
 .btn-test b { margin-left: 4px; }
 .hf-gtest { padding: 8px 12px 0; }
-.hf-card-h .btn + .btn { margin-left: 0; }
 .test-table { margin: 6px 0 16px; }
 .test-table td:last-child { text-align: right; }
 .rule-table-wrap h3 .rt-rule { display: block; font: 400 14px/1.4 var(--font-mono, monospace); margin-top: 2px; }
