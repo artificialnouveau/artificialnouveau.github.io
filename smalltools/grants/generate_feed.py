@@ -37,7 +37,8 @@ from feeds import (DAILY_FEED, DAILY_MAX_DAYS, DROP_LEDGER, HERE, PUBLISHED_STAT
 from ics import build_calendar, cal_events, calendar_filename
 from index_page import INDEX_TEMPLATE, inject_into_main_index
 from seo_pages import (LIVE_TYPED_CALENDARS, LIVE_TYPED_FEEDS, build_embed_json,
-                       build_static_page, plan_static_pages)
+                       build_static_page, build_redirect_stub, plan_redirect_stubs,
+                       plan_static_pages)
 from taxonomy import CAL_PICKER_REGIONS, FEED_TYPES, PICKER_CATEGORIES, PICKER_REGIONS, filter_grants
 
 
@@ -271,6 +272,16 @@ def main():
         static_paths_written.append(slug)
 
     print(f"Wrote {len(static_paths_written)} static SEO pages: {', '.join(static_paths_written)}")
+
+    # Slices not built this time (too few active calls, or retired like Prizes)
+    # still have inbound links; forward them instead of serving a 404.
+    stubs = plan_redirect_stubs(available_slugs)
+    for slug, target in stubs:
+        out_dir = HERE / slug
+        out_dir.mkdir(exist_ok=True)
+        (out_dir / "index.html").write_text(build_redirect_stub(target), encoding="utf-8")
+    print(f"Wrote {len(stubs)} redirect pages for slices not built: "
+          + ", ".join(f"{s}->{t or 'desk'}" for s, t in stubs))
 
     # --- embed.json (data source for the embed.js widget) ---
     embed_path = HERE / "embed.json"

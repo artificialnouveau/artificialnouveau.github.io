@@ -8,6 +8,13 @@ footer: false
 indexing: false
 head_meta: |
   <title>404 - You found peace</title>
+  <script>
+  // A Grant Desk address that does not exist (an old or mistyped list page)
+  // goes to the desk instead of a dead end.
+  if (/^\/smalltools\/grants\//.test(location.pathname)) {
+    location.replace('/smalltools/grants/' + location.search + location.hash);
+  }
+  </script>
 ---
 <div class="top-bar"></div>
 

@@ -715,6 +715,78 @@ def plan_static_pages(grants, today):
     return planned
 
 
+PAST_SLUGS_FILE = HERE / "past-page-slugs.json"
+
+
+def possible_slugs():
+    """Every slice slug the planner could ever emit, plus every slug that was
+    ever published (past-page-slugs.json, which keeps retired ones such as the
+    Prizes pages). Slices come and go as their active counts cross the
+    minimums, and search engines and other sites keep linking to the old URLs."""
+    slugs = set()
+    for region in REGIONS:
+        slugs.add(static_slug(region=region))
+    for category in CATEGORIES:
+        slugs.add(static_slug(category=category))
+        for region in REGIONS:
+            slugs.add(static_slug(region=region, category=category))
+    for opp_type in OPPORTUNITY_TYPES:
+        slugs.add(static_slug(opp_type=opp_type))
+        for region in REGIONS:
+            slugs.add(static_slug(opp_type=opp_type, region=region))
+    slugs.update(COUNTRIES)
+    try:
+        slugs.update(json.loads(PAST_SLUGS_FILE.read_text(encoding="utf-8")).get("slugs", []))
+    except FileNotFoundError:
+        pass
+    slugs.discard("")
+    return slugs
+
+
+def redirect_target(slug, live_slugs):
+    """Where a slice page that is not built this time sends its visitors: the
+    country's region page, else the longest live page the slug starts with
+    (writers-uk -> writers), else the desk itself."""
+    if slug in COUNTRIES:
+        parent = static_slug(region=COUNTRIES[slug][1])
+        if parent in live_slugs:
+            return parent
+    best = ""
+    for live in live_slugs:
+        if slug.startswith(live + "-") and len(live) > len(best):
+            best = live
+    return best
+
+
+def plan_redirect_stubs(live_slugs):
+    """[(slug, target slug or "" for the desk)] for every known slug not built."""
+    return [(slug, redirect_target(slug, live_slugs))
+            for slug in sorted(possible_slugs() - set(live_slugs))]
+
+
+def build_redirect_stub(target):
+    """A small page that forwards to `target` (GitHub Pages cannot send a 301).
+    noindex plus a canonical to the target, so search engines drop the old URL."""
+    url = f"{SITE_ROOT_URL}{GRANTS_BASE_PATH}{target + '/' if target else ''}"
+    path = f"/{GRANTS_BASE_PATH}{target + '/' if target else ''}"
+    u = html_escape(url)
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Grant Desk</title>
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="{u}">
+<meta http-equiv="refresh" content="0; url={html_escape(path)}">
+<script>location.replace({json.dumps(path)} + location.search + location.hash);</script>
+</head>
+<body>
+<p>This list has moved. <a href="{html_escape(path)}">Go to The Grant Desk</a>.</p>
+</body>
+</html>
+"""
+
+
 def site_index_contribution():
     """What the Grant Desk adds to the site-root sitemap.xml and llms.txt
     (scripts/build_site_index.py): its pages as (path, source files that
