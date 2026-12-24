@@ -34,6 +34,7 @@
       // English for the verb hints: verbs.json first, then the vocabulary list
       vocab.forEach(v => { const m = /^(?:zich )?([a-zë]+en|[a-z]+n)$/.exec(v.nl || ''); if (m && v.en && !VERB_EN[m[1]]) VERB_EN[m[1]] = v.en.split(' / ')[0]; });
       verbs.forEach(v => { if (v.en) VERB_EN[v.inf] = v.en; VERB_BY_INF[v.inf] = v; });
+      Object.assign(VERB_ZIN, gram.verb_zin || {});
       return { verbs, preps, vocab, gram, rules, phrases };
     });
     _data.catch(() => { _data = null; });
@@ -116,6 +117,55 @@
     return 'Geen speciale regel: de meeste woorden zijn <b>de</b> (ongeveer 2 op 3), dus de is de beste gok als je het niet weet.';
   }
 
+  // ---------- full sentences for the verb drills ----------
+  // Every verb has a complement (grammar-games.json verb_zin: { inf: { c, s?, skip? } }), so a drill shows a whole
+  // sentence: Ik ___ een kop koffie. / Gisteren ___ ik om acht uur op het station ___. / Ik ___ een kop koffie ___.
+  // s = a fixed subject (de prijs stijgt), {zich} = the reflexive pronoun. Verbs without one keep the short form.
+  const VERB_ZIN = {};
+  const SAY = { 'zij (she)': 'mijn zus', 'ze (they)': 'mijn ouders' };
+  const REFL = { ik: 'me', jij: 'je', u: 'zich', wij: 'ons', jullie: 'je' };
+  const PQ_START = ['Toen ik belde', 'Voordat de les begon', 'Toen we aankwamen', 'Toen de film begon'];
+  const zinOf = inf => { const z = VERB_ZIN[wordHead(inf)]; return z && !z.skip && z.c ? z : null; };
+  // the subject to use: a fixed one (de prijs) counts as hij
+  const zinSub = (inf, sub) => { const z = zinOf(inf); return z && z.s ? Object.assign({}, sub, { s: z.s, k: 'hij', p: 's', fixed: true }) : sub; };
+  const capFirst = t => t.replace(/^(<b>)?(\p{Ll})/u, (m, b, c) => (b || '') + c.toUpperCase());
+  // frame: pres (S ___ c), inv (Morgen ___ S c), imp (Gisteren ___ S c), perf (S ___ c ___), pq (Toen ..., ___ S al c ___),
+  // pp (S aux c ___), aux (S ___ c pp), pqaux (Toen ..., ___ S al c pp). o.part: the separable particle as a last gap
+  function verbZin(inf, frame, sub, o) {
+    const z = zinOf(inf); if (!z) return null;
+    o = o || {};
+    const S = SAY[sub.s] || sub.s, c = esc(z.c.replace(/\{zich\}/g, REFL[S] || 'zich'));
+    const subj = '<b>' + esc(S) + '</b>', part = o.part ? ' ___' : '';
+    const t = {
+      pres: subj + ' ___ ' + c + part,
+      inv: 'Morgen ___ ' + subj + ' ' + c + part,
+      imp: 'Gisteren ___ ' + subj + ' ' + c + part,
+      perf: subj + ' ___ ' + c + ' ___',
+      pq: (o.start || pick(PQ_START)) + ', ___ ' + subj + ' al ' + c + ' ___',
+      pp: subj + ' ' + esc(o.aux || '') + ' ' + c + ' ___',
+      aux: subj + ' ___ ' + c + ' ' + esc(o.pp || ''),
+      pqaux: (o.start || pick(PQ_START)) + ', ___ ' + subj + ' al ' + c + ' ' + esc(o.pp || ''),
+    }[frame];
+    return capFirst(t) + '.';
+  }
+  // heeft or is: a verb that takes both gets the one its sentence needs (naar Barcelona: is)
+  function auxPick(v) {
+    const both = /heeft/.test(v.aux) && /is/.test(v.aux), z = zinOf(v.inf);
+    if (!both) return /^is/.test(v.aux) ? 'is' : 'heeft';
+    return z && /\b(naar|huis|terug|weg|binnen|buiten|over de|door de)\b/.test(z.c) ? 'is' : 'heeft';
+  }
+  // two whole sentences for a row drill: Gisteren ___ hij de deur. Hij ___ de deur ___. (perf: the aux is asked too)
+  function rowZin(v, sub, perf) {
+    const z = zinOf(v.inf); if (!z) return null;
+    sub = zinSub(v.inf, sub);
+    const ik = sub.k === 'ik' && !sub.fixed, a = auxPick(v);
+    return verbZin(v.inf, 'imp', sub, { part: /\s/.test(v.imp_s) }) + ' ' +
+      (perf ? verbZin(v.inf, 'perf', sub) : verbZin(v.inf, 'pp', sub, { aux: ik ? (a === 'is' ? 'ben' : 'heb') : a }));
+  }
+  // a verb form split over two gaps: 'kwam aan' -> kwam ... aan; the answers accept both
+  const splitForm = f => { const w = String(f).split(' '); return w.length > 1 ? w[0] + ' ... ' + w.slice(1).join(' ') : f; };
+  const withSplit = list => uniq(list.flatMap(f => [f, splitForm(f)]));
+
   // present tense
   const SUBJ = [
     { s: 'ik', k: 'ik' }, { s: 'jij', k: 'jij' }, { s: 'u', k: 'u' }, { s: 'hij', k: 'hij' }, { s: 'zij (she)', k: 'hij' },
@@ -176,16 +226,16 @@
     verbs.forEach(inf => {
       const f = presentForms(inf, gram);
       // one normal + one inverted per verb, random subjects
-      const sub = pick(SUBJ);
+      const sub = zinSub(inf, pick(SUBJ));
       const ans = arr(f[sub.k]);
       out.push({
-        kind: 'typed', key: 'pr:' + inf, q: '<b>' + esc(sub.s) + '</b> ___ ' + vHint(inf, ''),
+        kind: 'typed', key: 'pr:' + inf, q: (verbZin(inf, 'pres', sub) || '<b>' + esc(sub.s) + '</b> ___') + ' ' + vHint(inf, ''),
         a: ans, show: ans[0], x: dtExplain(inf, sub.k, ans[0], gram), rule: dtRule(inf, sub.k, gram),
       });
-      const inv = pick([{ s: 'jij', k: 'jij_inv' }, { s: 'jij', k: 'jij_inv' }, { s: 'hij', k: 'hij' }, { s: 'u', k: 'u' }, { s: 'jullie', k: 'wij' }]);
+      const inv = zinSub(inf, pick([{ s: 'jij', k: 'jij_inv' }, { s: 'jij', k: 'jij_inv' }, { s: 'hij', k: 'hij' }, { s: 'u', k: 'u' }, { s: 'jullie', k: 'wij' }]));
       const ians = arr(f[inv.k]);
       out.push({
-        kind: 'typed', key: 'pri:' + inf, q: 'Morgen ___ <b>' + esc(inv.s) + '</b> ... ' + vHint(inf, ', inversie'),
+        kind: 'typed', key: 'pri:' + inf, q: (verbZin(inf, 'inv', inv) || 'Morgen ___ <b>' + esc(inv.s) + '</b> ...') + ' ' + vHint(inf, ', inversie'),
         a: ians, show: ians[0], x: dtExplain(inf, inv.k, ians[0], gram), rule: dtRule(inf, inv.k, gram),
       });
     });
@@ -197,14 +247,14 @@
     Object.entries(gram.presens.regular).forEach(([inf, stem]) => {
       if (!/[dt]$/.test(stem)) return;
       const cases = [{ s: 'hij', k: 'hij' }, { s: 'jij', k: 'jij' }, { s: 'jij', k: 'jij_inv', inv: true }, { s: 'ik', k: 'ik' }];
-      const c = pick(cases);
+      const c = zinSub(inf, pick(cases));
       const f = presentForms(inf, gram)[c.k];
       const base = stem.replace(/[dt]$/, '');
       const opts = uniq([f, stem, stem + 't', base + 't', base + 'dt']).filter(o => o !== stem + 'tt');
       const three = shuffle([f, ...shuffle(opts.filter(o => o !== f)).slice(0, 2)]);
       out.push({
         kind: 'choice', key: 'dt:' + inf,
-        q: (c.inv ? 'Morgen ___ <b>jij</b> ...' : '<b>' + c.s + '</b> ___') + ' ' + vHint(inf, ''),
+        q: (verbZin(inf, c.inv && !c.fixed ? 'inv' : 'pres', c) || (c.inv ? 'Morgen ___ <b>jij</b> ...' : '<b>' + c.s + '</b> ___')) + ' ' + vHint(inf, ''),
         o: three, a: f, x: dtExplain(inf, c.k, f, gram), rule: dtRule(inf, c.k, gram),
       });
     });
@@ -212,14 +262,14 @@
     verbs.filter(v => v.pattern === 'regular' && /[dt]$/.test(v.pp) && !/\s/.test(v.imp_s)).forEach(v => {
       const wrong = v.pp.slice(0, -1) + (v.pp.endsWith('d') ? 't' : 'd');
       out.push({
-        kind: 'choice', key: 'dtpp:' + v.inf, q: 'hij heeft ___ ' + vHint(v.inf, ''),
+        kind: 'choice', key: 'dtpp:' + v.inf, q: (verbZin(v.inf, 'pp', zinSub(v.inf, { s: 'hij', k: 'hij' }), { aux: auxPick(v) }) || (auxPick(v) === 'is' ? 'hij is ___' : 'hij heeft ___')) + ' ' + vHint(v.inf, ''),
         o: shuffle([v.pp, wrong]), a: v.pp, rule: "'t Kofschip: deelwoord op -d of -t",
         x: "'t Kofschip: eindigt de stam op t, k, f, s, ch of p, dan -t; anders -d. " + esc(v.inf) + ' = ' + esc(v.pp) + '.',
       });
       if (/(de|te)$/.test(v.imp_s)) {
         const w2 = v.imp_s.slice(0, -2) + (v.imp_s.endsWith('de') ? 'te' : 'de');
         out.push({
-          kind: 'choice', key: 'dtimp:' + v.inf, q: 'gisteren ___ hij ' + vHint(v.inf, ''),
+          kind: 'choice', key: 'dtimp:' + v.inf, q: (verbZin(v.inf, 'imp', zinSub(v.inf, { s: 'hij', k: 'hij' })) || 'gisteren ___ hij') + ' ' + vHint(v.inf, ''),
           o: shuffle([v.imp_s, w2]), a: v.imp_s, rule: "'t Kofschip: verleden tijd -de of -te",
           x: "'t Kofschip: stam op t, k, f, s, ch, p = -te; anders -de. " + esc(v.inf) + ' = ' + esc(v.imp_s) + '.',
         });
@@ -278,11 +328,11 @@
   }
   function imperfectItems(verbs, strongOnly) {
     return verbs.filter(v => v.imp_s && v.imp_s !== '-' && (!strongOnly || v.pattern !== 'regular')).map(v => {
-      const sub = pick(PAST_SUBJ);
-      const a = sub.p === 's' ? v.imp_s : v.imp_p;
+      const sub = zinSub(v.inf, pick(PAST_SUBJ));
+      const a = sub.p === 's' ? v.imp_s : v.imp_p, sep = /\s/.test(a);
       return {
-        kind: 'typed', key: 'imp:' + v.inf, q: 'gisteren &middot; <b>' + esc(sub.s) + '</b> ___ ' + vHint(v.inf, ''),
-        a: [a], show: a, x: verbLine(v, 'imp', 'gisteren = verleden tijd, en <b>' + esc(sub.s) + '</b> is ' + (sub.p === 's' ? 'enkelvoud' : 'meervoud')) +
+        kind: 'typed', key: 'imp:' + v.inf, q: (verbZin(v.inf, 'imp', sub, { part: sep }) || 'gisteren &middot; <b>' + esc(sub.s) + '</b> ___') + ' ' + vHint(v.inf, ''),
+        a: withSplit([a]), show: zinOf(v.inf) ? splitForm(a) : a, x: verbLine(v, 'imp', 'gisteren = verleden tijd, en <b>' + esc(SAY[sub.s] || sub.s) + '</b> is ' + (sub.p === 's' ? 'enkelvoud' : 'meervoud')) +
           (/\s/.test(a) ? '<br>Scheidbaar: het deel achteraan staat aan het eind van de zin (' + esc(a) + ').' : ''),
         rule: /→/.test(v.pattern) ? 'Sterke verleden tijd (' + v.pattern + ')' : 'Onregelmatige verleden tijd',
         diagnose: g => {
@@ -306,11 +356,11 @@
   }
   function perfectItems(verbs) {
     return verbs.filter(v => v.pp && v.pp !== '-' && /heeft|is/.test(v.aux)).map(v => {
-      const k = pick(['ik', 'jij', 'hij', 'wij']);
-      const ans = auxFor(v, k).map(a => a + ' ' + v.pp);
+      const sub = zinSub(v.inf, pick([{ s: 'ik', k: 'ik' }, { s: 'jij', k: 'jij' }, { s: 'hij', k: 'hij' }, { s: 'wij', k: 'wij' }])), k = sub.k;
+      const ans = auxFor(v, k).map(a => a + ' ' + v.pp), z = verbZin(v.inf, 'perf', sub);
       return {
-        kind: 'typed', key: 'perf:' + v.inf, q: '<b>' + k + '</b> ___ ' + vHint(v.inf, ', perfectum'),
-        a: ans, show: ans.join(' / '), x: verbLine(v, 'pp', 'perfectum = ' + esc(k) + ' + ' + (auxFor(v, k).join(' / ')) + ' + deelwoord') + (ans.length > 1 ? '<br>Allebei goed: met een richting of doel meestal zijn.' : ''),
+        kind: 'typed', key: 'perf:' + v.inf, q: (z || '<b>' + k + '</b> ___') + ' ' + vHint(v.inf, ', perfectum'),
+        a: withSplit(ans), show: (z ? ans.map(splitForm) : ans).join(' / '), x: verbLine(v, 'pp', 'perfectum = ' + esc(k) + ' + ' + (auxFor(v, k).join(' / ')) + ' + deelwoord') + (ans.length > 1 ? '<br>Allebei goed: met een richting of doel meestal zijn.' : ''),
         rule: 'Perfectum',
         diagnose: g => {
           const parts = norm(g).split(' ');
@@ -346,11 +396,13 @@
     for (let i = 0; i < Math.max(reg.length, irr.length); i++) [reg[i], irr[i]].forEach(v => {
       if (!v) return;
       const regular = v.pattern === 'regular', pp = Math.random() < 0.5;
-      const sub = pick(PAST_SUBJ), a = pp ? v.pp : sub.p === 's' ? v.imp_s : v.imp_p;
-      const aux = /^is/.test(v.aux) ? 'is' : 'heeft';
+      const sub = zinSub(v.inf, pick(PAST_SUBJ)), a = pp ? v.pp : sub.p === 's' ? v.imp_s : v.imp_p;
+      const aux = auxPick(v);
+      const zs = zinSub(v.inf, { s: 'hij', k: 'hij' });
       out.push({
         kind: 'typed', key: 'stt:' + v.inf,
-        q: pp ? '<b>hij ' + aux + '</b> ___ ' + vHint(v.inf, ', voltooid deelwoord') : 'gisteren &middot; <b>' + esc(sub.s) + '</b> ___ ' + vHint(v.inf, ''),
+        q: pp ? (verbZin(v.inf, 'pp', zs, { aux }) || '<b>hij ' + aux + '</b> ___') + ' ' + vHint(v.inf, ', voltooid deelwoord')
+          : (verbZin(v.inf, 'imp', sub) || 'gisteren &middot; <b>' + esc(sub.s) + '</b> ___') + ' ' + vHint(v.inf, ''),
         a: [a], show: a,
         x: kindWhy(v),
         rule: regular ? "Zwak: stam + -de / -te ('t kofschip)" : 'Sterk: klinker verandert, leer de rij',
@@ -448,10 +500,11 @@
         : (k === 'zwak' ? [st + other, raw + end, v.imp_p]
           : [st + end, v.imp_s + end, v.imp_p]);
       const o = shuffle([a].concat(shuffle([...new Set(wrong)].filter(w => w && w !== a)).slice(0, 2)));
-      const aux = /^is/.test(v.aux) ? 'ben' : 'heb';
+      const zs = zinSub(v.inf, { s: 'ik', k: 'ik' });
+      const aux = auxPick(v) === 'is' ? (zs.fixed ? 'is' : 'ben') : (zs.fixed ? 'heeft' : 'heb');
       return {
         kind: 'choice', key: 'vf:' + v.inf,
-        q: (pp ? '<b>ik ' + aux + '</b> ___' : 'gisteren &middot; <b>ik</b> ___') + ' ' + vHint(v.inf, pp ? ', voltooid deelwoord' : ', verleden tijd'),
+        q: (verbZin(v.inf, pp ? 'pp' : 'imp', zs, { aux }) || (pp ? '<b>ik ' + aux + '</b> ___' : 'gisteren &middot; <b>ik</b> ___')) + ' ' + vHint(v.inf, pp ? ', voltooid deelwoord' : ', verleden tijd'),
         o, a, x: kindWhy(v),
         rule: k === 'zwak' ? "Zwak: stam + -de / -te ('t kofschip)" : k === 'gemengd' ? 'Gemengd: half zwak, half sterk' : 'Sterk: klinker verandert, leer de rij',
       };
@@ -465,7 +518,7 @@
       const k = verbKind(v);
       return {
         kind: 'typed', key: 'vr:' + v.inf,
-        q: 'gisteren &middot; <b>ik</b> ___ &middot; <b>ik ' + aux + '</b> ___ ' + vHint(v.inf, '') + '<span class="q-how"><br><span class="q-hint">typ allebei, met een komma: verleden tijd, deelwoord</span></span>',
+        q: (rowZin(v, { s: 'ik', k: 'ik' }) || 'gisteren &middot; <b>ik</b> ___ &middot; <b>ik ' + aux + '</b> ___') + ' ' + vHint(v.inf, '') + '<span class="q-how"><br><span class="q-hint">typ allebei, met een komma: verleden tijd, deelwoord</span></span>',
         a: ans, show: v.imp_s + ', ' + v.pp,
         x: kindWhy(v), rule: k === 'zwak' ? "Zwak: stam + -de / -te ('t kofschip)" : k === 'gemengd' ? 'Gemengd: half zwak, half sterk' : 'Sterk: klinker verandert, leer de rij',
         diagnose: g => {
@@ -517,9 +570,10 @@
       : /te$/.test(v.imp_s) ? 'te' : 'de';
     return RULE_PICKS.find(r => r.id === id);
   }
-  function ruleApplyItems(verbs) {
+  // only: which rules to drill (Quick drills), e.g. id => id === 'te' || id === 'de'
+  function ruleApplyItems(verbs, only) {
     const by = {};
-    rowVerbs(verbs).forEach(v => { const r = ruleOf(v); if (r) (by[r.id] = by[r.id] || []).push({ v, r }); });
+    rowVerbs(verbs).forEach(v => { const r = ruleOf(v); if (r && (!only || only(r.id))) (by[r.id] = by[r.id] || []).push({ v, r }); });
     const lists = shuffle(Object.values(by).map(l => shuffle(l)));
     const out = [];
     for (let i = 0; lists.some(l => l[i]); i++) lists.forEach(l => { if (l[i]) out.push(l[i]); });
@@ -530,9 +584,9 @@
       forms.forEach(f => [', ', ',', ' / ', '/', ' '].forEach(sep => ans.push(v.imp_s + sep + f)));
       return {
         kind: 'typed', key: 'rg:' + v.inf, title: r.t,
-        q: '<span class="q-rule">' + r.rule + '</span><br><b>' + esc(v.inf) + '</b>' + (VERB_EN[v.inf] ? ' <span class="q-hint">' + esc(VERB_EN[v.inf]) + '</span>' : '') +
+        q: '<span class="q-rule">' + r.rule + '</span><br>' + (rowZin(v, { s: 'hij', k: 'hij' }) ? rowZin(v, { s: 'hij', k: 'hij' }) + ' ' + vHint(v.inf, '') : '<b>' + esc(v.inf) + '</b>' + (VERB_EN[v.inf] ? ' <span class="q-hint">' + esc(VERB_EN[v.inf]) + '</span>' : '')) +
           '<span class="q-how"><br><span class="q-hint">typ: imperfectum, perfectum (bv. werkte, gewerkt)</span></span>',
-        a: ans, show: v.imp_s + ', ' + auxes[0] + ' ' + v.pp,
+        a: ans, show: zinOf(v.inf) ? v.imp_s + ', ' + v.pp : v.imp_s + ', ' + auxes[0] + ' ' + v.pp,
         x: kindWhy(v), rule: r.t === 'Sterk' ? 'Sterk: klinker verandert, leer de rij' : r.t === 'Gemengd' ? 'Gemengd: half zwak, half sterk' : "Zwak: stam + -de / -te ('t kofschip)",
         diagnose: g => {
           const [imp = '', pp = ''] = norm(g).replace(/\b(heeft|is|hebben|zijn)\s+/g, '').split(/\s*[,/]\s*|\s+/);
@@ -547,12 +601,12 @@
   }
   function plusquamItems(verbs) {
     return verbs.filter(v => v.pp && v.pp !== '-' && /heeft|is/.test(v.aux)).map(v => {
-      const k = pick(Object.keys(AUX_PQ));
+      const sub = zinSub(v.inf, (k0 => ({ s: k0, k: k0 }))(pick(Object.keys(AUX_PQ)))), k = sub.k;
       const ans = auxPq(v, k).map(a => a + ' ' + v.pp);
       return {
         kind: 'typed', key: 'pq:' + v.inf,
-        q: esc(pick(PQ_CONTEXT)) + ' &middot; <b>' + k + '</b> ___ ' + vHint(v.inf, ', plusquamperfectum'),
-        a: ans, show: ans.join(' / '),
+        q: (verbZin(v.inf, 'pq', sub) || esc(pick(PQ_CONTEXT)) + ' &middot; <b>' + k + '</b> ___') + ' ' + vHint(v.inf, ', plusquamperfectum'),
+        a: withSplit(ans), show: (zinOf(v.inf) ? ans.map(splitForm) : ans).join(' / '),
         x: verbLine(v, 'pq', 'nog eerder dan een ander moment in het verleden') + '<br>Plusquamperfectum = had/hadden of was/waren + deelwoord: iets wat nog eerder gebeurde dan een ander moment in het verleden.' + (ans.length > 1 ? '<br>Allebei goed: met een richting of doel meestal was/waren.' : ''),
         rule: 'Plusquamperfectum',
         diagnose: g => {
@@ -582,11 +636,11 @@
   function hadWasItems(verbs) {
     const strict = verbs.filter(v => (v.aux === 'heeft' || v.aux === 'is') && v.pp && v.pp !== '-');
     return alternate(strict).map(v => {
-      const k = pick(Object.keys(AUX_PQ));
+      const sub = zinSub(v.inf, (k0 => ({ s: k0, k: k0 }))(pick(Object.keys(AUX_PQ)))), k = sub.k;
       const [h, z] = AUX_PQ[k];
       const a = v.aux === 'is' ? z : h;
       return {
-        kind: 'choice', key: 'hw:' + v.inf, q: '<b>' + k + '</b> ___ al ' + esc(v.pp) + ' ' + vHint(v.inf, ', plusquamperfectum: had / was'),
+        kind: 'choice', key: 'hw:' + v.inf, q: (verbZin(v.inf, 'pqaux', sub, { pp: v.pp }) || '<b>' + k + '</b> ___ al ' + esc(v.pp)) + ' ' + vHint(v.inf, ', plusquamperfectum: had / was'),
         o: [h, z], a, rule: v.aux === 'is' ? 'Was vergeten (beweging, verandering)' : 'Was gekozen waar had hoort',
         x: (v.aux === 'is'
           ? 'Was/waren: zelfde keuze als zijn in het perfectum (gaan, komen, worden, blijven...). '
@@ -597,11 +651,11 @@
   function hebbenZijnItems(verbs) {
     const strict = verbs.filter(v => (v.aux === 'heeft' || v.aux === 'is') && v.pp && v.pp !== '-');
     return alternate(strict).map(v => {
-      const k = pick(['ik', 'jij', 'hij', 'wij']);
+      const sub = zinSub(v.inf, (k0 => ({ s: k0, k: k0 }))(pick(['ik', 'jij', 'hij', 'wij']))), k = sub.k;
       const [h, z] = AUX[k];
       const a = v.aux === 'is' ? z : h;
       return {
-        kind: 'choice', key: 'hz:' + v.inf, q: '<b>' + k + '</b> ___ ' + esc(v.pp) + ' ' + vHint(v.inf, ', perfectum: heb / ben'),
+        kind: 'choice', key: 'hz:' + v.inf, q: (verbZin(v.inf, 'aux', sub, { pp: v.pp }) || '<b>' + k + '</b> ___ ' + esc(v.pp)) + ' ' + vHint(v.inf, ', perfectum: heb / ben'),
         o: [h, z], a, rule: v.aux === 'is' ? 'Zijn vergeten (beweging, verandering)' : 'Zijn gekozen waar hebben hoort',
         x: v.aux === 'is'
           ? 'Zijn: verandering van plaats of toestand (gaan, komen, worden, blijven, sterven...). ' + verbLine(v, 'pp')
@@ -838,9 +892,10 @@
       auxes.forEach(a => [', ', ',', ' / ', '/', ' '].forEach(sep => ans.push(s + sep + a + ' ' + pp)));
       return {
         kind: 'typed', key: 'onon:' + inf, title: (ch ? 'H' + ch + ' ' : '') + (what || 'onregelmatig'),
-        q: '<b>' + esc(inf) + '</b> <span class="q-hint">' + esc(en) + '</span>' +
+        q: (zinOf(inf) ? rowZin({ inf: wordHead(inf), imp_s: s, pp, aux }, { s: 'hij', k: 'hij' }, true) + ' <span class="q-hint">(' + esc(wordHead(inf)) + ' &middot; ' + esc(en) + ')</span>'
+          : '<b>' + esc(inf) + '</b> <span class="q-hint">' + esc(en) + '</span>') +
           '<span class="q-how"><br><span class="q-hint">verleden tijd: typ het imperfectum en het perfectum met heeft of is (bv. koos, heeft gekozen)</span></span>',
-        a: ans, show: s + ', ' + auxes[0] + ' ' + pp,
+        a: ans.concat(auxes.map(a => splitForm(s) + ', ' + a + ' ' + pp)), show: zinOf(inf) ? splitForm(s) + ', ' + auxes[0] + ' ... ' + pp : s + ', ' + auxes[0] + ' ' + pp,
         x: '<b>' + esc(inf) + '</b>' + (en ? ' = ' + esc(en) : '') + '<br>' + esc(s) + ' / ' + esc(p) + ' &middot; ' + esc(aux) + ' ' + esc(pp) +
           '<br><span class="x-kind">' + (/(de|te)$/.test(s) && /en$/.test(pp) ? 'Gemengd: imperfectum regelmatig, deelwoord op -en' : /(de|te)$/.test(s) ? 'Regelmatig (zwak): -te / -de' : 'Onregelmatig (sterk): leer de rij uit je hoofd') + '</span>' +
           (ex ? '<br><i>' + esc(ex) + '</i>' : ''),
@@ -1101,6 +1156,13 @@
       en: p.example_en || '', rule: 'Werkwoorden en uitdrukkingen met ' + p.prep, alsoOk: other,
     };
   }
+  const QUICK_DRILLS = [
+    { id: 'drill-zwak', short: 'Zwak: het recept', label: "Quick drill: zwak, het recept (stam + -te / -de, ge- ... -t / -d, 't kofschip)", only: id => id === 'te' || id === 'de' },
+    { id: 'drill-stam', short: 'De stam: 3 regels + geen ge-', label: 'Quick drill: de stam (klinker dubbel, twee letters worden één, v / z, geen ge-)', only: id => ['lang', 'dubbel', 'vz', 'geenge'].includes(id) },
+    { id: 'drill-sterk', short: 'Sterk: klinkerpatronen', label: 'Quick drill: sterk (ij → ee → e, i → o → o, ie → oo → o ...)', only: id => /^sterk:/.test(id) },
+    { id: 'drill-gemengd', short: 'Gemengd en -cht', label: 'Quick drill: gemengd (lachte, gelachen; vroeg, gevraagd; bracht, gebracht)', only: id => ['gem-en', 'gem-vr', 'cht'].includes(id) },
+    { id: 'drill-alles', short: 'Alles door elkaar', label: 'Quick drill: alle regels door elkaar', only: null },
+  ];
   const GAMES = [
     // Werkwoorden
     { id: 'werkwoordbaas', group: 'Werkwoorden', engine: 'boss', title: 'Werkwoordbaas', sub: 'Type the verb form: present tense and dt, past tense of strong verbs, perfectum, plusquamperfectum',
@@ -1114,6 +1176,8 @@
           { id: 'regel-toepassen', label: 'Regel toepassen: typ imperfectum en perfectum', use: 'Regel toepassen', build: d => ruleApplyItems(d.verbs) },
         ]),
         { id: 'plusquamperfectum', label: 'Plusquamperfectum', build: d => plusquamItems(d.verbs) },
+        // Quick drills (the red block at the top of the hub): one rule of the recipe at a time, 10 questions, rule shown
+        ...QUICK_DRILLS.map(q => mixedTopic(q.id, q.label, [{ id: 'regel-toepassen', label: 'Regel toepassen', build: d => ruleApplyItems(d.verbs, q.only) }], { quick: true, round: 10 })),
         { id: 'h3-onregelmatig', label: 'Op Niveau H3: verleden tijd van de onregelmatige werkwoorden (koos, heeft gekozen)', build: () => onregOpNiveauItems(3) },
         { id: 'h4-onregelmatig', label: 'Op Niveau H4: verleden tijd van de onregelmatige werkwoorden (koos, heeft gekozen)', build: () => onregOpNiveauItems(4) },
       ] },
@@ -1343,5 +1407,5 @@
   function allItems(game, d) { return game.topics.flatMap(t => tagged(t, d)); }
   function tagged(t, d) { return t.build(d).map(it => { it.topic = t.label; it.topicId = t.id; return it; }); }
 
-  global.SpeelhalBanks = { GAMES, loadAll, esc, itemsFor, allItems, ONREG_OP_NIVEAU, OP_NIVEAU, PREPS, chaptersOf, isPrepTag };
+  global.SpeelhalBanks = { GAMES, QUICK_DRILLS, loadAll, esc, itemsFor, allItems, ONREG_OP_NIVEAU, OP_NIVEAU, PREPS, chaptersOf, isPrepTag };
 })(window);

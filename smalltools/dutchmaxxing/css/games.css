@@ -348,7 +348,12 @@ h1, h2, h3, .sh-logo, .hud-title { font-family: 'Syne', sans-serif; font-weight:
 .rule-table-wrap { overflow-x: auto; margin: 4px 0 14px; -webkit-overflow-scrolling: touch; }
 .rule-table-wrap h3 { font-size: 15px; margin: 0 0 6px; }
 .rule-table { border-collapse: collapse; width: 100%; font-size: 15px; line-height: 1.4; border: 3px solid var(--ink); }
-.rule-table th { background: var(--ink); color: #fff; text-align: left; font-weight: 700; padding: 6px 10px; white-space: nowrap; }
+.rule-table th { background: var(--ink); color: #fff; text-align: left; font-weight: 700; padding: 6px 10px; }
+/* long words wrap inside the cell, so a table always fits the card */
+.rule-table th, .rule-table td { overflow-wrap: anywhere; hyphens: auto; }
+.rs-card { overflow-x: hidden; }
+.rs-card .rule-table { font-size: 14px; }
+.rs-card .rule-table th, .rs-card .rule-table td { padding: 5px 7px; }
 .rule-table td { padding: 6px 10px; border-top: 2px solid #ddd; vertical-align: top; }
 .rule-table tbody tr:nth-child(even) td { background: #f6f3e6; }
 .rule-table td:first-child { font-weight: 600; }
@@ -982,3 +987,9 @@ body.no-timer .timer, body.no-timer .bm-fuse { visibility: hidden; }
 }
 @media (prefers-reduced-motion: reduce) { .vl-in, .vh-act-in, .vc-shake { animation: none; } }
 .vc-btns .btn { gap: 0; }
+
+/* Quick drills: vervoegen (top of the hub) */
+.hub-quick { margin: 0 0 16px; padding: 12px 14px 14px; border: 3px solid var(--ink); background: #fff; }
+.hub-quick h2 { display: inline-block; margin: 0 0 6px; font: 800 20px 'Syne', sans-serif; border-bottom: 5px solid var(--red, #D40920); padding-bottom: 2px; }
+.hub-quick p { margin: 0 0 10px; font-size: 14px; color: #444; }
+.hq-btns { display: flex; flex-wrap: wrap; gap: 8px; }

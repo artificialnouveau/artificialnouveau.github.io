@@ -3,7 +3,7 @@
 // Items come from core/games-banks.js, engines from core/games-engines.js, shared pieces from core/games-kit.js.
 (function () {
   'use strict';
-  const { GAMES, loadAll, esc, itemsFor, allItems } = window.SpeelhalBanks;
+  const { GAMES, QUICK_DRILLS, loadAll, esc, itemsFor, allItems } = window.SpeelhalBanks;
   const { Timer, Sound, Misses, Patterns, answerHtml, dayKey, Stats, blob, Pause, Feedback, ruleTable } = window.SpeelhalKit;
   const ENGINES = window.SpeelhalEngines;
   const hasHard = g => ENGINES[g.engine].hard;
@@ -462,7 +462,7 @@
   function renderHub() {
     stopCurrent();
     const tab = currentTab();
-    $('#hubGroups').innerHTML = hubTodayHtml() + cefrSummaryHtml() +
+    $('#hubGroups').innerHTML = quickDrillsHtml() + hubTodayHtml() + cefrSummaryHtml() +
       '<div class="hub-find"><input id="hubSearch" type="search" autocomplete="off" maxlength="40" placeholder="Zoek een onderwerp: zou, er, kleding, passief ..." aria-label="Zoek een onderwerp"></div>' +
       '<nav class="hub-tabs" role="tablist">' + TABS.map(t => '<button type="button" role="tab" class="hub-tab' + (t.id === tab ? ' on' : '') + '" aria-selected="' + (t.id === tab) + '" data-tab="' + esc(t.id) + '">' + esc(t.label) + '</button>').join('') + '</nav>' +
       '<div id="hubPanel"></div>';
@@ -697,6 +697,12 @@
     renderPanel();
   });
   document.addEventListener('input', e => { if (e.target.id === 'hubSearch') renderPanel(); });
+  // Quick drills: vervoegen, always at the top: one rule of the recipe per button, 10 quick questions
+  function quickDrillsHtml() {
+    return '<section class="hub-quick"><h2>Quick drills: vervoegen</h2><p>10 snelle vragen per regel. Je ziet de regel, een zin en typt het imperfectum en het perfectum.</p><div class="hq-btns">' +
+      QUICK_DRILLS.map(q => { const l = Stats.level(Stats.get('werkwoordbaas', q.id)); return '<a class="btn btn-small" href="#/spel/werkwoordbaas/' + q.id + '">' + esc(q.short) + (l.pct != null ? ' <b>' + l.pct + '%</b>' : '') + '</a>'; }).join('') +
+      '<a class="btn btn-small btn-ghost" href="#/regels/werkwoordbaas/regel-toepassen">Spiekbriefje</a></div></section>';
+  }
   function hubTodayHtml() {
     const streak = Stats.streak(), mixed = store.get('games.mixDays', {})[dayKey(new Date())];
     return '<section class="hub-today slim"><div class="ht-text"><b>Dagmix</b> ' +
@@ -769,7 +775,7 @@
     const game = GAMES.find(g => g.id === (it.gameId || S.game.id)) || S.game;
     const rules = (await loadAll()).rules[game.id] || {};
     // a mixed topic (Wanneer zou?) has a rule per part: the item says which part it is from
-    const units = game.topics.flatMap(t => t.parts || [t]);
+    const units = game.topics.flatMap(t => t.parts || [t]).filter((u, i, all) => all.findIndex(x => x.id === u.id) === i);
     const here = units.find(t => t.id === (it.ruleId && rules[it.ruleId] ? it.ruleId : it.topicId) && rules[t.id]);
     const others = units.filter(t => t !== here && rules[t.id]);
     sheetFocus = document.activeElement;
@@ -823,7 +829,7 @@
         '<button type="button" class="btn btn-small" data-clear="' + id + '">Wis fouten van dit spel</button></div>' : '') +
       // '*' = how the whole game works, for topics without a rule card of their own
       (rules['*'] ? '<section class="rule-card" id="r-all"><h2>Zo werkt het</h2>' + ruleBodyHtml(rules['*']) + '</section>' : '') +
-      game.topics.map(t => {
+      game.topics.filter(t => !t.quick).map(t => {
         // a mixed topic: one card with the rule of each part
         const r = rules[t.id] || (t.parts && t.parts.some(p => rules[p.id]) ? { mixed: true } : null);
         if (!r) return '';

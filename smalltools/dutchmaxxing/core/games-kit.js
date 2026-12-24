@@ -181,7 +181,7 @@
   function gapHtml(q, fill, cls) {
     const gap = f => '<span class="gap ' + (cls || '') + '">' + (f != null ? esc(f) : '&nbsp;?&nbsp;') + '</span>';
     const n = q.split('___').length - 1;
-    const parts = fill != null ? String(fill).split(/\s*,\s*/) : [];
+    const parts = fill != null ? String(fill).split(/\s*,\s*|\s+\.\.\.\s+/) : []; // 'heb ... gedronken' fills two gaps
     if (n < 2 || (fill != null && parts.length !== n)) return q.replace('___', gap(fill));
     let i = 0;
     return q.replace(/___/g, () => gap(fill != null ? parts[i++] : null));
