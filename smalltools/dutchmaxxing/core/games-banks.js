@@ -625,13 +625,12 @@
       : /te$/.test(v.imp_s) ? 'te' : 'de';
     return RULE_PICKS.find(r => r.id === id);
   }
-  // Quick drills: no sentences, just the rules. Per verb two steps: regelmatig of onregelmatig? (choice), then type
-  // imperfectum, perfectum and plusquamperfectum (werkte, heeft gewerkt, had gewerkt). Kept in order, so the steps stay together.
-  const KIND_OPT = { zwak: 'Regelmatig (zwak)', sterk: 'Onregelmatig (sterk)', gemengd: 'Gemengd (half zwak, half sterk)' };
-  function quickDrillItems(verbs, only) {
-    const list = shuffle(rowVerbs(verbs).filter(v => { const r = ruleOf(v); return r && (!only || only(r.id)); }));
+  // Quick drills: no sentences, just the rules. Per verb: type imperfectum, perfectum and plusquamperfectum
+  // (werkte, heeft gewerkt, had gewerkt), with the rule of the verb above it when it helps.
+  function quickDrillItems(verbs) {
+    const list = shuffle(rowVerbs(verbs).filter(v => ruleOf(v)));
     return list.flatMap(v => {
-      const k = verbKind(v), r = ruleOf(v), auxes = String(v.aux).split('/');
+      const r = ruleOf(v), auxes = String(v.aux).split('/');
       const pqOf = a => a === 'is' ? 'was' : 'had';
       const head = '<b class="qd-inf">' + esc(v.inf) + '</b>' + (v.en ? ' <span class="q-hint">' + esc(v.en) + '</span>' : '');
       const ans = [];
@@ -658,10 +657,10 @@
       }];
     });
   }
-  // only: which rules to drill (Quick drills), e.g. id => id === 'te' || id === 'de'
-  function ruleApplyItems(verbs, only) {
+  // every rule in turn, so the round is not all one kind of verb
+  function ruleApplyItems(verbs) {
     const by = {};
-    rowVerbs(verbs).forEach(v => { const r = ruleOf(v); if (r && (!only || only(r.id))) (by[r.id] = by[r.id] || []).push({ v, r }); });
+    rowVerbs(verbs).forEach(v => { const r = ruleOf(v); if (r) (by[r.id] = by[r.id] || []).push({ v, r }); });
     const lists = shuffle(Object.values(by).map(l => shuffle(l)));
     const out = [];
     for (let i = 0; lists.some(l => l[i]); i++) lists.forEach(l => { if (l[i]) out.push(l[i]); });
@@ -1194,19 +1193,6 @@
     const R = (mv && mv.rules) || {};
     return L(mv && mv.words).map(w => plurItem(w.nl, w.a, w.en, (R[w.rule] ? '<b>' + esc(R[w.rule].t) + '</b>: ' : '') + w.x, 'Meervoud: ' + (R[w.rule] || {}).t, 'mv:' + w.nl));
   }
-  function plurKind(head, pl) {
-    if (/'s$/.test(pl)) return 'apo';
-    if (/ën$/.test(pl)) return 'trema';
-    if (/heden$/.test(pl) && /heid$/.test(head)) return 'heid';
-    if (/s$/.test(pl) && pl.slice(0, -1) === head) return 's';
-    if (/eren$/.test(pl) && pl.slice(0, -4) === head) return 'eren';
-    if (pl === head + head.slice(-1) + 'en') return 'dubbel';
-    if (/ven$/.test(pl) && /f$/.test(head)) return 'fv';
-    if (/zen$/.test(pl) && /s$/.test(head)) return 'sz';
-    const lv = /(aa|ee|oo|uu)([^aeiou])$/.exec(head);
-    if (lv && pl === head.slice(0, lv.index + 1) + lv[2] + 'en') return 'enkel';
-    return 'en';
-  }
   function writeItems(list, prefix) {
     return L(list).map(it => ({ kind: 'write', key: prefix + ':' + it.q, q: it.q, a: it.a, show: it.show || it.a[0], x: it.x || '', en: it.en || '', rule: it.rule || null, hint: it.hint || '' }));
   }
@@ -1231,7 +1217,7 @@
   const WEAK_PREPS = ['denken aan', 'deelnemen aan', 'twijfelen aan', 'zich ergeren aan', 'gewend zijn aan', 'bijdragen aan', 'lijden aan', 'wennen aan',
     'zoeken naar', 'zorgen voor', 'klagen over', 'lachen om', 'bestaan uit', 'reageren op', 'hopen op', 'lijden onder', 'zich aanpassen aan', 'recht hebben op'];
 
-  // Eleven games; each has topics. "Mix" (the default) interleaves all topics
+  // Every game has topics. Playing the game without a topic (#/spel/<game>) interleaves all topics
   // evenly; a topic link plays only that topic.
   const prepsAll = d => d.preps.map(p => prepItem(p.phrase, p.prep, p.example, p.en, p.example_en, p.id));
   // Voorzetselrenner: only the verb or phrase (wachten ___), so you learn which
@@ -1280,54 +1266,31 @@
     };
   }
   // ---------- Quick drills: grammar reflexes (game snelregels) ----------
-  // short phrases, no full sentences: one rule per drill, many quick items, built from the theme nouns and verbs.json
-  // [base, with -e, comparative, superlative, English]
-  const ADJ = [
-    ['groot', 'grote', 'groter', 'grootst', 'big'], ['klein', 'kleine', 'kleiner', 'kleinst', 'small'], ['nieuw', 'nieuwe', 'nieuwer', 'nieuwst', 'new'],
-    ['oud', 'oude', 'ouder', 'oudst', 'old'], ['mooi', 'mooie', 'mooier', 'mooist', 'beautiful'], ['duur', 'dure', 'duurder', 'duurst', 'expensive'],
-    ['goedkoop', 'goedkope', 'goedkoper', 'goedkoopst', 'cheap'], ['vies', 'vieze', 'viezer', 'viest', 'dirty'], ['schoon', 'schone', 'schoner', 'schoonst', 'clean'],
-    ['zwaar', 'zware', 'zwaarder', 'zwaarst', 'heavy'], ['lang', 'lange', 'langer', 'langst', 'long'], ['kort', 'korte', 'korter', 'kortst', 'short'],
-    ['dik', 'dikke', 'dikker', 'dikst', 'thick'], ['dun', 'dunne', 'dunner', 'dunst', 'thin'], ['breed', 'brede', 'breder', 'breedst', 'wide'],
-    ['smal', 'smalle', 'smaller', 'smalst', 'narrow'], ['wit', 'witte', null, null, 'white'], ['rood', 'rode', null, null, 'red'],
-    ['handig', 'handige', 'handiger', 'handigst', 'handy'], ['snel', 'snelle', 'sneller', 'snelst', 'fast'], ['leuk', 'leuke', 'leuker', 'leukst', 'nice'],
-    ['raar', 'rare', 'raarder', 'raarst', 'strange'], ['zwart', 'zwarte', null, null, 'black'], ['geel', 'gele', null, null, 'yellow'],
-    ['groen', 'groene', null, null, 'green'], ['blauw', 'blauwe', null, null, 'blue'], ['kapot', 'kapotte', null, null, 'broken'],
-    ['lelijk', 'lelijke', 'lelijker', 'lelijkst', 'ugly'], ['licht', 'lichte', 'lichter', 'lichtst', 'light'], ['donker', 'donkere', 'donkerder', 'donkerst', 'dark'],
-    ['stil', 'stille', 'stiller', 'stilst', 'quiet'], ['lief', 'lieve', 'liever', 'liefst', 'sweet'], ['zacht', 'zachte', 'zachter', 'zachtst', 'soft'],
-  ];
+  // short phrases, no full sentences: one rule per drill, many quick items, built from grammar-games.json (drill_*) and verbs.json
   // why the spelling changes (dik → dikke / dikker): shown when it applies
   // the same rule with another word as example, for a hint above the question (never the answer itself)
   const SPELL_EX = { r: [['duur', 'duurder'], ['zwaar', 'zwaarder']], dub: [['dik', 'dikker'], ['snel', 'sneller']], een: [['groot', 'groter'], ['breed', 'breder']],
     fv: [['lief', 'liever'], ['doof', 'dover']], sz: [['vies', 'viezer'], ['boos', 'bozer']] };
+  // only for the comparative (-er): the superlative (-st) keeps the word as it is, so it needs no spelling hint
   function adjSpellHint(a, form) {
     const [b, e] = a;
+    if (/ste?$/.test(form)) return '';
     const t = /der$/.test(form) && /r$/.test(b) ? 'r' : /([bdfgklmnprstz])\1/.test(e) && !/([bdfgklmnprstz])\1/.test(b) ? 'dub'
       : /([aeou])\1/.test(b) && !/([aeou])\1/.test(e) ? 'een' : /f$/.test(b) && /v/.test(e) ? 'fv' : /s$/.test(b) && /z/.test(e) ? 'sz' : null;
     if (!t) return '';
     const [x, y] = SPELL_EX[t].find(p => p[0] !== b);
-    const sfx = /ste?$/.test(form) ? (form.endsWith('e') ? 'ste' : 'st') : 'er';
-    const ex = sfx === 'er' ? x + ' → ' + y : x + ' → ' + (sfx === 'ste' ? y.replace(/d?er$/, '') + (t === 'r' ? 'ste' : 'ste') : x + 'st');
     const lab = { r: 'Eindigt op -r: + <b>der</b>', dub: 'Korte klank: medeklinker <b>dubbel</b>', een: 'Lange klank: <b>één</b> klinker', fv: 'f wordt <b>v</b>', sz: 's wordt <b>z</b>' }[t];
-    return sfx === 'er' ? lab + ' (' + ex + ').' : '';
+    return lab + ' (' + x + ' → ' + y + ').';
   }
   function adjSpell(a, form) {
-    const [b, e] = a, stem = form.replace(/(e|er|der)$/, '');
+    const [b, e] = a;
     if (/der$/.test(form) && /r$/.test(b)) return 'Eindigt op -r: + <b>der</b> (' + b + ' → ' + form + ').';
     if (/([bdfgklmnprstz])\1/.test(e) && !/([bdfgklmnprstz])\1/.test(b)) return 'Korte klank: medeklinker <b>dubbel</b> (' + b + ' → ' + form + ').';
     if (/([aeou])\1/.test(b) && !/([aeou])\1/.test(e)) return 'Lange klank, open lettergreep: <b>één</b> klinker (' + b + ' → ' + form + ').';
     if (/f$/.test(b) && /v/.test(e)) return 'f wordt <b>v</b> (' + b + ' → ' + form + ').';
     if (/s$/.test(b) && /z/.test(e)) return 's wordt <b>z</b> (' + b + ' → ' + form + ').';
-    return stem ? '' : '';
+    return '';
   }
-  // theme nouns with de / het: [art, word, English]
-  const themeNouns = gram => Object.keys(gram).filter(k => /^thema_/.test(k)).flatMap(k => gram[k])
-    .map(x => (String(x.nl).match(/^(de|het) ([a-zë]+)$/) || []).slice(1).concat(String(x.en || '').split(/[,/(]/)[0].trim())).filter(x => x.length === 3 && x[2] && !(/en$/.test(x[1]) && /s$/.test(x[2])));
-  // English comparative / superlative of the ADJ glosses
-  const EN_CMP = { big: ['bigger', 'biggest'], small: ['smaller', 'smallest'], new: ['newer', 'newest'], old: ['older', 'oldest'], beautiful: ['more beautiful', 'most beautiful'],
-    expensive: ['more expensive', 'most expensive'], cheap: ['cheaper', 'cheapest'], dirty: ['dirtier', 'dirtiest'], clean: ['cleaner', 'cleanest'], heavy: ['heavier', 'heaviest'],
-    long: ['longer', 'longest'], short: ['shorter', 'shortest'], thick: ['thicker', 'thickest'], thin: ['thinner', 'thinnest'], wide: ['wider', 'widest'], narrow: ['narrower', 'narrowest'],
-    handy: ['handier', 'handiest'], fast: ['faster', 'fastest'], nice: ['nicer', 'nicest'], strange: ['stranger', 'strangest'], ugly: ['uglier', 'ugliest'], light: ['lighter', 'lightest'],
-    dark: ['darker', 'darkest'], quiet: ['quieter', 'quietest'], sweet: ['sweeter', 'sweetest'], soft: ['softer', 'softest'] };
   const Art = a => a.charAt(0).toUpperCase() + a.slice(1);
   const aEn = w => (/^[aeiou]/i.test(w) ? 'an ' : 'a ') + w;
   const enLine = t => '<span class="q-verb-en">' + esc(t) + '</span>';
@@ -1355,15 +1318,7 @@
     });
   }
 
-
-  // te or no te: [Dutch start, English start, te?]
-  const TE_FRAMES = [
-    ['Ik moet', 'I have to', 0], ['Ik wil', 'I want to', 0], ['Ik kan', 'I can', 0], ['Ik mag', 'I am allowed to', 0], ['Ik ga', 'I am going to', 0],
-    ['Ik zal', 'I will', 0], ['Ik zou graag', 'I would like to', 0], ['Ik kom', 'I am coming to', 0],
-    ['Ik probeer', 'I try to', 1], ['Ik begin', 'I start to', 1], ['Ik hoop', 'I hope to', 1], ['Ik besluit', 'I decide to', 1], ['Ik durf niet', 'I do not dare to', 1],
-    ['Ik hoef niet', 'I do not need to', 1], ['Ik ben vergeten', 'I forgot to', 1], ['Ik heb geen tijd om', 'I have no time to', 1],
-    ['Ik vind het leuk om', 'I like to', 1], ['Het is belangrijk om', 'It is important to', 1], ['Ik beloof', 'I promise to', 1], ['Ik weiger', 'I refuse to', 1],
-  ];
+  // te or no te
   const TE_RULE = 'Geen te na <b>moeten, willen, kunnen, mogen, zullen, gaan, komen</b> (ik moet werken). Wel te na <b>proberen, beginnen, hopen, besluiten, (niet) hoeven, vergeten, beloven, weigeren</b>, en altijd na <b>om</b> (om ... te).';
   // natural sentences (grammar-games.json drill_te): before ___ infinitive
   function teItems(gram) {
@@ -1374,35 +1329,7 @@
     }));
   }
 
-
-  // niet or geen
-  const NG_RULE = '<b>Geen</b> voor een zelfstandig naamwoord met <b>een</b> of zonder lidwoord (ik heb geen auto). <b>Niet</b> in alle andere gevallen: na de / het (ik zie de auto niet), voor een bijvoeglijk naamwoord (niet groot) en voor een voorzetsel (niet op tafel).';
-  function nietGeenItems(gram) {
-    return shuffle(themeNouns(gram)).map(([art, w, en], i) => {
-      const a = pick(ADJ.slice(0, 16)), het = art === 'het';
-      const F = [
-        ['Ik heb ___ ' + w + '.', 'geen', 'I do not have ' + aEn(en) + '.', 'een ' + w + ' (onbepaald): geen'],
-        ['Dat is ___ ' + w + '.', 'geen', 'That is not ' + aEn(en) + '.', 'een ' + w + ' (onbepaald): geen'],
-        ['Ik zie ' + art + ' ' + w + ' ___.', 'niet', 'I do not see the ' + en + '.', art + ' ' + w + ' (bepaald): niet, achteraan'],
-        [Art(art) + ' ' + w + ' is ___ ' + a[0] + '.', 'niet', 'The ' + en + ' is not ' + a[4] + '.', 'voor een bijvoeglijk naamwoord: niet'],
-        [Art(art) + ' ' + w + ' ligt ___ op tafel.', 'niet', 'The ' + en + ' is not on the table.', 'voor een voorzetsel (op): niet'],
-        ['Ik wil ___ ' + (het ? a[0] : a[1]) + ' ' + w + '.', 'geen', 'I do not want ' + aEn(a[4] + ' ' + en) + '.', 'een ' + (het ? a[0] : a[1]) + ' ' + w + ' (onbepaald): geen'],
-        ['Ik heb ' + art + ' ' + w + ' ___ gezien.', 'niet', 'I have not seen the ' + en + '.', art + ' ' + w + ' (bepaald): niet, voor het deelwoord'],
-      ];
-      const [q, ans, qen, why] = F[i % F.length];
-      return { kind: 'choice', eng: 'bomb', key: 'qn:' + w + ':' + (i % F.length), q: esc(q) + enLine(qen), o: ['niet', 'geen'], a: ans, x: why + '.<br>' + NG_RULE, rule: 'geen + (een) zelfstandig naamwoord, anders niet' };
-    });
-  }
-
-  // word order after a linking word: [lead NL, word, lead EN, word EN, order, subject]
-  const WO = [
-    ['Ik was moe', ', maar', 'I was tired', ', but', 'v2'], ['Ik was moe', ', want', 'I was tired', ', because', 'v2'], ['Ik was vrij', ', dus', 'I was free', ', so', 'v2'],
-    ['Ik was vrij', ' en', 'I was free', ' and', 'v2'], ['Ik was vrij.', ' Daarom', 'I was free.', ' That is why', 'inv'], ['Ik was moe.', ' Toch', 'I was tired.', ' Still,', 'inv'],
-    ['Ik was moe.', ' Gisteren', 'I was tired.', ' Yesterday', 'inv'], ['Ik was vrij.', ' Daarna', 'I was free.', ' After that', 'inv'], ['Ik was blij.', ' Bovendien', 'I was happy.', ' Moreover,', 'inv'],
-    ['Ik was blij', ', omdat', 'I was happy', ', because', 'end'], ['Ik was moe', ', hoewel', 'I was tired', ', although', 'end'], ['Ik luisterde naar muziek', ', terwijl', 'I listened to music', ', while', 'end'],
-    ['Ik was blij', ', toen', 'I was happy', ', when', 'end'], ['Mijn collega vertelt', ' dat', 'My colleague says', ' that', 'end', 'hij'], ['Mijn moeder vraagt', ' of', 'My mother asks', ' whether', 'end', 'hij'],
-    ['Ik weet niet', ' of', 'I do not know', ' whether', 'end', 'hij'], ['Ik was blij', ', zodat', 'I was happy', ', so that', 'end'],
-  ];
+  // word order after a linking word
   const WO_RULE = '<b>Gewoon</b> (onderwerp, werkwoord) na <b>en, maar, want, of (or)</b>. Na <b>dus</b> mag allebei. <b>Inversie</b> (werkwoord, onderwerp) als iets anders op plek 1 staat: daarom, toch, daarna, bovendien, gisteren. <b>Werkwoord achteraan</b> na <b>omdat, hoewel, terwijl, toen, als, dat, of (whether), zodat</b>.';
   // natural sentence pairs (grammar-games.json drill_wo): lead + linking word + ___, three orders to choose from
   function woItems(gram) {
@@ -1417,7 +1344,6 @@
       };
     });
   }
-
 
   // separable verbs: imperfectum, perfectum, om ... te
   function sepItems(verbs) {
@@ -1435,22 +1361,6 @@
         rule: 'kwam aan, is aangekomen, om aan te komen',
       };
     });
-  }
-
-  // die, dat or wat
-  const REL_TAILS = [['ik gisteren zag', 'I saw yesterday'], ['ik zoek', 'I am looking for'], ['ik heb gekocht', 'I bought'], ['mijn buurman heeft', 'my neighbour has'], ['ik bedoel', 'I mean']];
-  const WAT = [['alles ___ ik weet', 'everything I know'], ['iets ___ ik niet begrijp', 'something I do not understand'], ['het enige ___ ik wil', 'the only thing I want'],
-    ['niets ___ hij zegt', 'nothing he says'], ['veel ___ je hoort', 'a lot of what you hear'], ['het mooiste ___ ik ken', 'the most beautiful thing I know']];
-  const REL_RULE = '<b>de</b>-woord en meervoud: <b>die</b>. <b>het</b>-woord enkelvoud: <b>dat</b>. Na <b>alles, iets, niets, veel, het enige</b> en een overtreffende trap (het mooiste): <b>wat</b>.';
-  function relItems(gram) {
-    const ns = shuffle(themeNouns(gram)).map(([art, w, en], i) => {
-      const [t, ten] = REL_TAILS[i % REL_TAILS.length], a = art === 'het' ? 'dat' : 'die';
-      return { kind: 'choice', eng: 'bomb', key: 'qr:' + w, q: esc(art + ' ' + w) + ' ___ ' + esc(t) + enLine('the ' + en + ' (that) ' + ten), o: ['die', 'dat', 'wat'], a, x: '<b>' + esc(art + ' ' + w) + '</b>: ' + (a === 'dat' ? 'het-woord, dus dat' : 'de-woord, dus die') + '.<br>' + REL_RULE, rule: 'de man die, het huis dat, alles wat' };
-    });
-    const ws = WAT.map(([q, en]) => ({ kind: 'choice', eng: 'bomb', key: 'qrw:' + q, q: esc(q) + enLine(en), o: ['die', 'dat', 'wat'], a: 'wat', x: 'Na <b>' + esc(q.split(' ___')[0]) + '</b>: wat.<br>' + REL_RULE, rule: 'alles wat, iets wat' }));
-    const out = [];
-    ns.forEach((it, i) => { out.push(it); if (i % 3 === 2 && ws.length) out.push(ws.shift()); });
-    return out.concat(ws);
   }
 
   // comparing: groter dan, het grootst, de grootste, even groot als
@@ -1506,28 +1416,9 @@
     return out.concat(irr);
   }
 
-  // reflexive: me, je, zich, ons. [inf, stem, rest, English]
-  const REFL_V = [['zich vergissen', 'vergis', 'in de datum', 'to be mistaken'], ['zich herinneren', 'herinner', 'die dag nog goed', 'to remember'], ['zich voelen', 'voel', 'niet lekker', 'to feel'],
-    ['zich haasten', 'haast', 'naar het station', 'to hurry'], ['zich concentreren', 'concentreer', 'op het werk', 'to concentrate'], ['zich ergeren', 'erger', 'aan het lawaai', 'to be annoyed'],
-    ['zich verbazen', 'verbaas', 'over de prijs', 'to be surprised'], ['zich vervelen', 'verveel', 'op zondag', 'to be bored'], ['zich verheugen', 'verheug', 'op de vakantie', 'to look forward'],
-    ['zich bemoeien', 'bemoei', 'met alles', 'to interfere'], ['zich verontschuldigen', 'verontschuldig', 'voor de fout', 'to apologise'], ['zich schamen', 'schaam', 'voor die fout', 'to be ashamed'],
-    ['zich afvragen', 'vraag', 'af of het klopt', 'to wonder'], ['zich aanmelden', 'meld', 'aan voor de cursus', 'to sign up'], ['zich voorbereiden', 'bereid', 'voor op het examen', 'to prepare'],
-    ['zich zorgen maken', 'maak', 'zorgen over het werk', 'to worry'], ['zich voorstellen', 'stel', 'voor aan de groep', 'to introduce oneself'], ['zich inschrijven', 'schrijf', 'in voor de cursus', 'to enrol']];
-  const REFL_S = [['Ik', 'me', 0], ['Jij', 'je', 1], ['Hij', 'zich', 1], ['Mijn zus', 'zich', 1], ['Wij', 'ons', 2], ['Jullie', 'je', 1], ['Mijn ouders', 'zich', 2]];
-  const REFL_RULE = 'ik <b>me</b>, jij <b>je</b>, u <b>zich</b> (of u), hij / zij <b>zich</b>, wij <b>ons</b>, jullie <b>je</b>, zij (mv) <b>zich</b>.';
-  function reflItems() {
-    const out = [];
-    REFL_V.forEach(([inf, st, rest, en]) => REFL_S.forEach(([s, p, f]) => {
-      const base = inf.replace(/^zich /, '').split(' ').pop();
-      const form = f === 0 ? st : f === 1 ? (/t$/.test(st) ? st : st + 't') : base;
-      out.push({ kind: 'choice', eng: 'bomb', key: 'qz:' + inf + ':' + s, q: esc(s + ' ' + form) + ' ___ ' + esc(rest) + '. <span class="q-hint">(' + esc(inf) + ' &middot; ' + esc(en) + ')</span>', o: ['me', 'je', 'zich', 'ons'], a: p, x: '<b>' + esc(s.toLowerCase()) + '</b> → <b>' + p + '</b>.<br>' + REFL_RULE, rule: 'ik vergis me, hij vergist zich, wij vergissen ons' });
-    }));
-    return shuffle(out);
-  }
-
   // one drill: all verb kinds mixed (the id stays drill-alles, so earlier scores count)
   const QUICK_DRILLS = [
-    { id: 'drill-alles', game: 'werkwoordbaas', short: 'Werkwoordstijden', ex: 'schreef, heeft geschreven, had geschreven', label: 'Quick drill: werkwoordstijden (imperfectum, perfectum, plusquamperfectum)', only: null },
+    { id: 'drill-alles', game: 'werkwoordbaas', short: 'Werkwoordstijden', ex: 'schreef, heeft geschreven, had geschreven', label: 'Quick drill: werkwoordstijden (imperfectum, perfectum, plusquamperfectum)' },
   ];
   // the grammar reflexes (game snelregels)
   const QUICK_RULES = [
@@ -1554,7 +1445,7 @@
         ]),
         { id: 'plusquamperfectum', label: 'Plusquamperfectum', build: d => plusquamItems(d.verbs) },
         // Quick drills (the red block at the top of the hub): one rule of the recipe at a time, 10 questions, rule shown
-        ...QUICK_DRILLS.map(q => ({ id: q.id, label: q.label, quick: true, keepOrder: true, round: 10, ruleId: 'regel-toepassen', build: d => quickDrillItems(d.verbs, q.only).map(it => Object.assign(it, { ruleId: 'regel-toepassen' })) })),
+        ...QUICK_DRILLS.map(q => ({ id: q.id, label: q.label, quick: true, keepOrder: true, round: 10, ruleId: 'regel-toepassen', build: d => quickDrillItems(d.verbs).map(it => Object.assign(it, { ruleId: 'regel-toepassen' })) })),
         { id: 'h3-onregelmatig', label: 'Op Niveau H3: verleden tijd van de onregelmatige werkwoorden (koos, heeft gekozen)', build: () => onregOpNiveauItems(3) },
         { id: 'h4-onregelmatig', label: 'Op Niveau H4: verleden tijd van de onregelmatige werkwoorden (koos, heeft gekozen)', build: () => onregOpNiveauItems(4) },
       ] },

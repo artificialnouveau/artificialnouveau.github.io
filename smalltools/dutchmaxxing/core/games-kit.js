@@ -107,7 +107,7 @@
   function filledHtml(it) { return /___/.test(it.q) ? gapHtml(it.q, it.show, 'filled') : it.q + ' <b>' + esc(it.show) + '</b>'; }
 
   // Days played and per-topic results, for the streak, the calendar and #/voortgang.
-  // games.days = { 'YYYY-MM-DD': answers }, games.mixDays = { 'YYYY-MM-DD': 1 },
+  // games.days = { 'YYYY-MM-DD': answers },
   // games.stats = { 'gameId|topicId': { r, w, h: last 20 results as '1'/'0', rd: last 3 rounds [{ id, h }], last } }
   // The score is over the last 3 rounds with answers in that topic (a round only gets an entry once you answer).
   const dayKey = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
