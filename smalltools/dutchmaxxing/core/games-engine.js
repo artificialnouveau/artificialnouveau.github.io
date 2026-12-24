@@ -23,19 +23,6 @@
     return '<div class="cal" style="--weeks:' + weeks + '">' + cells.join('') + '</div>';
   }
 
-  // ---------- learn first, then produce ----------
-  // A word or expression starts as a choice (it.grad). Once you got it right it is 'known' and comes as typing (it.typed:
-  // in its sentence or from the English), without options; a wrong typed answer makes it a choice again.
-  const Known = {
-    all() { return new Set(store.get('games.known', [])); },
-    set(key, on) { const k = this.all(); if (on) k.add(key); else k.delete(key); store.set('games.known', [...k].slice(-3000)); },
-    // swap each known choice for its typed version
-    apply(items) {
-      const k = this.all();
-      return items.map(it => it.grad && it.typed && k.has(it.key) ? Object.assign({}, it.typed, { gradTyped: true, key: it.key, topic: it.topic, topicId: it.topicId, gameId: it.gameId, engine: it.engine, order: it.order }) : it);
-    },
-  };
-
   // ---------- session ----------
   let current = null; // { S, engine }
 
@@ -53,7 +40,6 @@
     this.log.push({ item, ok: true });
     const gid = item.gameId || this.game.id;
     if (!helped) { Misses.clear(gid, item.key); Patterns.improve(gid, item); }
-    if (item.grad) Known.set(item.key, true);
     Stats.note(gid, item, true, this.hard, this.rid);
     Sound.good(); hud();
     return this.streak >= 3 ? this.streak + ' op rij!' : 'Goed!';
@@ -65,7 +51,6 @@
     const pattern = Patterns.record(GAMES.find(g => g.id === gid) || this.game, item, given);
     this.log.push({ item, ok: false, given, pattern });
     Misses.add(gid, item.key);
-    if (item.gradTyped) Known.set(item.key, false);
     Stats.note(gid, item, false, this.hard, this.rid);
     Sound.bad(); hud();
   };
@@ -288,8 +273,7 @@
     // an exam task (Examenopdracht) is the finale: one, at the end
     const finale = out.find(it => it.engine === 'opdracht');
     if (finale) items.push(finale);
-    if (hard) items = items.map(it => it.pair ? Object.assign({}, it.pair, { topic: it.topic, topicId: it.topicId, gameId: it.gameId, engine: it.engine }) : it);
-    items = Known.apply(items);
+    if (hard) items = items.map(it => it.typed || it.pair ? Object.assign({}, it.typed || it.pair, { topic: it.topic, topicId: it.topicId, gameId: it.gameId, engine: it.engine }) : it);
     const S = new Session({ id: 'kaart', title: (test ? (testKind === 'groep' ? 'Toets: alles uit ' : 'Toets: ') : '') + row.title, engine: null, topics: [], slug, testKind } /* each item names its engine */, items, 'kaart');
     S.mixed = true; S.hard = hard;
     if (test) { S.maxHearts = 0; S.hearts = Infinity; } // a test always runs to the end
@@ -530,7 +514,7 @@
     else items = itemsFor(game, data, null);
     if (!items.length) { alert('Hier staan nog geen oefeningen in.'); location.hash = '#/'; return; }
     // Zwaar on a word question: type the Dutch for the English (the pair it was made from); topics without Zwaar (de / het) stay out
-    if (hard) items = items.filter(it => !modeNoHard(game, it.topicId)).map(it => it.pair ? Object.assign({}, it.pair, { topic: it.topic, topicId: it.topicId, gameId: it.gameId }) : it);
+    if (hard) items = items.filter(it => !modeNoHard(game, it.topicId)).map(it => it.typed || it.pair ? Object.assign({}, it.typed || it.pair, { topic: it.topic, topicId: it.topicId, gameId: it.gameId }) : it);
     const pool = items;
     const n = topic && topic.round ? topic.round : ENGINES[hard ? 'typ' : game.engine].round;
     if (!topic && items.some(it => it.kind === 'set')) {
@@ -542,11 +526,10 @@
     // together (it.order: nouns, verbs, adjectives, phrases)
     const byOrder = list => list.slice().sort((a, b) => (a.order || 0) - (b.order || 0));
     items = [...byOrder(items.filter(it => it.kind !== 'card')), ...byOrder(items.filter(it => it.kind === 'card'))];
-    items = Known.apply(items);
     const S = new Session(game, items, mode);
     S.hard = hard;
     // for Zwaar: other words with the same meaning also count
-    S.pool = hard ? allItems(game, data).filter(it => !modeNoHard(game, it.topicId)).map(it => it.pair || it) : pool;
+    S.pool = hard ? allItems(game, data).filter(it => !modeNoHard(game, it.topicId)).map(it => it.typed || it.pair || it) : pool;
     stageTitle(game.title, mode === 'fouten' ? 'Je fouten' : topic && game.topics.length > 1 ? topic.label : multi ? (multi.length > 2 ? multi.length + ' onderwerpen door elkaar' : multi.map(t => t.label).join(' + ')) : '', hard);
     show('stage');
     current = { S };

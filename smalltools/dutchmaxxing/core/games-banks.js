@@ -1233,8 +1233,7 @@
         .map(o => ({ o, s: looksAlike(p.nl, o.nl) })).filter(x => x.s > 0).sort((x, y) => y.s - x.s);
       const others = shuffle(scored.slice(0, 5).map(x => x.o));
       const firstSentence = ex => { const parts = String(ex || '').split(/<br\s*\/?>|\n|\s+\/\s+/); return parts.find(x => gapped(x, w)) || parts[0]; };
-      // Learn first, then produce: every word starts as a choice (grad: true) and, once you got it right, comes as typing
-      // (it.typed: in its example sentence, or from the English). A wrong typed answer makes it a choice again (Known, games-engine.js).
+      // A word is a calm choice in normal play (grad: no timer) and typed in Zwaar (it.typed: in its example sentence, or from the English)
       const x = '<b>' + esc(p.nl) + '</b> = ' + esc(p.en) + useHtml(p) + (p.x && !p.use ? '<br>' + p.x : '');
       const g = kind !== 'phrase' && gapped(firstSentence(p.example), w);
       const typed = g ? {
@@ -1359,8 +1358,7 @@
       };
     });
   }
-  // learn first, then produce, for sentence choices: a calm choice (no timer) until you got it right once, then you type
-  // the word in the sentence yourself (see Known in games-engine.js)
+  // sentence choices for learning: a calm choice (no timer) in normal play, typed in the sentence in Zwaar (it.typed)
   const learnFirst = items => items.map(it => it.kind !== 'choice' ? it : Object.assign({}, it, { grad: true, eng: 'bomb', typed: Object.assign({}, it, { eng: 'typ' }) }));
   function writeItems(list, prefix) {
     return L(list).map(it => ({ kind: 'write', key: prefix + ':' + it.q, q: it.q, a: it.a, show: it.show || it.a[0], x: it.x || '', en: it.en || '', rule: it.rule || null, hint: it.hint || '' }));
@@ -2000,7 +1998,8 @@
 
   // Zwaar (type it all yourself) only where the questions are whole sentences; topics of single words or forms
   // (de / het, verb forms, adjective -e, verb + preposition lists, vocabulary words, short reactions) have no Zwaar
-  const NO_HARD = /^(snelrenner\/(de-het|adjectief)|werkwoordrenner\/(dt|zwak-sterk|hebben-zijn)|voorzetselrenner\/(werkwoorden|uitdrukkingen)|zinnen\/(reageren|tijd|verbinden)|woordfamilies\/voorvoegsels|opniveau\/h\d+-woorden|situaties\/.+)$/;
+  // (vocabulary is the exception: a choice in normal play, typed in Zwaar)
+  const NO_HARD = /^(snelrenner\/(de-het|adjectief)|werkwoordrenner\/(dt|zwak-sterk|hebben-zijn)|voorzetselrenner\/(werkwoorden|uitdrukkingen))$/;
   GAMES.forEach(g => g.topics.forEach(t => { if (NO_HARD.test(g.id + '/' + t.id)) t.noHard = true; }));
   global.SpeelhalBanks = { GAMES, QUICK_DRILLS: QUICK_DRILLS.concat(QUICK_RULES), loadAll, esc, itemsFor, allItems, ONREG_OP_NIVEAU, OP_NIVEAU, PREPS, chaptersOf, isPrepTag };
 })(window);
