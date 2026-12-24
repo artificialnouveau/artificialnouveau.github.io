@@ -688,7 +688,8 @@
 
   // one topic's rule: tables, points, trick
   function ruleBodyHtml(r) {
-    return (r.tables || []).map(ruleTable).join('') +
+    // r.first: a short basic rule shown above everything else
+    return (r.first ? '<div class="rule-first">' + r.first + '</div>' : '') + (r.tables || []).map(ruleTable).join('') +
       ((r.points || []).length ? '<ul>' + r.points.map(p => '<li>' + p + '</li>').join('') + '</ul>' : '') +
       (r.trick ? '<div class="rule-trick"><span class="trick-lab">Trucje</span> ' + r.trick +
         (r.ex ? '<div class="trick-ex"><span class="trick-ex-h">Bijvoorbeeld:</span> ' + r.ex + '</div>' : '') + '</div>' : '');

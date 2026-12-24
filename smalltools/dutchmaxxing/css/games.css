@@ -1009,3 +1009,8 @@ body.no-timer .timer, body.no-timer .bm-fuse { visibility: hidden; }
 .bm-opts.rows, .bm-opts.rows.n3 { grid-template-columns: 1fr; gap: 8px; }
 .bm-opts.rows .bm-opt { text-align: left; justify-content: flex-start; font: 600 19px 'Space Grotesk', system-ui, sans-serif; letter-spacing: 0; padding: 12px 14px; grid-column: auto; }
 @media (max-width: 640px) { .bm-opts.rows, .bm-opts.rows.n3 { grid-template-columns: 1fr; } .bm-opts.rows.n3 .bm-opt:last-child { grid-column: auto; } }
+/* rule sheet: a short basic rule above the tables */
+.rule-first { border: 2px solid var(--ink); border-radius: var(--r, 8px); background: #fffbe6; padding: 10px 14px; margin: 6px 0 14px; }
+.rule-first p { margin: 6px 0; }
+.rule-first ul { margin: 4px 0 8px; }
+.rule-first .rf-h { font-weight: 700; font-size: 1.05em; margin-top: 0; }
