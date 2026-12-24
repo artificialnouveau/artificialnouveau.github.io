@@ -995,3 +995,6 @@ body.no-timer .timer, body.no-timer .bm-fuse { visibility: hidden; }
 .qd-check li.ok { color: #1d7a45; }
 .qd-check li.no { color: var(--mondrian-red); }
 .qd-check li.no b { color: var(--ink); }
+.adj-check { list-style: none; padding-left: 0; }
+.adj-check li.ok, .adj-check li.no { color: inherit; }
+.adj-out { margin-top: 6px; font-size: 15px; }

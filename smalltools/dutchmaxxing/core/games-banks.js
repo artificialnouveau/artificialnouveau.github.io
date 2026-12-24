@@ -1398,32 +1398,48 @@
   const Art = a => a.charAt(0).toUpperCase() + a.slice(1);
   const aEn = w => (/^[aeiou]/i.test(w) ? 'an ' : 'a ') + w;
   const enLine = t => '<span class="q-verb-en">' + esc(t) + '</span>';
-  // the -e rule in full, as bullets (each line is an <li>)
-  const ADJ_RULE = 'Geen -e alleen bij <b>een</b>, <b>geen</b>, <b>elk</b>, <b>ieder</b>, <b>welk</b>, <b>zo\'n</b>, <b>veel</b> of <b>geen lidwoord</b> + <b>het-woord</b> + <b>enkelvoud</b> (een groot huis, elk groot huis, vers brood), en na het werkwoord (het huis is groot). Anders altijd -e.</li>' +
-    '<li>Eindigt het woord op <b>-en</b>? Dan nooit -e: een open deur, mijn eigen huis, een houten tafel, de gebroken deurbel.</li>' +
-    '<li>Spelling: korte klank, medeklinker <b>dubbel</b> (kapot → kapotte, dik → dikke); lange klank, <b>één klinker</b> weg (groot → grote, duur → dure); na een lange klank of tweeklank wordt f vaak <b>v</b> en s vaak <b>z</b> (lief → lieve, vies → vieze).';
 
   // nouns with an adjective that fits them (grammar-games.json drill_nouns), so every phrase makes sense
   const drillNouns = gram => (gram.drill_nouns || []).map(n => ({ art: n.art, w: n.w, en: n.en, cmp: n.cmp, a: [n.adj.b, n.adj.e, n.adj.c, n.adj.s, n.adj.en, n.adj.cen, n.adj.sen] }));
+  // The -e check as three yes / no questions about this phrase (het-woord? enkelvoud? een / geen / niets ervoor?):
+  // three times ja means no -e, one nee is enough for -e. After the verb there is never an -e.
+  function adjCheck(art, w, before, full, ans, het) {
+    const q = (n, t, ok, why) => '<li class="' + (ok ? 'ok' : 'no') + '">' + n + '. ' + t + ' <b>' + (ok ? 'ja' : 'nee') + '</b>' + (why ? ', ' + why : '') + '</li>';
+    const rows = [q(1, 'Is het een het-woord?', het, art + ' ' + w)];
+    if (het) {
+      rows.push(q(2, 'Enkelvoud?', true, 'één ' + w));
+      const loose = before === 'een';
+      rows.push(q(3, 'Staat er <i>een</i>, <i>geen</i>, <i>elk</i> of niets voor?', loose, 'er staat <i>' + before + '</i>'));
+    }
+    const allYes = het && before === 'een';
+    return '<ol class="x-list qd-check adj-check">' + rows.join('') + '</ol>' +
+      '<div class="adj-out">' + (allYes ? 'Drie keer ja, dus <b>geen -e</b>' : 'Eén keer nee is genoeg, dus <b>-e</b>') + ': <b>' + esc(full) + '</b></div>';
+  }
   function adjEItems(gram) {
     return shuffle(drillNouns(gram)).map(({ art, w, en, a }, i) => {
       const het = art === 'het';
       if (i % 5 === 3 && /^(flink|enkel|zogenaamd|voormalig|hevig)$/.test(a[0])) i++; // only before a noun
+      // [question, answer, English, word in front of the adjective (null = after the verb), extra note]
       const F = [
-        ['een ___ ' + w, het ? a[0] : a[1], aEn(a[4] + ' ' + en), het ? 'een + het-woord + enkelvoud, dus geen -e' : 'een de-woord, dus -e'],
-        [art + ' ___ ' + w, a[1], 'the ' + a[4] + ' ' + en, 'met de of het ervoor: altijd -e'],
-        [(het ? 'dit' : 'deze') + ' ___ ' + w, a[1], 'this ' + a[4] + ' ' + en, 'dit / deze / dat / die ervoor: altijd -e'],
-        [Art(art) + ' ' + w + ' is ___.', a[0], 'The ' + en + ' is ' + a[4] + '.', 'na het werkwoord (is): nooit -e'],
-        ['een heel ___ ' + w, het ? a[0] : a[1], aEn('very ' + a[4] + ' ' + en), het ? 'een + het-woord + enkelvoud, dus geen -e (heel verandert niets)' : 'een de-woord, dus -e'],
+        ['een ___ ' + w, het ? a[0] : a[1], aEn(a[4] + ' ' + en), 'een'],
+        [art + ' ___ ' + w, a[1], 'the ' + a[4] + ' ' + en, art],
+        [(het ? 'dit' : 'deze') + ' ___ ' + w, a[1], 'this ' + a[4] + ' ' + en, het ? 'dit' : 'deze'],
+        [Art(art) + ' ' + w + ' is ___.', a[0], 'The ' + en + ' is ' + a[4] + '.', null],
+        ['een heel ___ ' + w, het ? a[0] : a[1], aEn('very ' + a[4] + ' ' + en), 'een', '<i>heel</i> ertussen telt niet mee: kijk naar het woord daarvoor (een).'],
       ];
-      const [q, ans, qen, why] = F[i % F.length];
+      const [q, ans, qen, before, note] = F[i % F.length];
+      const full = q.replace('___', ans);
       const sp = ans === a[1] ? adjSpell(a, a[1]) : '';
+      const x = before === null
+        ? '<ul class="x-list"><li>Het bijvoeglijk naamwoord staat <b>na het werkwoord</b> (is), niet vóór ' + esc(w) + ': dan <b>nooit -e</b>.</li><li><b>' + esc(full) + '</b> (maar: ' + esc(art + ' ' + a[1] + ' ' + w) + ')</li></ul>'
+        : adjCheck(art, w, before, full, ans, het) + (note ? '<div class="x-note">' + note + '</div>' : '') + (sp ? '<div class="x-note">' + sp + '</div>' : '');
       return {
         kind: 'typed', key: 'qe:' + w + ':' + (i % F.length), q: esc(q) + ' <span class="q-hint">(' + esc(a[0]) + ')</span>' + enLine(qen) + '<span class="q-how"><br><span class="q-hint">typ het bijvoeglijk naamwoord, met of zonder -e</span></span>',
-        a: [ans], show: ans, x: '<ul class="x-list"><li><b>' + esc(art + ' ' + w) + '</b>: ' + why + '.</li>' + (sp ? '<li>' + sp + '</li>' : '') + '<li>' + ADJ_RULE + '</li></ul>', rule: 'een groot huis, het grote huis, een grote tafel',
+        a: [ans], show: ans, x, rule: 'een groot huis, het grote huis, een grote tafel',
       };
     });
   }
+
 
   // te or no te
   const TE_RULE = 'Geen te na <b>moeten, willen, kunnen, mogen, zullen, gaan, komen</b> (ik moet werken). Wel te na <b>proberen, beginnen, hopen, besluiten, (niet) hoeven, vergeten, beloven, weigeren</b>, en altijd na <b>om</b> (om ... te).';
