@@ -1463,7 +1463,6 @@
     { id: 'scheidbaar', short: 'Scheidbare werkwoorden', ex: 'kwam aan, is aangekomen, om aan te komen', build: d => sepItems(d.verbs) },
     { id: 'die-dat-wat', short: 'Die, dat of wat', ex: 'de man die, het huis dat, alles wat', build: d => relItems(d.gram) },
     { id: 'vergelijken', short: 'Vergelijken', ex: 'groter dan, het grootst, de grootste', build: d => cmpItems(d.gram) },
-    { id: 'zich', short: 'Me, je, zich, ons', ex: 'ik vergis me, hij vergist zich', build: () => reflItems() },
   ];
   QUICK_RULES.forEach(q => { q.game = 'snelregels'; });
   const GAMES = [
