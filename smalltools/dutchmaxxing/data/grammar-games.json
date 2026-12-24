@@ -2983,14 +2983,20 @@
    "t": [
     "Ik",
     "blijf",
+    "vandaag",
     "thuis",
     "want",
+    "de dokter",
+    "heeft",
+    "gezegd",
+    "dat",
     "ik",
-    "ben",
-    "verkouden"
+    "rust",
+    "moet",
+    "nemen"
    ],
-   "en": "I'm staying home because I have a cold.",
-   "x": "<b>want</b> is een nevenschikkend voegwoord: daarna gewone volgorde, eerst het onderwerp, dan het werkwoord: want <b>ik ben</b> verkouden. Vergelijk: omdat ik verkouden <b>ben</b> (bijzin: werkwoord achteraan).",
+   "en": "I'm staying home today, because the doctor said that I need to rest.",
+   "x": "<ul class=\"x-list\"><li><b>want</b> is nevenschikkend: daarna gewone volgorde, onderwerp + werkwoord: want de dokter <b>heeft</b> gezegd.</li><li>Dan begint met <b>dat</b> een bijzin: de werkwoorden gaan naar het eind: dat ik rust <b>moet nemen</b>.</li><li>Vergelijk: <b>omdat</b> de dokter heeft gezegd ... (dan staat heeft gezegd ook achteraan: omdat de dokter <b>gezegd heeft</b> / <b>heeft gezegd</b>).</li></ul>",
    "rule": "Want / maar / en / of: gewone volgorde"
   },
   {
@@ -3037,13 +3043,18 @@
     "Het",
     "regende",
     "maar",
-    "we",
+    "omdat",
+    "de kinderen",
+    "naar buiten",
+    "wilden",
     "gingen",
+    "we",
+    "toch",
     "wandelen"
    ],
-   "en": "It was raining, but we went for a walk.",
-   "x": "<b>maar</b> is nevenschikkend (net als en, want, of): daarna gewone volgorde, onderwerp + werkwoord: maar <b>we gingen</b> wandelen. Vergelijk: toch <b>gingen we</b> (bijwoord: inversie).",
-   "rule": "Want / maar / en / of: gewone volgorde"
+   "en": "It was raining, but because the children wanted to go outside, we went for a walk anyway.",
+   "x": "<ul class=\"x-list\"><li><b>maar</b> telt niet mee als plaats 1. Daarna begint een bijzin met <b>omdat</b>: werkwoord achteraan (omdat de kinderen naar buiten <b>wilden</b>).</li><li>De hele omdat-zin is nu plaats 1 van de tweede zin. Dus daarna meteen het werkwoord: <b>gingen we</b> toch wandelen.</li><li>Fout: <s>maar omdat de kinderen wilden naar buiten</s>, en <s>we gingen toch</s>.</li></ul>",
+   "rule": "Omdat / hoewel / zodat / doordat: werkwoord achteraan"
   },
   {
    "t": [
@@ -3216,27 +3227,31 @@
   {
    "t": [
     "Ik",
-    "heb",
-    "honger",
+    "had",
+    "geen tijd",
     "en",
+    "daarom",
+    "heb",
     "ik",
-    "ben",
-    "moe"
+    "de afspraak",
+    "afgezegd"
    ],
-   "en": "I'm hungry and I'm tired.",
-   "x": "<b>en</b> is nevenschikkend: na en blijft de volgorde gewoon, onderwerp + werkwoord: en <b>ik ben</b> moe. Geen inversie, en het werkwoord gaat niet naar het eind.",
-   "rule": "Want / maar / en / of: gewone volgorde",
    "alt": [
     [
      "Ik",
-     "ben",
-     "moe",
+     "had",
+     "geen tijd",
      "en",
      "ik",
      "heb",
-     "honger"
+     "daarom",
+     "de afspraak",
+     "afgezegd"
     ]
-   ]
+   ],
+   "en": "I had no time, and that is why I cancelled the appointment.",
+   "x": "<ul class=\"x-list\"><li><b>en</b> zelf verandert niets: het telt niet mee als plaats 1.</li><li>Maar daarna staat <b>daarom</b> op plaats 1 van de tweede zin, en daarom is een bijwoord: dus meteen het werkwoord, dan het onderwerp: en daarom <b>heb ik</b>.</li><li>Mag ook: en ik heb daarom de afspraak afgezegd (daarom midden in de zin, dan geen inversie).</li><li>Fout: <s>en daarom ik heb</s>.</li></ul>",
+   "rule": "Daarom / toch / bovendien / daardoor / anders: inversie"
   }
  ],
  "te_om": [
