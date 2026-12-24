@@ -110,11 +110,12 @@
     if (art === 'het') {
       if (/(ment|um|ium)$/.test(n)) return 'Woorden op -ment en -um zijn meestal <b>het</b> (het document, het museum).';
       if (/sel$/.test(n)) return 'Woorden op -sel zijn meestal <b>het</b> (het voedsel, het raadsel).';
-      if (/^(ge|be|ver|ont)/.test(n)) return 'Zelfstandige naamwoorden die beginnen met ge-, be-, ver- of ont- zijn vaak <b>het</b> (het gesprek, het bezoek, het verhaal, het ontbijt).';
-      if (/en$/.test(n)) return 'Een werkwoord als zelfstandig naamwoord is altijd <b>het</b> (het eten, het leven). Kijk of dit er een is.';
+      if (/^(ge|be|ver|ont)[^aeiou]/.test(n) && (n.match(/ij|[aeiouy]+/g) || []).length > 1) return 'Zelfstandige naamwoorden die beginnen met ge-, be-, ver- of ont- zijn vaak <b>het</b> (het gesprek, het bezoek, het verhaal, het ontbijt).';
+      if (/en$/.test(n) && VERB_BY_INF[n]) return 'Een werkwoord als zelfstandig naamwoord is altijd <b>het</b> (het eten, het leven). ' + esc(n) + ' is ook een werkwoord.';
       return 'Hier helpt geen regel: <b>het ' + esc(n) + '</b> moet je gewoon onthouden. Leer het lidwoord altijd mee, als &eacute;&eacute;n geheel. Bij twijfel is <i>de</i> de beste gok, maar dit woord is een uitzondering.';
     }
-    if (/(aar|eur|ist|or|ier)$/.test(n)) return 'Woorden voor personen en beroepen zijn <b>de</b> (de leraar, de chauffeur, de dokter).';
+    const pm = /(aar|eur|ist|lier)$/.exec(n);
+    if (pm && (n.match(/ij|[aeiouy]+/g) || []).length > 1) return 'Woorden op -' + pm[1].replace('lier', 'ier') + ' zijn vaak personen, en personen zijn <b>de</b> (de leraar, de chauffeur, de toerist, de scholier).';
     if (/(iek|ade|ude|ure|ine|theek|te|de)$/.test(n)) return 'Woorden op -iek, -ade, -ure, -ine, -theek, -te en -de zijn meestal <b>de</b> (de muziek, de lengte, de liefde).';
     return 'Geen speciale regel: de meeste woorden zijn <b>de</b> (ongeveer 2 op 3), dus de is de beste gok als je het niet weet.';
   }
@@ -218,7 +219,10 @@
   }
   function dtExplain(inf, key, form, gram) {
     const stem = gram.presens.regular[inf];
-    if (!stem) return inf + ' is onregelmatig: leer deze vormen uit je hoofd.';
+    if (!stem) {
+      const irr = gram.presens.irregular[inf] || {}, f = k => esc(arr(irr[k] || '').join(' / '));
+      return '<b>' + esc(inf) + '</b> is onregelmatig. Leer de rij: ik ' + f('ik') + ', jij ' + f('jij') + ' (' + f('jij_inv') + ' jij?), hij ' + f('hij') + ', wij ' + f('wij') + '.';
+    }
     const how = stemHow(inf, stem);
     if (how && key !== 'wij') return how + dtExplainBase(inf, key, form, stem);
     return dtExplainBase(inf, key, form, stem);
@@ -229,7 +233,7 @@
     if (key === 'ik') return 'Ik = de stam (' + esc(stem) + ').';
     if (key === 'wij') return 'Meervoud = de infinitief (' + esc(inf) + ').';
     if (stem.endsWith('t')) return 'Stam eindigt al op t (' + esc(stem) + '): geen extra t.';
-    if (stem.endsWith('d')) return 'Jij/u/hij = stam + t. De stam is ' + esc(inf) + ' min -en = <b>' + esc(stem) + '</b>; die eindigt op d. ' +
+    if (stem.endsWith('d')) return '<ul class="x-list"><li>Stam: <b>' + esc(stem) + '</b>, die eindigt op d.</li><li>Jij / u / hij = stam + t: ' + esc(stem) + ' + t = <b>' + esc(stem) + 't</b>. De d blijft staan, de t komt erbij (net als ' + (stem === 'word' ? 'hij vind<b>t</b>, hij houd<b>t</b>' : stem === 'vind' ? 'hij word<b>t</b>, hij houd<b>t</b>' : 'hij word<b>t</b>, hij vind<b>t</b>') + ').</li><li>Ik = alleen de stam: ik ' + esc(stem) + '.</li></ul>';
       'De d hoort bij de stam, de t bij jij/u/hij, dus je schrijft ze allebei: ' + esc(stem) + ' + t = <b>' + esc(stem) + 't</b> (net als ' + (stem === 'word' ? 'hij vind<b>t</b>, hij houd<b>t</b>' : stem === 'vind' ? 'hij word<b>t</b>, hij houd<b>t</b>' : 'hij word<b>t</b>, hij vind<b>t</b>') + '). Ik = alleen de stam: ik ' + esc(stem) + '.';
     return 'Jij/u/hij = stam + t: ' + esc(stem) + ' + t = <b>' + esc(form) + '</b>.';
   }
@@ -266,6 +270,18 @@
     });
     return out;
   }
+  // why -de / -te and -d / -t for this verb: its stem, the last letter, and the v / z exception (leven, reizen)
+  function kofWhy(v) {
+    const st = v.imp_s.replace(/(de|te)$/, ''), last = /ch$/.test(st) ? 'ch' : st.slice(-1), hard = /te$/.test(v.imp_s);
+    const vz = !hard && /[fs]$/.test(st) && /[vz]en$/.test(v.inf);
+    const li = ['Stam: <b>' + esc(st) + '</b>, laatste letter <b>' + esc(last) + '</b>.',
+      vz ? 'De ' + last + ' komt van de ' + (last === 'f' ? 'v' : 'z') + ' in ' + esc(v.inf) + ". Kijk naar de infinitief: v en z zitten niet in 't kofschip, dus <b>-de</b> / <b>-d</b>."
+        : hard ? esc(last) + " zit in 't kofschip (t, k, f, s, ch, p): <b>-te</b>, deelwoord op <b>-t</b>."
+        : esc(last) + " zit niet in 't kofschip (t, k, f, s, ch, p): <b>-de</b>, deelwoord op <b>-d</b>."];
+    if (/[dt]$/.test(st)) li.push('De stam eindigt al op ' + st.slice(-1) + ': in het deelwoord komt er niets bij (' + esc(v.pp) + ').');
+    li.push(esc(v.inf) + ': ' + esc(v.imp_s) + ', ' + esc(v.pp) + '.');
+    return '<ul class="x-list">' + li.map(t => '<li>' + t + '</li>').join('') + '</ul>';
+  }
   function dtItems(gram, verbs) {
     const out = [];
     // present: verbs whose stem ends in d or t
@@ -289,14 +305,14 @@
       out.push({
         kind: 'choice', key: 'dtpp:' + v.inf, q: (verbZin(v.inf, 'pp', zinSub(v.inf, { s: 'hij', k: 'hij' }), { aux: auxPick(v) }) || (auxPick(v) === 'is' ? 'hij is ___' : 'hij heeft ___')) + ' ' + vHint(v.inf, ''),
         o: shuffle([v.pp, wrong]), a: v.pp, rule: "'t Kofschip: deelwoord op -d of -t",
-        x: "'t Kofschip: eindigt de stam op t, k, f, s, ch of p, dan -t; anders -d. " + esc(v.inf) + ' = ' + esc(v.pp) + '.',
+        x: kofWhy(v),
       });
       if (/(de|te)$/.test(v.imp_s)) {
         const w2 = v.imp_s.slice(0, -2) + (v.imp_s.endsWith('de') ? 'te' : 'de');
         out.push({
           kind: 'choice', key: 'dtimp:' + v.inf, q: (verbZin(v.inf, 'imp', zinSub(v.inf, { s: 'hij', k: 'hij' })) || 'gisteren ___ hij') + ' ' + vHint(v.inf, ''),
           o: shuffle([v.imp_s, w2]), a: v.imp_s, rule: "'t Kofschip: verleden tijd -de of -te",
-          x: "'t Kofschip: stam op t, k, f, s, ch, p = -te; anders -de. " + esc(v.inf) + ' = ' + esc(v.imp_s) + '.',
+          x: kofWhy(v),
         });
       }
     });
@@ -317,8 +333,10 @@
   }
   // the vowel change of a strong verb, from its own forms: houden, hield, gehouden = ou -> ie -> ou
   function vowelChange(v, pre) {
+    // a separable particle that is not in SEP (thuiskomen: kwam thuis, deelnemen: nam deel) is cut off too
+    if (!pre && / /.test(v.imp_s)) pre = String(v.imp_s).split(' ').pop();
     const core = w => { w = String(w).split(' ')[0]; if (pre && w.startsWith(pre)) w = w.slice(pre.length); return w.replace(/^ge(?=[^aeiou]|$)/, ''); };
-    const vow = w => (core(w).match(/[aeiouy]+/) || [''])[0];
+    const vow = w => (core(w).match(/ij|[aeiouy]+/) || [''])[0];
     const a = vow(v.inf), b = vow(v.imp_s), c = vow(v.pp);
     return a && b && (a !== b || b !== c) ? a + ' &rarr; ' + b + ' &rarr; ' + c : '';
   }
@@ -331,10 +349,16 @@
         (base.sep ? ', met ge- in het midden (' + esc(v.pp) + ') en het deel ' + esc(base.pre) + ' los achteraan in de zin (' + esc(v.imp_s.split(' ')[0]) + ' ... ' + esc(base.pre) + ')'
           : ', maar zonder ge-: ' + esc(base.pre) + '- blijft vast aan het werkwoord (' + esc(v.pp) + ')') + '. ' + verbKindText(b).replace(/^<b>.*?<\/b> = .*?\. /, '');
     }
-    const p = v.pattern || '';
-    if (p === 'regular') return /te$/.test(v.imp_s) ? "Regelmatig (zwak): stam op een letter uit 't kofschip, dus -te en deelwoord op -t" : "Regelmatig (zwak): stam niet op een letter uit 't kofschip, dus -de en deelwoord op -d";
+    // a 'regular' verb with a participle on -en (heten, geheten) is gemengd
+    const p = v.pattern === 'regular' && /en$/.test(v.pp) ? 'mixed' : v.pattern || '';
+    if (p === 'regular') {
+      const imp = String(v.imp_s).split(' ')[0], st = imp.replace(/(de|te)$/, ''), last = /ch$/.test(st) ? 'ch' : st.slice(-1);
+      if (/te$/.test(imp)) return 'Regelmatig (zwak): de stam <b>' + esc(st) + '</b> eindigt op ' + esc(last) + ", een letter uit 't kofschip: -te, deelwoord op -t";
+      if (/[fs]$/.test(st) && /[vz]en$/.test(v.inf)) return 'Regelmatig (zwak): de stam <b>' + esc(st) + '</b> eindigt op ' + last + ', maar de infinitief heeft een ' + (last === 'f' ? 'v' : 'z') + ' (' + esc(v.inf) + '): -de, deelwoord op -d';
+      return 'Regelmatig (zwak): de stam <b>' + esc(st) + '</b> eindigt op ' + esc(last) + ", niet in 't kofschip: -de, deelwoord op -d";
+    }
     if (/→/.test(p)) return 'Onregelmatig (sterk): de klinker verandert (' + p.replace(/→/g, ' &rarr; ') + '), geen -de / -te';
-    if (/cht$/.test(v.imp_s)) return 'Onregelmatig: imperfectum en deelwoord op -cht (brengen, bracht, gebracht; denken, dacht, gedacht)';
+    if (/cht$/.test(v.imp_s) && /cht$/.test(v.pp)) return 'Onregelmatig: imperfectum en deelwoord op -cht (brengen, bracht, gebracht; denken, dacht, gedacht)';
     if (p === 'mixed') return 'Gemengd: ' + (/(de|te)$/.test(v.imp_s) ? 'imperfectum regelmatig (-de / -te), deelwoord op -en' : /(d|t)$/.test(v.pp) && !/(cht)$/.test(v.imp_s) ? 'imperfectum sterk (de klinker verandert), deelwoord regelmatig op -d / -t' : 'half regelmatig, half sterk') + '; leer de rij uit je hoofd';
     if (p === 'modal') return 'Modaal werkwoord: onregelmatig, leer de rij uit je hoofd';
     const vc = vowelChange(v);
@@ -445,7 +469,8 @@
     return out;
   }
   // step 1 of the sterk/zwak card: what kind of verb is it? (zwak, sterk or gemengd)
-  const verbKind = v => v.pattern === 'regular' ? 'zwak' : v.pattern === 'mixed' ? 'gemengd' : 'sterk';
+  // a 'regular' verb with a participle on -en (heten, geheten; scheiden, gescheiden) and a -cht verb (denken, dacht, gedacht) count as gemengd
+  const verbKind = v => v.pattern === 'regular' ? (/en$/.test(v.pp) ? 'gemengd' : 'zwak') : v.pattern === 'mixed' || (/cht$/.test(v.imp_s) && /cht$/.test(v.pp)) ? 'gemengd' : 'sterk';
   const rowVerbs = verbs => verbs.filter(v => v.imp_s && v.imp_s !== '-' && v.pp && v.pp !== '-' && !/\s/.test(v.imp_s) && /heeft|is/.test(v.aux) && v.pattern !== 'modal' && !/oneself|remember/.test(v.en || '') && !IMPERSONAL.test(v.inf));
   // verbs without an ik-form (het gebeurt, het regent): no 'ik' questions
   const IMPERSONAL = /^(gebeuren|regenen|sneeuwen|vriezen|dooien|onweren|lukken|mislukken|bevallen|ontbreken|schelen)$/;
@@ -476,22 +501,27 @@
     const head = '<b>' + esc(v.inf) + '</b>' + (v.en ? ' (<i>' + esc(v.en) + '</i>)' : '') + ' is ' + (k === 'zwak' ? '<b>zwak</b> (regelmatig)' : k === 'gemengd' ? '<b>gemengd</b> (half zwak, half sterk)' : '<b>sterk</b> (onregelmatig)') + '.';
     // each step: [step, what you do, the form]
     const rows = [];
-    rows.push(['1. Stam', (PRES_IRR[v.inf] || /aan$/.test(v.inf)) ? 'kort werkwoord: leer de stam zo' : esc(v.inf) + ' min -en' + (note ? '; ' + note : ''), '<b>' + esc(pres[0]) + '</b>']);
-    rows.push(['2. Presens', 'ik + stam, hij + stam + t' + (pres[1] === pres[0] ? ' (stam eindigt al op t)' : ''), 'ik <b>' + esc(pres[0]) + '</b>, hij <b>' + esc(pres[1]) + '</b>']);
-    const hasGe = /^ge/.test(v.pp) && !/^ge/.test(v.inf), ppEnd = v.pp.slice(-1);
+    const irrPres = /^(zijn|hebben)$/.test(v.inf);
+    const stemTxt = irrPres ? 'onregelmatig: leer uit je hoofd' : v.inf === 'komen' ? 'uitzondering: korte o, dus <b>kom</b> (niet koom)'
+      : v.inf === 'eten' ? 'eten min -en; lange klank aan het eind, dus dubbel: <b>ee</b>' : /aan$/.test(v.inf) ? 'kort werkwoord op -aan: de stam heeft één a'
+      : PRES_IRR[v.inf] ? 'kort werkwoord: ' + esc(v.inf) + ' min -n' : esc(v.inf) + ' min -en' + (note ? '; ' + note : '');
+    rows.push(['1. Stam', stemTxt, '<b>' + esc(pres[0]) + '</b>']);
+    rows.push(['2. Presens', irrPres ? 'onregelmatig' : 'ik + stam, hij + stam + t' + (pres[1] === pres[0] ? ' (stam eindigt al op t)' : ''), 'ik <b>' + esc(pres[0]) + '</b>, hij <b>' + esc(pres[1]) + '</b>']);
+    const hasGe = /^ge/.test(v.pp) && (!/^ge/.test(v.inf) || /^gege/.test(v.pp)), ppEnd = v.pp.slice(-1);
     const impForm = '<b>' + esc(v.imp_s) + '</b>, wij <b>' + esc(v.imp_p) + '</b>';
     if (weakImp) {
       const last = /ch$/.test(st) ? 'ch' : st.slice(-1), hard = /te$/.test(v.imp_s);
       const vz = !hard && /[fs]$/.test(st) && /[vz]en$/.test(v.inf);
       rows.push(['3. Imperfectum', 'stam + <b>-' + (hard ? 'te' : 'de') + '</b>: ' + (vz ? 'eindigt op ' + last + ', maar ' + esc(v.inf) + ' heeft een ' + (/ven$/.test(v.inf) ? 'v' : 'z') + ', dus -de' : 'laatste letter <b>' + esc(last) + '</b>' + (hard ? " zit in 't kofschip" : " zit niet in 't kofschip")), impForm]);
-    } else if (/cht$/.test(v.imp_s)) {
-      rows.push(['3. Imperfectum', 'onregelmatig: op <b>-cht</b>', impForm]);
+    } else if (/cht$/.test(v.imp_s) && /cht$/.test(v.pp)) {
+      rows.push(['3. Imperfectum', 'andere klinker, en op <b>-cht</b>', impForm]);
     } else {
       rows.push(['3. Imperfectum', 'de klinker verandert' + (/→/.test(v.pattern) ? ' (' + esc(v.pattern) + ')' : '') + ', geen -de / -te', impForm]);
     }
     let how;
     if (/cht$/.test(v.pp)) how = esc(aux) + ' + ' + (hasGe ? 'ge + ' : '') + 'dezelfde -cht-vorm';
     else if (/[dt]$/.test(v.pp) && (k === 'zwak' || k === 'gemengd')) how = esc(aux) + ' + ' + (hasGe ? 'ge + ' : '') + 'stam + ' + ppEnd + (/[dt]$/.test(st) ? ' (stam eindigt al op ' + st.slice(-1) + ': niets erbij)' : ' (zelfde keuze als stap 3)');
+    else if (!/n$/.test(v.pp)) how = esc(aux) + ' + onregelmatig deelwoord: leer het uit je hoofd';
     else how = esc(aux) + ' + ' + (hasGe ? 'ge- ... -en' : '... -en') + ' (sterk deelwoord)';
     const pre = !hasGe && v.inf.match(/^(be|ge|her|ont|ver|er|over|onder|mis|vol|door|achter)/);
     if (pre) how += '; geen ge-: begint met ' + pre[1] + '-';
@@ -515,14 +545,14 @@
       const k = verbKind(v), weakImp = /(de|te)$/.test(v.imp_s), pp = Math.random() < 0.5;
       const st = k === 'zwak' && weakImp ? v.imp_s.slice(0, -2) : stemOf(v.inf);
       const hardEnd = k === 'zwak' && weakImp ? /te$/.test(v.imp_s) : /(t|k|f|s|ch|p)$/.test(st) && !/[vz]en$/.test(v.inf);
-      const ge = /^ge/.test(v.pp) && !/^ge/.test(v.inf) ? 'ge' : '';
+      const ge = /^ge/.test(v.pp) && (!/^ge/.test(v.inf) || /^gege/.test(v.pp)) ? 'ge' : '';
       const a = pp ? v.pp : v.imp_s;
       // raw = the stem spelled wrong (koken → kok-te instead of kook-te)
       const raw = v.inf.replace(/en$/, ''), end = hardEnd ? 'te' : 'de', other = hardEnd ? 'de' : 'te';
       const wrong = pp
         ? (k === 'zwak' ? [ge + st + (hardEnd ? 'd' : 't'), ge + raw + (hardEnd ? 't' : 'd'), ge + st + 'en']
           : [ge + st + (hardEnd ? 't' : 'd'), ge + st + 'en', ge + raw + 'en', ge + v.inf])
-        : (k === 'zwak' ? [st + other, raw + end, v.imp_p]
+        : (weakImp ? [st + other, raw + end, v.imp_p]
           : [st + end, v.imp_s + end, v.imp_p]);
       const o = shuffle([a].concat(shuffle([...new Set(wrong)].filter(w => w && w !== a)).slice(0, 2)));
       const zs = zinSub(v.inf, { s: 'ik', k: 'ik' });
@@ -665,7 +695,7 @@
         kind: 'typed', key: 'pq:' + v.inf,
         q: (verbZin(v.inf, 'pq', sub) || esc(pick(PQ_CONTEXT)) + ' &middot; <b>' + k + '</b> ___') + ' ' + vHint(v.inf, ', plusquamperfectum'),
         a: withSplit(ans), show: (zinOf(v.inf) ? ans.map(splitForm) : ans).join(' / '),
-        x: verbLine(v, 'pq', 'nog eerder dan een ander moment in het verleden') + '<br>Plusquamperfectum = had/hadden of was/waren + deelwoord: iets wat nog eerder gebeurde dan een ander moment in het verleden.' + (ans.length > 1 ? '<br>Allebei goed: met een richting of doel meestal was/waren.' : ''),
+        x: verbLine(v, 'pq', 'nog eerder dan een ander moment in het verleden') + '<br>Plusquamperfectum = <b>had / hadden</b> of <b>was / waren</b> + deelwoord. Was / waren als het werkwoord in het perfectum <b>zijn</b> krijgt (gaan, komen, worden).' + (ans.length > 1 ? '<br>Allebei goed: met een richting of doel meestal was/waren.' : ''),
         rule: 'Plusquamperfectum',
         diagnose: g => {
           const parts = norm(g).split(' ');
@@ -1116,23 +1146,25 @@
   // Meervoud typen: de vriendin -> vriendinnen. Hand-written bank (every rule) plus the plurals given in vocabulary notes.
   // '-' = geen meervoud. Apostrophes count here (auto's, not autos).
   // why -en and not -s for this word: -s only after an unstressed -el / -em / -en / -er / -je, after -e and after a vowel
-  const S_RULE = '<b>-s</b> krijg je alleen na een onbeklemtoonde <b>-el, -em, -en, -er, -je</b> (tafels, meisjes), na <b>-e</b> (tantes) en na een klinker (auto\'s). Anders <b>-en</b>.';
+  const S_RULE = '<b>-s</b> krijg je vooral na een onbeklemtoonde <b>-el, -em, -en, -er, -je</b> (tafels, meisjes), na <b>-e</b> (tantes), na een klinker (auto\'s) en bij veel leenwoorden (restaurants). Anders <b>-en</b>.';
   function plurWhyEn(head) {
     const syl = (head.match(/ij|[aeiouyëéè]+/g) || []).length;
-    if (syl <= 1) return '<b>' + esc(head) + '</b> heeft één lettergreep, en die heeft de klemtoon. Geen onbeklemtoonde -el, -em, -en, -er of -je aan het eind, dus <b>-en</b>.';
-    const m = /(ist|ant|ent|aat|ief|iek|ijn|oot|ees|eel|aan|ier|eit|uur)$/.exec(head);
-    if (m) {
-      let i = m.index; while (i > 0 && !/[aeiouy]/.test(head[i - 1])) i--;
-      const show = esc(head.slice(0, i)) + '-<b>' + esc(head.slice(i).toUpperCase()) + '</b>';
-      return 'De klemtoon ligt op het eind (' + show + '), niet op een onbeklemtoonde -el, -em, -en, -er of -je. Dus <b>-en</b>.';
-    }
-    if (/(el|em|en|er|je)$/.test(head)) return 'Eindigt wel op -' + esc(head.slice(-2)) + ', maar die lettergreep heeft hier de klemtoon. Dus <b>-en</b>.';
-    return '<b>' + esc(head) + '</b> eindigt op <b>-' + esc(head.slice(-2)) + '</b>: geen onbeklemtoonde -el, -em, -en, -er of -je, geen -e en geen klinker. Dan is <b>-en</b> de gewone regel.';
+    if (syl <= 1) return '<b>' + esc(head) + '</b> is één lettergreep, met de klemtoon. Geen onbeklemtoonde -el, -em, -en, -er of -je, dus <b>-en</b>.';
+    if (/ing$/.test(head)) return 'Woorden op <b>-ing</b> krijgen altijd <b>-en</b> (vergaderingen, leerlingen).';
+    if (/schap$/.test(head)) return 'Woorden op <b>-schap</b> krijgen altijd <b>-en</b> (eigenschappen).';
+    // the stressed last syllable, split before its first consonant (or before bl, br, pr, tr, ch ...): toe-RIST, pro-BLEEM, ge-SPREK
+    const pre = /^(ge|be|ver|ont|her)(?=[^aeiou])/.exec(head), m = /(ist|ant|ent|aat|ief|iek|ijn|oot|oon|ees|eel|eem|aal|oor|aan|ier|eit|uur|uut|in)$/.exec(head);
+    let i = m ? m.index : pre && syl === 2 ? pre[0].length : -1;
+    if (i > 0 && m && !/[aeiouy]/.test(head[i - 1])) { i--; if (i > 0 && (/[lr]/.test(head[i]) && /[bdfgkpt]/.test(head[i - 1]) || head.slice(i - 1, i + 1) === 'ch')) i--; }
+    if (i > 0) return 'De klemtoon ligt op de laatste lettergreep (' + esc(head.slice(0, i)) + '-<b>' + esc(head.slice(i).toUpperCase()) + '</b>). Dat is geen onbeklemtoonde -el, -em, -en, -er of -je, dus <b>-en</b>.';
+    if (/(el|em|en|er)$/.test(head)) return 'Eindigt op -' + esc(head.slice(-2)) + ', maar krijgt toch <b>-en</b>: de klemtoon ligt op die lettergreep (mo-DEL, modellen), of het is een uitzondering (artikelen). Leer dit meervoud mee.';
+    return '<b>' + esc(head) + '</b> eindigt niet op een onbeklemtoonde -el, -em, -en, -er of -je, niet op -e en niet op een klinker. Dan is <b>-en</b> de gewone regel.';
   }
   function plurItem(nl, plurals, en, x, rule, key) {
     const none = plurals[0] === '-';
     const head = String(nl).replace(/^(de|het)\s+/, ''), pl = plurals[0] || '';
-    const enWord = !none && !plurals.some(p => /s$/.test(p)) && /[^ë]en$/.test(pl) && !/eren$/.test(pl) && !/heden$/.test(pl) && !/(el|em|en|er|je|e)$/.test(head) || (!none && /[^ë]en$/.test(pl) && /^[^aeiouy]*[aeiouy]+[^aeiouy]*$/.test(head));
+    // why -en and not -s: only for an -en plural (not -eren / -heden), not a word on -e (gedachte, gedachten), and not when -s is right too (leraars)
+    const enWord = !none && /[^ë]en$/.test(pl) && !/(eren|heden)$/.test(pl) && !/e$/.test(head) && !plurals.some(p => /s$/.test(p));
     // spelling changes on top of the rule: s → z, f → v, one vowel letter, double consonant
     const notes = [];
     if (!none && /s$/.test(head) && /zen$/.test(pl)) notes.push('<b>s wordt z</b>: ' + esc(head) + ' → ' + esc(pl) + ' (je hoort een z tussen twee klinkers).');
@@ -1299,7 +1331,7 @@
   const Art = a => a.charAt(0).toUpperCase() + a.slice(1);
   const aEn = w => (/^[aeiou]/i.test(w) ? 'an ' : 'a ') + w;
   const enLine = t => '<span class="q-verb-en">' + esc(t) + '</span>';
-  const ADJ_RULE = 'Geen -e alleen bij <b>een / geen / niets ervoor</b> + <b>het-woord</b> + <b>enkelvoud</b> (een groot huis), en na het werkwoord (het huis is groot). Anders altijd -e.';
+  const ADJ_RULE = 'Geen -e alleen bij <b>een</b>, <b>geen</b> of <b>geen lidwoord</b> + <b>het-woord</b> + <b>enkelvoud</b> (een groot huis, vers brood), en na het werkwoord (het huis is groot). Anders altijd -e.';
 
   // nouns with an adjective that fits them (grammar-games.json drill_nouns), so every phrase makes sense
   const drillNouns = gram => (gram.drill_nouns || []).map(n => ({ art: n.art, w: n.w, en: n.en, cmp: n.cmp, a: [n.adj.b, n.adj.e, n.adj.c, n.adj.s, n.adj.en, n.adj.cen, n.adj.sen] }));
@@ -1332,7 +1364,7 @@
     ['Ik hoef niet', 'I do not need to', 1], ['Ik ben vergeten', 'I forgot to', 1], ['Ik heb geen tijd om', 'I have no time to', 1],
     ['Ik vind het leuk om', 'I like to', 1], ['Het is belangrijk om', 'It is important to', 1], ['Ik beloof', 'I promise to', 1], ['Ik weiger', 'I refuse to', 1],
   ];
-  const TE_RULE = 'Geen te na <b>moeten, willen, kunnen, mogen, zullen, gaan, komen</b> (ik moet werken). Wel te na <b>proberen, beginnen, hopen, besluiten, durven, (niet) hoeven, vergeten, beloven, weigeren</b>, en altijd na <b>om</b> (om ... te).';
+  const TE_RULE = 'Geen te na <b>moeten, willen, kunnen, mogen, zullen, gaan, komen</b> (ik moet werken). Wel te na <b>proberen, beginnen, hopen, besluiten, (niet) hoeven, vergeten, beloven, weigeren</b>, en altijd na <b>om</b> (om ... te).';
   // natural sentences (grammar-games.json drill_te): before ___ infinitive
   function teItems(gram) {
     return shuffle((gram.drill_te || []).slice()).map(t => ({
@@ -1468,7 +1500,7 @@
           '<li>Alle vormen: even ' + esc(a[0]) + ' als · ' + esc(a[2]) + ' dan · het ' + esc(a[3]) + ' · ' + art + ' ' + esc(a[3]) + 'e ' + esc(w) + '</li></ul>', rule: 'groter dan, het grootst, de grootste, even groot als',
       };
     });
-    const irr = CMP_IRR.map(([q, b, ans, en]) => ({ kind: 'typed', key: 'qci:' + q, q: '<span class="q-rule">Onregelmatig: goed, beter, best · veel, meer, meest · weinig, minder, minst · graag, liever, liefst</span><br>' + esc(q) + ' <span class="q-hint">(' + b + ')</span>' + enLine(en), a: [ans], show: ans, x: esc(b) + ' is onregelmatig.' }));
+    const irr = CMP_IRR.map(([q, b, ans, en]) => ({ kind: 'typed', key: 'qci:' + q, q: '<span class="q-rule">Onregelmatig: goed, beter, best · veel, meer, meest · weinig, minder, minst · graag, liever, liefst</span><br>' + esc(q) + ' <span class="q-hint">(' + b + ')</span>' + enLine(en), a: [ans], show: ans, x: esc(b) + ' is onregelmatig: <b>' + ({ goed: 'goed, beter, best', veel: 'veel, meer, meest', weinig: 'weinig, minder, minst', graag: 'graag, liever, liefst' }[b] || '') + '</b>.' }));
     const out = [];
     ns.forEach((it, i) => { out.push(it); if (i % 4 === 3 && irr.length) out.push(irr.shift()); });
     return out.concat(irr);
@@ -1495,7 +1527,7 @@
 
   // one drill: all verb kinds mixed (the id stays drill-alles, so earlier scores count)
   const QUICK_DRILLS = [
-    { id: 'drill-alles', game: 'werkwoordbaas', short: 'Werkwoordstijden', ex: 'schreef, heeft geschreven, had geschreven', label: 'Quick drill: werkwoordstijden (regelmatig of onregelmatig, dan imperfectum, perfectum, plusquamperfectum)', only: null },
+    { id: 'drill-alles', game: 'werkwoordbaas', short: 'Werkwoordstijden', ex: 'schreef, heeft geschreven, had geschreven', label: 'Quick drill: werkwoordstijden (imperfectum, perfectum, plusquamperfectum)', only: null },
   ];
   // the grammar reflexes (game snelregels)
   const QUICK_RULES = [
