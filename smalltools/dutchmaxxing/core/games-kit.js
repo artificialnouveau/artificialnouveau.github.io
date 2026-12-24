@@ -153,7 +153,24 @@
   // Dutch text to speech with the browser's own voices (no network, no key)
   const Speech = {
     ok: 'speechSynthesis' in window, voice: null,
-    pickVoice() { const vs = speechSynthesis.getVoices(); this.voice = vs.find(v => /^nl[-_]NL/i.test(v.lang)) || vs.find(v => /^nl/i.test(v.lang)) || null; },
+    // the most natural Dutch voice there is: neural / online voices (Edge: Microsoft ... Online (Natural), Chrome: Google
+    // Nederlands, macOS: Premium / Enhanced) before the compact robot voices; nl-NL before nl-BE. A voice chosen with
+    // the Stem button (games.voice) wins.
+    voices() { return speechSynthesis.getVoices().filter(v => /^nl/i.test(v.lang)); },
+    score(v) { return (/natural|neural|online/i.test(v.name) ? 40 : 0) + (/premium/i.test(v.name) ? 30 : 0) + (/enhanced|verbeterd/i.test(v.name) ? 20 : 0) +
+      (/google/i.test(v.name) ? 25 : 0) + (/^nl[-_]NL/i.test(v.lang) ? 5 : 0) + (v.localService === false ? 3 : 0); },
+    pickVoice() {
+      const vs = this.voices(), want = store.get('games.voice', '');
+      this.voice = vs.find(v => v.name === want) || vs.slice().sort((a, b) => this.score(b) - this.score(a))[0] || null;
+    },
+    // next voice in the list (Stem button), remembered
+    nextVoice() {
+      const vs = this.voices().sort((a, b) => this.score(b) - this.score(a));
+      if (!vs.length) return null;
+      const i = vs.indexOf(this.voice);
+      this.voice = vs[(i + 1) % vs.length]; store.set('games.voice', this.voice.name);
+      return this.voice;
+    },
     say(text, rate) {
       if (!this.ok || !text) return;
       speechSynthesis.cancel();

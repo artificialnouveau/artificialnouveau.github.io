@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   const { GAMES, QUICK_DRILLS, loadAll, esc, itemsFor, allItems } = window.SpeelhalBanks;
-  const { Timer, Sound, Misses, Patterns, answerHtml, dayKey, Stats, blob, Pause, Feedback, ruleTable } = window.SpeelhalKit;
+  const { Timer, Sound, Misses, Patterns, answerHtml, dayKey, Stats, blob, Pause, Feedback, ruleTable, Speech } = window.SpeelhalKit;
   const ENGINES = window.SpeelhalEngines;
   const hasHard = g => ENGINES[g.engine].hard && g.topics.some(t => !t.noHard);
   // Zwaar only for sentence topics: a topic of single words or forms has noHard (see NO_HARD in games-banks.js)
@@ -860,6 +860,15 @@
   function soundBtn() { const b = $('#soundBtn'); b.textContent = Sound.on ? 'Geluid aan' : 'Geluid uit'; b.setAttribute('aria-pressed', Sound.on); }
   $('#soundBtn').onclick = () => { Sound.on = !Sound.on; store.set('games.sound', Sound.on); soundBtn(); };
   soundBtn();
+  // Stem: the next Dutch voice of this browser, with a sample; hidden when there is only one (or none)
+  (() => {
+    const b = $('#voiceBtn'); if (!b) return;
+    const short = v => v ? v.name.replace(/^(Microsoft|Google|Apple)\s+/i, '').replace(/\s*\(.*\)\s*$/, '').replace(/\s+Online.*$/i, '') : '';
+    const sync = () => { const n = Speech.ok ? Speech.voices().length : 0; b.hidden = n < 2; b.textContent = 'Stem: ' + (short(Speech.voice) || '?'); };
+    b.onclick = () => { const v = Speech.nextVoice(); sync(); if (v) Speech.say('Hallo, zo klink ik. Is dit goed te verstaan?'); };
+    sync();
+    if (Speech.ok && speechSynthesis.addEventListener) speechSynthesis.addEventListener('voiceschanged', () => setTimeout(sync, 0));
+  })();
   function timerBtn() { const b = $('#timerBtn'); b.textContent = Timer.on ? 'Tijd aan' : 'Tijd uit'; b.setAttribute('aria-pressed', Timer.on); document.body.classList.toggle('no-timer', !Timer.on); }
   $('#timerBtn').onclick = () => { Timer.on = !Timer.on; store.set('games.timer', Timer.on); timerBtn(); };
   timerBtn();
