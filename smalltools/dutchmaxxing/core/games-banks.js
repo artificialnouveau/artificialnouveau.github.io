@@ -543,6 +543,12 @@
   // step 1: choose the right form (verleden tijd or deelwoord) out of the mistakes learners make:
   // a strong verb made weak (loopte, geloopt), the wrong kofschip ending (werkde), a weak participle made strong (gewerken)
   // Welke tijd? Every explanation ends with the same checklist, the step of this sentence marked, so you learn how to tell
+  // "Nu zelf": the end of a round, typed. Sentence games: two sentences in, one sentence out (with the linking word
+  // given). Vocabulary: the words of this round again, typed in their sentence. Added by the engine (zelfTail).
+  const ZELF_HINT = 'Nu zelf: maak er één zin van met het woord tussen haakjes.';
+  function zelfItems(list, prefix, fx) {
+    return writeItems(L(list || []), prefix).map(it => Object.assign(fx ? fx(it) : it, { eng: 'typ', zelf: true, hint: fx ? 'Nu zelf: typ de hele zin.' : ZELF_HINT }));
+  }
   // Passief typen: which helper verb? Copy the tense of the active sentence. A table with this sentence's row marked,
   // and, when the typed helper belongs to another tense, what that sentence would mean instead
   const PAS_ROWS = [
@@ -1809,7 +1815,7 @@
     { id: 'modalen', group: 'Werkwoorden', engine: 'bomb', title: 'Moet, hoeft of mag?', sub: 'moeten / hoeven / mogen, te or om te or no te',
       topics: [
         { id: 'modalen', label: 'Modale werkwoorden', build: d => chooseItems(d.gram.modalen, 'mod') },
-        { id: 'te', label: 'Te / om te / geen te', build: d => chooseItems(d.gram.te_om, 'te') },
+        { id: 'te', label: 'Te / om te / geen te', zelf: d => zelfItems(d.gram.zelf_te, 'zte'), build: d => chooseItems(d.gram.te_om, 'te') },
         { id: 'verschil', label: 'Verschil: zet naast elkaar', round: 6, build: d => setItems(d.gram.mod_contrast, 'mc') },
       ] },
 
@@ -1817,7 +1823,7 @@
     { id: 'er', group: 'Zinnen', engine: 'bomb', title: 'Er-bom', sub: 'Use er: there is, erop / eraan / ermee, ik heb er twee, ik ben er geweest, and when to say hem / het / ze or op hem instead',
       topics: [
         { id: 'er-of-niet', label: 'Er of niets', build: d => chooseItems(d.gram.er_of_niet, 'ern', ['er', 'niets']) },
-        { id: 'er-vz', label: 'Er + voorzetsel', build: d => chooseItems(d.gram.er_vz, 'ervz') },
+        { id: 'er-vz', label: 'Er + voorzetsel', zelf: d => zelfItems(d.gram.zelf_er, 'zer'), build: d => chooseItems(d.gram.er_vz, 'ervz') },
         { id: 'verwijzen', label: 'Hem, het, ze of er?', build: d => chooseItems(d.gram.er_verwijzen, 'erv') },
         { id: 'er-getal', label: 'Er bij getal en plaats', build: d => chooseItems(d.gram.er_getal_plaats, 'ergp') },
         { id: 'daar-vz', label: 'Daar + voorzetsel: daarmee, daarop, daarna', build: d => chooseItems(L(d.gram.daar_vz), 'dvz') },
@@ -1841,13 +1847,13 @@
     { id: 'grammatica', group: 'Zinnen', engine: 'bomb', title: 'Grammaticabom', sub: 'Relative pronouns, waar + preposition, passive, toen/als/of, possessives, hun/hen, zich',
       topics: [
         // die / dat / wat / waar, waar + voorzetsel and met wie in one topic; each bank keeps its own key prefix, so saved mistakes stay
-        { id: 'die-dat', label: 'Die, dat, wat, waar(over), met wie', build: d => uniqQ([...chooseItems(d.gram.die_dat_wat, 'ddw'), ...chooseItems(d.gram.waar_vz, 'wvz'), ...chooseItems(L(d.gram.rel_wie), 'rw')]) },
-        { id: 'passief', label: 'Passief', build: d => chooseItems(d.gram.passief, 'pas') },
+        { id: 'die-dat', label: 'Die, dat, wat, waar(over), met wie', zelf: d => zelfItems(d.gram.zelf_rel, 'zrel'), build: d => uniqQ([...chooseItems(d.gram.die_dat_wat, 'ddw'), ...chooseItems(d.gram.waar_vz, 'wvz'), ...chooseItems(L(d.gram.rel_wie), 'rw')]) },
+        { id: 'passief', label: 'Passief', zelf: d => zelfItems(d.gram.passief_omzetten, 'pot', pasSteps), build: d => chooseItems(d.gram.passief, 'pas') },
         { id: 'zijn-haar', label: 'Zijn / haar / hun / zich', build: d => chooseItems(d.gram.zijn_haar_zich, 'zh') },
         { id: 'hun-hen', label: 'Hun / hen / ze', build: d => chooseItems(d.gram.hun_hen, 'hh') },
         { id: 'zich', label: 'Zich (wederkerend)', build: d => chooseItems(d.gram.zich, 'zi') },
-        { id: 'indirect', label: 'Indirecte rede', build: d => chooseItems(L(d.gram.indirect), 'ind') },
-        { id: 'vergelijken', label: 'Vergelijken: kies de vorm, dan of als', build: d => shuffle(chooseItems(L(d.gram.vergelijken), 'vgl').concat(chooseItems(d.gram.dan_als, 'da'))) },
+        { id: 'indirect', label: 'Indirecte rede', zelf: d => zelfItems(d.gram.zelf_indirect, 'zind'), build: d => chooseItems(L(d.gram.indirect), 'ind') },
+        { id: 'vergelijken', label: 'Vergelijken: kies de vorm, dan of als', zelf: d => zelfItems(d.gram.zelf_vgl, 'zvgl'), build: d => shuffle(chooseItems(L(d.gram.vergelijken), 'vgl').concat(chooseItems(d.gram.dan_als, 'da'))) },
         { id: 'vergelijken-verschil', label: 'Verschil: even / -er / -st', round: 6, build: d => setItems(d.gram.vergelijken_contrast, 'vglc') },
         { id: 'scheidbaar-zich', label: 'Scheidbaar + zich (invullen)', build: d => chooseItems(L(d.gram.scheidbaar_zich_choice), 'szc') },
         { id: 'verschil', label: 'Verschil: zet naast elkaar', round: 6, build: d => setItems(d.gram.gram_contrast, 'gc') },
@@ -1893,15 +1899,15 @@
           { id: 'verbinders', label: 'Welk signaalwoord past? (betekenis)', use: 'Betekenis', build: d => chooseItems(d.gram.verbinders, 'vb') },
           { id: 'in-de-zin', label: 'Woordvolgorde na het signaalwoord', use: 'Woordvolgorde', build: d => chooseItems(d.gram.verbinder_zin, 'vbz') },
           { id: 'b2', label: 'B2-signaalwoorden: niettemin, immers, vandaar dat', use: 'Betekenis', build: d => chooseItems(L(d.gram.signaal_extra), 'sgx') },
-        ]),
+        ], { zelf: d => zelfItems(d.gram.zelf_signaal.concat(d.gram.combineren), 'zsg') }),
         { id: 'brief', label: 'Formele brief', build: d => chooseItems(d.gram.brief_zinnen, 'brf') },
         { id: 'formeel', label: 'Formeler schrijven', build: d => chooseItems(L(d.gram.formeel), 'frm') },
       ] },
     { id: 'conjuncties', group: 'Zinnen', engine: 'bomb', title: 'Conjuncties', sub: 'Linking words: en / maar / want, toen / nadat / zodra, omdat / doordat / zodat, mits / tenzij / hoewel, and omdat versus daarom',
       topics: [
-        { id: 'tijd', label: 'Tijd: toen, nadat, zodra ...', build: d => chooseItems(L(d.gram.conj_tijd), 'cjt') },
-        { id: 'reden', label: 'Reden en gevolg: omdat, daarom, want, dus', build: d => uniqQ([...chooseItems(L(d.gram.conj_reden), 'cjr'), ...chooseItems(L(d.gram.conj_adverbia), 'cja')]) },
-        { id: 'voorwaarde', label: 'Voorwaarde en tegenstelling', build: d => chooseItems(L(d.gram.conj_voorwaarde), 'cjv') },
+        { id: 'tijd', label: 'Tijd: toen, nadat, zodra ...', zelf: d => zelfItems(d.gram.zelf_tijd, 'ztijd'), build: d => chooseItems(L(d.gram.conj_tijd), 'cjt') },
+        { id: 'reden', label: 'Reden en gevolg: omdat, daarom, want, dus', zelf: d => zelfItems(d.gram.zelf_reden, 'zred'), build: d => uniqQ([...chooseItems(L(d.gram.conj_reden), 'cjr'), ...chooseItems(L(d.gram.conj_adverbia), 'cja')]) },
+        { id: 'voorwaarde', label: 'Voorwaarde en tegenstelling', zelf: d => zelfItems(d.gram.zelf_voorwaarde, 'zvw'), build: d => chooseItems(L(d.gram.conj_voorwaarde), 'cjv') },
         { id: 'verschil', label: 'Verschil: zet naast elkaar', round: 6, build: d => setItems(d.gram.conj_contrast, 'cjc') },
       ] },
     { id: 'zou', group: 'Werkwoorden', engine: 'bomb', title: 'Zou(den)', sub: 'Every use of zou: a wish, the unreal (als ik ... had), unconfirmed news, advice, polite requests',
@@ -1912,16 +1918,16 @@
           { id: 'onzeker', label: 'Onzekere informatie', use: 'Gebruik: onzeker nieuws', build: d => chooseItems(L(d.gram.zou_onzeker), 'zon') },
           { id: 'advies', label: 'Een advies', use: 'Gebruik: een advies', build: d => chooseItems(L(d.gram.zou_advies), 'zad') },
           { id: 'zal', label: 'Zou of zal', use: 'Zou of zal?', build: d => chooseItems(L(d.gram.zou), 'zou') },
-        ]),
+        ], { zelf: d => zelfItems(d.gram.zelf_zou, 'zzou') }),
         { id: 'verschil', label: 'Verschil: zet naast elkaar', round: 6, build: d => setItems(d.gram.zou_contrast, 'zc') },
       ] },
     { id: 'passief', group: 'Zinnen', engine: 'bomb', title: 'Passief', sub: 'Passive in every tense, with modals, worden or zijn, and the door phrase',
       topics: [
-        { id: 'tijden', label: 'In alle tijden', build: d => chooseItems(L(d.gram.passief_tijden), 'pt') },
-        { id: 'modaal', label: 'Met kan / moet / zou kunnen', build: d => chooseItems(L(d.gram.passief_modaal), 'pm') },
-        { id: 'worden-zijn', label: 'Worden of zijn', build: d => chooseItems(L(d.gram.passief_worden_zijn), 'pwz') },
-        { id: 'door', label: 'Met door', build: d => chooseItems(L(d.gram.passief_door), 'pd') },
-        { id: 'er', label: 'Er wordt gedanst: passief zonder onderwerp', build: d => chooseItems(L(d.gram.passief_er), 'per') },
+        { id: 'tijden', label: 'In alle tijden', zelf: d => zelfItems(d.gram.passief_omzetten, 'pot', pasSteps), build: d => chooseItems(L(d.gram.passief_tijden), 'pt') },
+        { id: 'modaal', label: 'Met kan / moet / zou kunnen', zelf: d => zelfItems(d.gram.passief_omzetten_modaal, 'pom', pasSteps), build: d => chooseItems(L(d.gram.passief_modaal), 'pm') },
+        { id: 'worden-zijn', label: 'Worden of zijn', zelf: d => zelfItems(d.gram.passief_omzetten, 'pot', pasSteps), build: d => chooseItems(L(d.gram.passief_worden_zijn), 'pwz') },
+        { id: 'door', label: 'Met door', zelf: d => zelfItems(d.gram.passief_omzetten.filter(i => /met door/.test(i.q)), 'pot', pasSteps), build: d => chooseItems(L(d.gram.passief_door), 'pd') },
+        { id: 'er', label: 'Er wordt gedanst: passief zonder onderwerp', zelf: d => zelfItems(d.gram.passief_omzetten_er, 'poe', pasSteps), build: d => chooseItems(L(d.gram.passief_er), 'per') },
       ] },
     // the passive typed: the active sentence is given, you type the passive one
     { id: 'passieftypen', group: 'Zinnen', engine: 'typ', title: 'Passief typen', sub: 'Rewrite an active sentence as a passive one, in the same tense',
@@ -1973,7 +1979,7 @@
       ] },
     { id: 'betoog', group: 'Examen', engine: 'bomb', title: 'Betoog', sub: 'Build an argument: ten eerste / ten tweede / ten slotte, bovendien, enerzijds ... anderzijds, weliswaar ... maar, kortom',
       topics: [
-        { id: 'opbouw', label: 'Signaalwoorden in een betoog', build: d => chooseItems(L(d.gram.betoog_opbouw), 'bto') },
+        { id: 'opbouw', label: 'Signaalwoorden in een betoog', zelf: d => zelfItems(d.gram.zelf_signaal, 'zsg'), build: d => chooseItems(L(d.gram.betoog_opbouw), 'bto') },
         { id: 'verschil', label: 'Verschil: zet naast elkaar', round: 6, build: d => setItems(d.gram.betoog_contrast, 'btc') },
       ] },
     { id: 'woordfamilies', group: 'Woorden', engine: 'bomb', title: 'Woorden die op elkaar lijken', sub: 'Similar words side by side: one verb with different prefixes (aankijken, opkijken, uitkijken) and words learners mix up (kennen, weten, kunnen)',

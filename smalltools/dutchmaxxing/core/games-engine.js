@@ -102,6 +102,7 @@
     // a game may explain itself (game.how) when it plays on its own engine; Zwaar keeps the typ explanation
     let how = game.how && game.engine === eng ? game.how : ENGINES[eng].how;
     if (eng === 'typ' && !S.hard) how = how.replace(/^Zwaar: geen keuzes en geen blokjes\. /, ''); // 'Zwaar' only when it is
+    if (it.zelf) how = it.zelfWord ? 'Nu zelf: dezelfde woorden van deze ronde, nu getypt en zonder keuzes.' : 'Nu zelf: bouw de zin zelf, zoals de opdracht zegt. Typ de hele zin en druk Enter. Vast? Hint geeft eerst de woorden.';
 
     $('#stageHow').textContent = how;
     if (S.mixed) cardTitle(S);
@@ -133,7 +134,7 @@
       { title: 'Woorden per situatie', sub: 'Kleding (kraag, knoop), uiterlijk (snor, baard), keuken (vaatwasser, afzuigkap), veiligheid, grafieken: om een foto of situatie te beschrijven', parts: ['situaties/kleding', 'situaties/uiterlijk', 'situaties/keuken', 'situaties/huis', 'situaties/lichaam-gezondheid', 'situaties/verkeer', 'situaties/werk-kantoor', 'situaties/veiligheid', 'situaties/school-opleiding', 'situaties/winkel-geld', 'situaties/gemeente-overheid', 'situaties/natuur-weer-milieu', 'situaties/vrije-tijd-sport', 'situaties/media-technologie', 'situaties/gevoel-karakter', 'situaties/praten-overleggen', 'situaties/dagelijks-leven'] },
       { title: 'Cijfers, grafieken en tabellen', sub: 'Optellen, aftrekken, vermenigvuldigen, delen; stijgen, dalen, verdubbelen, de piek, ruim de helft, uit de tabel blijkt dat ...', parts: ['combinaties/rekenen', 'combinaties/grafiek', 'situaties/grafieken-cijfers'] },
       { title: 'Woordcombinaties', sub: 'Een besluit nemen, een rol spelen; be- / ver- / ont-, -ing en -heid', parts: ['combinaties/collocaties', 'combinaties/woordvorming'] },
-      { title: 'De of het', sub: 'Het lidwoord bij elk zelfstandig naamwoord', parts: ['snelrenner/de-het'] },
+      { title: 'De / het', sub: 'Het lidwoord bij elk zelfstandig naamwoord', parts: ['snelrenner/de-het'] },
       { title: 'Meervoud', sub: 'Typ het meervoud: -en of -s, \'s en -ën, de spelling (vriendinnen, bomen, brieven, huizen), -eren (kinderen) en woorden zonder meervoud (het geld)', parts: ['meervoud/regels'] },
       { title: 'Verkleinwoorden', sub: 'Typ het verkleinwoord: -je, -tje, -pje, -etje, -kje (huisje, autootje, boompje, balletje, koninkje); altijd het', parts: ['meervoud/verkleinwoord'] },
     ] },
@@ -142,8 +143,8 @@
       { title: 'Werkwoordvormen maken', sub: "Hoe maak je de vorm? Presens (hij werkt), en de verleden tijd: zwak (-te / -de, 't kofschip) of sterk (de klinker verandert), d of t, heeft of is. Eerst kiezen, dan typen: werkte, heeft gewerkt; liep, is gelopen", parts: ['werkwoordrenner/zwak-sterk', 'werkwoordrenner/dt', 'werkwoordrenner/hebben-zijn', 'werkwoordbaas/presens', 'werkwoordbaas/verleden'] },
       { title: 'Welke tijd gebruik je?', sub: 'Presens, imperfectum, perfectum of plusquamperfectum: kies de tijd die bij de situatie past, gebruik het plusquamperfectum in een zin (toen ik aankwam, was de trein al vertrokken), en de toekomst met zal, gaan of zou', parts: ['werkwoordrenner/welke-tijd', 'werkwoordrenner/toekomst', 'werkwoordbaas/plusquamperfectum'], diff: 'werkwoordrenner/tijden-verschil' },
       { title: 'Moet, hoeft of mag', sub: 'Modale werkwoorden en te / om te', parts: ['modalen/modalen', 'modalen/te'], diff: 'modalen/verschil' },
-      { title: 'Zou(den)', sub: 'Een wens, als ik ... had (irrealis), onzekere informatie, een advies, beleefd vragen', parts: ['zou/alle'], diff: 'zou/verschil' },
-      { title: 'Zich', sub: 'Wederkerende werkwoorden: me, je, zich, ons', parts: ['grammatica/zich'] },
+      { title: 'Wanneer zou?', sub: 'Een wens, als ik ... had (irrealis), onzekere informatie, een advies, beleefd vragen', parts: ['zou/alle'], diff: 'zou/verschil' },
+      { title: 'Zich (wederkerend)', sub: 'Wederkerende werkwoorden: me, je, zich, ons', parts: ['grammatica/zich'] },
       { title: 'Passief', sub: 'Je krijgt een actieve zin en typt de passieve: in alle tijden, met moet / kan / mag, met of zonder door, en met er (Er is een fiets gestolen)', parts: ['passieftypen/tijden', 'passieftypen/modaal', 'passieftypen/er'] },
     ] },
     { group: 'Grammatica', rows: [
@@ -154,7 +155,7 @@
       { title: 'Signaalwoorden', sub: 'Bovendien, echter, daardoor: in de zin en voor het schrijfexamen', parts: ['schrijven/signaalwoorden'] },
       { title: 'Conjuncties', sub: 'Dus, want, toen, nadat, zodra, doordat, zodat, mits, tenzij, hoewel; omdat of daarom, doordat of daardoor: het woord en de woordvolgorde erna', parts: ['conjuncties/tijd', 'conjuncties/reden', 'conjuncties/voorwaarde', 'zinnenbouwer/voegwoorden'], diff: 'conjuncties/verschil' },
       { title: 'Zijn, haar, hun, hen', sub: 'Bezit (zijn / haar / hun) en hun / hen / ze', parts: ['grammatica/zijn-haar', 'grammatica/hun-hen'], diff: 'grammatica/verschil' },
-      { title: 'Betrekkelijke voornaamwoorden', sub: 'Die, dat, wat, waar, wie: de man die, het huis dat, alles wat, met wie, waarmee', parts: ['grammatica/die-dat'], diff: 'grammatica/verschil' },
+      { title: 'Die, dat, wat, waar(over), met wie', sub: 'Die, dat, wat, waar, wie: de man die, het huis dat, alles wat, met wie, waarmee', parts: ['grammatica/die-dat'], diff: 'grammatica/verschil' },
       { title: 'Niet / geen, mooi / mooie', sub: 'Snelle keuzes tussen twee kleine woorden', parts: ['snelrenner/niet-geen', 'snelrenner/adjectief'], diff: 'snelrenner/verschil' },
       { title: 'Woordvolgorde', sub: 'Inversie, waar niet staat, bijzinnen, scheidbare werkwoorden (ik bereid me voor op ...), en alle werkwoorden achteraan (dat hij het had kunnen weten): zet de woorden op hun plek', parts: ['zinnenbouwer/woordvolgorde', 'zinnenbouwer/niet-plaats', 'zinnenbouwer/scheidbaar', 'zinnenbouwer/bijzin-werkwoorden', 'zinnenbouwer/scheidbaar-zich', 'grammatica/scheidbaar-zich'] },
       { title: 'Vergelijken', sub: 'Stap 1: kies de vorm, dan of als. Stap 2: typ de vorm zelf (een groter huis, een duurdere fiets, het beste wat)', parts: ['grammatica/vergelijken', 'vormbaas/vergelijken'], diff: 'grammatica/vergelijken-verschil' },
@@ -186,10 +187,10 @@
     'H1 Positief': 'B2', 'H2 Sociaal': 'B2', 'H3 Progressief': 'B2', 'H4 Internationaal': 'B2', 'Party & taal: herhaling H3 en H4': 'B2', 'H5 Creatief': 'B2',
     'Woorden die op elkaar lijken': 'B1', 'Woorden per situatie': 'B1', 'Cijfers, grafieken en tabellen': 'B1', 'Spreken': 'B1',
     'Woordcombinaties': 'B2', 'Uitdrukkingen en vaste zinnen': 'B1', 'Examenopdracht': 'B2',
-    'De of het': 'A2', 'Meervoud': 'A2', 'Verkleinwoorden': 'A2', 'Gebiedende wijs': 'A2', 'Voorzetsels van tijd en plaats': 'A2', 'Vraagwoorden en voornaamwoorden': 'A2', 'Werkwoordvormen maken': 'B1', 'Welke tijd gebruik je?': 'B1', 'Dictee': 'B1',
-    'Moet, hoeft of mag': 'B1', 'Zou(den)': 'B2', 'Zich': 'B1',
+    'De / het': 'A2', 'Meervoud': 'A2', 'Verkleinwoorden': 'A2', 'Gebiedende wijs': 'A2', 'Voorzetsels van tijd en plaats': 'A2', 'Vraagwoorden en voornaamwoorden': 'A2', 'Werkwoordvormen maken': 'B1', 'Welke tijd gebruik je?': 'B1', 'Dictee': 'B1',
+    'Moet, hoeft of mag': 'B1', 'Wanneer zou?': 'B2', 'Zich (wederkerend)': 'B1',
     'Conjuncties': 'B1', 'Signaalwoorden': 'B2', 'Lezen': 'B2', 'Voorzetsels': 'B1', 'Er en het voorzetsel': 'B2',
-    'Betrekkelijke voornaamwoorden': 'B1', 'Vergelijken': 'B1', 'Zijn, haar, hun, hen': 'A2', 'Niet / geen, mooi / mooie': 'A2',
+    'Die, dat, wat, waar(over), met wie': 'B1', 'Vergelijken': 'B1', 'Zijn, haar, hun, hen': 'A2', 'Niet / geen, mooi / mooie': 'A2',
     'Woordvolgorde': 'B1', 'Passief': 'B1',
     'Indirecte rede': 'B1', 'Een betoog opbouwen': 'B2', 'Schrijven': 'B2',
   };
@@ -241,6 +242,16 @@
   }
   const testHref = (kind, title) => '#/toets/' + kind + '/' + slugOf(title);
   function testBest(kind, title) { const t = store.get('games.tests', {})[kind + '|' + slugOf(title)]; return t && t.n ? t.pct : null; }
+  // "Nu zelf" at the end of a round (not in Zwaar, not in Oefen mijn fouten): topics with their own zelf bank give 4
+  // typed sentences built from two sentences; otherwise the vocabulary choices of this round come back typed (3)
+  function zelfTail(items, refs, data) {
+    const seen = new Set();
+    const own = refs.flatMap(({ g, t }) => t && t.zelf ? t.zelf(data).map(it => Object.assign(it, { topic: t.label, topicId: t.id, gameId: g.id, engine: 'typ' })) : [])
+      .filter(it => !seen.has(it.key) && seen.add(it.key));
+    if (own.length) return shuffle(own).slice(0, 4);
+    return shuffle(items.filter(it => it.grad && it.typed && !it.zelf)).slice(0, 3).map(it =>
+      Object.assign({}, it.typed, { topic: it.topic, topicId: it.topicId, gameId: it.gameId, engine: 'typ', eng: 'typ', zelf: true, zelfWord: true }));
+  }
   async function startCard(slug, hard, testKind) {
     const test = testKind ? testOf(testKind, slug) : null;
     const row = test ? { title: test.title, parts: [...new Set(test.rows.flatMap(r => r.parts))] } : ALL_ROWS().find(r => slugOf(r.title) === slug);
@@ -274,6 +285,7 @@
     const finale = out.find(it => it.engine === 'opdracht');
     if (finale) items.push(finale);
     if (hard) items = items.map(it => it.typed || it.pair ? Object.assign({}, it.typed || it.pair, { topic: it.topic, topicId: it.topicId, gameId: it.gameId, engine: it.engine }) : it);
+    if (!hard && !test) items = items.concat(zelfTail(items, row.parts.map(partOf), data));
     const S = new Session({ id: 'kaart', title: (test ? (testKind === 'groep' ? 'Toets: alles uit ' : 'Toets: ') : '') + row.title, engine: null, topics: [], slug, testKind } /* each item names its engine */, items, 'kaart');
     S.mixed = true; S.hard = hard;
     if (test) { S.maxHearts = 0; S.hearts = Infinity; } // a test always runs to the end
@@ -526,6 +538,7 @@
     // together (it.order: nouns, verbs, adjectives, phrases)
     const byOrder = list => list.slice().sort((a, b) => (a.order || 0) - (b.order || 0));
     items = [...byOrder(items.filter(it => it.kind !== 'card')), ...byOrder(items.filter(it => it.kind === 'card'))];
+    if (!hard && mode !== 'fouten') items = items.concat(zelfTail(items, (topic ? [topic] : multi || game.topics).map(t => ({ g: game, t })), data));
     const S = new Session(game, items, mode);
     S.hard = hard;
     // for Zwaar: other words with the same meaning also count

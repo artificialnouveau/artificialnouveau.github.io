@@ -50929,5 +50929,944 @@
    "en": "A lot of work still has to be done.",
    "rule": "Passief modaal"
   }
+ ],
+ "zelf_rel": [
+  {
+   "q": "Ik schrijf een scriptie over een onderwerp. Het onderwerp is moeilijk. (Gebruik: waarover)",
+   "a": [
+    "Het onderwerp waarover ik een scriptie schrijf, is moeilijk.",
+    "Het onderwerp waar ik een scriptie over schrijf, is moeilijk."
+   ],
+   "show": "Het onderwerp waarover ik een scriptie schrijf, is moeilijk.",
+   "x": "<ul class=\"x-list\"><li>Begin met wat beide zinnen delen: <b>het onderwerp</b>. Daar komt de bijzin direct achter.</li><li>Een ding + <b>over</b>: <b>waarover</b>. Dan de rest van zin 1, met het werkwoord achteraan: waarover ik een scriptie <b>schrijf</b>.</li><li>Daarna het werkwoord van de hoofdzin: <b>is</b> moeilijk.</li><li>Mag ook gesplitst: waar ik een scriptie over schrijf.</li></ul>",
+   "en": "The topic I'm writing a thesis about is difficult.",
+   "rule": "Relatieve bijzin: verwijswoord + werkwoord achteraan"
+  },
+  {
+   "q": "Ik werk samen met een collega. De collega komt uit Spanje. (Gebruik: met wie)",
+   "a": [
+    "De collega met wie ik samenwerk, komt uit Spanje."
+   ],
+   "show": "De collega met wie ik samenwerk, komt uit Spanje.",
+   "x": "<ul class=\"x-list\"><li>Begin met <b>de collega</b>, de bijzin komt er direct achter.</li><li>Een persoon + met: <b>met wie</b>. Scheidbaar werkwoord in de bijzin: weer aan elkaar, achteraan: met wie ik <b>samenwerk</b>.</li><li>Dan de hoofdzin verder: <b>komt</b> uit Spanje.</li></ul>",
+   "en": "The colleague I work with is from Spain.",
+   "rule": "Relatieve bijzin: verwijswoord + werkwoord achteraan"
+  },
+  {
+   "q": "Ik heb een boek gekocht. Het boek is erg spannend. (Gebruik: dat)",
+   "a": [
+    "Het boek dat ik heb gekocht, is erg spannend.",
+    "Het boek dat ik gekocht heb, is erg spannend."
+   ],
+   "show": "Het boek dat ik heb gekocht, is erg spannend.",
+   "x": "<ul class=\"x-list\"><li><b>het boek</b> is een het-woord, dus <b>dat</b>.</li><li>In de bijzin gaan de werkwoorden samen naar het eind: dat ik <b>heb gekocht</b> (of gekocht heb).</li><li>Dan: <b>is</b> erg spannend.</li></ul>",
+   "en": "The book I bought is very exciting.",
+   "rule": "Relatieve bijzin: verwijswoord + werkwoord achteraan"
+  },
+  {
+   "q": "De vrouw woont naast ons. De vrouw is arts. (Gebruik: die)",
+   "a": [
+    "De vrouw die naast ons woont, is arts."
+   ],
+   "show": "De vrouw die naast ons woont, is arts.",
+   "x": "<ul class=\"x-list\"><li><b>de vrouw</b> is een de-woord, dus <b>die</b>.</li><li>Werkwoord van de bijzin achteraan: die naast ons <b>woont</b>.</li><li>Dan het werkwoord van de hoofdzin: <b>is</b> arts.</li></ul>",
+   "en": "The woman who lives next door to us is a doctor.",
+   "rule": "Relatieve bijzin: verwijswoord + werkwoord achteraan"
+  },
+  {
+   "q": "Ik wacht al een week op een pakket. Het pakket is nog niet bezorgd. (Gebruik: waarop)",
+   "a": [
+    "Het pakket waarop ik al een week wacht, is nog niet bezorgd.",
+    "Het pakket waar ik al een week op wacht, is nog niet bezorgd."
+   ],
+   "show": "Het pakket waarop ik al een week wacht, is nog niet bezorgd.",
+   "x": "<ul class=\"x-list\"><li>wachten <b>op</b> + een ding: <b>waarop</b>.</li><li>Werkwoord achteraan: waarop ik al een week <b>wacht</b>.</li><li>Gesprek: vaak gesplitst, waar ik al een week op wacht. Allebei goed.</li></ul>",
+   "en": "The parcel I've been waiting for for a week hasn't been delivered yet.",
+   "rule": "Relatieve bijzin: verwijswoord + werkwoord achteraan"
+  },
+  {
+   "q": "Hij zei iets. Ik begreep het niet. (Gebruik: wat)",
+   "a": [
+    "Ik begreep niet wat hij zei.",
+    "Wat hij zei, begreep ik niet."
+   ],
+   "show": "Ik begreep niet wat hij zei.",
+   "x": "<ul class=\"x-list\"><li><b>wat</b> zonder woord ervoor: het hele ding dat hij zei.</li><li>Bijzin: werkwoord achteraan, wat hij <b>zei</b>.</li><li>Begin je met de bijzin, dan inversie: Wat hij zei, <b>begreep ik</b> niet.</li></ul>",
+   "en": "I didn't understand what he said.",
+   "rule": "Relatieve bijzin: verwijswoord + werkwoord achteraan"
+  },
+  {
+   "q": "Dit is het huis. Ik ben in dit huis opgegroeid. (Gebruik: waar)",
+   "a": [
+    "Dit is het huis waar ik ben opgegroeid.",
+    "Dit is het huis waar ik opgegroeid ben.",
+    "Dit is het huis waarin ik ben opgegroeid.",
+    "Dit is het huis waarin ik opgegroeid ben."
+   ],
+   "show": "Dit is het huis waar ik ben opgegroeid.",
+   "x": "<ul class=\"x-list\"><li>Een plaats: <b>waar</b> (of waarin).</li><li>Werkwoorden samen achteraan: waar ik <b>ben opgegroeid</b>.</li></ul>",
+   "en": "This is the house where I grew up.",
+   "rule": "Relatieve bijzin: verwijswoord + werkwoord achteraan"
+  },
+  {
+   "q": "Ik heb een brief aan de buurman geschreven. De buurman is boos. (Gebruik: aan wie)",
+   "a": [
+    "De buurman aan wie ik een brief heb geschreven, is boos.",
+    "De buurman aan wie ik een brief geschreven heb, is boos."
+   ],
+   "show": "De buurman aan wie ik een brief heb geschreven, is boos.",
+   "x": "<ul class=\"x-list\"><li>Een persoon + aan: <b>aan wie</b>.</li><li>Werkwoorden achteraan: aan wie ik een brief <b>heb geschreven</b>.</li><li>Dan: <b>is</b> boos.</li></ul>",
+   "en": "The neighbour I wrote a letter to is angry.",
+   "rule": "Relatieve bijzin: verwijswoord + werkwoord achteraan"
+  },
+  {
+   "q": "Ik denk vaak aan die vakantie. De vakantie was in Italië. (Gebruik: waaraan)",
+   "a": [
+    "De vakantie waaraan ik vaak denk, was in Italië.",
+    "De vakantie waar ik vaak aan denk, was in Italië."
+   ],
+   "show": "De vakantie waaraan ik vaak denk, was in Italië.",
+   "x": "<ul class=\"x-list\"><li>denken <b>aan</b> + een ding: <b>waaraan</b>.</li><li>Werkwoord achteraan: waaraan ik vaak <b>denk</b>. Gesprek: waar ik vaak aan denk.</li></ul>",
+   "en": "The holiday I often think about was in Italy.",
+   "rule": "Relatieve bijzin: verwijswoord + werkwoord achteraan"
+  },
+  {
+   "q": "Het bedrijf heeft veel klanten. Het bedrijf groeit snel. (Gebruik: dat)",
+   "a": [
+    "Het bedrijf dat veel klanten heeft, groeit snel."
+   ],
+   "show": "Het bedrijf dat veel klanten heeft, groeit snel.",
+   "x": "<ul class=\"x-list\"><li><b>het bedrijf</b>: het-woord, dus <b>dat</b>.</li><li>dat veel klanten <b>heeft</b>, dan <b>groeit</b> snel.</li></ul>",
+   "en": "The company that has a lot of customers is growing fast.",
+   "rule": "Relatieve bijzin: verwijswoord + werkwoord achteraan"
+  }
+ ],
+ "zelf_indirect": [
+  {
+   "q": "Mijn moeder vraagt: \"Kom je zondag eten?\" (Gebruik: of)",
+   "a": [
+    "Mijn moeder vraagt of ik zondag kom eten.",
+    "Mijn moeder vraagt of ik zondag eten kom."
+   ],
+   "show": "Mijn moeder vraagt of ik zondag kom eten.",
+   "x": "<ul class=\"x-list\"><li>Een ja/nee-vraag wordt <b>of</b>.</li><li>je wordt <b>ik</b> (ik vertel het), werkwoorden achteraan: of ik zondag <b>kom eten</b>.</li></ul>",
+   "en": "My mother asks whether I'm coming to dinner on Sunday.",
+   "rule": "Indirecte rede: dat / of / vraagwoord + werkwoord achteraan"
+  },
+  {
+   "q": "De docent zegt: \"Het examen is in juni.\" (Gebruik: dat)",
+   "a": [
+    "De docent zegt dat het examen in juni is."
+   ],
+   "show": "De docent zegt dat het examen in juni is.",
+   "x": "<ul class=\"x-list\"><li>Een mededeling wordt <b>dat</b>.</li><li>Werkwoord achteraan: dat het examen in juni <b>is</b>.</li></ul>",
+   "en": "The teacher says that the exam is in June.",
+   "rule": "Indirecte rede: dat / of / vraagwoord + werkwoord achteraan"
+  },
+  {
+   "q": "Hij vraagt: \"Waar woon je?\" (Gebruik: waar)",
+   "a": [
+    "Hij vraagt waar ik woon."
+   ],
+   "show": "Hij vraagt waar ik woon.",
+   "x": "<ul class=\"x-list\"><li>Een vraag met een vraagwoord: het vraagwoord blijft (<b>waar</b>).</li><li>Geen inversie meer: waar ik <b>woon</b>.</li></ul>",
+   "en": "He asks where I live.",
+   "rule": "Indirecte rede: dat / of / vraagwoord + werkwoord achteraan"
+  },
+  {
+   "q": "Ze zei: \"Ik ben ziek.\" (Gebruik: dat)",
+   "a": [
+    "Ze zei dat ze ziek was."
+   ],
+   "show": "Ze zei dat ze ziek was.",
+   "x": "<ul class=\"x-list\"><li><b>zei</b> is verleden tijd, dus ook in de bijzin verleden tijd: ben wordt <b>was</b>.</li><li>ik wordt <b>ze</b>; werkwoord achteraan: dat ze ziek <b>was</b>.</li></ul>",
+   "en": "She said she was ill.",
+   "rule": "Indirecte rede: dat / of / vraagwoord + werkwoord achteraan"
+  },
+  {
+   "q": "De klant vraagt: \"Hoeveel kost deze jas?\" (Gebruik: hoeveel)",
+   "a": [
+    "De klant vraagt hoeveel deze jas kost."
+   ],
+   "show": "De klant vraagt hoeveel deze jas kost.",
+   "x": "<ul class=\"x-list\"><li>Vraagwoord blijft: <b>hoeveel</b>.</li><li>Werkwoord achteraan: hoeveel deze jas <b>kost</b>.</li></ul>",
+   "en": "The customer asks how much this coat costs.",
+   "rule": "Indirecte rede: dat / of / vraagwoord + werkwoord achteraan"
+  },
+  {
+   "q": "Mijn buurman vroeg: \"Heb je mijn kat gezien?\" (Gebruik: of)",
+   "a": [
+    "Mijn buurman vroeg of ik zijn kat had gezien.",
+    "Mijn buurman vroeg of ik zijn kat gezien had."
+   ],
+   "show": "Mijn buurman vroeg of ik zijn kat had gezien.",
+   "x": "<ul class=\"x-list\"><li>Ja/nee-vraag: <b>of</b>.</li><li>je wordt <b>ik</b>, mijn kat wordt <b>zijn kat</b>.</li><li>vroeg is verleden tijd: heb gezien wordt <b>had gezien</b>, achteraan.</li></ul>",
+   "en": "My neighbour asked whether I had seen his cat.",
+   "rule": "Indirecte rede: dat / of / vraagwoord + werkwoord achteraan"
+  },
+  {
+   "q": "De manager zegt: \"We moeten de kosten verlagen.\" (Gebruik: dat)",
+   "a": [
+    "De manager zegt dat we de kosten moeten verlagen.",
+    "De manager zegt dat we de kosten verlagen moeten."
+   ],
+   "show": "De manager zegt dat we de kosten moeten verlagen.",
+   "x": "<ul class=\"x-list\"><li><b>dat</b> + werkwoorden achteraan: dat we de kosten <b>moeten verlagen</b>.</li></ul>",
+   "en": "The manager says that we have to cut costs.",
+   "rule": "Indirecte rede: dat / of / vraagwoord + werkwoord achteraan"
+  },
+  {
+   "q": "Zij vraagt: \"Wanneer begint de cursus?\" (Gebruik: wanneer)",
+   "a": [
+    "Zij vraagt wanneer de cursus begint."
+   ],
+   "show": "Zij vraagt wanneer de cursus begint.",
+   "x": "<ul class=\"x-list\"><li>Vraagwoord blijft: <b>wanneer</b>.</li><li>Werkwoord achteraan: wanneer de cursus <b>begint</b>.</li></ul>",
+   "en": "She asks when the course starts.",
+   "rule": "Indirecte rede: dat / of / vraagwoord + werkwoord achteraan"
+  }
+ ],
+ "zelf_tijd": [
+  {
+   "q": "Ik had gegeten. Daarna ging ik naar de bioscoop. (Gebruik: nadat)",
+   "a": [
+    "Nadat ik had gegeten, ging ik naar de bioscoop.",
+    "Nadat ik gegeten had, ging ik naar de bioscoop.",
+    "Ik ging naar de bioscoop nadat ik had gegeten.",
+    "Ik ging naar de bioscoop nadat ik gegeten had."
+   ],
+   "show": "Nadat ik had gegeten, ging ik naar de bioscoop.",
+   "x": "<ul class=\"x-list\"><li><b>nadat</b> + wat eerst gebeurde, werkwoorden achteraan: nadat ik <b>had gegeten</b>.</li><li>Begin je met de bijzin, dan inversie: <b>ging ik</b> naar de bioscoop.</li><li>daarna valt weg: nadat zegt het al.</li></ul>",
+   "en": "After I had eaten, I went to the cinema.",
+   "rule": "Voegwoord van tijd: bijzin, werkwoord achteraan"
+  },
+  {
+   "q": "Ik was tien jaar. In dat jaar verhuisden we naar Utrecht. (Gebruik: toen)",
+   "a": [
+    "Toen ik tien jaar was, verhuisden we naar Utrecht.",
+    "We verhuisden naar Utrecht toen ik tien jaar was."
+   ],
+   "show": "Toen ik tien jaar was, verhuisden we naar Utrecht.",
+   "x": "<ul class=\"x-list\"><li>Eén keer in het verleden: <b>toen</b>.</li><li>toen ik tien jaar <b>was</b>, <b>verhuisden we</b> (inversie).</li></ul>",
+   "en": "When I was ten, we moved to Utrecht.",
+   "rule": "Voegwoord van tijd: bijzin, werkwoord achteraan"
+  },
+  {
+   "q": "Ik ben klaar met werken. Ik bel je meteen. (Gebruik: zodra)",
+   "a": [
+    "Zodra ik klaar ben met werken, bel ik je.",
+    "Ik bel je zodra ik klaar ben met werken.",
+    "Zodra ik klaar ben met werken, bel ik je meteen.",
+    "Ik bel je meteen zodra ik klaar ben met werken."
+   ],
+   "show": "Zodra ik klaar ben met werken, bel ik je.",
+   "x": "<ul class=\"x-list\"><li><b>zodra</b> = meteen als; meteen mag weg.</li><li>zodra ik klaar <b>ben</b> met werken: ben staat achteraan, met werken mag erna.</li><li>Dan inversie: <b>bel ik</b> je.</li></ul>",
+   "en": "As soon as I've finished work, I'll call you.",
+   "rule": "Voegwoord van tijd: bijzin, werkwoord achteraan"
+  },
+  {
+   "q": "Ik wacht hier. Dan kom jij terug. (Gebruik: totdat)",
+   "a": [
+    "Ik wacht hier totdat jij terugkomt.",
+    "Ik wacht hier totdat je terugkomt.",
+    "Ik wacht hier tot jij terugkomt.",
+    "Ik wacht hier tot je terugkomt."
+   ],
+   "show": "Ik wacht hier totdat jij terugkomt.",
+   "x": "<ul class=\"x-list\"><li><b>totdat</b> (of tot) = until.</li><li>Scheidbaar werkwoord in de bijzin: aan elkaar, achteraan: totdat jij <b>terugkomt</b>.</li></ul>",
+   "en": "I'll wait here until you come back.",
+   "rule": "Voegwoord van tijd: bijzin, werkwoord achteraan"
+  },
+  {
+   "q": "Ik ga slapen. Eerst poets ik mijn tanden. (Gebruik: voordat)",
+   "a": [
+    "Voordat ik ga slapen, poets ik mijn tanden.",
+    "Ik poets mijn tanden voordat ik ga slapen.",
+    "Voordat ik slapen ga, poets ik mijn tanden.",
+    "Ik poets mijn tanden voordat ik slapen ga."
+   ],
+   "show": "Voordat ik ga slapen, poets ik mijn tanden.",
+   "x": "<ul class=\"x-list\"><li><b>voordat</b> + wat later gebeurt: voordat ik <b>ga slapen</b>.</li><li>Dan inversie: <b>poets ik</b> mijn tanden.</li></ul>",
+   "en": "Before I go to sleep, I brush my teeth.",
+   "rule": "Voegwoord van tijd: bijzin, werkwoord achteraan"
+  },
+  {
+   "q": "Ik kook. Tegelijk luister ik naar de radio. (Gebruik: terwijl)",
+   "a": [
+    "Terwijl ik kook, luister ik naar de radio.",
+    "Ik luister naar de radio terwijl ik kook."
+   ],
+   "show": "Terwijl ik kook, luister ik naar de radio.",
+   "x": "<ul class=\"x-list\"><li><b>terwijl</b> = op hetzelfde moment; tegelijk valt weg.</li><li>terwijl ik <b>kook</b>, <b>luister ik</b> naar de radio.</li></ul>",
+   "en": "While I cook, I listen to the radio.",
+   "rule": "Voegwoord van tijd: bijzin, werkwoord achteraan"
+  },
+  {
+   "q": "Ik woon in Amsterdam. Vanaf dat moment fiets ik elke dag. (Gebruik: sinds)",
+   "a": [
+    "Sinds ik in Amsterdam woon, fiets ik elke dag.",
+    "Ik fiets elke dag sinds ik in Amsterdam woon."
+   ],
+   "show": "Sinds ik in Amsterdam woon, fiets ik elke dag.",
+   "x": "<ul class=\"x-list\"><li><b>sinds</b> = vanaf dat moment tot nu.</li><li>sinds ik in Amsterdam <b>woon</b>, <b>fiets ik</b> elke dag.</li></ul>",
+   "en": "Since I've lived in Amsterdam, I cycle every day.",
+   "rule": "Voegwoord van tijd: bijzin, werkwoord achteraan"
+  },
+  {
+   "q": "Het regent. Dan neem ik altijd de bus. (Gebruik: als)",
+   "a": [
+    "Als het regent, neem ik altijd de bus.",
+    "Ik neem altijd de bus als het regent."
+   ],
+   "show": "Als het regent, neem ik altijd de bus.",
+   "x": "<ul class=\"x-list\"><li>Steeds weer (whenever): <b>als</b>, niet toen.</li><li>als het <b>regent</b>, <b>neem ik</b> altijd de bus.</li></ul>",
+   "en": "Whenever it rains, I always take the bus.",
+   "rule": "Voegwoord van tijd: bijzin, werkwoord achteraan"
+  }
+ ],
+ "zelf_reden": [
+  {
+   "q": "Ik was ziek. Ik bleef thuis. (Gebruik: daarom)",
+   "a": [
+    "Ik was ziek, daarom bleef ik thuis.",
+    "Ik was ziek en daarom bleef ik thuis.",
+    "Ik was ziek, ik bleef daarom thuis."
+   ],
+   "show": "Ik was ziek, daarom bleef ik thuis.",
+   "x": "<ul class=\"x-list\"><li><b>daarom</b> = that is why: een bijwoord op plaats 1, dus meteen het werkwoord: daarom <b>bleef ik</b>.</li><li>Fout: <s>daarom ik bleef</s>.</li></ul>",
+   "en": "I was ill, so I stayed home.",
+   "rule": "Reden en gevolg: voegwoord of bijwoord"
+  },
+  {
+   "q": "De trein had vertraging. Ik kwam te laat. (Gebruik: doordat)",
+   "a": [
+    "Doordat de trein vertraging had, kwam ik te laat.",
+    "Ik kwam te laat doordat de trein vertraging had."
+   ],
+   "show": "Doordat de trein vertraging had, kwam ik te laat.",
+   "x": "<ul class=\"x-list\"><li><b>doordat</b> = because (een oorzaak die niemand koos) + hele zin, werkwoord achteraan: doordat de trein vertraging <b>had</b>.</li><li>Dan inversie: <b>kwam ik</b> te laat.</li></ul>",
+   "en": "Because the train was delayed, I was late.",
+   "rule": "Reden en gevolg: voegwoord of bijwoord"
+  },
+  {
+   "q": "Ik zet een wekker. Dan ben ik op tijd. (Gebruik: zodat)",
+   "a": [
+    "Ik zet een wekker, zodat ik op tijd ben.",
+    "Ik zet een wekker zodat ik op tijd ben."
+   ],
+   "show": "Ik zet een wekker, zodat ik op tijd ben.",
+   "x": "<ul class=\"x-list\"><li><b>zodat</b> = so that: werkwoord achteraan, zodat ik op tijd <b>ben</b>.</li></ul>",
+   "en": "I set an alarm so that I'm on time.",
+   "rule": "Reden en gevolg: voegwoord of bijwoord"
+  },
+  {
+   "q": "Ik neem een paraplu mee. Het gaat misschien regenen. (Gebruik: omdat)",
+   "a": [
+    "Ik neem een paraplu mee, omdat het misschien gaat regenen.",
+    "Ik neem een paraplu mee omdat het misschien gaat regenen.",
+    "Omdat het misschien gaat regenen, neem ik een paraplu mee.",
+    "Ik neem een paraplu mee, omdat het misschien regenen gaat."
+   ],
+   "show": "Ik neem een paraplu mee, omdat het misschien gaat regenen.",
+   "x": "<ul class=\"x-list\"><li><b>omdat</b> + reden, werkwoorden achteraan: omdat het misschien <b>gaat regenen</b>.</li><li>Begin je met omdat: <b>neem ik</b> een paraplu mee.</li></ul>",
+   "en": "I'm taking an umbrella because it might rain.",
+   "rule": "Reden en gevolg: voegwoord of bijwoord"
+  },
+  {
+   "q": "Het was erg druk op de weg. We kwamen pas om tien uur aan. (Gebruik: daardoor)",
+   "a": [
+    "Het was erg druk op de weg, daardoor kwamen we pas om tien uur aan.",
+    "Het was erg druk op de weg en daardoor kwamen we pas om tien uur aan.",
+    "Het was erg druk op de weg, we kwamen daardoor pas om tien uur aan."
+   ],
+   "show": "Het was erg druk op de weg, daardoor kwamen we pas om tien uur aan.",
+   "x": "<ul class=\"x-list\"><li><b>daardoor</b> = because of that: bijwoord op plaats 1, inversie: daardoor <b>kwamen we</b>.</li><li>Scheidbaar: kwamen ... <b>aan</b> (aan achteraan).</li></ul>",
+   "en": "The roads were very busy, so we only arrived at ten.",
+   "rule": "Reden en gevolg: voegwoord of bijwoord"
+  },
+  {
+   "q": "Ik heb hard gestudeerd. Ik ben geslaagd. (Gebruik: dus)",
+   "a": [
+    "Ik heb hard gestudeerd, dus ik ben geslaagd.",
+    "Ik heb hard gestudeerd, dus ben ik geslaagd."
+   ],
+   "show": "Ik heb hard gestudeerd, dus ik ben geslaagd.",
+   "x": "<ul class=\"x-list\"><li><b>dus</b> mag allebei: gewone volgorde (dus ik ben) of inversie (dus ben ik).</li></ul>",
+   "en": "I studied hard, so I passed.",
+   "rule": "Reden en gevolg: voegwoord of bijwoord"
+  },
+  {
+   "q": "Ik kan niet komen. Ik moet werken. (Gebruik: want)",
+   "a": [
+    "Ik kan niet komen, want ik moet werken.",
+    "Ik kan niet komen want ik moet werken."
+   ],
+   "show": "Ik kan niet komen, want ik moet werken.",
+   "x": "<ul class=\"x-list\"><li><b>want</b> verandert niets aan de volgorde: want <b>ik moet</b> werken. Geen werkwoord naar het eind.</li></ul>",
+   "en": "I can't come because I have to work.",
+   "rule": "Reden en gevolg: voegwoord of bijwoord"
+  },
+  {
+   "q": "Hij spreekt goed Nederlands. Hij woont al tien jaar in Nederland. (Gebruik: omdat, en begin ermee)",
+   "a": [
+    "Omdat hij al tien jaar in Nederland woont, spreekt hij goed Nederlands."
+   ],
+   "show": "Omdat hij al tien jaar in Nederland woont, spreekt hij goed Nederlands.",
+   "x": "<ul class=\"x-list\"><li>omdat hij al tien jaar in Nederland <b>woont</b>: werkwoord achteraan.</li><li>De bijzin is plaats 1, dus meteen het werkwoord: <b>spreekt hij</b> goed Nederlands.</li></ul>",
+   "en": "Because he has lived in the Netherlands for ten years, he speaks Dutch well.",
+   "rule": "Reden en gevolg: voegwoord of bijwoord"
+  }
+ ],
+ "zelf_voorwaarde": [
+  {
+   "q": "Je mag de auto lenen. Voorwaarde: je rijdt voorzichtig. (Gebruik: mits)",
+   "a": [
+    "Je mag de auto lenen, mits je voorzichtig rijdt.",
+    "Je mag de auto lenen mits je voorzichtig rijdt."
+   ],
+   "show": "Je mag de auto lenen, mits je voorzichtig rijdt.",
+   "x": "<ul class=\"x-list\"><li><b>mits</b> = alleen als, op voorwaarde dat.</li><li>Werkwoord achteraan: mits je voorzichtig <b>rijdt</b> (je rijdt: met t).</li></ul>",
+   "en": "You can borrow the car, provided you drive carefully.",
+   "rule": "Voorwaarde en tegenstelling: bijzin, werkwoord achteraan"
+  },
+  {
+   "q": "We gaan morgen wandelen. Behalve als het regent. (Gebruik: tenzij)",
+   "a": [
+    "We gaan morgen wandelen, tenzij het regent.",
+    "We gaan morgen wandelen tenzij het regent."
+   ],
+   "show": "We gaan morgen wandelen, tenzij het regent.",
+   "x": "<ul class=\"x-list\"><li><b>tenzij</b> = behalve als (unless). Geen niet erbij.</li><li>tenzij het <b>regent</b>.</li></ul>",
+   "en": "We're going for a walk tomorrow, unless it rains.",
+   "rule": "Voorwaarde en tegenstelling: bijzin, werkwoord achteraan"
+  },
+  {
+   "q": "Het restaurant is duur. We gaan er toch heen. (Gebruik: hoewel)",
+   "a": [
+    "Hoewel het restaurant duur is, gaan we er toch heen.",
+    "We gaan er toch heen, hoewel het restaurant duur is.",
+    "Hoewel het restaurant duur is, gaan we erheen.",
+    "We gaan erheen, hoewel het restaurant duur is.",
+    "Hoewel het restaurant duur is, gaan we er heen."
+   ],
+   "show": "Hoewel het restaurant duur is, gaan we er toch heen.",
+   "x": "<ul class=\"x-list\"><li><b>hoewel</b> = although: hoewel het restaurant duur <b>is</b>.</li><li>Dan inversie: <b>gaan we</b> er toch heen.</li></ul>",
+   "en": "Although the restaurant is expensive, we're going anyway.",
+   "rule": "Voorwaarde en tegenstelling: bijzin, werkwoord achteraan"
+  },
+  {
+   "q": "Misschien heb ik tijd. Dan help ik je. (Gebruik: als)",
+   "a": [
+    "Als ik tijd heb, help ik je.",
+    "Ik help je als ik tijd heb."
+   ],
+   "show": "Als ik tijd heb, help ik je.",
+   "x": "<ul class=\"x-list\"><li><b>als</b> = if: als ik tijd <b>heb</b>, <b>help ik</b> je.</li></ul>",
+   "en": "If I have time, I'll help you.",
+   "rule": "Voorwaarde en tegenstelling: bijzin, werkwoord achteraan"
+  },
+  {
+   "q": "Mijn broer houdt van sport. Ik lees liever een boek. (Gebruik: terwijl)",
+   "a": [
+    "Mijn broer houdt van sport, terwijl ik liever een boek lees.",
+    "Mijn broer houdt van sport terwijl ik liever een boek lees."
+   ],
+   "show": "Mijn broer houdt van sport, terwijl ik liever een boek lees.",
+   "x": "<ul class=\"x-list\"><li><b>terwijl</b> kan ook een tegenstelling geven (whereas).</li><li>Werkwoord achteraan: terwijl ik liever een boek <b>lees</b>.</li></ul>",
+   "en": "My brother loves sport, whereas I'd rather read a book.",
+   "rule": "Voorwaarde en tegenstelling: bijzin, werkwoord achteraan"
+  },
+  {
+   "q": "Je meldt je niet op tijd aan. Dan kun je niet meedoen. (Gebruik: als)",
+   "a": [
+    "Als je je niet op tijd aanmeldt, kun je niet meedoen.",
+    "Je kunt niet meedoen als je je niet op tijd aanmeldt."
+   ],
+   "show": "Als je je niet op tijd aanmeldt, kun je niet meedoen.",
+   "x": "<ul class=\"x-list\"><li>zich aanmelden: <b>je je</b> (jij + jezelf).</li><li>Scheidbaar in de bijzin, aan elkaar achteraan: als je je niet op tijd <b>aanmeldt</b>.</li><li>Dan inversie: <b>kun je</b> niet meedoen (kun, zonder t, als je erna staat).</li></ul>",
+   "en": "If you don't sign up on time, you can't take part.",
+   "rule": "Voorwaarde en tegenstelling: bijzin, werkwoord achteraan"
+  },
+  {
+   "q": "Ik ga mee. Voorwaarde: jij betaalt de kaartjes. (Gebruik: op voorwaarde dat)",
+   "a": [
+    "Ik ga mee, op voorwaarde dat jij de kaartjes betaalt.",
+    "Ik ga mee op voorwaarde dat jij de kaartjes betaalt.",
+    "Ik ga mee, op voorwaarde dat je de kaartjes betaalt.",
+    "Ik ga mee op voorwaarde dat je de kaartjes betaalt."
+   ],
+   "show": "Ik ga mee, op voorwaarde dat jij de kaartjes betaalt.",
+   "x": "<ul class=\"x-list\"><li><b>op voorwaarde dat</b> = mits, maar formeler en duidelijker.</li><li>Werkwoord achteraan: dat jij de kaartjes <b>betaalt</b>.</li></ul>",
+   "en": "I'll come along, on condition that you pay for the tickets.",
+   "rule": "Voorwaarde en tegenstelling: bijzin, werkwoord achteraan"
+  },
+  {
+   "q": "Hij is rijk. Toch is hij niet gelukkig. (Gebruik: hoewel)",
+   "a": [
+    "Hoewel hij rijk is, is hij niet gelukkig.",
+    "Hij is niet gelukkig, hoewel hij rijk is."
+   ],
+   "show": "Hoewel hij rijk is, is hij niet gelukkig.",
+   "x": "<ul class=\"x-list\"><li>toch valt weg: hoewel zegt het al.</li><li>hoewel hij rijk <b>is</b>, <b>is hij</b> niet gelukkig: twee keer is, eerst achteraan, dan vooraan.</li></ul>",
+   "en": "Although he is rich, he is not happy.",
+   "rule": "Voorwaarde en tegenstelling: bijzin, werkwoord achteraan"
+  }
+ ],
+ "zelf_zou": [
+  {
+   "q": "Ik heb geen tijd. Daarom kom ik niet. (Gebruik: als ... zou)",
+   "a": [
+    "Als ik tijd had, zou ik komen.",
+    "Ik zou komen als ik tijd had."
+   ],
+   "show": "Als ik tijd had, zou ik komen.",
+   "x": "<ul class=\"x-list\"><li>Niet echt (ik heb geen tijd): <b>als</b> + verleden tijd (had), dan <b>zou</b> + infinitief.</li><li>Geen geen meer: het tegendeel, als ik tijd <b>had</b>, <b>zou ik</b> komen.</li></ul>",
+   "en": "If I had time, I would come.",
+   "rule": "Zou: wens, advies, onwerkelijk, onzeker, beleefd"
+  },
+  {
+   "q": "Ik ben jou niet, maar mijn advies is: neem die baan. (Gebruik: als ik jou was)",
+   "a": [
+    "Als ik jou was, zou ik die baan nemen.",
+    "Ik zou die baan nemen als ik jou was.",
+    "Als ik jou was, nam ik die baan."
+   ],
+   "show": "Als ik jou was, zou ik die baan nemen.",
+   "x": "<ul class=\"x-list\"><li>Advies: <b>als ik jou was, zou ik</b> ... + infinitief achteraan: zou ik die baan <b>nemen</b>.</li></ul>",
+   "en": "If I were you, I'd take that job.",
+   "rule": "Zou: wens, advies, onwerkelijk, onzeker, beleefd"
+  },
+  {
+   "q": "Ik wil graag in Spanje wonen. (Maak er een wens van met zou)",
+   "a": [
+    "Ik zou graag in Spanje willen wonen.",
+    "Ik zou graag in Spanje wonen."
+   ],
+   "show": "Ik zou graag in Spanje willen wonen.",
+   "x": "<ul class=\"x-list\"><li>Een wens: <b>ik zou graag</b> ... (willen) + infinitief achteraan: zou graag in Spanje <b>willen wonen</b>.</li></ul>",
+   "en": "I would like to live in Spain.",
+   "rule": "Zou: wens, advies, onwerkelijk, onzeker, beleefd"
+  },
+  {
+   "q": "Volgens de krant stopt de minister. Het is nog niet zeker. (Gebruik: zou)",
+   "a": [
+    "De minister zou stoppen.",
+    "Volgens de krant zou de minister stoppen.",
+    "De minister zou gaan stoppen.",
+    "Volgens de krant zou de minister gaan stoppen."
+   ],
+   "show": "De minister zou stoppen.",
+   "x": "<ul class=\"x-list\"><li>Onzeker nieuws (ik weet het niet zeker): <b>zou</b> + infinitief.</li><li>Met volgens de krant vooraan: inversie, volgens de krant <b>zou de minister</b> stoppen.</li></ul>",
+   "en": "According to the paper, the minister is said to be quitting.",
+   "rule": "Zou: wens, advies, onwerkelijk, onzeker, beleefd"
+  },
+  {
+   "q": "Kun je het raam dichtdoen? (Maak het beleefder met zou)",
+   "a": [
+    "Zou je het raam dicht kunnen doen?",
+    "Zou je het raam kunnen dichtdoen?",
+    "Zou je het raam willen dichtdoen?",
+    "Zou je het raam dicht willen doen?",
+    "Zou u het raam dicht kunnen doen?",
+    "Zou u het raam kunnen dichtdoen?"
+   ],
+   "show": "Zou je het raam dicht kunnen doen?",
+   "x": "<ul class=\"x-list\"><li>Beleefd: <b>zou je</b> ... <b>kunnen / willen</b> + infinitief.</li><li>Scheidbaar met twee werkwoorden: dicht kunnen doen of kunnen dichtdoen, allebei goed.</li></ul>",
+   "en": "Could you close the window?",
+   "rule": "Zou: wens, advies, onwerkelijk, onzeker, beleefd"
+  },
+  {
+   "q": "Ik had geen geld. Ik heb geen huis gekocht. (Gebruik: als ... zou, over het verleden)",
+   "a": [
+    "Als ik geld had gehad, zou ik een huis hebben gekocht.",
+    "Als ik geld had gehad, zou ik een huis gekocht hebben.",
+    "Als ik geld had gehad, had ik een huis gekocht.",
+    "Ik zou een huis hebben gekocht als ik geld had gehad.",
+    "Ik zou een huis gekocht hebben als ik geld had gehad.",
+    "Als ik geld gehad had, zou ik een huis hebben gekocht."
+   ],
+   "show": "Als ik geld had gehad, zou ik een huis hebben gekocht.",
+   "x": "<ul class=\"x-list\"><li>Niet echt, in het verleden: <b>als</b> + plusquamperfectum (had gehad).</li><li>Dan <b>zou ik</b> ... <b>hebben gekocht</b>. Korter mag ook: had ik een huis gekocht.</li></ul>",
+   "en": "If I had had money, I would have bought a house.",
+   "rule": "Zou: wens, advies, onwerkelijk, onzeker, beleefd"
+  },
+  {
+   "q": "Je moet meer slapen. (Geef het als advies met zou)",
+   "a": [
+    "Je zou meer moeten slapen.",
+    "Jij zou meer moeten slapen."
+   ],
+   "show": "Je zou meer moeten slapen.",
+   "x": "<ul class=\"x-list\"><li>Advies: <b>je zou</b> ... <b>moeten</b> + infinitief, allebei achteraan: meer <b>moeten slapen</b>.</li></ul>",
+   "en": "You should sleep more.",
+   "rule": "Zou: wens, advies, onwerkelijk, onzeker, beleefd"
+  },
+  {
+   "q": "Het regent. Dat vind ik jammer. (Maak er een wens van: Ik zou willen dat ...)",
+   "a": [
+    "Ik zou willen dat het niet regende.",
+    "Ik zou willen dat het niet zou regenen."
+   ],
+   "show": "Ik zou willen dat het niet regende.",
+   "x": "<ul class=\"x-list\"><li>Een wens over nu: <b>ik zou willen dat</b> + verleden tijd: dat het niet <b>regende</b>.</li><li>Na dat: werkwoord achteraan.</li></ul>",
+   "en": "I wish it weren't raining.",
+   "rule": "Zou: wens, advies, onwerkelijk, onzeker, beleefd"
+  }
+ ],
+ "zelf_er": [
+  {
+   "q": "Denk je vaak aan je vakantie? Ja, ik denk vaak aan mijn vakantie. (Vervang aan mijn vakantie door er ... aan)",
+   "a": [
+    "Ja, ik denk er vaak aan.",
+    "Ik denk er vaak aan."
+   ],
+   "show": "Ja, ik denk er vaak aan.",
+   "x": "<ul class=\"x-list\"><li>Een ding na een voorzetsel wordt <b>er + voorzetsel</b>: eraan.</li><li>In een zin gesplitst: <b>er</b> na het werkwoord, <b>aan</b> achteraan: ik denk <b>er</b> vaak <b>aan</b>.</li></ul>",
+   "en": "Yes, I often think about it.",
+   "rule": "Er + voorzetsel: verwijzen naar een ding"
+  },
+  {
+   "q": "Heb je zin in een ijsje? Ja, ik heb zin in een ijsje. (Gebruik: er ... in)",
+   "a": [
+    "Ja, ik heb er zin in.",
+    "Ik heb er zin in."
+   ],
+   "show": "Ja, ik heb er zin in.",
+   "x": "<ul class=\"x-list\"><li>zin hebben <b>in</b> iets: <b>er</b> ... <b>in</b>.</li><li>ik heb <b>er</b> zin <b>in</b>.</li></ul>",
+   "en": "Yes, I feel like it.",
+   "rule": "Er + voorzetsel: verwijzen naar een ding"
+  },
+  {
+   "q": "Ben je tevreden over je nieuwe baan? Ja, ik ben heel tevreden over mijn nieuwe baan. (Gebruik: er ... over)",
+   "a": [
+    "Ja, ik ben er heel tevreden over.",
+    "Ik ben er heel tevreden over."
+   ],
+   "show": "Ja, ik ben er heel tevreden over.",
+   "x": "<ul class=\"x-list\"><li>tevreden zijn <b>over</b>: <b>er</b> ... <b>over</b>.</li><li><b>er</b> direct na het werkwoord, <b>over</b> aan het eind.</li></ul>",
+   "en": "Yes, I'm very happy with it.",
+   "rule": "Er + voorzetsel: verwijzen naar een ding"
+  },
+  {
+   "q": "Heb je naar het nieuws geluisterd? Ja, ik heb naar het nieuws geluisterd. (Gebruik: er ... naar)",
+   "a": [
+    "Ja, ik heb er naar geluisterd.",
+    "Ja, ik heb ernaar geluisterd.",
+    "Ik heb er naar geluisterd.",
+    "Ik heb ernaar geluisterd."
+   ],
+   "show": "Ja, ik heb er naar geluisterd.",
+   "x": "<ul class=\"x-list\"><li>luisteren <b>naar</b>: <b>ernaar</b>.</li><li>Met een deelwoord: ik heb <b>ernaar</b> geluisterd (of er naar).</li></ul>",
+   "en": "Yes, I listened to it.",
+   "rule": "Er + voorzetsel: verwijzen naar een ding"
+  },
+  {
+   "q": "Kun je op die oude auto rekenen? Nee, ik kan niet op die oude auto rekenen. (Gebruik: er ... op)",
+   "a": [
+    "Nee, ik kan er niet op rekenen.",
+    "Ik kan er niet op rekenen."
+   ],
+   "show": "Nee, ik kan er niet op rekenen.",
+   "x": "<ul class=\"x-list\"><li>rekenen <b>op</b>: <b>er</b> ... <b>op</b>.</li><li>Volgorde: er, dan niet, dan op + infinitief: ik kan <b>er niet op</b> rekenen.</li></ul>",
+   "en": "No, I can't count on it.",
+   "rule": "Er + voorzetsel: verwijzen naar een ding"
+  },
+  {
+   "q": "Is hij met dat project gestopt? Ja, hij is met dat project gestopt. (Gebruik: er ... mee)",
+   "a": [
+    "Ja, hij is er mee gestopt.",
+    "Ja, hij is ermee gestopt.",
+    "Hij is ermee gestopt.",
+    "Hij is er mee gestopt."
+   ],
+   "show": "Ja, hij is er mee gestopt.",
+   "x": "<ul class=\"x-list\"><li>Let op: <b>met</b> wordt <b>mee</b>: ermee, niet ermet.</li><li>hij is <b>ermee</b> gestopt.</li></ul>",
+   "en": "Yes, he stopped doing it.",
+   "rule": "Er + voorzetsel: verwijzen naar een ding"
+  },
+  {
+   "q": "Ik heb drie broers. (Zeg het zonder broers te herhalen: Ik heb er ...)",
+   "a": [
+    "Ik heb er drie."
+   ],
+   "show": "Ik heb er drie.",
+   "x": "<ul class=\"x-list\"><li>Een getal zonder het woord: <b>er</b> + getal.</li><li>Ik heb <b>er</b> drie.</li></ul>",
+   "en": "I have three.",
+   "rule": "Er + voorzetsel: verwijzen naar een ding"
+  },
+  {
+   "q": "Ben je weleens in Japan geweest? Ja, ik ben weleens in Japan geweest. (Vervang in Japan door er)",
+   "a": [
+    "Ja, ik ben er weleens geweest.",
+    "Ik ben er weleens geweest."
+   ],
+   "show": "Ja, ik ben er weleens geweest.",
+   "x": "<ul class=\"x-list\"><li>Een plaats: <b>er</b> = daar.</li><li>ik ben <b>er</b> weleens geweest.</li></ul>",
+   "en": "Yes, I've been there.",
+   "rule": "Er + voorzetsel: verwijzen naar een ding"
+  }
+ ],
+ "zelf_te": [
+  {
+   "q": "Ik ga naar de winkel. Ik wil brood kopen. (Gebruik: om ... te)",
+   "a": [
+    "Ik ga naar de winkel om brood te kopen."
+   ],
+   "show": "Ik ga naar de winkel om brood te kopen.",
+   "x": "<ul class=\"x-list\"><li>Een doel: <b>om</b> ... <b>te</b> + infinitief achteraan.</li><li>om brood <b>te kopen</b>.</li></ul>",
+   "en": "I'm going to the shop to buy bread.",
+   "rule": "Te, om te of geen te"
+  },
+  {
+   "q": "Ik probeer elke dag. Ik spreek Nederlands. (Gebruik: proberen ... te)",
+   "a": [
+    "Ik probeer elke dag Nederlands te spreken.",
+    "Ik probeer om elke dag Nederlands te spreken."
+   ],
+   "show": "Ik probeer elke dag Nederlands te spreken.",
+   "x": "<ul class=\"x-list\"><li>proberen + <b>te</b> + infinitief achteraan: Nederlands <b>te spreken</b>.</li><li>om mag, maar hoeft niet.</li></ul>",
+   "en": "I try to speak Dutch every day.",
+   "rule": "Te, om te of geen te"
+  },
+  {
+   "q": "Ik ben vergeten. Ik moest de deur op slot doen. (Gebruik: vergeten ... te)",
+   "a": [
+    "Ik ben vergeten de deur op slot te doen.",
+    "Ik ben vergeten om de deur op slot te doen."
+   ],
+   "show": "Ik ben vergeten de deur op slot te doen.",
+   "x": "<ul class=\"x-list\"><li>vergeten + <b>te</b>: de deur op slot <b>te doen</b>.</li><li>moest valt weg: de te-zin heeft geen eigen persoonsvorm.</li></ul>",
+   "en": "I forgot to lock the door.",
+   "rule": "Te, om te of geen te"
+  },
+  {
+   "q": "Het is moeilijk. Je vindt een betaalbaar huis. (Gebruik: Het is moeilijk om ... te)",
+   "a": [
+    "Het is moeilijk om een betaalbaar huis te vinden."
+   ],
+   "show": "Het is moeilijk om een betaalbaar huis te vinden.",
+   "x": "<ul class=\"x-list\"><li>Het is + bijvoeglijk naamwoord + <b>om ... te</b>.</li><li>je valt weg: om een betaalbaar huis <b>te vinden</b>.</li></ul>",
+   "en": "It's hard to find an affordable house.",
+   "rule": "Te, om te of geen te"
+  },
+  {
+   "q": "Ik hoor de buren. Ze maken ruzie. (Gebruik: horen, zonder te)",
+   "a": [
+    "Ik hoor de buren ruziemaken."
+   ],
+   "show": "Ik hoor de buren ruziemaken.",
+   "x": "<ul class=\"x-list\"><li>Na <b>horen, zien, laten, gaan, blijven</b>: geen te.</li><li>Ik hoor de buren <b>ruziemaken</b>.</li></ul>",
+   "en": "I hear the neighbours arguing.",
+   "rule": "Te, om te of geen te"
+  },
+  {
+   "q": "Je moet je huiswerk maken. (Gebruik: hoeven + niet ... te)",
+   "a": [
+    "Je hoeft je huiswerk niet te maken.",
+    "Je hoeft niet je huiswerk te maken."
+   ],
+   "show": "Je hoeft je huiswerk niet te maken.",
+   "x": "<ul class=\"x-list\"><li><b>niet hoeven</b> = niet moeten, en hoeven heeft <b>te</b>.</li><li>Je hoeft je huiswerk niet <b>te maken</b>.</li></ul>",
+   "en": "You don't have to do your homework.",
+   "rule": "Te, om te of geen te"
+  },
+  {
+   "q": "De fietsenmaker repareert mijn fiets, want ik heb het hem gevraagd. (Gebruik: laten, zonder te: Ik laat ...)",
+   "a": [
+    "Ik laat mijn fiets repareren."
+   ],
+   "show": "Ik laat mijn fiets repareren.",
+   "x": "<ul class=\"x-list\"><li><b>laten</b> = iemand anders doet het; geen te.</li><li>Ik laat mijn fiets <b>repareren</b>.</li></ul>",
+   "en": "I'm having my bike repaired.",
+   "rule": "Te, om te of geen te"
+  },
+  {
+   "q": "Hij is gestopt. Hij rookt niet meer. (Gebruik: stoppen met ... te)",
+   "a": [
+    "Hij is gestopt met roken."
+   ],
+   "show": "Hij is gestopt met roken.",
+   "x": "<ul class=\"x-list\"><li>Let op: na <b>stoppen met</b> komt een infinitief als zelfstandig naamwoord, zonder te: <b>met roken</b>.</li><li>Fout: <s>gestopt te roken</s>.</li></ul>",
+   "en": "He has quit smoking.",
+   "rule": "Te, om te of geen te"
+  }
+ ],
+ "zelf_vgl": [
+  {
+   "q": "Anna is 1,70 meter. Tom is 1,85 meter. (Vergelijk Tom met Anna: groot)",
+   "a": [
+    "Tom is groter dan Anna."
+   ],
+   "show": "Tom is groter dan Anna.",
+   "x": "<ul class=\"x-list\"><li>Meer: <b>-er + dan</b>: groot → groter (één o, want open lettergreep).</li><li>Tom is <b>groter dan</b> Anna.</li></ul>",
+   "en": "Tom is taller than Anna.",
+   "rule": "Vergelijken: -er dan, even ... als, het -st"
+  },
+  {
+   "q": "Mijn fiets kost 300 euro. Jouw fiets kost ook 300 euro. (Gebruik: even ... als)",
+   "a": [
+    "Mijn fiets is even duur als jouw fiets."
+   ],
+   "show": "Mijn fiets is even duur als jouw fiets.",
+   "x": "<ul class=\"x-list\"><li>Gelijk: <b>even ... als</b>, het gewone woord zonder -er.</li><li>even duur <b>als</b> (niet dan).</li></ul>",
+   "en": "My bike is as expensive as your bike.",
+   "rule": "Vergelijken: -er dan, even ... als, het -st"
+  },
+  {
+   "q": "De trein is snel. De bus is langzaam. (Vergelijk de trein met de bus: snel)",
+   "a": [
+    "De trein is sneller dan de bus."
+   ],
+   "show": "De trein is sneller dan de bus.",
+   "x": "<ul class=\"x-list\"><li>snel → <b>sneller</b> (korte klinker, dus dubbele l).</li><li>+ <b>dan</b>.</li></ul>",
+   "en": "The train is faster than the bus.",
+   "rule": "Vergelijken: -er dan, even ... als, het -st"
+  },
+  {
+   "q": "Van alle steden vind ik Utrecht het mooist. (Begin met: Utrecht is de ...)",
+   "a": [
+    "Utrecht is de mooiste stad."
+   ],
+   "show": "Utrecht is de mooiste stad.",
+   "x": "<ul class=\"x-list\"><li>Voor een zelfstandig naamwoord: <b>de mooiste</b> + stad (met -e).</li><li>Zonder zelfstandig naamwoord: het mooist.</li></ul>",
+   "en": "Utrecht is the most beautiful city.",
+   "rule": "Vergelijken: -er dan, even ... als, het -st"
+  },
+  {
+   "q": "Ik drink graag thee. Ik drink nog liever koffie. (Gebruik: liever ... dan)",
+   "a": [
+    "Ik drink liever koffie dan thee."
+   ],
+   "show": "Ik drink liever koffie dan thee.",
+   "x": "<ul class=\"x-list\"><li>graag → <b>liever</b> → het liefst (onregelmatig).</li><li>Ik drink <b>liever</b> koffie <b>dan</b> thee.</li></ul>",
+   "en": "I prefer coffee to tea.",
+   "rule": "Vergelijken: -er dan, even ... als, het -st"
+  },
+  {
+   "q": "Dit examen was moeilijk. Het vorige examen was minder moeilijk. (Vergelijk dit examen met het vorige: moeilijk)",
+   "a": [
+    "Dit examen was moeilijker dan het vorige."
+   ],
+   "show": "Dit examen was moeilijker dan het vorige.",
+   "x": "<ul class=\"x-list\"><li>Lange woorden ook gewoon met <b>-er</b>: moeilijker (niet meer moeilijk).</li><li>+ <b>dan</b> het vorige.</li></ul>",
+   "en": "This exam was harder than the previous one.",
+   "rule": "Vergelijken: -er dan, even ... als, het -st"
+  },
+  {
+   "q": "Ik werk veel. Mijn collega werkt nog meer. (Begin met Mijn collega: veel)",
+   "a": [
+    "Mijn collega werkt meer dan ik."
+   ],
+   "show": "Mijn collega werkt meer dan ik.",
+   "x": "<ul class=\"x-list\"><li>veel → <b>meer</b> → het meest.</li><li>Na dan: <b>ik</b> (onderwerpsvorm), niet mij.</li></ul>",
+   "en": "My colleague works more than me.",
+   "rule": "Vergelijken: -er dan, even ... als, het -st"
+  },
+  {
+   "q": "Het weer is vandaag slecht. Gisteren was het nog slechter. Morgen wordt het het slechtst. (Zeg over morgen: Morgen wordt het weer ...)",
+   "a": [
+    "Morgen wordt het weer het slechtst."
+   ],
+   "show": "Morgen wordt het weer het slechtst.",
+   "x": "<ul class=\"x-list\"><li>Overtreffende trap achter het werkwoord: <b>het</b> + -st, zonder -e: het slechtst.</li></ul>",
+   "en": "Tomorrow the weather will be the worst.",
+   "rule": "Vergelijken: -er dan, even ... als, het -st"
+  }
+ ],
+ "zelf_signaal": [
+  {
+   "q": "Het plan is duur. Het kost veel tijd. (Gebruik: bovendien)",
+   "a": [
+    "Het plan is duur. Bovendien kost het veel tijd.",
+    "Het plan is duur, bovendien kost het veel tijd.",
+    "Het plan is duur. Het kost bovendien veel tijd."
+   ],
+   "show": "Het plan is duur. Bovendien kost het veel tijd.",
+   "x": "<ul class=\"x-list\"><li><b>bovendien</b> = en ook nog. Bijwoord op plaats 1: inversie, bovendien <b>kost het</b>.</li></ul>",
+   "en": "The plan is expensive. Moreover, it takes a lot of time.",
+   "rule": "Signaalwoord: de volgorde erna"
+  },
+  {
+   "q": "Thuiswerken is prettig. Je ziet je collega's minder. (Gebruik: echter)",
+   "a": [
+    "Thuiswerken is prettig. Je ziet je collega's echter minder.",
+    "Thuiswerken is prettig. Echter, je ziet je collega's minder.",
+    "Thuiswerken is prettig. Echter zie je je collega's minder."
+   ],
+   "show": "Thuiswerken is prettig. Je ziet je collega's echter minder.",
+   "x": "<ul class=\"x-list\"><li><b>echter</b> = maar (formeel). Meestal na het werkwoord: je ziet je collega's <b>echter</b> minder.</li><li>Vooraan kan ook, maar midden in de zin klinkt het beste.</li></ul>",
+   "en": "Working from home is pleasant. However, you see your colleagues less.",
+   "rule": "Signaalwoord: de volgorde erna"
+  },
+  {
+   "q": "Een auto is handig. Een auto is ook duur. (Gebruik: enerzijds ... anderzijds)",
+   "a": [
+    "Enerzijds is een auto handig, anderzijds is een auto duur.",
+    "Enerzijds is een auto handig, anderzijds is hij duur.",
+    "Enerzijds is een auto handig, anderzijds is hij ook duur.",
+    "Enerzijds is een auto handig, anderzijds is een auto ook duur."
+   ],
+   "show": "Enerzijds is een auto handig, anderzijds is een auto duur.",
+   "x": "<ul class=\"x-list\"><li>Twee kanten: <b>enerzijds ... anderzijds</b>.</li><li>Allebei bijwoorden op plaats 1: inversie, enerzijds <b>is een auto</b>, anderzijds <b>is hij</b>.</li></ul>",
+   "en": "On the one hand a car is handy, on the other hand it is expensive.",
+   "rule": "Signaalwoord: de volgorde erna"
+  },
+  {
+   "q": "Het is waar dat de cursus kort is. Je leert er wel veel. (Gebruik: weliswaar ... maar)",
+   "a": [
+    "De cursus is weliswaar kort, maar je leert er veel.",
+    "De cursus is weliswaar kort, maar je leert er wel veel.",
+    "Weliswaar is de cursus kort, maar je leert er veel."
+   ],
+   "show": "De cursus is weliswaar kort, maar je leert er veel.",
+   "x": "<ul class=\"x-list\"><li><b>weliswaar</b> geeft toe, <b>maar</b> geeft het sterkere punt.</li><li>Na maar gewone volgorde: maar <b>je leert</b>.</li></ul>",
+   "en": "The course is admittedly short, but you learn a lot.",
+   "rule": "Signaalwoord: de volgorde erna"
+  },
+  {
+   "q": "Het is duur, het kost veel tijd en het helpt niet. Mijn conclusie: het is geen goed plan. (Gebruik: kortom)",
+   "a": [
+    "Kortom, het is geen goed plan.",
+    "Kortom: het is geen goed plan."
+   ],
+   "show": "Kortom, het is geen goed plan.",
+   "x": "<ul class=\"x-list\"><li><b>kortom</b> vat samen; met een komma erachter blijft de volgorde gewoon: Kortom, <b>het is</b> ...</li><li>Zonder komma kan inversie: Kortom is het geen goed plan, maar met komma is gebruikelijker.</li></ul>",
+   "en": "In short, it is not a good plan.",
+   "rule": "Signaalwoord: de volgorde erna"
+  },
+  {
+   "q": "Veel mensen fietsen. Er is minder luchtvervuiling. (Gebruik: daardoor)",
+   "a": [
+    "Veel mensen fietsen, daardoor is er minder luchtvervuiling.",
+    "Veel mensen fietsen. Daardoor is er minder luchtvervuiling.",
+    "Veel mensen fietsen en daardoor is er minder luchtvervuiling."
+   ],
+   "show": "Veel mensen fietsen, daardoor is er minder luchtvervuiling.",
+   "x": "<ul class=\"x-list\"><li>Gevolg: <b>daardoor</b>, bijwoord op plaats 1: inversie, daardoor <b>is er</b>.</li></ul>",
+   "en": "Many people cycle, so there is less air pollution.",
+   "rule": "Signaalwoord: de volgorde erna"
+  },
+  {
+   "q": "Ten eerste is het goedkoop. Het is ook gezond. (Gebruik: ten tweede)",
+   "a": [
+    "Ten eerste is het goedkoop. Ten tweede is het gezond.",
+    "Ten eerste is het goedkoop, ten tweede is het gezond."
+   ],
+   "show": "Ten eerste is het goedkoop. Ten tweede is het gezond.",
+   "x": "<ul class=\"x-list\"><li><b>ten tweede</b> op plaats 1: inversie, ten tweede <b>is het</b>.</li><li>ook valt weg.</li></ul>",
+   "en": "Firstly it is cheap. Secondly it is healthy.",
+   "rule": "Signaalwoord: de volgorde erna"
+  },
+  {
+   "q": "Ik vind dat de winkels op zondag open moeten zijn. Veel mensen werken doordeweeks. (Gebruik: omdat)",
+   "a": [
+    "Ik vind dat de winkels op zondag open moeten zijn, omdat veel mensen doordeweeks werken.",
+    "Ik vind dat de winkels op zondag open moeten zijn omdat veel mensen doordeweeks werken."
+   ],
+   "show": "Ik vind dat de winkels op zondag open moeten zijn, omdat veel mensen doordeweeks werken.",
+   "x": "<ul class=\"x-list\"><li><b>omdat</b> + werkwoord achteraan: omdat veel mensen doordeweeks <b>werken</b>.</li><li>Ook in de dat-zin staan de werkwoorden achteraan: open <b>moeten zijn</b>.</li></ul>",
+   "en": "I think shops should be open on Sundays, because many people work on weekdays.",
+   "rule": "Signaalwoord: de volgorde erna"
+  }
  ]
 }
