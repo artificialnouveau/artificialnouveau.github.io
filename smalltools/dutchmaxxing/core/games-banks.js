@@ -595,6 +595,42 @@
       : /te$/.test(v.imp_s) ? 'te' : 'de';
     return RULE_PICKS.find(r => r.id === id);
   }
+  // Quick drills: no sentences, just the rules. Per verb two steps: regelmatig of onregelmatig? (choice), then type
+  // imperfectum, perfectum and plusquamperfectum (werkte, heeft gewerkt, had gewerkt). Kept in order, so the steps stay together.
+  const KIND_OPT = { zwak: 'Regelmatig (zwak)', sterk: 'Onregelmatig (sterk)', gemengd: 'Gemengd (half zwak, half sterk)' };
+  function quickDrillItems(verbs, only) {
+    const list = shuffle(rowVerbs(verbs).filter(v => { const r = ruleOf(v); return r && (!only || only(r.id)); }));
+    return list.flatMap(v => {
+      const k = verbKind(v), r = ruleOf(v), auxes = String(v.aux).split('/');
+      const pqOf = a => a === 'is' ? 'was' : 'had';
+      const head = '<b class="qd-inf">' + esc(v.inf) + '</b>' + (v.en ? ' <span class="q-hint">' + esc(v.en) + '</span>' : '');
+      const ans = [];
+      auxes.forEach(a => [', ', ',', ' / ', '/', '; ', ';', ' '].forEach(sep => {
+        ans.push([v.imp_s, a + ' ' + v.pp, pqOf(a) + ' ' + v.pp].join(sep));
+        ans.push(['hij ' + v.imp_s, 'hij ' + a + ' ' + v.pp, 'hij ' + pqOf(a) + ' ' + v.pp].join(sep));
+      }));
+      const ruleTxt = r ? r.rule : '';
+      return [{
+        kind: 'choice', eng: 'bomb', key: 'qdk:' + v.inf, q: head + '<br>Regelmatig of onregelmatig?',
+        o: Object.values(KIND_OPT), a: KIND_OPT[k], x: '<span class="x-kind">' + verbKindText(v) + '</span>',
+      }, {
+        kind: 'typed', key: 'qdf:' + v.inf,
+        q: head + ' <span class="q-hint">(' + esc(KIND_OPT[k].toLowerCase()) + ')</span><br>imperfectum: hij ___ &middot; perfectum: hij ___ &middot; plusquamperfectum: hij ___' +
+          '<span class="q-how"><br><span class="q-hint">typ imperfectum, perfectum, plusquamperfectum met een komma (bv. werkte, heeft gewerkt, had gewerkt)</span></span>',
+        a: ans, show: v.imp_s + ', ' + auxes[0] + ' ' + v.pp + ', ' + pqOf(auxes[0]) + ' ' + v.pp,
+        x: verbLine(v, 'pq', 'had / was + deelwoord') + (ruleTxt ? '<br><span class="q-rule">' + ruleTxt + '</span>' : ''),
+        rule: ruleTxt.replace(/<[^>]+>/g, ''),
+        diagnose: g => {
+          const parts = norm(g).replace(/^hij\s+|(?<=[,;/])\s*hij\s+/g, '').split(/\s*[,;/]\s*/);
+          const bad = [];
+          if (parts[0] !== norm(v.imp_s)) bad.push('imperfectum: ' + v.imp_s);
+          if (!parts[1] || !auxes.some(a => parts[1] === norm(a + ' ' + v.pp))) bad.push('perfectum: ' + auxes[0] + ' ' + v.pp);
+          if (!parts[2] || !auxes.some(a => parts[2] === norm(pqOf(a) + ' ' + v.pp))) bad.push('plusquamperfectum: ' + pqOf(auxes[0]) + ' ' + v.pp);
+          return parts.length < 3 ? 'Typ alle drie, met komma\'s: imperfectum, perfectum, plusquamperfectum' : bad.length ? 'Fout: ' + bad.join('; ') : '';
+        },
+      }];
+    });
+  }
   // only: which rules to drill (Quick drills), e.g. id => id === 'te' || id === 'de'
   function ruleApplyItems(verbs, only) {
     const by = {};
@@ -1202,7 +1238,7 @@
         ]),
         { id: 'plusquamperfectum', label: 'Plusquamperfectum', build: d => plusquamItems(d.verbs) },
         // Quick drills (the red block at the top of the hub): one rule of the recipe at a time, 10 questions, rule shown
-        ...QUICK_DRILLS.map(q => mixedTopic(q.id, q.label, [{ id: 'regel-toepassen', label: 'Regel toepassen', build: d => ruleApplyItems(d.verbs, q.only) }], { quick: true, round: 10 })),
+        ...QUICK_DRILLS.map(q => ({ id: q.id, label: q.label, quick: true, keepOrder: true, round: 20, ruleId: 'regel-toepassen', build: d => quickDrillItems(d.verbs, q.only).map(it => Object.assign(it, { ruleId: 'regel-toepassen' })) })),
         { id: 'h3-onregelmatig', label: 'Op Niveau H3: verleden tijd van de onregelmatige werkwoorden (koos, heeft gekozen)', build: () => onregOpNiveauItems(3) },
         { id: 'h4-onregelmatig', label: 'Op Niveau H4: verleden tijd van de onregelmatige werkwoorden (koos, heeft gekozen)', build: () => onregOpNiveauItems(4) },
       ] },

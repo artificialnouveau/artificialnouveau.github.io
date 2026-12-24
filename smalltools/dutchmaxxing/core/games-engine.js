@@ -700,7 +700,7 @@
   document.addEventListener('input', e => { if (e.target.id === 'hubSearch') renderPanel(); });
   // Quick drills: vervoegen, at the top of Werk hieraan: one rule of the recipe per button, 10 quick questions
   function quickDrillsHtml() {
-    return '<section class="hub-quick"><h2>Quick drills: vervoegen</h2><p>10 snelle vragen per regel. Je ziet de regel, een zin en typt het imperfectum en het perfectum.</p><div class="hq-btns">' +
+    return '<section class="hub-quick"><h2>Quick drills: vervoegen</h2><p>Alleen de regels, geen zinnen. Je ziet het werkwoord: regelmatig of onregelmatig? Daarna typ je imperfectum, perfectum en plusquamperfectum (werkte, heeft gewerkt, had gewerkt). 10 werkwoorden per ronde.</p><div class="hq-btns">' +
       QUICK_DRILLS.map(q => { const l = Stats.level(Stats.get('werkwoordbaas', q.id)); return '<a class="btn btn-small" href="#/spel/werkwoordbaas/' + q.id + '">' + esc(q.short) + (l.pct != null ? ' <b>' + l.pct + '%</b>' : '') + '</a>'; }).join('') +
       '<a class="btn btn-small btn-ghost" href="#/regels/werkwoordbaas/regel-toepassen">Spiekbriefje</a></div></section>';
   }
