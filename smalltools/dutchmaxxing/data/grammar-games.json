@@ -52398,5 +52398,564 @@
    "en": "I don't care.",
    "rule": "Chattaal: afkortingen en informele taal"
   }
+ ],
+ "indirect": [
+  {
+   "q": "Hij zegt: \"Ik ben moe.\" Hij zegt dat ___ moe is.",
+   "o": [
+    "hij",
+    "ik",
+    "hem"
+   ],
+   "a": "hij",
+   "x": "In de indirecte rede vertel je wat <b>hij</b> zegt, dus <b>ik</b> wordt <b>hij</b>. <s>ik</s> zou over jezelf gaan. <s>hem</s> is een object en kan geen onderwerp zijn.",
+   "en": "He says: 'I am tired.' He says that he is tired.",
+   "rule": "indirecte rede: voornaamwoord verandert"
+  },
+  {
+   "q": "Ze zegt: \"Ik heb geen tijd.\" Ze zegt dat ze geen tijd ___.",
+   "o": [
+    "heeft",
+    "heb",
+    "hebt"
+   ],
+   "a": "heeft",
+   "x": "<b>Ik</b> wordt <b>ze</b>, dus ook het werkwoord verandert: ze <b>heeft</b>. <s>heb</s> hoort bij ik, en <s>hebt</s> bij jij.",
+   "en": "She says: 'I have no time.' She says that she has no time.",
+   "rule": "indirecte rede: voornaamwoord verandert"
+  },
+  {
+   "q": "Hij zegt: \"Ik kom morgen.\" Hij zegt dat hij ___.",
+   "o": [
+    "morgen komt",
+    "komt morgen",
+    "kom morgen"
+   ],
+   "a": "morgen komt",
+   "x": "Na <b>dat</b> begint een bijzin, en dan staat het werkwoord <b>aan het eind</b>: hij <b>morgen komt</b>. <s>komt morgen</s> is hoofdzinvolgorde. <s>kom</s> hoort bij ik.",
+   "en": "He says: 'I am coming tomorrow.' He says that he is coming tomorrow.",
+   "rule": "indirecte rede: dat + werkwoord aan het eind"
+  },
+  {
+   "q": "Ze zei: \"Ik ben ziek.\" Ze zei dat ze ziek ___.",
+   "o": [
+    "was",
+    "ben",
+    "waren"
+   ],
+   "a": "was",
+   "x": "Na een werkwoord in de verleden tijd (<b>zei</b>) zet je de bijzin meestal ook in de verleden tijd: ze <b>was</b> ziek. <s>ben</s> hoort bij ik, en <s>waren</s> is meervoud.",
+   "en": "She said: 'I am ill.' She said that she was ill.",
+   "rule": "indirecte rede: na zei/vroeg vaak verleden tijd"
+  },
+  {
+   "q": "Hij zei: \"Ik zal komen.\" Hij zei dat hij ___ komen.",
+   "o": [
+    "zou",
+    "zouden",
+    "zul"
+   ],
+   "a": "zou",
+   "x": "Na <b>zei</b> (verleden tijd) wordt <b>zal</b> meestal <b>zou</b>: hij zou komen. <s>zouden</s> is meervoud, en <s>zul</s> hoort alleen bij jij/je na het werkwoord (zul je).",
+   "en": "He said: 'I will come.' He said that he would come.",
+   "rule": "indirecte rede: na zei/vroeg vaak verleden tijd"
+  },
+  {
+   "q": "Ze vroeg: \"Kom je ook?\" Ze vroeg ___ ik ook kwam.",
+   "o": [
+    "of",
+    "dat",
+    "als"
+   ],
+   "a": "of",
+   "x": "Een <b>ja/nee-vraag</b> (Kom je ook?) wordt in de indirecte rede <b>of</b> + bijzin. <s>dat</s> is voor een mededeling, niet voor een vraag. <s>als</s> is een veelgemaakte fout: als betekent 'wanneer' of 'if (voorwaarde)'.",
+   "en": "She asked: 'Are you coming too?' She asked whether I was coming too.",
+   "rule": "ja/nee-vraag wordt of + bijzin"
+  },
+  {
+   "q": "Hij vroeg: \"Waar woon je?\" Hij vroeg waar ik ___.",
+   "o": [
+    "woonde",
+    "woon je",
+    "woonde ik"
+   ],
+   "a": "woonde",
+   "x": "Een vraag met een <b>vraagwoord</b> (waar) houdt dat vraagwoord, en daarna komt een bijzin: onderwerp eerst, werkwoord aan het eind: waar ik <b>woonde</b>. <s>woon je</s> en <s>woonde ik</s> hebben vraagvolgorde, en die verdwijnt in de indirecte rede.",
+   "en": "He asked: 'Where do you live?' He asked where I lived.",
+   "rule": "vraagwoord-vraag: vraagwoord + bijzin"
+  },
+  {
+   "q": "Mijn moeder vraagt: \"Heb je gegeten?\" Mijn moeder vraagt ___ ik gegeten heb.",
+   "o": [
+    "of",
+    "dat",
+    "wat"
+   ],
+   "a": "of",
+   "x": "<b>Heb je gegeten?</b> is een <b>ja/nee-vraag</b>, dus indirect wordt het <b>of</b>. <s>dat</s> maakt er een mededeling van. <s>wat</s> past alleen als de vraag 'Wat heb je gegeten?' was.",
+   "en": "My mother asks: 'Have you eaten?' My mother asks whether I have eaten.",
+   "rule": "ja/nee-vraag wordt of + bijzin"
+  },
+  {
+   "q": "Ze zegt tegen mij: \"Ik bel jou morgen.\" Ze zegt dat ze ___ morgen belt.",
+   "o": [
+    "mij",
+    "jou",
+    "haar"
+   ],
+   "a": "mij",
+   "x": "Ze praat <b>tegen mij</b>. In haar zin is <b>jou</b> dus de persoon die luistert: ik. Als ik het vertel, wordt jou <b>mij</b>. <s>jou</s> zou over iemand anders gaan, en <s>haar</s> over haarzelf of een andere vrouw.",
+   "en": "She says to me: 'I will call you tomorrow.' She says that she will call me tomorrow.",
+   "rule": "indirecte rede: voornaamwoord verandert"
+  },
+  {
+   "q": "Hij zei: \"Ik heb het boek gelezen.\" Hij zei dat hij het boek ___.",
+   "o": [
+    "had gelezen",
+    "heb gelezen",
+    "had het gelezen"
+   ],
+   "a": "had gelezen",
+   "x": "Na <b>zei</b> wordt het perfectum meestal plusquamperfectum: hij <b>had gelezen</b>. <s>heb</s> hoort bij ik. <s>had het gelezen</s> herhaalt 'het', dat al in de zin staat (het boek).",
+   "en": "He said: 'I have read the book.' He said that he had read the book.",
+   "rule": "indirecte rede: na zei/vroeg vaak verleden tijd"
+  },
+  {
+   "q": "De docent zei: \"Doe het raam dicht.\" De docent zei dat ik het raam dicht ___ doen.",
+   "o": [
+    "moest",
+    "moet je",
+    "zal"
+   ],
+   "a": "moest",
+   "x": "Een <b>gebiedende wijs</b> (Doe ...!) wordt indirect meestal <b>moeten</b> + infinitief. Na <b>zei</b> (verleden) wordt dat <b>moest</b>. <s>moet je</s> heeft vraagvolgorde en de verkeerde persoon, en <s>zal</s> is geen opdracht.",
+   "en": "The teacher said: 'Close the window.' The teacher said that I had to close the window.",
+   "rule": "indirecte rede: na zei/vroeg vaak verleden tijd"
+  },
+  {
+   "q": "Ze vroeg: \"Hoe laat begint de les?\" Ze vroeg hoe laat ___.",
+   "o": [
+    "de les begon",
+    "begon de les",
+    "de les begint het"
+   ],
+   "a": "de les begon",
+   "x": "Na het vraagwoord <b>hoe laat</b> komt een bijzin: onderwerp (<b>de les</b>) eerst, werkwoord aan het eind. Na <b>vroeg</b> meestal verleden tijd: <b>begon</b>. <s>begon de les</s> heeft nog de vraagvolgorde. <s>de les begint het</s> heeft een extra onderwerp.",
+   "en": "She asked: 'What time does the lesson start?' She asked what time the lesson started.",
+   "rule": "vraagwoord-vraag: vraagwoord + bijzin"
+  }
+ ],
+ "zelf_indirect": [
+  {
+   "q": "Mijn moeder vraagt: \"Kom je zondag eten?\" (Gebruik: of)",
+   "a": [
+    "Mijn moeder vraagt of ik zondag kom eten.",
+    "Mijn moeder vraagt of ik zondag eten kom."
+   ],
+   "show": "Mijn moeder vraagt of ik zondag kom eten.",
+   "x": "<ul class=\"x-list\"><li>Een ja/nee-vraag wordt <b>of</b>.</li><li>je wordt <b>ik</b> (ik vertel het), werkwoorden achteraan: of ik zondag <b>kom eten</b>.</li></ul>",
+   "en": "My mother asks whether I'm coming to dinner on Sunday.",
+   "rule": "Indirecte rede: dat / of / vraagwoord + werkwoord achteraan"
+  },
+  {
+   "q": "De docent zegt: \"Het examen is in juni.\" (Gebruik: dat)",
+   "a": [
+    "De docent zegt dat het examen in juni is."
+   ],
+   "show": "De docent zegt dat het examen in juni is.",
+   "x": "<ul class=\"x-list\"><li>Een mededeling wordt <b>dat</b>.</li><li>Werkwoord achteraan: dat het examen in juni <b>is</b>.</li></ul>",
+   "en": "The teacher says that the exam is in June.",
+   "rule": "Indirecte rede: dat / of / vraagwoord + werkwoord achteraan"
+  },
+  {
+   "q": "Hij vraagt: \"Waar woon je?\" (Gebruik: waar)",
+   "a": [
+    "Hij vraagt waar ik woon."
+   ],
+   "show": "Hij vraagt waar ik woon.",
+   "x": "<ul class=\"x-list\"><li>Een vraag met een vraagwoord: het vraagwoord blijft (<b>waar</b>).</li><li>Geen inversie meer: waar ik <b>woon</b>.</li></ul>",
+   "en": "He asks where I live.",
+   "rule": "Indirecte rede: dat / of / vraagwoord + werkwoord achteraan"
+  },
+  {
+   "q": "Ze zei: \"Ik ben ziek.\" (Gebruik: dat)",
+   "a": [
+    "Ze zei dat ze ziek was."
+   ],
+   "show": "Ze zei dat ze ziek was.",
+   "x": "<ul class=\"x-list\"><li><b>zei</b> is verleden tijd, dus ook in de bijzin verleden tijd: ben wordt <b>was</b>.</li><li>ik wordt <b>ze</b>; werkwoord achteraan: dat ze ziek <b>was</b>.</li></ul>",
+   "en": "She said she was ill.",
+   "rule": "Indirecte rede: dat / of / vraagwoord + werkwoord achteraan"
+  },
+  {
+   "q": "De klant vraagt: \"Hoeveel kost deze jas?\" (Gebruik: hoeveel)",
+   "a": [
+    "De klant vraagt hoeveel deze jas kost."
+   ],
+   "show": "De klant vraagt hoeveel deze jas kost.",
+   "x": "<ul class=\"x-list\"><li>Vraagwoord blijft: <b>hoeveel</b>.</li><li>Werkwoord achteraan: hoeveel deze jas <b>kost</b>.</li></ul>",
+   "en": "The customer asks how much this coat costs.",
+   "rule": "Indirecte rede: dat / of / vraagwoord + werkwoord achteraan"
+  },
+  {
+   "q": "Mijn buurman vroeg: \"Heb je mijn kat gezien?\" (Gebruik: of)",
+   "a": [
+    "Mijn buurman vroeg of ik zijn kat had gezien.",
+    "Mijn buurman vroeg of ik zijn kat gezien had."
+   ],
+   "show": "Mijn buurman vroeg of ik zijn kat had gezien.",
+   "x": "<ul class=\"x-list\"><li>Ja/nee-vraag: <b>of</b>.</li><li>je wordt <b>ik</b>, mijn kat wordt <b>zijn kat</b>.</li><li>vroeg is verleden tijd: heb gezien wordt <b>had gezien</b>, achteraan.</li></ul>",
+   "en": "My neighbour asked whether I had seen his cat.",
+   "rule": "Indirecte rede: dat / of / vraagwoord + werkwoord achteraan"
+  },
+  {
+   "q": "De manager zegt: \"We moeten de kosten verlagen.\" (Gebruik: dat)",
+   "a": [
+    "De manager zegt dat we de kosten moeten verlagen.",
+    "De manager zegt dat we de kosten verlagen moeten."
+   ],
+   "show": "De manager zegt dat we de kosten moeten verlagen.",
+   "x": "<ul class=\"x-list\"><li><b>dat</b> + werkwoorden achteraan: dat we de kosten <b>moeten verlagen</b>.</li></ul>",
+   "en": "The manager says that we have to cut costs.",
+   "rule": "Indirecte rede: dat / of / vraagwoord + werkwoord achteraan"
+  },
+  {
+   "q": "Zij vraagt: \"Wanneer begint de cursus?\" (Gebruik: wanneer)",
+   "a": [
+    "Zij vraagt wanneer de cursus begint."
+   ],
+   "show": "Zij vraagt wanneer de cursus begint.",
+   "x": "<ul class=\"x-list\"><li>Vraagwoord blijft: <b>wanneer</b>.</li><li>Werkwoord achteraan: wanneer de cursus <b>begint</b>.</li></ul>",
+   "en": "She asks when the course starts.",
+   "rule": "Indirecte rede: dat / of / vraagwoord + werkwoord achteraan"
+  }
+ ],
+ "vtt": [
+  {
+   "q": "Morgen om vijf uur ___ ik het verslag af hebben.",
+   "o": [
+    "zal",
+    "heb",
+    "had"
+   ],
+   "a": "zal",
+   "x": "<ul class=\"x-list\"><li><b>zal / zullen</b> + deelwoord + <b>hebben</b> of <b>zijn</b> = iets is op een moment in de toekomst al klaar (will have done).</li><li>Morgen om vijf uur: dan is het al klaar. <b>zal</b> ... af hebben (afhebben = klaar hebben).</li></ul>",
+   "en": "By five o'clock tomorrow I will have finished the report.",
+   "rule": "Voltooid toekomende tijd: zal + deelwoord + hebben / zijn"
+  },
+  {
+   "q": "Volgend jaar zullen we hier tien jaar ___ gewoond.",
+   "o": [
+    "hebben",
+    "zijn",
+    "worden"
+   ],
+   "a": "hebben",
+   "x": "<ul class=\"x-list\"><li><b>zal / zullen</b> + deelwoord + <b>hebben</b> of <b>zijn</b> = iets is op een moment in de toekomst al klaar (will have done).</li><li>wonen gaat met <b>hebben</b> (ik heb gewoond), dus: zullen ... gewoond <b>hebben</b>.</li><li>Mag ook: zullen we hier tien jaar <b>hebben gewoond</b>.</li></ul>",
+   "en": "Next year we will have lived here for ten years.",
+   "rule": "Voltooid toekomende tijd: zal + deelwoord + hebben / zijn"
+  },
+  {
+   "q": "Als je thuiskomt, zal de film al ___ begonnen.",
+   "o": [
+    "zijn",
+    "hebben",
+    "worden"
+   ],
+   "a": "zijn",
+   "x": "<ul class=\"x-list\"><li><b>zal / zullen</b> + deelwoord + <b>hebben</b> of <b>zijn</b> = iets is op een moment in de toekomst al klaar (will have done).</li><li>beginnen gaat met <b>zijn</b> (de film is begonnen), dus: zal ... begonnen <b>zijn</b>.</li></ul>",
+   "en": "When you get home, the film will already have started.",
+   "rule": "Voltooid toekomende tijd: zal + deelwoord + hebben / zijn"
+  },
+  {
+   "q": "Hij is nog niet hier. Hij zal de trein wel ___ gemist.",
+   "o": [
+    "hebben",
+    "zijn",
+    "worden"
+   ],
+   "a": "hebben",
+   "x": "<ul class=\"x-list\"><li>Hier betekent het: <b>waarschijnlijk</b> al gebeurd (vermoeden over het verleden): Hij zal de trein wel <b>hebben gemist</b> = he has probably missed the train.</li><li>missen gaat met hebben.</li></ul>",
+   "en": "He isn't here yet. He has probably missed the train.",
+   "rule": "Voltooid toekomende tijd: zal + deelwoord + hebben / zijn"
+  },
+  {
+   "q": "Over een uur ___ de gasten al vertrokken zijn.",
+   "o": [
+    "zullen",
+    "zijn",
+    "hebben"
+   ],
+   "a": "zullen",
+   "x": "<ul class=\"x-list\"><li><b>zal / zullen</b> + deelwoord + <b>hebben</b> of <b>zijn</b> = iets is op een moment in de toekomst al klaar (will have done).</li><li>de gasten = meervoud: <b>zullen</b>; vertrekken gaat met zijn: zullen ... vertrokken zijn.</li></ul>",
+   "en": "In an hour the guests will already have left.",
+   "rule": "Voltooid toekomende tijd: zal + deelwoord + hebben / zijn"
+  },
+  {
+   "q": "Tegen de tijd dat je dit leest, zal ik al in Spanje ___.",
+   "o": [
+    "aangekomen zijn",
+    "aangekomen hebben",
+    "aankomen zijn"
+   ],
+   "a": "aangekomen zijn",
+   "x": "<ul class=\"x-list\"><li><b>zal / zullen</b> + deelwoord + <b>hebben</b> of <b>zijn</b> = iets is op een moment in de toekomst al klaar (will have done).</li><li>aankomen gaat met <b>zijn</b> (ik ben aangekomen): zal ... aangekomen zijn.</li></ul>",
+   "en": "By the time you read this, I will already have arrived in Spain.",
+   "rule": "Voltooid toekomende tijd: zal + deelwoord + hebben / zijn"
+  },
+  {
+   "q": "Ik ___ mijn huiswerk om acht uur wel gemaakt hebben.",
+   "o": [
+    "zal",
+    "ben",
+    "word"
+   ],
+   "a": "zal",
+   "x": "<ul class=\"x-list\"><li><b>zal / zullen</b> + deelwoord + <b>hebben</b> of <b>zijn</b> = iets is op een moment in de toekomst al klaar (will have done).</li><li>Eerst <b>zal</b> op plaats 2, dan deelwoord + hebben aan het eind.</li></ul>",
+   "en": "I will have done my homework by eight o'clock.",
+   "rule": "Voltooid toekomende tijd: zal + deelwoord + hebben / zijn"
+  },
+  {
+   "q": "Ze is zo moe. Ze zal wel slecht ___ geslapen.",
+   "o": [
+    "hebben",
+    "zijn",
+    "worden"
+   ],
+   "a": "hebben",
+   "x": "<ul class=\"x-list\"><li>Vermoeden: <b>zal wel ... hebben</b> + deelwoord = waarschijnlijk.</li><li>slapen gaat met hebben.</li></ul>",
+   "en": "She's so tired. She probably slept badly.",
+   "rule": "Voltooid toekomende tijd: zal + deelwoord + hebben / zijn"
+  },
+  {
+   "q": "Wat is het verschil? 'Ik zal het doen' en 'Ik zal het ___ gedaan'.",
+   "o": [
+    "hebben",
+    "zijn",
+    "worden"
+   ],
+   "a": "hebben",
+   "x": "<ul class=\"x-list\"><li><b>Ik zal het doen</b> = futurum, het gebeurt later.</li><li><b>Ik zal het hebben gedaan</b> = op een moment later is het al klaar.</li></ul>",
+   "en": "'I will do it' and 'I will have done it'.",
+   "rule": "Voltooid toekomende tijd: zal + deelwoord + hebben / zijn"
+  },
+  {
+   "q": "Eind december ___ de nieuwe brug klaar zijn.",
+   "o": [
+    "zal",
+    "is",
+    "wordt"
+   ],
+   "a": "zal",
+   "x": "<ul class=\"x-list\"><li>Gewone toekomst (futurum): zal + infinitief (zijn). Geen deelwoord nodig, want klaar is geen werkwoord.</li><li>Vergelijk: Eind december <b>zal</b> de brug <b>gebouwd zijn</b> (voltooid).</li></ul>",
+   "en": "The new bridge will be ready at the end of December.",
+   "rule": "Voltooid toekomende tijd: zal + deelwoord + hebben / zijn"
+  },
+  {
+   "q": "Als het examen voorbij is, zal ik ruim een jaar Nederlands ___.",
+   "o": [
+    "hebben gestudeerd",
+    "zijn gestudeerd",
+    "hebben studeren"
+   ],
+   "a": "hebben gestudeerd",
+   "x": "<ul class=\"x-list\"><li><b>zal / zullen</b> + deelwoord + <b>hebben</b> of <b>zijn</b> = iets is op een moment in de toekomst al klaar (will have done).</li><li>studeren gaat met hebben: <b>hebben gestudeerd</b> (of gestudeerd hebben).</li></ul>",
+   "en": "When the exam is over, I will have studied Dutch for over a year.",
+   "rule": "Voltooid toekomende tijd: zal + deelwoord + hebben / zijn"
+  },
+  {
+   "q": "De brief ___ waarschijnlijk al bezorgd zijn.",
+   "o": [
+    "zal",
+    "heeft",
+    "is"
+   ],
+   "a": "zal",
+   "x": "<ul class=\"x-list\"><li>Vermoeden over iets wat al gebeurd is, passief: <b>zal</b> ... bezorgd <b>zijn</b> = has probably been delivered.</li></ul>",
+   "en": "The letter has probably already been delivered.",
+   "rule": "Voltooid toekomende tijd: zal + deelwoord + hebben / zijn"
+  }
+ ],
+ "deelwoord_adj": [
+  {
+   "q": "De ___ prijzen maken het leven duur.",
+   "o": [
+    "stijgende",
+    "gestegen",
+    "stijgen"
+   ],
+   "a": "stijgende",
+   "x": "<ul class=\"x-list\"><li><b>Tegenwoordig deelwoord</b> (infinitief + d: stijgend, lachend) = het <b>gebeurt nu</b>, het doet het zelf.</li><li>De prijzen stijgen nu nog: <b>stijgend</b> + -e voor een de-woord.</li></ul>",
+   "en": "The rising prices make life expensive.",
+   "rule": "Deelwoord als bijvoeglijk naamwoord: de stijgende prijzen, het gestolen geld"
+  },
+  {
+   "q": "De politie heeft het ___ geld teruggevonden.",
+   "o": [
+    "gestolen",
+    "stelende",
+    "stelen"
+   ],
+   "a": "gestolen",
+   "x": "<ul class=\"x-list\"><li><b>Voltooid deelwoord</b> (gestolen, gerepareerd) = het is <b>al gebeurd</b>, vaak passief: iemand heeft het gedaan.</li><li>Iemand heeft het geld gestolen: <b>het gestolen geld</b>. Op -en eindigt het deelwoord al, dus geen extra -e.</li></ul>",
+   "en": "The police found the stolen money.",
+   "rule": "Deelwoord als bijvoeglijk naamwoord: de stijgende prijzen, het gestolen geld"
+  },
+  {
+   "q": "Het kind kwam ___ binnen.",
+   "o": [
+    "huilend",
+    "gehuild",
+    "huilende"
+   ],
+   "a": "huilend",
+   "x": "<ul class=\"x-list\"><li><b>Tegenwoordig deelwoord</b> (infinitief + d: stijgend, lachend) = het <b>gebeurt nu</b>, het doet het zelf.</li><li>Hoe kwam het kind binnen? Als bijwoord achter het werkwoord: <b>huilend</b>, zonder -e.</li></ul>",
+   "en": "The child came in crying.",
+   "rule": "Deelwoord als bijvoeglijk naamwoord: de stijgende prijzen, het gestolen geld"
+  },
+  {
+   "q": "Mijn ___ fiets doet het weer.",
+   "o": [
+    "gerepareerde",
+    "repareerde",
+    "reparerende"
+   ],
+   "a": "gerepareerde",
+   "x": "<ul class=\"x-list\"><li><b>Voltooid deelwoord</b> (gestolen, gerepareerd) = het is <b>al gebeurd</b>, vaak passief: iemand heeft het gedaan.</li><li>De fiets is gerepareerd: <b>gerepareerd</b> + -e (de fiets, mijn fiets).</li></ul>",
+   "en": "My repaired bike works again.",
+   "rule": "Deelwoord als bijvoeglijk naamwoord: de stijgende prijzen, het gestolen geld"
+  },
+  {
+   "q": "We hoorden een ___ hond in de verte.",
+   "o": [
+    "blaffende",
+    "geblaft",
+    "geblafte"
+   ],
+   "a": "blaffende",
+   "x": "<ul class=\"x-list\"><li><b>Tegenwoordig deelwoord</b> (infinitief + d: stijgend, lachend) = het <b>gebeurt nu</b>, het doet het zelf.</li><li>De hond blaft nu: <b>blaffend</b> + -e (een hond met een bijvoeglijk naamwoord: een blaffende hond).</li></ul>",
+   "en": "We heard a barking dog in the distance.",
+   "rule": "Deelwoord als bijvoeglijk naamwoord: de stijgende prijzen, het gestolen geld"
+  },
+  {
+   "q": "De ___ ramen moeten vervangen worden.",
+   "o": [
+    "gebroken",
+    "brekende",
+    "breken"
+   ],
+   "a": "gebroken",
+   "x": "<ul class=\"x-list\"><li><b>Voltooid deelwoord</b> (gestolen, gerepareerd) = het is <b>al gebeurd</b>, vaak passief: iemand heeft het gedaan.</li><li>De ramen zijn al kapot: <b>gebroken</b> (eindigt op -en, dus geen -e erbij).</li></ul>",
+   "en": "The broken windows need to be replaced.",
+   "rule": "Deelwoord als bijvoeglijk naamwoord: de stijgende prijzen, het gestolen geld"
+  },
+  {
+   "q": "Het ___ aantal fietsers zorgt voor drukte.",
+   "o": [
+    "groeiende",
+    "gegroeid",
+    "groeien"
+   ],
+   "a": "groeiende",
+   "x": "<ul class=\"x-list\"><li><b>Tegenwoordig deelwoord</b> (infinitief + d: stijgend, lachend) = het <b>gebeurt nu</b>, het doet het zelf.</li><li>Het aantal groeit nog steeds: <b>het groeiende aantal</b> (na het + bijvoeglijk naamwoord: met -e).</li></ul>",
+   "en": "The growing number of cyclists causes congestion.",
+   "rule": "Deelwoord als bijvoeglijk naamwoord: de stijgende prijzen, het gestolen geld"
+  },
+  {
+   "q": "Ik heb een ___ e-mail gekregen van de gemeente.",
+   "o": [
+    "uitgebreide",
+    "uitbreidende",
+    "uitgebreid"
+   ],
+   "a": "uitgebreide",
+   "x": "<ul class=\"x-list\"><li><b>Voltooid deelwoord</b> (gestolen, gerepareerd) = het is <b>al gebeurd</b>, vaak passief: iemand heeft het gedaan.</li><li>uitgebreid = lang en met veel details (al geschreven): <b>een uitgebreide e-mail</b> (de-woord: -e).</li></ul>",
+   "en": "I received a detailed email from the municipality.",
+   "rule": "Deelwoord als bijvoeglijk naamwoord: de stijgende prijzen, het gestolen geld"
+  },
+  {
+   "q": "Volgens de ___ minister is er geen probleem.",
+   "o": [
+    "vertrekkende",
+    "vertrokken",
+    "vertrekken"
+   ],
+   "a": "vertrekkende",
+   "x": "<ul class=\"x-list\"><li><b>Tegenwoordig deelwoord</b> (infinitief + d: stijgend, lachend) = het <b>gebeurt nu</b>, het doet het zelf.</li><li>De minister vertrekt binnenkort (is nog bezig te vertrekken): <b>de vertrekkende minister</b> = the outgoing minister.</li></ul>",
+   "en": "According to the outgoing minister there is no problem.",
+   "rule": "Deelwoord als bijvoeglijk naamwoord: de stijgende prijzen, het gestolen geld"
+  },
+  {
+   "q": "Hij las het ___ artikel nog een keer.",
+   "o": [
+    "gepubliceerde",
+    "publicerende",
+    "publiceerde"
+   ],
+   "a": "gepubliceerde",
+   "x": "<ul class=\"x-list\"><li><b>Voltooid deelwoord</b> (gestolen, gerepareerd) = het is <b>al gebeurd</b>, vaak passief: iemand heeft het gedaan.</li><li>Het artikel is al gepubliceerd: <b>het gepubliceerde artikel</b>.</li></ul>",
+   "en": "He read the published article again.",
+   "rule": "Deelwoord als bijvoeglijk naamwoord: de stijgende prijzen, het gestolen geld"
+  },
+  {
+   "q": "Ze liep ___ naar huis.",
+   "o": [
+    "zingend",
+    "gezongen",
+    "zingende"
+   ],
+   "a": "zingend",
+   "x": "<ul class=\"x-list\"><li><b>Tegenwoordig deelwoord</b> (infinitief + d: stijgend, lachend) = het <b>gebeurt nu</b>, het doet het zelf.</li><li>Hoe liep ze? Bijwoord, zonder -e: <b>zingend</b>.</li></ul>",
+   "en": "She walked home singing.",
+   "rule": "Deelwoord als bijvoeglijk naamwoord: de stijgende prijzen, het gestolen geld"
+  },
+  {
+   "q": "De ___ vergadering is verplaatst naar dinsdag.",
+   "o": [
+    "geplande",
+    "plannende",
+    "geplant"
+   ],
+   "a": "geplande",
+   "x": "<ul class=\"x-list\"><li><b>Voltooid deelwoord</b> (gestolen, gerepareerd) = het is <b>al gebeurd</b>, vaak passief: iemand heeft het gedaan.</li><li>De vergadering is gepland: <b>gepland</b> + -e. Let op: <s>geplant</s> = van planten (een boom).</li></ul>",
+   "en": "The planned meeting has been moved to Tuesday.",
+   "rule": "Deelwoord als bijvoeglijk naamwoord: de stijgende prijzen, het gestolen geld"
+  },
+  {
+   "q": "Een ___ hond bijt niet.",
+   "o": [
+    "blaffende",
+    "geblafte",
+    "geblaft"
+   ],
+   "a": "blaffende",
+   "x": "<ul class=\"x-list\"><li><b>Tegenwoordig deelwoord</b> (infinitief + d: stijgend, lachend) = het <b>gebeurt nu</b>, het doet het zelf.</li><li>Spreekwoord: Een blaffende hond bijt niet = his bark is worse than his bite.</li></ul>",
+   "en": "A barking dog doesn't bite.",
+   "rule": "Deelwoord als bijvoeglijk naamwoord: de stijgende prijzen, het gestolen geld"
+  },
+  {
+   "q": "Alle ___ formulieren kunt u hier inleveren.",
+   "o": [
+    "ingevulde",
+    "invullende",
+    "ingevuld"
+   ],
+   "a": "ingevulde",
+   "x": "<ul class=\"x-list\"><li><b>Voltooid deelwoord</b> (gestolen, gerepareerd) = het is <b>al gebeurd</b>, vaak passief: iemand heeft het gedaan.</li><li>De formulieren zijn al ingevuld: <b>de ingevulde formulieren</b>. Scheidbaar: in-ge-vuld.</li></ul>",
+   "en": "You can hand in all completed forms here.",
+   "rule": "Deelwoord als bijvoeglijk naamwoord: de stijgende prijzen, het gestolen geld"
+  },
+  {
+   "q": "De ___ situatie op de woningmarkt baart zorgen.",
+   "o": [
+    "verslechterende",
+    "verslechterd",
+    "verslechteren"
+   ],
+   "a": "verslechterende",
+   "x": "<ul class=\"x-list\"><li><b>Tegenwoordig deelwoord</b> (infinitief + d: stijgend, lachend) = het <b>gebeurt nu</b>, het doet het zelf.</li><li>De situatie wordt nog steeds slechter: <b>verslechterend</b> + -e.</li></ul>",
+   "en": "The worsening situation in the housing market is worrying.",
+   "rule": "Deelwoord als bijvoeglijk naamwoord: de stijgende prijzen, het gestolen geld"
+  }
  ]
 }
