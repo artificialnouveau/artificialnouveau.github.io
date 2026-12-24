@@ -463,7 +463,7 @@
   function renderHub() {
     stopCurrent();
     const tab = currentTab();
-    $('#hubGroups').innerHTML = quickDrillsHtml() + hubTodayHtml() + cefrSummaryHtml() +
+    $('#hubGroups').innerHTML = hubTodayHtml() + cefrSummaryHtml() +
       '<div class="hub-find"><input id="hubSearch" type="search" autocomplete="off" maxlength="40" placeholder="Zoek een onderwerp: zou, er, kleding, passief ..." aria-label="Zoek een onderwerp"></div>' +
       '<nav class="hub-tabs" role="tablist">' + TABS.map(t => '<button type="button" role="tab" class="hub-tab' + (t.id === tab ? ' on' : '') + '" aria-selected="' + (t.id === tab) + '" data-tab="' + esc(t.id) + '">' + esc(t.label) + '</button>').join('') + '</nav>' +
       '<div id="hubPanel"></div>';
@@ -681,7 +681,7 @@
       return;
     }
     const tab = currentTab();
-    if (tab === 'werk') { panel.innerHTML = hubFocusHtml() + hubCommonHtml(); return; }
+    if (tab === 'werk') { panel.innerHTML = quickDrillsHtml() + hubFocusHtml() + hubCommonHtml(); return; }
     if (tab === 'samen') { panel.innerHTML = window.SpeelhalParty.panelHtml(); return; }
     if (tab === 'verhaal') { panel.innerHTML = window.SpeelhalStory.panelHtml(); return; }
     const gr = SKILLS.find(g => g.group === tab);
@@ -698,7 +698,7 @@
     renderPanel();
   });
   document.addEventListener('input', e => { if (e.target.id === 'hubSearch') renderPanel(); });
-  // Quick drills: vervoegen, always at the top: one rule of the recipe per button, 10 quick questions
+  // Quick drills: vervoegen, at the top of Werk hieraan: one rule of the recipe per button, 10 quick questions
   function quickDrillsHtml() {
     return '<section class="hub-quick"><h2>Quick drills: vervoegen</h2><p>10 snelle vragen per regel. Je ziet de regel, een zin en typt het imperfectum en het perfectum.</p><div class="hq-btns">' +
       QUICK_DRILLS.map(q => { const l = Stats.level(Stats.get('werkwoordbaas', q.id)); return '<a class="btn btn-small" href="#/spel/werkwoordbaas/' + q.id + '">' + esc(q.short) + (l.pct != null ? ' <b>' + l.pct + '%</b>' : '') + '</a>'; }).join('') +
