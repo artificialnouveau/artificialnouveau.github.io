@@ -8413,6 +8413,78 @@
    "x": "<b>Eindelijk</b> + <b>ik ben blij</b> (nu): het is afgerond en het resultaat is nu belangrijk. Dat is perfectum: <b>heb gehaald</b>. <s>haalde</s> is voor een verhaal, en <s>had gehaald</s> heeft een ander moment in het verleden nodig.",
    "en": "I am so happy: I have finally got my driving licence!",
    "rule": "perfectum: afgerond, nu belangrijk"
+  },
+  {
+   "q": "Morgen ___ ik de hele dag thuis, dus je kunt altijd langskomen.",
+   "o": [
+    "ben",
+    "was",
+    "ben geweest"
+   ],
+   "a": "ben",
+   "x": "<b>Morgen</b> = toekomst. Met zo'n tijdwoord gebruik je gewoon de tegenwoordige tijd: <b>ben</b>. <s>was</s> en <s>ben geweest</s> zijn verleden tijd.",
+   "en": "Tomorrow I'll be at home all day, so you can drop by any time.",
+   "rule": "presens + tijdwoord: toekomst"
+  },
+  {
+   "q": "Volgende maand ___ wij ons nieuwe kantoor in Utrecht.",
+   "o": [
+    "openen",
+    "openden",
+    "hebben geopend"
+   ],
+   "a": "openen",
+   "x": "<b>Volgende maand</b> = toekomst, dus presens: <b>openen</b>. Een apart toekomstwerkwoord is niet nodig. <s>openden</s> en <s>hebben geopend</s> zijn verleden.",
+   "en": "Next month we are opening our new office in Utrecht.",
+   "rule": "presens + tijdwoord: toekomst"
+  },
+  {
+   "q": "Hij vertelde dat hij de week erna ___ beginnen met zijn nieuwe baan.",
+   "o": [
+    "zou",
+    "zal",
+    "is"
+   ],
+   "a": "zou",
+   "x": "<b>vertelde</b> is verleden tijd, en <b>de week erna</b> telt vanaf toen. Toekomst in het verleden = <b>zou</b> + infinitief. <s>zal</s> kijkt vanaf nu vooruit. <s>is beginnen</s> kan niet.",
+   "en": "He said he would start his new job the week after.",
+   "rule": "zou: toekomst in het verleden"
+  },
+  {
+   "q": "Als je om acht uur aankomt, ___ ik al vertrokken.",
+   "o": [
+    "ben",
+    "was",
+    "had"
+   ],
+   "a": "ben",
+   "x": "Iets wat in de toekomst al klaar is: de voltooid tegenwoordige tijd: ik <b>ben</b> al vertrokken. <b>vertrekken</b> gaat met zijn, dus niet <s>had</s>. <s>was</s> is verleden en past niet bij als je aankomt.",
+   "en": "When you arrive at eight, I will already have left.",
+   "rule": "perfectum voor iets wat in de toekomst klaar is"
+  },
+  {
+   "q": "Volgens de planning ___ het nieuwe ziekenhuis in 2028 klaar zijn.",
+   "o": [
+    "zal",
+    "is",
+    "wordt"
+   ],
+   "a": "zal",
+   "x": "Een formele voorspelling met <b>zijn</b> erbij: <b>zal ... zijn</b>. <s>is ... zijn</s> en <s>wordt ... zijn</s> kunnen niet: dan heb je twee keer een vorm van zijn.",
+   "en": "According to the planning, the new hospital will be finished in 2028.",
+   "rule": "zullen: formele voorspelling"
+  },
+  {
+   "q": "Toen ik hem in januari sprak, ___ hij nog niet dat hij in maart vader zou worden.",
+   "o": [
+    "wist",
+    "weet",
+    "heeft geweten"
+   ],
+   "a": "wist",
+   "x": "Het verhaal speelt in het verleden (<b>Toen ik hem sprak</b>): imperfectum <b>wist</b>. De toekomst vanuit toen staat al in de zin: <b>zou worden</b>. <s>weet</s> is nu, <s>heeft geweten</s> past niet bij toen.",
+   "en": "When I spoke to him in January, he didn't know yet that he would become a father in March.",
+   "rule": "imperfectum + zou in een verhaal"
   }
  ],
  "tijden_contrast": [
@@ -14965,7 +15037,8 @@
      "a": "advies geven",
      "x": "De alinea begint met <i>Deskundigen adviseren daarom ...</i> en zegt wat <i>verstandig</i> is. De schrijver geeft dus advies."
     }
-   ]
+   ],
+   "level": "B2"
   },
   {
    "title": "Statiegeld op blikjes",
@@ -15015,7 +15088,8 @@
      "a": "problemen aan het begin die later vanzelf verdwijnen",
      "x": "De zin zegt: <i>kinderziektes die vanzelf verdwijnen</i>. Het gaat over de volle en kapotte automaten, dus over problemen in de beginperiode, niet over echte ziektes."
     }
-   ]
+   ],
+   "level": "B2"
   },
   {
    "title": "Jongeren slapen te weinig",
@@ -15065,7 +15139,8 @@
      "a": "Een latere begintijd is niet genoeg; ouders moeten ook helpen.",
      "x": "<i>Een deel van hen gaat gewoon later naar bed. Volgens slaapexperts moeten ouders <b>dus ook</b> een rol spelen.</i> <b>Ook</b> laat zien: de school alleen is niet genoeg."
     }
-   ]
+   ],
+   "level": "B2"
   },
   {
    "title": "Kinderen lezen steeds minder",
@@ -15115,7 +15190,8 @@
      "a": "Kinderen goede voorbeelden en boeken geven werkt beter dan vertellen dat lezen belangrijk is.",
      "x": "Het woord <b>dus</b> verbindt deze zin met de zin ervoor: kinderen die worden voorgelezen of hun ouders zien lezen, gaan vaker lezen. Een <i>preek</i> is hier een lang moreel verhaal, dus: doen werkt beter dan praten."
     }
-   ]
+   ],
+   "level": "B2"
   },
   {
    "title": "Vrijwilligers tegen eenzaamheid",
@@ -15165,7 +15241,8 @@
      "a": "Vrijwilligers helpen tegen eenzaamheid bij ouderen, maar er zijn er te weinig.",
      "x": "De tekst noemt het probleem (eenzaamheid), de oplossing (vrijwilligers), de voordelen en het grootste probleem: <i>er zijn te weinig vrijwilligers</i>. Het antwoord over nieuwkomers is maar een detail."
     }
-   ]
+   ],
+   "level": "B2"
   },
   {
    "title": "Minder eten weggooien",
@@ -15214,6 +15291,995 @@
      ],
      "a": "de lezer tips geven om minder eten weg te gooien",
      "x": "De alinea begint met <i>Er zijn eenvoudige manieren om verspilling te voorkomen</i> en geeft dan opdrachten (gebiedende wijs): <i>Maak, Bewaar, kijk, ruik en proef</i>. Dat zijn tips."
+    }
+   ],
+   "level": "B2"
+  },
+  {
+   "title": "Brief van de gemeente: nieuwe afvalinzameling",
+   "level": "B1",
+   "text": "Gemeente Amersfoort, afdeling Afval en Grondstoffen\nAmersfoort, 14 januari 2027\nOnderwerp: wijzigingen in de afvalinzameling vanaf 1 maart 2027\n\nBeste bewoner,\n\nVanaf 1 maart 2027 verandert de manier waarop wij het afval in uw wijk ophalen. Nog steeds komt er veel plastic, papier en groente-, fruit- en tuinafval (gft) bij het restafval terecht. Dat is zonde, want deze stoffen kunnen opnieuw worden gebruikt. Daarom halen wij het restafval voortaan minder vaak op.\n\nWat verandert er?\n- De grijze container (restafval) wordt nog maar één keer per vier weken geleegd, in plaats van één keer per twee weken.\n- De groene container (gft) wordt van april tot en met oktober elke week geleegd. In de andere maanden blijft dat één keer per twee weken.\n- Plastic, blik en drinkpakken (pmd) halen wij elke twee weken op in oranje zakken. Deze zakken kunt u gratis afhalen bij het Stadhuis en in de bibliotheek.\n\nWat moet u doen?\nZet uw container op de ophaaldag vóór 7.30 uur aan de straat, met de handgreep naar de weg. Containers die later buiten staan, worden niet geleegd. De nieuwe ophaaldagen voor uw adres vindt u vanaf 1 februari in de app Afvalwijzer of op www.amersfoort.nl/afval.\n\nHeeft u een groot gezin of kinderen die nog luiers dragen? Dan kunt u een extra grijze container aanvragen. Dit kost € 45 per jaar. Vul daarvoor vóór 15 februari het formulier op onze website in.\n\nHeeft u vragen? Bel dan 14 033, op werkdagen van 8.30 tot 17.00 uur.\n\nMet vriendelijke groet,\n\nM. de Vries\nTeamleider Afval en Grondstoffen",
+   "questions": [
+    {
+     "q": "Waarom verandert de gemeente de afvalinzameling?",
+     "o": [
+      "Er belandt te veel afval dat gerecycled kan worden bij het restafval.",
+      "Er zijn te weinig vuilniswagens in Amersfoort.",
+      "Bewoners hebben geklaagd over volle containers.",
+      "De gemeente wil de afvalstoffenheffing verlagen."
+     ],
+     "a": "Er belandt te veel afval dat gerecycled kan worden bij het restafval.",
+     "x": "De brief zegt: <i>Nog steeds komt er veel plastic, papier en ... gft ... bij het restafval terecht. Dat is zonde, want deze stoffen kunnen opnieuw worden gebruikt.</i> <b>Daarom</b> wordt restafval minder vaak opgehaald. Over vuilniswagens of klachten staat niets in de brief.",
+     "rule": "Hoofdgedachte"
+    },
+    {
+     "q": "Hoe vaak wordt de groene container in juli geleegd?",
+     "o": [
+      "elke week",
+      "één keer per twee weken",
+      "één keer per vier weken",
+      "twee keer per week"
+     ],
+     "a": "elke week",
+     "x": "Juli valt in de periode <i>van april tot en met oktober</i>: dan wordt de groene container <i>elke week geleegd</i>. Eén keer per twee weken geldt alleen in de andere maanden.",
+     "rule": "Detail"
+    },
+    {
+     "q": "Wat moet u doen als u twee kleine kinderen met luiers heeft en uw restafval niet meer in de container past?",
+     "o": [
+      "vóór 15 februari via de website een tweede grijze container aanvragen",
+      "het extra restafval in oranje zakken naast de container zetten",
+      "de gemeente bellen om de container vaker te laten legen",
+      "het restafval naar het Stadhuis brengen"
+     ],
+     "a": "vóór 15 februari via de website een tweede grijze container aanvragen",
+     "x": "<i>Heeft u een groot gezin of kinderen die nog luiers dragen? Dan kunt u een extra grijze container aanvragen.</i> Dat doet u met het formulier op de website, <i>vóór 15 februari</i>. De oranje zakken zijn alleen voor pmd.",
+     "rule": "Wat moet u doen"
+    },
+    {
+     "q": "Waar verwijst 'deze stoffen' in de eerste alinea na de aanhef naar?",
+     "o": [
+      "plastic, papier en gft-afval",
+      "het restafval",
+      "de grijze containers",
+      "de oranje zakken"
+     ],
+     "a": "plastic, papier en gft-afval",
+     "x": "De zin ervoor noemt <i>plastic, papier en groente-, fruit- en tuinafval (gft)</i>. Die <b>stoffen</b> kunnen opnieuw worden gebruikt. Restafval kan juist niet opnieuw worden gebruikt.",
+     "rule": "Verwijswoord"
+    }
+   ]
+  },
+  {
+   "title": "Huisregels wooncomplex De Lindehof",
+   "level": "B1",
+   "text": "Welkom in De Lindehof in Utrecht! In ons complex wonen 64 huishoudens dicht bij elkaar. Om het voor iedereen prettig te houden, hebben de bewonerscommissie en de woningcorporatie samen deze huisregels opgesteld.\n\nGeluid\nTussen 22.00 en 7.00 uur moet het rustig zijn in het gebouw. Zet muziek en televisie dan zacht. Wilt u een feestje geven? Hang dan minstens een week van tevoren een briefje in de hal en laat uw buren weten tot hoe laat het duurt. Klussen met een boor of hamer mag alleen op werkdagen van 8.00 tot 20.00 uur en op zaterdag van 9.00 tot 17.00 uur. Op zondag mag u niet klussen.\n\nGemeenschappelijke ruimtes\nDe hal, de trappen en de galerijen zijn van iedereen. Zet hier geen fietsen, kinderwagens of vuilniszakken neer. Bij brand moet iedereen snel naar buiten kunnen. Spullen die in de weg staan, laat de huismeester na één waarschuwing weghalen. Fietsen stalt u in de fietsenkelder onder het gebouw. Daarvoor heeft u een pasje nodig.\n\nAfval\nGrofvuil, zoals oude meubels of een kapotte wasmachine, mag niet naast de containers worden gezet. U kunt het gratis laten ophalen door de gemeente of zelf naar het afvalbrengstation brengen.\n\nHuisdieren\nKatten en kleine honden zijn toegestaan. Houd uw hond in het gebouw en op het binnenterrein altijd aan de lijn en ruim poep direct op.\n\nStoringen en vragen\nIs de lift kapot of brandt er geen licht in het trappenhuis? Meld dit bij de huismeester, de heer Bakker. Hij is op dinsdag en donderdag van 9.00 tot 12.00 uur aanwezig in de beheerruimte op de begane grond. Bij spoed buiten deze tijden belt u de storingsdienst van de woningcorporatie: 030 - 760 44 00.",
+   "questions": [
+    {
+     "q": "Wat is het doel van deze tekst?",
+     "o": [
+      "bewoners laten weten aan welke afspraken zij zich moeten houden",
+      "nieuwe bewoners zoeken voor het complex",
+      "klachten over buren verzamelen",
+      "bewoners uitnodigen voor een vergadering van de bewonerscommissie"
+     ],
+     "a": "bewoners laten weten aan welke afspraken zij zich moeten houden",
+     "x": "De tekst bestaat uit <b>huisregels</b>, opgesteld <i>om het voor iedereen prettig te houden</i>. De bewonerscommissie wordt wel genoemd, maar er is geen uitnodiging voor een vergadering.",
+     "rule": "Bedoeling schrijver"
+    },
+    {
+     "q": "U wilt op zaterdagavond uw verjaardag vieren met vrienden. Wat moet u doen?",
+     "o": [
+      "minimaal zeven dagen vooraf een briefje in de hal hangen en melden hoe laat het feest afgelopen is",
+      "de huismeester om toestemming vragen",
+      "het feest melden bij de storingsdienst",
+      "al uw buren uitnodigen voor het feest"
+     ],
+     "a": "minimaal zeven dagen vooraf een briefje in de hal hangen en melden hoe laat het feest afgelopen is",
+     "x": "<i>Wilt u een feestje geven? Hang dan minstens een week van tevoren een briefje in de hal en laat uw buren weten tot hoe laat het duurt.</i> Toestemming van de huismeester is niet nodig.",
+     "rule": "Wat moet u doen"
+    },
+    {
+     "q": "Mag u op zondagmiddag een gat in de muur boren voor een kast?",
+     "o": [
+      "Nee, op zondag is klussen niet toegestaan.",
+      "Ja, tussen 9.00 en 17.00 uur.",
+      "Ja, als u uw buren een week van tevoren waarschuwt.",
+      "Alleen met toestemming van de huismeester."
+     ],
+     "a": "Nee, op zondag is klussen niet toegestaan.",
+     "x": "De regels zeggen: <i>Op zondag mag u niet klussen.</i> De tijden van 9.00 tot 17.00 uur gelden alleen voor <b>zaterdag</b>.",
+     "rule": "Detail"
+    },
+    {
+     "q": "U wilt van een oude bank af. Onder welk kopje leest u wat u daarmee moet doen?",
+     "o": [
+      "Afval",
+      "Gemeenschappelijke ruimtes",
+      "Storingen en vragen",
+      "Geluid"
+     ],
+     "a": "Afval",
+     "x": "Een oude bank is <b>grofvuil</b>. Onder <b>Afval</b> staat: <i>Grofvuil, zoals oude meubels of een kapotte wasmachine, mag niet naast de containers worden gezet.</i> Onder Gemeenschappelijke ruimtes gaat het over spullen in de hal, niet over weggooien.",
+     "rule": "Tekstopbouw"
+    }
+   ]
+  },
+  {
+   "title": "Vacature: medewerker klantenservice",
+   "level": "B1",
+   "text": "Medewerker klantenservice (24 tot 32 uur per week)\nVeloNoord, Zwolle\n\nWie zijn wij?\nVeloNoord verkoopt en repareert elektrische fietsen. We hebben twaalf winkels in Overijssel en Drenthe en een webwinkel. Ons team van 140 collega's helpt elk jaar ruim 30.000 klanten.\n\nWat ga je doen?\nAls medewerker klantenservice ben je het eerste aanspreekpunt voor onze klanten. Je beantwoordt vragen via de telefoon, e-mail en chat. Je plant reparaties in, regelt garantieaanvragen en houdt klanten op de hoogte als een bestelling later komt dan verwacht. Bij technische vragen overleg je met onze monteurs in de werkplaats.\n\nWat vragen wij?\n- een mbo-diploma op niveau 3 of 4\n- goede beheersing van het Nederlands, in woord en geschrift; Engels of Duits is een pluspunt\n- je bent klantvriendelijk en blijft rustig als een klant boos is\n- je kunt minstens één zaterdag per maand werken\nErvaring met fietsen is niet nodig. Je krijgt bij ons een inwerkperiode van vier weken.\n\nWat bieden wij?\n- een salaris van € 2.450 tot € 2.900 bruto per maand bij 36 uur, afhankelijk van je ervaring\n- 25 vakantiedagen bij een volledige werkweek\n- een jaarcontract met uitzicht op een vast contract\n- 40 procent personeelskorting op een nieuwe e-bike\n- na je inwerkperiode de mogelijkheid om één dag per week thuis te werken\n\nInteresse?\nStuur je cv en een korte motivatie vóór 31 januari 2027 naar vacatures@velonoord.nl, ter attentie van Sanne Hoekstra. De eerste gesprekken zijn in de week van 8 februari. Een assessment kan onderdeel zijn van de procedure. Heb je eerst nog een vraag over de functie? Bel Sanne op 038 - 420 55 10.",
+   "questions": [
+    {
+     "q": "Welke taak hoort NIET bij deze functie?",
+     "o": [
+      "zelf fietsen repareren in de werkplaats",
+      "afspraken voor reparaties maken",
+      "klanten informeren als hun bestelling vertraging heeft",
+      "vragen van klanten via de chat beantwoorden"
+     ],
+     "a": "zelf fietsen repareren in de werkplaats",
+     "x": "Je <i>plant reparaties in</i>, maar het repareren zelf doen de monteurs: <i>Bij technische vragen overleg je met onze monteurs in de werkplaats.</i> De andere drie taken staan onder <b>Wat ga je doen?</b>",
+     "rule": "Detail"
+    },
+    {
+     "q": "Welke uitspraak over de eisen is juist?",
+     "o": [
+      "Je hoeft niets van fietsen te weten om te solliciteren.",
+      "Je moet Duits kunnen spreken.",
+      "Je moet een hbo-diploma hebben.",
+      "Je werkt nooit in het weekend."
+     ],
+     "a": "Je hoeft niets van fietsen te weten om te solliciteren.",
+     "x": "De vacature zegt: <i>Ervaring met fietsen is niet nodig.</i> Duits is alleen <b>een pluspunt</b>, geen eis, en je werkt <i>minstens één zaterdag per maand</i>.",
+     "rule": "Detail"
+    },
+    {
+     "q": "Wat moet u doen als u op deze vacature wilt reageren?",
+     "o": [
+      "vóór 31 januari uw cv en motivatie naar Sanne Hoekstra mailen",
+      "Sanne Hoekstra bellen voor een afspraak",
+      "langskomen in een van de winkels van VeloNoord",
+      "in de week van 8 februari een assessment doen"
+     ],
+     "a": "vóór 31 januari uw cv en motivatie naar Sanne Hoekstra mailen",
+     "x": "<i>Stuur je cv en een korte motivatie vóór 31 januari 2027 naar vacatures@velonoord.nl, ter attentie van Sanne Hoekstra.</i> Bellen kan alleen <b>als je eerst nog een vraag hebt</b>; de week van 8 februari is voor de gesprekken.",
+     "rule": "Wat moet u doen"
+    },
+    {
+     "q": "Vanaf wanneer mag een nieuwe medewerker één dag per week thuiswerken?",
+     "o": [
+      "na de eerste vier weken",
+      "vanaf de eerste werkdag",
+      "na een jaar, als het contract vast wordt",
+      "alleen op zaterdag"
+     ],
+     "a": "na de eerste vier weken",
+     "x": "Thuiswerken kan <i>na je inwerkperiode</i>, en die duurt <i>vier weken</i>. Het vaste contract heeft niets met thuiswerken te maken.",
+     "rule": "Detail"
+    }
+   ]
+  },
+  {
+   "title": "Bijsluiter: ibuprofen 400 mg",
+   "level": "B1",
+   "text": "Lees deze bijsluiter goed voordat u dit middel gaat gebruiken. Bewaar de bijsluiter, misschien heeft u hem later weer nodig.\n\n3. Hoe neemt u dit middel in?\nGebruik dit middel altijd precies zoals beschreven in deze bijsluiter of zoals uw arts of apotheker u dat heeft verteld. Twijfelt u? Neem dan contact op met uw arts of apotheker.\n\nVolwassenen en jongeren vanaf 12 jaar (vanaf 40 kg): neem 1 tablet van 400 mg per keer. Wacht minstens 6 uur voordat u een nieuwe tablet neemt. Neem niet meer dan 3 tabletten (1200 mg) per 24 uur.\n\nDit middel is niet geschikt voor kinderen jonger dan 12 jaar. Voor hen zijn er andere sterktes, bijvoorbeeld een drankje.\n\nSlik de tablet heel door met een glas water. Neem de tablet bij voorkeur tijdens of direct na de maaltijd. Zo heeft u minder kans op maagklachten.\n\nGebruik dit middel zo kort mogelijk. Heeft u na 3 dagen nog koorts, of na 5 dagen nog pijn? Raadpleeg dan uw arts.\n\nHeeft u te veel van dit middel ingenomen?\nNeem direct contact op met uw arts of de huisartsenpost, ook als u zich goed voelt. Mogelijke verschijnselen zijn misselijkheid, buikpijn, hoofdpijn en duizeligheid.\n\nBent u vergeten dit middel in te nemen?\nNeem de tablet alsnog in zodra u eraan denkt. Neem nooit twee tabletten tegelijk om een vergeten tablet in te halen.\n\n4. Mogelijke bijwerkingen\nZoals elk geneesmiddel kan ook dit middel bijwerkingen hebben. Niet iedereen krijgt daarmee te maken. Stop met het gebruik en neem meteen contact op met een arts als u zwarte ontlasting heeft of bloed braakt.",
+   "questions": [
+    {
+     "q": "U neemt om 8.00 uur een tablet. Wanneer mag u op zijn vroegst de volgende tablet nemen?",
+     "o": [
+      "om 14.00 uur",
+      "om 10.00 uur",
+      "om 12.00 uur",
+      "om 20.00 uur"
+     ],
+     "a": "om 14.00 uur",
+     "x": "De bijsluiter zegt: <i>Wacht minstens 6 uur voordat u een nieuwe tablet neemt.</i> 8.00 uur plus 6 uur is <b>14.00 uur</b>. Om 20.00 uur mag ook, maar dat is niet het vroegste moment.",
+     "rule": "Detail"
+    },
+    {
+     "q": "Waarom kunt u de tablet het best bij het eten innemen?",
+     "o": [
+      "Dan is de kans kleiner dat u last van uw maag krijgt.",
+      "Dan werkt het middel sneller.",
+      "Dan kunt u de tablet makkelijker doorslikken.",
+      "Dan wordt u minder snel duizelig."
+     ],
+     "a": "Dan is de kans kleiner dat u last van uw maag krijgt.",
+     "x": "<i>Neem de tablet bij voorkeur tijdens of direct na de maaltijd. Zo heeft u minder kans op maagklachten.</i> <b>Zo</b> geeft het doel aan. Duizeligheid hoort bij te veel innemen, niet bij het eten.",
+     "rule": "Detail"
+    },
+    {
+     "q": "Wat moet u doen als u na vijf dagen nog steeds pijn heeft?",
+     "o": [
+      "contact opnemen met uw dokter",
+      "voortaan twee tabletten per keer nemen",
+      "overstappen op het drankje",
+      "nog een paar dagen doorgaan en dan stoppen"
+     ],
+     "a": "contact opnemen met uw dokter",
+     "x": "<i>Heeft u na 3 dagen nog koorts, of na 5 dagen nog pijn? Raadpleeg dan uw arts.</i> <b>Raadplegen</b> betekent om advies vragen. Het drankje is bedoeld voor kinderen jonger dan 12 jaar.",
+     "rule": "Wat moet u doen"
+    },
+    {
+     "q": "Waar verwijst 'Voor hen' in de alinea over kinderen naar?",
+     "o": [
+      "kinderen jonger dan 12 jaar",
+      "volwassenen",
+      "jongeren vanaf 12 jaar",
+      "mensen die zwaarder zijn dan 40 kg"
+     ],
+     "a": "kinderen jonger dan 12 jaar",
+     "x": "De zin ervoor: <i>Dit middel is niet geschikt voor kinderen jonger dan 12 jaar.</i> <b>Voor hen</b> (die kinderen) zijn er andere sterktes. Jongeren vanaf 12 jaar mogen de tablet juist wel gebruiken.",
+     "rule": "Verwijswoord"
+    }
+   ]
+  },
+  {
+   "title": "E-mail van de zwemvereniging: andere trainingstijden",
+   "level": "B1",
+   "text": "Van: Secretariaat Zwemvereniging De Dolfijn\nAan: leden en ouders van jeugdleden\nOnderwerp: nieuwe trainingstijden vanaf 3 februari\n\nBeste leden en ouders,\n\nZwembad De Houtvaart in Haarlem krijgt in februari en maart groot onderhoud. Het wedstrijdbad krijgt een nieuwe vloer en nieuwe verlichting. Het zwembad is daarom van maandag 3 februari tot en met zondag 30 maart gesloten. Gelukkig mogen wij in die periode trainen in het zwembad van Sportcentrum Haarlem-Oost.\n\nDit betekent wel dat de trainingstijden veranderen:\n- Jeugd tot 12 jaar: woensdag van 17.00 tot 18.00 uur (was: dinsdag van 17.30 tot 18.30 uur)\n- Jeugd van 12 tot 18 jaar: woensdag van 18.00 tot 19.15 uur en zaterdag van 8.00 tot 9.15 uur\n- Masters (volwassenen): donderdag van 20.30 tot 21.30 uur\n\nDe zaterdagtraining voor de jongste groep vervalt in deze periode. Als compensatie organiseren we op zaterdag 15 maart een gratis zwemclinic voor deze groep.\n\nLet op: in Haarlem-Oost zijn de kleedkamers alleen bereikbaar met een toegangspasje. Uw kind krijgt dit pasje bij de eerste training van de trainer. Bent u het pasje kwijt? Dan kost een nieuw pasje € 7,50.\n\nKan uw kind op het nieuwe tijdstip niet trainen? Laat het dan vóór 25 januari weten via secretariaat@dedolfijn-haarlem.nl. We kijken dan of uw kind tijdelijk met een andere groep mee kan trainen. Een gedeeltelijke terugbetaling van de contributie is helaas niet mogelijk.\n\nVanaf 1 april trainen alle groepen weer op de vertrouwde tijden in De Houtvaart.\n\nSportieve groet,\nIngrid Postma\nSecretaris",
+   "questions": [
+    {
+     "q": "Waarom veranderen de trainingstijden?",
+     "o": [
+      "Het eigen zwembad is twee maanden dicht vanwege een verbouwing.",
+      "De vereniging heeft er veel nieuwe leden bij gekregen.",
+      "De trainers kunnen op dinsdag niet meer.",
+      "Het zwembad in Haarlem-Oost is goedkoper."
+     ],
+     "a": "Het eigen zwembad is twee maanden dicht vanwege een verbouwing.",
+     "x": "De Houtvaart krijgt <i>groot onderhoud</i> en is <i>van maandag 3 februari tot en met zondag 30 maart gesloten</i>. Over nieuwe leden of kosten staat niets in de e-mail.",
+     "rule": "Hoofdgedachte"
+    },
+    {
+     "q": "Uw dochter is 9 jaar. Wanneer traint zij in februari?",
+     "o": [
+      "op woensdag van 17.00 tot 18.00 uur",
+      "op dinsdag van 17.30 tot 18.30 uur",
+      "op woensdag en op zaterdag",
+      "alleen op zaterdag 15 maart"
+     ],
+     "a": "op woensdag van 17.00 tot 18.00 uur",
+     "x": "Voor <i>Jeugd tot 12 jaar</i> geldt: <i>woensdag van 17.00 tot 18.00 uur</i>. Dinsdag was de oude tijd, en woensdag plus zaterdag geldt voor de groep van 12 tot 18 jaar.",
+     "rule": "Detail"
+    },
+    {
+     "q": "Wat moet u doen als uw zoon op het nieuwe tijdstip niet kan trainen?",
+     "o": [
+      "voor 25 januari een e-mail sturen naar het secretariaat",
+      "een nieuw toegangspasje aanvragen",
+      "het bij de eerste training tegen de trainer zeggen",
+      "een deel van de contributie terugvragen"
+     ],
+     "a": "voor 25 januari een e-mail sturen naar het secretariaat",
+     "x": "<i>Kan uw kind op het nieuwe tijdstip niet trainen? Laat het dan vóór 25 januari weten via secretariaat@dedolfijn-haarlem.nl.</i> Geld terugvragen kan niet: <i>terugbetaling ... is helaas niet mogelijk</i>.",
+     "rule": "Wat moet u doen"
+    },
+    {
+     "q": "Waar verwijst 'deze groep' in de zin over de zwemclinic naar?",
+     "o": [
+      "de jeugdleden jonger dan 12 jaar",
+      "de jeugdleden van 12 tot 18 jaar",
+      "de masters",
+      "alle leden van de vereniging"
+     ],
+     "a": "de jeugdleden jonger dan 12 jaar",
+     "x": "De zin ervoor gaat over <i>de jongste groep</i>, waarvan de zaterdagtraining vervalt. Voor <b>deze groep</b> is de clinic de compensatie. De groep van 12 tot 18 jaar behoudt de zaterdagtraining.",
+     "rule": "Verwijswoord"
+    }
+   ]
+  },
+  {
+   "title": "Bibliotheek Gouda: openingstijden en regels",
+   "level": "B1",
+   "text": "Openingstijden vestiging Centrum\nmaandag: 12.00 tot 18.00 uur\ndinsdag tot en met vrijdag: 10.00 tot 20.00 uur\nzaterdag: 10.00 tot 17.00 uur\nzondag: 12.00 tot 16.00 uur (alleen van oktober tot en met april)\nOp feestdagen is de bibliotheek gesloten. Rond Kerst en Oud en Nieuw gelden aangepaste tijden; die vindt u in december op deze pagina.\n\nLenen en terugbrengen\nMet een abonnement leent u boeken, tijdschriften en dvd's voor drie weken. U kunt de uitleentermijn twee keer verlengen via Mijn Bibliotheek of de app, behalve als iemand anders het boek heeft gereserveerd. Brengt u iets te laat terug? Dan betaalt u € 0,25 per boek per dag. Kinderen en jongeren tot 18 jaar betalen geen boete.\nBuiten de openingstijden kunt u boeken inleveren via de inleverbus naast de hoofdingang. Dvd's en spellen horen niet in de bus; die levert u in bij de balie.\n\nStuderen en werken\nOp de eerste verdieping is een stilteruimte met 40 werkplekken. Hier mag u niet bellen en niet praten. Overal in het gebouw is gratis wifi, zonder wachtwoord. Wilt u met een groepje samenwerken? Reserveer dan een studiekamer voor maximaal drie uur. Dit kan alleen online en is gratis voor leden.\n\nEten en drinken\nEen flesje water of een kop koffie uit ons café mag u meenemen naar de leeszaal. Warme maaltijden en eten met een sterke geur eet u in het café op de begane grond.\n\nTaalhuis\nWilt u beter Nederlands leren lezen, schrijven of spreken? Of heeft u hulp nodig met de computer of met DigiD? Kom dan naar het Taalhuis, elke woensdag en donderdag van 10.00 tot 12.00 uur. U hoeft geen lid te zijn en het is gratis.",
+   "questions": [
+    {
+     "q": "Het is zondag 13 juni. Kunt u naar de bibliotheek?",
+     "o": [
+      "Nee, in juni is de bibliotheek op zondag gesloten.",
+      "Ja, van 12.00 tot 16.00 uur.",
+      "Ja, van 10.00 tot 17.00 uur.",
+      "Alleen voor het Taalhuis."
+     ],
+     "a": "Nee, in juni is de bibliotheek op zondag gesloten.",
+     "x": "Op zondag is de bibliotheek open <i>alleen van oktober tot en met april</i>. Juni valt daar niet in. Van 10.00 tot 17.00 uur is de zaterdag.",
+     "rule": "Detail"
+    },
+    {
+     "q": "Wat moet u doen als u na sluitingstijd een geleende dvd wilt terugbrengen?",
+     "o": [
+      "wachten tot de bibliotheek weer open is en de dvd bij de balie afgeven",
+      "de dvd in de inleverbus naast de hoofdingang doen",
+      "de dvd online inleveren via Mijn Bibliotheek",
+      "de dvd in het café achterlaten"
+     ],
+     "a": "wachten tot de bibliotheek weer open is en de dvd bij de balie afgeven",
+     "x": "De bus is alleen voor boeken: <i>Dvd's en spellen horen niet in de bus; die levert u in bij de balie.</i> De balie is alleen open tijdens de openingstijden. Online kunt u alleen <b>verlengen</b>, niet inleveren.",
+     "rule": "Wat moet u doen"
+    },
+    {
+     "q": "Welke uitspraak over de studiekamers is juist?",
+     "o": [
+      "U kunt ze via internet reserveren voor hooguit drie uur.",
+      "Ze liggen in de stilteruimte op de eerste verdieping.",
+      "U kunt ze bij de balie reserveren.",
+      "Leden betalen een kleine vergoeding."
+     ],
+     "a": "U kunt ze via internet reserveren voor hooguit drie uur.",
+     "x": "<i>Reserveer dan een studiekamer voor maximaal drie uur. Dit kan alleen online en is gratis voor leden.</i> In de stilteruimte mag je juist niet praten, dus samenwerken gebeurt daar niet.",
+     "rule": "Detail"
+    },
+    {
+     "q": "Uw zoon van 15 brengt een boek vier dagen te laat terug. Hoeveel moet hij betalen?",
+     "o": [
+      "niets",
+      "€ 0,25",
+      "€ 1,00",
+      "€ 1,25"
+     ],
+     "a": "niets",
+     "x": "Normaal is het <i>€ 0,25 per boek per dag</i>, maar: <i>Kinderen en jongeren tot 18 jaar betalen geen boete.</i> € 1,00 zou het bedrag voor een volwassene zijn.",
+     "rule": "Detail"
+    }
+   ]
+  },
+  {
+   "title": "E-mail van het energiebedrijf: meterstanden doorgeven",
+   "level": "B1",
+   "text": "Van: Stroomwijs Energie\nAan: dhr. E. Yilmaz\nOnderwerp: geef uw meterstanden aan ons door\n\nBeste heer Yilmaz,\n\nUw contract voor stroom en gas loopt elk jaar van 15 februari tot 15 februari. Binnenkort maken wij daarom uw jaarafrekening op. Hiervoor hebben wij uw meterstanden van 15 februari 2027 nodig.\n\nOp uw adres (Vechtstraat 22, Utrecht) is geen slimme meter aanwezig. Wij kunnen uw meterstanden dus niet op afstand uitlezen. Wilt u ze zelf aan ons doorgeven? Dat kan van 8 tot en met 22 februari. Het gaat om:\n- de stand van uw elektriciteitsmeter (bij twee telwerken: zowel normaal als dal)\n- de stand van uw gasmeter (alleen de cijfers vóór de komma)\n\nHoe geeft u de standen door?\nLog in op Mijn Stroomwijs of open de Stroomwijs-app en kies 'Meterstanden'. Maak bij voorkeur ook een foto van uw meters. Zo voorkomt u fouten bij het overnemen van de cijfers.\n\nWat gebeurt er als u niets doorgeeft?\nOntvangen wij uw standen niet op tijd, dan maken wij een schatting op basis van uw verbruik in eerdere jaren. Deze schatting kan hoger of lager zijn dan uw werkelijke verbruik. U moet dan misschien later onverwacht bijbetalen.\n\nUw jaarafrekening ontvangt u uiterlijk zes weken na de afleesdatum per e-mail. Daarin ziet u ook uw nieuwe maandbedrag. Krijgt u geld terug? Dan staat dat binnen tien werkdagen op uw rekening.\n\nWilt u gratis een slimme meter laten plaatsen? Dat kunt u aanvragen bij uw netbeheerder. Dan hoeft u in de toekomst geen standen meer door te geven.\n\nMet vriendelijke groet,\nKlantenservice Stroomwijs Energie",
+   "questions": [
+    {
+     "q": "Waarom krijgt meneer Yilmaz deze e-mail?",
+     "o": [
+      "Het energiebedrijf kan zijn meter niet automatisch aflezen en heeft de standen nodig voor de jaarafrekening.",
+      "Hij heeft een slimme meter aangevraagd.",
+      "Zijn contract met Stroomwijs stopt op 15 februari.",
+      "Hij heeft het afgelopen jaar te weinig betaald."
+     ],
+     "a": "Het energiebedrijf kan zijn meter niet automatisch aflezen en heeft de standen nodig voor de jaarafrekening.",
+     "x": "Stroomwijs maakt <i>binnenkort ... uw jaarafrekening</i> en zegt: <i>Op uw adres ... is geen slimme meter aanwezig.</i> Het contract stopt niet: het <i>loopt elk jaar van 15 februari tot 15 februari</i>.",
+     "rule": "Hoofdgedachte"
+    },
+    {
+     "q": "Wat moet meneer Yilmaz doen?",
+     "o": [
+      "tussen 8 en 22 februari zijn standen via de website of de app invoeren",
+      "op 15 februari een monteur binnenlaten",
+      "een foto van zijn meters per post opsturen",
+      "zijn netbeheerder bellen voor de standen"
+     ],
+     "a": "tussen 8 en 22 februari zijn standen via de website of de app invoeren",
+     "x": "Hij moet de standen <i>zelf aan ons doorgeven</i>, <i>van 8 tot en met 22 februari</i>, via <i>Mijn Stroomwijs of ... de Stroomwijs-app</i>. Een foto is een tip om fouten te voorkomen, geen verplichting.",
+     "rule": "Wat moet u doen"
+    },
+    {
+     "q": "Wat gebeurt er als meneer Yilmaz de standen niet op tijd doorgeeft?",
+     "o": [
+      "Stroomwijs berekent zijn verbruik met gegevens uit voorgaande jaren.",
+      "Hij krijgt een boete.",
+      "Zijn contract wordt beëindigd.",
+      "Er wordt automatisch een slimme meter geplaatst."
+     ],
+     "a": "Stroomwijs berekent zijn verbruik met gegevens uit voorgaande jaren.",
+     "x": "<i>Dan maken wij een schatting op basis van uw verbruik in eerdere jaren.</i> Een boete wordt niet genoemd; wel kan hij later <b>onverwacht bijbetalen</b>.",
+     "rule": "Detail"
+    },
+    {
+     "q": "Welk verband geeft 'dus' in de zin 'Wij kunnen uw meterstanden dus niet op afstand uitlezen'?",
+     "o": [
+      "een gevolg",
+      "een tegenstelling",
+      "een voorbeeld",
+      "een voorwaarde"
+     ],
+     "a": "een gevolg",
+     "x": "Er is geen slimme meter; het <b>gevolg</b> is dat Stroomwijs de standen niet op afstand kan uitlezen. <b>Dus</b> leidt een gevolg of conclusie in. Een voorwaarde zou je met <b>als</b> of <b>mits</b> aangeven.",
+     "rule": "Signaalwoord"
+    }
+   ]
+  },
+  {
+   "title": "Bouwen alleen lost de woningnood niet op",
+   "level": "B2",
+   "text": "Wie vandaag de dag in Nederland een betaalbaar huis zoekt, heeft geduld nodig. In steden als Amsterdam en Utrecht staan starters vaak meer dan tien jaar ingeschreven voor een sociale huurwoning. Wie te veel verdient voor de sociale huur, is aangewezen op de vrije sector, waar een tweekamerappartement al snel € 1.400 per maand kost. Kopen is voor veel dertigers met een gemiddeld inkomen zonder hulp van hun ouders nauwelijks nog haalbaar.\n\nHet antwoord van de politiek is al jaren hetzelfde: bouwen, bouwen, bouwen. Het kabinet wil tot 2030 ongeveer 100.000 woningen per jaar laten bouwen. Dat klinkt daadkrachtig, en natuurlijk zijn er nieuwe woningen nodig. Toch denk ik dat dit doel ons een vals gevoel van zekerheid geeft. Het aantal opgeleverde woningen bleef de afgelopen jaren steeds achter bij de plannen, door hoge bouwkosten, stikstofregels en een tekort aan vakmensen. En zelfs als het lukt, duurt het jaren voordat de eerste bewoners de sleutel krijgen.\n\nDaarom moeten we ook kijken naar de woningen die er al zijn. Veel huizen worden namelijk niet goed benut. Zo wonen honderdduizenden ouderen in een eengezinswoning met drie of vier slaapkamers, terwijl hun kinderen al lang het huis uit zijn. Uit onderzoek blijkt dat een groot deel van hen best zou willen verhuizen naar een kleiner, gelijkvloers appartement in de buurt. Alleen: dat appartement bestaat vaak niet, of de huur ervan is hoger dan wat ze nu voor hun ruime huis betalen.\n\nHier ligt een kans die veel sneller resultaat oplevert dan een nieuwe wijk in een weiland. Gemeenten kunnen leegstaande kantoren en winkelpanden ombouwen tot seniorenwoningen. Woningcorporaties kunnen ouderen die kleiner gaan wonen hun oude huurprijs laten meenemen. En de overheid kan het makkelijker maken om een woning te splitsen of een kamer te verhuren, bijvoorbeeld door de regels voor kamerverhuur aan studenten eenvoudiger en financieel aantrekkelijker te maken.\n\nCritici zeggen dat je ouderen niet uit hun huis moet jagen. Daar ben ik het volledig mee eens. Niemand hoeft te verhuizen. Het gaat erom dat mensen die wíllen verhuizen, dat ook kunnen. Elke oudere die doorstroomt, maakt een gezinswoning vrij, waardoor een gezin uit een huurappartement kan vertrekken, waarna een starter dat appartement kan huren. Eén verhuizing kan zo een hele keten in beweging zetten.\n\nBouwen blijft nodig, maar wie alleen naar nieuwbouw kijkt, laat de snelste oplossing liggen. Laten we eerst slimmer omgaan met wat er al staat.",
+   "questions": [
+    {
+     "q": "Wat is de hoofdgedachte van de tekst?",
+     "o": [
+      "Naast nieuwbouw moet er meer aandacht komen voor een beter gebruik van bestaande woningen.",
+      "Het kabinet laat te veel nieuwe wijken in weilanden bouwen.",
+      "Ouderen moeten verplicht kleiner gaan wonen om plaats te maken voor gezinnen.",
+      "De woningnood is vooral een probleem voor starters in Amsterdam en Utrecht."
+     ],
+     "a": "Naast nieuwbouw moet er meer aandacht komen voor een beter gebruik van bestaande woningen.",
+     "x": "De schrijver vindt nieuwbouw nodig maar niet genoeg: <i>Laten we eerst slimmer omgaan met wat er al staat.</i> Verplicht verhuizen wijst de schrijver juist af: <i>Niemand hoeft te verhuizen.</i>",
+     "rule": "Hoofdgedachte"
+    },
+    {
+     "q": "Welk verband geeft 'Daarom' aan het begin van alinea 3?",
+     "o": [
+      "een conclusie: omdat nieuwbouw traag en onzeker is, moeten we ook naar bestaande huizen kijken",
+      "een tegenstelling: nieuwbouw is beter dan bestaande huizen beter benutten",
+      "een voorbeeld van een stikstofregel die het bouwen vertraagt",
+      "een tijdsvolgorde: eerst bouwen, daarna pas bestaande huizen verdelen"
+     ],
+     "a": "een conclusie: omdat nieuwbouw traag en onzeker is, moeten we ook naar bestaande huizen kijken",
+     "x": "Alinea 2 eindigt met de problemen van nieuwbouw (<i>bleef ... steeds achter bij de plannen</i>, <i>duurt het jaren</i>). <b>Daarom</b> trekt daaruit een conclusie. Een tegenstelling zou je met <i>maar</i> of <i>toch</i> aangeven.",
+     "rule": "Signaalwoord"
+    },
+    {
+     "q": "Waarom verhuizen veel ouderen volgens de schrijver niet, ook al zouden ze dat willen?",
+     "o": [
+      "Er zijn te weinig geschikte kleinere woningen, en die zijn vaak duurder dan hun huidige huis.",
+      "Ze willen hun buurt niet verlaten.",
+      "Ze krijgen geen hulp bij het verhuizen.",
+      "Hun kinderen willen het ouderlijk huis later zelf bewonen."
+     ],
+     "a": "Er zijn te weinig geschikte kleinere woningen, en die zijn vaak duurder dan hun huidige huis.",
+     "x": "Alinea 3: <i>Alleen: dat appartement bestaat vaak niet, of de huur ervan is hoger dan wat ze nu ... betalen.</i> Dat ze in de buurt willen blijven klopt, maar is juist hun wens (<i>in de buurt</i>), niet de reden dat het niet lukt.",
+     "rule": "Detail"
+    },
+    {
+     "q": "Waar verwijst 'Hier' aan het begin van alinea 4 naar?",
+     "o": [
+      "het feit dat veel ouderen wel kleiner willen wonen, maar geen passende woning vinden",
+      "een nieuwe wijk in een weiland",
+      "de leegstaande kantoren en winkelpanden",
+      "het plan van het kabinet om 100.000 woningen per jaar te bouwen"
+     ],
+     "a": "het feit dat veel ouderen wel kleiner willen wonen, maar geen passende woning vinden",
+     "x": "<b>Hier</b> verwijst terug naar het einde van alinea 3: ouderen die <i>best zou willen verhuizen</i>, maar voor wie geen geschikt appartement is. De kantoren worden pas daarna genoemd, als oplossing.",
+     "rule": "Verwijswoord"
+    },
+    {
+     "q": "Hoe reageert de schrijver in alinea 5 op de critici?",
+     "o": [
+      "De schrijver geeft hun gelijk dat niemand gedwongen moet worden, maar wil verhuizen mogelijk maken voor wie dat wil.",
+      "De schrijver wijst hun kritiek volledig af.",
+      "De schrijver geeft toe dat het plan in de praktijk niet werkt.",
+      "De schrijver vindt dat ouderen plaats moeten maken voor jongeren."
+     ],
+     "a": "De schrijver geeft hun gelijk dat niemand gedwongen moet worden, maar wil verhuizen mogelijk maken voor wie dat wil.",
+     "x": "<i>Daar ben ik het volledig mee eens. Niemand hoeft te verhuizen. Het gaat erom dat mensen die wíllen verhuizen, dat ook kunnen.</i> De schrijver is het dus eens met de critici en verduidelijkt het eigen standpunt.",
+     "rule": "Bedoeling schrijver"
+    }
+   ]
+  },
+  {
+   "title": "Wie zorgt straks voor de zorg?",
+   "level": "B2",
+   "text": "Nederland vergrijst snel. Op dit moment is ongeveer een op de vijf Nederlanders 65 jaar of ouder; rond 2040 is dat naar verwachting een op de vier. Vooral het aantal tachtigplussers groeit hard: hun aantal verdubbelt de komende twintig jaar bijna. Dat is op zich goed nieuws, want het betekent dat we langer leven. Maar het stelt de zorg voor een groot probleem.\n\nOuderen hebben gemiddeld meer zorg nodig dan jongere mensen. Tegelijkertijd groeit het aantal mensen dat in de zorg kan werken nauwelijks. In 2021 waarschuwde de Wetenschappelijke Raad voor het Regeringsbeleid (WRR) al dat de zorg niet eindeloos kan blijven groeien. Als er niets verandert, zou volgens de raad in 2060 een op de drie werkenden in de zorg moeten werken. Dat is onhaalbaar: dan blijven er te weinig mensen over voor het onderwijs, de bouw of de techniek.\n\nHet kabinet zet daarom in op een andere aanpak. Ouderen wonen langer zelfstandig thuis, en verpleeghuizen zijn steeds meer bedoeld voor mensen die zeer intensieve zorg nodig hebben. Thuis moet technologie een deel van het werk overnemen. Denk aan sensoren die een signaal geven als iemand valt, medicijndispensers die laten weten wanneer een pil moet worden ingenomen, of beeldbellen met de wijkverpleegkundige in plaats van een huisbezoek.\n\nOok familie, buren en vrijwilligers moeten vaker bijspringen. Nu al geeft ruim een op de drie volwassenen mantelzorg, vaak naast een baan. Deze groep staat echter al flink onder druk. Uit cijfers van het Sociaal en Cultureel Planbureau blijkt dat ongeveer een op de tien mantelzorgers zich zwaar belast voelt. Vooral vrouwen tussen de 45 en 65 jaar combineren de zorg voor een ouder met hun werk en soms nog met de zorg voor kinderen of kleinkinderen.\n\nZorgprofessionals zijn verdeeld over deze koers. Sommigen zien in technologie een uitkomst: als een sensor 's nachts de controles overneemt, houden verpleegkundigen meer tijd over voor echt contact. Anderen zijn sceptischer. Zij wijzen erop dat niet elke oudere overweg kan met een tablet en dat eenzaamheid onder thuiswonende ouderen al een groot probleem is. 'Een camera vervangt geen arm om je schouder,' zegt een wijkverpleegkundige uit Tilburg.\n\nOver één ding zijn vrijwel alle deskundigen het eens: de oplossing ligt niet in één maatregel. Er is meer nodig, van nieuwe woonvormen waarin ouderen elkaar helpen, zoals hofjes en woongroepen, tot betere ondersteuning van mantelzorgers, bijvoorbeeld met flexibele werktijden. Alleen met een combinatie van maatregelen blijft goede zorg ook in de toekomst voor iedereen bereikbaar.",
+   "questions": [
+    {
+     "q": "Welke titel past ook goed bij deze tekst?",
+     "o": [
+      "Vergrijzing dwingt tot een nieuwe aanpak van de zorg",
+      "Ouderen moeten terug naar het verpleeghuis",
+      "Technologie lost het personeelstekort in de zorg op",
+      "Mantelzorg is vooral een taak voor vrouwen"
+     ],
+     "a": "Vergrijzing dwingt tot een nieuwe aanpak van de zorg",
+     "x": "De tekst beschrijft het probleem (alinea 1 en 2), de nieuwe koers (alinea 3 en 4) en de discussie daarover. Dat technologie het tekort oplost, is maar één mening; de slotalinea zegt juist: <i>de oplossing ligt niet in één maatregel</i>.",
+     "rule": "Titel"
+    },
+    {
+     "q": "Waarom kan de zorg volgens de WRR niet blijven groeien zoals nu?",
+     "o": [
+      "Er zouden dan te weinig werkenden overblijven voor andere belangrijke sectoren.",
+      "De overheid heeft daar niet genoeg geld voor.",
+      "Ouderen willen liever thuis blijven wonen.",
+      "Er worden te weinig nieuwe verpleeghuizen gebouwd."
+     ],
+     "a": "Er zouden dan te weinig werkenden overblijven voor andere belangrijke sectoren.",
+     "x": "<i>Dat is onhaalbaar: dan blijven er te weinig mensen over voor het onderwijs, de bouw of de techniek.</i> Het gaat dus om mensen, niet om geld; over de kosten zegt de tekst niets.",
+     "rule": "Detail"
+    },
+    {
+     "q": "Waar verwijst 'Deze groep' in alinea 4 naar?",
+     "o": [
+      "de mensen die mantelzorg geven",
+      "de ouderen die zelfstandig thuis wonen",
+      "de vrouwen tussen de 45 en 65 jaar",
+      "de onderzoekers van het Sociaal en Cultureel Planbureau"
+     ],
+     "a": "de mensen die mantelzorg geven",
+     "x": "De zin ervoor: <i>Nu al geeft ruim een op de drie volwassenen mantelzorg.</i> <b>Deze groep</b> zijn die mantelzorgers. De vrouwen tussen 45 en 65 worden pas later genoemd, als deel van die groep.",
+     "rule": "Verwijswoord"
+    },
+    {
+     "q": "In welke alinea worden voor- en nadelen van zorgtechnologie tegenover elkaar gezet?",
+     "o": [
+      "alinea 5",
+      "alinea 3",
+      "alinea 4",
+      "alinea 6"
+     ],
+     "a": "alinea 5",
+     "x": "In alinea 5 zien <i>Sommigen ... in technologie een uitkomst</i>, terwijl <i>Anderen ... sceptischer</i> zijn. Alinea 3 noemt alleen voorbeelden van technologie, zonder nadelen.",
+     "rule": "Tekstopbouw"
+    },
+    {
+     "q": "Wat is de functie van de uitspraak van de wijkverpleegkundige in alinea 5?",
+     "o": [
+      "Ze illustreert de kritiek dat technologie menselijk contact niet kan vervangen.",
+      "Ze bewijst dat sensoren in de praktijk goed werken.",
+      "Ze vat de conclusie van de hele tekst samen.",
+      "Ze geeft een oplossing voor eenzaamheid onder ouderen."
+     ],
+     "a": "Ze illustreert de kritiek dat technologie menselijk contact niet kan vervangen.",
+     "x": "De uitspraak volgt op de bezwaren van de sceptici over <i>eenzaamheid</i>. <i>Een camera vervangt geen arm om je schouder</i> maakt die kritiek concreet. De conclusie van de tekst staat in alinea 6.",
+     "rule": "Bedoeling schrijver"
+    }
+   ]
+  },
+  {
+   "title": "Zelfstandig: vrijheid of onzekerheid?",
+   "level": "B2",
+   "text": "Nederland telt ruim 1,2 miljoen zzp'ers: zelfstandigen zonder personeel. Dat is ongeveer een op de zeven werkenden, meer dan in de meeste andere Europese landen. Voor veel van hen is zelfstandig werken een bewuste keuze. Ze bepalen zelf hun tarief, hun werktijden en hun opdrachtgevers, en ze hebben geen baas die over hun schouder meekijkt.\n\nMaar de groep is zeer gemengd. Aan de ene kant staan goedbetaalde ict-specialisten, adviseurs en interim-managers, die soms € 100 of meer per uur rekenen. Aan de andere kant staan maaltijdbezorgers, schoonmakers en thuiszorgmedewerkers, die nauwelijks meer verdienen dan het minimumloon. Voor deze laatste groep is het zelfstandigenbestaan vaak geen vrije keuze. Opdrachtgevers bieden hun simpelweg geen vast contract aan, omdat een zelfstandige goedkoper is: er hoeft geen pensioenpremie te worden betaald, geen loon bij ziekte en geen vakantiegeld.\n\nDat brengt risico's met zich mee. Uit onderzoek van het CBS blijkt dat een groot deel van de zzp'ers niet verzekerd is tegen arbeidsongeschiktheid. Wie langdurig ziek wordt, valt dan financieel in een gat. Ook bouwen veel zelfstandigen weinig of geen pensioen op. Zij rekenen erop dat ze later hun huis kunnen verkopen of dat de AOW genoeg zal zijn, maar voor velen is dat een misrekening.\n\nDe overheid wil daarom schijnzelfstandigheid harder aanpakken. Daarvan is sprake als iemand op papier zelfstandig is, maar in de praktijk werkt als een werknemer: met vaste werktijden, onder leiding van een leidinggevende en jarenlang voor één opdrachtgever. Sinds 1 januari 2025 controleert de Belastingdienst hier weer streng op. Opdrachtgevers die zich niet aan de regels houden, kunnen een naheffing krijgen. Daarnaast wil het kabinet een verplichte verzekering tegen arbeidsongeschiktheid invoeren voor alle zelfstandigen.\n\nNiet iedereen is blij met de strengere aanpak. Zorginstellingen en scholen werken veel met zzp'ers en vrezen dat ze hun roosters niet meer rond krijgen. Ook veel zelfstandigen maken zich zorgen. Een fotograaf uit Groningen vertelt dat opdrachtgevers haar nu liever niet meer inhuren, uit angst voor een boete. 'Ik word gestraft door regels die bedoeld zijn om mij te beschermen,' zegt ze.\n\nDe discussie laat zien hoe lastig het is om één regel te maken voor zo'n diverse groep. Voor de een betekent zelfstandigheid vrijheid, voor de ander onzekerheid. Goed beleid beschermt de kwetsbare zelfstandigen, zonder de sterke in hun werk te belemmeren.",
+   "questions": [
+    {
+     "q": "Welke andere titel past het best bij deze tekst?",
+     "o": [
+      "Eén regel voor een zeer gemengde groep",
+      "Zzp'ers verdienen meer dan werknemers",
+      "De overheid wil af van zelfstandigen",
+      "Waarom zzp'ers geen pensioen opbouwen"
+     ],
+     "a": "Eén regel voor een zeer gemengde groep",
+     "x": "De tekst begint met de verschillen binnen de groep en eindigt met: <i>hoe lastig het is om één regel te maken voor zo'n diverse groep</i>. De overheid wil alleen <b>schijn</b>zelfstandigheid aanpakken, en het pensioen is maar één detail uit alinea 3.",
+     "rule": "Titel"
+    },
+    {
+     "q": "Waar verwijst 'deze laatste groep' in alinea 2 naar?",
+     "o": [
+      "zelfstandigen met een laag inkomen, zoals bezorgers en schoonmakers",
+      "ict-specialisten, adviseurs en interim-managers",
+      "opdrachtgevers die geen vast contract aanbieden",
+      "alle zzp'ers in Nederland"
+     ],
+     "a": "zelfstandigen met een laag inkomen, zoals bezorgers en schoonmakers",
+     "x": "<b>Deze laatste groep</b> is de groep die als laatste is genoemd: <i>maaltijdbezorgers, schoonmakers en thuiszorgmedewerkers</i>. De ict-specialisten zijn juist de eerste groep (<i>Aan de ene kant</i>).",
+     "rule": "Verwijswoord"
+    },
+    {
+     "q": "Waarom kiezen sommige opdrachtgevers liever voor een zzp'er dan voor een werknemer?",
+     "o": [
+      "Het kost hun minder, omdat ze onder andere geen pensioenpremie en vakantiegeld hoeven te betalen.",
+      "Zzp'ers zijn gemiddeld beter opgeleid.",
+      "De overheid verplicht opdrachtgevers om zzp'ers in te huren.",
+      "Werknemers willen tegenwoordig geen vast contract meer."
+     ],
+     "a": "Het kost hun minder, omdat ze onder andere geen pensioenpremie en vakantiegeld hoeven te betalen.",
+     "x": "Alinea 2: <i>omdat een zelfstandige goedkoper is: er hoeft geen pensioenpremie te worden betaald, geen loon bij ziekte en geen vakantiegeld.</i> Opleiding wordt als reden niet genoemd.",
+     "rule": "Detail"
+    },
+    {
+     "q": "Wat bedoelt de fotograaf in alinea 5?",
+     "o": [
+      "Regels die zelfstandigen moeten beschermen, zorgen ervoor dat zij minder opdrachten krijgt.",
+      "Ze heeft een boete van de Belastingdienst gekregen.",
+      "Ze wil liever een vast contract bij een opdrachtgever.",
+      "Ze vindt dat schijnzelfstandigheid niet bestaat."
+     ],
+     "a": "Regels die zelfstandigen moeten beschermen, zorgen ervoor dat zij minder opdrachten krijgt.",
+     "x": "Opdrachtgevers huren haar <i>liever niet meer</i> in, <i>uit angst voor een boete</i>. Niet zij, maar de opdrachtgevers zijn bang voor een boete; zelf heeft ze er geen gekregen.",
+     "rule": "Detail"
+    },
+    {
+     "q": "In welke alinea wordt uitgelegd wat schijnzelfstandigheid is?",
+     "o": [
+      "alinea 4",
+      "alinea 2",
+      "alinea 3",
+      "alinea 5"
+     ],
+     "a": "alinea 4",
+     "x": "Alinea 4: <i>Daarvan is sprake als iemand op papier zelfstandig is, maar in de praktijk werkt als een werknemer.</i> Alinea 2 gaat over zzp'ers die geen keuze hebben, maar gebruikt het begrip niet.",
+     "rule": "Tekstopbouw"
+    }
+   ]
+  },
+  {
+   "title": "Een telefoonverbod op school is pas het begin",
+   "level": "B2",
+   "text": "Sinds 1 januari 2024 zijn mobiele telefoons op de meeste Nederlandse middelbare scholen uit de klas verbannen. De eerste evaluaties zijn positief: leerlingen zijn beter geconcentreerd, docenten hoeven minder vaak in te grijpen en in de pauzes wordt weer gepraat in plaats van gescrold. Ik juich die maatregel van harte toe. Maar wie denkt dat het probleem daarmee is opgelost, vergist zich.\n\nWant de schooldag duurt zes, zeven uur. Daarna gaat de telefoon weer aan, en dan begint het echte werk voor de apps. Veel tieners zitten enkele uren per dag op sociale media, vaak tot diep in de nacht. Dat is geen toeval. Platforms als TikTok en Instagram zijn zo ontworpen dat je blijft kijken: de eindeloze feed, de meldingen, de likes die onvoorspelbaar binnenkomen. Er werken duizenden slimme mensen aan om onze aandacht zo lang mogelijk vast te houden. Een veertienjarige staat daar machteloos tegenover.\n\nDe gevolgen worden steeds duidelijker. Onderzoekers zien een verband tussen intensief gebruik van sociale media en slaaptekort, somberheid en een negatief zelfbeeld, vooral bij meisjes. Het is waar dat niet elk onderzoek aantoont dat sociale media de oorzaak zijn. Toch vind ik dat geen reden om af te wachten. Bij alcohol en tabak hebben we ook niet gewacht tot het laatste bewijs binnen was voordat we jongeren gingen beschermen.\n\nWat moet er dan gebeuren? Allereerst moeten de platforms zelf verantwoordelijkheid nemen. De Europese Unie heeft al regels gemaakt, maar die moeten strenger worden gehandhaafd. Een verbod op verslavende functies, zoals automatisch afspelen, voor gebruikers onder de zestien zou een goede stap zijn. Daarnaast zou de minimumleeftijd van vijftien jaar die het kabinet adviseert, echt gecontroleerd moeten worden, en niet alleen met een vinkje 'ik ben oud genoeg'.\n\nOok ouders hebben een rol, al is die lastiger dan het lijkt. Een kind dat als enige in de klas geen Snapchat heeft, voelt zich buitengesloten. Juist daarom werkt een afspraak met andere ouders beter dan een verbod thuis. In verschillende steden hebben ouders al zo'n pact gesloten: hun kinderen krijgen pas een smartphone als ze naar de middelbare school gaan.\n\nSociale media zijn niet alleen slecht. Jongeren vinden er vrienden, informatie en soms steun die ze in hun omgeving missen. Maar we zouden een kind ook nooit in zijn eentje een casino laten binnenlopen. Laten we ervoor zorgen dat de digitale wereld net zo veilig wordt als de fysieke.",
+   "questions": [
+    {
+     "q": "Wat is het standpunt van de schrijver?",
+     "o": [
+      "Het telefoonverbod op school is goed, maar er zijn ook maatregelen buiten school nodig.",
+      "Het telefoonverbod op school moet worden teruggedraaid.",
+      "Sociale media moeten helemaal verboden worden voor iedereen onder de achttien.",
+      "Alleen ouders zijn verantwoordelijk voor het telefoongebruik van hun kinderen."
+     ],
+     "a": "Het telefoonverbod op school is goed, maar er zijn ook maatregelen buiten school nodig.",
+     "x": "De schrijver zegt: <i>Ik juich die maatregel van harte toe</i>. Maar: <i>wie denkt dat het probleem daarmee is opgelost, vergist zich.</i> Daarna volgen maatregelen voor platforms en ouders. Een totaalverbod wordt niet voorgesteld; alinea 6 noemt ook voordelen.",
+     "rule": "Bedoeling schrijver"
+    },
+    {
+     "q": "Welk verband geeft 'Want' aan het begin van alinea 2?",
+     "o": [
+      "een reden: het legt uit waarom het probleem niet is opgelost",
+      "een tegenstelling met de positieve evaluaties",
+      "een voorbeeld van een verslavende functie",
+      "een gevolg van het telefoonverbod"
+     ],
+     "a": "een reden: het legt uit waarom het probleem niet is opgelost",
+     "x": "Alinea 1 eindigt met <i>wie denkt dat het probleem daarmee is opgelost, vergist zich</i>. <b>Want</b> geeft de reden: na schooltijd <i>gaat de telefoon weer aan</i>.",
+     "rule": "Signaalwoord"
+    },
+    {
+     "q": "Waarom noemt de schrijver alcohol en tabak in alinea 3?",
+     "o": [
+      "om te laten zien dat je jongeren mag beschermen, ook als nog niet alles wetenschappelijk bewezen is",
+      "om aan te tonen dat sociale media even verslavend zijn als alcohol",
+      "omdat jongeren door sociale media minder alcohol drinken",
+      "om uit te leggen dat tabak gevaarlijker is dan sociale media"
+     ],
+     "a": "om te laten zien dat je jongeren mag beschermen, ook als nog niet alles wetenschappelijk bewezen is",
+     "x": "De schrijver geeft toe dat <i>niet elk onderzoek aantoont dat sociale media de oorzaak zijn</i>, maar vindt dat <i>geen reden om af te wachten</i>. Alcohol en tabak zijn een <b>vergelijking</b>: ook daar <i>hebben we ... niet gewacht tot het laatste bewijs binnen was</i>.",
+     "rule": "Bedoeling schrijver"
+    },
+    {
+     "q": "Waar verwijst 'zo'n pact' in alinea 5 naar?",
+     "o": [
+      "een gezamenlijke afspraak van ouders over wanneer hun kinderen een smartphone krijgen",
+      "een telefoonverbod bij een kind thuis",
+      "de regels van de Europese Unie voor platforms",
+      "de minimumleeftijd van vijftien jaar"
+     ],
+     "a": "een gezamenlijke afspraak van ouders over wanneer hun kinderen een smartphone krijgen",
+     "x": "De zin ervoor: <i>Juist daarom werkt een afspraak met andere ouders beter dan een verbod thuis.</i> <b>Zo'n pact</b> is zo'n afspraak tussen ouders; een verbod thuis is juist wat minder goed werkt.",
+     "rule": "Verwijswoord"
+    },
+    {
+     "q": "Wat doet de schrijver in de laatste alinea?",
+     "o": [
+      "De positieve kanten erkennen en toch herhalen dat jongeren bescherming nodig hebben.",
+      "Een nieuwe oplossing voorstellen die nog niet genoemd is.",
+      "Cijfers geven over het gebruik van sociale media.",
+      "Een tegenargument noemen zonder erop te reageren."
+     ],
+     "a": "De positieve kanten erkennen en toch herhalen dat jongeren bescherming nodig hebben.",
+     "x": "<i>Sociale media zijn niet alleen slecht</i> is een toegeving; met <i>Maar</i> en de vergelijking met een casino komt de schrijver terug op het standpunt. Er wordt dus wel op het tegenargument gereageerd.",
+     "rule": "Tekstopbouw"
+    }
+   ]
+  },
+  {
+   "title": "Ruimte voor water in de stad",
+   "level": "B2",
+   "text": "In de zomer van 2021 stond een groot deel van Zuid-Limburg onder water. De Geul en de Maas traden buiten hun oevers, en in Valkenburg liepen huizen, winkels en hotels vol met modder. De schade bedroeg honderden miljoenen euro's. Voor veel Nederlanders was het een wake-upcall: niet alleen de zee vormt een bedreiging, ook rivieren en zware regenbuien kunnen grote problemen veroorzaken.\n\nDoor klimaatverandering komt extreem weer steeds vaker voor. Volgens het KNMI zullen hevige buien, waarbij in korte tijd tientallen millimeters regen vallen, de komende decennia vaker en heftiger worden. Tegelijkertijd krijgen we langere periodes van droogte. Nederland moet zich dus op twee problemen voorbereiden: te veel water en te weinig water.\n\nVooral steden zijn kwetsbaar. Een groot deel van de grond is daar bedekt met asfalt, beton en stoeptegels. Regenwater kan daardoor niet in de bodem wegzakken en stroomt naar het riool. Bij een hoosbui kan het riool dat niet verwerken, met ondergelopen straten en kelders als gevolg. Bovendien houden verharde oppervlakken veel warmte vast, waardoor het tijdens een hittegolf in de stad soms vijf tot acht graden warmer is dan op het platteland.\n\nSteeds meer gemeenten kiezen daarom voor een aanpak die bekendstaat als de 'sponsstad'. Het idee is eenvoudig: regenwater moet zo veel mogelijk worden vastgehouden op de plek waar het valt. In Rotterdam zijn waterpleinen aangelegd, zoals het Benthemplein. Bij droog weer kunnen kinderen er basketballen of skaten; bij hevige regen vangen de verdiepte bakken honderdduizenden liters water op. Andere steden leggen groene daken aan of vervangen parkeerplaatsen door wadi's: lage stroken gras waarin water langzaam de grond in kan zakken.\n\nOok bewoners kunnen een bijdrage leveren. Een groot deel van het stedelijk gebied is privéterrein, zoals tuinen en binnenplaatsen. Wie tegels vervangt door planten, een regenton plaatst of de regenpijp loskoppelt van het riool, helpt wateroverlast te voorkomen. Verschillende gemeenten geven bewoners hiervoor subsidie. Tijdens het jaarlijkse NK Tegelwippen strijden gemeenten bovendien om wie de meeste tegels uit de grond haalt.\n\nToch is er nog een lange weg te gaan. Klimaatadaptatie kost veel geld en ruimte, en die ruimte is in een dichtbevolkt land schaars. Er moeten keuzes worden gemaakt: wordt dat braakliggende terrein een woonwijk, of een gebied waar water de ruimte krijgt? Deskundigen waarschuwen dat uitstel uiteindelijk duurder uitvalt dan nu investeren.",
+   "questions": [
+    {
+     "q": "Welke andere titel past het best bij deze tekst?",
+     "o": [
+      "Hoe Nederland zich voorbereidt op extremer weer",
+      "De overstroming in Valkenburg",
+      "Rotterdam heeft de mooiste pleinen van Nederland",
+      "Tegelwippen: een nieuwe sport voor gemeenten"
+     ],
+     "a": "Hoe Nederland zich voorbereidt op extremer weer",
+     "x": "De hele tekst gaat over aanpassing aan hevige regen en hitte: de sponsstad, waterpleinen, groene tuinen. Valkenburg en tegelwippen zijn maar <b>voorbeelden</b> in één alinea.",
+     "rule": "Titel"
+    },
+    {
+     "q": "Waar verwijst 'dat' in 'kan het riool dat niet verwerken' (alinea 3) naar?",
+     "o": [
+      "het regenwater dat niet in de bodem kan wegzakken",
+      "de warmte van de verharde oppervlakken",
+      "het asfalt, beton en de stoeptegels",
+      "de ondergelopen kelders"
+     ],
+     "a": "het regenwater dat niet in de bodem kan wegzakken",
+     "x": "De zin ervoor: <i>Regenwater kan daardoor niet in de bodem wegzakken en stroomt naar het riool.</i> Bij een hoosbui kan het riool <b>dat</b> water niet aan. De kelders lopen pas onder als <b>gevolg</b>.",
+     "rule": "Verwijswoord"
+    },
+    {
+     "q": "Wat is het idee achter een 'sponsstad'?",
+     "o": [
+      "Regen zo veel mogelijk opvangen waar hij valt, in plaats van hem snel af te voeren.",
+      "Water zo snel mogelijk via het riool naar zee pompen.",
+      "Hogere dijken bouwen langs de rivieren.",
+      "Nieuwe huizen alleen nog op palen bouwen."
+     ],
+     "a": "Regen zo veel mogelijk opvangen waar hij valt, in plaats van hem snel af te voeren.",
+     "x": "Alinea 4: <i>regenwater moet zo veel mogelijk worden vastgehouden op de plek waar het valt.</i> Een spons houdt water vast; snel afvoeren via het riool is juist wat bij een hoosbui misgaat.",
+     "rule": "Detail"
+    },
+    {
+     "q": "In welke alinea staat wat mensen zelf thuis kunnen doen?",
+     "o": [
+      "alinea 5",
+      "alinea 3",
+      "alinea 4",
+      "alinea 6"
+     ],
+     "a": "alinea 5",
+     "x": "Alinea 5 begint met <i>Ook bewoners kunnen een bijdrage leveren</i> en noemt planten, een regenton en de regenpijp. Alinea 4 gaat over wat <b>gemeenten</b> doen.",
+     "rule": "Tekstopbouw"
+    },
+    {
+     "q": "Waarom begint de schrijver met de overstroming in Limburg?",
+     "o": [
+      "als aansprekend voorbeeld dat ook rivieren en regen grote schade kunnen veroorzaken",
+      "om de gemeente Valkenburg te bekritiseren",
+      "om uit te leggen hoe een waterplein werkt",
+      "om te laten zien dat de zee het grootste gevaar blijft"
+     ],
+     "a": "als aansprekend voorbeeld dat ook rivieren en regen grote schade kunnen veroorzaken",
+     "x": "Na het voorbeeld volgt de les: <i>niet alleen de zee vormt een bedreiging, ook rivieren en zware regenbuien</i>. Dat leidt het onderwerp in. Kritiek op Valkenburg geeft de schrijver nergens.",
+     "rule": "Bedoeling schrijver"
+    }
+   ]
+  },
+  {
+   "title": "Inburgeren: taal leren en meedoen tegelijk",
+   "level": "B2",
+   "text": "Sinds 1 januari 2022 geldt in Nederland een nieuwe Wet inburgering. Onder het oude stelsel moesten nieuwkomers zelf een taalschool zoeken en betalen, vaak met een lening van DUO. Dat werkte slecht: veel inburgeraars kwamen bij goedkope taalscholen van matige kwaliteit terecht, en een groot deel haalde het examen niet op tijd. De nieuwe wet legt de regie weer bij de gemeenten.\n\nGemeenten maken nu met iedere inburgeraar een persoonlijk plan. Daarin staat welke route iemand volgt, afhankelijk van opleiding en mogelijkheden. Ook het niveau is omhooggegaan. Waar vroeger A2 de norm was, moeten de meeste inburgeraars nu taalniveau B1 halen. Wie dat niet lukt, kan een lager niveau halen in combinatie met werk of vrijwilligerswerk. Voor jongeren is er een route via het onderwijs, voor hoogopgeleiden een route die voorbereidt op een vervolgopleiding.\n\nEen belangrijk uitgangspunt van de wet is dat taal leren en meedoen tegelijk gebeuren. Vroeger was de gedachte vaak: eerst de taal, dan pas werk. In de praktijk betekende dit dat nieuwkomers soms jarenlang thuis zaten. Inmiddels weten we dat mensen een taal juist sneller leren als ze die dagelijks gebruiken: op de werkvloer, bij de sportclub of op het schoolplein. Veel gemeenten combineren de lessen daarom met een stage of een baan voor een paar dagen per week.\n\nHoe goed werkt de nieuwe aanpak? Het is nog te vroeg voor harde conclusies, en de eerste evaluaties zijn wisselend. Inburgeraars zijn over het algemeen tevreden over de begeleiding. Tegelijk zijn er zorgen over het hogere niveau. Vooral mensen die in hun land van herkomst weinig onderwijs hebben gehad, of die nog moeten leren lezen in ons alfabet, vinden B1 moeilijk haalbaar. Taaldocenten waarschuwen dat de lat voor sommigen te hoog ligt, wat kan leiden tot frustratie en uitval.\n\nDaarnaast hangt veel af van de gemeente waar je woont. Grote steden als Amsterdam en Rotterdam hebben veel ervaring en een uitgebreid aanbod. Kleine gemeenten hebben soms maar een handvol inburgeraars per jaar, wat het lastig maakt om een goede klas samen te stellen. Daardoor kan de kwaliteit van de inburgering per gemeente flink verschillen.\n\nWat vrijwel iedereen erkent, is dat taal een sleutel is tot de Nederlandse samenleving. Wie de taal spreekt, vindt makkelijker werk, kan zelf met de huisarts of de leraar van de kinderen praten en raakt minder snel geïsoleerd. Maar een taal leer je niet in een paar maanden. Het vraagt tijd, geduld en, niet in de laatste plaats, Nederlanders die bereid zijn om niet meteen op Engels over te schakelen.",
+   "questions": [
+    {
+     "q": "Wat is de hoofdgedachte van de tekst?",
+     "o": [
+      "De nieuwe inburgeringswet laat gemeenten taal en meedoen combineren, maar de resultaten zijn nog niet overal goed.",
+      "Het oude inburgeringsstelsel werkte beter dan het nieuwe.",
+      "Taalniveau B1 is te makkelijk voor de meeste nieuwkomers.",
+      "Nieuwkomers moeten eerst de taal leren voordat ze aan het werk gaan."
+     ],
+     "a": "De nieuwe inburgeringswet laat gemeenten taal en meedoen combineren, maar de resultaten zijn nog niet overal goed.",
+     "x": "De tekst beschrijft de nieuwe wet (alinea 1 tot en met 3) en daarna de zorgen: <i>de eerste evaluaties zijn wisselend</i> en de kwaliteit kan <i>per gemeente flink verschillen</i>. Eerst taal, dan werk is juist de oude gedachte.",
+     "rule": "Hoofdgedachte"
+    },
+    {
+     "q": "Wat was een probleem van het oude stelsel?",
+     "o": [
+      "Inburgeraars moesten zelf een school kiezen en kwamen vaak bij slechte taalscholen terecht.",
+      "Gemeenten bepaalden te veel wat inburgeraars moesten doen.",
+      "Het vereiste taalniveau B1 was voor velen te hoog.",
+      "Nieuwkomers mochten tijdens de inburgering niet werken."
+     ],
+     "a": "Inburgeraars moesten zelf een school kiezen en kwamen vaak bij slechte taalscholen terecht.",
+     "x": "<i>Onder het oude stelsel moesten nieuwkomers zelf een taalschool zoeken</i>, en <i>veel inburgeraars kwamen bij goedkope taalscholen van matige kwaliteit terecht</i>. B1 hoort bij de <b>nieuwe</b> wet; vroeger was A2 de norm.",
+     "rule": "Detail"
+    },
+    {
+     "q": "Waar verwijst 'dit' in 'In de praktijk betekende dit' (alinea 3) naar?",
+     "o": [
+      "de gedachte dat nieuwkomers eerst de taal moesten leren en pas daarna konden gaan werken",
+      "de nieuwe Wet inburgering",
+      "het combineren van lessen met een stage",
+      "het dagelijks gebruiken van de taal op de werkvloer"
+     ],
+     "a": "de gedachte dat nieuwkomers eerst de taal moesten leren en pas daarna konden gaan werken",
+     "x": "De zin ervoor: <i>Vroeger was de gedachte vaak: eerst de taal, dan pas werk.</i> Het gevolg daarvan was dat nieuwkomers <i>jarenlang thuis zaten</i>. Stages en dagelijks gebruik komen pas daarna, als de nieuwe aanpak.",
+     "rule": "Verwijswoord"
+    },
+    {
+     "q": "Welk verband geeft 'Daardoor' in de laatste zin van alinea 5?",
+     "o": [
+      "oorzaak en gevolg",
+      "een tegenstelling",
+      "een voorbeeld",
+      "een opsomming"
+     ],
+     "a": "oorzaak en gevolg",
+     "x": "De verschillen tussen grote en kleine gemeenten zijn de <b>oorzaak</b>; het <b>gevolg</b> is dat de kwaliteit <i>per gemeente flink</i> verschilt. <b>Daardoor</b> leidt een gevolg in.",
+     "rule": "Signaalwoord"
+    },
+    {
+     "q": "Wat bedoelt de schrijver met de laatste zin van de tekst?",
+     "o": [
+      "Nederlanders kunnen nieuwkomers helpen door Nederlands met hen te blijven spreken.",
+      "Nederlanders moeten beter Engels leren.",
+      "Inburgeraars mogen in de les geen Engels gebruiken.",
+      "Taallessen voor nieuwkomers moeten in het Engels worden gegeven."
+     ],
+     "a": "Nederlanders kunnen nieuwkomers helpen door Nederlands met hen te blijven spreken.",
+     "x": "Als Nederlanders <i>niet meteen op Engels over te schakelen</i>, oefent de nieuwkomer meer Nederlands. Dat sluit aan bij alinea 3: je leert een taal sneller <i>als ze die dagelijks gebruiken</i>.",
+     "rule": "Bedoeling schrijver"
+    }
+   ]
+  },
+  {
+   "title": "De vierdaagse werkweek is geen oplossing voor iedereen",
+   "level": "B2",
+   "text": "In het Verenigd Koninkrijk deden in 2022 ruim zestig bedrijven mee aan een groot experiment. Werknemers werkten een half jaar lang vier dagen in plaats van vijf, met behoud van salaris. De resultaten waren opvallend: de productiviteit bleef gelijk, het ziekteverzuim daalde en werknemers waren minder gestrest. Na afloop besloot het overgrote deel van de bedrijven om door te gaan. Ook in Nederland experimenteren steeds meer werkgevers met de zogenoemde 100-80-100-regel: honderd procent salaris, tachtig procent van de tijd, honderd procent productiviteit.\n\nIk begrijp het enthousiasme. Wie op kantoor werkt, weet hoeveel tijd er verloren gaat aan overbodige vergaderingen, eindeloze e-mailketens en uren waarin je vooral doet alsof je bezig bent. Als een bedrijf die verspilling aanpakt, kan het werk best in vier dagen. Werknemers krijgen er een vrije dag voor terug, wat goed is voor hun gezondheid en hun gezin. Ook voor werkgevers is het aantrekkelijk: wie een vierdaagse werkweek aanbiedt, vindt in een krappe arbeidsmarkt makkelijker personeel.\n\nToch wil ik waarschuwen tegen het idee om de vierdaagse werkweek de nieuwe norm voor iedereen te maken. Het werkt namelijk vooral in banen waarin je efficiënter kunt werken. Een verpleegkundige kan in vier dagen niet voor evenveel patiënten zorgen als in vijf. Een leraar kan dezelfde klas niet in minder uren lesgeven. Buschauffeurs rijden niet sneller als ze een dag minder werken. In al deze beroepen betekent minder werken simpelweg dat er meer mensen nodig zijn.\n\nEn die mensen zijn er niet. In de zorg, het onderwijs en het openbaar vervoer zijn de personeelstekorten nu al groot. Bovendien werkt een groot deel van de Nederlanders al in deeltijd; op dat gebied zijn we Europees kampioen. Het gevaar bestaat dat het tekort juist groeit in de sectoren waar we mensen het hardst nodig hebben.\n\nDaarnaast dreigt er een nieuwe tweedeling op de arbeidsmarkt. De consultant en de beleidsmedewerker krijgen er een vrije vrijdag bij, terwijl de schoonmaker, de zorgmedewerker en de vakkenvuller gewoon vijf dagen blijven werken. Dat is precies de groep die vaak al de zwaarste banen en de laagste lonen heeft.\n\nMijn conclusie is daarom niet dat we de vierdaagse werkweek moeten afwijzen. Bedrijven die het kunnen, moeten het vooral proberen. Maar laten we het niet presenteren als een oplossing voor iedereen. Wie echt iets wil doen aan werkdruk, moet ook investeren in de beroepen waar vier dagen werken geen optie is: met hogere lonen, minder administratie en meer collega's.",
+   "questions": [
+    {
+     "q": "Wat is het standpunt van de schrijver?",
+     "o": [
+      "Een kortere werkweek kan goed zijn voor sommige banen, maar moet geen algemene norm worden.",
+      "De vierdaagse werkweek moet zo snel mogelijk wettelijk worden ingevoerd.",
+      "Werkgevers moeten experimenten met een vierdaagse werkweek stoppen.",
+      "Een vierdaagse werkweek is vooral voordelig voor werkgevers."
+     ],
+     "a": "Een kortere werkweek kan goed zijn voor sommige banen, maar moet geen algemene norm worden.",
+     "x": "<i>Bedrijven die het kunnen, moeten het vooral proberen. Maar laten we het niet presenteren als een oplossing voor iedereen.</i> Stoppen met experimenten wil de schrijver dus niet: <i>niet dat we de vierdaagse werkweek moeten afwijzen</i>.",
+     "rule": "Bedoeling schrijver"
+    },
+    {
+     "q": "Waar verwijst 'die verspilling' in alinea 2 naar?",
+     "o": [
+      "de tijd die verloren gaat aan onnodig overleg, te veel e-mails en doen alsof je werkt",
+      "de extra vrije dag die werknemers krijgen",
+      "het ziekteverzuim onder werknemers",
+      "het tekort aan personeel op de arbeidsmarkt"
+     ],
+     "a": "de tijd die verloren gaat aan onnodig overleg, te veel e-mails en doen alsof je werkt",
+     "x": "De zin ervoor noemt <i>overbodige vergaderingen, eindeloze e-mailketens en uren waarin je vooral doet alsof je bezig bent</i>. Dat is de tijd die <b>verspild</b> wordt.",
+     "rule": "Verwijswoord"
+    },
+    {
+     "q": "Welk verband geeft 'Toch' aan het begin van alinea 3?",
+     "o": [
+      "een tegenstelling: na de voordelen komt een waarschuwing",
+      "een oorzaak van het enthousiasme",
+      "een voorbeeld van een geslaagd experiment",
+      "een samenvatting van alinea 1 en 2"
+     ],
+     "a": "een tegenstelling: na de voordelen komt een waarschuwing",
+     "x": "Alinea 2 noemt de voordelen (<i>Ik begrijp het enthousiasme</i>). Met <b>Toch</b> zet de schrijver daar een bezwaar tegenover: <i>Toch wil ik waarschuwen ...</i>",
+     "rule": "Signaalwoord"
+    },
+    {
+     "q": "Waarom noemt de schrijver de verpleegkundige, de leraar en de buschauffeur?",
+     "o": [
+      "om te laten zien dat in sommige beroepen minder uren meteen betekent dat er meer personeel nodig is",
+      "omdat dit de beroepen met de hoogste werkdruk zijn",
+      "omdat deze beroepen meededen aan het Britse experiment",
+      "omdat in deze beroepen de meeste mensen in deeltijd werken"
+     ],
+     "a": "om te laten zien dat in sommige beroepen minder uren meteen betekent dat er meer personeel nodig is",
+     "x": "Na de voorbeelden volgt de conclusie: <i>In al deze beroepen betekent minder werken simpelweg dat er meer mensen nodig zijn.</i> Over het Britse experiment of deeltijd in deze beroepen zegt de tekst niets.",
+     "rule": "Bedoeling schrijver"
+    },
+    {
+     "q": "Wat bedoelt de schrijver met 'een nieuwe tweedeling' in alinea 5?",
+     "o": [
+      "Mensen met een kantoorbaan krijgen een extra vrije dag, terwijl mensen met zware, slecht betaalde banen dat voordeel missen.",
+      "Werkgevers en werknemers zijn het steeds vaker oneens.",
+      "Er komen meer verschillen tussen Nederland en het Verenigd Koninkrijk.",
+      "Deeltijdwerkers verdienen minder dan voltijdwerkers."
+     ],
+     "a": "Mensen met een kantoorbaan krijgen een extra vrije dag, terwijl mensen met zware, slecht betaalde banen dat voordeel missen.",
+     "x": "<i>De consultant en de beleidsmedewerker krijgen er een vrije vrijdag bij, terwijl de schoonmaker, de zorgmedewerker en de vakkenvuller gewoon vijf dagen blijven werken.</i> Een tweedeling is een verdeling in twee groepen.",
+     "rule": "Detail"
+    }
+   ]
+  },
+  {
+   "title": "Mijn jaar zonder nieuwe kleren",
+   "level": "B2",
+   "text": "Vorig jaar op 1 januari nam ik me iets voor wat mijn vrienden lachwekkend vonden: een heel jaar lang zou ik geen nieuwe kleren kopen. Geen nieuwe jas, geen nieuwe schoenen, zelfs geen nieuw paar sokken. Wat ik nodig had, zou ik tweedehands kopen, ruilen of laten repareren. Nu het jaar voorbij is, kan ik zeggen: het was makkelijker dan ik dacht, en het heeft mijn kijk op winkelen voorgoed veranderd.\n\nIk ben er niet aan begonnen om de wereld te redden. De aanleiding was eerder gênant. Bij een verhuizing telde ik eenendertig T-shirts, waarvan ik er hooguit acht regelmatig droeg. Aan sommige hing nog het prijskaartje. Ik ben geen uitzondering. Gemiddeld koopt een Nederlander zo'n 46 kledingstukken per jaar, en een flink deel daarvan wordt nauwelijks gedragen. Tegelijkertijd veroorzaakt de kledingindustrie een aanzienlijk deel van de wereldwijde CO2-uitstoot en verbruikt ze enorme hoeveelheden water. Voor één katoenen T-shirt is al gauw 2.500 liter nodig.\n\nDe eerste weken waren het moeilijkst. Ik merkte hoe vaak ik vroeger zonder na te denken iets in mijn online winkelmandje legde, vaak 's avonds op de bank. Dat automatisme moest ik afleren. Wat hielp: de apps van webwinkels van mijn telefoon verwijderen en me afmelden voor alle nieuwsbrieven. Wie geen reclame ziet, mist ook niets.\n\nDaarna ontdekte ik hoe groot het tweedehandsaanbod is. Op Vinted en Marktplaats vond ik een bijna nieuwe winterjas voor € 35, waarvoor ik in de winkel het vijfvoudige had betaald. In de kringloopwinkel in mijn wijk vond ik een wollen trui die beter gemaakt is dan alles wat ik ooit nieuw kocht. En van een ruilmiddag in het buurthuis ging ik naar huis met een tas vol kleding, zonder één euro uit te geven. Mijn favoriete spijkerbroek, die bij de knie was gescheurd, bracht ik naar een kleermaker. Voor twaalf euro was hij weer als nieuw.\n\nNatuurlijk is tweedehands geen wondermiddel. Ook Vinted kan verslavend zijn: wie elke week tien goedkope truien bestelt, heeft het principe niet begrepen. Het gaat er niet om wáár je koopt, maar hoeveel. Het duurzaamste kledingstuk is het stuk dat al in je kast hangt.\n\nGa ik nu voor altijd zonder nieuwe kleren door het leven? Nee. Ondergoed en hardloopschoenen koop ik voortaan gewoon nieuw. Maar ik koop veel minder, en als ik iets koop, kies ik voor kwaliteit. Ik raad iedereen aan het eens te proberen, al is het maar drie maanden. Je houdt er geld aan over, je kast wordt overzichtelijker en je ontdekt dat je veel minder nodig hebt dan je denkt.",
+   "questions": [
+    {
+     "q": "Wat is de belangrijkste boodschap van deze column?",
+     "o": [
+      "Bewust minder kleding kopen is goed vol te houden en levert veel op.",
+      "Tweedehands kleding is altijd beter dan nieuwe kleding.",
+      "De kledingindustrie moet strenger worden aangepakt.",
+      "Je kunt beter op Vinted kopen dan in de kringloopwinkel."
+     ],
+     "a": "Bewust minder kleding kopen is goed vol te houden en levert veel op.",
+     "x": "Het experiment <i>was makkelijker dan ik dacht</i>, en aan het eind noemt de schrijver de voordelen: geld, een overzichtelijke kast en het besef dat je <i>veel minder nodig hebt</i>. Dat tweedehands niet altijd beter is, staat in alinea 5: <i>geen wondermiddel</i>.",
+     "rule": "Hoofdgedachte"
+    },
+    {
+     "q": "Wat was de directe aanleiding voor het experiment?",
+     "o": [
+      "Bij het verhuizen ontdekte de schrijver hoeveel kleding er ongebruikt in de kast lag.",
+      "De schrijver maakte zich zorgen over de CO2-uitstoot.",
+      "Vrienden daagden de schrijver uit om het te proberen.",
+      "De schrijver had te weinig geld om nieuwe kleren te kopen."
+     ],
+     "a": "Bij het verhuizen ontdekte de schrijver hoeveel kleding er ongebruikt in de kast lag.",
+     "x": "<i>Ik ben er niet aan begonnen om de wereld te redden. De aanleiding was eerder gênant.</i> Bij een verhuizing telde de schrijver <i>eenendertig T-shirts</i>, waarvan maar acht werden gedragen. De vrienden vonden het plan juist <i>lachwekkend</i>.",
+     "rule": "Detail"
+    },
+    {
+     "q": "Waarom verwijderde de schrijver de apps van webwinkels?",
+     "o": [
+      "om niet meer uit gewoonte dingen te bestellen",
+      "om geld te besparen op abonnementen",
+      "omdat de telefoon vol was",
+      "om ruimte te maken voor de app van Vinted"
+     ],
+     "a": "om niet meer uit gewoonte dingen te bestellen",
+     "x": "De schrijver kocht vroeger <i>zonder na te denken</i> en noemt dat een <b>automatisme</b> dat afgeleerd moest worden. De apps verwijderen hielp daarbij: <i>Wie geen reclame ziet, mist ook niets.</i>",
+     "rule": "Detail"
+    },
+    {
+     "q": "Wat bedoelt de schrijver met 'Het gaat er niet om wáár je koopt, maar hoeveel' in alinea 5?",
+     "o": [
+      "Ook tweedehands kopen is alleen duurzaam als je de hoeveelheid beperkt.",
+      "De winkel maakt niet uit, alleen de prijs telt.",
+      "Je kunt beter online kopen dan in een winkel.",
+      "Je moet zo veel mogelijk kleding tweedehands kopen."
+     ],
+     "a": "Ook tweedehands kopen is alleen duurzaam als je de hoeveelheid beperkt.",
+     "x": "De zin ervoor waarschuwt: <i>wie elke week tien goedkope truien bestelt, heeft het principe niet begrepen</i>. Ook op Vinted moet je dus <b>minder</b> kopen. Over de prijs gaat het hier niet.",
+     "rule": "Bedoeling schrijver"
+    },
+    {
+     "q": "Wat wil de schrijver vooral bereiken met deze column?",
+     "o": [
+      "lezers overhalen om zelf ook minder kleding te kopen",
+      "lezers informeren over het waterverbruik van katoen",
+      "reclame maken voor Vinted en Marktplaats",
+      "kritiek geven op de vrienden die het plan lachwekkend vonden"
+     ],
+     "a": "lezers overhalen om zelf ook minder kleding te kopen",
+     "x": "De column eindigt met een oproep: <i>Ik raad iedereen aan het eens te proberen.</i> Het cijfer over water is maar één detail en dient als onderbouwing, niet als doel van de tekst.",
+     "rule": "Bedoeling schrijver"
+    }
+   ]
+  },
+  {
+   "title": "Laat AI het saaie werk doen, niet het denkwerk",
+   "level": "B2",
+   "text": "Sinds de komst van ChatGPT eind 2022 gebruiken miljoenen werknemers kunstmatige intelligentie bij hun dagelijkse werk. Een ambtenaar laat een chatbot een eerste versie van een brief schrijven, een advocaat laat lange contracten samenvatten en een marketeer bedenkt met AI in een paar minuten twintig slogans. Uit onderzoek blijkt dat een flink deel van de Nederlandse werknemers zulke toepassingen regelmatig gebruikt, vaak zonder dat de werkgever het weet.\n\nOver de gevolgen lopen de meningen sterk uiteen. Pessimisten voorspellen dat hele beroepsgroepen zullen verdwijnen, van vertalers tot klantenservicemedewerkers. Optimisten zien juist een enorme kans: als AI het routinewerk overneemt, houden mensen tijd over voor creatief en betekenisvol werk. Ik sta ergens in het midden, maar ik maak me om iets anders zorgen dan de meeste mensen.\n\nMijn zorg is niet zozeer dat AI onze banen afpakt, maar dat we het denken uitbesteden. Wie elke tekst door een chatbot laat schrijven, leert zelf niet meer goed formuleren. Wie elke analyse aan een computer overlaat, ziet de fouten niet meer. En die fouten zijn er. Taalmodellen klinken altijd overtuigend, ook als ze onzin vertellen. In 2023 kwam een Amerikaanse advocaat in de problemen omdat hij in een rechtszaak verwees naar uitspraken die ChatGPT had verzonnen. Hij had niet gecontroleerd of ze echt bestonden.\n\nVooral voor starters is dit een risico. Vroeger leerde een beginnende jurist het vak door honderden dossiers door te werken, een beginnende journalist door talloze korte berichten te schrijven. Juist dat saaie, herhalende werk wordt nu als eerste geautomatiseerd. Maar zonder die leerschool ontwikkel je nooit het vakmanschap dat nodig is om later te beoordelen of het werk van een computer klopt.\n\nBetekent dit dat we AI moeten verbieden op de werkvloer? Zeker niet. Dat zou even zinloos zijn als het verbieden van de rekenmachine. Wel moeten werkgevers duidelijke afspraken maken. Welke taken mag een werknemer aan AI overlaten, en welke niet? Wie controleert de uitkomst? En welke gegevens mogen nooit in een chatbot worden ingevoerd, zoals persoonsgegevens van klanten? De Europese AI-verordening verplicht organisaties sinds februari 2025 bovendien om hun personeel voldoende kennis over AI bij te brengen.\n\nDaarnaast moeten we blijven investeren in de vaardigheden die een computer niet heeft: kritisch nadenken, verantwoordelijkheid nemen, aanvoelen wat een klant echt bedoelt. AI kan een geweldig hulpmiddel zijn, op voorwaarde dat de mens aan het stuur blijft. Laat de machine het saaie werk doen, maar blijf zelf nadenken.",
+   "questions": [
+    {
+     "q": "Wat is het standpunt van de schrijver?",
+     "o": [
+      "AI is nuttig op het werk, zolang werknemers zelf blijven nadenken en de uitkomsten controleren.",
+      "AI moet op de werkvloer worden verboden.",
+      "AI zal de meeste banen binnenkort overnemen.",
+      "AI is vooral een goed hulpmiddel voor starters."
+     ],
+     "a": "AI is nuttig op het werk, zolang werknemers zelf blijven nadenken en de uitkomsten controleren.",
+     "x": "<i>AI kan een geweldig hulpmiddel zijn, op voorwaarde dat de mens aan het stuur blijft.</i> Een verbod wijst de schrijver af (<i>Zeker niet</i>), en voor starters ziet de schrijver juist een <b>risico</b>.",
+     "rule": "Bedoeling schrijver"
+    },
+    {
+     "q": "Waar maakt de schrijver zich het meest zorgen over?",
+     "o": [
+      "dat mensen vaardigheden kwijtraken doordat ze hun denkwerk aan computers overlaten",
+      "dat hele beroepen verdwijnen",
+      "dat werkgevers niet weten welke programma's hun personeel gebruikt",
+      "dat AI te duur is voor kleine bedrijven"
+     ],
+     "a": "dat mensen vaardigheden kwijtraken doordat ze hun denkwerk aan computers overlaten",
+     "x": "<i>Mijn zorg is niet zozeer dat AI onze banen afpakt, maar dat we het denken uitbesteden.</i> Verdwijnende beroepen is de zorg van de <b>pessimisten</b>, niet die van de schrijver.",
+     "rule": "Hoofdgedachte"
+    },
+    {
+     "q": "Welke functie heeft het voorbeeld van de Amerikaanse advocaat in alinea 3?",
+     "o": [
+      "Het laat zien dat AI overtuigend klinkende fouten maakt die je zelf moet nakijken.",
+      "Het bewijst dat advocaten geen AI mogen gebruiken.",
+      "Het toont aan dat AI banen afpakt.",
+      "Het laat zien dat de regels in de Verenigde Staten strenger zijn."
+     ],
+     "a": "Het laat zien dat AI overtuigend klinkende fouten maakt die je zelf moet nakijken.",
+     "x": "Het voorbeeld volgt direct op <i>Taalmodellen klinken altijd overtuigend, ook als ze onzin vertellen</i> en eindigt met <i>Hij had niet gecontroleerd of ze echt bestonden</i>. Over regels in de VS zegt de tekst niets.",
+     "rule": "Bedoeling schrijver"
+    },
+    {
+     "q": "Waar verwijst 'die leerschool' in alinea 4 naar?",
+     "o": [
+      "het eenvoudige, herhalende werk waarmee beginners vroeger het vak leerden",
+      "de opleiding tot jurist of journalist aan de universiteit",
+      "de cursus over AI die organisaties moeten aanbieden",
+      "de samenvattingen die AI van dossiers maakt"
+     ],
+     "a": "het eenvoudige, herhalende werk waarmee beginners vroeger het vak leerden",
+     "x": "De zin ervoor: <i>Juist dat saaie, herhalende werk wordt nu als eerste geautomatiseerd.</i> Door dat werk leerden starters het vak; dat is <b>die leerschool</b>. De AI-cursus komt pas in alinea 5.",
+     "rule": "Verwijswoord"
+    },
+    {
+     "q": "Welk verband geeft 'Daarnaast' aan het begin van alinea 6?",
+     "o": [
+      "een toevoeging",
+      "een tegenstelling",
+      "een gevolg",
+      "een voorwaarde"
+     ],
+     "a": "een toevoeging",
+     "x": "Alinea 5 noemt afspraken die werkgevers moeten maken; alinea 6 voegt daar een tweede maatregel aan toe: investeren in vaardigheden. <b>Daarnaast</b> betekent <b>ook nog</b>. Een voorwaarde staat wel verderop (<i>op voorwaarde dat</i>), maar dat is een ander signaalwoord.",
+     "rule": "Signaalwoord"
     }
    ]
   }
@@ -44399,6 +45465,2289 @@
     "Ik heb toen ...",
     "Sindsdien ..."
    ]
+  }
+ ],
+ "nominaliseren": [
+  {
+   "q": "Omdat de prijzen stijgen, kopen mensen minder. (Begin met: Door ...)",
+   "a": [
+    "Door de stijging van de prijzen kopen mensen minder.",
+    "Door de prijsstijging kopen mensen minder.",
+    "Door de prijsstijgingen kopen mensen minder.",
+    "Door de stijgende prijzen kopen mensen minder."
+   ],
+   "show": "Door de stijging van de prijzen kopen mensen minder.",
+   "x": "<ul class=\"x-list\"><li>stijgen wordt <b>de stijging</b> (stam + -ing).</li><li>Het onderwerp (de prijzen) wordt een aanvulling met <b>van</b>: de stijging <b>van de prijzen</b>, of kort: <b>de prijsstijging</b>.</li><li>Na <b>Door</b> + zinsdeel volgt meteen het werkwoord: Door ... <b>kopen</b> mensen.</li></ul>",
+   "en": "Because of the rise in prices, people are buying less.",
+   "rule": "werkwoord + -ing: stijgen, de stijging"
+  },
+  {
+   "q": "Nadat de bibliotheek was gesloten, moesten de inwoners naar de stad. (Begin met: Na ...)",
+   "a": [
+    "Na de sluiting van de bibliotheek moesten de inwoners naar de stad."
+   ],
+   "show": "Na de sluiting van de bibliotheek moesten de inwoners naar de stad.",
+   "x": "<ul class=\"x-list\"><li>sluiten wordt <b>de sluiting</b>.</li><li>Wie of wat gesloten werd, komt erachter met <b>van</b>: de sluiting <b>van de bibliotheek</b>.</li><li>Na het zinsdeel op plek 1 komt het werkwoord: <b>moesten</b> de inwoners.</li></ul>",
+   "en": "After the closure of the library, the residents had to go to the city.",
+   "rule": "werkwoord + -ing: sluiten, de sluiting"
+  },
+  {
+   "q": "Voordat de vergadering begint, krijgt iedereen koffie. (Begin met: Voor ...)",
+   "a": [
+    "Voor het begin van de vergadering krijgt iedereen koffie.",
+    "Voor aanvang van de vergadering krijgt iedereen koffie.",
+    "Voor de aanvang van de vergadering krijgt iedereen koffie.",
+    "Voor de start van de vergadering krijgt iedereen koffie."
+   ],
+   "show": "Voor het begin van de vergadering krijgt iedereen koffie.",
+   "x": "<ul class=\"x-list\"><li>beginnen wordt <b>het begin</b>: alleen de stam, zonder uitgang. Formeel: <b>aanvang</b>.</li><li><b>voordat</b> (voegwoord + zin) wordt <b>voor</b> (voorzetsel + zelfstandig naamwoord).</li><li>Daarna inversie: Voor het begin ... <b>krijgt iedereen</b>.</li></ul>",
+   "en": "Before the start of the meeting, everyone gets coffee.",
+   "rule": "stam als zelfstandig naamwoord: beginnen, het begin"
+  },
+  {
+   "q": "Omdat hij onzeker was, durfde hij niets te zeggen. (Begin met: Door ...)",
+   "a": [
+    "Door zijn onzekerheid durfde hij niets te zeggen."
+   ],
+   "show": "Door zijn onzekerheid durfde hij niets te zeggen.",
+   "x": "<ul class=\"x-list\"><li>Bijvoeglijk naamwoord + <b>-heid</b>: onzeker, <b>de onzekerheid</b>.</li><li><b>hij</b> wordt het bezittelijk voornaamwoord <b>zijn</b>: zijn onzekerheid.</li><li>Geen <s>door hij onzeker</s>: na door komt een zelfstandig naamwoord, geen zin.</li></ul>",
+   "en": "Because of his insecurity, he didn't dare to say anything.",
+   "rule": "bijvoeglijk naamwoord + -heid"
+  },
+  {
+   "q": "Omdat de wegen glad waren, gebeurden er veel ongelukken. (Begin met: Door ...)",
+   "a": [
+    "Door de gladheid gebeurden er veel ongelukken.",
+    "Door de gladheid van de wegen gebeurden er veel ongelukken.",
+    "Door de gladde wegen gebeurden er veel ongelukken."
+   ],
+   "show": "Door de gladheid gebeurden er veel ongelukken.",
+   "x": "<ul class=\"x-list\"><li>glad + <b>-heid</b> = <b>de gladheid</b>. Dit woord hoor je vaak in het weerbericht.</li><li>Je kunt ook het bijvoeglijk naamwoord voor het zelfstandig naamwoord zetten: <b>de gladde wegen</b>.</li><li>Daarna werkwoord op plek 2: Door de gladheid <b>gebeurden</b> er ...</li></ul>",
+   "en": "Because of the slippery roads, there were many accidents.",
+   "rule": "bijvoeglijk naamwoord + -heid"
+  },
+  {
+   "q": "Nadat de patiënt was geopereerd, mocht hij snel naar huis. (Begin met: Na ...)",
+   "a": [
+    "Na de operatie mocht de patiënt snel naar huis.",
+    "Na zijn operatie mocht de patiënt snel naar huis.",
+    "Na de operatie mocht de patiënt al snel naar huis."
+   ],
+   "show": "Na de operatie mocht de patiënt snel naar huis.",
+   "x": "<ul class=\"x-list\"><li>Werkwoorden op <b>-eren</b> krijgen vaak <b>-atie</b>: opereren, <b>de operatie</b>.</li><li>Het onderwerp verhuist naar de hoofdzin: Na de operatie mocht <b>de patiënt</b> snel naar huis.</li></ul>",
+   "en": "After the operation, the patient was allowed to go home soon.",
+   "rule": "werkwoord op -eren: -atie"
+  },
+  {
+   "q": "Omdat de gemeente goed communiceerde, waren de bewoners tevreden. (Begin met: Dankzij ...)",
+   "a": [
+    "Dankzij de goede communicatie van de gemeente waren de bewoners tevreden.",
+    "Dankzij de goede communicatie waren de bewoners tevreden."
+   ],
+   "show": "Dankzij de goede communicatie van de gemeente waren de bewoners tevreden.",
+   "x": "<ul class=\"x-list\"><li>communiceren wordt <b>de communicatie</b> (-eren wordt -atie).</li><li>Het bijwoord <b>goed</b> wordt een bijvoeglijk naamwoord: <b>de goede</b> communicatie.</li><li><b>Dankzij</b> voor iets positiefs, <b>door</b> is neutraal.</li></ul>",
+   "en": "Thanks to the good communication from the municipality, the residents were satisfied.",
+   "rule": "werkwoord op -eren: -atie"
+  },
+  {
+   "q": "Nadat u zich hebt geregistreerd, ontvangt u een wachtwoord. (Begin met: Na ...)",
+   "a": [
+    "Na uw registratie ontvangt u een wachtwoord.",
+    "Na registratie ontvangt u een wachtwoord.",
+    "Na de registratie ontvangt u een wachtwoord."
+   ],
+   "show": "Na uw registratie ontvangt u een wachtwoord.",
+   "x": "<ul class=\"x-list\"><li>registreren wordt <b>de registratie</b>.</li><li><b>u</b> wordt <b>uw</b>, of je laat het lidwoord weg: <b>Na registratie</b> (typisch voor formulieren en websites).</li><li>Het wederkerend <s>zich</s> valt weg.</li></ul>",
+   "en": "After your registration, you will receive a password.",
+   "rule": "werkwoord op -eren: -atie"
+  },
+  {
+   "q": "Omdat de bevolking groeit, zijn er meer woningen nodig. (Begin met: Door ...)",
+   "a": [
+    "Door de groei van de bevolking zijn er meer woningen nodig.",
+    "Door de bevolkingsgroei zijn er meer woningen nodig.",
+    "Door de groeiende bevolking zijn er meer woningen nodig."
+   ],
+   "show": "Door de groei van de bevolking zijn er meer woningen nodig.",
+   "x": "<ul class=\"x-list\"><li>groeien wordt <b>de groei</b>: alleen de stam.</li><li>Met <b>van</b>: de groei van de bevolking. Of één woord: <b>de bevolkingsgroei</b> (met tussen-s).</li><li>Niet <s>de groeiing</s>: dat woord bestaat niet.</li></ul>",
+   "en": "Because of population growth, more homes are needed.",
+   "rule": "stam als zelfstandig naamwoord: groeien, de groei"
+  },
+  {
+   "q": "Nadat de regering had besloten om de belasting te verhogen, ontstond er veel onrust. (Begin met: Na ...)",
+   "a": [
+    "Na het besluit van de regering om de belasting te verhogen ontstond er veel onrust.",
+    "Na het besluit van de regering om de belasting te verhogen, ontstond er veel onrust.",
+    "Na het regeringsbesluit om de belasting te verhogen ontstond er veel onrust.",
+    "Na het regeringsbesluit om de belasting te verhogen, ontstond er veel onrust."
+   ],
+   "show": "Na het besluit van de regering om de belasting te verhogen ontstond er veel onrust.",
+   "x": "<ul class=\"x-list\"><li>besluiten wordt <b>het besluit</b>: de stam, met <b>het</b>.</li><li>Wie besloot, komt erachter met <b>van</b>: het besluit <b>van de regering</b>.</li><li>De rest blijft staan: <b>om ... te verhogen</b>.</li></ul>",
+   "en": "After the government's decision to raise taxes, there was a lot of unrest.",
+   "rule": "stam als zelfstandig naamwoord: besluiten, het besluit"
+  },
+  {
+   "q": "Omdat de trein vertraagd was, kwam ik te laat op mijn werk. (Begin met: Door ...)",
+   "a": [
+    "Door de vertraging van de trein kwam ik te laat op mijn werk.",
+    "Door de treinvertraging kwam ik te laat op mijn werk.",
+    "Door vertraging van de trein kwam ik te laat op mijn werk."
+   ],
+   "show": "Door de vertraging van de trein kwam ik te laat op mijn werk.",
+   "x": "<ul class=\"x-list\"><li>vertragen wordt <b>de vertraging</b> (-ing). Dit woord hoor je op elk station.</li><li>Na Door ... komt meteen het werkwoord: <b>kwam ik</b>.</li></ul>",
+   "en": "Because of the train delay, I was late for work.",
+   "rule": "werkwoord + -ing: vertragen, de vertraging"
+  },
+  {
+   "q": "Terwijl het nieuwe station wordt gebouwd, rijden er bussen. (Begin met: Tijdens ...)",
+   "a": [
+    "Tijdens de bouw van het nieuwe station rijden er bussen."
+   ],
+   "show": "Tijdens de bouw van het nieuwe station rijden er bussen.",
+   "x": "<ul class=\"x-list\"><li>bouwen wordt <b>de bouw</b>: alleen de stam.</li><li><b>terwijl</b> + zin wordt <b>tijdens</b> + zelfstandig naamwoord.</li><li>Het passief (<s>wordt gebouwd</s>) verdwijnt; wat gebouwd wordt, komt na <b>van</b>.</li></ul>",
+   "en": "During the construction of the new station, buses are running.",
+   "rule": "stam als zelfstandig naamwoord: bouwen, de bouw"
+  },
+  {
+   "q": "Toen de koning de stad bezocht, waren de straten versierd. (Begin met: Tijdens ...)",
+   "a": [
+    "Tijdens het bezoek van de koning waren de straten versierd.",
+    "Tijdens het bezoek van de koning aan de stad waren de straten versierd.",
+    "Tijdens het koninklijk bezoek waren de straten versierd.",
+    "Tijdens het koninklijke bezoek waren de straten versierd."
+   ],
+   "show": "Tijdens het bezoek van de koning waren de straten versierd.",
+   "x": "<ul class=\"x-list\"><li>bezoeken wordt <b>het bezoek</b>: de stam, met <b>het</b>.</li><li>Wie er op bezoek komt: <b>van</b> de koning. Waar naartoe: <b>aan</b> de stad.</li></ul>",
+   "en": "During the king's visit, the streets were decorated.",
+   "rule": "stam als zelfstandig naamwoord: bezoeken, het bezoek"
+  },
+  {
+   "q": "Omdat haar familie haar steunde, kon ze haar studie afmaken. (Begin met: Dankzij ...)",
+   "a": [
+    "Dankzij de steun van haar familie kon ze haar studie afmaken.",
+    "Dankzij de steun van haar familie kon zij haar studie afmaken."
+   ],
+   "show": "Dankzij de steun van haar familie kon ze haar studie afmaken.",
+   "x": "<ul class=\"x-list\"><li>steunen wordt <b>de steun</b>: alleen de stam.</li><li>Wie steunde, komt na <b>van</b>: de steun van haar familie.</li><li>Positief resultaat, dus <b>dankzij</b>.</li></ul>",
+   "en": "Thanks to the support of her family, she was able to finish her studies.",
+   "rule": "stam als zelfstandig naamwoord: steunen, de steun"
+  },
+  {
+   "q": "Nadat ze hun huis hadden verkocht, verhuisden ze naar Spanje. (Begin met: Na ...)",
+   "a": [
+    "Na de verkoop van hun huis verhuisden ze naar Spanje.",
+    "Na de verkoop van hun huis verhuisden zij naar Spanje."
+   ],
+   "show": "Na de verkoop van hun huis verhuisden ze naar Spanje.",
+   "x": "<ul class=\"x-list\"><li>verkopen wordt <b>de verkoop</b>: alleen de stam.</li><li>Wat verkocht werd, komt na <b>van</b>: de verkoop <b>van hun huis</b>.</li><li>Niet <s>de verkoping</s>: dat is een oud woord voor een veiling.</li></ul>",
+   "en": "After the sale of their house, they moved to Spain.",
+   "rule": "stam als zelfstandig naamwoord: verkopen, de verkoop"
+  },
+  {
+   "q": "Je mag hier niet parkeren. (Begin met: Het ...)",
+   "a": [
+    "Het parkeren is hier niet toegestaan.",
+    "Het parkeren is hier verboden.",
+    "Het parkeren hier is niet toegestaan."
+   ],
+   "show": "Het parkeren is hier niet toegestaan.",
+   "x": "<ul class=\"x-list\"><li>Van elk werkwoord maak je een zelfstandig naamwoord met <b>het + infinitief</b>: <b>het parkeren</b>.</li><li>Formeel zeg je niet <s>mag niet</s> maar <b>is niet toegestaan</b> of <b>is verboden</b>. Zo staat het op borden.</li></ul>",
+   "en": "Parking is not permitted here.",
+   "rule": "het + infinitief"
+  },
+  {
+   "q": "Als je de handleiding leest, voorkom je fouten. (Begin met: Het ...)",
+   "a": [
+    "Het lezen van de handleiding voorkomt fouten.",
+    "Het lezen van de handleiding helpt fouten te voorkomen."
+   ],
+   "show": "Het lezen van de handleiding voorkomt fouten.",
+   "x": "<ul class=\"x-list\"><li>lezen wordt <b>het lezen</b> (het + infinitief); het lijdend voorwerp komt erachter met <b>van</b>.</li><li>Het lezen van de handleiding is nu het onderwerp, dus het werkwoord wordt enkelvoud: <b>voorkomt</b>.</li></ul>",
+   "en": "Reading the manual prevents mistakes.",
+   "rule": "het + infinitief"
+  },
+  {
+   "q": "Het is belangrijk dat je je handen wast. (Begin met: Het ...)",
+   "a": [
+    "Het wassen van je handen is belangrijk.",
+    "Het wassen van de handen is belangrijk.",
+    "Het handen wassen is belangrijk."
+   ],
+   "show": "Het wassen van je handen is belangrijk.",
+   "x": "<ul class=\"x-list\"><li>wassen wordt <b>het wassen</b>; wat je wast, komt na <b>van</b>: van je handen.</li><li>De bijzin (<s>dat je ... wast</s>) wordt het onderwerp, dus de hoofdzin wordt korter: ... <b>is belangrijk</b>.</li></ul>",
+   "en": "Washing your hands is important.",
+   "rule": "het + infinitief"
+  },
+  {
+   "q": "Het kost veel tijd om in Amsterdam een huis te zoeken. (Begin met: Het ...)",
+   "a": [
+    "Het zoeken naar een huis in Amsterdam kost veel tijd.",
+    "Het zoeken van een huis in Amsterdam kost veel tijd.",
+    "Het zoeken naar een huis kost in Amsterdam veel tijd."
+   ],
+   "show": "Het zoeken naar een huis in Amsterdam kost veel tijd.",
+   "x": "<ul class=\"x-list\"><li>zoeken wordt <b>het zoeken</b>. Na het zoeken komt meestal <b>naar</b>: het zoeken naar een huis.</li><li>De om-te-zin verdwijnt; het nieuwe onderwerp staat vooraan: Het zoeken ... <b>kost</b> veel tijd.</li></ul>",
+   "en": "Looking for a house in Amsterdam takes a lot of time.",
+   "rule": "het + infinitief"
+  },
+  {
+   "q": "Nadat de resultaten waren gepubliceerd, kwamen er veel reacties. (Begin met: Na ...)",
+   "a": [
+    "Na de publicatie van de resultaten kwamen er veel reacties."
+   ],
+   "show": "Na de publicatie van de resultaten kwamen er veel reacties.",
+   "x": "<ul class=\"x-list\"><li>publiceren wordt <b>de publicatie</b> (-eren wordt -atie).</li><li>Wat gepubliceerd werd, komt na <b>van</b>: van de resultaten.</li></ul>",
+   "en": "After the publication of the results, there were many reactions.",
+   "rule": "werkwoord op -eren: -atie"
+  },
+  {
+   "q": "Omdat de klanten tevreden zijn, groeit het bedrijf. (Begin met: Dankzij ...)",
+   "a": [
+    "Dankzij de tevredenheid van de klanten groeit het bedrijf.",
+    "Dankzij de klanttevredenheid groeit het bedrijf.",
+    "Dankzij de tevreden klanten groeit het bedrijf."
+   ],
+   "show": "Dankzij de tevredenheid van de klanten groeit het bedrijf.",
+   "x": "<ul class=\"x-list\"><li>tevreden + <b>-heid</b> = <b>de tevredenheid</b>.</li><li>Of het bijvoeglijk naamwoord voor het zelfstandig naamwoord: <b>de tevreden klanten</b> (geen -e, want tevreden eindigt op -en).</li><li>Inversie na Dankzij ...: <b>groeit het bedrijf</b>.</li></ul>",
+   "en": "Thanks to customer satisfaction, the company is growing.",
+   "rule": "bijvoeglijk naamwoord + -heid"
+  },
+  {
+   "q": "Hoewel hij erg moe was, reed hij door. (Begin met: Ondanks ...)",
+   "a": [
+    "Ondanks zijn vermoeidheid reed hij door.",
+    "Ondanks zijn grote vermoeidheid reed hij door."
+   ],
+   "show": "Ondanks zijn vermoeidheid reed hij door.",
+   "x": "<ul class=\"x-list\"><li>moe wordt <b>de vermoeidheid</b> (van vermoeid + -heid). <s>de moeheid</s> zeg je niet.</li><li><b>hoewel</b> + zin wordt <b>ondanks</b> + zelfstandig naamwoord.</li><li><b>erg</b> wordt een bijvoeglijk naamwoord: <b>grote</b> vermoeidheid.</li></ul>",
+   "en": "Despite his tiredness, he kept driving.",
+   "rule": "bijvoeglijk naamwoord + -heid"
+  },
+  {
+   "q": "Als u wilt reserveren, kunt u ons bellen. (Begin met: Voor ...)",
+   "a": [
+    "Voor een reservering kunt u ons bellen.",
+    "Voor reserveringen kunt u ons bellen.",
+    "Voor het maken van een reservering kunt u ons bellen."
+   ],
+   "show": "Voor een reservering kunt u ons bellen.",
+   "x": "<ul class=\"x-list\"><li>reserveren wordt <b>de reservering</b> (-ing).</li><li><b>als u wilt ...</b> (een doel) wordt <b>voor</b> + zelfstandig naamwoord.</li><li>Inversie: Voor een reservering <b>kunt u</b> ons bellen.</li></ul>",
+   "en": "For a reservation, you can call us.",
+   "rule": "werkwoord + -ing: reserveren, de reservering"
+  },
+  {
+   "q": "Omdat het bedrijf wordt gereorganiseerd, verliezen vijftig mensen hun baan. (Begin met: Door ...)",
+   "a": [
+    "Door de reorganisatie van het bedrijf verliezen vijftig mensen hun baan.",
+    "Door de reorganisatie verliezen vijftig mensen hun baan.",
+    "Door de reorganisatie binnen het bedrijf verliezen vijftig mensen hun baan."
+   ],
+   "show": "Door de reorganisatie van het bedrijf verliezen vijftig mensen hun baan.",
+   "x": "<ul class=\"x-list\"><li>reorganiseren wordt <b>de reorganisatie</b>. Let op: -iseren wordt <b>-isatie</b>.</li><li>Het passief verdwijnt; wat gereorganiseerd wordt, komt na <b>van</b>.</li></ul>",
+   "en": "Because of the reorganisation of the company, fifty people are losing their jobs.",
+   "rule": "werkwoord op -eren: -atie"
+  },
+  {
+   "q": "Omdat het museum wordt verbouwd, is het tot mei gesloten. (Begin met: Wegens ...)",
+   "a": [
+    "Wegens verbouwing is het museum tot mei gesloten.",
+    "Wegens de verbouwing is het museum tot mei gesloten.",
+    "Wegens de verbouwing van het museum is het tot mei gesloten."
+   ],
+   "show": "Wegens verbouwing is het museum tot mei gesloten.",
+   "x": "<ul class=\"x-list\"><li>verbouwen wordt <b>de verbouwing</b> (-ing).</li><li><b>Wegens</b> is formeel voor door / vanwege. Op borden staat vaak zonder lidwoord: <b>Wegens verbouwing gesloten</b>.</li><li>Het museum is nu het onderwerp van de hoofdzin: ... <b>is het museum</b> tot mei gesloten.</li></ul>",
+   "en": "Due to renovation, the museum is closed until May.",
+   "rule": "werkwoord + -ing: verbouwen, de verbouwing"
+  }
+ ],
+ "formeler": [
+  {
+   "q": "Kun je me laten weten of het doorgaat? (formeel, met u)",
+   "a": [
+    "Kunt u mij laten weten of het doorgaat?",
+    "Zou u mij kunnen laten weten of het doorgaat?",
+    "Wilt u mij laten weten of het doorgaat?",
+    "Zou u mij willen laten weten of het doorgaat?",
+    "Kunt u me laten weten of het doorgaat?",
+    "Zou u me kunnen laten weten of het doorgaat?"
+   ],
+   "show": "Kunt u mij laten weten of het doorgaat?",
+   "x": "<ul class=\"x-list\"><li><s>je</s> wordt <b>u</b>, en het werkwoord verandert mee: <s>kun je</s>, <b>kunt u</b>.</li><li><s>me</s> wordt in een brief liever <b>mij</b>.</li><li>Nog beleefder: <b>Zou u ... kunnen</b>.</li></ul>",
+   "en": "Could you let me know whether it is going ahead?",
+   "rule": "je wordt u; zou u ... kunnen"
+  },
+  {
+   "q": "Heb je mijn mail gekregen? (formeel, met u)",
+   "a": [
+    "Hebt u mijn e-mail ontvangen?",
+    "Heeft u mijn e-mail ontvangen?",
+    "Hebt u mijn mail ontvangen?",
+    "Heeft u mijn mail ontvangen?",
+    "Hebt u mijn bericht ontvangen?",
+    "Heeft u mijn bericht ontvangen?"
+   ],
+   "show": "Hebt u mijn e-mail ontvangen?",
+   "x": "<ul class=\"x-list\"><li><s>gekregen</s> wordt formeel <b>ontvangen</b>.</li><li>Met u mag het allebei: <b>hebt u</b> en <b>heeft u</b>.</li><li><b>e-mail</b> is netter dan <s>mail</s>, maar mail is ook goed.</li></ul>",
+   "en": "Have you received my email?",
+   "rule": "krijgen wordt ontvangen"
+  },
+  {
+   "q": "Ik wil een afspraak maken. (formeel)",
+   "a": [
+    "Ik zou graag een afspraak willen maken.",
+    "Graag zou ik een afspraak willen maken.",
+    "Ik wil graag een afspraak maken.",
+    "Graag wil ik een afspraak maken.",
+    "Ik zou graag een afspraak met u willen maken.",
+    "Graag maak ik een afspraak met u."
+   ],
+   "show": "Ik zou graag een afspraak willen maken.",
+   "x": "<ul class=\"x-list\"><li>Alleen <s>ik wil</s> klinkt in een brief te direct.</li><li>Zachter: <b>ik wil graag</b>, of nog beleefder: <b>ik zou graag ... willen</b>.</li><li>Met <b>zou</b> staat de infinitief <b>willen</b> aan het eind.</li></ul>",
+   "en": "I would like to make an appointment.",
+   "rule": "willen wordt graag willen / zou ... willen"
+  },
+  {
+   "q": "Sorry dat ik zo laat reageer. (formeel)",
+   "a": [
+    "Ik bied u mijn excuses aan voor mijn late reactie.",
+    "Mijn excuses voor mijn late reactie.",
+    "Mijn excuses voor de late reactie.",
+    "Ik bied u mijn excuses aan voor de late reactie.",
+    "Ik bied mijn excuses aan voor mijn late reactie.",
+    "Excuses voor mijn late reactie.",
+    "Ik bied u mijn excuses aan dat ik zo laat reageer.",
+    "Mijn excuses dat ik zo laat reageer."
+   ],
+   "show": "Ik bied u mijn excuses aan voor mijn late reactie.",
+   "x": "<ul class=\"x-list\"><li><s>Sorry</s> is spreektaal. Formeel: <b>mijn excuses</b> of <b>ik bied u mijn excuses aan</b>.</li><li><b>aanbieden</b> is scheidbaar: ik <b>bied</b> ... <b>aan</b>.</li><li>Mooi formeel: de bijzin wordt een zelfstandig naamwoord: <b>voor mijn late reactie</b>.</li></ul>",
+   "en": "I apologise for my late reply.",
+   "rule": "sorry wordt excuses aanbieden"
+  },
+  {
+   "q": "Kun je me snel antwoord geven? (formeel, met u)",
+   "a": [
+    "Kunt u mij spoedig antwoord geven?",
+    "Zou u mij spoedig antwoord kunnen geven?",
+    "Kunt u mij zo spoedig mogelijk antwoord geven?",
+    "Zou u mij zo spoedig mogelijk antwoord kunnen geven?",
+    "Wilt u mij spoedig antwoord geven?",
+    "Wilt u mij zo spoedig mogelijk antwoord geven?"
+   ],
+   "show": "Kunt u mij spoedig antwoord geven?",
+   "x": "<ul class=\"x-list\"><li><s>snel</s> wordt in een brief <b>spoedig</b>, of <b>zo spoedig mogelijk</b>.</li><li><s>kun je me</s> wordt <b>kunt u mij</b>.</li></ul>",
+   "en": "Could you give me an answer soon?",
+   "rule": "snel wordt spoedig"
+  },
+  {
+   "q": "Ik vraag je om het formulier terug te sturen. (formeel, met u)",
+   "a": [
+    "Ik verzoek u het formulier terug te sturen.",
+    "Ik verzoek u om het formulier terug te sturen.",
+    "Ik verzoek u vriendelijk het formulier terug te sturen.",
+    "Ik verzoek u vriendelijk om het formulier terug te sturen.",
+    "Graag verzoek ik u het formulier terug te sturen.",
+    "Graag verzoek ik u om het formulier terug te sturen."
+   ],
+   "show": "Ik verzoek u het formulier terug te sturen.",
+   "x": "<ul class=\"x-list\"><li><s>vragen</s> wordt in een formele brief <b>verzoeken</b>: <b>ik verzoek u</b>.</li><li><b>om</b> mag je weglaten: ik verzoek u (om) ... <b>te</b> sturen.</li><li>Wil je het nog vriendelijker, zet er <b>vriendelijk</b> bij.</li></ul>",
+   "en": "I request that you return the form.",
+   "rule": "vragen wordt verzoeken"
+  },
+  {
+   "q": "Wil je even naar de bijlage kijken? (formeel, met u)",
+   "a": [
+    "Wilt u de bijlage bekijken?",
+    "Zou u de bijlage willen bekijken?",
+    "Zou u de bijlage kunnen bekijken?",
+    "Kunt u de bijlage bekijken?",
+    "Wilt u de bijlage even bekijken?",
+    "Zou u naar de bijlage willen kijken?",
+    "Wilt u naar de bijlage kijken?"
+   ],
+   "show": "Wilt u de bijlage bekijken?",
+   "x": "<ul class=\"x-list\"><li><s>kijken naar</s> wordt netter <b>bekijken</b> (zonder voorzetsel): <b>de bijlage bekijken</b>.</li><li><s>wil je</s> wordt <b>wilt u</b>; met <b>wil</b> zonder -t klopt het niet bij u.</li><li><s>even</s> is spreektaal; je mag het weglaten.</li></ul>",
+   "en": "Would you please look at the attachment?",
+   "rule": "kijken naar wordt bekijken"
+  },
+  {
+   "q": "Oké, ik vind je voorstel prima. (formeel, met u)",
+   "a": [
+    "Ik ga akkoord met uw voorstel.",
+    "Ik ga met uw voorstel akkoord.",
+    "Ik ga graag akkoord met uw voorstel.",
+    "Graag ga ik akkoord met uw voorstel.",
+    "Ik ga graag met uw voorstel akkoord."
+   ],
+   "show": "Ik ga akkoord met uw voorstel.",
+   "x": "<ul class=\"x-list\"><li><s>oké</s> en <s>prima</s> zijn spreektaal. Formeel: <b>akkoord gaan met</b>.</li><li><b>je</b> wordt <b>uw</b> (bezittelijk): uw voorstel.</li></ul>",
+   "en": "I agree to your proposal.",
+   "rule": "oké wordt akkoord"
+  },
+  {
+   "q": "Ik wil je bedanken voor je hulp. (formeel, met u)",
+   "a": [
+    "Ik wil u graag bedanken voor uw hulp.",
+    "Ik zou u graag willen bedanken voor uw hulp.",
+    "Graag wil ik u bedanken voor uw hulp.",
+    "Graag bedank ik u voor uw hulp.",
+    "Hartelijk dank voor uw hulp.",
+    "Ik dank u hartelijk voor uw hulp.",
+    "Ik wil u bedanken voor uw hulp.",
+    "Ik wil u hartelijk bedanken voor uw hulp."
+   ],
+   "show": "Ik wil u graag bedanken voor uw hulp.",
+   "x": "<ul class=\"x-list\"><li><s>je</s> wordt <b>u</b>, en <s>je hulp</s> wordt <b>uw hulp</b>.</li><li>Zachter met <b>graag</b> of <b>zou ... willen</b>.</li><li>Kort en formeel kan ook: <b>Hartelijk dank voor uw hulp.</b></li></ul>",
+   "en": "I would like to thank you for your help.",
+   "rule": "je wordt u, je wordt uw"
+  },
+  {
+   "q": "Ik heb je brief gekregen en snap je probleem. (formeel, met u)",
+   "a": [
+    "Ik heb uw brief ontvangen en begrijp uw probleem.",
+    "Ik heb uw brief ontvangen en ik begrijp uw probleem.",
+    "Uw brief heb ik ontvangen en ik begrijp uw probleem."
+   ],
+   "show": "Ik heb uw brief ontvangen en begrijp uw probleem.",
+   "x": "<ul class=\"x-list\"><li><s>gekregen</s> wordt <b>ontvangen</b>.</li><li><s>snappen</s> is spreektaal; formeel is <b>begrijpen</b>.</li><li><s>je</s> wordt twee keer <b>uw</b>.</li></ul>",
+   "en": "I have received your letter and understand your problem.",
+   "rule": "krijgen wordt ontvangen; snappen wordt begrijpen"
+  },
+  {
+   "q": "Ik wil vragen of ik een dag later mag beginnen. (formeel)",
+   "a": [
+    "Ik zou graag willen vragen of ik een dag later mag beginnen.",
+    "Ik zou u graag willen vragen of ik een dag later mag beginnen.",
+    "Ik zou u willen vragen of ik een dag later mag beginnen.",
+    "Ik wil u graag vragen of ik een dag later mag beginnen.",
+    "Graag wil ik u vragen of ik een dag later mag beginnen.",
+    "Graag zou ik u willen vragen of ik een dag later mag beginnen."
+   ],
+   "show": "Ik zou graag willen vragen of ik een dag later mag beginnen.",
+   "x": "<ul class=\"x-list\"><li><s>Ik wil vragen</s> klinkt als een eis. Zachter: <b>ik zou (u) graag willen vragen</b>.</li><li>Hier blijft <b>vragen</b>: <s>verzoeken of</s> zeg je niet, verzoeken gaat met <b>om</b> of <b>te</b>.</li><li>De bijzin blijft gewoon: of ik ... <b>mag beginnen</b>.</li></ul>",
+   "en": "I would like to ask whether I may start a day later.",
+   "rule": "willen wordt zou ... willen"
+  },
+  {
+   "q": "Ik heb het pakket nog steeds niet gekregen. (formeel)",
+   "a": [
+    "Ik heb het pakket nog steeds niet ontvangen.",
+    "Het pakket heb ik nog steeds niet ontvangen.",
+    "Ik heb het pakket nog altijd niet ontvangen.",
+    "Helaas heb ik het pakket nog steeds niet ontvangen."
+   ],
+   "show": "Ik heb het pakket nog steeds niet ontvangen.",
+   "x": "<ul class=\"x-list\"><li><s>gekregen</s> wordt in een klacht of brief <b>ontvangen</b>.</li><li>De rest van de zin blijft gelijk: niet staat voor het deelwoord: niet <b>ontvangen</b>.</li></ul>",
+   "en": "I still have not received the package.",
+   "rule": "krijgen wordt ontvangen"
+  },
+  {
+   "q": "Sorry voor het gedoe. (formeel, namens het bedrijf)",
+   "a": [
+    "Wij bieden u onze excuses aan voor het ongemak.",
+    "Onze excuses voor het ongemak.",
+    "Wij bieden onze excuses aan voor het ongemak.",
+    "We bieden u onze excuses aan voor het ongemak.",
+    "Excuses voor het ongemak.",
+    "Onze excuses voor de overlast.",
+    "Wij bieden u onze excuses aan voor de overlast."
+   ],
+   "show": "Wij bieden u onze excuses aan voor het ongemak.",
+   "x": "<ul class=\"x-list\"><li>Namens een bedrijf: <b>wij</b> en <b>onze excuses</b>.</li><li><s>gedoe</s> is spreektaal. Formeel: <b>het ongemak</b> of <b>de overlast</b>.</li><li>Vaste zin in klantmails: <b>Onze excuses voor het ongemak.</b></li></ul>",
+   "en": "We apologise for the inconvenience.",
+   "rule": "sorry wordt excuses aanbieden"
+  },
+  {
+   "q": "Kun je me vertellen hoeveel het kost? (formeel, met u)",
+   "a": [
+    "Kunt u mij vertellen hoeveel het kost?",
+    "Zou u mij kunnen vertellen hoeveel het kost?",
+    "Kunt u mij laten weten wat de kosten zijn?",
+    "Zou u mij kunnen laten weten wat de kosten zijn?",
+    "Kunt u mij laten weten hoeveel het kost?",
+    "Zou u mij kunnen vertellen wat de kosten zijn?"
+   ],
+   "show": "Kunt u mij vertellen hoeveel het kost?",
+   "x": "<ul class=\"x-list\"><li><s>kun je me</s> wordt <b>kunt u mij</b>.</li><li>Extra netjes: <b>Zou u mij kunnen ...</b></li><li>Formeler dan <s>hoeveel het kost</s>: <b>wat de kosten zijn</b>.</li></ul>",
+   "en": "Could you tell me how much it costs?",
+   "rule": "je wordt u; zou u ... kunnen"
+  },
+  {
+   "q": "We willen je vragen om je pasje mee te nemen. (formeel, met u)",
+   "a": [
+    "Wij verzoeken u uw pas mee te nemen.",
+    "Wij verzoeken u om uw pas mee te nemen.",
+    "We verzoeken u uw pas mee te nemen.",
+    "We verzoeken u om uw pas mee te nemen.",
+    "Wij verzoeken u uw pasje mee te nemen.",
+    "Wij verzoeken u vriendelijk uw pas mee te nemen.",
+    "Wij verzoeken u vriendelijk om uw pas mee te nemen."
+   ],
+   "show": "Wij verzoeken u uw pas mee te nemen.",
+   "x": "<ul class=\"x-list\"><li><s>willen je vragen</s> wordt kort en formeel: <b>wij verzoeken u</b>.</li><li><s>je pasje</s> wordt <b>uw pas</b> (het verkleinwoord klinkt informeel).</li><li><b>meenemen</b> is scheidbaar: <b>mee te nemen</b>.</li></ul>",
+   "en": "We kindly ask you to bring your card.",
+   "rule": "vragen wordt verzoeken"
+  },
+  {
+   "q": "Ik kijk naar je voorstel en bel je morgen. (formeel, met u)",
+   "a": [
+    "Ik bekijk uw voorstel en bel u morgen.",
+    "Ik zal uw voorstel bekijken en u morgen bellen.",
+    "Ik bekijk uw voorstel en neem morgen contact met u op.",
+    "Ik zal uw voorstel bekijken en morgen contact met u opnemen.",
+    "Ik bekijk uw voorstel en bel u morgen op."
+   ],
+   "show": "Ik bekijk uw voorstel en bel u morgen.",
+   "x": "<ul class=\"x-list\"><li><s>kijken naar</s> wordt <b>bekijken</b>.</li><li><s>je</s> wordt <b>u</b> en <b>uw</b>.</li><li>Formeel alternatief voor bellen: <b>contact met u opnemen</b>.</li><li>Met <b>zal</b> klinkt het als een belofte.</li></ul>",
+   "en": "I will look at your proposal and call you tomorrow.",
+   "rule": "kijken naar wordt bekijken"
+  },
+  {
+   "q": "Ik hoop dat je snel beter wordt. (formeel, met u)",
+   "a": [
+    "Ik wens u een spoedig herstel.",
+    "Ik hoop dat u spoedig herstelt.",
+    "Ik hoop dat u spoedig beter wordt.",
+    "Ik wens u spoedig beterschap.",
+    "Ik wens u een voorspoedig herstel."
+   ],
+   "show": "Ik wens u een spoedig herstel.",
+   "x": "<ul class=\"x-list\"><li><s>snel</s> wordt <b>spoedig</b>.</li><li>Vaste formele wens: <b>Ik wens u een spoedig herstel.</b></li><li>In de bijzin met u: dat u ... <b>herstelt</b> of <b>beter wordt</b>.</li></ul>",
+   "en": "I wish you a speedy recovery.",
+   "rule": "snel wordt spoedig"
+  },
+  {
+   "q": "Is het oké als ik vrijdag kom? (formeel, met u)",
+   "a": [
+    "Gaat u ermee akkoord dat ik vrijdag kom?",
+    "Gaat u akkoord als ik vrijdag kom?",
+    "Is het akkoord als ik vrijdag kom?",
+    "Is het voor u akkoord als ik vrijdag kom?",
+    "Komt het u uit als ik vrijdag kom?",
+    "Schikt het u als ik vrijdag kom?"
+   ],
+   "show": "Gaat u ermee akkoord dat ik vrijdag kom?",
+   "x": "<ul class=\"x-list\"><li><s>oké</s> wordt <b>akkoord</b>: <b>Is het akkoord ...?</b> of <b>Gaat u ermee akkoord dat ...?</b></li><li>Ook netjes: <b>Komt het u uit ...?</b></li><li>Na <b>als</b> blijft de bijzin hetzelfde: als ik vrijdag <b>kom</b>.</li></ul>",
+   "en": "Is it all right with you if I come on Friday?",
+   "rule": "oké wordt akkoord"
+  },
+  {
+   "q": "Je kunt me altijd bellen. (formeel, met u)",
+   "a": [
+    "U kunt mij altijd bellen.",
+    "U kunt altijd contact met mij opnemen.",
+    "U kunt mij altijd telefonisch bereiken.",
+    "U kunt mij altijd opbellen.",
+    "U kunt altijd met mij contact opnemen."
+   ],
+   "show": "U kunt mij altijd bellen.",
+   "x": "<ul class=\"x-list\"><li><s>je kunt</s> wordt <b>u kunt</b>, met -t.</li><li><s>me</s> wordt <b>mij</b>.</li><li>Formeel alternatief: <b>contact met mij opnemen</b>.</li></ul>",
+   "en": "You can always call me.",
+   "rule": "je wordt u"
+  },
+  {
+   "q": "Ik snap niet wat je bedoelt. (formeel, met u)",
+   "a": [
+    "Ik begrijp niet wat u bedoelt.",
+    "Het is mij niet duidelijk wat u bedoelt.",
+    "Ik begrijp niet goed wat u bedoelt.",
+    "Het is mij niet helemaal duidelijk wat u bedoelt.",
+    "Ik begrijp niet helemaal wat u bedoelt."
+   ],
+   "show": "Ik begrijp niet wat u bedoelt.",
+   "x": "<ul class=\"x-list\"><li><s>snappen</s> wordt <b>begrijpen</b>.</li><li>Nog beleefder, minder direct: <b>Het is mij niet duidelijk wat u bedoelt.</b></li><li><s>je</s> wordt <b>u</b>; de bijzin blijft gelijk.</li></ul>",
+   "en": "I don't understand what you mean.",
+   "rule": "snappen wordt begrijpen"
+  },
+  {
+   "q": "Stuur me de papieren zo snel als je kan. (formeel, met u)",
+   "a": [
+    "Wilt u mij de documenten zo spoedig mogelijk sturen?",
+    "Wilt u mij de documenten zo spoedig mogelijk toesturen?",
+    "Zou u mij de documenten zo spoedig mogelijk willen sturen?",
+    "Zou u mij de documenten zo spoedig mogelijk willen toesturen?",
+    "Ik verzoek u mij de documenten zo spoedig mogelijk te sturen.",
+    "Ik verzoek u mij de documenten zo spoedig mogelijk toe te sturen.",
+    "Wilt u mij de papieren zo spoedig mogelijk sturen?",
+    "Ik verzoek u mij de papieren zo spoedig mogelijk te sturen."
+   ],
+   "show": "Wilt u mij de documenten zo spoedig mogelijk sturen?",
+   "x": "<ul class=\"x-list\"><li>Een gebiedende wijs (<s>Stuur me</s>) is in een brief te bot. Maak er een vraag van: <b>Wilt u ...?</b> of gebruik <b>ik verzoek u ... te</b>.</li><li><s>zo snel als je kan</s> wordt <b>zo spoedig mogelijk</b>.</li><li><b>documenten</b> is formeler dan papieren.</li></ul>",
+   "en": "Could you send me the documents as soon as possible?",
+   "rule": "snel wordt spoedig; vragen wordt verzoeken"
+  },
+  {
+   "q": "Ik heb maandag geen tijd. Kan het ook dinsdag? (formeel)",
+   "a": [
+    "Helaas ben ik maandag verhinderd. Is dinsdag ook mogelijk?",
+    "Maandag ben ik helaas verhinderd. Is dinsdag ook mogelijk?",
+    "Helaas ben ik maandag verhinderd. Zou dinsdag ook mogelijk zijn?",
+    "Maandag ben ik helaas verhinderd. Zou dinsdag ook mogelijk zijn?",
+    "Helaas kan ik maandag niet. Is dinsdag ook mogelijk?",
+    "Helaas ben ik op maandag verhinderd. Is dinsdag ook mogelijk?"
+   ],
+   "show": "Helaas ben ik maandag verhinderd. Is dinsdag ook mogelijk?",
+   "x": "<ul class=\"x-list\"><li><s>geen tijd hebben</s> wordt formeel <b>verhinderd zijn</b>, met <b>helaas</b> erbij.</li><li><s>Kan het ook ...?</s> wordt <b>Is ... ook mogelijk?</b> of nog zachter <b>Zou ... ook mogelijk zijn?</b></li></ul>",
+   "en": "Unfortunately I am not available on Monday. Would Tuesday also be possible?",
+   "rule": "geen tijd wordt verhinderd"
+  },
+  {
+   "q": "Hierbij stuur ik je mijn cv. (formeel, met u)",
+   "a": [
+    "Hierbij stuur ik u mijn cv.",
+    "Bijgevoegd vindt u mijn cv.",
+    "In de bijlage vindt u mijn cv.",
+    "Hierbij ontvangt u mijn cv.",
+    "Als bijlage stuur ik u mijn cv."
+   ],
+   "show": "Hierbij stuur ik u mijn cv.",
+   "x": "<ul class=\"x-list\"><li><s>je</s> wordt <b>u</b>.</li><li>Vaste zinnen in een sollicitatiebrief: <b>Bijgevoegd vindt u ...</b>, <b>In de bijlage vindt u ...</b>, <b>Hierbij ontvangt u ...</b></li></ul>",
+   "en": "Please find my CV attached.",
+   "rule": "krijgen wordt ontvangen; je wordt u"
+  },
+  {
+   "q": "Ik ben boos over hoe ik behandeld ben. (formeel)",
+   "a": [
+    "Ik ben ontevreden over de manier waarop ik ben behandeld.",
+    "Ik ben ontevreden over de manier waarop ik behandeld ben.",
+    "Ik ben zeer ontevreden over de manier waarop ik ben behandeld.",
+    "Ik ben zeer ontevreden over de manier waarop ik behandeld ben.",
+    "Ik ben teleurgesteld over de manier waarop ik ben behandeld.",
+    "Ik ben teleurgesteld over de manier waarop ik behandeld ben."
+   ],
+   "show": "Ik ben ontevreden over de manier waarop ik ben behandeld.",
+   "x": "<ul class=\"x-list\"><li><s>boos</s> klinkt emotioneel. In een klachtbrief: <b>ontevreden</b> of <b>teleurgesteld</b>.</li><li><s>hoe</s> wordt netter <b>de manier waarop</b>.</li></ul>",
+   "en": "I am dissatisfied with the way I was treated.",
+   "rule": "boos wordt ontevreden"
+  },
+  {
+   "q": "Wil je me even terugbellen? (formeel, met u)",
+   "a": [
+    "Wilt u mij terugbellen?",
+    "Zou u mij willen terugbellen?",
+    "Zou u mij kunnen terugbellen?",
+    "Kunt u mij terugbellen?",
+    "Wilt u mij alstublieft terugbellen?"
+   ],
+   "show": "Wilt u mij terugbellen?",
+   "x": "<ul class=\"x-list\"><li><s>wil je</s> wordt <b>wilt u</b>, <s>me</s> wordt <b>mij</b>.</li><li><s>even</s> laat je weg: het is spreektaal.</li><li>Extra beleefd: <b>Zou u mij willen terugbellen?</b></li></ul>",
+   "en": "Would you please call me back?",
+   "rule": "je wordt u; willen wordt zou ... willen"
+  }
+ ],
+ "futurum": [
+  {
+   "q": "___ we zaterdag naar het strand gaan?",
+   "o": [
+    "Zullen",
+    "Gaan",
+    "Zult"
+   ],
+   "a": "Zullen",
+   "x": "<ul class=\"x-list\"><li>Een voorstel doe je met <b>Zullen we ...?</b> (Shall we ...?).</li><li><s>Gaan we ... gaan</s> klinkt fout: twee keer gaan.</li><li><s>Zult</s> hoort bij je of u, niet bij we.</li></ul>",
+   "en": "Shall we go to the beach on Saturday?",
+   "rule": "zullen: voorstel"
+  },
+  {
+   "q": "Het is koud hier. ___ ik het raam dichtdoen?",
+   "o": [
+    "Zal",
+    "Ga",
+    "Zul"
+   ],
+   "a": "Zal",
+   "x": "<ul class=\"x-list\"><li>Je biedt iets aan: <b>Zal ik ...?</b> (Shall I ...?).</li><li><s>Ga ik het raam dichtdoen?</s> vraagt naar een plan, niet of de ander het wil.</li><li><s>Zul</s> bestaat niet bij ik: ik <b>zal</b>.</li></ul>",
+   "en": "It's cold in here. Shall I close the window?",
+   "rule": "zullen: aanbod"
+  },
+  {
+   "q": "Maak je geen zorgen, ik ___ je morgen zeker helpen.",
+   "o": [
+    "zal",
+    "zult",
+    "zullen"
+   ],
+   "a": "zal",
+   "x": "<ul class=\"x-list\"><li>Een belofte: <b>zullen</b> + infinitief.</li><li>Bij <b>ik</b> is de vorm <b>zal</b>.</li><li><s>zult</s> is voor je/u, <s>zullen</s> voor wij/jullie/zij.</li></ul>",
+   "en": "Don't worry, I will definitely help you tomorrow.",
+   "rule": "zullen: belofte"
+  },
+  {
+   "q": "Hij beloofde gisteren dat hij de volgende dag ___ bellen.",
+   "o": [
+    "zou",
+    "zal",
+    "gaat"
+   ],
+   "a": "zou",
+   "x": "<ul class=\"x-list\"><li><b>Beloofde</b> staat in de verleden tijd. De toekomst vanuit dat moment: <b>zou</b> + infinitief.</li><li><b>de volgende dag</b> telt vanaf gisteren, niet vanaf nu, dus <s>zal</s> en <s>gaat</s> passen niet.</li></ul>",
+   "en": "Yesterday he promised that he would call the next day.",
+   "rule": "zou: toekomst in het verleden"
+  },
+  {
+   "q": "Mijn buurvrouw vertelde in maart dat ze in juni ___ verhuizen, maar ze woont er nog steeds.",
+   "o": [
+    "zou",
+    "zal",
+    "gaat"
+   ],
+   "a": "zou",
+   "x": "<ul class=\"x-list\"><li>Het plan is in het verleden verteld (<b>vertelde</b>): toekomst in het verleden = <b>zou</b>.</li><li>De verhuizing is niet gebeurd (ze woont er nog), dus geen <s>zal</s> of <s>gaat</s>: dat zijn plannen vanaf nu.</li></ul>",
+   "en": "In March my neighbour said she would move in June, but she still lives there.",
+   "rule": "zou: toekomst in het verleden"
+  },
+  {
+   "q": "Morgen ___ ik pas om tien uur, want ik heb eerst een afspraak bij de tandarts.",
+   "o": [
+    "begin",
+    "begon",
+    "ben begonnen"
+   ],
+   "a": "begin",
+   "x": "<ul class=\"x-list\"><li>Met een tijdwoord als <b>morgen</b> gebruik je voor de toekomst gewoon de <b>tegenwoordige tijd</b>: ik <b>begin</b>.</li><li><s>begon</s> en <s>ben begonnen</s> zijn verleden tijd.</li></ul>",
+   "en": "Tomorrow I won't start until ten, because I have a dentist appointment first.",
+   "rule": "presens + tijdwoord voor de toekomst"
+  },
+  {
+   "q": "Volgende week ___ de nieuwe wet in werking.",
+   "o": [
+    "treedt",
+    "trad",
+    "is getreden"
+   ],
+   "a": "treedt",
+   "x": "<ul class=\"x-list\"><li><b>Volgende week</b> wijst naar de toekomst. In het Nederlands is de tegenwoordige tijd dan genoeg: <b>treedt</b>.</li><li><s>trad</s> en <s>is getreden</s> gaan over het verleden.</li></ul>",
+   "en": "The new law comes into effect next week.",
+   "rule": "presens + tijdwoord voor de toekomst"
+  },
+  {
+   "q": "De werkzaamheden ___ naar verwachting drie weken duren.",
+   "o": [
+    "zullen",
+    "zal",
+    "zult"
+   ],
+   "a": "zullen",
+   "x": "<ul class=\"x-list\"><li>Een formele voorspelling (in een brief van de gemeente): <b>zullen</b> + infinitief.</li><li>Het onderwerp <b>de werkzaamheden</b> is meervoud, dus <b>zullen</b>, niet <s>zal</s>.</li></ul>",
+   "en": "The work is expected to take three weeks.",
+   "rule": "zullen: formele voorspelling"
+  },
+  {
+   "q": "Het is al half tien. Hij ___ nu wel in de file staan.",
+   "o": [
+    "zal",
+    "gaat",
+    "wordt"
+   ],
+   "a": "zal",
+   "x": "<ul class=\"x-list\"><li><b>zal wel</b> = een vermoeden over nu (he must be ...).</li><li><s>gaat ... staan</s> gaat over later, niet over nu.</li><li><s>wordt</s> past niet bij staan.</li></ul>",
+   "en": "It's already half past nine. He'll be stuck in traffic now.",
+   "rule": "zal wel: vermoeden"
+  },
+  {
+   "q": "Ik ga volgend jaar Spaans ___.",
+   "o": [
+    "leren",
+    "te leren",
+    "geleerd"
+   ],
+   "a": "leren",
+   "x": "<ul class=\"x-list\"><li>Een plan in de spreektaal: <b>gaan</b> + infinitief, zonder te.</li><li><s>te leren</s>: na gaan komt nooit te.</li><li><s>geleerd</s> is een deelwoord, dat hoort bij hebben.</li></ul>",
+   "en": "I'm going to learn Spanish next year.",
+   "rule": "gaan + infinitief: plan"
+  },
+  {
+   "q": "Toen we in 2019 trouwden, wisten we nog niet dat we vijf jaar later naar Canada ___ verhuizen.",
+   "o": [
+    "zouden",
+    "zullen",
+    "gaan"
+   ],
+   "a": "zouden",
+   "x": "<ul class=\"x-list\"><li>Het verhaal speelt in het verleden (<b>trouwden, wisten</b>). Wat daarna kwam: <b>zouden</b> + infinitief.</li><li><s>zullen</s> en <s>gaan</s> kijken vanaf nu vooruit, niet vanaf 2019.</li></ul>",
+   "en": "When we got married in 2019, we didn't know yet that we would move to Canada five years later.",
+   "rule": "zou: toekomst in het verleden"
+  },
+  {
+   "q": "Niemand had gedacht dat het zo'n succes ___ worden.",
+   "o": [
+    "zou",
+    "zal",
+    "gaat"
+   ],
+   "a": "zou",
+   "x": "<ul class=\"x-list\"><li><b>had gedacht</b> is verleden tijd: de toekomst vanuit toen is <b>zou</b>.</li><li><s>zal</s> en <s>gaat</s> passen niet na een hoofdzin in het verleden.</li></ul>",
+   "en": "Nobody had thought it would be such a success.",
+   "rule": "zou: toekomst in het verleden"
+  },
+  {
+   "q": "Ik dacht dat je om acht uur ___ komen. Waar bleef je?",
+   "o": [
+    "zou",
+    "zal",
+    "gaat"
+   ],
+   "a": "zou",
+   "x": "<ul class=\"x-list\"><li><b>dacht</b> = verleden. Een afspraak die toen nog moest gebeuren: <b>zou</b> komen.</li><li>Het moment is al voorbij (<b>Waar bleef je?</b>), dus geen <s>zal</s> of <s>gaat</s>.</li></ul>",
+   "en": "I thought you would come at eight. What kept you?",
+   "rule": "zou: toekomst in het verleden"
+  },
+  {
+   "q": "Wacht even, ik ___ zo terug.",
+   "o": [
+    "ben",
+    "was",
+    "zou"
+   ],
+   "a": "ben",
+   "x": "<ul class=\"x-list\"><li><b>zo</b> = straks. Voor de nabije toekomst is de tegenwoordige tijd genoeg: <b>ik ben zo terug</b>.</li><li><s>was</s> is verleden tijd. <s>zou</s> heeft een infinitief nodig.</li></ul>",
+   "en": "Wait a moment, I'll be right back.",
+   "rule": "presens + tijdwoord voor de toekomst"
+  },
+  {
+   "q": "Volgend jaar ___ mijn dochter naar de middelbare school.",
+   "o": [
+    "gaat",
+    "ging",
+    "is gegaan"
+   ],
+   "a": "gaat",
+   "x": "<ul class=\"x-list\"><li><b>Volgend jaar</b> maakt de toekomst duidelijk, dus de tegenwoordige tijd: <b>gaat</b>.</li><li><s>ging</s> en <s>is gegaan</s> zijn verleden tijd.</li></ul>",
+   "en": "Next year my daughter is going to secondary school.",
+   "rule": "presens + tijdwoord voor de toekomst"
+  },
+  {
+   "q": "Over twee weken ___ we op vakantie.",
+   "o": [
+    "zijn",
+    "waren",
+    "zouden"
+   ],
+   "a": "zijn",
+   "x": "<ul class=\"x-list\"><li><b>Over twee weken</b> = toekomst. De tegenwoordige tijd is genoeg: <b>zijn</b>.</li><li><s>zouden</s> heeft een infinitief nodig (zouden ... gaan).</li><li><s>waren</s> is verleden tijd.</li></ul>",
+   "en": "In two weeks we'll be on holiday.",
+   "rule": "presens + tijdwoord voor de toekomst"
+  },
+  {
+   "q": "Het vliegtuig ___ om drie uur landen, maar het had twee uur vertraging.",
+   "o": [
+    "zou",
+    "zal",
+    "gaat"
+   ],
+   "a": "zou",
+   "x": "<ul class=\"x-list\"><li>Het plan was er in het verleden, en het ging anders (<b>had vertraging</b>): <b>zou</b> landen.</li><li><s>zal</s> en <s>gaat</s> zijn plannen vanaf nu.</li></ul>",
+   "en": "The plane was supposed to land at three, but it was two hours late.",
+   "rule": "zou: toekomst in het verleden"
+  },
+  {
+   "q": "Uit onderzoek blijkt dat er in 2050 meer ouderen dan jongeren ___ zijn.",
+   "o": [
+    "zullen",
+    "gaan",
+    "zal"
+   ],
+   "a": "zullen",
+   "x": "<ul class=\"x-list\"><li>Een formele voorspelling: <b>zullen</b> + infinitief. <b>meer ouderen</b> is meervoud, dus <b>zullen</b>.</li><li><s>gaan zijn</s> zeg je niet: gaan past niet bij <b>zijn</b>.</li><li><s>zal</s> is enkelvoud.</li></ul>",
+   "en": "Research shows that by 2050 there will be more elderly people than young people.",
+   "rule": "zullen: formele voorspelling"
+  },
+  {
+   "q": "Over een uur ___ het al donker zijn.",
+   "o": [
+    "zal",
+    "gaat",
+    "wordt"
+   ],
+   "a": "zal",
+   "x": "<ul class=\"x-list\"><li>Een voorspelling met <b>zijn</b>: <b>zal ... zijn</b>.</li><li><s>gaat ... zijn</s> klinkt fout in Nederland: gaan past niet bij zijn.</li><li><s>wordt ... zijn</s> kan niet. (Wel: het <b>wordt</b> donker.)</li></ul>",
+   "en": "In an hour it will already be dark.",
+   "rule": "zullen + zijn"
+  },
+  {
+   "q": "Jullie ___ het verschil meteen merken.",
+   "o": [
+    "zullen",
+    "zal",
+    "zult"
+   ],
+   "a": "zullen",
+   "x": "<ul class=\"x-list\"><li>Een voorspelling met <b>zullen</b>. Bij <b>jullie</b> is de vorm <b>zullen</b>.</li><li><s>zal</s> hoort bij ik/hij/zij/het, <s>zult</s> bij je/u.</li></ul>",
+   "en": "You will notice the difference straight away.",
+   "rule": "zullen: voorspelling"
+  },
+  {
+   "q": "De gemeente liet in januari weten dat de nieuwe brug in mei klaar ___ zijn. Inmiddels is het juli en wordt er nog gewerkt.",
+   "o": [
+    "zou",
+    "zal",
+    "gaat"
+   ],
+   "a": "zou",
+   "x": "<ul class=\"x-list\"><li>Indirecte rede na een verleden tijd (<b>liet weten</b>): <b>zou</b> + infinitief.</li><li>De belofte is niet uitgekomen: mei is voorbij. Daarom geen <s>zal</s>.</li><li><s>gaat ... zijn</s> klopt niet: gaan past niet bij zijn.</li></ul>",
+   "en": "In January the municipality announced that the new bridge would be finished in May. It is now July and work is still going on.",
+   "rule": "zou: indirecte rede in het verleden"
+  },
+  {
+   "q": "Ik ___ het nooit meer doen, dat beloof ik.",
+   "o": [
+    "zal",
+    "zou",
+    "zul"
+   ],
+   "a": "zal",
+   "x": "<ul class=\"x-list\"><li>Een belofte: <b>zal</b> + infinitief.</li><li><s>zou</s> betekent would: geen echte belofte.</li><li><s>zul</s> bestaat niet bij ik.</li></ul>",
+   "en": "I will never do it again, I promise.",
+   "rule": "zullen: belofte"
+  },
+  {
+   "q": "Bel je me als je thuis ___?",
+   "o": [
+    "bent",
+    "zult zijn",
+    "zou zijn"
+   ],
+   "a": "bent",
+   "x": "<ul class=\"x-list\"><li>Na <b>als</b> of <b>wanneer</b> gebruik je voor de toekomst de tegenwoordige tijd: als je thuis <b>bent</b>.</li><li><s>zult zijn</s> zeg je niet na als.</li><li><s>zou zijn</s> is een onwerkelijke situatie (als je thuis zou zijn = if you were home).</li></ul>",
+   "en": "Will you call me when you get home?",
+   "rule": "presens na als / wanneer voor de toekomst"
+  },
+  {
+   "q": "Ze zei vorig jaar dat ze me ___ helpen met de verhuizing, maar ze kwam niet.",
+   "o": [
+    "zou",
+    "zal",
+    "zullen"
+   ],
+   "a": "zou",
+   "x": "<ul class=\"x-list\"><li>Indirecte rede na <b>zei</b> (verleden): 'Ik zal je helpen' wordt <b>ze zei dat ze me zou helpen</b>.</li><li><s>zal</s> past niet: de verhuizing is al voorbij.</li><li><s>zullen</s> is meervoud.</li></ul>",
+   "en": "Last year she said she would help me with the move, but she didn't come.",
+   "rule": "zou: indirecte rede in het verleden"
+  },
+  {
+   "q": "De directeur belooft dat hij het rapport vrijdag ___ sturen.",
+   "o": [
+    "zal",
+    "zult",
+    "zouden"
+   ],
+   "a": "zal",
+   "x": "<ul class=\"x-list\"><li>Indirecte rede na een tegenwoordige tijd (<b>belooft</b>): 'Ik zal het sturen' blijft <b>zal</b>.</li><li><s>zult</s> is voor je/u, <s>zouden</s> is meervoud en verleden.</li></ul>",
+   "en": "The director promises that he will send the report on Friday.",
+   "rule": "zal: indirecte rede in het heden"
+  }
+ ],
+ "passief_er": [
+  {
+   "q": "___ wordt hier veel gefietst.",
+   "o": [
+    "Er",
+    "Het",
+    "Ze"
+   ],
+   "a": "Er",
+   "x": "<ul class=\"x-list\"><li>Een passief zonder onderwerp (wie fietst is niet belangrijk) begint met <b>er</b>.</li><li><s>Het</s> en <s>Ze</s> zijn onderwerpen, maar fietsen heeft geen lijdend voorwerp dat onderwerp kan worden.</li></ul>",
+   "en": "People cycle a lot here.",
+   "rule": "onpersoonlijk passief: er wordt + deelwoord"
+  },
+  {
+   "q": "Gisteren ___ er tot laat gedanst.",
+   "o": [
+    "werd",
+    "wordt",
+    "had"
+   ],
+   "a": "werd",
+   "x": "<ul class=\"x-list\"><li><b>Gisteren</b> = verleden, dus <b>werd</b> + deelwoord.</li><li><s>wordt</s> is presens.</li><li><s>had</s> maakt een actieve zin, maar er is geen persoon die danst.</li></ul>",
+   "en": "Yesterday there was dancing until late.",
+   "rule": "imperfectum: er werd + deelwoord"
+  },
+  {
+   "q": "Er ___ gisteren bij ons ingebroken.",
+   "o": [
+    "is",
+    "heeft",
+    "wordt"
+   ],
+   "a": "is",
+   "x": "<ul class=\"x-list\"><li>Perfectum passief: <b>is</b> + deelwoord. Ook zonder onderwerp is het hulpwerkwoord <b>zijn</b>.</li><li><s>heeft</s> maakt het actief; dan moet er iemand staan die inbreekt.</li><li><s>wordt</s> is presens en past niet bij gisteren.</li></ul>",
+   "en": "There was a break-in at our place yesterday.",
+   "rule": "perfectum: er is + deelwoord"
+  },
+  {
+   "q": "Hier ___ niet gerookt.",
+   "o": [
+    "wordt",
+    "rookt",
+    "heeft"
+   ],
+   "a": "wordt",
+   "x": "<ul class=\"x-list\"><li>Een verbod zonder persoon: passief <b>wordt</b> + deelwoord.</li><li>Staat er een plaatswoord vooraan (<b>hier</b>), dan is <b>er</b> niet nodig.</li><li><s>rookt</s> heeft een onderwerp nodig, en <s>heeft gerookt</s> is actief.</li></ul>",
+   "en": "There is no smoking here.",
+   "rule": "plaatswoord vooraan: geen er nodig"
+  },
+  {
+   "q": "Wordt ___ in jouw bedrijf op zondag gewerkt?",
+   "o": [
+    "er",
+    "het",
+    "men"
+   ],
+   "a": "er",
+   "x": "<ul class=\"x-list\"><li>Ook in een vraag heeft het onpersoonlijk passief <b>er</b> nodig: Wordt <b>er</b> ... gewerkt?</li><li><s>het</s> past niet: er is niets dat gewerkt wordt.</li><li><s>men</s> hoort bij een actieve zin: Werkt men ...?</li></ul>",
+   "en": "Do people work on Sundays at your company?",
+   "rule": "er in een vraag: na het werkwoord"
+  },
+  {
+   "q": "Ik weet niet of ___ morgen vergaderd wordt.",
+   "o": [
+    "er",
+    "het",
+    "men"
+   ],
+   "a": "er",
+   "x": "<ul class=\"x-list\"><li>In de bijzin staat <b>er</b> direct na het voegwoord: of <b>er</b> ... vergaderd wordt.</li><li><s>het</s> en <s>men</s> passen niet bij een passief zonder onderwerp.</li></ul>",
+   "en": "I don't know whether there is a meeting tomorrow.",
+   "rule": "er in de bijzin: na het voegwoord"
+  },
+  {
+   "q": "Ik hoorde dat er gisteren op het plein ___ gevochten.",
+   "o": [
+    "is",
+    "heeft",
+    "wordt"
+   ],
+   "a": "is",
+   "x": "<ul class=\"x-list\"><li>Perfectum passief: <b>is</b> + deelwoord, ook in de bijzin.</li><li><s>heeft</s> is actief, <s>wordt</s> past niet bij gisteren.</li></ul>",
+   "en": "I heard that there was fighting on the square yesterday.",
+   "rule": "perfectum: er is + deelwoord"
+  },
+  {
+   "q": "Er ___ nog veel gebeuren voordat de nieuwe wijk klaar is.",
+   "o": [
+    "moet",
+    "moeten",
+    "wordt"
+   ],
+   "a": "moet",
+   "x": "<ul class=\"x-list\"><li><b>er moet nog veel gebeuren</b>: <b>veel</b> is hier het onderwerp, en dat is enkelvoud: <b>moet</b>.</li><li><s>moeten</s> is meervoud. <s>wordt gebeuren</s> kan niet.</li></ul>",
+   "en": "A lot still has to happen before the new neighbourhood is finished.",
+   "rule": "er + modaal werkwoord"
+  },
+  {
+   "q": "Als we de deadline willen halen, moet er harder gewerkt ___.",
+   "o": [
+    "worden",
+    "zijn",
+    "hebben"
+   ],
+   "a": "worden",
+   "x": "<ul class=\"x-list\"><li>Passief met een modaal werkwoord: modaal + deelwoord + <b>worden</b>.</li><li><s>zijn</s> geeft een andere betekenis (er moet al gewerkt zijn = er is vast al gewerkt).</li><li><s>hebben</s> kan nooit in een passief.</li></ul>",
+   "en": "If we want to meet the deadline, people will have to work harder.",
+   "rule": "er moet ... worden"
+  },
+  {
+   "q": "Er mag hier niet ___ worden.",
+   "o": [
+    "geparkeerd",
+    "parkeren",
+    "te parkeren"
+   ],
+   "a": "geparkeerd",
+   "x": "<ul class=\"x-list\"><li>In het passief staat het <b>voltooid deelwoord</b> voor worden: <b>geparkeerd worden</b>.</li><li><s>parkeren worden</s> en <s>te parkeren worden</s> bestaan niet.</li></ul>",
+   "en": "Parking is not allowed here.",
+   "rule": "er mag ... + deelwoord + worden"
+  },
+  {
+   "q": "Er kan vanaf volgende week online ___ worden.",
+   "o": [
+    "betaald",
+    "betalen",
+    "betaalt"
+   ],
+   "a": "betaald",
+   "x": "<ul class=\"x-list\"><li>Passief: deelwoord + worden: <b>betaald worden</b>. Het deelwoord eindigt op <b>-d</b> (betalen, betaald).</li><li><s>betaalt</s> is een persoonsvorm met -t, geen deelwoord.</li></ul>",
+   "en": "From next week you will be able to pay online.",
+   "rule": "er kan ... + deelwoord + worden"
+  },
+  {
+   "q": "Op het feest ___ veel gelachen.",
+   "o": [
+    "werd",
+    "had",
+    "lachte"
+   ],
+   "a": "werd",
+   "x": "<ul class=\"x-list\"><li>Er is geen onderwerp dat lacht, dus passief: <b>werd</b> + deelwoord.</li><li>Na een plaats (<b>op het feest</b>) mag er weg.</li><li><s>lachte</s> en <s>had gelachen</s> hebben een onderwerp nodig.</li></ul>",
+   "en": "There was a lot of laughter at the party.",
+   "rule": "plaatswoord vooraan: geen er nodig"
+  },
+  {
+   "q": "Er ___ door de buren geklaagd over het lawaai.",
+   "o": [
+    "is",
+    "heeft",
+    "hebben"
+   ],
+   "a": "is",
+   "x": "<ul class=\"x-list\"><li>Het onpersoonlijk passief in het perfectum: <b>er is</b> + deelwoord. De doener staat erbij met <b>door</b>.</li><li>Met <s>heeft</s> of <s>hebben</s> zou de zin actief zijn; dan zeg je: <i>De buren hebben geklaagd.</i></li></ul>",
+   "en": "The neighbours have complained about the noise.",
+   "rule": "perfectum: er is + deelwoord (+ door)"
+  },
+  {
+   "q": "Er wordt veel over het nieuwe plan ___.",
+   "o": [
+    "gepraat",
+    "praten",
+    "praat"
+   ],
+   "a": "gepraat",
+   "x": "<ul class=\"x-list\"><li>Na <b>wordt</b> in een passief komt het voltooid deelwoord: <b>gepraat</b>.</li><li><s>praten</s> en <s>praat</s> zijn geen deelwoorden.</li></ul>",
+   "en": "People are talking a lot about the new plan.",
+   "rule": "er wordt + deelwoord"
+  },
+  {
+   "q": "Er ___ op deze school veel aan sport gedaan.",
+   "o": [
+    "wordt",
+    "worden",
+    "heeft"
+   ],
+   "a": "wordt",
+   "x": "<ul class=\"x-list\"><li>Het onpersoonlijk passief is altijd <b>enkelvoud</b>: er <b>wordt</b>.</li><li><s>worden</s> zou een meervoudig onderwerp nodig hebben; dat is er niet.</li><li><s>heeft gedaan</s> is actief.</li></ul>",
+   "en": "This school does a lot of sport.",
+   "rule": "er wordt: altijd enkelvoud"
+  },
+  {
+   "q": "___ werd hard gewerkt om alles op tijd klaar te krijgen.",
+   "o": [
+    "Er",
+    "Het",
+    "Hij"
+   ],
+   "a": "Er",
+   "x": "<ul class=\"x-list\"><li>Passief zonder onderwerp: <b>Er</b> werd ... gewerkt.</li><li><s>Het</s> en <s>Hij</s> zijn onderwerpen, maar werken heeft hier geen lijdend voorwerp.</li></ul>",
+   "en": "People worked hard to get everything finished on time.",
+   "rule": "onpersoonlijk passief: er werd + deelwoord"
+  },
+  {
+   "q": "Om middernacht ___ er overal vuurwerk afgestoken.",
+   "o": [
+    "werd",
+    "had",
+    "heeft"
+   ],
+   "a": "werd",
+   "x": "<ul class=\"x-list\"><li>Vuurwerk doet zelf niets: passief met <b>werd</b> + deelwoord.</li><li><s>had</s> en <s>heeft</s> maken een actieve zin; dan moet er iemand staan die het vuurwerk afsteekt.</li></ul>",
+   "en": "At midnight, fireworks were set off everywhere.",
+   "rule": "passief met er: werd + deelwoord"
+  },
+  {
+   "q": "___ wordt morgen druk op de weg.",
+   "o": [
+    "Het",
+    "Er",
+    "Hier"
+   ],
+   "a": "Het",
+   "x": "<ul class=\"x-list\"><li>Pas op: dit is geen passief. <b>worden</b> + bijvoeglijk naamwoord (druk) betekent <i>become</i>, en dan is het onderwerp <b>het</b>.</li><li><s>Er wordt</s> heeft een deelwoord nodig (er wordt gefietst).</li><li><s>Hier</s> past niet bij op de weg.</li></ul>",
+   "en": "It's going to be busy on the roads tomorrow.",
+   "rule": "het wordt + bijvoeglijk naamwoord: geen passief"
+  },
+  {
+   "q": "___ er gisteren nog voor mij gebeld?",
+   "o": [
+    "Is",
+    "Heeft",
+    "Wordt"
+   ],
+   "a": "Is",
+   "x": "<ul class=\"x-list\"><li>Perfectum passief in een vraag: <b>Is er ... gebeld?</b></li><li><s>Heeft er ... gebeld</s> is actief; dan heb je een persoon nodig.</li><li><s>Wordt</s> is presens en past niet bij gisteren.</li></ul>",
+   "en": "Did anyone call for me yesterday?",
+   "rule": "perfectum: is er + deelwoord"
+  },
+  {
+   "q": "Vanavond wordt ___ door de kinderen gekookt.",
+   "o": [
+    "er",
+    "het",
+    "ze"
+   ],
+   "a": "er",
+   "x": "<ul class=\"x-list\"><li>Na een tijdwoord vooraan (<b>vanavond</b>) komt <b>er</b> na het werkwoord: Vanavond wordt <b>er</b> ... gekookt.</li><li><s>het</s> zou betekenen dat iets gekookt wordt, maar er staat geen ding in de zin.</li><li><s>ze</s> hoort bij de actieve zin: <i>Vanavond koken de kinderen.</i></li></ul>",
+   "en": "Tonight the cooking is being done by the children.",
+   "rule": "er na het werkwoord bij inversie"
+  },
+  {
+   "q": "Er ___ morgen op alle stations gestaakt.",
+   "o": [
+    "wordt",
+    "is",
+    "heeft"
+   ],
+   "a": "wordt",
+   "x": "<ul class=\"x-list\"><li><b>Morgen</b> = toekomst. Daarvoor gebruik je het presens passief: er <b>wordt</b> gestaakt.</li><li><s>is gestaakt</s> gaat over het verleden; <s>heeft</s> is actief.</li></ul>",
+   "en": "There will be strikes at all stations tomorrow.",
+   "rule": "presens: er wordt + deelwoord"
+  },
+  {
+   "q": "Elk weekend ___ er in dit park gebarbecued.",
+   "o": [
+    "wordt",
+    "is",
+    "heeft"
+   ],
+   "a": "wordt",
+   "x": "<ul class=\"x-list\"><li><b>Elk weekend</b> = iets wat steeds gebeurt: presens passief <b>wordt</b>.</li><li><s>is gebarbecued</s> is één afgeronde keer, dat past niet bij elk weekend.</li><li><s>heeft</s> is actief.</li></ul>",
+   "en": "People have barbecues in this park every weekend.",
+   "rule": "presens: er wordt + deelwoord"
+  },
+  {
+   "q": "Ik vind dat ___ te weinig naar de bewoners geluisterd wordt.",
+   "o": [
+    "er",
+    "het",
+    "men"
+   ],
+   "a": "er",
+   "x": "<ul class=\"x-list\"><li>In de bijzin: voegwoord + <b>er</b> + ... + deelwoord + <b>wordt</b>.</li><li><s>men</s> past bij een actieve zin: dat men te weinig luistert.</li><li><s>het</s> heeft geen betekenis hier.</li></ul>",
+   "en": "I think the residents are not listened to enough.",
+   "rule": "er in de bijzin: na het voegwoord"
+  },
+  {
+   "q": "Na de wedstrijd ___ er nog lang gefeest.",
+   "o": [
+    "werd",
+    "had",
+    "heeft"
+   ],
+   "a": "werd",
+   "x": "<ul class=\"x-list\"><li>Er is geen onderwerp dat feest: passief, imperfectum <b>werd</b> + deelwoord.</li><li><s>had</s> en <s>heeft</s> maken de zin actief; dan moet er iemand staan.</li></ul>",
+   "en": "After the match, people went on celebrating for a long time.",
+   "rule": "imperfectum: er werd + deelwoord"
+  },
+  {
+   "q": "Hoe laat ___ er morgen begonnen?",
+   "o": [
+    "wordt",
+    "is",
+    "heeft"
+   ],
+   "a": "wordt",
+   "x": "<ul class=\"x-list\"><li>Het gaat om morgen: presens passief <b>wordt</b> + deelwoord.</li><li><s>is begonnen</s> is al gebeurd.</li><li><s>heeft begonnen</s> kan niet: beginnen gaat met zijn, en hier is geen onderwerp.</li></ul>",
+   "en": "What time does it start tomorrow?",
+   "rule": "presens: er wordt + deelwoord"
+  }
+ ],
+ "niet_plaats": [
+  {
+   "t": [
+    "Ik",
+    "ken",
+    "hem",
+    "niet"
+   ],
+   "en": "I don't know him.",
+   "x": "<ul class=\"x-list\"><li>Geen ander zinsdeel na het object: <b>niet</b> staat aan het eind.</li><li>Niet na een bepaald object (hem, het boek, die man).</li></ul>",
+   "rule": "niet aan het eind, na het object"
+  },
+  {
+   "t": [
+    "Ik",
+    "ga",
+    "vanavond",
+    "niet",
+    "naar",
+    "het feest"
+   ],
+   "en": "I'm not going to the party tonight.",
+   "x": "<ul class=\"x-list\"><li><b>niet</b> staat voor een voorzetselgroep: niet <b>naar het feest</b>.</li><li>Een tijdwoord (vanavond) staat voor niet.</li></ul>",
+   "rule": "niet voor een voorzetselgroep",
+   "alt": [
+    [
+     "Vanavond",
+     "ga",
+     "ik",
+     "niet",
+     "naar",
+     "het feest"
+    ]
+   ]
+  },
+  {
+   "t": [
+    "Die jas",
+    "is",
+    "niet",
+    "duur"
+   ],
+   "en": "That coat isn't expensive.",
+   "x": "<ul class=\"x-list\"><li><b>niet</b> staat voor een bijvoeglijk naamwoord: niet <b>duur</b>.</li></ul>",
+   "rule": "niet voor een bijvoeglijk naamwoord"
+  },
+  {
+   "t": [
+    "Ik",
+    "heb",
+    "die film",
+    "nog",
+    "niet",
+    "gezien"
+   ],
+   "en": "I haven't seen that film yet.",
+   "x": "<ul class=\"x-list\"><li><b>niet</b> staat voor het voltooid deelwoord aan het eind: niet <b>gezien</b>.</li><li>Het object (die film) staat ervoor, <b>nog niet</b> blijft bij elkaar.</li></ul>",
+   "rule": "niet voor het deelwoord"
+  },
+  {
+   "t": [
+    "Mijn broer",
+    "wil",
+    "morgen",
+    "niet",
+    "komen"
+   ],
+   "en": "My brother doesn't want to come tomorrow.",
+   "x": "<ul class=\"x-list\"><li><b>niet</b> staat voor de infinitief aan het eind: niet <b>komen</b>.</li><li>Het tijdwoord (morgen) staat voor niet.</li></ul>",
+   "rule": "niet voor de infinitief",
+   "alt": [
+    [
+     "Morgen",
+     "wil",
+     "mijn broer",
+     "niet",
+     "komen"
+    ]
+   ]
+  },
+  {
+   "t": [
+    "Ze",
+    "is",
+    "boos",
+    "omdat",
+    "hij",
+    "niet",
+    "komt"
+   ],
+   "en": "She is angry because he isn't coming.",
+   "x": "<ul class=\"x-list\"><li>In een bijzin staat het werkwoord aan het eind, en <b>niet</b> staat ervoor: omdat hij niet <b>komt</b>.</li></ul>",
+   "rule": "niet in de bijzin: voor de werkwoorden",
+   "alt": [
+    [
+     "Omdat",
+     "hij",
+     "niet",
+     "komt",
+     "is",
+     "ze",
+     "boos"
+    ]
+   ]
+  },
+  {
+   "t": [
+    "Ik",
+    "bel",
+    "je",
+    "niet",
+    "op"
+   ],
+   "en": "I'm not calling you.",
+   "x": "<ul class=\"x-list\"><li>Bij een scheidbaar werkwoord staat <b>niet</b> voor het partikel aan het eind: niet <b>op</b>.</li><li><s>Ik bel je op niet</s> kan niet.</li></ul>",
+   "rule": "niet voor het scheidbare deel"
+  },
+  {
+   "t": [
+    "Wij",
+    "wonen",
+    "niet",
+    "in",
+    "Amsterdam"
+   ],
+   "en": "We don't live in Amsterdam.",
+   "x": "<ul class=\"x-list\"><li><b>in Amsterdam</b> is een voorzetselgroep: <b>niet</b> staat ervoor.</li><li><s>Wij wonen in Amsterdam niet</s> klinkt fout.</li></ul>",
+   "rule": "niet voor een voorzetselgroep"
+  },
+  {
+   "t": [
+    "Ik",
+    "vind",
+    "het",
+    "niet",
+    "leuk"
+   ],
+   "en": "I don't like it.",
+   "x": "<ul class=\"x-list\"><li><b>niet</b> staat na het object (het) en voor het bijvoeglijk naamwoord: niet <b>leuk</b>.</li></ul>",
+   "rule": "niet voor een bijvoeglijk naamwoord"
+  },
+  {
+   "t": [
+    "De trein",
+    "rijdt",
+    "vandaag",
+    "niet"
+   ],
+   "en": "The train isn't running today.",
+   "x": "<ul class=\"x-list\"><li>Een tijdwoord (vandaag) staat voor <b>niet</b>.</li><li>Er komt niets meer na het werkwoord, dus niet staat aan het eind.</li></ul>",
+   "rule": "niet aan het eind, na tijd",
+   "alt": [
+    [
+     "Vandaag",
+     "rijdt",
+     "de trein",
+     "niet"
+    ]
+   ]
+  },
+  {
+   "t": [
+    "Ik",
+    "kan",
+    "je",
+    "morgen",
+    "niet",
+    "helpen"
+   ],
+   "en": "I can't help you tomorrow.",
+   "x": "<ul class=\"x-list\"><li>Volgorde: object (je), tijd (morgen), dan <b>niet</b>, dan de infinitief <b>helpen</b>.</li></ul>",
+   "rule": "niet voor de infinitief",
+   "alt": [
+    [
+     "Morgen",
+     "kan",
+     "ik",
+     "je",
+     "niet",
+     "helpen"
+    ]
+   ]
+  },
+  {
+   "t": [
+    "Hij",
+    "heeft",
+    "gisteren",
+    "niet",
+    "gewerkt"
+   ],
+   "en": "He didn't work yesterday.",
+   "x": "<ul class=\"x-list\"><li><b>niet</b> staat voor het voltooid deelwoord: niet <b>gewerkt</b>.</li><li>Het tijdwoord (gisteren) komt voor niet.</li></ul>",
+   "rule": "niet voor het deelwoord",
+   "alt": [
+    [
+     "Gisteren",
+     "heeft",
+     "hij",
+     "niet",
+     "gewerkt"
+    ]
+   ]
+  },
+  {
+   "t": [
+    "Ik",
+    "weet",
+    "dat",
+    "ze",
+    "het",
+    "niet",
+    "leuk",
+    "vindt"
+   ],
+   "en": "I know that she doesn't like it.",
+   "x": "<ul class=\"x-list\"><li>In de bijzin: <b>niet</b> voor het bijvoeglijk naamwoord (leuk), en het werkwoord (vindt) aan het eind.</li></ul>",
+   "rule": "niet in de bijzin: voor de werkwoorden"
+  },
+  {
+   "t": [
+    "Ik",
+    "denk",
+    "dat",
+    "hij",
+    "niet",
+    "naar",
+    "het feest",
+    "gaat"
+   ],
+   "en": "I think he isn't going to the party.",
+   "x": "<ul class=\"x-list\"><li>In de bijzin staat <b>niet</b> voor de voorzetselgroep (naar het feest); het werkwoord <b>gaat</b> staat aan het eind.</li></ul>",
+   "rule": "niet in de bijzin: voor de werkwoorden"
+  },
+  {
+   "t": [
+    "Hij",
+    "zegt",
+    "dat",
+    "hij",
+    "het boek",
+    "niet",
+    "heeft",
+    "gelezen"
+   ],
+   "en": "He says he hasn't read the book.",
+   "x": "<ul class=\"x-list\"><li>In de bijzin staat <b>niet</b> voor de werkwoorden aan het eind: niet <b>heeft gelezen</b>.</li><li>Ook goed: niet <b>gelezen heeft</b>.</li></ul>",
+   "rule": "niet in de bijzin: voor de werkwoorden",
+   "alt": [
+    [
+     "Hij",
+     "zegt",
+     "dat",
+     "hij",
+     "het boek",
+     "niet",
+     "gelezen",
+     "heeft"
+    ]
+   ]
+  },
+  {
+   "t": [
+    "Zet",
+    "de tv",
+    "niet",
+    "aan"
+   ],
+   "en": "Don't turn the TV on.",
+   "x": "<ul class=\"x-list\"><li>Gebiedende wijs van <b>aanzetten</b>: het partikel <b>aan</b> gaat naar het eind, <b>niet</b> staat ervoor.</li></ul>",
+   "rule": "niet voor het scheidbare deel"
+  },
+  {
+   "t": [
+    "We",
+    "gaan",
+    "morgen",
+    "niet",
+    "uit"
+   ],
+   "en": "We're not going out tomorrow.",
+   "x": "<ul class=\"x-list\"><li><b>uitgaan</b> is scheidbaar: <b>niet</b> staat voor <b>uit</b>.</li><li>Het tijdwoord (morgen) staat voor niet.</li></ul>",
+   "rule": "niet voor het scheidbare deel",
+   "alt": [
+    [
+     "Morgen",
+     "gaan",
+     "we",
+     "niet",
+     "uit"
+    ]
+   ]
+  },
+  {
+   "t": [
+    "Ik",
+    "heb",
+    "mijn moeder",
+    "nog",
+    "niet",
+    "opgebeld"
+   ],
+   "en": "I haven't called my mother yet.",
+   "x": "<ul class=\"x-list\"><li><b>niet</b> staat voor het deelwoord van het scheidbare werkwoord: niet <b>opgebeld</b>.</li><li>Het object (mijn moeder) staat voor <b>nog niet</b>.</li></ul>",
+   "rule": "niet voor het deelwoord"
+  },
+  {
+   "t": [
+    "Het restaurant",
+    "is",
+    "op maandag",
+    "niet",
+    "open"
+   ],
+   "en": "The restaurant isn't open on Mondays.",
+   "x": "<ul class=\"x-list\"><li><b>open</b> is een bijvoeglijk naamwoord: <b>niet</b> staat ervoor.</li><li>Een tijdsbepaling (op maandag) staat voor niet.</li></ul>",
+   "rule": "niet voor een bijvoeglijk naamwoord",
+   "alt": [
+    [
+     "Op maandag",
+     "is",
+     "het restaurant",
+     "niet",
+     "open"
+    ]
+   ]
+  },
+  {
+   "t": [
+    "Ik",
+    "voel",
+    "me",
+    "vandaag",
+    "niet",
+    "goed"
+   ],
+   "en": "I don't feel well today.",
+   "x": "<ul class=\"x-list\"><li><b>niet</b> staat voor het bijwoord <b>goed</b>.</li><li>Eerst <b>me</b>, dan de tijd (vandaag), dan niet goed.</li></ul>",
+   "rule": "niet voor een bijwoord",
+   "alt": [
+    [
+     "Vandaag",
+     "voel",
+     "ik",
+     "me",
+     "niet",
+     "goed"
+    ]
+   ]
+  },
+  {
+   "t": [
+    "Je",
+    "hoeft",
+    "niet",
+    "te",
+    "komen"
+   ],
+   "en": "You don't have to come.",
+   "x": "<ul class=\"x-list\"><li><b>niet</b> staat voor <b>te</b> + infinitief: niet te komen.</li><li><b>hoeven</b> gaat altijd met niet of geen en <b>te</b>.</li></ul>",
+   "rule": "niet voor te + infinitief"
+  },
+  {
+   "t": [
+    "Hij",
+    "praat",
+    "niet",
+    "graag",
+    "over",
+    "zijn werk"
+   ],
+   "en": "He doesn't like talking about his work.",
+   "x": "<ul class=\"x-list\"><li><b>niet</b> staat voor het bijwoord <b>graag</b>: niet graag = doesn't like to.</li><li>De voorzetselgroep (over zijn werk) komt daarna.</li></ul>",
+   "rule": "niet voor een bijwoord",
+   "alt": [
+    [
+     "Over",
+     "zijn werk",
+     "praat",
+     "hij",
+     "niet",
+     "graag"
+    ]
+   ]
+  },
+  {
+   "t": [
+    "Als",
+    "het",
+    "morgen",
+    "niet",
+    "regent",
+    "gaan",
+    "we",
+    "fietsen"
+   ],
+   "en": "If it doesn't rain tomorrow, we'll go cycling.",
+   "x": "<ul class=\"x-list\"><li>In de bijzin met <b>als</b> staat <b>niet</b> direct voor het werkwoord aan het eind: niet <b>regent</b>.</li><li>Na de bijzin komt meteen het werkwoord van de hoofdzin: <b>gaan we</b>.</li></ul>",
+   "rule": "niet in de bijzin: voor de werkwoorden",
+   "alt": [
+    [
+     "We",
+     "gaan",
+     "fietsen",
+     "als",
+     "het",
+     "morgen",
+     "niet",
+     "regent"
+    ]
+   ]
+  },
+  {
+   "t": [
+    "Ik",
+    "begrijp",
+    "niet",
+    "waarom",
+    "hij",
+    "boos",
+    "is"
+   ],
+   "en": "I don't understand why he's angry.",
+   "x": "<ul class=\"x-list\"><li>De hoofdzin is <i>Ik begrijp niet</i>: <b>niet</b> staat aan het eind van de hoofdzin, voor de bijzin.</li><li>In de bijzin staat het werkwoord <b>is</b> achteraan.</li></ul>",
+   "rule": "niet aan het eind van de hoofdzin, voor een bijzin"
+  },
+  {
+   "t": [
+    "De lift",
+    "doet",
+    "het",
+    "niet"
+   ],
+   "en": "The lift isn't working.",
+   "x": "<ul class=\"x-list\"><li>Vaste uitdrukking <b>het doen</b> (= werken). <b>niet</b> staat na het object <b>het</b>, aan het eind.</li></ul>",
+   "rule": "niet aan het eind, na het object"
+  }
+ ],
+ "signaal_extra": [
+  {
+   "q": "___ wilde ik niet verhuizen, maar nu ben ik blij dat we het gedaan hebben.",
+   "o": [
+    "Aanvankelijk",
+    "Bovendien",
+    "Daardoor"
+   ],
+   "a": "Aanvankelijk",
+   "x": "<ul class=\"x-list\"><li><b>Tijd</b>: eerst zo, later anders (maar nu). <b>Aanvankelijk</b> = in het begin.</li><li><s>Bovendien</s> is opsomming, <s>Daardoor</s> is gevolg.</li></ul>",
+   "en": "At first I didn't want to move, but now I'm glad we did it."
+  },
+  {
+   "q": "Ik zet even koffie. ___ kun jij de tafel dekken.",
+   "o": [
+    "Intussen",
+    "Daarom",
+    "Integendeel"
+   ],
+   "a": "Intussen",
+   "x": "<ul class=\"x-list\"><li><b>Tijd</b>: twee dingen gebeuren op hetzelfde moment. <b>Intussen</b> = in the meantime.</li><li><s>Daarom</s> is gevolg: koffie zetten is geen reden om de tafel te dekken. <s>Integendeel</s> is tegenstelling.</li></ul>",
+   "en": "I'll make some coffee. In the meantime you can set the table."
+  },
+  {
+   "q": "Je kunt niet goed telefoneren en ___ veilig autorijden.",
+   "o": [
+    "tegelijkertijd",
+    "vandaar",
+    "immers"
+   ],
+   "a": "tegelijkertijd",
+   "x": "<ul class=\"x-list\"><li><b>Tijd</b>: twee dingen op hetzelfde moment doen. <b>tegelijkertijd</b> = at the same time.</li><li><s>vandaar</s> is conclusie, <s>immers</s> geeft een reden.</li></ul>",
+   "en": "You can't make phone calls and drive safely at the same time."
+  },
+  {
+   "q": "___ de vergadering moet je telefoon uit staan.",
+   "o": [
+    "Tijdens",
+    "Doordat",
+    "Gesteld dat"
+   ],
+   "a": "Tijdens",
+   "x": "<ul class=\"x-list\"><li><b>Tijd</b>: <b>tijdens</b> + zelfstandig naamwoord = during.</li><li><s>Doordat</s> (oorzaak) en <s>Gesteld dat</s> (voorwaarde) beginnen een bijzin met een werkwoord.</li></ul>",
+   "en": "During the meeting your phone must be switched off."
+  },
+  {
+   "q": "Ik wil u bedanken voor uw hulp. ___ wil ik nog iets zeggen over de planning.",
+   "o": [
+    "Verder",
+    "Integendeel",
+    "Ten gevolge van"
+   ],
+   "a": "Verder",
+   "x": "<ul class=\"x-list\"><li><b>Opsomming</b>: je voegt een nieuw punt toe. <b>Verder</b> = furthermore.</li><li><s>Integendeel</s> is tegenstelling, <s>Ten gevolge van</s> is oorzaak en heeft een zelfstandig naamwoord nodig.</li></ul>",
+   "en": "I would like to thank you for your help. Furthermore, I'd like to say something about the planning."
+  },
+  {
+   "q": "Ik ben tegen dit plan. ___ is het veel te duur, en daarnaast duurt het te lang.",
+   "o": [
+    "In de eerste plaats",
+    "Ter illustratie",
+    "Daar staat tegenover"
+   ],
+   "a": "In de eerste plaats",
+   "x": "<ul class=\"x-list\"><li><b>Opsomming</b>: het eerste argument, gevolgd door <b>daarnaast</b>. <b>In de eerste plaats</b> = first of all.</li><li><s>Ter illustratie</s> geeft een voorbeeld, <s>Daar staat tegenover</s> een tegenstelling.</li></ul>",
+   "en": "I'm against this plan. In the first place it's far too expensive, and besides that it takes too long."
+  },
+  {
+   "q": "Vul eerst het formulier in. ___ stuurt u het samen met een kopie van uw paspoort naar de gemeente.",
+   "o": [
+    "Vervolgens",
+    "Niettemin",
+    "Immers"
+   ],
+   "a": "Vervolgens",
+   "x": "<ul class=\"x-list\"><li><b>Opsomming</b> van stappen: eerst ..., <b>vervolgens</b> ... (next).</li><li><s>Niettemin</s> is tegenstelling, <s>Immers</s> geeft een reden.</li></ul>",
+   "en": "First fill in the form. Then send it to the municipality together with a copy of your passport."
+  },
+  {
+   "q": "Eerst bespreken we de begroting, daarna de nieuwe huisregels en ___ de planning voor volgend jaar.",
+   "o": [
+    "als laatste",
+    "als gevolg van",
+    "net zoals"
+   ],
+   "a": "als laatste",
+   "x": "<ul class=\"x-list\"><li><b>Opsomming</b>: eerst, daarna, <b>als laatste</b> (lastly).</li><li><s>als gevolg van</s> is oorzaak, <s>net zoals</s> is vergelijking.</li></ul>",
+   "en": "First we'll discuss the budget, then the new house rules, and lastly the planning for next year."
+  },
+  {
+   "q": "___ jongeren als ouderen maken veel gebruik van sociale media.",
+   "o": [
+    "Zowel",
+    "Evenals",
+    "Hetzelfde"
+   ],
+   "a": "Zowel",
+   "x": "<ul class=\"x-list\"><li><b>Opsomming</b>: <b>zowel ... als</b> = both ... and. Het hoort bij elkaar: zowel jongeren <b>als</b> ouderen.</li><li><s>Evenals</s> en <s>Hetzelfde</s> zijn vergelijking en passen niet bij als ... als.</li></ul>",
+   "en": "Both young and older people use social media a lot."
+  },
+  {
+   "q": "Thuiswerken scheelt reistijd. ___ is dat je je werk beter kunt indelen.",
+   "o": [
+    "Een ander argument",
+    "De oorzaak hiervan",
+    "Ter illustratie"
+   ],
+   "a": "Een ander argument",
+   "x": "<ul class=\"x-list\"><li><b>Opsomming</b>: een tweede voordeel. <b>Een ander argument is dat ...</b></li><li><s>De oorzaak hiervan</s>: je werk indelen is geen oorzaak van minder reistijd. <s>Ter illustratie</s> geeft een voorbeeld en past niet bij is dat.</li></ul>",
+   "en": "Working from home saves travel time. Another argument is that you can organise your work better."
+  },
+  {
+   "q": "Ik ben tegen een nieuwe snelweg, omdat die veel geld kost. ___ ik tegen ben: hij is slecht voor het milieu.",
+   "o": [
+    "Er is nog een reden waarom",
+    "Dat komt door",
+    "Te denken valt aan"
+   ],
+   "a": "Er is nog een reden waarom",
+   "x": "<ul class=\"x-list\"><li><b>Opsomming</b> van redenen: <b>Er is nog een reden waarom</b> ... (bijzin: ik tegen <b>ben</b>).</li><li><s>Dat komt door</s> is oorzaak, <s>Te denken valt aan</s> geeft voorbeelden.</li></ul>",
+   "en": "I'm against a new motorway because it costs a lot of money. There is another reason why I'm against it: it's bad for the environment."
+  },
+  {
+   "q": "De resultaten van het eerste jaar waren teleurstellend. ___ besloot de directie door te gaan met het project.",
+   "o": [
+    "Niettemin",
+    "Daardoor",
+    "Kortom"
+   ],
+   "a": "Niettemin",
+   "x": "<ul class=\"x-list\"><li><b>Tegenstelling</b>: slechte resultaten, en toch doorgaan. <b>Niettemin</b> = nevertheless.</li><li><s>Daardoor</s> is gevolg: teleurstelling is geen reden om door te gaan. <s>Kortom</s> is samenvatting.</li></ul>",
+   "en": "The results of the first year were disappointing. Nevertheless, the management decided to continue the project."
+  },
+  {
+   "q": "Het weer was slecht. ___ kwamen er duizenden mensen naar het festival.",
+   "o": [
+    "Desalniettemin",
+    "Daardoor",
+    "Ter illustratie"
+   ],
+   "a": "Desalniettemin",
+   "x": "<ul class=\"x-list\"><li><b>Tegenstelling</b>: slecht weer, en toch veel mensen. <b>Desalniettemin</b> = nonetheless (formeel).</li><li><s>Daardoor</s> (gevolg) zegt dat het slechte weer mensen trok. <s>Ter illustratie</s> geeft een voorbeeld.</li></ul>",
+   "en": "The weather was bad. Nonetheless, thousands of people came to the festival."
+  },
+  {
+   "q": "Ik vond de film helemaal niet saai, ___: ik heb me geen moment verveeld.",
+   "o": [
+    "integendeel",
+    "daarmee",
+    "evenals"
+   ],
+   "a": "integendeel",
+   "x": "<ul class=\"x-list\"><li><b>Tegenstelling</b> na een ontkenning: niet saai, <b>integendeel</b> (on the contrary) = juist heel boeiend.</li><li><s>daarmee</s> is doel/middel, <s>evenals</s> is vergelijking.</li></ul>",
+   "en": "I didn't find the film boring at all; on the contrary, I wasn't bored for a moment."
+  },
+  {
+   "q": "Het appartement is vrij klein. ___ dat de huur erg laag is.",
+   "o": [
+    "Daar staat tegenover",
+    "Te denken valt aan",
+    "Dat komt door"
+   ],
+   "a": "Daar staat tegenover",
+   "x": "<ul class=\"x-list\"><li><b>Tegenstelling</b>: een nadeel (klein) en een voordeel (lage huur). <b>Daar staat tegenover dat</b> = on the other hand.</li><li><s>Te denken valt aan</s> geeft voorbeelden. <s>Dat komt door</s> (oorzaak) gaat met een zelfstandig naamwoord, niet met dat.</li></ul>",
+   "en": "The flat is rather small. On the other hand, the rent is very low."
+  },
+  {
+   "q": "___ vorig jaar was het festival binnen een uur uitverkocht.",
+   "o": [
+    "Net zoals",
+    "Ten gevolge van",
+    "Gesteld dat"
+   ],
+   "a": "Net zoals",
+   "x": "<ul class=\"x-list\"><li><b>Vergelijking</b>: dit jaar hetzelfde als vorig jaar. <b>Net zoals</b> = just like.</li><li><s>Ten gevolge van</s> is oorzaak, <s>Gesteld dat</s> is voorwaarde.</li></ul>",
+   "en": "Just like last year, the festival was sold out within an hour."
+  },
+  {
+   "q": "Mijn salaris is ___ dat van mijn collega, terwijl ik veel meer ervaring heb.",
+   "o": [
+    "hetzelfde als",
+    "door middel van",
+    "ten gevolge van"
+   ],
+   "a": "hetzelfde als",
+   "x": "<ul class=\"x-list\"><li><b>Vergelijking</b>: twee salarissen zijn gelijk. <b>hetzelfde als</b> (het salaris is een het-woord).</li><li><s>door middel van</s> is middel, <s>ten gevolge van</s> is oorzaak.</li></ul>",
+   "en": "My salary is the same as my colleague's, even though I have much more experience."
+  },
+  {
+   "q": "___ andere grote steden heeft Utrecht een groot tekort aan woningen.",
+   "o": [
+    "Evenals",
+    "Doordat",
+    "Tenzij"
+   ],
+   "a": "Evenals",
+   "x": "<ul class=\"x-list\"><li><b>Vergelijking</b>: Utrecht is net als andere steden. <b>Evenals</b> = like, as well as (formeel), + zelfstandig naamwoord.</li><li><s>Doordat</s> (oorzaak) en <s>Tenzij</s> (voorwaarde) beginnen een bijzin.</li></ul>",
+   "en": "Like other big cities, Utrecht has a big housing shortage."
+  },
+  {
+   "q": "De school is ___ verantwoordelijk als de ouders.",
+   "o": [
+    "evenzeer",
+    "daardoor",
+    "integendeel"
+   ],
+   "a": "evenzeer",
+   "x": "<ul class=\"x-list\"><li><b>Vergelijking</b>: in dezelfde mate. <b>evenzeer ... als</b> = just as much ... as.</li><li><s>daardoor</s> is gevolg, <s>integendeel</s> tegenstelling; geen van beide past bij <b>als</b>.</li></ul>",
+   "en": "The school is just as responsible as the parents."
+  },
+  {
+   "q": "___ de afspraken in uw contract betaalt de werkgever uw reiskosten.",
+   "o": [
+    "Overeenkomstig",
+    "Tijdens",
+    "Integendeel"
+   ],
+   "a": "Overeenkomstig",
+   "x": "<ul class=\"x-list\"><li><b>Vergelijking / overeenkomst</b>: <b>overeenkomstig</b> = in accordance with (formeel).</li><li><s>Tijdens</s> gaat over tijd, <s>Integendeel</s> is tegenstelling en staat niet voor een zelfstandig naamwoord.</li></ul>",
+   "en": "In accordance with the agreements in your contract, your employer pays your travel costs."
+  },
+  {
+   "q": "Het Nederlandse zorgsysteem ___ het Duitse: in beide landen is een zorgverzekering verplicht.",
+   "o": [
+    "lijkt op",
+    "komt door",
+    "volgt uit"
+   ],
+   "a": "lijkt op",
+   "x": "<ul class=\"x-list\"><li><b>Vergelijking</b>: <b>lijken op</b> = to resemble. Het bewijs staat erachter: in beide landen.</li><li><s>komt door</s> is oorzaak, <s>volgt uit</s> is conclusie.</li></ul>",
+   "en": "The Dutch healthcare system resembles the German one: in both countries health insurance is compulsory."
+  },
+  {
+   "q": "De huurprijzen in Utrecht zijn ___ die in Amsterdam: allebei erg hoog.",
+   "o": [
+    "vergelijkbaar met",
+    "het gevolg van",
+    "de oorzaak van"
+   ],
+   "a": "vergelijkbaar met",
+   "x": "<ul class=\"x-list\"><li><b>Vergelijking</b>: <b>vergelijkbaar zijn met</b> = to be comparable to.</li><li><s>het gevolg van</s> en <s>de oorzaak van</s> zeggen dat de ene huur de andere veroorzaakt; dat staat er niet.</li></ul>",
+   "en": "Rents in Utrecht are comparable to those in Amsterdam: both very high."
+  },
+  {
+   "q": "Steeds meer gemeenten investeren in fietsen. ___ de nieuwe fietsbrug in Utrecht.",
+   "o": [
+    "Een voorbeeld hiervan is",
+    "Hieruit volgt",
+    "Daar staat tegenover"
+   ],
+   "a": "Een voorbeeld hiervan is",
+   "x": "<ul class=\"x-list\"><li><b>Voorbeeld</b>: na een algemene uitspraak komt een concreet geval. <b>Een voorbeeld hiervan is</b> ...</li><li><s>Hieruit volgt</s> is conclusie (+ dat), <s>Daar staat tegenover</s> is tegenstelling.</li></ul>",
+   "en": "More and more municipalities are investing in cycling. An example of this is the new cycle bridge in Utrecht."
+  },
+  {
+   "q": "Het aantal fietsers is flink gegroeid. ___ laat ik u een paar cijfers zien.",
+   "o": [
+    "Ter illustratie",
+    "Integendeel",
+    "Desalniettemin"
+   ],
+   "a": "Ter illustratie",
+   "x": "<ul class=\"x-list\"><li><b>Voorbeeld</b>: cijfers maken het punt duidelijk. <b>Ter illustratie</b> = by way of illustration.</li><li><s>Integendeel</s> en <s>Desalniettemin</s> zijn tegenstelling.</li></ul>",
+   "en": "The number of cyclists has grown considerably. By way of illustration, I'll show you a few figures."
+  },
+  {
+   "q": "De winkel is alleen doordeweeks open, ___ van maandag tot en met vrijdag.",
+   "o": [
+    "dat wil zeggen",
+    "daar staat tegenover",
+    "dat komt door"
+   ],
+   "a": "dat wil zeggen",
+   "x": "<ul class=\"x-list\"><li><b>Toelichting</b>: je legt doordeweeks uit. <b>dat wil zeggen</b> (d.w.z.) = that is to say.</li><li><s>daar staat tegenover</s> is tegenstelling, <s>dat komt door</s> is oorzaak.</li></ul>",
+   "en": "The shop is only open on weekdays, that is to say from Monday to Friday."
+  },
+  {
+   "q": "De cursus behandelt ___ grammatica, uitspraak en schrijfvaardigheid.",
+   "o": [
+    "onder andere",
+    "ten gevolge van",
+    "in tegenstelling tot"
+   ],
+   "a": "onder andere",
+   "x": "<ul class=\"x-list\"><li><b>Voorbeeld</b>: een paar onderwerpen uit een langere lijst. <b>onder andere</b> (o.a.) = among other things.</li><li><s>ten gevolge van</s> is oorzaak, <s>in tegenstelling tot</s> is tegenstelling.</li></ul>",
+   "en": "The course covers grammar, pronunciation and writing skills, among other things."
+  },
+  {
+   "q": "Er zijn veel manieren om energie te besparen. ___ isolatie, zonnepanelen en een slimme thermostaat.",
+   "o": [
+    "Te denken valt aan",
+    "Dat komt door",
+    "Daar staat tegenover"
+   ],
+   "a": "Te denken valt aan",
+   "x": "<ul class=\"x-list\"><li><b>Voorbeeld</b>: <b>Te denken valt aan</b> = examples include.</li><li><s>Dat komt door</s> is oorzaak: isolatie is geen oorzaak van de manieren. <s>Daar staat tegenover</s> is tegenstelling.</li></ul>",
+   "en": "There are many ways to save energy. Examples include insulation, solar panels and a smart thermostat."
+  },
+  {
+   "q": "Het gaat om kleine aanpassingen op de werkplek; ___ een betere stoel of een lager bureau.",
+   "o": [
+    "je moet daarbij denken aan",
+    "dat heeft alles te maken met",
+    "het komt erop neer dat"
+   ],
+   "a": "je moet daarbij denken aan",
+   "x": "<ul class=\"x-list\"><li><b>Voorbeeld</b>: je maakt kleine aanpassingen concreet. <b>je moet daarbij denken aan</b> ...</li><li><s>dat heeft alles te maken met</s> is oorzaak. <s>het komt erop neer dat</s> is samenvatting en heeft een bijzin nodig.</li></ul>",
+   "en": "It's about small adjustments in the workplace; think of a better chair or a lower desk."
+  },
+  {
+   "q": "De trein had een half uur vertraging, ___ ik te laat kwam voor mijn sollicitatiegesprek.",
+   "o": [
+    "waardoor",
+    "hoewel",
+    "tenzij"
+   ],
+   "a": "waardoor",
+   "x": "<ul class=\"x-list\"><li><b>Gevolg</b>: de vertraging veroorzaakte het te laat komen. <b>waardoor</b> = as a result of which (bijzin, werkwoord achteraan).</li><li><s>hoewel</s> is tegenstelling, <s>tenzij</s> is voorwaarde.</li></ul>",
+   "en": "The train was half an hour late, which made me late for my job interview."
+  },
+  {
+   "q": "Ik ben de laatste tijd erg moe. ___ de drukte op mijn werk.",
+   "o": [
+    "Dat komt door",
+    "Daar staat tegenover",
+    "Ter illustratie"
+   ],
+   "a": "Dat komt door",
+   "x": "<ul class=\"x-list\"><li><b>Oorzaak</b>: waarom ben ik moe? <b>Dat komt door</b> + zelfstandig naamwoord.</li><li><s>Daar staat tegenover</s> is tegenstelling, <s>Ter illustratie</s> is voorbeeld.</li></ul>",
+   "en": "I've been very tired lately. That's because of how busy it is at work."
+  },
+  {
+   "q": "De huren in de grote steden zijn erg hoog. ___ het tekort aan woningen.",
+   "o": [
+    "Dat heeft alles te maken met",
+    "Daar staat tegenover",
+    "Een voorbeeld hiervan is"
+   ],
+   "a": "Dat heeft alles te maken met",
+   "x": "<ul class=\"x-list\"><li><b>Oorzaak</b>: het tekort verklaart de hoge huren. <b>Dat heeft alles te maken met</b> ...</li><li><s>Daar staat tegenover</s> is tegenstelling. <s>Een voorbeeld hiervan is</s>: het tekort is geen voorbeeld van een hoge huur.</li></ul>",
+   "en": "Rents in the big cities are very high. That has everything to do with the housing shortage."
+  },
+  {
+   "q": "___ deze resultaten concluderen de onderzoekers dat de nieuwe maatregel werkt.",
+   "o": [
+    "Op grond van",
+    "Tijdens",
+    "Evenzeer"
+   ],
+   "a": "Op grond van",
+   "x": "<ul class=\"x-list\"><li><b>Reden</b>: de conclusie is gebaseerd op de resultaten. <b>Op grond van</b> = on the basis of.</li><li><s>Tijdens</s> gaat over tijd, <s>Evenzeer</s> is vergelijking en staat niet voor een zelfstandig naamwoord.</li></ul>",
+   "en": "On the basis of these results, the researchers conclude that the new measure works."
+  },
+  {
+   "q": "___ de zware storm vielen er in het hele land bomen om.",
+   "o": [
+    "Ten gevolge van",
+    "Ondanks",
+    "Overeenkomstig"
+   ],
+   "a": "Ten gevolge van",
+   "x": "<ul class=\"x-list\"><li><b>Oorzaak</b>: de storm liet bomen omvallen. <b>Ten gevolge van</b> = as a result of (formeel).</li><li><s>Ondanks</s> is tegenstelling (dan verwacht je het tegenovergestelde). <s>Overeenkomstig</s> is overeenkomst.</li></ul>",
+   "en": "As a result of the heavy storm, trees fell down all over the country."
+  },
+  {
+   "q": "___ de hoge energieprijzen zetten veel mensen de verwarming lager.",
+   "o": [
+    "Als gevolg van",
+    "In plaats van",
+    "Net zoals"
+   ],
+   "a": "Als gevolg van",
+   "x": "<ul class=\"x-list\"><li><b>Oorzaak</b>: hoge prijzen, daarom lager zetten. <b>Als gevolg van</b> = as a consequence of.</li><li><s>In plaats van</s> is een alternatief, <s>Net zoals</s> is vergelijking.</li></ul>",
+   "en": "As a consequence of the high energy prices, many people turn their heating down."
+  },
+  {
+   "q": "U kunt zich aanmelden ___ het online formulier op onze website.",
+   "o": [
+    "door middel van",
+    "ten gevolge van",
+    "in tegenstelling tot"
+   ],
+   "a": "door middel van",
+   "x": "<ul class=\"x-list\"><li><b>Middel</b>: hoe meld je je aan? <b>door middel van</b> = by means of.</li><li><s>ten gevolge van</s> is oorzaak, <s>in tegenstelling tot</s> is tegenstelling.</li></ul>",
+   "en": "You can register by means of the online form on our website."
+  },
+  {
+   "q": "De gemeente bouwt dit jaar 500 nieuwe woningen. ___ wil ze de wachtlijst voor sociale huur verkorten.",
+   "o": [
+    "Daarmee",
+    "Desondanks",
+    "Aanvankelijk"
+   ],
+   "a": "Daarmee",
+   "x": "<ul class=\"x-list\"><li><b>Doel / middel</b>: met die woningen wil de gemeente iets bereiken. <b>Daarmee</b> = by doing so.</li><li><s>Desondanks</s> is tegenstelling, <s>Aanvankelijk</s> gaat over tijd.</li></ul>",
+   "en": "The municipality is building 500 new homes this year. In doing so, it wants to shorten the waiting list for social housing."
+  },
+  {
+   "q": "Hij belde haar op ___ het weer goed te maken.",
+   "o": [
+    "met de bedoeling om",
+    "als gevolg van",
+    "dat wil zeggen"
+   ],
+   "a": "met de bedoeling om",
+   "x": "<ul class=\"x-list\"><li><b>Doel</b>: waarom belde hij? <b>met de bedoeling om ... te</b> = with the intention of.</li><li><s>als gevolg van</s> is oorzaak, <s>dat wil zeggen</s> is toelichting.</li></ul>",
+   "en": "He called her with the intention of making up."
+  },
+  {
+   "q": "Het nieuwe beleid ___ het aantal verkeersdoden te verlagen.",
+   "o": [
+    "is erop gericht om",
+    "is het gevolg van",
+    "lijkt op"
+   ],
+   "a": "is erop gericht om",
+   "x": "<ul class=\"x-list\"><li><b>Doel</b>: <b>is erop gericht om ... te</b> = is aimed at.</li><li><s>is het gevolg van</s> is oorzaak, <s>lijkt op</s> is vergelijking; geen van beide past bij <b>te verlagen</b>.</li></ul>",
+   "en": "The new policy is aimed at reducing the number of road deaths."
+  },
+  {
+   "q": "De school wil meer sport aanbieden. ___ wordt er volgend jaar een nieuwe gymzaal gebouwd.",
+   "o": [
+    "Daartoe",
+    "Desalniettemin",
+    "Integendeel"
+   ],
+   "a": "Daartoe",
+   "x": "<ul class=\"x-list\"><li><b>Doel</b>: de gymzaal is er voor dat doel. <b>Daartoe</b> = to that end (formeel).</li><li><s>Desalniettemin</s> en <s>Integendeel</s> zijn tegenstelling.</li></ul>",
+   "en": "The school wants to offer more sport. To that end, a new gym will be built next year."
+  },
+  {
+   "q": "We moeten zuinig zijn op het milieu; we hebben ___ maar één aarde.",
+   "o": [
+    "immers",
+    "vervolgens",
+    "daardoor"
+   ],
+   "a": "immers",
+   "x": "<ul class=\"x-list\"><li><b>Reden</b>: een reden die iedereen al kent. <b>immers</b> = after all.</li><li><s>vervolgens</s> is opsomming van stappen, <s>daardoor</s> is gevolg.</li></ul>",
+   "en": "We have to take care of the environment; after all, we only have one earth."
+  },
+  {
+   "q": "De wegen waren spiegelglad. ___ bleven veel mensen thuis.",
+   "o": [
+    "Om die reden",
+    "Desalniettemin",
+    "Ter illustratie"
+   ],
+   "a": "Om die reden",
+   "x": "<ul class=\"x-list\"><li><b>Gevolg</b>: gladde wegen, dus thuisblijven. <b>Om die reden</b> = for that reason (+ inversie).</li><li><s>Desalniettemin</s> is tegenstelling, <s>Ter illustratie</s> is voorbeeld.</li></ul>",
+   "en": "The roads were extremely slippery. For that reason many people stayed at home."
+  },
+  {
+   "q": "___ alles volgens plan verloopt, zijn we rond zes uur thuis.",
+   "o": [
+    "Aangenomen dat",
+    "Ondanks dat",
+    "Vandaar dat"
+   ],
+   "a": "Aangenomen dat",
+   "x": "<ul class=\"x-list\"><li><b>Voorwaarde</b>: <b>Aangenomen dat</b> = assuming that.</li><li><s>Ondanks dat</s> is tegenstelling, <s>Vandaar dat</s> is conclusie.</li></ul>",
+   "en": "Assuming everything goes according to plan, we'll be home around six."
+  },
+  {
+   "q": "___ je morgen de loterij wint, wat zou je dan met het geld doen?",
+   "o": [
+    "Gesteld dat",
+    "Doordat",
+    "Vandaar dat"
+   ],
+   "a": "Gesteld dat",
+   "x": "<ul class=\"x-list\"><li><b>Voorwaarde</b>: een situatie die je je voorstelt. <b>Gesteld dat</b> = supposing that.</li><li><s>Doordat</s> is oorzaak, <s>Vandaar dat</s> is conclusie.</li></ul>",
+   "en": "Supposing you win the lottery tomorrow, what would you do with the money?"
+  },
+  {
+   "q": "___ kunnen we zeggen dat het project geslaagd is: we bleven binnen het budget en waren op tijd klaar.",
+   "o": [
+    "Samengevat",
+    "Daar staat tegenover",
+    "Integendeel"
+   ],
+   "a": "Samengevat",
+   "x": "<ul class=\"x-list\"><li><b>Samenvatting</b>: de hoofdzaak in één zin. <b>Samengevat</b> = in summary.</li><li><s>Daar staat tegenover</s> en <s>Integendeel</s> zijn tegenstelling.</li></ul>",
+   "en": "In summary, we can say that the project was a success: we stayed within budget and finished on time."
+  },
+  {
+   "q": "___ ben ik blij dat ik die baan in het buitenland heb aangenomen.",
+   "o": [
+    "Terugblikkend",
+    "Gesteld dat",
+    "Daar staat tegenover"
+   ],
+   "a": "Terugblikkend",
+   "x": "<ul class=\"x-list\"><li><b>Samenvatting / terugblik</b>: <b>Terugblikkend</b> = looking back.</li><li><s>Gesteld dat</s> is voorwaarde, <s>Daar staat tegenover</s> is tegenstelling.</li></ul>",
+   "en": "Looking back, I'm glad I took that job abroad."
+  },
+  {
+   "q": "___ is de deadline volgende week vrijdag. Lever uw tekst dus op tijd in.",
+   "o": [
+    "Zoals gezegd",
+    "Ten gevolge van",
+    "In tegenstelling tot"
+   ],
+   "a": "Zoals gezegd",
+   "x": "<ul class=\"x-list\"><li><b>Herhaling</b>: je herhaalt wat al eerder genoemd is. <b>Zoals gezegd</b> = as mentioned.</li><li><s>Ten gevolge van</s> is oorzaak, <s>In tegenstelling tot</s> is tegenstelling.</li></ul>",
+   "en": "As mentioned, the deadline is next Friday. So hand in your text on time."
+  },
+  {
+   "q": "Je hebt een DigiD nodig, ___ je digitale identiteit voor de overheid.",
+   "o": [
+    "oftewel",
+    "daardoor",
+    "ondanks"
+   ],
+   "a": "oftewel",
+   "x": "<ul class=\"x-list\"><li><b>Herhaling / toelichting</b>: je zegt hetzelfde in andere woorden. <b>oftewel</b> = in other words, i.e.</li><li><s>daardoor</s> is gevolg, <s>ondanks</s> is tegenstelling.</li></ul>",
+   "en": "You need a DigiD, in other words your digital identity for the government."
+  },
+  {
+   "q": "Het aantal klanten is gehalveerd. ___: we zijn de helft van onze klanten kwijt.",
+   "o": [
+    "Anders gezegd",
+    "Desondanks",
+    "Gesteld dat"
+   ],
+   "a": "Anders gezegd",
+   "x": "<ul class=\"x-list\"><li><b>Herhaling</b>: hetzelfde, maar eenvoudiger gezegd. <b>Anders gezegd</b> = in other words.</li><li><s>Desondanks</s> is tegenstelling, <s>Gesteld dat</s> is voorwaarde.</li></ul>",
+   "en": "The number of customers has halved. In other words, we have lost half of our customers."
+  },
+  {
+   "q": "We hebben lang vergaderd, maar ___ we meer geld nodig hebben.",
+   "o": [
+    "het komt erop neer dat",
+    "ten gevolge van",
+    "door middel van"
+   ],
+   "a": "het komt erop neer dat",
+   "x": "<ul class=\"x-list\"><li><b>Samenvatting</b>: de kern van een lange vergadering. <b>het komt erop neer dat</b> = it comes down to.</li><li><s>ten gevolge van</s> (oorzaak) en <s>door middel van</s> (middel) hebben een zelfstandig naamwoord nodig, geen bijzin.</li></ul>",
+   "en": "We had a long meeting, but it comes down to the fact that we need more money."
+  },
+  {
+   "q": "Het aantal ongelukken is na de maatregel niet gedaald. ___ dat de maatregel niet werkt.",
+   "o": [
+    "Hieruit volgt",
+    "Daar staat tegenover",
+    "Ter illustratie"
+   ],
+   "a": "Hieruit volgt",
+   "x": "<ul class=\"x-list\"><li><b>Conclusie</b>: uit de feiten trek je een conclusie. <b>Hieruit volgt dat</b> = from this it follows that.</li><li><s>Daar staat tegenover</s> is tegenstelling, <s>Ter illustratie</s> is voorbeeld.</li></ul>",
+   "en": "The number of accidents has not fallen since the measure. From this it follows that the measure does not work."
+  },
+  {
+   "q": "Ik was de hele week ziek, ___ ik niet op je verjaardag was.",
+   "o": [
+    "vandaar dat",
+    "hoewel",
+    "tenzij"
+   ],
+   "a": "vandaar dat",
+   "x": "<ul class=\"x-list\"><li><b>Conclusie / gevolg</b>: ziek, en daarom niet op het feest. <b>vandaar dat</b> = that's why (bijzin, werkwoord achteraan).</li><li><s>hoewel</s> is tegenstelling, <s>tenzij</s> is voorwaarde.</li></ul>",
+   "en": "I was ill all week, that's why I wasn't at your birthday."
+  },
+  {
+   "q": "Werknemers zijn tevredener en minder vaak ziek, en bedrijven besparen op kantoorruimte. ___ dat thuiswerken populair blijft.",
+   "o": [
+    "Uit dit alles blijkt",
+    "Daar staat tegenover",
+    "In tegenstelling tot"
+   ],
+   "a": "Uit dit alles blijkt",
+   "x": "<ul class=\"x-list\"><li><b>Conclusie</b> na een rij argumenten: <b>Uit dit alles blijkt dat</b> = all this shows that.</li><li><s>Daar staat tegenover</s> en <s>In tegenstelling tot</s> zijn tegenstelling.</li></ul>",
+   "en": "Employees are more satisfied and less often ill, and companies save on office space. All this shows that working from home will stay popular."
   }
  ]
 }

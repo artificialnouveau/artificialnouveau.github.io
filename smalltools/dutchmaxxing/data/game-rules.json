@@ -1573,6 +1573,91 @@
     }
    ],
    "ex": "werken · werkte · gewerkt (zwak). lopen · liep · gelopen (sterk)."
+  },
+  "toekomst": {
+   "tables": [
+    {
+     "t": "De toekomst in het Nederlands",
+     "h": [
+      "Vorm",
+      "Gebruik",
+      "Voorbeeld",
+      "Engels"
+     ],
+     "r": [
+      [
+       "presens + tijdwoord",
+       "meest gebruikt: plan of afspraak met een tijd",
+       "Morgen <b>begin</b> ik om tien uur.",
+       "<i>Tomorrow I start at ten.</i>"
+      ],
+      [
+       "gaan + infinitief",
+       "plan, iets wat zo gaat gebeuren (spreektaal)",
+       "Ik <b>ga</b> volgend jaar Spaans <b>leren</b>.",
+       "<i>I'm going to learn Spanish next year.</i>"
+      ],
+      [
+       "zullen + infinitief",
+       "belofte, aanbod, voorstel, formele voorspelling",
+       "Ik <b>zal</b> je helpen. <b>Zal</b> ik ...? <b>Zullen</b> we ...?",
+       "<i>I will help you. Shall I ...? Shall we ...?</i>"
+      ],
+      [
+       "zal wel + infinitief",
+       "vermoeden over nu",
+       "Hij <b>zal</b> wel in de file <b>staan</b>.",
+       "<i>He must be stuck in traffic.</i>"
+      ],
+      [
+       "zou + infinitief",
+       "toekomst gezien vanuit het verleden",
+       "Hij zei dat hij <b>zou komen</b>.",
+       "<i>He said he would come.</i>"
+      ]
+     ]
+    },
+    {
+     "t": "Vormen van zullen",
+     "h": [
+      "Persoon",
+      "Presens",
+      "Verleden"
+     ],
+     "r": [
+      [
+       "ik",
+       "zal",
+       "zou"
+      ],
+      [
+       "jij / je, u",
+       "zult (zal)",
+       "zou"
+      ],
+      [
+       "hij / zij / het",
+       "zal",
+       "zou"
+      ],
+      [
+       "wij / jullie / zij",
+       "zullen",
+       "zouden"
+      ]
+     ]
+    }
+   ],
+   "points": [
+    "Met een tijdwoord (morgen, volgende week, over een uur) is de tegenwoordige tijd genoeg.",
+    "Na <b>als</b> en <b>wanneer</b> gebruik je de tegenwoordige tijd: Bel me als je thuis <b>bent</b>.",
+    "<b>gaan</b> past niet bij <b>zijn</b>: <s>het gaat donker zijn</s>, wel: het <b>zal</b> donker zijn.",
+    "Indirecte rede: 'Ik zal komen', <b>zegt</b> hij, wordt hij zegt dat hij <b>zal</b> komen; <b>zei</b> hij, wordt hij zei dat hij <b>zou</b> komen.",
+    "Na <b>zou</b> en <b>zal</b> komt de infinitief zonder te."
+   ],
+   "trick": "Staat de hoofdzin in de verleden tijd (zei, dacht, beloofde)? Dan wordt zal altijd zou.",
+   "more": [],
+   "ex": "Morgen <b>kom</b> ik. Ik <b>ga</b> morgen komen. Ik <b>zal</b> morgen komen. Hij zei dat hij <b>zou</b> komen."
   }
  },
  "modalen": {
@@ -2857,6 +2942,59 @@
    "trick": "Onthoud <b>M-A-A-T-C</b>: Mening, Argument, Argument, Tegenargument, Conclusie.",
    "more": [],
    "ex": "Ik vind dat ... (M). Ten eerste ... (A). Bovendien ... (A). Sommigen zeggen ..., maar ... (T). Kortom, ... (C)."
+  },
+  "niet-plaats": {
+   "tables": [
+    {
+     "t": "Waar staat niet?",
+     "h": [
+      "Regel",
+      "Voorbeeld",
+      "Engels"
+     ],
+     "r": [
+      [
+       "aan het eind, na het object en tijd",
+       "Ik ken hem <b>niet</b>. De trein rijdt vandaag <b>niet</b>.",
+       "<i>I don't know him. The train isn't running today.</i>"
+      ],
+      [
+       "voor een voorzetselgroep",
+       "Ik ga <b>niet</b> naar huis.",
+       "<i>I'm not going home.</i>"
+      ],
+      [
+       "voor een bijvoeglijk naamwoord of bijwoord",
+       "Het is <b>niet</b> duur. Hij praat <b>niet</b> graag.",
+       "<i>It isn't expensive. He doesn't like talking.</i>"
+      ],
+      [
+       "voor het deelwoord of de infinitief",
+       "Ik heb het <b>niet</b> gelezen. Hij wil <b>niet</b> komen.",
+       "<i>I haven't read it. He doesn't want to come.</i>"
+      ],
+      [
+       "voor het scheidbare deel",
+       "Ik bel je <b>niet</b> op.",
+       "<i>I'm not calling you.</i>"
+      ],
+      [
+       "in de bijzin: voor de werkwoorden",
+       "... omdat hij <b>niet</b> komt.",
+       "<i>... because he isn't coming.</i>"
+      ]
+     ]
+    }
+   ],
+   "points": [
+    "Bepaald object (hem, het boek) en tijd (vandaag, morgen) staan <b>voor</b> niet.",
+    "Alles wat bij het werkwoord hoort aan het eind (deelwoord, infinitief, partikel, bijvoeglijk naamwoord, voorzetselgroep) staat <b>na</b> niet.",
+    "In een bijzin staan de werkwoorden aan het eind, en niet staat ervoor.",
+    "Onbepaald object (een boek, brood)? Dan gebruik je geen niet maar <b>geen</b>."
+   ],
+   "trick": "Zet niet zo ver mogelijk naar achteren, maar voor het stuk dat bij het werkwoord hoort (naar huis, duur, gelezen, op).",
+   "more": [],
+   "ex": "Ik heb het boek gisteren <b>niet</b> gelezen. Ik ga <b>niet</b> naar huis. ... omdat ik het <b>niet</b> weet."
   }
  },
  "grammatica": {
@@ -3842,9 +3980,10 @@
   "adjectief": {
    "points": [
     "<b>Zonder -e</b> na zijn, worden, blijven, vinden: Het huis is mooi. Ik ben zwaar.",
-    "Spelling: groot &rarr; grote en duur &rarr; dure (open lettergreep, één klinker), dik &rarr; dikke, lief &rarr; lieve, vies &rarr; vieze."
+    "Spelling: groot &rarr; grote en duur &rarr; dure (open lettergreep, één klinker), dik &rarr; dikke, lief &rarr; lieve, vies &rarr; vieze.",
+    "Op <b>-en</b> nooit -e: een open deur, mijn eigen huis, een houten tafel, de gebroken deurbel."
    ],
-   "trick": "Het bijvoeglijk naamwoord krijgt bijna altijd -e. <b>Geen -e</b> alleen als alle drie <b>ja</b> zijn:<br>1. Is het een het-woord? (het huis)<br>2. Enkelvoud? (huis, niet huizen)<br>3. Staat ervoor een, geen, elk, zo'n, of helemaal geen lidwoord (koud water)?<br>een mooi huis: ja, ja, ja, dus geen -e. het mooie huis: ervoor staat het, dus -e. een mooie fiets: de fiets, dus -e.",
+   "trick": "Het bijvoeglijk naamwoord krijgt bijna altijd -e. <b>Geen -e</b> alleen als alle drie <b>ja</b> zijn:<br>1. Is het een het-woord? (het huis)<br>2. Enkelvoud? (huis, niet huizen)<br>3. Staat ervoor een, geen, elk, ieder, welk, zo'n, veel, of helemaal geen lidwoord (koud water)?<br>een mooi huis: ja, ja, ja, dus geen -e. het mooie huis: ervoor staat het, dus -e. een mooie fiets: de fiets, dus -e.",
    "tables": [
     {
      "t": null,
@@ -5614,6 +5753,86 @@
    "trick": "By in het Engels = door in een passieve zin.",
    "more": [],
    "ex": "Het boek is geschreven <b>door</b> Hella Haasse (by Hella Haasse)."
+  },
+  "er": {
+   "tables": [
+    {
+     "t": "Passief zonder onderwerp: er + worden / zijn",
+     "h": [
+      "Tijd",
+      "Vorm",
+      "Voorbeeld",
+      "Engels"
+     ],
+     "r": [
+      [
+       "presens",
+       "er <b>wordt</b> + deelwoord",
+       "Er <b>wordt</b> hier veel <b>gefietst</b>.",
+       "<i>People cycle a lot here.</i>"
+      ],
+      [
+       "imperfectum",
+       "er <b>werd</b> + deelwoord",
+       "Er <b>werd</b> tot laat <b>gedanst</b>.",
+       "<i>There was dancing until late.</i>"
+      ],
+      [
+       "perfectum",
+       "er <b>is</b> + deelwoord",
+       "Er <b>is</b> gisteren <b>ingebroken</b>.",
+       "<i>There was a break-in yesterday.</i>"
+      ],
+      [
+       "met modaal",
+       "er + modaal + deelwoord + <b>worden</b>",
+       "Er <b>mag</b> hier niet <b>geparkeerd worden</b>.",
+       "<i>Parking is not allowed here.</i>"
+      ],
+      [
+       "plaatswoord vooraan",
+       "er mag weg",
+       "Hier <b>wordt</b> niet <b>gerookt</b>.",
+       "<i>There is no smoking here.</i>"
+      ]
+     ]
+    },
+    {
+     "t": "Waar staat er?",
+     "h": [
+      "Zinsvorm",
+      "Voorbeeld"
+     ],
+     "r": [
+      [
+       "gewone zin",
+       "<b>Er</b> wordt gewerkt."
+      ],
+      [
+       "inversie",
+       "Vanavond wordt <b>er</b> gekookt."
+      ],
+      [
+       "vraag",
+       "Wordt <b>er</b> op zondag gewerkt?"
+      ],
+      [
+       "bijzin",
+       "Ik weet niet of <b>er</b> morgen vergaderd wordt."
+      ]
+     ]
+    }
+   ],
+   "points": [
+    "Dit passief heeft geen onderwerp: het gaat om de activiteit, niet om wie het doet.",
+    "Het werkwoord is altijd <b>enkelvoud</b>: er <b>wordt</b>, nooit <s>er worden</s> zonder onderwerp.",
+    "Perfectum met <b>zijn</b>, nooit met hebben: er <b>is</b> gestemd, niet <s>er heeft gestemd</s>.",
+    "Wie het doet, mag erbij met <b>door</b>: Er is <b>door de buren</b> geklaagd.",
+    "Niet verwarren met <b>het wordt</b> + bijvoeglijk naamwoord: <b>Het</b> wordt druk (geen passief)."
+   ],
+   "trick": "Kun je geen ding noemen dat het onderwerp is? Begin dan met er: er wordt ... + deelwoord.",
+   "more": [],
+   "ex": "Er <b>wordt</b> gedanst. Er <b>werd</b> gedanst. Er <b>is</b> gedanst. Er <b>moet</b> gedanst <b>worden</b>."
   }
  },
  "zinnen": {
@@ -10244,6 +10463,167 @@
    "trick": "Test: kun je het woord vooraan zetten en volgt dan meteen het werkwoord? Dan is het een bijwoord (daarom ga ik). Gaat het werkwoord naar het eind? Dan is het een voegwoord (omdat ik ga).",
    "more": [],
    "ex": "<b>Daarom</b> <i>ga</i> ik naar huis (bijwoord). ..., <b>omdat</b> ik naar huis <i>ga</i> (voegwoord)."
+  },
+  "nominaliseren": {
+   "tables": [
+    {
+     "t": "Van werkwoord of bijvoeglijk naamwoord naar zelfstandig naamwoord",
+     "h": [
+      "Vorm",
+      "Van",
+      "Naar",
+      "Voorbeeld"
+     ],
+     "r": [
+      [
+       "-ing",
+       "stijgen, sluiten, verbouwen",
+       "<b>de</b> stijging, sluiting, verbouwing",
+       "Door de <b>stijging</b> van de prijzen ..."
+      ],
+      [
+       "-heid",
+       "onzeker, glad, tevreden",
+       "<b>de</b> onzekerheid, gladheid, tevredenheid",
+       "Door de <b>gladheid</b> gebeurden er ongelukken."
+      ],
+      [
+       "-(a)tie",
+       "opereren, communiceren, publiceren",
+       "<b>de</b> operatie, communicatie, publicatie",
+       "Na de <b>operatie</b> mocht hij naar huis."
+      ],
+      [
+       "alleen de stam",
+       "groeien, besluiten, bouwen, bezoeken",
+       "<b>de</b> groei, <b>het</b> besluit, <b>de</b> bouw, <b>het</b> bezoek",
+       "Tijdens de <b>bouw</b> van het station ..."
+      ],
+      [
+       "het + infinitief",
+       "parkeren, lezen, zoeken",
+       "<b>het</b> parkeren, lezen, zoeken",
+       "<b>Het parkeren</b> is hier niet toegestaan."
+      ]
+     ]
+    },
+    {
+     "t": "Voegwoord wordt voorzetsel",
+     "h": [
+      "Bijzin",
+      "Zelfstandig naamwoord"
+     ],
+     "r": [
+      [
+       "omdat ... (neutraal)",
+       "door ..."
+      ],
+      [
+       "omdat ... (positief)",
+       "dankzij ..."
+      ],
+      [
+       "hoewel ...",
+       "ondanks ..."
+      ],
+      [
+       "nadat ...",
+       "na ..."
+      ],
+      [
+       "voordat ...",
+       "voor ..."
+      ],
+      [
+       "terwijl ...",
+       "tijdens ..."
+      ],
+      [
+       "omdat ... (formeel, op borden)",
+       "wegens ..."
+      ]
+     ]
+    }
+   ],
+   "points": [
+    "Het onderwerp of lijdend voorwerp van de bijzin komt erachter met <b>van</b>: de groei <b>van de bevolking</b>.",
+    "Een persoonlijk voornaamwoord wordt bezittelijk: hij was onzeker, <b>zijn</b> onzekerheid; u registreert, <b>uw</b> registratie.",
+    "Een bijwoord wordt een bijvoeglijk naamwoord: goed communiceren, de <b>goede</b> communicatie.",
+    "Na het voorzetselzinsdeel op plek 1 komt meteen het werkwoord: Door de stijging ... <b>kopen</b> mensen minder.",
+    "Vaak kan het korter als samenstelling: de prijsstijging, de bevolkingsgroei."
+   ],
+   "trick": "Vraag: wat is het ding achter de handeling? stijgen, de stijging; groeien, de groei. Vind je niets? Gebruik het + infinitief.",
+   "more": [],
+   "ex": "Omdat de prijzen stijgen, ... wordt <b>Door de stijging van de prijzen</b> ..."
+  },
+  "formeler": {
+   "tables": [
+    {
+     "t": "Informeel en formeel",
+     "h": [
+      "Informeel",
+      "Formeel",
+      "Voorbeeld"
+     ],
+     "r": [
+      [
+       "je / jij, jouw",
+       "<b>u</b>, <b>uw</b> (werkwoord met -t)",
+       "<b>Kunt u</b> mij laten weten ...?"
+      ],
+      [
+       "krijgen",
+       "<b>ontvangen</b>",
+       "Ik heb uw e-mail <b>ontvangen</b>."
+      ],
+      [
+       "vragen (om)",
+       "<b>verzoeken</b>",
+       "Ik <b>verzoek</b> u het formulier terug te sturen."
+      ],
+      [
+       "ik wil",
+       "<b>ik wil graag</b> / <b>ik zou graag ... willen</b>",
+       "Ik <b>zou</b> graag een afspraak <b>willen</b> maken."
+      ],
+      [
+       "sorry",
+       "<b>mijn / onze excuses</b>, <b>excuses aanbieden</b>",
+       "Ik <b>bied</b> u mijn excuses <b>aan</b>."
+      ],
+      [
+       "snel",
+       "<b>spoedig</b>, zo spoedig mogelijk",
+       "Ik wens u een <b>spoedig</b> herstel."
+      ],
+      [
+       "kijken naar",
+       "<b>bekijken</b>",
+       "Wilt u de bijlage <b>bekijken</b>?"
+      ],
+      [
+       "oké",
+       "<b>akkoord</b>",
+       "Ik ga <b>akkoord</b> met uw voorstel."
+      ],
+      [
+       "snappen",
+       "<b>begrijpen</b>",
+       "Ik <b>begrijp</b> niet wat u bedoelt."
+      ]
+     ]
+    }
+   ],
+   "points": [
+    "Met <b>u</b> krijgt het werkwoord een -t: <b>kunt u</b>, <b>wilt u</b>, <b>hebt / heeft u</b>.",
+    "Maak een opdracht een beleefde vraag: <s>Stuur me ...</s> wordt <b>Wilt u mij ... sturen?</b>",
+    "<b>Zou u ... kunnen / willen</b> is de beleefdste vorm; de infinitieven staan aan het eind.",
+    "Laat spreektaalwoorden weg: <s>even</s>, <s>gewoon</s>, <s>oké</s>, <s>gedoe</s>.",
+    "Schrijf <b>mij</b> in plaats van me."
+   ],
+   "trick": "Zou je dit hardop tegen een vriend zeggen? Dan is het waarschijnlijk te informeel voor een brief.",
+   "more": [],
+   "ex": "Kun je me laten weten of het doorgaat? wordt <b>Zou u mij kunnen laten weten of het doorgaat?</b>"
   }
  },
  "lezen": {
@@ -10377,6 +10757,47 @@
    "trick": "Bij een verwijsvraag: zet je antwoord op de plek van het verwijswoord. Klinkt de zin logisch, dan heb je het goed.",
    "more": [],
    "ex": "\"<i>Dit</i> maakt het lastig.\" Wat is dit? Zet je antwoord erin: \"<i>De nieuwe regel</i> maakt het lastig.\" Klinkt logisch, dus goed."
+  },
+  "praktisch": {
+   "tables": [
+    {
+     "t": "Praktische teksten: waar let je op?",
+     "h": [
+      "vraag",
+      "wat doe je"
+     ],
+     "r": [
+      [
+       "<b>Wat moet u doen als ...?</b>",
+       "Zoek de zin met <i>u moet</i>, <i>graag</i>, <i>vóór</i> (een datum) of een gebiedende wijs (<i>Stuur</i>, <i>Bel</i>)."
+      ],
+      [
+       "<b>Wanneer / hoe laat / hoeveel?</b>",
+       "Scan de tekst op getallen, dagen en bedragen. Lees de zin eromheen: geldt het altijd, of alleen in een uitzondering?"
+      ],
+      [
+       "<b>Voor wie is deze tekst?</b>",
+       "Kijk naar de aanhef en het onderwerp: bewoners, leden, ouders, klanten."
+      ],
+      [
+       "<b>Wat is het doel van de tekst?</b>",
+       "Informeren (een verandering), vragen (iets doen), waarschuwen of uitnodigen."
+      ],
+      [
+       "<b>Waar verwijst dit / deze naar?</b>",
+       "Lees de zin ervoor: daar staat meestal waar het woord naar verwijst."
+      ]
+     ]
+    }
+   ],
+   "points": [
+    "Lees eerst de vraag, dan pas de tekst: je zoekt gericht.",
+    "Pas op met <b>niet</b>, <b>alleen</b>, <b>behalve</b> en <b>tenzij</b>: ze veranderen de betekenis.",
+    "Het goede antwoord staat zelden woord voor woord in de tekst: het zegt hetzelfde met andere woorden."
+   ],
+   "trick": "Vraag eerst, dan zoeken: getallen, data, u moet ...",
+   "more": [],
+   "ex": "Wilt u een parkeervergunning? Vraag die vóór 1 maart aan via de website."
   }
  },
  "spreken": {
@@ -17132,8 +17553,9 @@
  "snelregels": {
   "adjectief": {
    "points": [
-    "Geen -e alleen bij <b>een / geen / elk</b> of <b>geen lidwoord</b> + <b>het-woord</b> + <b>enkelvoud</b>: een groot huis, geen groot huis, koud water.",
+    "Geen -e alleen bij <b>een / geen / elk / ieder / welk / zo'n / veel</b> of <b>geen lidwoord</b> + <b>het-woord</b> + <b>enkelvoud</b>: een groot huis, elk groot huis, welk groot huis, zo'n groot huis, veel vers brood, koud water.",
     "Na het werkwoord nooit -e: het huis is groot.",
+    "Eindigt het bijvoeglijk naamwoord op <b>-en</b>? Dan nooit -e: een open deur, mijn eigen huis, een houten tafel, de gebroken deurbel.",
     "In alle andere gevallen -e: het grote huis, mijn grote huis, een grote tafel, grote huizen."
    ],
    "trick": "Drie keer ja (een of geen, het-woord, enkelvoud)? Dan geen -e.",
@@ -17152,6 +17574,11 @@
        "een groot huis"
       ],
       [
+       "elk / ieder / welk / zo'n / veel",
+       "elke grote tafel",
+       "elk groot huis"
+      ],
+      [
        "de / het / dit / mijn",
        "de grote tafel",
        "het grote huis"
@@ -17160,6 +17587,36 @@
        "na is",
        "de tafel is groot",
        "het huis is groot"
+      ]
+     ]
+    },
+    {
+     "t": "Spelling bij -e",
+     "h": [
+      "klank",
+      "regel",
+      "voorbeeld"
+     ],
+     "r": [
+      [
+       "korte klank",
+       "medeklinker <b>dubbel</b>",
+       "kapot → kapo<b>tt</b>e, dik → di<b>kk</b>e, slim → sli<b>mm</b>e"
+      ],
+      [
+       "lange klank (aa, ee, oo, uu)",
+       "<b>één klinker</b> weg",
+       "gr<b>oo</b>t → gr<b>o</b>te, d<b>uu</b>r → d<b>u</b>re, kl<b>aa</b>r → kl<b>a</b>re"
+      ],
+      [
+       "f of s na lange klank of tweeklank",
+       "f wordt <b>v</b>, s wordt <b>z</b>",
+       "lief → lie<b>v</b>e, vies → vie<b>z</b>e, boos → bo<b>z</b>e"
+      ],
+      [
+       "eindigt op -en",
+       "<b>geen</b> -e",
+       "open, eigen, houten, gebroken"
       ]
      ]
     }

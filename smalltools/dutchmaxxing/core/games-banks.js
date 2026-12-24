@@ -1398,7 +1398,10 @@
   const Art = a => a.charAt(0).toUpperCase() + a.slice(1);
   const aEn = w => (/^[aeiou]/i.test(w) ? 'an ' : 'a ') + w;
   const enLine = t => '<span class="q-verb-en">' + esc(t) + '</span>';
-  const ADJ_RULE = 'Geen -e alleen bij <b>een</b>, <b>geen</b> of <b>geen lidwoord</b> + <b>het-woord</b> + <b>enkelvoud</b> (een groot huis, vers brood), en na het werkwoord (het huis is groot). Anders altijd -e.';
+  // the -e rule in full, as bullets (each line is an <li>)
+  const ADJ_RULE = 'Geen -e alleen bij <b>een</b>, <b>geen</b>, <b>elk</b>, <b>ieder</b>, <b>welk</b>, <b>zo\'n</b>, <b>veel</b> of <b>geen lidwoord</b> + <b>het-woord</b> + <b>enkelvoud</b> (een groot huis, elk groot huis, vers brood), en na het werkwoord (het huis is groot). Anders altijd -e.</li>' +
+    '<li>Eindigt het woord op <b>-en</b>? Dan nooit -e: een open deur, mijn eigen huis, een houten tafel, de gebroken deurbel.</li>' +
+    '<li>Spelling: korte klank, medeklinker <b>dubbel</b> (kapot → kapotte, dik → dikke); lange klank, <b>één klinker</b> weg (groot → grote, duur → dure); na een lange klank of tweeklank wordt f vaak <b>v</b> en s vaak <b>z</b> (lief → lieve, vies → vieze).';
 
   // nouns with an adjective that fits them (grammar-games.json drill_nouns), so every phrase makes sense
   const drillNouns = gram => (gram.drill_nouns || []).map(n => ({ art: n.art, w: n.w, en: n.en, cmp: n.cmp, a: [n.adj.b, n.adj.e, n.adj.c, n.adj.s, n.adj.en, n.adj.cen, n.adj.sen] }));
@@ -1559,6 +1562,7 @@
         { id: 'zwak-sterk', label: 'Kies de goede vorm: liep of loopte, werkte of werkde?', build: d => verbFormItems(d.verbs) },
         { id: 'hebben-zijn', label: 'Hebben of zijn: heb / ben en had / was', build: d => shuffle(hebbenZijnItems(d.verbs).concat(hadWasItems(d.verbs))) },
         { id: 'welke-tijd', label: 'Welke tijd?', build: d => chooseItems(L(d.gram.tijd_kiezen), 'tk') },
+        { id: 'toekomst', label: 'Toekomst: zal, gaat of zou + infinitief', build: d => chooseItems(L(d.gram.futurum), 'fut') },
         { id: 'tijden-verschil', label: 'Verschil: tijden', round: 6, build: d => setItems(d.gram.tijden_contrast, 'tc') },
       ] },
     { id: 'modalen', group: 'Werkwoorden', engine: 'bomb', title: 'Moet, hoeft of mag?', sub: 'moeten / hoeven / mogen, te or om te or no te',
@@ -1580,6 +1584,7 @@
     { id: 'zinnenbouwer', group: 'Zinnen', engine: 'build', title: 'Zinnenbouwer', sub: 'Put the blocks in order: word order, split er, het / er / preposition, separable verbs, want / omdat / daarom',
       topics: [
         { id: 'woordvolgorde', label: 'Woordvolgorde', build: d => orderItems(d.gram.woordvolgorde, 'wv') },
+        { id: 'niet-plaats', label: 'Waar staat niet?', build: d => orderItems(L(d.gram.niet_plaats), 'nip') },
         { id: 'het-er', label: 'Het, er, voorzetsel', build: d => orderItems(d.gram.het_er, 'het') },
         { id: 'er-splitsen', label: 'Er splitsen', build: d => orderItems(d.gram.er_bouwen, 'erb') },
         { id: 'scheidbaar', label: 'Scheidbare werkwoorden', build: d => orderItems(d.gram.scheidbaar, 'sch') },
@@ -1638,6 +1643,7 @@
         mixedTopic('signaalwoorden', 'Signaalwoorden: welk woord past, en de woordvolgorde erna', [
           { id: 'verbinders', label: 'Welk signaalwoord past? (betekenis)', use: 'Betekenis', build: d => chooseItems(d.gram.verbinders, 'vb') },
           { id: 'in-de-zin', label: 'Woordvolgorde na het signaalwoord', use: 'Woordvolgorde', build: d => chooseItems(d.gram.verbinder_zin, 'vbz') },
+          { id: 'b2', label: 'B2-signaalwoorden: niettemin, immers, vandaar dat', use: 'Betekenis', build: d => chooseItems(L(d.gram.signaal_extra), 'sgx') },
         ]),
         { id: 'brief', label: 'Formele brief', build: d => chooseItems(d.gram.brief_zinnen, 'brf') },
         { id: 'formeel', label: 'Formeler schrijven', build: d => chooseItems(L(d.gram.formeel), 'frm') },
@@ -1666,6 +1672,7 @@
         { id: 'modaal', label: 'Met kan / moet / zou kunnen', build: d => chooseItems(L(d.gram.passief_modaal), 'pm') },
         { id: 'worden-zijn', label: 'Worden of zijn', build: d => chooseItems(L(d.gram.passief_worden_zijn), 'pwz') },
         { id: 'door', label: 'Met door', build: d => chooseItems(L(d.gram.passief_door), 'pd') },
+        { id: 'er', label: 'Er wordt gedanst: passief zonder onderwerp', build: d => chooseItems(L(d.gram.passief_er), 'per') },
       ] },
     { id: 'combinaties', group: 'Woorden', engine: 'runner', title: 'Woordcombinaties', sub: 'Fixed verb + noun pairs (een besluit nemen) and word formation (be- / ver- / ont-, -ing, -heid)',
       topics: [
@@ -1758,6 +1765,8 @@
     { id: 'combineren', group: 'Examen', engine: 'typ', title: 'Zinnen combineren', sub: 'Join two sentences with a linking word and type the result',
       topics: [
         { id: 'combineren', label: 'Twee zinnen, één zin', build: d => writeItems(d.gram.combineren, 'cmb') },
+        { id: 'nominaliseren', label: 'Nominaliseren: omdat de prijzen stijgen → door de prijsstijging', build: d => writeItems(L(d.gram.nominaliseren), 'nom') },
+        { id: 'formeler', label: 'Maak het formeel: je → u, krijgen → ontvangen', build: d => writeItems(L(d.gram.formeler), 'fml') },
       ] },
     { id: 'dictee', group: 'Examen', engine: 'dictee', title: 'Dictee', sub: 'Listen to a sentence and type it: listening and spelling at once',
       topics: [
@@ -1777,7 +1786,8 @@
       ] },
     { id: 'lezen', group: 'Examen', engine: 'lezen', title: 'Lezen', sub: 'Short texts with exam-style questions: main idea, what dit refers to, signal words',
       topics: [
-        { id: 'teksten', label: 'Artikelen en meningen (B2): hoofdgedachte, verwijswoorden, bedoeling van de schrijver', keepOrder: true, round: 8, build: d => readItems(L(d.gram.lezen)) },
+        { id: 'praktisch', label: 'Praktische teksten (B1): brieven, regels, advertenties, bijsluiter', keepOrder: true, round: 8, build: d => readItems(L(d.gram.lezen).filter(t => t.level === 'B1')) },
+        { id: 'teksten', label: 'Artikelen en meningen (B2): hoofdgedachte, verwijswoorden, bedoeling van de schrijver', keepOrder: true, round: 8, build: d => readItems(L(d.gram.lezen).filter(t => t.level !== 'B1')) },
       ] },
   ];
 
