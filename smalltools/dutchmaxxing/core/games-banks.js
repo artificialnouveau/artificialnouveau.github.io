@@ -1218,11 +1218,11 @@
     };
   }
   const QUICK_DRILLS = [
-    { id: 'drill-zwak', short: 'Zwak: het recept', label: "Quick drill: zwak, het recept (stam + -te / -de, ge- ... -t / -d, 't kofschip)", only: id => id === 'te' || id === 'de' },
-    { id: 'drill-stam', short: 'De stam: 3 regels + geen ge-', label: 'Quick drill: de stam (klinker dubbel, twee letters worden één, v / z, geen ge-)', only: id => ['lang', 'dubbel', 'vz', 'geenge'].includes(id) },
-    { id: 'drill-sterk', short: 'Sterk: klinkerpatronen', label: 'Quick drill: sterk (ij → ee → e, i → o → o, ie → oo → o ...)', only: id => /^sterk:/.test(id) },
-    { id: 'drill-gemengd', short: 'Gemengd en -cht', label: 'Quick drill: gemengd (lachte, gelachen; vroeg, gevraagd; bracht, gebracht)', only: id => ['gem-en', 'gem-vr', 'cht'].includes(id) },
-    { id: 'drill-alles', short: 'Alles door elkaar', label: 'Quick drill: alle regels door elkaar', only: null },
+    { id: 'drill-zwak', short: "1. Regelmatig: -te of -de", sub: "Regelmatige werkwoorden: stam + -te of -de ('t kofschip), deelwoord ge- + stam + t of d. werken: werkte, gewerkt · horen: hoorde, gehoord", label: "Quick drill: zwak, het recept (stam + -te / -de, ge- ... -t / -d, 't kofschip)", only: id => id === 'te' || id === 'de' },
+    { id: 'drill-stam', short: '2. Regelmatig, lastige stam', sub: 'Regelmatig, maar de stam verandert: koken → kookte (klinker dubbel), zetten → zette (één letter), leven → leefde (v wordt f), betalen → betaald (geen ge-)', label: 'Quick drill: de stam (klinker dubbel, twee letters worden één, v / z, geen ge-)', only: id => ['lang', 'dubbel', 'vz', 'geenge'].includes(id) },
+    { id: 'drill-sterk', short: '3. Onregelmatig: klinker verandert', sub: 'Onregelmatig: de klinker verandert, geen -de / -te, deelwoord op -en. schrijven · schreef · geschreven, drinken · dronk · gedronken', label: 'Quick drill: sterk (ij → ee → e, i → o → o, ie → oo → o ...)', only: id => /^sterk:/.test(id) },
+    { id: 'drill-gemengd', short: '4. Gemengd en -cht', sub: 'Half regelmatig: lachen · lachte · gelachen, vragen · vroeg · gevraagd, en alles op -cht: brengen · bracht · gebracht', label: 'Quick drill: gemengd (lachte, gelachen; vroeg, gevraagd; bracht, gebracht)', only: id => ['gem-en', 'gem-vr', 'cht'].includes(id) },
+    { id: 'drill-alles', short: '5. Alles door elkaar', sub: 'Alle soorten gemixt: je moet zelf herkennen welke regel het is', label: 'Quick drill: alle regels door elkaar', only: null },
   ];
   const GAMES = [
     // Werkwoorden
