@@ -136,7 +136,7 @@
     stage.after(chart);
     const drawChart = makeChart(S, chart), hist = S.chartHist;
     const plainA = it => String(label(it.a)).replace(/<[^>]+>/g, '').trim();
-    let wide = false;
+    let wide = false, calm = false;
     const howEl = document.getElementById('stageHow'), howText = howEl ? howEl.textContent : '';
     const optsEl = $('.bm-opts', stage), fuse = $('.bm-fuse i', stage), spark = $('.bm-spark', stage), bombEl = $('.bm-bomb', stage);
     let opts = [], t = 0, T = 15000, live = false;
@@ -148,16 +148,18 @@
       // long options (sentences, phrases of 3+ words) stand one per row, so they are easy to read
       wide = it.wide || opts.some(o => String(label(o)).trim().split(/\s+/).length >= 3 || String(label(o)).length > 18);
       optsEl.className = 'bm-opts n' + opts.length + (wide ? ' rows' : '');
+      // learning (a word you have not got right yet, it.grad) or reading long options: no fuse and no timer, the chart instead
+      calm = wide || !!it.grad;
       optsEl.innerHTML = opts.map((o, i) => '<button type="button" class="bm-opt" data-i="' + i + '"><span class="kbd">' + (i + 1) + '</span>' + esc(label(o)) + '</button>').join('');
       bombEl.classList.remove('boom', 'safe', 'hurry');
       t = 0; live = true;
       T = Math.max(8000, 16000 - S.streak * 450) + Math.min(6000, it.q.replace(/<[^>]+>/g, '').length * 45);
       // reading three long options takes time: about twice as long, and it does not shrink with a streak
-      if (wide) T = 26000 + Math.min(12000, opts.join(' ').length * 60);
-      stage.classList.toggle('calm', wide);
-      chart.hidden = !wide;
-      if (howEl) howEl.textContent = wide ? 'Lees de zinnen rustig, er is geen tijdslimiet. Kies de goede (tik, klik of druk 1 tot ' + opts.length + '). De grafiek laat zien wat goed en fout ging.' : howText;
-      if (wide) drawChart();
+      if (calm) T = 26000 + Math.min(12000, opts.join(' ').length * 60);
+      stage.classList.toggle('calm', calm);
+      chart.hidden = !calm;
+      if (howEl) howEl.textContent = calm ? 'Rustig aan, er is geen tijdslimiet. Kies de goede (tik, klik of druk 1 tot ' + opts.length + '). De grafiek laat zien wat goed en fout ging.' : howText;
+      if (calm) drawChart();
     }
     function choose(i) {
       if (!live || i >= opts.length) return;
@@ -165,7 +167,7 @@
       const it = S.item(), btns = optsEl.querySelectorAll('.bm-opt'), chosen = opts[i];
       if (chosen === it.a) {
         btns[i].classList.add('ok'); bombEl.classList.add('safe');
-        hist.push({ ok: true, word: plainA(it), show: plainA(it) }); if (wide) drawChart();
+        hist.push({ ok: true, word: plainA(it), show: plainA(it) }); if (calm) drawChart();
         const cheer = S.right(it);
         floatText(stage, cheer, 'good', 20, 10);
         prompt.querySelector('.q').innerHTML = gapHtml(it.q, label(it.a), 'filled');
@@ -177,9 +179,9 @@
       const it = S.item(), btns = optsEl.querySelectorAll('.bm-opt');
       if (btn) btn.classList.add('bad');
       btns[opts.indexOf(it.a)].classList.add('ok');
-      if (!wide) { bombEl.classList.add('boom'); shake(stage); }
+      if (!calm) { bombEl.classList.add('boom'); shake(stage); }
       Sound.bonk();
-      hist.push({ ok: false, word: plainA(it).split(' ').slice(0, 3).join(' '), given: given || '', show: plainA(it) }); if (wide) drawChart();
+      hist.push({ ok: false, word: plainA(it).split(' ').slice(0, 3).join(' '), given: given || '', show: plainA(it) }); if (calm) drawChart();
       S.wrong(it, given);
       prompt.querySelector('.q').innerHTML = gapHtml(it.q, label(it.a), 'filled');
       later(S, () => {
@@ -189,7 +191,7 @@
     }
     optsEl.addEventListener('click', e => { const b = e.target.closest('.bm-opt'); if (b) choose(+b.dataset.i); });
     const stopLoop = loop(dt => {
-      if (!live || !Timer.on || wide) return;
+      if (!live || !Timer.on || calm) return;
       t += dt;
       const left = Math.max(0, 1 - t / T);
       fuse.style.width = (left * 100) + '%';

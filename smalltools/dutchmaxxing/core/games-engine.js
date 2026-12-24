@@ -24,15 +24,15 @@
   }
 
   // ---------- learn first, then produce ----------
-  // An expression with no look-alikes starts as a choice (it.grad). Once you got it right it is 'known' and comes as typing
-  // from the English, without clues; a wrong typed answer makes it a choice again.
+  // A word or expression starts as a choice (it.grad). Once you got it right it is 'known' and comes as typing (it.typed:
+  // in its sentence or from the English), without options; a wrong typed answer makes it a choice again.
   const Known = {
     all() { return new Set(store.get('games.known', [])); },
     set(key, on) { const k = this.all(); if (on) k.add(key); else k.delete(key); store.set('games.known', [...k].slice(-3000)); },
     // swap each known choice for its typed version
     apply(items) {
       const k = this.all();
-      return items.map(it => it.grad && k.has(it.key) ? Object.assign({}, it.pair, { kind: 'pair', gradTyped: true, key: it.key, topic: it.topic, topicId: it.topicId, gameId: it.gameId, engine: it.engine, order: it.order }) : it);
+      return items.map(it => it.grad && it.typed && k.has(it.key) ? Object.assign({}, it.typed, { gradTyped: true, key: it.key, topic: it.topic, topicId: it.topicId, gameId: it.gameId, engine: it.engine, order: it.order }) : it);
     },
   };
 

@@ -1171,8 +1171,7 @@
       if (u) { p.use = typeof u === 'string' ? u : u.use; p.lit = u.lit; }
       const kind = wordKind(p), w = bareWord(p.nl);
       const alike = pairs.filter(o => o !== p && wordKind(o) === kind && bareWord(o.nl).toLowerCase() !== w.toLowerCase());
-      // the wrong options are look-alikes (a few of the most similar, in random order); without two of those
-      // the word is not grouped with unrelated words: it becomes a card (see the English, think of the Dutch, reveal)
+      // the wrong options are look-alikes (a few of the most similar, in random order) when there are two; else words of the same kind
       const mine = meaningWords(p.en);
       // a phrase inside another (dat valt mee / daar valt het mee) is the same expression, not a look-alike
       const neg = t => content(t, true).some(w => /^(niet|geen)$/.test(w));
@@ -1181,43 +1180,36 @@
         .map(o => ({ o, s: looksAlike(p.nl, o.nl) })).filter(x => x.s > 0).sort((x, y) => y.s - x.s);
       const others = shuffle(scored.slice(0, 5).map(x => x.o));
       const firstSentence = ex => { const parts = String(ex || '').split(/<br\s*\/?>|\n|\s+\/\s+/); return parts.find(x => gapped(x, w)) || parts[0]; };
-      // no good look-alikes to choose from: type it instead (eng: 'typ'), in its example sentence or from the English
-      if (others.length < 2) {
-        const g = kind !== 'phrase' && gapped(firstSentence(p.example), w);
-        const x = '<b>' + esc(p.nl) + '</b> = ' + esc(p.en) + useHtml(p) + (p.x && !p.use ? '<br>' + p.x : '');
-        // an expression with no look-alikes: learn it first, then produce it. Until you have once got it right, you pick it
-        // from three real expressions (grad: true); after that it is typed from the English, no clues (see Known in games-engine.js)
-        if (!g) {
-          const pool = shuffle(alike).filter(o => ![...meaningWords(o.en)].some(w => mine.has(w)) && !(kind === 'phrase' && (within(p.nl, o.nl) || within(o.nl, p.nl))));
-          const wrong = uniq(pool.map(o => o.nl)).filter(t => t.toLowerCase() !== p.nl.toLowerCase()).slice(0, 2);
-          if (wrong.length === 2) return {
-            kind: 'choice', grad: true, key: p.key, q: '<span class="q-en">' + esc(p.enShort || p.en) + '</span> in het Nederlands: ___', o: shuffle([p.nl, ...wrong]), a: p.nl,
-            pair: Object.assign({}, p, { eng: 'typ', x }), rule: p.rule, order: KIND_ORDER.indexOf(kind), x, en: '',
-          };
-          return Object.assign({}, p, { eng: 'typ', pair: p, x, order: KIND_ORDER.indexOf(kind) });
-        }
-        return {
-          kind: 'write', html: true, eng: 'typ', key: p.key, pair: p, rule: p.rule, order: KIND_ORDER.indexOf(kind),
-          q: g.q.replace('___', '<span class="q-gap">___</span>') + ' <span class="q-br">(' + esc(p.enShort || p.en) + ')</span>',
-          a: [g.surface], show: g.surface, x, en: p.exampleEn || '',
-          hint: 'Welk Nederlands woord hoort op de lege plek? De betekenis staat tussen haakjes.', placeholder: 'Typ wat er op de lege plek hoort...',
-        };
-      }
-      const gap = kind !== 'phrase' && gapped(firstSentence(p.example), w);
-      const pick2 = f => uniq(others.map(f)).filter(x => x.toLowerCase() !== f(p).toLowerCase()).slice(0, 2);
+      // Learn first, then produce: every word starts as a choice (grad: true) and, once you got it right, comes as typing
+      // (it.typed: in its example sentence, or from the English). A wrong typed answer makes it a choice again (Known, games-engine.js).
+      const x = '<b>' + esc(p.nl) + '</b> = ' + esc(p.en) + useHtml(p) + (p.x && !p.use ? '<br>' + p.x : '');
+      const g = kind !== 'phrase' && gapped(firstSentence(p.example), w);
+      const typed = g ? {
+        kind: 'write', html: true, eng: 'typ', key: p.key, pair: p, rule: p.rule, order: KIND_ORDER.indexOf(kind),
+        q: g.q.replace('___', '<span class="q-gap">___</span>') + ' <span class="q-br">(' + esc(p.enShort || p.en) + ')</span>',
+        a: [g.surface], show: g.surface, x, en: p.exampleEn || '',
+        hint: 'Welk Nederlands woord hoort op de lege plek? De betekenis staat tussen haakjes.', placeholder: 'Typ wat er op de lege plek hoort...',
+      } : Object.assign({}, p, { eng: 'typ', pair: p, x, order: KIND_ORDER.indexOf(kind) });
+      // the wrong options: look-alikes first (the hardest), else other words of the same kind from the same list
+      let pool = others;
+      if (pool.length < 2) pool = shuffle(alike).filter(o => ![...meaningWords(o.en)].some(w => mine.has(w)) && !(kind === 'phrase' && (within(p.nl, o.nl) || within(o.nl, p.nl))));
+      // in the sentence when the word stands there as it is (de gesp); a verb in another form (draagt) is asked from the English
+      const inSentence = g && g.surface.toLowerCase() === w.toLowerCase();
+      const pick2 = f => uniq(pool.map(f)).filter(t => t.toLowerCase() !== f(p).toLowerCase()).slice(0, 2);
+      const wrong = inSentence ? pick2(o => bareWord(o.nl)) : pick2(o => o.nl);
+      if (wrong.length < 2) return typed; // nothing to choose from: typing it is
       let q, a, o;
-      if (gap) {
-        const cap = /^\p{Lu}/u.test(gap.surface), fit = x => cap ? x.charAt(0).toUpperCase() + x.slice(1) : x;
-        a = gap.surface; o = [a, ...pick2(x => bareWord(x.nl)).map(fit)];
-        q = gap.q + ' <span class="q-hint">' + esc(p.enShort || p.en) + '</span>';
+      if (inSentence) {
+        const cap = /^\p{Lu}/u.test(g.surface), fit = t => cap ? t.charAt(0).toUpperCase() + t.slice(1) : t;
+        a = g.surface; o = [a, ...wrong.map(fit)];
+        q = g.q + ' <span class="q-hint">' + esc(p.enShort || p.en) + '</span>';
       } else {
-        a = p.nl; o = [a, ...pick2(x => x.nl)];
+        a = p.nl; o = [a, ...wrong];
         q = '<span class="q-en">' + esc(p.enShort || p.en) + '</span> in het Nederlands: ___';
       }
       return {
-        kind: 'choice', key: p.key, q, o: shuffle(o), a, pair: p, rule: p.rule, order: KIND_ORDER.indexOf(kind),
-        x: '<b>' + esc(p.nl) + '</b> = ' + esc(p.en) + useHtml(p) + (p.x && !p.use ? '<br>' + p.x : ''),
-        en: gap ? p.exampleEn || '' : '',
+        kind: 'choice', grad: true, typed, key: p.key, q, o: shuffle(o), a, pair: p, rule: p.rule, order: KIND_ORDER.indexOf(kind),
+        x, en: inSentence ? p.exampleEn || '' : '',
       };
     });
   }
@@ -1314,6 +1306,9 @@
       };
     });
   }
+  // learn first, then produce, for sentence choices: a calm choice (no timer) until you got it right once, then you type
+  // the word in the sentence yourself (see Known in games-engine.js)
+  const learnFirst = items => items.map(it => it.kind !== 'choice' ? it : Object.assign({}, it, { grad: true, eng: 'bomb', typed: Object.assign({}, it, { eng: 'typ' }) }));
   function writeItems(list, prefix) {
     return L(list).map(it => ({ kind: 'write', key: prefix + ':' + it.q, q: it.q, a: it.a, show: it.show || it.a[0], x: it.x || '', en: it.en || '', rule: it.rule || null, hint: it.hint || '' }));
   }
@@ -1843,8 +1838,8 @@
           { id: 'werken', label: 'Werken: meewerken, uitwerken, verwerken', use: 'werken', build: d => chooseItems(L(d.gram.werken), 'wrk') },
           { id: 'zetten', label: 'Zetten: verzetten, inzetten, uitzetten', use: 'zetten', build: d => chooseItems(L(d.gram.zetten), 'ztn') },
         ]),
-        { id: 'rekenen', label: 'Rekenen: optellen, delen, keer', build: d => chooseItems(L(d.gram.rekenen), 'rek') },
-        { id: 'grafiek', label: 'Een grafiek of tabel beschrijven', build: d => chooseItems(L(d.gram.grafiek_beschrijven), 'grf') },
+        { id: 'rekenen', label: 'Rekenen: optellen, delen, keer', build: d => learnFirst(chooseItems(L(d.gram.rekenen), 'rek')) },
+        { id: 'grafiek', label: 'Een grafiek of tabel beschrijven', build: d => learnFirst(chooseItems(L(d.gram.grafiek_beschrijven), 'grf')) },
       ] },
     { id: 'zinnen', group: 'Woorden', engine: 'bomb', title: 'Veelgebruikte zinnen', sub: 'Ready-made phrases for everyday Dutch, so you do not have to build every sentence from scratch',
       topics: [
