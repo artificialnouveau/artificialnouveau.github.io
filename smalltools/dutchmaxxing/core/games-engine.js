@@ -142,41 +142,42 @@
   // Each row is one skill. Its parts are game topics ('game/topic'); play is the
   // main route; chips play one part. A '+' in a route plays several topics of one game.
   const SKILLS = [
-    // Tabs: Woorden en werkwoorden (words and verb forms), Grammatica (small words and sentence building),
-    // Examen (the exam skills), Op Niveau (one card per chapter). A card is one thing to practise; its parts are the exercises.
-    { group: 'Woorden en werkwoorden', rows: [
+    // Tabs: Woordenschat (vocabulary), Werkwoorden (forms and tenses, modal verbs, zou, passief), Grammatica
+    // (voorzetsels, er, signaalwoorden, conjuncties, hun / hen ..., and word order), Examen (the exam skills),
+    // Op Niveau (one card per chapter). A card is one thing to practise; its parts are the exercises.
+    { group: 'Woordenschat', rows: [
       { title: 'Uitdrukkingen', sub: 'Vaste uitdrukkingen: vul ze in een zin in of koppel ze aan hun betekenis', parts: ['woordkoppel/uitdrukkingen'] },
-      { title: 'Woorden die op elkaar lijken', sub: 'Eén werkwoord met andere voorvoegsels (aankijken, opkijken, nakijken), woorden met bijna dezelfde betekenis (kennen of weten, liggen of leggen, al of nog), en per werkwoordfamilie (gaan, stellen, vallen, plegen, raken ...). Je leert welk woord bij welke situatie past', parts: ['woordfamilies/werkwoorden', 'woordfamilies/verwar', 'combinaties/denken', 'combinaties/doen', 'combinaties/gaan', 'combinaties/geven', 'combinaties/halen', 'combinaties/houden', 'combinaties/kijken', 'combinaties/laten', 'combinaties/leiden', 'combinaties/lichten', 'combinaties/lopen', 'combinaties/maken', 'combinaties/slaan', 'combinaties/staan', 'combinaties/stellen', 'combinaties/vallen', 'combinaties/vangen', 'combinaties/werken', 'combinaties/zetten', 'combinaties/plegen', 'combinaties/raken'] },
+      { title: 'Woorden die op elkaar lijken', sub: 'Eén werkwoord met andere voorvoegsels (aankijken, opkijken, nakijken), woorden met bijna dezelfde betekenis (kennen of weten, liggen of leggen, al of nog), en per werkwoordfamilie (gaan, stellen, vallen, plegen, raken ...). Je leert welk woord bij welke situatie past', parts: ['woordfamilies/werkwoorden', 'woordfamilies/verwar', 'combinaties/families'] },
       { title: 'Woorden per situatie', sub: 'Kleding (kraag, knoop), uiterlijk (snor, baard), keuken (vaatwasser, afzuigkap), veiligheid, grafieken: om een foto of situatie te beschrijven', parts: ['situaties/kleding', 'situaties/uiterlijk', 'situaties/keuken', 'situaties/huis', 'situaties/lichaam-gezondheid', 'situaties/verkeer', 'situaties/werk-kantoor', 'situaties/veiligheid', 'situaties/school-opleiding', 'situaties/winkel-geld', 'situaties/gemeente-overheid', 'situaties/natuur-weer-milieu', 'situaties/vrije-tijd-sport', 'situaties/media-technologie', 'situaties/grafieken-cijfers'] },
       { title: 'Cijfers, grafieken en tabellen', sub: 'Optellen, aftrekken, vermenigvuldigen, delen; stijgen, dalen, verdubbelen, de piek, ruim de helft, uit de tabel blijkt dat ...', parts: ['combinaties/rekenen', 'combinaties/grafiek', 'situaties/grafieken-cijfers'] },
       { title: 'Veelgebruikte zinnen', sub: 'Kant-en-klare zinnen voor elke dag: Ik ben het ermee eens, Mijn band is lek, iets onder de knie krijgen', parts: ['zinnen/alledaags', 'zinnen/boek', 'zinnen/gesprek', 'zinnen/uitdrukkingen'] },
       { title: 'Woordcombinaties', sub: 'Een besluit nemen, een rol spelen; be- / ver- / ont-, -ing en -heid', parts: ['combinaties/collocaties', 'combinaties/woordvorming'] },
-      { title: 'Sterke en zwakke werkwoorden', sub: "Stap 1: kies de goede vorm (liep of loopte?). Stap 2: typ de verleden tijd en het deelwoord. Stap 3: typ één vorm", parts: ['werkwoordrenner/zwak-sterk', 'werkwoordbaas/zwak-sterk-rij', 'werkwoordbaas/sterk-zwak', 'werkwoordrenner/dt'] },
-      { title: 'Werkwoordregels toepassen', sub: 'Je ziet een regel en een werkwoord dat erbij past, en typt het imperfectum en het perfectum (koken: kookte, gekookt)', parts: ['werkwoordbaas/regel-toepassen'] },
-      { title: 'Werkwoordstijden', sub: 'Presens, imperfectum, perfectum en plusquamperfectum: de vorm, en met Welke tijd? kies je de tijd bij de situatie.', parts: ['werkwoordbaas/presens', 'werkwoordbaas/imperfectum', 'werkwoordbaas/perfectum', 'werkwoordbaas/plusquamperfectum', 'werkwoordrenner/welke-tijd'], diff: 'werkwoordrenner/tijden-verschil' },
-      { title: 'Hebben of zijn, had of was', sub: 'Het hulpwerkwoord in het perfectum (heb / ben) en het plusquamperfectum (had / was).', parts: ['werkwoordrenner/hebben-zijn'] },
-    ] },
-    { group: 'Grammatica', rows: [
       { title: 'De of het', sub: 'Het lidwoord bij elk zelfstandig naamwoord', parts: ['snelrenner/de-het'] },
       { title: 'Meervoud', sub: 'Typ het meervoud: -en of -s, \'s en -ën, de spelling (vriendinnen, bomen, brieven, huizen), -eren (kinderen) en woorden zonder meervoud (het geld)', parts: ['meervoud/regels'] },
+    ] },
+    { group: 'Werkwoorden', rows: [
+      { title: 'Werkwoordvormen maken', sub: "Hoe maak je de vorm? Presens (hij werkt), en de verleden tijd: zwak (-te / -de, 't kofschip) of sterk (de klinker verandert), d of t, heeft of is. Eerst kiezen, dan typen: werkte, heeft gewerkt; liep, is gelopen", parts: ['werkwoordrenner/zwak-sterk', 'werkwoordrenner/dt', 'werkwoordrenner/hebben-zijn', 'werkwoordbaas/presens', 'werkwoordbaas/verleden'] },
+      { title: 'Welke tijd gebruik je?', sub: 'Presens, imperfectum, perfectum of plusquamperfectum: kies de tijd die bij de situatie past, en gebruik het plusquamperfectum in een zin (toen ik aankwam, was de trein al vertrokken)', parts: ['werkwoordrenner/welke-tijd', 'werkwoordbaas/plusquamperfectum'], diff: 'werkwoordrenner/tijden-verschil' },
       { title: 'Moet, hoeft of mag', sub: 'Modale werkwoorden en te / om te', parts: ['modalen/modalen', 'modalen/te'], diff: 'modalen/verschil' },
       { title: 'Zou(den)', sub: 'Een wens, als ik ... had (irrealis), onzekere informatie, een advies, beleefd vragen', parts: ['zou/alle'], diff: 'zou/verschil' },
       { title: 'Zich', sub: 'Wederkerende werkwoorden: me, je, zich, ons', parts: ['grammatica/zich'] },
-      { title: 'Conjuncties', sub: 'Dus, want, toen, nadat, zodra, doordat, zodat, mits, tenzij, hoewel, naarmate ...', parts: ['conjuncties/tijd', 'conjuncties/reden', 'conjuncties/voorwaarde'], diff: 'conjuncties/verschil' },
-      { title: 'Omdat en daarom', sub: 'Omdat / daarom, doordat / daardoor, voordat / daarvoor, nadat / daarna: woord en woordvolgorde', parts: ['zinnenbouwer/voegwoorden', 'conjuncties/reden'] },
-      { title: 'Signaalwoorden', sub: 'Bovendien, echter, daardoor: in de zin en voor het schrijfexamen', parts: ['schrijven/signaalwoorden'] },
+      { title: 'Passief', sub: 'In alle tijden, met kan / moet / zou kunnen, worden of zijn, en door', parts: ['passief/tijden', 'passief/modaal', 'passief/worden-zijn', 'passief/door', 'grammatica/passief'] },
+    ] },
+    { group: 'Grammatica', rows: [
       { title: 'Voorzetsels', sub: 'Welk voorzetsel hoort bij welk werkwoord, los en in een zin', parts: ['voorzetselrenner/werkwoorden', 'voorzetselrenner/uitdrukkingen', 'voorzetsels/valkuilen', 'voorzetsels/alle'], diff: 'voorzetselrenner/verschil' },
       { title: 'Er', sub: 'Er, erop / eraan, er twee, en wanneer hem / het / ze of op hem', parts: ['er/er-of-niet', 'er/er-vz', 'er/verwijzen', 'er/er-getal'] },
       { title: 'Daar + voorzetsel', sub: 'Daarin, daarop, daarvan, daarmee, daaraan, daarbij, daarheen; daar ben ik het mee eens; daarna, daardoor, daarom', parts: ['er/daar-vz'] },
-      { title: 'Betrekkelijke voornaamwoorden', sub: 'Die, dat, wat, waar, wie: de man die, het huis dat, alles wat, met wie, waarmee', parts: ['grammatica/die-dat'], diff: 'grammatica/verschil' },
-      { title: 'Vergelijken', sub: 'Stap 1: kies de vorm, dan of als. Stap 2: typ de vorm zelf (een groter huis, een duurdere fiets, het beste wat)', parts: ['grammatica/vergelijken', 'vormbaas/vergelijken'], diff: 'grammatica/vergelijken-verschil' },
+      { title: 'Het, er en niet in de zin', sub: 'Waar staan het, er, niet en het voorzetsel?', parts: ['zinnenbouwer/het-er', 'zinnenbouwer/er-splitsen'] },
+      { title: 'Signaalwoorden', sub: 'Bovendien, echter, daardoor: in de zin en voor het schrijfexamen', parts: ['schrijven/signaalwoorden'] },
+      { title: 'Conjuncties', sub: 'Dus, want, toen, nadat, zodra, doordat, zodat, mits, tenzij, hoewel, naarmate ...', parts: ['conjuncties/tijd', 'conjuncties/reden', 'conjuncties/voorwaarde'], diff: 'conjuncties/verschil' },
+      { title: 'Omdat en daarom', sub: 'Omdat / daarom, doordat / daardoor, voordat / daarvoor, nadat / daarna: woord en woordvolgorde', parts: ['zinnenbouwer/voegwoorden', 'conjuncties/reden'] },
       { title: 'Zijn, haar, hun, hen', sub: 'Bezit (zijn / haar / hun) en hun / hen / ze', parts: ['grammatica/zijn-haar', 'grammatica/hun-hen'], diff: 'grammatica/verschil' },
+      { title: 'Betrekkelijke voornaamwoorden', sub: 'Die, dat, wat, waar, wie: de man die, het huis dat, alles wat, met wie, waarmee', parts: ['grammatica/die-dat'], diff: 'grammatica/verschil' },
       { title: 'Niet / geen, mooi / mooie', sub: 'Snelle keuzes tussen twee kleine woorden', parts: ['snelrenner/niet-geen', 'snelrenner/adjectief'], diff: 'snelrenner/verschil' },
       { title: 'Woordvolgorde', sub: 'Inversie, bijzinnen en scheidbare werkwoorden: zet de woorden op hun plek', parts: ['zinnenbouwer/woordvolgorde', 'zinnenbouwer/scheidbaar'] },
       { title: 'Scheidbaar + zich + voorzetsel', sub: 'Ik bereid me voor op ..., Ik heb me aangemeld voor ...', parts: ['zinnenbouwer/scheidbaar-zich', 'grammatica/scheidbaar-zich'] },
       { title: 'Werkwoorden achteraan', sub: 'B2: dat hij het had kunnen weten, omdat ik het niet heb kunnen vinden', parts: ['zinnenbouwer/bijzin-werkwoorden'] },
-      { title: 'Het, er en niet in de zin', sub: 'Waar staan het, er, niet en het voorzetsel?', parts: ['zinnenbouwer/het-er', 'zinnenbouwer/er-splitsen'] },
-      { title: 'Passief', sub: 'In alle tijden, met kan / moet / zou kunnen, worden of zijn, en door', parts: ['passief/tijden', 'passief/modaal', 'passief/worden-zijn', 'passief/door', 'grammatica/passief'] },
+      { title: 'Vergelijken', sub: 'Stap 1: kies de vorm, dan of als. Stap 2: typ de vorm zelf (een groter huis, een duurdere fiets, het beste wat)', parts: ['grammatica/vergelijken', 'vormbaas/vergelijken'], diff: 'grammatica/vergelijken-verschil' },
       { title: 'Indirecte rede', sub: 'Hij zegt dat hij moe is; ze vroeg of ik kwam', parts: ['grammatica/indirect'] },
     ] },
     { group: 'Examen', rows: [
@@ -193,7 +194,7 @@
       { title: 'H1 Positief', sub: 'Karakter en positief denken; omdat / daarom, structuurwoorden, een wens met zou', parts: ['opniveau/h1-woorden', 'woordtypen/h1', 'opniveau/h1-uitdrukkingen', 'opniveau/h1-voorzetsels', 'conjuncties/reden', 'zinnenbouwer/voegwoorden', 'schrijven/signaalwoorden', 'zou/alle'] },
       { title: 'H2 Sociaal', sub: 'Online, fietsetiquette, sociaal gedrag; passief met modaal, er, zou', parts: ['opniveau/h2-woorden', 'woordtypen/h2', 'opniveau/h2-uitdrukkingen', 'opniveau/h2-voorzetsels', 'zou/alle', 'passief/modaal', 'er/er-of-niet', 'er/er-vz'] },
       { title: 'H3 Progressief', sub: 'Er in alle vormen, passief, waar + voorzetsel, argumenteren', parts: ['opniveau/h3-woorden', 'woordtypen/h3', 'opniveau/h3-uitdrukkingen', 'opniveau/h3-voorzetsels', 'werkwoordbaas/h3-onregelmatig', 'vervoegen/h3-zinnen', 'er/er-vz', 'er/verwijzen', 'zinnenbouwer/het-er', 'zinnenbouwer/er-splitsen', 'er/daar-vz', 'grammatica/die-dat', 'passief/tijden', 'betoog/opbouw'] },
-      { title: 'H4 Internationaal', sub: 'Imperfectum, perfectum, plusquamperfectum, zou (irrealis), grafieken beschrijven', parts: ['opniveau/h4-woorden', 'woordtypen/h4', 'opniveau/h4-uitdrukkingen', 'opniveau/h4-voorzetsels', 'werkwoordbaas/h4-onregelmatig', 'vervoegen/h4-zinnen', 'werkwoordbaas/imperfectum', 'werkwoordbaas/perfectum', 'werkwoordbaas/plusquamperfectum', 'werkwoordrenner/welke-tijd', 'zou/alle', 'situaties/grafieken-cijfers', 'combinaties/grafiek'] },
+      { title: 'H4 Internationaal', sub: 'Imperfectum, perfectum, plusquamperfectum, zou (irrealis), grafieken beschrijven', parts: ['opniveau/h4-woorden', 'woordtypen/h4', 'opniveau/h4-uitdrukkingen', 'opniveau/h4-voorzetsels', 'werkwoordbaas/h4-onregelmatig', 'vervoegen/h4-zinnen', 'werkwoordbaas/verleden', 'werkwoordbaas/plusquamperfectum', 'werkwoordrenner/welke-tijd', 'zou/alle', 'situaties/grafieken-cijfers', 'combinaties/grafiek'] },
       // review of H3 and H4 for the Party & taal lesson: vocabulary, verb + preposition and irregular verbs, mixed
       { title: 'Party & taal: herhaling H3 en H4', sub: 'Herhalingsopdracht: de woorden en uitdrukkingen van H3 en H4, werkwoorden met een vast voorzetsel en de onregelmatige werkwoorden (typ: koos, heeft gekozen). Daarna typ je zinnen af (vul in en vervoeg, met hint) en je eindigt met een examenopdracht: schrijven of spreken, getypt. Toets geeft 20 vragen zonder game over.', parts: ['opniveau/h3-woorden', 'opniveau/h4-woorden', 'opniveau/h3-uitdrukkingen', 'opniveau/h4-uitdrukkingen', 'opniveau/h3-voorzetsels', 'opniveau/h4-voorzetsels', 'werkwoordbaas/h3-onregelmatig', 'werkwoordbaas/h4-onregelmatig', 'vervoegen/h3-zinnen', 'vervoegen/h4-zinnen', 'woordtypen/h3', 'woordtypen/h4', 'examenopdracht/h3-h4'] },
       { title: 'H5 Creatief', sub: 'Als ik jou was, die / dat / waar, zou bij onzekere informatie', parts: ['opniveau/h5-woorden', 'woordtypen/h5', 'opniveau/h5-uitdrukkingen', 'opniveau/h5-voorzetsels', 'zou/alle', 'grammatica/die-dat'] },
@@ -204,10 +205,9 @@
   // CEFR level of each card, so you can see what to do first on the way to B2
   const CEFR = {
     'H1 Positief': 'B2', 'H2 Sociaal': 'B2', 'H3 Progressief': 'B2', 'H4 Internationaal': 'B2', 'Party & taal: herhaling H3 en H4': 'B2', 'H5 Creatief': 'B2',
-    'Woordenschat': 'B2', 'Woorden die op elkaar lijken': 'B1', 'Woorden per situatie': 'B1', 'Cijfers, grafieken en tabellen': 'B1', 'Veelgebruikte zinnen': 'B1', 'Spreken': 'B1',
-    'Woordcombinaties': 'B2', 'Plegen': 'B2', 'Raken': 'B2', 'Gaan': 'B1', 'Stellen': 'B2', 'Kijken': 'B1', 'Leiden': 'B2', 'Lichten': 'B2',
-    'Geven': 'B1', 'Staan': 'B1', 'Vallen': 'B1', 'Denken': 'B1', 'Vangen': 'B2', 'Maken': 'B1', 'Slaan': 'B1', 'Doen': 'B1', 'Zetten': 'B1', 'Halen': 'B1', 'Werken': 'B1', 'Lopen': 'B1', 'Houden': 'B1', 'Laten': 'B1',
-    'De of het': 'A2', 'Meervoud': 'A2', 'Sterke en zwakke werkwoorden': 'B1', 'Werkwoordregels toepassen': 'B1', 'Werkwoordstijden': 'B1', 'Hebben of zijn, had of was': 'A2', 'Dictee': 'B1',
+    'Woorden die op elkaar lijken': 'B1', 'Woorden per situatie': 'B1', 'Cijfers, grafieken en tabellen': 'B1', 'Veelgebruikte zinnen': 'B1', 'Spreken': 'B1',
+    'Woordcombinaties': 'B2', 'Uitdrukkingen': 'B1', 'Examenopdracht': 'B2',
+    'De of het': 'A2', 'Meervoud': 'A2', 'Werkwoordvormen maken': 'B1', 'Welke tijd gebruik je?': 'B1', 'Dictee': 'B1',
     'Moet, hoeft of mag': 'B1', 'Zou(den)': 'B2', 'Zich': 'B1',
     'Conjuncties': 'B1', 'Omdat en daarom': 'B1', 'Signaalwoorden': 'B2', 'Lezen': 'B2', 'Voorzetsels': 'B1', 'Er': 'B2', 'Daar + voorzetsel': 'B2',
     'Betrekkelijke voornaamwoorden': 'B1', 'Vergelijken': 'B1', 'Zijn, haar, hun, hen': 'A2', 'Niet / geen, mooi / mooie': 'A2',
