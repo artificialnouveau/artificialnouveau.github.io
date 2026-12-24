@@ -1544,12 +1544,96 @@
     { id: 'drill-alles', game: 'werkwoordbaas', short: 'Werkwoordstijden', ex: 'schreef, heeft geschreven, had geschreven', label: 'Quick drill: werkwoordstijden' },
   ];
   // the grammar reflexes (game snelregels)
+  // ---- Quick drill: één of twee klinkers, of een dubbele medeklinker (groot / grote, maken / maak), or a double consonant (dik / dikke) ----
+  // A long a, e, o, u is written once at the end of a syllable (open: gro-te, ma-ken) and twice when a consonant
+  // closes the syllable (groot, maak, maak-te, duur-der). A short vowel before -e / -en keeps its syllable closed
+  // by doubling the consonant (dik-ke, zit-ten).
+  const KV = 'aeiouyëé';
+  const isV = ch => KV.includes(ch);
+  // split before the consonant(s) of the last syllable: gro-te, maak-te, dik-ke, wer-ken, la-chen; null without a split
+  function sylSplit(w) {
+    let i = w.length - 1;
+    while (i >= 0 && !isV(w[i])) i--;          // the last vowel (of the ending)
+    while (i > 0 && isV(w[i - 1])) i--;          // its whole vowel group
+    let j = i;
+    while (j > 0 && !isV(w[j - 1])) j--;         // the consonants before it
+    if (j === 0 || j === i) return null;
+    const run = w.slice(j, i);
+    const at = run.length === 1 || run === 'ch' ? j : run.endsWith('ch') ? i - 2 : i - 1;
+    return [w.slice(0, at), w.slice(at)];
+  }
+  const LONG = { a: 'aa', e: 'ee', o: 'oo', u: 'uu' };
+  // the vowel sound of a one-syllable word or stem: [letters, start index]
+  const lastVowel = w => { const m = /(ooi|aai|oei|eeuw|ieuw|aa|ee|oo|uu|ij|ei|ui|ou|au|oe|ie|eu|[aeiouy])[^aeiouy]*$/.exec(w); return m ? m[1].replace(/w$/, '') : ''; };
+  // bold the syllable that matters: before the ending (gro-te), or the last syllable of a word without one (verlaag)
+  const showSplit = (w, sp) => boldLast(sp[0]) + '-' + esc(sp[1]);
+  const boldLast = w => { const m = /[^aeiouy]?[aeiouy]+[^aeiouy]*$/.exec(w); const i = m ? m.index : 0; return esc(w.slice(0, i)) + '<b>' + esc(w.slice(i)) + '</b>'; };
+  const FIXED = 'een vaste klank (ij, ei, ui, ou, au, oe, ie, eu, ooi, aai, oei): die verandert nooit';
+  // one line about a word: is the syllable with the vowel open or closed, and what that means.
+  // hasEnd: the word has an ending (-e, -en, -er, -te, -de) and is split before it (gro-te); else its last syllable counts (groot, ver-laag)
+  function sylLine(w, hasEnd) {
+    const sp = hasEnd ? sylSplit(w) : null;
+    const s1 = sp ? sp[0] : hasEnd ? w.replace(/(ere|en|er|e)$/, '') : w, v = lastVowel(s1), open = isV(s1[s1.length - 1]);
+    const shown = sp ? showSplit(w, sp) : boldLast(w);
+    const tail = (/[^aeiouy]+$/.exec(s1) || [''])[0];
+    if (v.length >= 2 && !(v.length === 2 && v[0] === v[1] && LONG[v[0]])) return shown + ': <b>' + v + '</b> is ' + FIXED + '.';
+    if (open && LONG[v]) return shown + ': de lettergreep eindigt op een klinker (<b>open</b>), dan is één <b>' + v + '</b> al lang.';
+    if (!open && v.length === 2) return shown + ': de lettergreep eindigt op een medeklinker (<b>gesloten</b>), dan schrijf je de lange klank met twee: <b>' + v + '</b>.';
+    if (sp && s1.slice(-1) === sp[1][0] && /[bdfgklmnprst]/.test(sp[1][0])) return shown + ': korte <b>' + v + '</b>; de medeklinker staat er <b>dubbel</b>, zodat de lettergreep gesloten blijft. Met één ' + sp[1][0] + ' (' + esc(s1.slice(0, -1) + '-' + sp[1]) + ') zou je een lange ' + v + ' horen.';
+    if (sp && tail.length >= 1 && !open) return shown + ': korte <b>' + v + '</b>, en de lettergreep blijft gesloten (er staan al twee medeklinkers: ' + esc(tail + sp[1][0]) + '). Niets verdubbelen.';
+    if (!open && v.length === 1) return shown + ': korte <b>' + v + '</b> in een gesloten lettergreep.';
+    return shown + '.';
+  }
+  const fvNote = (a, b) => /f$/.test(a) && /v/.test(b) ? 'En f wordt <b>v</b> voor een klinker (' + a + ' → ' + b + ').' : /s$/.test(a) && /z/.test(b) ? 'En s wordt <b>z</b> voor een klinker (' + a + ' → ' + b + ').' : '';
+  const KL_HOW = 'Open lettergreep (eindigt op een klinker): één klinker voor een lange klank (bo-men). Gesloten (eindigt op een medeklinker): twee (boom). Korte klank + -e / -en: medeklinker dubbel (pot, pot-ten).';
+  function klItem(key, q, ans, from, en, kind, fromEnd, ansEnd) {
+    const lines = [sylLine(from, fromEnd), sylLine(ans, ansEnd !== false)];
+    const fv = fvNote(from, ans);
+    return {
+      kind: 'typed', key: 'kl:' + key, chartLabel: from,
+      q: q + enLine(en) + '<span class="q-how"><br><span class="q-hint">' + KL_HOW + '</span></span>',
+      a: [ans], show: ans, rule: 'Eén of twee klinkers: open en gesloten lettergrepen',
+      x: '<ul class="x-list">' + lines.map(l => '<li>' + l + '</li>').join('') + (fv ? '<li>' + fv + '</li>' : '') + '<li>Dus: <b>' + esc(from) + '</b> → <b>' + esc(ans) + '</b>' + (kind ? ' (' + kind + ')' : '') + '.</li></ul>',
+    };
+  }
+  function klinkerItems(gram, verbs) {
+    const out = [], seenA = new Set();
+    const one = s => /^[a-z]+$/.test(s);
+    const PLAIN = /^(lang|klein|diep|wijd|warm|zacht|blauw|bruin|zwart|nieuw|mooi|kort|oud|vies|vrij|licht|sterk|jong|saai|luid|stijf|goed|vast|grijs|koud|wild)$/;
+    shuffle(drillNouns(gram)).forEach(({ art, w, en, cmp, a }) => {
+      const [b, e, c] = a;
+      if (seenA.has(b) || !one(b) || !e) return;
+      const long = /([aeou])\1/.test(b) && !/([aeou])\1/.test(e), dub = /([bdfgklmnprst])\1e$/.test(e) && !/([bdfgklmnprst])\1$/.test(b);
+      if (!long && !dub && !PLAIN.test(b)) return;
+      seenA.add(b);
+      const useCmp = cmp && c && /er$/.test(c) && Math.random() < .4;
+      if (useCmp) {
+        const dd = art === 'het' ? ['Dit', 'dat'] : ['Deze', 'die'];
+        out.push(klItem('c:' + b, esc(dd[0] + ' ' + w + ' is ') + '<span class="q-gap">___</span>' + esc(' dan ' + dd[1] + '.') + ' <span class="q-hint">(' + esc(b) + ')</span>', c, b, 'This ' + en + ' is ' + (a[5] || 'more ' + a[4]) + ' than that one.', 'vergrotende trap'));
+      } else out.push(klItem('e:' + b, esc(art + ' ') + '<span class="q-gap">___</span>' + esc(' ' + w) + ' <span class="q-hint">(' + esc(b) + ')</span>', e, b, 'the ' + a[4] + ' ' + en, 'met -e'));
+    });
+    const NONE = /^(werken|fietsen|antwoorden|helpen|zoeken|kijken|denken|wachten|bouwen|duren|groeien|huilen|lachen|rusten|poetsen|branden)$/;
+    shuffle(L(verbs)).forEach(v => {
+      if (!/(te|de)$/.test(v.imp_s || '') || /\s/.test(v.imp_s) || !one(v.inf)) return;
+      const st = v.imp_s.slice(0, -2), inf = v.inf;
+      if (/[^aeiou](er|el|en|em)$/.test(st)) return; // luister-en, wandel-en: an unstressed e (uh), the rule does not apply
+      const add = /([aeou])\1[^aeiou]+$/.test(st) && !/([aeou])\1/.test(inf), dub = /([bdfgklmnprst])\1en$/.test(inf);
+      if (!add && !dub && !NONE.test(inf)) return;
+      const en = (VERB_EN[inf] || v.en || '').split(' / ')[0];
+      const r = Math.random();
+      if (r < .45) out.push(klItem('s:' + inf, 'ik <span class="q-gap">___</span> <span class="q-hint">(' + esc(inf) + ')</span>', st, inf, 'I ' + en.replace(/^to /, ''), 'ik-vorm, de stam', true, false));
+      else if (r < .75) out.push(klItem('i:' + inf, 'ik ' + esc(st) + ', wij <span class="q-gap">___</span> <span class="q-hint">(meervoud)</span>', inf, st, 'I ' + en.replace(/^to /, '') + ', we ' + en.replace(/^to /, ''), 'wij-vorm'));
+      else out.push(klItem('p:' + inf, 'gisteren <span class="q-gap">___</span> hij <span class="q-hint">(' + esc(inf) + ', verleden tijd)</span>', v.imp_s, inf, en + ', past tense', 'imperfectum: stam + ' + v.imp_s.slice(-2), true));
+    });
+    return shuffle(out);
+  }
   const QUICK_RULES = [
     { id: 'adjectief', short: 'Bijvoeglijk naamwoord: -e of niet', ex: 'een groot huis, het grote huis', build: d => adjEItems(d.gram) },
     { id: 'te', short: 'Te of geen te', ex: 'ik moet werken, ik probeer te werken', build: d => teItems(d.gram) },
     { id: 'woordvolgorde', short: 'Woordvolgorde na een verbindingswoord', ex: 'maar ik werkte, daarom werkte ik, omdat ik werkte', build: d => woItems(d.gram) },
     { id: 'scheidbaar', short: 'Scheidbare werkwoorden', ex: 'kwam aan, is aangekomen, om aan te komen', build: d => sepItems(d.verbs) },
     { id: 'vergelijken', short: 'Vergelijken', ex: 'groter dan, het grootst, de grootste', build: d => cmpItems(d.gram) },
+    { id: 'klinkers', short: 'Spelling: één of twee klinkers, dubbele medeklinker', ex: 'groot, grote; maken, ik maak; strak, strakke', build: d => klinkerItems(d.gram, d.verbs) },
   ];
   QUICK_RULES.forEach(q => { q.game = 'snelregels'; });
   const GAMES = [
