@@ -554,12 +554,33 @@
           : [ge + st + (hardEnd ? 't' : 'd'), ge + st + 'en', ge + raw + 'en', ge + v.inf])
         : (weakImp ? [st + other, raw + end, v.imp_p]
           : [st + end, v.imp_s + end, v.imp_p]);
-      const o = shuffle([a].concat(shuffle([...new Set(wrong)].filter(w => w && w !== a)).slice(0, 2)));
       const zs = zinSub(v.inf, { s: 'ik', k: 'ik' });
-      const aux = auxPick(v) === 'is' ? (zs.fixed ? 'is' : 'ben') : (zs.fixed ? 'heeft' : 'heb');
+      const isZijn = auxPick(v) === 'is', both = /heeft/.test(v.aux) && /is/.test(v.aux);
+      // perfectum or plusquamperfectum: choose the helper verb and the participle together (ben ... gelopen / heb ... gelopen)
+      if (pp) {
+        const pq = Math.random() < 0.5, f = zs.fixed ? 1 : 0; // fixed subject (het): hij-forms
+        const AUXT = pq ? { heeft: ['had', 'had'], is: ['was', 'was'] } : { heeft: ['heb', 'heeft'], is: ['ben', 'is'] };
+        const OTHER = pq ? { heeft: ['heb', 'heeft'], is: ['ben', 'is'] } : { heeft: ['had', 'had'], is: ['was', 'was'] };
+        const aux = AUXT[isZijn ? 'is' : 'heeft'][f];
+        // the wrong helper: hebben for zijn (and back); for a verb that takes both, the helper of the other tense
+        const auxWrong = both ? OTHER[isZijn ? 'is' : 'heeft'][f] : AUXT[isZijn ? 'heeft' : 'is'][f];
+        const ppWrong = shuffle([...new Set(wrong)].filter(w => w && w !== v.pp))[0];
+        const ans = aux + ' ... ' + v.pp;
+        const o = shuffle([ans, auxWrong + ' ... ' + v.pp].concat(ppWrong ? [aux + ' ... ' + ppWrong] : []));
+        const z = verbZin(v.inf, pq ? 'pq' : 'perf', zs);
+        return {
+          kind: 'choice', key: 'vf:' + v.inf, wide: true, eng: 'bomb', // long options: one per row, no timer
+          q: (z || (pq ? 'Toen ik thuiskwam, ___ <b>ik</b> al ___' : '<b>ik</b> ___ ___')) + ' ' + vHint(v.inf, pq ? ', plusquamperfectum' : ', perfectum'),
+          o, a: ans,
+          x: kindWhy(v) + '<ul class="x-list"><li>' + (pq ? 'Plusquamperfectum: <b>had</b> of <b>was</b>' : 'Perfectum: <b>hebben</b> of <b>zijn</b>') + ' + voltooid deelwoord. ' + esc(v.inf) + ' gaat met <b>' + (isZijn ? 'zijn' : 'hebben') + '</b>' +
+            (isZijn ? ': een beweging naar een plek of een verandering.' : '.') + (both ? ' (Dit werkwoord kan allebei: met een richting zijn, anders hebben.)' : '') + '</li></ul>',
+          rule: pq ? 'Plusquamperfectum: had / was + deelwoord' : 'Perfectum: heb / ben + deelwoord',
+        };
+      }
+      const o = shuffle([a].concat(shuffle([...new Set(wrong)].filter(w => w && w !== a)).slice(0, 2)));
       return {
         kind: 'choice', key: 'vf:' + v.inf,
-        q: (verbZin(v.inf, pp ? 'pp' : 'imp', zs, { aux }) || (pp ? '<b>ik ' + aux + '</b> ___' : 'gisteren &middot; <b>ik</b> ___')) + ' ' + vHint(v.inf, pp ? ', voltooid deelwoord' : ', verleden tijd'),
+        q: (verbZin(v.inf, 'imp', zs) || 'gisteren &middot; <b>ik</b> ___') + ' ' + vHint(v.inf, ', verleden tijd'),
         o, a, x: kindWhy(v),
         rule: k === 'zwak' ? "Zwak: stam + -de / -te ('t kofschip)" : k === 'gemengd' ? 'Gemengd: half zwak, half sterk' : 'Sterk: klinker verandert, leer de rij',
       };
