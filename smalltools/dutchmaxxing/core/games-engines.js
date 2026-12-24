@@ -96,6 +96,31 @@
     };
   }
 
+  // the right / wrong chart of a round: one column per answer (green up = goed, red down = fout, with the word),
+  // a line for the running score, and the mistakes listed under it. History lives on the session (S.chartHist).
+  function makeChart(S, chart) {
+    const hist = S.chartHist = S.chartHist || [];
+    return function drawChart() {
+      const slots = Math.max(hist.length, Math.min(S.items.length, 12)), good = hist.filter(h => h.ok).length, bad = hist.length - good;
+      const pct = hist.length ? Math.round(good / hist.length * 100) : 0;
+      let run = 0;
+      const pts = hist.map((h, i) => { run += h.ok ? 1 : 0; return ((i + .5) / slots * 100).toFixed(2) + ',' + (100 - run / (i + 1) * 100).toFixed(2); }).join(' ');
+      const cols = Array.from({ length: slots }, (_, i) => {
+        const h = hist[i];
+        if (!h) return '<div class="bc-col"><i class="bc-bar todo"></i></div>';
+        return '<div class="bc-col' + (h.ok ? '' : ' no') + '" title="' + esc(h.word + (h.ok ? ': goed' : ': fout, ' + (h.given ? 'jij: ' + h.given + ', ' : '') + 'goed: ' + h.show)) + '">' +
+          '<i class="bc-bar ' + (h.ok ? 'ok' : 'no') + '"></i>' + (h.ok ? '' : '<span class="bc-lab">' + esc(h.word.slice(0, 16)) + '</span>') + '</div>';
+      }).join('');
+      const miss = hist.filter(h => !h.ok);
+      chart.innerHTML =
+        '<div class="bc-head"><span class="bc-ok">' + good + ' goed</span><span class="bc-no">' + bad + ' fout</span>' + (hist.length ? '<span class="bc-pct">' + pct + '%</span>' : '<span class="bc-pct">nog geen antwoorden</span>') + '</div>' +
+        '<div class="bc-plot"><div class="bc-cols">' + cols + '</div>' +
+        (hist.length > 1 ? '<svg class="bc-line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="' + pts + '" /></svg>' : '') + '</div>' +
+        (miss.length ? '<div class="bc-miss"><span class="bc-mh">Fouten</span>' + miss.map(h => '<span class="bc-m"><b>' + esc(h.word) + '</b>' + (h.given ? ' <s>' + esc(h.given) + '</s>' : '') + (h.show !== h.word ? ' ' + esc(h.show) : '') + '</span>').join('') + '</div>' : '');
+      chart.setAttribute('aria-label', good + ' goed, ' + bad + ' fout');
+    };
+  }
+
   // ======================================================================
   // BOMB: all options stay on screen; answer before the fuse burns down
   // ======================================================================
@@ -105,6 +130,14 @@
       '<div class="bm-body"><span class="eye l"><i></i></span><span class="eye r"><i></i></span><span class="bm-shine"></span></div></div>' +
       '<div class="bm-opts"></div>');
     field.appendChild(stage);
+    // sentence options: one per row, no fuse and no timer, and the right / wrong chart in place of the bomb
+    const chart = el('div', 'bs-chart bm-chart');
+    chart.hidden = true;
+    stage.after(chart);
+    const drawChart = makeChart(S, chart), hist = S.chartHist;
+    const plainA = it => String(label(it.a)).replace(/<[^>]+>/g, '').trim();
+    let wide = false;
+    const howEl = document.getElementById('stageHow'), howText = howEl ? howEl.textContent : '';
     const optsEl = $('.bm-opts', stage), fuse = $('.bm-fuse i', stage), spark = $('.bm-spark', stage), bombEl = $('.bm-bomb', stage);
     let opts = [], t = 0, T = 15000, live = false;
 
@@ -112,14 +145,19 @@
       const it = S.item();
       prompt.innerHTML = '<div class="q">' + gapHtml(it.q) + '</div>';
       opts = shuffle(it.o);
-      // long options (whole word orders) stand one per row
-      optsEl.className = 'bm-opts n' + opts.length + (it.wide ? ' rows' : '');
+      // long options (sentences, phrases of 3+ words) stand one per row, so they are easy to read
+      wide = it.wide || opts.some(o => String(label(o)).trim().split(/\s+/).length >= 3 || String(label(o)).length > 18);
+      optsEl.className = 'bm-opts n' + opts.length + (wide ? ' rows' : '');
       optsEl.innerHTML = opts.map((o, i) => '<button type="button" class="bm-opt" data-i="' + i + '"><span class="kbd">' + (i + 1) + '</span>' + esc(label(o)) + '</button>').join('');
       bombEl.classList.remove('boom', 'safe', 'hurry');
       t = 0; live = true;
       T = Math.max(8000, 16000 - S.streak * 450) + Math.min(6000, it.q.replace(/<[^>]+>/g, '').length * 45);
       // reading three long options takes time: about twice as long, and it does not shrink with a streak
-      if (it.wide) T = 26000 + Math.min(12000, opts.join(' ').length * 60);
+      if (wide) T = 26000 + Math.min(12000, opts.join(' ').length * 60);
+      stage.classList.toggle('calm', wide);
+      chart.hidden = !wide;
+      if (howEl) howEl.textContent = wide ? 'Lees de zinnen rustig, er is geen tijdslimiet. Kies de goede (tik, klik of druk 1 tot ' + opts.length + '). De grafiek laat zien wat goed en fout ging.' : howText;
+      if (wide) drawChart();
     }
     function choose(i) {
       if (!live || i >= opts.length) return;
@@ -127,6 +165,7 @@
       const it = S.item(), btns = optsEl.querySelectorAll('.bm-opt'), chosen = opts[i];
       if (chosen === it.a) {
         btns[i].classList.add('ok'); bombEl.classList.add('safe');
+        hist.push({ ok: true, word: plainA(it), show: plainA(it) }); if (wide) drawChart();
         const cheer = S.right(it);
         floatText(stage, cheer, 'good', 20, 10);
         prompt.querySelector('.q').innerHTML = gapHtml(it.q, label(it.a), 'filled');
@@ -138,7 +177,9 @@
       const it = S.item(), btns = optsEl.querySelectorAll('.bm-opt');
       if (btn) btn.classList.add('bad');
       btns[opts.indexOf(it.a)].classList.add('ok');
-      bombEl.classList.add('boom'); shake(stage); Sound.bonk();
+      if (!wide) { bombEl.classList.add('boom'); shake(stage); }
+      Sound.bonk();
+      hist.push({ ok: false, word: plainA(it).split(' ').slice(0, 3).join(' '), given: given || '', show: plainA(it) }); if (wide) drawChart();
       S.wrong(it, given);
       prompt.querySelector('.q').innerHTML = gapHtml(it.q, label(it.a), 'filled');
       later(S, () => {
@@ -148,7 +189,7 @@
     }
     optsEl.addEventListener('click', e => { const b = e.target.closest('.bm-opt'); if (b) choose(+b.dataset.i); });
     const stopLoop = loop(dt => {
-      if (!live || !Timer.on) return;
+      if (!live || !Timer.on || wide) return;
       t += dt;
       const left = Math.max(0, 1 - t / T);
       fuse.style.width = (left * 100) + '%';
@@ -181,25 +222,7 @@
     const plain = h => String(h || '').replace(/<[^>]+>/g, '').replace(/&middot;/g, '·').replace(/&nbsp;/g, ' ').trim();
     // the word the question is about: the first bold word of the question
     const wordOf = it => it.chartLabel || plain((/<b[^>]*>(.*?)<\/b>/.exec(it.q || '') || [])[1]) || plain(it.show);
-    function drawChart() {
-      const slots = Math.max(hist.length, Math.min(S.items.length, 12)), good = hist.filter(h => h.ok).length, bad = hist.length - good;
-      const pct = hist.length ? Math.round(good / hist.length * 100) : 0;
-      let run = 0;
-      const pts = hist.map((h, i) => { run += h.ok ? 1 : 0; return ((i + .5) / slots * 100).toFixed(2) + ',' + (100 - run / (i + 1) * 100).toFixed(2); }).join(' ');
-      const cols = Array.from({ length: slots }, (_, i) => {
-        const h = hist[i];
-        if (!h) return '<div class="bc-col"><i class="bc-bar todo"></i></div>';
-        return '<div class="bc-col' + (h.ok ? '' : ' no') + '" title="' + esc(h.word + (h.ok ? ': goed' : ': fout, ' + (h.given ? 'jij: ' + h.given + ', ' : '') + 'goed: ' + h.show)) + '">' +
-          '<i class="bc-bar ' + (h.ok ? 'ok' : 'no') + '"></i>' + (h.ok ? '' : '<span class="bc-lab">' + esc(h.word.slice(0, 16)) + '</span>') + '</div>';
-      }).join('');
-      const miss = hist.filter(h => !h.ok);
-      chart.innerHTML =
-        '<div class="bc-head"><span class="bc-ok">' + good + ' goed</span><span class="bc-no">' + bad + ' fout</span>' + (hist.length ? '<span class="bc-pct">' + pct + '%</span>' : '<span class="bc-pct">nog geen antwoorden</span>') + '</div>' +
-        '<div class="bc-plot"><div class="bc-cols">' + cols + '</div>' +
-        (hist.length > 1 ? '<svg class="bc-line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="' + pts + '" /></svg>' : '') + '</div>' +
-        (miss.length ? '<div class="bc-miss"><span class="bc-mh">Fouten</span>' + miss.map(h => '<span class="bc-m"><b>' + esc(h.word) + '</b>' + (h.given ? ' <s>' + esc(h.given) + '</s>' : '') + ' ' + esc(h.show) + '</span>').join('') + '</div>' : '');
-      chart.setAttribute('aria-label', good + ' goed, ' + bad + ' fout');
-    }
+    const drawChart = makeChart(S, chart);
     // questions with several gaps in rows (werkte / heeft gewerkt / had gewerkt): one box per gap, in its row
     const rowInputs = () => [...prompt.querySelectorAll('.qd-in')];
     function setup() {

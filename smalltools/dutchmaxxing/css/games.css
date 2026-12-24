@@ -1015,3 +1015,6 @@ body.no-timer .timer, body.no-timer .bm-fuse { visibility: hidden; }
 .rule-first ul { margin: 4px 0 8px; }
 .rule-first .rf-h { font-weight: 700; font-size: 1.05em; margin-top: 0; }
 .rule-first .rf-mnem { background: #fff; border-left: 4px solid var(--ink); padding: 6px 10px; }
+/* bomb with sentence options: no bomb or fuse, the chart below the options */
+.bm-stage.calm .bm-bomb { display: none; }
+.bm-chart { margin-top: 14px; }
