@@ -1888,6 +1888,7 @@
         { id: 'verwijzen', label: 'Hem, het, ze of er?', build: d => chooseItems(d.gram.er_verwijzen, 'erv') },
         { id: 'er-getal', label: 'Er bij getal en plaats', build: d => chooseItems(d.gram.er_getal_plaats, 'ergp') },
         { id: 'daar-vz', label: 'Daar + voorzetsel: daarmee, daarop, daarna', build: d => chooseItems(L(d.gram.daar_vz), 'dvz') },
+        { id: 'er-dat', label: 'Er + voorzetsel + dat-zin: erop dat, ervoor zorgen dat', build: d => chooseItems(L(d.gram.er_dat), 'erd') },
       ] },
     { id: 'zinnenbouwer', group: 'Zinnen', engine: 'build', title: 'Zinnenbouwer', sub: 'Put the blocks in order: word order, split er, het / er / preposition, separable verbs, want / omdat / daarom',
       topics: [
@@ -1979,6 +1980,7 @@
           { id: 'onzeker', label: 'Onzekere informatie', use: 'Gebruik: onzeker nieuws', build: d => chooseItems(L(d.gram.zou_onzeker), 'zon') },
           { id: 'advies', label: 'Een advies', use: 'Gebruik: een advies', build: d => chooseItems(L(d.gram.zou_advies), 'zad') },
           { id: 'zal', label: 'Zou of zal', use: 'Zou of zal?', build: d => chooseItems(L(d.gram.zou), 'zou') },
+          { id: 'voorstel', label: 'Een voorstel of een afspraak die niet doorging', use: 'Gebruik: een voorstel of een afspraak', build: d => chooseItems(L(d.gram.zou_voorstel), 'zvs') },
         ], { zelf: d => zelfItems(d.gram.zelf_zou, 'zzou') }),
         { id: 'verschil', label: 'Verschil: zet naast elkaar', round: 6, build: d => setItems(d.gram.zou_contrast, 'zc') },
       ] },
@@ -2037,6 +2039,7 @@
         { id: 'tijd', label: 'Over vroeger en nu vertellen: In die tijd, Sindsdien, Tegenwoordig', build: words(d => bankPairs(L(d.phrases).filter(p => p.cat === 'time'), 'pht')) },
         { id: 'formeel', label: 'Formeel vragen en schrijven: Zou u mij kunnen vertellen, Naar aanleiding van', build: words(d => bankPairs(L(d.phrases).filter(p => p.cat === 'formal'), 'phf')) },
         { id: 'verbinden', label: 'Verbindingswoorden in een zin: zodra, terwijl, tenzij', build: words(d => bankPairs(L(d.phrases).filter(p => p.cat === 'connectors'), 'phc')) },
+        { id: 'chattaal', label: 'Chattaal: ff, idd, mss, sws, m\'n (en hoe je het netjes zegt)', build: d => chooseItems(L(d.gram.chattaal), 'cht') },
       ] },
     { id: 'betoog', group: 'Examen', engine: 'bomb', title: 'Betoog', sub: 'Build an argument: ten eerste / ten tweede / ten slotte, bovendien, enerzijds ... anderzijds, weliswaar ... maar, kortom',
       topics: [

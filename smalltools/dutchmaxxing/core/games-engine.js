@@ -142,7 +142,7 @@
       { title: 'Woorden H2 Sociaal', sub: 'De woordenschat van Op Niveau H2 (online, fietsetiquette, sociaal gedrag): de woorden, de uitdrukkingen en werkwoord + voorzetsel, zonder de grammatica', parts: ['opniveau/h2-woorden', 'opniveau/h2-uitdrukkingen', 'opniveau/h2-voorzetsels'] },
       { title: 'Woorden H3 Progressief', sub: 'De woordenschat van Op Niveau H3: de woorden, de uitdrukkingen en werkwoord + voorzetsel, zonder de grammatica', parts: ['opniveau/h3-woorden', 'opniveau/h3-uitdrukkingen', 'opniveau/h3-voorzetsels'] },
       { title: 'Woorden H4 Internationaal', sub: 'De woordenschat van Op Niveau H4: de woorden, de uitdrukkingen en werkwoord + voorzetsel, zonder de grammatica', parts: ['opniveau/h4-woorden', 'opniveau/h4-uitdrukkingen', 'opniveau/h4-voorzetsels'] },
-      { title: 'Woorden H5 Creatief', sub: 'De woordenschat van Op Niveau H5: de woorden, de uitdrukkingen en werkwoord + voorzetsel, zonder de grammatica', parts: ['opniveau/h5-woorden', 'opniveau/h5-uitdrukkingen', 'opniveau/h5-voorzetsels'] },
+      { title: 'Woorden H5 Creatief', soon: true, sub: 'De woordenschat van Op Niveau H5: de woorden, de uitdrukkingen en werkwoord + voorzetsel, zonder de grammatica', parts: ['opniveau/h5-woorden', 'opniveau/h5-uitdrukkingen', 'opniveau/h5-voorzetsels'] },
     ] },
     { group: 'Werkwoorden', rows: [
       { title: 'Gebiedende wijs', sub: 'Een opdracht of verzoek: Doe het raam dicht. Kom binnen. Wees voorzichtig. Wacht u hier maar.', parts: ['vervoegen/gebiedende-wijs'] },
@@ -158,7 +158,7 @@
       { title: 'Vraagwoorden en voornaamwoorden', sub: 'Wie, wat, waar, wanneer, hoe laat, welk of welke; ik / mij / me, hij / hem, zij / haar', parts: ['basis/vraagwoorden', 'basis/voornaamwoorden'] },
       { title: 'Waar staat niet?', sub: 'Niet aan het eind, of voor het woord dat je ontkent: niet graag, niet warm, niet thuis, niet komen', parts: ['basis/niet'] },
       { title: 'Voorzetsels', sub: 'Welk voorzetsel hoort bij welk werkwoord: in een hele zin, met het werkwoord onderstreept', parts: ['voorzetselrenner/werkwoorden', 'voorzetselrenner/uitdrukkingen', 'voorzetsels/valkuilen'], diff: 'voorzetselrenner/verschil' },
-      { title: 'Er en het voorzetsel', sub: 'Wanneer er, erop / eraan, er twee, hem / het / ze of op hem; daarmee, daarop, daarna; en waar er, het, niet en het voorzetsel in de zin staan', parts: ['er/er-of-niet', 'er/er-vz', 'er/verwijzen', 'er/er-getal', 'er/daar-vz', 'zinnenbouwer/het-er', 'zinnenbouwer/er-splitsen'] },
+      { title: 'Er en het voorzetsel', sub: 'Wanneer er, erop / eraan, er twee, hem / het / ze of op hem; daarmee, daarop, daarna; en waar er, het, niet en het voorzetsel in de zin staan', parts: ['er/er-of-niet', 'er/er-vz', 'er/verwijzen', 'er/er-getal', 'er/daar-vz', 'er/er-dat', 'zinnenbouwer/het-er', 'zinnenbouwer/er-splitsen'] },
       { title: 'Signaalwoorden', sub: 'Bovendien, echter, daardoor: in de zin en voor het schrijfexamen', parts: ['schrijven/signaalwoorden'] },
       { title: 'Conjuncties', sub: 'Dus, want, toen, nadat, zodra, doordat, zodat, mits, tenzij, hoewel; omdat of daarom, doordat of daardoor: het woord en de woordvolgorde erna', parts: ['conjuncties/tijd', 'conjuncties/reden', 'conjuncties/voorwaarde', 'zinnenbouwer/voegwoorden'], diff: 'conjuncties/verschil' },
       { title: 'Zijn, haar, hun, hen', sub: 'Bezit (zijn / haar / hun) en hun / hen / ze', parts: ['grammatica/zijn-haar', 'grammatica/hun-hen'], diff: 'grammatica/verschil' },
@@ -183,18 +183,19 @@
       // one card per chapter of the book: its words, idioms and verbs with a preposition, and the grammar of the chapter (H6 to come)
       { title: 'H1 Positief', sub: 'Karakter en positief denken; omdat / daarom, structuurwoorden, een wens met zou', parts: ['opniveau/h1-woorden', 'woordtypen/h1', 'opniveau/h1-uitdrukkingen', 'opniveau/h1-voorzetsels', 'conjuncties/reden', 'zinnenbouwer/voegwoorden', 'schrijven/signaalwoorden', 'zou/alle'] },
       { title: 'H2 Sociaal', sub: 'Online, fietsetiquette, sociaal gedrag; passief met modaal, er, zou', parts: ['opniveau/h2-woorden', 'woordtypen/h2', 'opniveau/h2-uitdrukkingen', 'opniveau/h2-voorzetsels', 'zou/alle', 'passief/modaal', 'er/er-of-niet', 'er/er-vz'] },
-      { title: 'H3 Progressief', sub: 'Er in alle vormen, passief, waar + voorzetsel, argumenteren', parts: ['opniveau/h3-woorden', 'woordtypen/h3', 'opniveau/h3-uitdrukkingen', 'opniveau/h3-voorzetsels', 'werkwoordbaas/h3-onregelmatig', 'vervoegen/h3-zinnen', 'er/er-vz', 'er/verwijzen', 'zinnenbouwer/het-er', 'zinnenbouwer/er-splitsen', 'er/daar-vz', 'grammatica/die-dat', 'passief/tijden', 'betoog/opbouw'] },
+      { title: 'H3 Progressief', sub: 'Er in alle vormen, passief, waar + voorzetsel, argumenteren', parts: ['opniveau/h3-woorden', 'woordtypen/h3', 'opniveau/h3-uitdrukkingen', 'opniveau/h3-voorzetsels', 'werkwoordbaas/h3-onregelmatig', 'vervoegen/h3-zinnen', 'er/er-vz', 'er/verwijzen', 'zinnenbouwer/het-er', 'zinnenbouwer/er-splitsen', 'er/daar-vz', 'er/er-dat', 'grammatica/die-dat', 'passief/tijden', 'betoog/opbouw'] },
       { title: 'H4 Internationaal', sub: 'Imperfectum, perfectum, plusquamperfectum, zou (irrealis), grafieken beschrijven', parts: ['opniveau/h4-woorden', 'woordtypen/h4', 'opniveau/h4-uitdrukkingen', 'opniveau/h4-voorzetsels', 'werkwoordbaas/h4-onregelmatig', 'vervoegen/h4-zinnen', 'werkwoordbaas/verleden', 'werkwoordbaas/plusquamperfectum', 'werkwoordrenner/welke-tijd', 'zou/alle', 'situaties/grafieken-cijfers', 'combinaties/grafiek'] },
       // review of H3 and H4 for the Party & taal lesson: vocabulary, verb + preposition and irregular verbs, mixed
       { title: 'Party & taal: herhaling H3 en H4', sub: 'Herhalingsopdracht: de woorden en uitdrukkingen van H3 en H4, werkwoorden met een vast voorzetsel en de onregelmatige werkwoorden (typ: koos, heeft gekozen). Daarna typ je zinnen af (vul in en vervoeg, met hint) en je eindigt met een examenopdracht: schrijven of spreken, getypt. Toets geeft 20 vragen zonder game over.', parts: ['opniveau/h3-woorden', 'opniveau/h4-woorden', 'opniveau/h3-uitdrukkingen', 'opniveau/h4-uitdrukkingen', 'opniveau/h3-voorzetsels', 'opniveau/h4-voorzetsels', 'werkwoordbaas/h3-onregelmatig', 'werkwoordbaas/h4-onregelmatig', 'vervoegen/h3-zinnen', 'vervoegen/h4-zinnen', 'woordtypen/h3', 'woordtypen/h4', 'examenopdracht/h3-h4'] },
-      { title: 'H5 Creatief', sub: 'Als ik jou was, die / dat / waar, zou bij onzekere informatie', parts: ['opniveau/h5-woorden', 'woordtypen/h5', 'opniveau/h5-uitdrukkingen', 'opniveau/h5-voorzetsels', 'zou/alle', 'grammatica/die-dat'] },
+      { title: 'H5 Creatief', soon: true, sub: 'Als ik jou was, die / dat / waar, zou bij onzekere informatie', parts: ['opniveau/h5-woorden', 'woordtypen/h5', 'opniveau/h5-uitdrukkingen', 'opniveau/h5-voorzetsels', 'zou/alle', 'grammatica/die-dat'] },
+      { title: 'H6 Duurzaam', soon: true, sub: 'Voornaamwoordelijk bijwoord (erop, daarmee, waarover), chattaal, zou bij een advies, scheidbaar + zich + er. De woorden van H6 komen nog.', parts: ['er/er-vz', 'er/daar-vz', 'zinnen/chattaal', 'zou/alle', 'zinnenbouwer/scheidbaar-zich'] },
     ] },
   ];
   const partOf = ref => { const [gid, tid] = ref.split('/'); const g = GAMES.find(x => x.id === gid); return { g, t: g && g.topics.find(x => x.id === tid) }; };
   // one score for several topics: all their recent answers together
   // CEFR level of each card, so you can see what to do first on the way to B2
   const CEFR = {
-    'H1 Positief': 'B2', 'H2 Sociaal': 'B2', 'H3 Progressief': 'B2', 'H4 Internationaal': 'B2', 'Party & taal: herhaling H3 en H4': 'B2', 'H5 Creatief': 'B2',
+    'H1 Positief': 'B2', 'H2 Sociaal': 'B2', 'H3 Progressief': 'B2', 'H4 Internationaal': 'B2', 'Party & taal: herhaling H3 en H4': 'B2', 'H5 Creatief': 'B2', 'H6 Duurzaam': 'B2',
     'Woorden die op elkaar lijken': 'B1', 'Woorden per situatie': 'B1', 'Cijfers, grafieken en tabellen': 'B1', 'Spreken B1': 'B1', 'Spreken B2': 'B2', 'Uitspraak': 'A2',
     'Woordcombinaties': 'B2', 'Uitdrukkingen en vaste zinnen': 'B1', 'Schrijven B1': 'B1', 'Schrijven B2': 'B2',
     'De / het': 'A2', 'Meervoud': 'A2', 'Verkleinwoorden': 'A2', 'Woorden H1 Positief': 'B2', 'Woorden H2 Sociaal': 'B2', 'Woorden H3 Progressief': 'B2', 'Woorden H4 Internationaal': 'B2', 'Woorden H5 Creatief': 'B2', 'Gebiedende wijs': 'A2', 'Voorzetsels van tijd en plaats': 'A2', 'Vraagwoorden en voornaamwoorden': 'A2', 'Waar staat niet?': 'A2', 'Werkwoordvormen maken': 'B1', 'Welke tijd gebruik je?': 'B1', 'Dictee': 'B1',
@@ -247,7 +248,7 @@
   // to the end (no hearts), and the end screen gives the score per topic. #/toets/kaart/<slug>, #/toets/groep/<slug>
   const TEST_N = { kaart: 20, groep: 30 };
   function testOf(kind, slug) {
-    if (kind === 'groep') { const gr = SKILLS.find(g => slugOf(g.group) === slug); return gr && { title: gr.group, rows: gr.rows }; }
+    if (kind === 'groep') { const gr = SKILLS.find(g => slugOf(g.group) === slug); return gr && { title: gr.group, rows: gr.rows.filter(r => !r.soon) }; }
     const row = ALL_ROWS().find(r => slugOf(r.title) === slug); return row && { title: row.title, rows: [row] };
   }
   const testHref = (kind, title) => '#/toets/' + kind + '/' + slugOf(title);
@@ -315,6 +316,9 @@
     return '<div class="hub-test"><span><b>Toets: alles uit ' + esc(gr.group) + '</b><br>' + TEST_N.groep + ' vragen uit alle kaarten hieronder door elkaar. Geen game over; aan het eind zie je je score per onderwerp.</span>' + testBtn('groep', gr.group, 'Start de toets') + '</div>';
   }
   function skillRowHtml(row) {
+    // a card that is not ready yet: shown grey, without buttons
+    if (row.soon) return '<li class="sk-row sk-soon"><details><summary><span class="sk-head"><span class="sk-caret" aria-hidden="true"></span><h3>' + esc(row.title) + '</h3>' + cefrBadge(row.title) +
+      '<span class="sk-soon-tag">Nog niet klaar</span></span></summary><div class="sk-more"><p>' + esc(row.sub) + '</p></div></details></li>';
     const l = skillLevel(row.parts);
     const ruleRef = row.parts[0], many = row.parts.length > 1;
     // the card: title, score, Speel (alles) and Zwaar; below it the subcards (one chip per topic, each with its score);
@@ -354,7 +358,7 @@
   // Werk hieraan: one line per card
   function focusEntries() {
     const out = [];
-    SKILLS.forEach(gr => gr.rows.forEach(r => {
+    SKILLS.forEach(gr => gr.rows.filter(r => !r.soon).forEach(r => {
       const sc = cardScore(r);
       out.push({ ref: slugOf(r.title), r, group: gr.group, row: r.title, lv: cefrOf(r.title), sc, band: BANDS.find(b => b.test(sc.pct)).id });
     }));
