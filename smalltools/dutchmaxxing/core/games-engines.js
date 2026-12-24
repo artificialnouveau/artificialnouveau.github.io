@@ -585,8 +585,46 @@
     field.appendChild(wrap);
     let picks = [], opts = [], live = false;
     const ready = () => picks.every(p => p != null && p !== '');
+    // step 1 (when the set has a table of meanings): what does each word mean? Pick the word for every meaning, see the
+    // meanings with an example, then step 2: the sentences. So you learn every word, not only the one you knew.
+    let phase = 'sent', mRows = [], mPicks = [], mWords = [];
+    const plainTxt = h => String(h || '').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
     function setup() {
       const it = S.item();
+      if (!S.hard && it.table && it.table.length >= 2) {
+        phase = 'meaning'; live = true;
+        mWords = it.table.map(r => plainTxt(r[0]));
+        mRows = shuffle(it.table.map((r, i) => ({ i, mean: r[1], ex: r[2] || '' })));
+        mPicks = mRows.map(() => null);
+        prompt.innerHTML = '<div class="q">Wat betekent elk woord?' + (it.title ? ' <span class="ct-title">' + esc(it.title) + '</span>' : '') + '</div>' +
+          '<div class="q-hint">Kies bij elke betekenis het woord. Daarna gebruik je de woorden in zinnen.</div>';
+        renderMeaning();
+        return;
+      }
+      setupSent();
+    }
+    function renderMeaning() {
+      wrap.innerHTML = '<ol class="ct-list ct-means">' + mRows.map((m, r) =>
+        '<li class="ct-row"><div class="ct-q ct-mean">' + m.mean + '</div><div class="ct-opts">' + mWords.map((w, k) =>
+          '<button type="button" class="ct-opt' + (mPicks[r] === k ? ' on' : '') + '" data-mr="' + r + '" data-mk="' + k + '">' + esc(w) + '</button>').join('') + '</div></li>').join('') + '</ol>' +
+        '<div class="ct-actions"><button class="btn btn-go" type="button" data-act="mcheck"' + (mPicks.every(x => x != null) ? '' : ' disabled') + '>Check <span class="kbd">Enter</span></button></div>';
+    }
+    function checkMeaning() {
+      if (!live || phase !== 'meaning' || !mPicks.every(x => x != null)) return;
+      live = false;
+      const ok = mRows.map((m, r) => mPicks[r] === m.i), n = ok.filter(Boolean).length;
+      wrap.innerHTML = '<ol class="ct-list ct-means done">' + mRows.map((m, r) =>
+        '<li class="ct-row ' + (ok[r] ? 'ok' : 'bad') + '"><div class="ct-q"><b>' + esc(mWords[m.i]) + '</b> = ' + m.mean +
+        (!ok[r] ? ' <span class="ct-was">jij: <s>' + esc(mWords[mPicks[r]]) + '</s></span>' : '') + '</div>' +
+        (m.ex ? '<div class="ct-en">' + m.ex + '</div>' : '') + '</li>').join('') + '</ol>' +
+        '<div class="ct-actions"><span class="ct-score ' + (n === ok.length ? 'good' : 'bad') + '">' + (n === ok.length ? 'Alle betekenissen goed!' : n + ' van ' + ok.length + ' goed') + '</span>' +
+        '<button class="btn btn-go" type="button" data-act="tosent">Nu in zinnen <span class="kbd">&rarr;</span></button></div>';
+      if (n < ok.length) shake(wrap);
+      $('[data-act="tosent"]', wrap).focus({ preventScroll: true });
+    }
+    function setupSent() {
+      const it = S.item();
+      phase = 'sent';
       opts = shuffle(it.o); picks = it.parts.map(() => null); live = true;
       const many = it.parts.length > 1;
       prompt.innerHTML = '<div class="q">' + (many ? 'Welk woord hoort in welke zin?' : 'Welk woord hoort hier?') + (it.title ? ' <span class="ct-title">' + esc(it.title) + '</span>' : '') + '</div>' +
@@ -641,7 +679,10 @@
     }
     wrap.addEventListener('click', e => {
       const b = e.target.closest('button'); if (!b) return;
-      if (b.dataset.k != null) choose(+b.dataset.r, +b.dataset.k);
+      if (b.dataset.mk != null) { if (live && phase === 'meaning') { mPicks[+b.dataset.mr] = +b.dataset.mk; renderMeaning(); } }
+      else if (b.dataset.act === 'mcheck') checkMeaning();
+      else if (b.dataset.act === 'tosent') setupSent();
+      else if (b.dataset.k != null) choose(+b.dataset.r, +b.dataset.k);
       else if (b.dataset.act === 'check') check();
       else if (b.dataset.act === 'next' && Feedback.go) Feedback.go();
     });
@@ -655,6 +696,12 @@
     setup();
     return {
       key(e) {
+        if (phase === 'meaning') {
+          if (!live) { if (e.key === 'Enter' || e.key === 'ArrowRight') { setupSent(); e.preventDefault(); } return; }
+          if (/^[1-9]$/.test(e.key) && +e.key <= mWords.length) { const r = mPicks.findIndex(p => p == null); if (r >= 0) { mPicks[r] = +e.key - 1; renderMeaning(); } }
+          else if (e.key === 'Enter') { checkMeaning(); e.preventDefault(); }
+          return;
+        }
         if (!live || S.hard) return;
         if (/^[1-9]$/.test(e.key) && +e.key <= opts.length) { const r = picks.findIndex(p => p == null); if (r >= 0) choose(r, +e.key - 1); }
         else if (e.key === 'Backspace') { for (let r = picks.length - 1; r >= 0; r--) if (picks[r] != null) { picks[r] = null; render(); break; } e.preventDefault(); }
@@ -1021,7 +1068,7 @@
     bomb: { mount: bomb, round: 12, hard: true, how: 'Kies het goede antwoord voordat de lont op is. Tik, klik of druk 1 tot 5.' },
     boss: { mount: boss, round: 15, hard: false, how: 'Typ het antwoord en druk Enter. De grafiek laat zien wat goed (groen) en fout (rood) ging, en welke woorden je fout had.' },
     build: { mount: build, round: 8, hard: true, how: 'Klik de blokjes in de goede volgorde (of druk 1 tot 9). Backspace = terug.' },
-    contrast: { mount: contrast, round: 6, hard: true, how: 'Kies voor elke zin het goede woord (tik, of druk 1 tot 3 voor de eerste lege zin) en druk op Check. Daarna zie je de zinnen naast elkaar met het verschil in een tabel.' },
+    contrast: { mount: contrast, round: 6, hard: true, how: 'Eerst de betekenissen: kies bij elke betekenis het woord. Dan de zinnen: kies voor elke zin het goede woord (tik, of druk 1 tot 3 voor de eerste lege zin) en druk op Check. Daarna zie je de zinnen naast elkaar met het verschil in een tabel.' },
     typ: { mount: typ, round: 10, hard: false, how: 'Zwaar: geen keuzes en geen blokjes. Typ het Nederlands en druk Enter. Hoofdletters en leestekens tellen niet, spelling wel. Vast? Hint geeft je eerst de keuzes of de woorden, daarna de helft van elk woord.' },
     dictee: { mount: dictee, round: 8, hard: false, how: 'Luister naar de zin (Luister, of Langzaam) en typ wat je hoort. Hoofdletters en leestekens tellen niet, spelling wel.' },
     spreek: { mount: spreek, round: 6, hard: false, how: 'Druk op de microfoon en spreek de zin in. Je browser zet je stem om in tekst; daarna zie je welke woorden goed waren. Werkt in Chrome, Edge en Safari.' },
