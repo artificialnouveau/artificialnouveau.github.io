@@ -1132,7 +1132,7 @@
   function plurItem(nl, plurals, en, x, rule, key) {
     const none = plurals[0] === '-';
     const head = String(nl).replace(/^(de|het)\s+/, ''), pl = plurals[0] || '';
-    const enWord = !none && /[^ë]en$/.test(pl) && !/eren$/.test(pl) && !/heden$/.test(pl) && !/(el|em|en|er|je|e)$/.test(head) || (!none && /[^ë]en$/.test(pl) && /^[^aeiouy]*[aeiouy]+[^aeiouy]*$/.test(head));
+    const enWord = !none && !plurals.some(p => /s$/.test(p)) && /[^ë]en$/.test(pl) && !/eren$/.test(pl) && !/heden$/.test(pl) && !/(el|em|en|er|je|e)$/.test(head) || (!none && /[^ë]en$/.test(pl) && /^[^aeiouy]*[aeiouy]+[^aeiouy]*$/.test(head));
     // spelling changes on top of the rule: s → z, f → v, one vowel letter, double consonant
     const notes = [];
     if (!none && /s$/.test(head) && /zen$/.test(pl)) notes.push('<b>s wordt z</b>: ' + esc(head) + ' → ' + esc(pl) + ' (je hoort een z tussen twee klinkers).');
@@ -1264,6 +1264,20 @@
     ['stil', 'stille', 'stiller', 'stilst', 'quiet'], ['lief', 'lieve', 'liever', 'liefst', 'sweet'], ['zacht', 'zachte', 'zachter', 'zachtst', 'soft'],
   ];
   // why the spelling changes (dik → dikke / dikker): shown when it applies
+  // the same rule with another word as example, for a hint above the question (never the answer itself)
+  const SPELL_EX = { r: [['duur', 'duurder'], ['zwaar', 'zwaarder']], dub: [['dik', 'dikker'], ['snel', 'sneller']], een: [['groot', 'groter'], ['breed', 'breder']],
+    fv: [['lief', 'liever'], ['doof', 'dover']], sz: [['vies', 'viezer'], ['boos', 'bozer']] };
+  function adjSpellHint(a, form) {
+    const [b, e] = a;
+    const t = /der$/.test(form) && /r$/.test(b) ? 'r' : /([bdfgklmnprstz])\1/.test(e) && !/([bdfgklmnprstz])\1/.test(b) ? 'dub'
+      : /([aeou])\1/.test(b) && !/([aeou])\1/.test(e) ? 'een' : /f$/.test(b) && /v/.test(e) ? 'fv' : /s$/.test(b) && /z/.test(e) ? 'sz' : null;
+    if (!t) return '';
+    const [x, y] = SPELL_EX[t].find(p => p[0] !== b);
+    const sfx = /ste?$/.test(form) ? (form.endsWith('e') ? 'ste' : 'st') : 'er';
+    const ex = sfx === 'er' ? x + ' → ' + y : x + ' → ' + (sfx === 'ste' ? y.replace(/d?er$/, '') + (t === 'r' ? 'ste' : 'ste') : x + 'st');
+    const lab = { r: 'Eindigt op -r: + <b>der</b>', dub: 'Korte klank: medeklinker <b>dubbel</b>', een: 'Lange klank: <b>één</b> klinker', fv: 'f wordt <b>v</b>', sz: 's wordt <b>z</b>' }[t];
+    return sfx === 'er' ? lab + ' (' + ex + ').' : '';
+  }
   function adjSpell(a, form) {
     const [b, e] = a, stem = form.replace(/(e|er|der)$/, '');
     if (/der$/.test(form) && /r$/.test(b)) return 'Eindigt op -r: + <b>der</b> (' + b + ' → ' + form + ').';
@@ -1287,26 +1301,28 @@
   const enLine = t => '<span class="q-verb-en">' + esc(t) + '</span>';
   const ADJ_RULE = 'Geen -e alleen bij <b>een / geen / niets ervoor</b> + <b>het-woord</b> + <b>enkelvoud</b> (een groot huis), en na het werkwoord (het huis is groot). Anders altijd -e.';
 
+  // nouns with an adjective that fits them (grammar-games.json drill_nouns), so every phrase makes sense
+  const drillNouns = gram => (gram.drill_nouns || []).map(n => ({ art: n.art, w: n.w, en: n.en, cmp: n.cmp, a: [n.adj.b, n.adj.e, n.adj.c, n.adj.s, n.adj.en, n.adj.cen, n.adj.sen] }));
   function adjEItems(gram) {
-    return shuffle(themeNouns(gram)).map(([art, w, en], i) => {
-      const a = pick(ADJ), het = art === 'het';
+    return shuffle(drillNouns(gram)).map(({ art, w, en, a }, i) => {
+      const het = art === 'het';
+      if (i % 5 === 3 && /^(flink|enkel|zogenaamd|voormalig|hevig)$/.test(a[0])) i++; // only before a noun
       const F = [
-        ['een ___ ' + w, het ? a[0] : a[1], aEn(a[4] + ' ' + en), het ? 'een + het-woord + enkelvoud: geen -e' : w + ' is een de-woord: -e'],
+        ['een ___ ' + w, het ? a[0] : a[1], aEn(a[4] + ' ' + en), het ? 'een + het-woord + enkelvoud, dus geen -e' : 'een de-woord, dus -e'],
         [art + ' ___ ' + w, a[1], 'the ' + a[4] + ' ' + en, 'met de of het ervoor: altijd -e'],
-        ['geen ___ ' + w, het ? a[0] : a[1], 'no ' + a[4] + ' ' + en, het ? 'geen + het-woord + enkelvoud: geen -e (net als een)' : w + ' is een de-woord: -e'],
-        ['mijn ___ ' + w, a[1], 'my ' + a[4] + ' ' + en, 'mijn, jouw, ons ... ervoor: altijd -e'],
         [(het ? 'dit' : 'deze') + ' ___ ' + w, a[1], 'this ' + a[4] + ' ' + en, 'dit / deze / dat / die ervoor: altijd -e'],
         [Art(art) + ' ' + w + ' is ___.', a[0], 'The ' + en + ' is ' + a[4] + '.', 'na het werkwoord (is): nooit -e'],
-        ['een heel ___ ' + w, het ? a[0] : a[1], aEn('very ' + a[4] + ' ' + en), het ? 'een + het-woord + enkelvoud: geen -e (heel verandert niets)' : w + ' is een de-woord: -e'],
+        ['een heel ___ ' + w, het ? a[0] : a[1], aEn('very ' + a[4] + ' ' + en), het ? 'een + het-woord + enkelvoud, dus geen -e (heel verandert niets)' : 'een de-woord, dus -e'],
       ];
       const [q, ans, qen, why] = F[i % F.length];
       const sp = ans === a[1] ? adjSpell(a, a[1]) : '';
       return {
         kind: 'typed', key: 'qe:' + w + ':' + (i % F.length), q: esc(q) + ' <span class="q-hint">(' + esc(a[0]) + ')</span>' + enLine(qen) + '<span class="q-how"><br><span class="q-hint">typ het bijvoeglijk naamwoord, met of zonder -e</span></span>',
-        a: [ans], show: ans, x: '<b>' + esc(art + ' ' + w) + '</b>: ' + why + '.' + (sp ? '<br>' + sp : '') + '<br>' + ADJ_RULE, rule: 'een groot huis, het grote huis, een grote tafel',
+        a: [ans], show: ans, x: '<ul class="x-list"><li><b>' + esc(art + ' ' + w) + '</b>: ' + why + '.</li>' + (sp ? '<li>' + sp + '</li>' : '') + '<li>' + ADJ_RULE + '</li></ul>', rule: 'een groot huis, het grote huis, een grote tafel',
       };
     });
   }
+
 
   // te or no te: [Dutch start, English start, te?]
   const TE_FRAMES = [
@@ -1317,17 +1333,15 @@
     ['Ik vind het leuk om', 'I like to', 1], ['Het is belangrijk om', 'It is important to', 1], ['Ik beloof', 'I promise to', 1], ['Ik weiger', 'I refuse to', 1],
   ];
   const TE_RULE = 'Geen te na <b>moeten, willen, kunnen, mogen, zullen, gaan, komen</b> (ik moet werken). Wel te na <b>proberen, beginnen, hopen, besluiten, durven, (niet) hoeven, vergeten, beloven, weigeren</b>, en altijd na <b>om</b> (om ... te).';
-  function teItems(verbs) {
-    const ok = verbs.filter(v => { const z = zinOf(v.inf); return z && !z.s && VERB_ZIN_EN[v.inf] && v.imp_s && !/\s/.test(v.imp_s) && !IMPERSONAL.test(v.inf) && v.pattern !== 'modal'; });
-    return shuffle(ok).map((v, i) => {
-      const [nl, en, te] = TE_FRAMES[i % TE_FRAMES.length], z = zinOf(v.inf), e = VERB_ZIN_EN[v.inf];
-      const c = z.c.replace(/\{zich\}/g, 'me'), opt = ['te', '(niets)'];
-      return {
-        kind: 'choice', eng: 'bomb', key: 'qt:' + v.inf, q: esc(nl + ' ' + c) + ' ___ ' + esc(v.inf) + '.' + enLine(en + ' ' + e.v + (e.c ? ' ' + e.c.replace(/\{self\}/g, 'myself') : '') + '.'),
-        o: opt, a: te ? 'te' : '(niets)', x: '<b>' + esc(nl) + '</b> ' + (te ? '+ <b>te</b> + infinitief' : '+ infinitief, <b>zonder te</b>') + '.<br>' + TE_RULE, rule: 'ik moet werken; ik probeer te werken',
-      };
-    });
+  // natural sentences (grammar-games.json drill_te): before ___ infinitive
+  function teItems(gram) {
+    return shuffle((gram.drill_te || []).slice()).map(t => ({
+      kind: 'choice', eng: 'bomb', key: 'qt:' + t.before + t.after, q: esc(t.before) + ' ___ ' + esc(t.after) + '.' + enLine(t.en),
+      o: ['te', '(niets)'], a: t.te ? 'te' : '(niets)', x: '<ul class="x-list"><li>' + (t.te ? 'Hier komt <b>te</b> voor de infinitief.' : 'Hier <b>geen te</b>: alleen de infinitief.') + '</li><li>' + TE_RULE + '</li></ul>',
+      rule: 'ik moet werken; ik probeer te werken',
+    }));
   }
+
 
   // niet or geen
   const NG_RULE = '<b>Geen</b> voor een zelfstandig naamwoord met <b>een</b> of zonder lidwoord (ik heb geen auto). <b>Niet</b> in alle andere gevallen: na de / het (ik zie de auto niet), voor een bijvoeglijk naamwoord (niet groot) en voor een voorzetsel (niet op tafel).';
@@ -1357,20 +1371,21 @@
     ['Ik was blij', ', toen', 'I was happy', ', when', 'end'], ['Mijn collega vertelt', ' dat', 'My colleague says', ' that', 'end', 'hij'], ['Mijn moeder vraagt', ' of', 'My mother asks', ' whether', 'end', 'hij'],
     ['Ik weet niet', ' of', 'I do not know', ' whether', 'end', 'hij'], ['Ik was blij', ', zodat', 'I was happy', ', so that', 'end'],
   ];
-  const WO_RULE = '<b>Gewoon</b> (onderwerp, werkwoord) na <b>en, maar, want, of (or), dus</b>. <b>Inversie</b> (werkwoord, onderwerp) als iets anders op plek 1 staat: daarom, toch, daarna, bovendien, gisteren. <b>Werkwoord achteraan</b> na <b>omdat, hoewel, terwijl, toen, als, dat, of (whether), zodat</b>.';
-  function woItems(verbs) {
-    const ok = verbs.filter(v => { const z = zinOf(v.inf); return z && !z.s && VERB_ZIN_EN[v.inf] && v.imp_s && v.imp_s !== '-' && !/\s/.test(v.imp_s) && !IMPERSONAL.test(v.inf); });
-    return shuffle(ok).map((v, i) => {
-      const [lead, w, leadEn, wEn, ord, subj = 'ik'] = WO[i % WO.length], z = zinOf(v.inf), e = VERB_ZIN_EN[v.inf];
-      const c = z.c.replace(/\{zich\}/g, subj === 'ik' ? 'me' : 'zich'), V = v.imp_s;
-      const forms = { v2: subj + ' ' + V + ' ' + c, inv: V + ' ' + subj + ' ' + c, end: subj + ' ' + c + ' ' + V };
-      const name = { v2: 'gewoon: onderwerp + werkwoord', inv: 'inversie: werkwoord + onderwerp', end: 'werkwoord achteraan' };
+  const WO_RULE = '<b>Gewoon</b> (onderwerp, werkwoord) na <b>en, maar, want, of (or)</b>. Na <b>dus</b> mag allebei. <b>Inversie</b> (werkwoord, onderwerp) als iets anders op plek 1 staat: daarom, toch, daarna, bovendien, gisteren. <b>Werkwoord achteraan</b> na <b>omdat, hoewel, terwijl, toen, als, dat, of (whether), zodat</b>.';
+  // natural sentence pairs (grammar-games.json drill_wo): lead + linking word + ___, three orders to choose from
+  function woItems(gram) {
+    const name = { v2: 'gewoon: onderwerp + werkwoord', inv: 'inversie: werkwoord + onderwerp', end: 'werkwoord achteraan' };
+    return shuffle((gram.drill_wo || []).slice()).map(w => {
+      const forms = { v2: w.subj + ' ' + w.verb + ' ' + w.rest, inv: w.verb + ' ' + w.subj + ' ' + w.rest, end: w.subj + ' ' + w.rest + ' ' + w.verb };
+      const word = w.conn.replace(/^[,.]?\s*/, '');
       return {
-        kind: 'choice', eng: 'bomb', key: 'qw:' + v.inf, q: esc(lead + w) + ' ___.' + enLine(leadEn + wEn + ' ' + (subj === 'ik' ? 'I' : 'he') + ' ' + e.past + (e.c ? ' ' + e.c.replace(/\{self\}/g, subj === 'ik' ? 'myself' : 'himself') : '') + '.'),
-        o: ['v2', 'inv', 'end'].map(k => forms[k]), a: forms[ord], x: '<b>' + esc(w.replace(/^[,.]?\s*/, '')) + '</b>: ' + name[ord] + '.<br>' + WO_RULE, rule: 'maar ik werkte; daarom werkte ik; omdat ik werkte',
+        kind: 'choice', eng: 'bomb', key: 'qw:' + w.lead + w.conn + w.rest, q: esc(w.lead + w.conn) + ' ___.' + enLine(w.en),
+        o: ['v2', 'inv', 'end'].map(k => forms[k]), a: forms[w.order],
+        x: '<ul class="x-list"><li>Na <b>' + esc(word) + '</b>: ' + name[w.order] + '.</li><li>' + WO_RULE + '</li></ul>', rule: 'maar ik werkte; daarom werkte ik; omdat ik werkte',
       };
     });
   }
+
 
   // separable verbs: imperfectum, perfectum, om ... te
   function sepItems(verbs) {
@@ -1410,20 +1425,47 @@
   const CMP_IRR = [['Dit boek is ___ dan dat boek.', 'goed', 'beter', 'This book is better than that book.'], ['Ik drink ___ koffie dan thee.', 'veel', 'meer', 'I drink more coffee than tea.'],
     ['Ik eet ___ vlees dan vroeger.', 'weinig', 'minder', 'I eat less meat than before.'], ['Ik drink ___ thee dan koffie.', 'graag', 'liever', 'I prefer tea to coffee.'],
     ['Dit is het ___ restaurant van de stad.', 'goed', 'beste', 'This is the best restaurant in the city.'], ['Wie heeft het ___ geld?', 'veel', 'meeste', 'Who has the most money?']];
+  // why this spelling: -er has a vowel after it (open syllable rules), -st does not (the word stays as it is)
+  function cmpSpellWhy(a, kind) {
+    const [b, e, c, st] = a, out = [];
+    if (kind === 'b') return out;
+    const dub = /([bdfgklmnprstz])\1/.test(e) && !/([bdfgklmnprstz])\1/.test(b), one = /([aeou])\1/.test(b) && !/([aeou])\1/.test(e);
+    const fv = /f$/.test(b) && /v/.test(e), sz = /s$/.test(b) && /z/.test(e);
+    if (kind === 'c') {
+      if (/der$/.test(c) && /r$/.test(b)) out.push('Eindigt op -r: + <b>der</b> (' + b + ' → ' + c + ').');
+      else if (dub) out.push('Korte klank: na -er komt een klinker, dus de medeklinker <b>dubbel</b> om de klank kort te houden (' + b + ' → ' + c + ').');
+      else if (one) out.push('Lange klank: na -er is de lettergreep open, dus <b>één</b> klinker is genoeg (' + b + ' → ' + c + ').');
+      else if (fv) out.push('f wordt <b>v</b> voor -er (' + b + ' → ' + c + ').');
+      else if (sz) out.push('s wordt <b>z</b> voor -er (' + b + ' → ' + c + ').');
+    } else {
+      out.push('Bij <b>-st</b> verandert het woord zelf niet: ' + b + ' + st = <b>' + st + '</b>' + (/s$/.test(b) ? ' (geen extra s)' : '') + '.');
+      if (dub) out.push('Dus geen dubbele medeklinker: ' + st + ', niet ' + e.replace(/e$/, '') + 'st. Dubbel alleen als er een klinker achter komt: ' + e + ', ' + c + '.');
+      if (one) out.push('De dubbele klinker blijft: ' + st + '. Eén klinker alleen als er direct een klinker achter komt: ' + e + '.');
+      if (kind === 'se') out.push('Voor een zelfstandig naamwoord komt er nog <b>-e</b> achter: ' + st + 'e.');
+    }
+    return out;
+  }
   function cmpItems(gram) {
-    const adj = ADJ.filter(a => a[2]);
-    const ns = shuffle(themeNouns(gram)).map(([art, w, en], i) => {
-      const a = pick(adj), het = art === 'het', th = het ? 'dit' : 'deze', that = het ? 'dat' : 'die';
+    const ns = shuffle(drillNouns(gram).filter(n => n.cmp && n.a[2] && n.a[3] && n.a[5] && n.a[6])).map(({ art, w, en, a }, i) => {
+      const het = art === 'het', th = het ? 'dit' : 'deze', that = het ? 'dat' : 'die';
       const F = [
-        [Art(th) + ' ' + w + ' is ___ dan ' + that + ' ' + w + '.', a[2], 'This ' + en + ' is ' + EN_CMP[a[4]][0] + ' than that one.', 'vergrotende trap: + <b>er</b> (+ dan)'],
-        [Art(th) + ' ' + w + ' is het ___.', a[3], 'This ' + en + ' is the ' + EN_CMP[a[4]][1] + '.', 'overtreffende trap na het werkwoord: het + <b>st</b>'],
-        ['Dit is ' + art + ' ___ ' + w + '.', a[3] + 'e', 'This is the ' + EN_CMP[a[4]][1] + ' ' + en + '.', 'overtreffende trap voor een zelfstandig naamwoord: + <b>ste</b>'],
-        [Art(th) + ' ' + w + ' is even ___ als ' + that + ' ' + w + '.', a[0], 'This ' + en + ' is as ' + a[4] + ' as that one.', 'even ... als: de <b>gewone vorm</b>'],
+        [Art(th) + ' ' + w + ' is ___ dan ' + that + ' ' + w + '.', a[2], 'This ' + en + ' is ' + a[5] + ' than that one.', 'vergrotende trap: + <b>er</b> (+ dan)'],
+        ['Dit is ' + art + ' ___ ' + w + '.', a[3] + 'e', 'This is the ' + a[6] + ' ' + en + '.', 'overtreffende trap voor een zelfstandig naamwoord: + <b>ste</b>'],
+        [Art(th) + ' ' + w + ' is even ___ als ' + that + ' ' + w + '.', a[0], 'This ' + en + ' is as ' + a[4] + ' as that one.', '<b>even ... als</b> = as ... as: de twee zijn <b>gelijk</b>, dus de gewone vorm (' + a[0] + '). -er + dan alleen als het ene méér is dan het andere: ' + a[2] + ' dan'],
       ];
-      const [q, ans, qen, why] = F[i % F.length], sp = ans !== a[0] ? adjSpell(a, ans) : '';
+      const [q, ans, qen, why] = F[i % F.length], sp = ans !== a[0] ? adjSpellHint(a, ans) : '';
       return {
         kind: 'typed', key: 'qc:' + w + ':' + (i % F.length), q: (sp ? '<span class="q-rule">' + sp + '</span><br>' : '') + esc(q) + ' <span class="q-hint">(' + esc(a[0]) + ')</span>' + enLine(qen),
-        a: [ans], show: ans, x: why + ': ' + esc(a[0]) + ', ' + esc(a[2]) + ', ' + esc(a[3]) + '.', rule: 'groter dan, het grootst, de grootste, even groot als',
+        diagnose: g => {
+          const t = norm(g);
+          if (i % F.length === 2 && (t === norm(a[2]) || /e?r$/.test(t) && t !== norm(a[0]))) return 'Dat is de vergrotende trap (' + a[2] + ' dan). Bij even ... als zijn de twee gelijk: ' + a[0] + '.';
+          if (i % F.length === 0 && /r$/.test(a[0]) && t === norm(a[0] + 'er')) return 'Eindigt op -r: + der, dus ' + a[2] + '.';
+          if (i % F.length === 1 && t === norm(a[3])) return 'Voor een zelfstandig naamwoord komt er -e achter: ' + a[3] + 'e.';
+          return '';
+        },
+        a: [ans], show: ans, x: '<ul class="x-list"><li>' + why + '.</li>' + cmpSpellWhy(a, ['c', 'se', 'b'][i % F.length]).map(t => '<li>' + t + '</li>').join('') +
+          (i % F.length === 1 ? '<li><b>' + art + '</b>: dat komt van het zelfstandig naamwoord (' + art + ' ' + esc(w) + '). Een overtreffende trap krijgt altijd de of het ervoor.</li>' : '') +
+          '<li>' + esc(a[0]) + ', ' + esc(a[2]) + ', ' + esc(a[3]) + '</li></ul>', rule: 'groter dan, het grootst, de grootste, even groot als',
       };
     });
     const irr = CMP_IRR.map(([q, b, ans, en]) => ({ kind: 'typed', key: 'qci:' + q, q: '<span class="q-rule">Onregelmatig: goed, beter, best · veel, meer, meest · weinig, minder, minst · graag, liever, liefst</span><br>' + esc(q) + ' <span class="q-hint">(' + b + ')</span>' + enLine(en), a: [ans], show: ans, x: esc(b) + ' is onregelmatig.' }));
@@ -1458,8 +1500,8 @@
   // the grammar reflexes (game snelregels)
   const QUICK_RULES = [
     { id: 'adjectief', short: 'Bijvoeglijk naamwoord: -e of niet', ex: 'een groot huis, het grote huis', build: d => adjEItems(d.gram) },
-    { id: 'te', short: 'Te of geen te', ex: 'ik moet werken, ik probeer te werken', build: d => teItems(d.verbs) },
-    { id: 'woordvolgorde', short: 'Woordvolgorde na een verbindingswoord', ex: 'maar ik werkte, daarom werkte ik, omdat ik werkte', build: d => woItems(d.verbs) },
+    { id: 'te', short: 'Te of geen te', ex: 'ik moet werken, ik probeer te werken', build: d => teItems(d.gram) },
+    { id: 'woordvolgorde', short: 'Woordvolgorde na een verbindingswoord', ex: 'maar ik werkte, daarom werkte ik, omdat ik werkte', build: d => woItems(d.gram) },
     { id: 'scheidbaar', short: 'Scheidbare werkwoorden', ex: 'kwam aan, is aangekomen, om aan te komen', build: d => sepItems(d.verbs) },
     { id: 'vergelijken', short: 'Vergelijken', ex: 'groter dan, het grootst, de grootste', build: d => cmpItems(d.gram) },
   ];
