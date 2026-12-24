@@ -1465,7 +1465,7 @@
         },
         a: [ans], show: ans, x: '<ul class="x-list"><li>' + why + '.</li>' + cmpSpellWhy(a, ['c', 'se', 'b'][i % F.length]).map(t => '<li>' + t + '</li>').join('') +
           (i % F.length === 1 ? '<li><b>' + art + '</b>: dat komt van het zelfstandig naamwoord (' + art + ' ' + esc(w) + '). Een overtreffende trap krijgt altijd de of het ervoor.</li>' : '') +
-          '<li>' + esc(a[0]) + ', ' + esc(a[2]) + ', ' + esc(a[3]) + '</li></ul>', rule: 'groter dan, het grootst, de grootste, even groot als',
+          '<li>Alle vormen: even ' + esc(a[0]) + ' als · ' + esc(a[2]) + ' dan · het ' + esc(a[3]) + ' · ' + art + ' ' + esc(a[3]) + 'e ' + esc(w) + '</li></ul>', rule: 'groter dan, het grootst, de grootste, even groot als',
       };
     });
     const irr = CMP_IRR.map(([q, b, ans, en]) => ({ kind: 'typed', key: 'qci:' + q, q: '<span class="q-rule">Onregelmatig: goed, beter, best · veel, meer, meest · weinig, minder, minst · graag, liever, liefst</span><br>' + esc(q) + ' <span class="q-hint">(' + b + ')</span>' + enLine(en), a: [ans], show: ans, x: esc(b) + ' is onregelmatig.' }));
