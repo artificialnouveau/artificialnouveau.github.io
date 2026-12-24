@@ -35,6 +35,7 @@
       vocab.forEach(v => { const m = /^(?:zich )?([a-zë]+en|[a-z]+n)$/.exec(v.nl || ''); if (m && v.en && !VERB_EN[m[1]]) VERB_EN[m[1]] = v.en.split(' / ')[0]; });
       verbs.forEach(v => { if (v.en) VERB_EN[v.inf] = v.en; VERB_BY_INF[v.inf] = v; });
       Object.assign(VERB_ZIN, gram.verb_zin || {});
+      Object.assign(VERB_ZIN_EN, gram.verb_en || {});
       return { verbs, preps, vocab, gram, rules, phrases };
     });
     _data.catch(() => { _data = null; });
@@ -45,8 +46,9 @@
   // verb hint: (lenen, perfectum) with the English below it, so you know what the verb means
   const VERB_EN = { beantwoorden: 'to answer', landen: 'to land', horen: 'to hear', zenden: 'to send, to broadcast', wedden: 'to bet', bereiden: 'to prepare (food)' };
   function vHint(inf, extra) {
-    const en = VERB_EN[inf];
-    return '<span class="q-hint">(' + esc(inf) + (extra || '') + ')</span>' + (en ? '<span class="q-verb-en">' + esc(en) + '</span>' : '');
+    const en = VERB_EN[inf], sent = takeEn();
+    return '<span class="q-hint">(' + esc(inf) + (extra || '') + ')</span>' +
+      (sent ? '<span class="q-verb-en">' + esc(sent) + (en ? ' <span class="q-verb-gl">(' + esc(en) + ')</span>' : '') + '</span>' : en ? '<span class="q-verb-en">' + esc(en) + '</span>' : '');
   }
   const PREPS = ['op', 'aan', 'van', 'met', 'voor', 'over', 'in', 'naar', 'om', 'bij', 'tegen', 'uit', 'tot', 'onder'];
   const CONFUSE = {
@@ -125,6 +127,27 @@
   const SAY = { 'zij (she)': 'mijn zus', 'ze (they)': 'mijn ouders' };
   const REFL = { ik: 'me', jij: 'je', u: 'zich', wij: 'ons', jullie: 'je' };
   const PQ_START = ['Toen ik belde', 'Voordat de les begon', 'Toen we aankwamen', 'Toen de film begon'];
+  // the English of each sentence (grammar-games.json verb_en: { inf: { v, s3, past, pp, c, s? } }); verbZin collects it,
+  // vHint (or takeEn) shows it under the question, so the whole sentence has its translation
+  const VERB_ZIN_EN = {};
+  let EN_BUF = [];
+  const takeEn = () => { const t = EN_BUF.join(' '); EN_BUF = []; return t; };
+  const EN_SUBJ = { ik: ['I', 'myself'], jij: ['you', 'yourself'], u: ['you', 'yourself'], hij: ['he', 'himself'], 'mijn zus': ['my sister', 'herself', 1],
+    'het kind': ['the child', 'itself', 1], wij: ['we', 'ourselves'], jullie: ['you', 'yourselves'], 'de kinderen': ['the children', 'themselves'], 'mijn ouders': ['my parents', 'themselves'] };
+  const EN_START = { 'Toen ik belde': 'When I called', 'Voordat de les begon': 'Before the lesson started', 'Toen we aankwamen': 'When we arrived', 'Toen de film begon': 'When the film started' };
+  function verbEn(inf, frame, S, fixed, start) {
+    const e = VERB_ZIN_EN[wordHead(inf)]; if (!e) return '';
+    const [subj, self, third] = fixed ? [e.s || S, 'itself', 1] : EN_SUBJ[S] || [S, 'themselves'];
+    const he = third || subj === 'he', c = (e.c || '').replace(/\{self\}/g, self), tail = c ? ' ' + c : '';
+    const t = {
+      pres: subj + ' ' + (he ? e.s3 : e.v === 'be' ? (subj === 'I' ? 'am' : 'are') : e.v) + tail,
+      inv: 'Tomorrow ' + subj + ' will ' + e.v + tail,
+      imp: 'Yesterday ' + subj + ' ' + (e.past === 'was' && !he && subj !== 'I' ? 'were' : e.past) + tail,
+      perf: subj + ' ' + (he ? 'has' : 'have') + ' ' + e.pp + tail,
+      pq: (EN_START[start] || 'Before that') + ', ' + subj + ' had already ' + e.pp + tail,
+    }[{ pp: 'perf', aux: 'perf', pqaux: 'pq' }[frame] || frame];
+    return t ? t.charAt(0).toUpperCase() + t.slice(1) + '.' : '';
+  }
   const zinOf = inf => { const z = VERB_ZIN[wordHead(inf)]; return z && !z.skip && z.c ? z : null; };
   // the subject to use: a fixed one (de prijs) counts as hij
   const zinSub = (inf, sub) => { const z = zinOf(inf); return z && z.s ? Object.assign({}, sub, { s: z.s, k: 'hij', p: 's', fixed: true }) : sub; };
@@ -135,16 +158,18 @@
     const z = zinOf(inf); if (!z) return null;
     o = o || {};
     const S = SAY[sub.s] || sub.s, c = esc(z.c.replace(/\{zich\}/g, REFL[S] || 'zich'));
+    const start = o.start || pick(PQ_START);
+    const en = verbEn(inf, frame, S, sub.fixed, start); if (en) EN_BUF.push(en);
     const subj = '<b>' + esc(S) + '</b>', part = o.part ? ' ___' : '';
     const t = {
       pres: subj + ' ___ ' + c + part,
       inv: 'Morgen ___ ' + subj + ' ' + c + part,
       imp: 'Gisteren ___ ' + subj + ' ' + c + part,
       perf: subj + ' ___ ' + c + ' ___',
-      pq: (o.start || pick(PQ_START)) + ', ___ ' + subj + ' al ' + c + ' ___',
+      pq: start + ', ___ ' + subj + ' al ' + c + ' ___',
       pp: subj + ' ' + esc(o.aux || '') + ' ' + c + ' ___',
       aux: subj + ' ___ ' + c + ' ' + esc(o.pp || ''),
-      pqaux: (o.start || pick(PQ_START)) + ', ___ ' + subj + ' al ' + c + ' ' + esc(o.pp || ''),
+      pqaux: start + ', ___ ' + subj + ' al ' + c + ' ' + esc(o.pp || ''),
     }[frame];
     return capFirst(t) + '.';
   }
@@ -584,7 +609,7 @@
       forms.forEach(f => [', ', ',', ' / ', '/', ' '].forEach(sep => ans.push(v.imp_s + sep + f)));
       return {
         kind: 'typed', key: 'rg:' + v.inf, title: r.t,
-        q: '<span class="q-rule">' + r.rule + '</span><br>' + (rowZin(v, { s: 'hij', k: 'hij' }) ? rowZin(v, { s: 'hij', k: 'hij' }) + ' ' + vHint(v.inf, '') : '<b>' + esc(v.inf) + '</b>' + (VERB_EN[v.inf] ? ' <span class="q-hint">' + esc(VERB_EN[v.inf]) + '</span>' : '')) +
+        q: '<span class="q-rule">' + r.rule + '</span><br>' + ((rz => rz ? rz + ' ' + vHint(v.inf, '') : null)(rowZin(v, { s: 'hij', k: 'hij' })) || '<b>' + esc(v.inf) + '</b>' + (VERB_EN[v.inf] ? ' <span class="q-hint">' + esc(VERB_EN[v.inf]) + '</span>' : '')) +
           '<span class="q-how"><br><span class="q-hint">typ: imperfectum, perfectum (bv. werkte, gewerkt)</span></span>',
         a: ans, show: zinOf(v.inf) ? v.imp_s + ', ' + v.pp : v.imp_s + ', ' + auxes[0] + ' ' + v.pp,
         x: kindWhy(v), rule: r.t === 'Sterk' ? 'Sterk: klinker verandert, leer de rij' : r.t === 'Gemengd' ? 'Gemengd: half zwak, half sterk' : "Zwak: stam + -de / -te ('t kofschip)",
@@ -892,7 +917,7 @@
       auxes.forEach(a => [', ', ',', ' / ', '/', ' '].forEach(sep => ans.push(s + sep + a + ' ' + pp)));
       return {
         kind: 'typed', key: 'onon:' + inf, title: (ch ? 'H' + ch + ' ' : '') + (what || 'onregelmatig'),
-        q: (zinOf(inf) ? rowZin({ inf: wordHead(inf), imp_s: s, pp, aux }, { s: 'hij', k: 'hij' }, true) + ' <span class="q-hint">(' + esc(wordHead(inf)) + ' &middot; ' + esc(en) + ')</span>'
+        q: (zinOf(inf) ? rowZin({ inf: wordHead(inf), imp_s: s, pp, aux }, { s: 'hij', k: 'hij' }, true) + ' <span class="q-hint">(' + esc(wordHead(inf)) + ' &middot; ' + esc(en) + ')</span>' + ((t => t ? '<span class="q-verb-en">' + esc(t) + '</span>' : '')(takeEn()))
           : '<b>' + esc(inf) + '</b> <span class="q-hint">' + esc(en) + '</span>') +
           '<span class="q-how"><br><span class="q-hint">verleden tijd: typ het imperfectum en het perfectum met heeft of is (bv. koos, heeft gekozen)</span></span>',
         a: ans.concat(auxes.map(a => splitForm(s) + ', ' + a + ' ' + pp)), show: zinOf(inf) ? splitForm(s) + ', ' + auxes[0] + ' ... ' + pp : s + ', ' + auxes[0] + ' ' + pp,

@@ -590,7 +590,9 @@ h1, h2, h3, .sh-logo, .hud-title { font-family: 'Syne', sans-serif; font-weight:
 .hf-weak li { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 2px dashed #ddd; }
 .hf-weak li:last-child { border-bottom: 0; }
 .hf-weak .sk-pct { margin-left: 0; }
-.hf-lab { flex: 1; display: flex; flex-direction: column; }
+.hf-lab { flex: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; }
+.hf-lab .sk-cefr { flex: none; }
+.hf-lab .hc-game { flex-basis: 100%; }
 .hf-miss { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 10px 0 4px; border-top: 2px dashed #ddd; margin-top: 4px; }
 .hf-weak + .hf-miss { margin-top: 0; }
 .hf-ml { font-size: 13px; font-weight: 600; color: #555; }
@@ -718,6 +720,7 @@ h1, h2, h3, .sh-logo, .hud-title { font-family: 'Syne', sans-serif; font-weight:
 .trick-ex { margin-top: 8px; padding-top: 8px; border-top: 2px dashed rgba(0,0,0,.25); }
 .trick-ex-h { font-weight: 700; margin-right: 4px; }
 .q-verb-en { display: block; font: 500 14px 'Space Grotesk', sans-serif; color: #666; margin-top: 2px; }
+.q-verb-gl { color: #888; }
 
 /* ---------- Werk hieraan: per groep ---------- */
 .hf-grp { border: 2px solid var(--ink); border-radius: 12px; background: #fff; margin: 8px 0; overflow: hidden; }
