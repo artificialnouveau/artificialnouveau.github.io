@@ -1442,7 +1442,8 @@
 
 
   // te or no te
-  const TE_RULE = 'Geen te na <b>moeten, willen, kunnen, mogen, zullen, gaan, komen</b> (ik moet werken). Wel te na <b>proberen, beginnen, hopen, besluiten, (niet) hoeven, vergeten, beloven, weigeren</b>, en altijd na <b>om</b> (om ... te).';
+  const TE_RULE = 'Geen te na <b>moeten, willen, kunnen, mogen, zullen, gaan, komen, blijven, laten</b> en na <b>zien, horen, voelen</b> (ik moet werken, ik laat mijn haar knippen, ik zie hem komen, blijf maar zitten).</li>' +
+    '<li>Wel te na <b>proberen, beginnen, hopen, besluiten, (niet) hoeven, vergeten, beloven, weigeren</b> (ik probeer te werken), en altijd na <b>om</b> (om ... te).';
   // natural sentences (grammar-games.json drill_te): before ___ infinitive
   // a question in English is a question in Dutch: end with ? instead of .
   const endMark = en => /\?\s*$/.test(en || '') ? '?' : '.';
