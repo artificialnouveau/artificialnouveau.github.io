@@ -428,14 +428,6 @@
     return [...out];
   }
   const glosses = en => String(en || '').toLowerCase().split(/\s*[\/;]\s*/).map(g => g.replace(/\([^)]*\)/g, '').replace(/^to\s+/, '').trim()).filter(Boolean);
-  // de kat uit de boom kijken -> de k__ uit de b___ k_____ (small words stay, the others show their first letter and length)
-  const SCAF_KEEP = new Set('de het een iets iemand zich je jezelf me mij ons zijn is in op aan van met voor te en of er dat die door uit om bij naar over niet geen ik we wij u'.split(' '));
-  const scaffoldOf = nl => String(nl).split(/\s*\/\s*/)[0].split(' ').map(w => {
-    const core = w.replace(/[^\p{L}]/gu, '');
-    if (!core || SCAF_KEEP.has(core.toLowerCase())) return w;
-    let first = true;
-    return [...w].map(c => !/\p{L}/u.test(c) ? c : first ? (first = false, c) : '_').join('');
-  }).join(' ');
   function typ(S, field, prompt) {
     const wrap = el('div', 'ty-wrap',
       '<form class="bs-form ty-form"><input id="tyInput" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="200">' +
@@ -462,11 +454,10 @@
     function hintHtml(it, step) {
       if (step === 1 && it.kind === 'choice') return 'Kies uit: <b>' + shuffle(it.o).map(o => esc(label(o))).join('</b> / <b>') + '</b>';
       if (step === 1 && it.kind === 'order') return 'De woorden: <b>' + shuffle(it.t.slice()).map(esc).join('</b> &middot; <b>') + '</b>';
-      if (it.scaffold) step = 2;
       return (step === 1 ? 'Eerste letters: ' : 'Half: ') + '<span class="ty-mask">' + esc(masked(answerText(it), step === 2)) + '</span>';
     }
     function giveHint() {
-      const max = S.item().scaffold ? 1 : HINTS; // a scaffold already gives the first letters: one hint left (half of each word)
+      const max = HINTS;
       if (!live || hints >= max) return;
       hints++;
       const box = $('.ty-hintbox', prompt) || prompt.appendChild(el('div', 'ty-hintbox'));
@@ -483,11 +474,6 @@
       if (it.kind === 'order') {
         q = esc(it.en); hint = 'Typ de hele zin in het Nederlands.';
         input.placeholder = 'Typ de zin...';
-      } else if (it.kind === 'pair' && it.scaffold) {
-        // an expression you cannot guess from the English: its small words are given, and the first letter of every other word
-        q = esc(it.en) + '<div class="ty-scaffold">' + esc(scaffoldOf(it.nl)) + '</div>';
-        hint = 'Typ de hele uitdrukking. De kleine woorden en de eerste letter van elk ander woord staan er al.';
-        input.placeholder = 'Typ de uitdrukking...';
       } else if (it.kind === 'pair') {
         q = esc(it.en); hint = 'Typ het Nederlandse woord of de uitdrukking.';
         input.placeholder = 'Typ het Nederlands...';

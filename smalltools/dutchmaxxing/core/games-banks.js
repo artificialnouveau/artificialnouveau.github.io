@@ -1185,8 +1185,17 @@
       if (others.length < 2) {
         const g = kind !== 'phrase' && gapped(firstSentence(p.example), w);
         const x = '<b>' + esc(p.nl) + '</b> = ' + esc(p.en) + useHtml(p) + (p.x && !p.use ? '<br>' + p.x : '');
-        // typed from the English: with a scaffold (de k__ uit de b___ k_____), since nobody can guess an expression from its meaning
-        if (!g) return Object.assign({}, p, { eng: 'typ', pair: p, scaffold: true, x, order: KIND_ORDER.indexOf(kind) });
+        // an expression with no look-alikes: learn it first, then produce it. Until you have once got it right, you pick it
+        // from three real expressions (grad: true); after that it is typed from the English, no clues (see Known in games-engine.js)
+        if (!g) {
+          const pool = shuffle(alike).filter(o => ![...meaningWords(o.en)].some(w => mine.has(w)) && !(kind === 'phrase' && (within(p.nl, o.nl) || within(o.nl, p.nl))));
+          const wrong = uniq(pool.map(o => o.nl)).filter(t => t.toLowerCase() !== p.nl.toLowerCase()).slice(0, 2);
+          if (wrong.length === 2) return {
+            kind: 'choice', grad: true, key: p.key, q: '<span class="q-en">' + esc(p.enShort || p.en) + '</span> in het Nederlands: ___', o: shuffle([p.nl, ...wrong]), a: p.nl,
+            pair: Object.assign({}, p, { eng: 'typ', x }), rule: p.rule, order: KIND_ORDER.indexOf(kind), x, en: '',
+          };
+          return Object.assign({}, p, { eng: 'typ', pair: p, x, order: KIND_ORDER.indexOf(kind) });
+        }
         return {
           kind: 'write', html: true, eng: 'typ', key: p.key, pair: p, rule: p.rule, order: KIND_ORDER.indexOf(kind),
           q: g.q.replace('___', '<span class="q-gap">___</span>') + ' <span class="q-br">(' + esc(p.enShort || p.en) + ')</span>',
