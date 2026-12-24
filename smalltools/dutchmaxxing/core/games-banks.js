@@ -1115,14 +1115,46 @@
   }
   // Meervoud typen: de vriendin -> vriendinnen. Hand-written bank (every rule) plus the plurals given in vocabulary notes.
   // '-' = geen meervoud. Apostrophes count here (auto's, not autos).
+  // why -en and not -s for this word: -s only after an unstressed -el / -em / -en / -er / -je, after -e and after a vowel
+  const S_RULE = '<b>-s</b> krijg je alleen na een onbeklemtoonde <b>-el, -em, -en, -er, -je</b> (tafels, meisjes), na <b>-e</b> (tantes) en na een klinker (auto\'s). Anders <b>-en</b>.';
+  function plurWhyEn(head) {
+    const syl = (head.match(/ij|[aeiouyëéè]+/g) || []).length;
+    if (syl <= 1) return '<b>' + esc(head) + '</b> heeft één lettergreep, en die heeft de klemtoon. Geen onbeklemtoonde -el, -em, -en, -er of -je aan het eind, dus <b>-en</b>.';
+    const m = /(ist|ant|ent|aat|ief|iek|ijn|oot|ees|eel|aan|ier|eit|uur)$/.exec(head);
+    if (m) {
+      let i = m.index; while (i > 0 && !/[aeiouy]/.test(head[i - 1])) i--;
+      const show = esc(head.slice(0, i)) + '-<b>' + esc(head.slice(i).toUpperCase()) + '</b>';
+      return 'De klemtoon ligt op het eind (' + show + '), niet op een onbeklemtoonde -el, -em, -en, -er of -je. Dus <b>-en</b>.';
+    }
+    if (/(el|em|en|er|je)$/.test(head)) return 'Eindigt wel op -' + esc(head.slice(-2)) + ', maar die lettergreep heeft hier de klemtoon. Dus <b>-en</b>.';
+    return '<b>' + esc(head) + '</b> eindigt op <b>-' + esc(head.slice(-2)) + '</b>: geen onbeklemtoonde -el, -em, -en, -er of -je, geen -e en geen klinker. Dan is <b>-en</b> de gewone regel.';
+  }
   function plurItem(nl, plurals, en, x, rule, key) {
     const none = plurals[0] === '-';
+    const head = String(nl).replace(/^(de|het)\s+/, ''), pl = plurals[0] || '';
+    const enWord = !none && /[^ë]en$/.test(pl) && !/eren$/.test(pl) && !/heden$/.test(pl) && !/(el|em|en|er|je|e)$/.test(head) || (!none && /[^ë]en$/.test(pl) && /^[^aeiouy]*[aeiouy]+[^aeiouy]*$/.test(head));
+    // spelling changes on top of the rule: s → z, f → v, one vowel letter, double consonant
+    const notes = [];
+    if (!none && /s$/.test(head) && /zen$/.test(pl)) notes.push('<b>s wordt z</b>: ' + esc(head) + ' → ' + esc(pl) + ' (je hoort een z tussen twee klinkers).');
+    if (!none && /f$/.test(head) && /ven$/.test(pl)) notes.push('<b>f wordt v</b>: ' + esc(head) + ' → ' + esc(pl) + '.');
+    if (!none && /(aa|ee|oo|uu)[^aeiou]+$/.test(head) && !/(aa|ee|oo|uu)/.test(pl.slice(-head.length - 2))) notes.push('<b>Eén klinker</b>: ' + esc(head) + ' → ' + esc(pl) + ' (open lettergreep, de klank blijft lang).');
+    const xs = String(x || '').replace(/<[^>]+>/g, '').toLowerCase();
+    const fresh = notes.filter(n => !(/wordt z/.test(n) && /een z/.test(xs)) && !(/wordt v/.test(n) && /een v/.test(xs)) && !(/één klinker/i.test(n) && /één klinker/.test(xs)));
+    if (fresh.length) x = (x || '') + '<br>' + fresh.join('<br>');
+    if (enWord && !/Waarom -en/.test(x || '')) x = (x || '') + '<br><b>Waarom -en en niet -s?</b> ' + plurWhyEn(head) + '<br>' + S_RULE;
     const a = none ? ['-', 'geen', 'geen meervoud', 'niets'] : plurals.flatMap(p => [p, 'de ' + p]);
     return {
       kind: 'write', html: true, keepPunct: true, key,
       q: '<b>' + esc(nl) + '</b> &rarr; <b>de</b> <span class="q-gap">___</span> <span class="q-br">(meervoud' + (en ? ' · ' + esc(en) : '') + ')</span>',
       a, show: none ? '- (geen meervoud)' : plurals[0], x: x || '', rule,
       hint: 'Typ het meervoud. Bestaat er geen meervoud? Typ een streepje (-).', placeholder: 'Typ het meervoud...',
+      diagnose: none ? null : g => {
+        const t = norm(g).replace(/^de /, '');
+        if (enWord && /s$/.test(t) && !/en$/.test(t)) return 'Met -s? ' + plurWhyEn(head).replace(/<[^>]+>/g, '');
+        if (/zen$/.test(pl) && (t === pl.replace(/zen$/, 'sen') || t === pl.replace(/zen$/, 'ssen'))) return 'De s wordt een z: ' + pl;
+        if (/ven$/.test(pl) && (t === pl.replace(/ven$/, 'fen') || t === pl.replace(/ven$/, 'ffen'))) return 'De f wordt een v: ' + pl;
+        return '';
+      },
     };
   }
   function plurBank(mv) {
