@@ -1861,7 +1861,7 @@
         { id: 'voegwoorden', label: 'Want, omdat, daarom; nadat, daarna', build: d => [...orderItems(d.gram.voegwoorden, 'vw'), ...orderItems(L(d.gram.zb_bijwoorden), 'zbb')] },
         { id: 'betoog', label: 'Ten eerste, bovendien, kortom: de volgorde', build: d => orderItems(L(d.gram.betoog_zinnen), 'btz') },
         { id: 'betoog-structuur', label: 'Een betoog in de goede volgorde', build: d => orderItems(L(d.gram.betoog_structuur), 'bts', true) },
-        { id: 'scheidbaar-zich', label: 'Scheidbaar + zich + voorzetsel', build: d => orderItems(L(d.gram.scheidbaar_zich), 'szo') },
+        { id: 'scheidbaar-zich', label: 'Scheidbaar + zich + voorzetsel (B2)', build: d => orderItems(L(d.gram.scheidbaar_zich), 'szo') },
         { id: 'bijzin-werkwoorden', label: 'Werkwoorden achteraan (B2)', build: d => orderItems(L(d.gram.bijzin_werkwoorden), 'bzw') },
       ] },
     { id: 'vormbaas', group: 'Zinnen', engine: 'boss', title: 'Vormbaas', sub: 'Type the form yourself: groter, grotere, grootste',
