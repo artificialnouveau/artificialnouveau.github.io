@@ -1003,3 +1003,7 @@ body.no-timer .timer, body.no-timer .bm-fuse { visibility: hidden; }
 .hq-card .hq-pct { display: inline; font-size: 13px; color: var(--ink); margin-left: 4px; }
 
 .hub-cefr .hc-prog { align-self: center; flex: none; }
+
+/* bullet points in feedback */
+.x-list { margin: 4px 0 6px; padding-left: 20px; }
+.x-list li { margin: 2px 0; }

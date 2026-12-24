@@ -491,6 +491,7 @@
       const missing = [...cw].flatMap(([w, n]) => Array(Math.max(0, n - (cg.get(w) || 0))).fill(w));
       const extra = [...cg].flatMap(([w, n]) => Array(Math.max(0, n - (cw.get(w) || 0))).fill(w));
       if (!missing.length && !extra.length) return orderHint(want, got);
+      if (want.length <= 2) return ''; // one word (de dekens): the rule below says more than a word diff
       return '<div class="fb-x fb-where">' +
         (missing.length ? 'Ontbreekt of anders gespeld: <b>' + missing.map(esc).join(', ') + '</b>. ' : '') +
         (extra.length ? 'Hoort er niet in: <s>' + extra.map(esc).join(', ') + '</s>.' : '') + '</div>';

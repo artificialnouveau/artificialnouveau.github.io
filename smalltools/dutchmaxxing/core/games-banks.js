@@ -1139,9 +1139,9 @@
     if (!none && /f$/.test(head) && /ven$/.test(pl)) notes.push('<b>f wordt v</b>: ' + esc(head) + ' → ' + esc(pl) + '.');
     if (!none && /(aa|ee|oo|uu)[^aeiou]+$/.test(head) && !/(aa|ee|oo|uu)/.test(pl.slice(-head.length - 2))) notes.push('<b>Eén klinker</b>: ' + esc(head) + ' → ' + esc(pl) + ' (open lettergreep, de klank blijft lang).');
     const xs = String(x || '').replace(/<[^>]+>/g, '').toLowerCase();
-    const fresh = notes.filter(n => !(/wordt z/.test(n) && /een z/.test(xs)) && !(/wordt v/.test(n) && /een v/.test(xs)) && !(/één klinker/i.test(n) && /één klinker/.test(xs)));
-    if (fresh.length) x = (x || '') + '<br>' + fresh.join('<br>');
-    if (enWord && !/Waarom -en/.test(x || '')) x = (x || '') + '<br><b>Waarom -en en niet -s?</b> ' + plurWhyEn(head) + '<br>' + S_RULE;
+    const fresh = notes.filter(n => !(/wordt z/.test(n) && /een z/.test(xs)) && !(/wordt v/.test(n) && /een v/.test(xs)) && !(/klinker<\/b>/.test(n) && /één klinker/.test(xs)));
+    if (fresh.length) x = (x || '') + '<ul class="x-list">' + fresh.map(n => '<li>' + n + '</li>').join('') + '</ul>';
+    if (enWord && !/Waarom -en/.test(x || '')) x = (x || '') + '<b>Waarom -en en niet -s?</b><ul class="x-list"><li>' + plurWhyEn(head) + '</li><li>' + S_RULE + '</li></ul>';
     const a = none ? ['-', 'geen', 'geen meervoud', 'niets'] : plurals.flatMap(p => [p, 'de ' + p]);
     return {
       kind: 'write', html: true, keepPunct: true, key,
@@ -1151,6 +1151,7 @@
       diagnose: none ? null : g => {
         const t = norm(g).replace(/^de /, '');
         if (enWord && /s$/.test(t) && !/en$/.test(t)) return 'Met -s? ' + plurWhyEn(head).replace(/<[^>]+>/g, '');
+        if (/s$/.test(pl) && !/'s$/.test(pl) && /en$/.test(t)) return /(el|em|en|er|je)$/.test(head) ? head + ' eindigt op een onbeklemtoonde -' + head.slice(-2) + ': dan -s (' + pl + ').' : /e$/.test(head) ? head + ' eindigt op -e: dan -s (' + pl + ').' : 'Dit woord krijgt -s: ' + pl + '.';
         if (/zen$/.test(pl) && (t === pl.replace(/zen$/, 'sen') || t === pl.replace(/zen$/, 'ssen'))) return 'De s wordt een z: ' + pl;
         if (/ven$/.test(pl) && (t === pl.replace(/ven$/, 'fen') || t === pl.replace(/ven$/, 'ffen'))) return 'De f wordt een v: ' + pl;
         return '';
