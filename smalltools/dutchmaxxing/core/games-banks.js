@@ -1444,9 +1444,11 @@
   // te or no te
   const TE_RULE = 'Geen te na <b>moeten, willen, kunnen, mogen, zullen, gaan, komen</b> (ik moet werken). Wel te na <b>proberen, beginnen, hopen, besluiten, (niet) hoeven, vergeten, beloven, weigeren</b>, en altijd na <b>om</b> (om ... te).';
   // natural sentences (grammar-games.json drill_te): before ___ infinitive
+  // a question in English is a question in Dutch: end with ? instead of .
+  const endMark = en => /\?\s*$/.test(en || '') ? '?' : '.';
   function teItems(gram) {
     return shuffle((gram.drill_te || []).slice()).map(t => ({
-      kind: 'choice', eng: 'bomb', key: 'qt:' + t.before + t.after, q: esc(t.before) + ' ___ ' + esc(t.after) + '.' + enLine(t.en),
+      kind: 'choice', eng: 'bomb', key: 'qt:' + t.before + t.after, q: esc(t.before) + ' ___ ' + esc(t.after) + endMark(t.en) + enLine(t.en),
       o: ['te', '(niets)'], a: t.te ? 'te' : '(niets)', x: '<ul class="x-list"><li>' + (t.te ? 'Hier komt <b>te</b> voor de infinitief.' : 'Hier <b>geen te</b>: alleen de infinitief.') + '</li><li>' + TE_RULE + '</li></ul>',
       rule: 'ik moet werken; ik probeer te werken',
     }));
@@ -1461,7 +1463,7 @@
       const forms = { v2: w.subj + ' ' + w.verb + ' ' + w.rest, inv: w.verb + ' ' + w.subj + ' ' + w.rest, end: w.subj + ' ' + w.rest + ' ' + w.verb };
       const word = w.conn.replace(/^[,.]?\s*/, '');
       return {
-        kind: 'choice', eng: 'bomb', key: 'qw:' + w.lead + w.conn + w.rest, q: esc(w.lead + w.conn) + ' ___.' + enLine(w.en),
+        kind: 'choice', eng: 'bomb', key: 'qw:' + w.lead + w.conn + w.rest, q: esc(w.lead + w.conn) + ' ___' + endMark(w.en) + enLine(w.en),
         o: ['v2', 'inv', 'end'].map(k => forms[k]), a: forms[w.order],
         x: '<ul class="x-list"><li>Na <b>' + esc(word) + '</b>: ' + name[w.order] + '.</li><li>' + WO_RULE + '</li></ul>', rule: 'maar ik werkte; daarom werkte ik; omdat ik werkte',
       };
