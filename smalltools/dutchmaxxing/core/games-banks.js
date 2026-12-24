@@ -33,7 +33,7 @@
     ]).then(([[verbs, preps], vocab, gram, rules, phrases]) => {
       // English for the verb hints: verbs.json first, then the vocabulary list
       vocab.forEach(v => { const m = /^(?:zich )?([a-zë]+en|[a-z]+n)$/.exec(v.nl || ''); if (m && v.en && !VERB_EN[m[1]]) VERB_EN[m[1]] = v.en.split(' / ')[0]; });
-      verbs.forEach(v => { if (v.en) VERB_EN[v.inf] = v.en; });
+      verbs.forEach(v => { if (v.en) VERB_EN[v.inf] = v.en; VERB_BY_INF[v.inf] = v; });
       return { verbs, preps, vocab, gram, rules, phrases };
     });
     _data.catch(() => { _data = null; });
@@ -154,8 +154,9 @@
     if (key === 'ik') return 'Ik = de stam (' + esc(stem) + ').';
     if (key === 'wij') return 'Meervoud = de infinitief (' + esc(inf) + ').';
     if (stem.endsWith('t')) return 'Stam eindigt al op t (' + esc(stem) + '): geen extra t.';
-    if (stem.endsWith('d')) return 'Stam ' + esc(stem) + ' + t = <b>' + esc(stem) + 't</b>. Hoor je het niet, schrijf je het wel.';
-    return 'Jij/u/hij = stam + t (' + esc(form) + ').';
+    if (stem.endsWith('d')) return 'Jij/u/hij = stam + t. De stam is ' + esc(inf) + ' min -en = <b>' + esc(stem) + '</b>; die eindigt op d. ' +
+      'De d hoort bij de stam, de t bij jij/u/hij, dus je schrijft ze allebei: ' + esc(stem) + ' + t = <b>' + esc(stem) + 't</b> (net als hij word<b>t</b>, hij vind<b>t</b>). Ik = alleen de stam: ik ' + esc(stem) + '.';
+    return 'Jij/u/hij = stam + t: ' + esc(stem) + ' + t = <b>' + esc(form) + '</b>.';
   }
   // Short pattern names used for "Je vaakst gemaakte fouten".
   function dtRule(inf, key, gram) {
@@ -228,14 +229,61 @@
   }
 
   const PAST_SUBJ = [{ s: 'ik', p: 's' }, { s: 'jij', p: 's' }, { s: 'hij', p: 's' }, { s: 'zij (she)', p: 's' }, { s: 'wij', p: 'p' }, { s: 'jullie', p: 'p' }, { s: 'ze (they)', p: 'p' }];
-  function verbLine(v) { return esc(v.inf) + ' &middot; ' + esc(v.imp_s) + ' &middot; ' + esc(v.imp_p) + ' &middot; ' + esc(v.aux) + ' ' + esc(v.pp); }
+  // a verb made of a prefix and another verb in the list (verslaan = ver + slaan, aankomen = aan + komen)
+  const VERB_BY_INF = {};
+  const INSEP = ['ver', 'be', 'ont', 'her', 'ge', 'er'];
+  const SEP = ['terug', 'tegen', 'samen', 'binnen', 'buiten', 'voor', 'door', 'over', 'onder', 'mee', 'aan', 'toe', 'weg', 'neer', 'vast', 'los', 'bij', 'af', 'op', 'uit', 'in', 'na', 'om'];
+  function baseVerb(v) {
+    for (const pre of [...SEP, ...INSEP].sort((a, b) => b.length - a.length)) {
+      const b = VERB_BY_INF[v.inf.slice(pre.length)];
+      if (v.inf.startsWith(pre) && b && b !== v && b.pp && b.pp !== '-') return { pre, b, sep: / /.test(v.imp_s) || v.pp.startsWith(pre + 'ge') };
+    }
+    return null;
+  }
+  // the vowel change of a strong verb, from its own forms: houden, hield, gehouden = ou -> ie -> ou
+  function vowelChange(v, pre) {
+    const core = w => { w = String(w).split(' ')[0]; if (pre && w.startsWith(pre)) w = w.slice(pre.length); return w.replace(/^ge(?=[^aeiou]|$)/, ''); };
+    const vow = w => (core(w).match(/[aeiouy]+/) || [''])[0];
+    const a = vow(v.inf), b = vow(v.imp_s), c = vow(v.pp);
+    return a && b && (a !== b || b !== c) ? a + ' &rarr; ' + b + ' &rarr; ' + c : '';
+  }
+  // regular or not, and why, from the verb's pattern in verbs.json
+  function verbKindText(v) {
+    const base = baseVerb(v);
+    if (base) {
+      const b = base.b;
+      return '<b>' + esc(v.inf) + '</b> = ' + esc(base.pre) + '- + <b>' + esc(b.inf) + '</b>: dezelfde rij als ' + esc(b.inf) + ' (' + esc(b.imp_s) + ', ' + esc(b.pp) + ')' +
+        (base.sep ? ', met ge- in het midden (' + esc(v.pp) + ') en het deel ' + esc(base.pre) + ' los achteraan in de zin (' + esc(v.imp_s.split(' ')[0]) + ' ... ' + esc(base.pre) + ')'
+          : ', maar zonder ge-: ' + esc(base.pre) + '- blijft vast aan het werkwoord (' + esc(v.pp) + ')') + '. ' + verbKindText(b).replace(/^<b>.*?<\/b> = .*?\. /, '');
+    }
+    const p = v.pattern || '';
+    if (p === 'regular') return /te$/.test(v.imp_s) ? "Regelmatig (zwak): stam op een letter uit 't kofschip, dus -te en deelwoord op -t" : "Regelmatig (zwak): stam niet op een letter uit 't kofschip, dus -de en deelwoord op -d";
+    if (/→/.test(p)) return 'Onregelmatig (sterk): de klinker verandert (' + p.replace(/→/g, ' &rarr; ') + '), geen -de / -te';
+    if (/cht$/.test(v.imp_s)) return 'Onregelmatig: imperfectum en deelwoord op -cht (brengen, bracht, gebracht; denken, dacht, gedacht)';
+    if (p === 'mixed') return 'Gemengd: ' + (/(de|te)$/.test(v.imp_s) ? 'imperfectum regelmatig (-de / -te), deelwoord op -en' : /(d|t)$/.test(v.pp) && !/(cht)$/.test(v.imp_s) ? 'imperfectum sterk (de klinker verandert), deelwoord regelmatig op -d / -t' : 'half regelmatig, half sterk') + '; leer de rij uit je hoofd';
+    if (p === 'modal') return 'Modaal werkwoord: onregelmatig, leer de rij uit je hoofd';
+    const vc = vowelChange(v);
+    return 'Onregelmatig (sterk)' + (vc ? ': de klinker verandert (' + vc + '), geen -de / -te' : '') + '. Geen vast patroon: leer de rij uit je hoofd';
+  }
+  // the verb as a small labelled table (infinitief, imperfectum, perfectum), the asked form marked with why it is
+  // that one, and whether the verb is regular. ask: 'imp' | 'pp' | 'pq'; why: the reason for this question
+  function verbLine(v, ask, why) {
+    const pq = String(v.aux).split('/').map(a => a === 'is' ? 'was / waren' : 'had / hadden').join(' of ');
+    const row = (k, lab, form) => '<tr' + (ask === k ? ' class="x-ask"' : '') + '><th>' + lab + '</th><td>' + form + '</td><td>' + (ask === k ? '&larr; gevraagd' + (why ? ': ' + why : '') : '') + '</td></tr>';
+    return '<table class="x-verb"><tr><th>Infinitief</th><td><b>' + esc(v.inf) + '</b></td><td>' + (v.en ? '<i>' + esc(v.en) + '</i>' : '') + '</td></tr>' +
+      row('imp', 'Imperfectum', esc(v.imp_s) + ' (ev) / ' + esc(v.imp_p) + ' (mv)') +
+      row('pp', 'Perfectum', esc(v.aux) + ' ' + esc(v.pp)) +
+      (ask === 'pq' ? row('pq', 'Plusquamperfectum', esc(pq) + ' ' + esc(v.pp)) : '') + '</table>' +
+      '<span class="x-kind">' + verbKindText(v) + '</span>';
+  }
   function imperfectItems(verbs, strongOnly) {
     return verbs.filter(v => v.imp_s && v.imp_s !== '-' && (!strongOnly || v.pattern !== 'regular')).map(v => {
       const sub = pick(PAST_SUBJ);
       const a = sub.p === 's' ? v.imp_s : v.imp_p;
       return {
         kind: 'typed', key: 'imp:' + v.inf, q: 'gisteren &middot; <b>' + esc(sub.s) + '</b> ___ ' + vHint(v.inf, ''),
-        a: [a], show: a, x: verbLine(v) + (/\s/.test(a) ? '<br>Scheidbaar: het deel achteraan staat aan het eind van de zin.' : ''),
+        a: [a], show: a, x: verbLine(v, 'imp', 'gisteren = verleden tijd, en <b>' + esc(sub.s) + '</b> is ' + (sub.p === 's' ? 'enkelvoud' : 'meervoud')) +
+          (/\s/.test(a) ? '<br>Scheidbaar: het deel achteraan staat aan het eind van de zin (' + esc(a) + ').' : ''),
         rule: /→/.test(v.pattern) ? 'Sterke verleden tijd (' + v.pattern + ')' : 'Onregelmatige verleden tijd',
         diagnose: g => {
           g = norm(g);
@@ -262,7 +310,7 @@
       const ans = auxFor(v, k).map(a => a + ' ' + v.pp);
       return {
         kind: 'typed', key: 'perf:' + v.inf, q: '<b>' + k + '</b> ___ ' + vHint(v.inf, ', perfectum'),
-        a: ans, show: ans.join(' / '), x: verbLine(v) + (ans.length > 1 ? '<br>Allebei goed: met een richting of doel meestal zijn.' : ''),
+        a: ans, show: ans.join(' / '), x: verbLine(v, 'pp', 'perfectum = ' + esc(k) + ' + ' + (auxFor(v, k).join(' / ')) + ' + deelwoord') + (ans.length > 1 ? '<br>Allebei goed: met een richting of doel meestal zijn.' : ''),
         rule: 'Perfectum',
         diagnose: g => {
           const parts = norm(g).split(' ');
@@ -348,7 +396,7 @@
     const st = k === 'zwak' && weakImp ? v.imp_s.slice(0, -2) : stemOf(v.inf);
     const pres = presOf(v, st), note = stemNote(v.inf, st);
     const aux = String(v.aux).split('/')[0];
-    const head = '<b>' + esc(v.inf) + '</b> is ' + (k === 'zwak' ? '<b>zwak</b> (regelmatig)' : k === 'gemengd' ? '<b>gemengd</b> (half zwak, half sterk)' : '<b>sterk</b> (onregelmatig)') + '.';
+    const head = '<b>' + esc(v.inf) + '</b>' + (v.en ? ' (<i>' + esc(v.en) + '</i>)' : '') + ' is ' + (k === 'zwak' ? '<b>zwak</b> (regelmatig)' : k === 'gemengd' ? '<b>gemengd</b> (half zwak, half sterk)' : '<b>sterk</b> (onregelmatig)') + '.';
     // each step: [step, what you do, the form]
     const rows = [];
     rows.push(['1. Stam', (PRES_IRR[v.inf] || /aan$/.test(v.inf)) ? 'kort werkwoord: leer de stam zo' : esc(v.inf) + ' min -en' + (note ? '; ' + note : ''), '<b>' + esc(pres[0]) + '</b>']);
@@ -505,7 +553,7 @@
         kind: 'typed', key: 'pq:' + v.inf,
         q: esc(pick(PQ_CONTEXT)) + ' &middot; <b>' + k + '</b> ___ ' + vHint(v.inf, ', plusquamperfectum'),
         a: ans, show: ans.join(' / '),
-        x: verbLine(v) + '<br>Plusquamperfectum = had/hadden of was/waren + deelwoord: iets wat nog eerder gebeurde dan een ander moment in het verleden.' + (ans.length > 1 ? '<br>Allebei goed: met een richting of doel meestal was/waren.' : ''),
+        x: verbLine(v, 'pq', 'nog eerder dan een ander moment in het verleden') + '<br>Plusquamperfectum = had/hadden of was/waren + deelwoord: iets wat nog eerder gebeurde dan een ander moment in het verleden.' + (ans.length > 1 ? '<br>Allebei goed: met een richting of doel meestal was/waren.' : ''),
         rule: 'Plusquamperfectum',
         diagnose: g => {
           const parts = norm(g).split(' ');
@@ -542,7 +590,7 @@
         o: [h, z], a, rule: v.aux === 'is' ? 'Was vergeten (beweging, verandering)' : 'Was gekozen waar had hoort',
         x: (v.aux === 'is'
           ? 'Was/waren: zelfde keuze als zijn in het perfectum (gaan, komen, worden, blijven...). '
-          : 'Had/hadden: zelfde keuze als hebben in het perfectum. ') + verbLine(v),
+          : 'Had/hadden: zelfde keuze als hebben in het perfectum. ') + verbLine(v, 'pq'),
       };
     });
   }
@@ -556,8 +604,8 @@
         kind: 'choice', key: 'hz:' + v.inf, q: '<b>' + k + '</b> ___ ' + esc(v.pp) + ' ' + vHint(v.inf, ', perfectum: heb / ben'),
         o: [h, z], a, rule: v.aux === 'is' ? 'Zijn vergeten (beweging, verandering)' : 'Zijn gekozen waar hebben hoort',
         x: v.aux === 'is'
-          ? 'Zijn: verandering van plaats of toestand (gaan, komen, worden, blijven, sterven...). ' + verbLine(v)
-          : 'Hebben: de meeste werkwoorden. ' + verbLine(v),
+          ? 'Zijn: verandering van plaats of toestand (gaan, komen, worden, blijven, sterven...). ' + verbLine(v, 'pp')
+          : 'Hebben: de meeste werkwoorden. ' + verbLine(v, 'pp'),
       };
     });
   }
@@ -793,7 +841,9 @@
         q: '<b>' + esc(inf) + '</b> <span class="q-hint">' + esc(en) + '</span>' +
           '<span class="q-how"><br><span class="q-hint">verleden tijd: typ het imperfectum en het perfectum met heeft of is (bv. koos, heeft gekozen)</span></span>',
         a: ans, show: s + ', ' + auxes[0] + ' ' + pp,
-        x: '<b>' + esc(inf) + '</b>: ' + esc(s) + ' / ' + esc(p) + ' &middot; ' + esc(aux) + ' ' + esc(pp) + '<br><i>' + esc(ex) + '</i>',
+        x: '<b>' + esc(inf) + '</b>' + (en ? ' = ' + esc(en) : '') + '<br>' + esc(s) + ' / ' + esc(p) + ' &middot; ' + esc(aux) + ' ' + esc(pp) +
+          '<br><span class="x-kind">' + (/(de|te)$/.test(s) && /en$/.test(pp) ? 'Gemengd: imperfectum regelmatig, deelwoord op -en' : /(de|te)$/.test(s) ? 'Regelmatig (zwak): -te / -de' : 'Onregelmatig (sterk): leer de rij uit je hoofd') + '</span>' +
+          (ex ? '<br><i>' + esc(ex) + '</i>' : ''),
         rule: 'Onregelmatig: leer de rij',
         diagnose: g => {
           const n = norm(g).replace(/[,/]/g, ' ').replace(/\s+/g, ' ');
