@@ -366,7 +366,7 @@ h1, h2, h3, .sh-logo, .hud-title { font-family: 'Syne', sans-serif; font-weight:
 .rule-trick .trick-lab { display: inline-block; font-weight: 700; background: var(--ink); color: var(--mondrian-yellow); border-radius: 6px; padding: 0 7px; margin-right: 6px; }
 .rule-btns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
 
-.end-btns { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+.end-btns { display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 14px; }
 
 /* ---------- motion ---------- */
 .shake { animation: shake .35s ease-in-out; }

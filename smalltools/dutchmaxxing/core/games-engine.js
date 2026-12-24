@@ -551,6 +551,12 @@
       '<div class="stars">' + [0, 1, 2].map(i => '<span class="star' + (i < stars ? ' on' : '') + '"></span>').join('') + '</div></div></div>' +
       '<div class="end-stats"><div><b>' + (total ? Math.round(pct * 100) + '%' : '&ndash;') + '</b><span>' + (total ? 'goed' : 'geen antwoorden, telt niet mee') + '</span></div>' +
       '<div><b>' + S.correct + ' van ' + total + '</b><span>vragen goed</span></div><div><b>' + S.bestStreak + '</b><span>langste reeks</span></div></div>' +
+      '<div class="end-btns"><button class="btn" id="againBtn">Nog een keer</button>' +
+      (isCard && !testKind && cardHasHard(ALL_ROWS().find(r => slugOf(r.title) === S.game.slug) || { parts: [] }) ? '<a class="btn btn-ghost' + (S.hard ? '' : ' btn-hard') + '" href="#/kaart/' + S.game.slug + (S.hard ? '' : '/zwaar') + '">' + (S.hard ? 'Normaal spelen' : 'Probeer zwaar') + '</a>' : '') +
+      (!isCard && hasHard(S.game) && !modeNoHard(S.game, S.mode) ? '<a class="btn btn-ghost' + (S.hard ? '' : ' btn-hard') + '" href="' + playHref(S.game.id, S.mode === 'normal' ? null : S.mode, !S.hard) + '">' + (S.hard ? 'Normaal spelen' : 'Probeer zwaar') + '</a>' : '') +
+      (!isCard && Misses.list(S.game.id).length ? '<a class="btn btn-ghost" href="' + playHref(S.game.id, 'fouten', S.hard) + '">Oefen mijn fouten' + (S.hard ? ' (zwaar)' : '') + '</a>' : '') +
+      (isCard ? '<a class="btn btn-ghost" href="#/voortgang">Voortgang</a>' : '<a class="btn btn-ghost" href="#/regels/' + S.game.id + '">Regels van dit spel</a>') +
+      '<a class="btn btn-ghost" href="#/">Naar de speelhal</a></div>' +
       (testKind ? testTableHtml(S) : '') +
       (missed.length ? '<h3>Fouten van deze ronde</h3><ul class="end-miss">' + missed.map(l => {
         const it = l.item;
@@ -559,13 +565,8 @@
           '<div class="m-row"><span class="m-lab">Jij</span><span class="m-given">' + (l.given ? '<s>' + esc(l.given) + '</s>' : '(niets)') + '</span></div>' +
           (it.x ? '<details class="m-why"><summary>Waarom?</summary><div class="m-x">' + it.x + '</div></details>' : '') + '</li>';
       }).join('') + '</ul>' : '') +
-      (isCard ? '' : commonHtml(S.game.id, new Set(missed.map(l => l.pattern)))) +
-      '<div class="end-btns"><button class="btn" id="againBtn">Nog een keer</button>' +
-      (isCard && !testKind && cardHasHard(ALL_ROWS().find(r => slugOf(r.title) === S.game.slug) || { parts: [] }) ? '<a class="btn btn-ghost' + (S.hard ? '' : ' btn-hard') + '" href="#/kaart/' + S.game.slug + (S.hard ? '' : '/zwaar') + '">' + (S.hard ? 'Normaal spelen' : 'Probeer zwaar') + '</a>' : '') +
-      (!isCard && hasHard(S.game) && !modeNoHard(S.game, S.mode) ? '<a class="btn btn-ghost' + (S.hard ? '' : ' btn-hard') + '" href="' + playHref(S.game.id, S.mode === 'normal' ? null : S.mode, !S.hard) + '">' + (S.hard ? 'Normaal spelen' : 'Probeer zwaar') + '</a>' : '') +
-      (!isCard && Misses.list(S.game.id).length ? '<a class="btn btn-ghost" href="' + playHref(S.game.id, 'fouten', S.hard) + '">Oefen mijn fouten' + (S.hard ? ' (zwaar)' : '') + '</a>' : '') +
-      (isCard ? '<a class="btn btn-ghost" href="#/voortgang">Voortgang</a>' : '<a class="btn btn-ghost" href="#/regels/' + S.game.id + '">Regels van dit spel</a>') +
-      '<a class="btn btn-ghost" href="#/">Naar de speelhal</a></div>';
+      (isCard ? '' : commonHtml(S.game.id, new Set(missed.map(l => l.pattern))));
+
     $('#againBtn').onclick = () => (isCard ? startCard(S.game.slug, S.hard, testKind) : startGame(S.game.id, S.mode, S.hard));
     current = null;
     show('end');
