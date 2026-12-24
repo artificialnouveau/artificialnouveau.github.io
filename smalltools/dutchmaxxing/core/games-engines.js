@@ -386,6 +386,11 @@
   // choice -> the missing word, order -> the whole sentence, pair -> the Dutch word.
   // ======================================================================
   const NORM = { punct: 'all' };
+  // other accepted answers that differ in words (punctuation never counts, so those copies are not shown), at most 3
+  const altAnswers = it => {
+    const seen = new Set([normalizeAnswer(it.show, NORM)]);
+    return (it.a || []).filter(x => { const k = normalizeAnswer(x, NORM); return !seen.has(k) && seen.add(k); }).slice(0, 3);
+  };
   const words = s => normalizeAnswer(s, NORM).split(' ').filter(Boolean);
   // accepted forms of a word list entry: "toegeven (aan)" -> toegeven aan / toegeven,
   // "zich inzetten voor" -> also "inzetten voor", "de schaats" -> also "schaats"
@@ -486,7 +491,7 @@
     }
     function answerShown(it) {
       if (it.kind === 'order') return '<b>' + esc(sentenceOf(it)) + '</b>';
-      if (it.kind === 'write') return '<b>' + esc(it.show) + '</b>' + (it.a.length > 1 ? '<div class="ty-alt">Ook goed: ' + it.a.filter(x => x !== it.show).map(esc).join(' &middot; ') + '</div>' : '');
+      if (it.kind === 'write') { const alt = altAnswers(it); return '<b>' + esc(it.show) + '</b>' + (alt.length ? '<div class="ty-alt">Ook goed: ' + alt.map(esc).join(' &middot; ') + '</div>' : ''); }
       if (it.kind === 'pair') return '<b>' + esc(it.nl) + '</b> = ' + esc(it.en) + (it.example ? '<div class="mt-ex">' + esc(it.example) + ' ' + sayBtn(it.example, 'Zin') + '</div>' : '');
       return gapHtml(it.q, label(it.a), 'filled');
     }
