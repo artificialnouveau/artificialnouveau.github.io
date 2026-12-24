@@ -559,7 +559,10 @@
   function nietItems(list) {
     return L(list).map(it => {
       const { end, base, at, put } = nietSplit(it);
-      const wrong = shuffle(Array.from({ length: base.length }, (_, i) => i + 1).filter(p => p !== at)).slice(0, 2);
+      let wrong = shuffle(Array.from({ length: base.length }, (_, i) => i + 1).filter(p => p !== at)).slice(0, 2);
+      // a known trap (hoeft niet te werken in a bijzin) is always one of the wrong options
+      const trapAt = it.trap ? nietSplit({ s: it.trap }).at : -1;
+      if (trapAt > 0 && trapAt !== at) wrong = [trapAt, ...wrong.filter(p => p !== trapAt)].slice(0, 2);
       return { kind: 'choice', wide: true, eng: 'bomb', key: 'nia:' + it.s, q: esc(base.join(' ') + end) + ' <span class="q-hint">' + esc(it.en) + '</span><br>Met <b>niet</b>: ___',
         o: shuffle([put(at), ...wrong.map(put)]), a: put(at), x: it.x, en: it.en, rule: it.rule };
     });
