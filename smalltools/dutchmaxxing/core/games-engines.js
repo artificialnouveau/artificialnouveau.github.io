@@ -893,7 +893,7 @@
       const prev = saved()[it.key];
       wrap.innerHTML =
         '<div class="op-words"><span class="op-h">Gebruik er minstens 3:</span>' + it.words.map((w, i) => w.extra ? '' : '<span class="op-w" data-w="' + i + '">' + esc(w.w) + '</span>').join('') + '</div>' +
-        (it.words.some(w => w.extra) ? '<div class="op-words"><span class="op-h">Uit je woordenlijst (bonus):</span>' + it.words.map((w, i) => w.extra ? '<span class="op-w op-w-x" data-w="' + i + '" title="' + esc(w.en) + '">' + esc(w.w) + ' <small>' + esc(String(w.en).split(' / ')[0]) + '</small></span>' : '').join('') + '</div>' : '') +
+        (it.words.some(w => w.extra) ? '<div class="op-words"><span class="op-h">Bonuswoorden:</span>' + it.words.map((w, i) => w.extra ? '<span class="op-w op-w-x" data-w="' + i + '" title="' + esc(w.en) + '">' + esc(w.w) + ' <small>' + esc(String(w.en).split(' / ')[0]) + '</small></span>' : '').join('') + '</div>' : '') +
         '<textarea class="op-text" rows="9" spellcheck="false" autocapitalize="sentences" placeholder="' + (it.type === 'spreken' ? 'Typ wat je zou zeggen, in hele zinnen...' : 'Typ je tekst...') + '"></textarea>' +
         '<div class="op-meter"><span class="op-count">0 / ' + it.min + ' woorden</span><span class="op-link">0 signaalwoorden</span></div>' +
         '<div class="op-btns"><button type="button" class="btn btn-ghost btn-small" data-act="start">Hulp: zinsbegin</button>' +

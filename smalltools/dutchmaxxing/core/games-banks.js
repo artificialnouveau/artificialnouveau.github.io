@@ -791,7 +791,7 @@
       return {
         kind: 'typed', key: 'onon:' + inf, title: (ch ? 'H' + ch + ' ' : '') + (what || 'onregelmatig'),
         q: '<b>' + esc(inf) + '</b> <span class="q-hint">' + esc(en) + '</span>' +
-          '<span class="q-how"><br><span class="q-hint">typ: imperfectum, perfectum met heeft of is (bv. koos, heeft gekozen)</span></span>',
+          '<span class="q-how"><br><span class="q-hint">verleden tijd: typ het imperfectum en het perfectum met heeft of is (bv. koos, heeft gekozen)</span></span>',
         a: ans, show: s + ', ' + auxes[0] + ' ' + pp,
         x: '<b>' + esc(inf) + '</b>: ' + esc(s) + ' / ' + esc(p) + ' &middot; ' + esc(aux) + ' ' + esc(pp) + '<br><i>' + esc(ex) + '</i>',
         rule: 'Onregelmatig: leer de rij',
@@ -806,6 +806,23 @@
         },
       };
     });
+  }
+  // the same rows inside Woorden typen: one typed answer, imperfectum and perfectum (koos, heeft gekozen)
+  function verbRowWriteItems(rows) {
+    return onregOpNiveauItems(0, rows, 'verleden tijd').map(it => Object.assign(it, {
+      kind: 'write', html: true, hint: 'Verleden tijd: typ het imperfectum en het perfectum met heeft of is, bijvoorbeeld: koos, heeft gekozen.',
+      placeholder: 'imperfectum, heeft/is + deelwoord', rule: 'Verleden tijd: imperfectum en perfectum',
+    }));
+  }
+  // One topic made of several parts, mixed in one round, so you learn when to use which. Every item keeps its
+  // part (ruleId) so the rule sheet opens the rule of that part; use = a label shown above the explanation.
+  function mixedTopic(id, label, parts, extra) {
+    return Object.assign({
+      id, label, parts: parts.map(p => ({ id: p.id, label: p.label })),
+      build: d => parts.flatMap(p => p.build(d).map(it => Object.assign(it, {
+        ruleId: p.id, ruleLabel: p.label, x: (p.use ? '<span class="x-part">' + p.use + '</span> ' : '') + (it.x || ''),
+      }))),
+    }, extra || {});
   }
   const THEMES = [
     ['kleding', 'Kleding'],
@@ -874,8 +891,19 @@
       const scored = shuffle(alike).filter(o => ![...meaningWords(o.en)].some(w => mine.has(w)) && !(kind === 'phrase' && (within(p.nl, o.nl) || within(o.nl, p.nl))))
         .map(o => ({ o, s: looksAlike(p.nl, o.nl) })).filter(x => x.s > 0).sort((x, y) => y.s - x.s);
       const others = shuffle(scored.slice(0, 5).map(x => x.o));
-      if (others.length < 2) return { kind: 'card', key: p.key, pair: p, rule: p.rule, x: useHtml(p) + (p.x || ''), order: KIND_ORDER.indexOf(kind) };
       const firstSentence = ex => { const parts = String(ex || '').split(/<br\s*\/?>|\n|\s+\/\s+/); return parts.find(x => gapped(x, w)) || parts[0]; };
+      // no good look-alikes to choose from: type it instead (eng: 'typ'), in its example sentence or from the English
+      if (others.length < 2) {
+        const g = kind !== 'phrase' && gapped(firstSentence(p.example), w);
+        const x = '<b>' + esc(p.nl) + '</b> = ' + esc(p.en) + useHtml(p) + (p.x && !p.use ? '<br>' + p.x : '');
+        if (!g) return Object.assign({}, p, { eng: 'typ', pair: p, x, order: KIND_ORDER.indexOf(kind) });
+        return {
+          kind: 'write', html: true, eng: 'typ', key: p.key, pair: p, rule: p.rule, order: KIND_ORDER.indexOf(kind),
+          q: g.q.replace('___', '<span class="q-gap">___</span>') + ' <span class="q-br">(' + esc(p.enShort || p.en) + ')</span>',
+          a: [g.surface], show: g.surface, x, en: p.exampleEn || '',
+          hint: 'Welk Nederlands woord hoort op ___? De betekenis staat tussen haakjes.', placeholder: 'Typ wat er op ___ hoort...',
+        };
+      }
       const gap = kind !== 'phrase' && gapped(firstSentence(p.example), w);
       const pick2 = f => uniq(others.map(f)).filter(x => x.toLowerCase() !== f(p).toLowerCase()).slice(0, 2);
       let q, a, o;
@@ -950,17 +978,6 @@
     const lv = /(aa|ee|oo|uu)([^aeiou])$/.exec(head);
     if (lv && pl === head.slice(0, lv.index + 1) + lv[2] + 'en') return 'enkel';
     return 'en';
-  }
-  function plurFromVocab(vocab, mv) {
-    const R = (mv && mv.rules) || {}, seen = new Set(L(mv && mv.words).map(w => w.nl));
-    return vocab.filter(v => (v.tags || []).includes('zelfstandig') && !seen.has(v.nl)).map(v => {
-      const m = /[Mm]eervoud:\s*(?:de\s+)?([\p{L}'-]+)(?:\s*\(?\s*of\s+(?:de\s+)?([\p{L}'-]+))?/u.exec(v.note || '');
-      if (!m || /\s/.test(wordHead(v.nl)) || m[1].length < 3) return null;
-      // a second plural: 'stofwisselingsziekten (of -ziektes)': a leading - replaces the end of the first one
-      const alt = m[2] && (m[2][0] === '-' ? m[1].slice(0, m[1].lastIndexOf(m[2].slice(1, 4))) + m[2].slice(1) : m[2]);
-      const r = R[plurKind(wordHead(v.nl), m[1])] || {};
-      return plurItem(v.nl, alt && alt !== m[1] ? [m[1], alt] : [m[1]], String(v.en || '').split(' / ')[0], (r.t ? '<b>' + esc(r.t) + '</b>: ' + r.x : ''), 'Meervoud: ' + (r.t || '-en'), 'mvw:' + v.nl);
-    }).filter(Boolean);
   }
   function writeItems(list, prefix) {
     return L(list).map(it => ({ kind: 'write', key: prefix + ':' + it.q, q: it.q, a: it.a, show: it.show || it.a[0], x: it.x || '', en: it.en || '', rule: it.rule || null, hint: it.hint || '' }));
@@ -1045,10 +1062,8 @@
         { id: 'zwak-sterk-rij', label: 'De hele rij typen: werkte, gewerkt / liep, gelopen', build: d => verbRowItems(d.verbs) },
         { id: 'sterk-zwak', label: 'Eén vorm typen: sterk en zwak door elkaar', build: d => stamItems(d.verbs) },
         { id: 'regel-toepassen', label: 'Regel toepassen: typ imperfectum en perfectum', build: d => ruleApplyItems(d.verbs) },
-        { id: 'h3-onregelmatig', label: 'Op Niveau H3: onregelmatige werkwoorden', build: () => onregOpNiveauItems(3) },
-        { id: 'h4-onregelmatig', label: 'Op Niveau H4: onregelmatige werkwoorden', build: () => onregOpNiveauItems(4) },
-        ...OP_NIVEAU.map(([n, name]) => ({ id: 'h' + n + '-werkwoorden', label: 'Op Niveau H' + n + ' ' + name + ': alle werkwoorden typen', build: d => onregOpNiveauItems(n, chapterVerbRows(d.vocab, d.verbs, n), 'werkwoorden') })),
-        { id: 'alle-werkwoorden', label: 'Alle werkwoorden uit je woordenlijst typen', build: d => onregOpNiveauItems(0, chapterVerbRows(d.vocab, d.verbs, 0), 'werkwoorden') },
+        { id: 'h3-onregelmatig', label: 'Op Niveau H3: verleden tijd van de onregelmatige werkwoorden (koos, heeft gekozen)', build: () => onregOpNiveauItems(3) },
+        { id: 'h4-onregelmatig', label: 'Op Niveau H4: verleden tijd van de onregelmatige werkwoorden (koos, heeft gekozen)', build: () => onregOpNiveauItems(4) },
       ] },
     { id: 'werkwoordrenner', group: 'Werkwoorden', engine: 'runner', title: 'Werkwoordrenner', sub: "Quick choices: d, t or dt ('t kofschip), hebben or zijn, had or was",
       topics: [
@@ -1058,11 +1073,10 @@
         { id: 'welke-tijd', label: 'Welke tijd?', build: d => chooseItems(L(d.gram.tijd_kiezen), 'tk') },
         { id: 'tijden-verschil', label: 'Verschil: tijden', round: 6, build: d => setItems(d.gram.tijden_contrast, 'tc') },
       ] },
-    { id: 'modalen', group: 'Werkwoorden', engine: 'bomb', title: 'Moet, hoeft of mag?', sub: 'moeten / hoeven / mogen, te or om te or no te, zou and zal',
+    { id: 'modalen', group: 'Werkwoorden', engine: 'bomb', title: 'Moet, hoeft of mag?', sub: 'moeten / hoeven / mogen, te or om te or no te',
       topics: [
         { id: 'modalen', label: 'Modale werkwoorden', build: d => chooseItems(d.gram.modalen, 'mod') },
         { id: 'te', label: 'Te / om te / geen te', build: d => chooseItems(d.gram.te_om, 'te') },
-        { id: 'zou', label: 'Zou / zal', build: d => chooseItems(d.gram.zou, 'zou') },
         { id: 'verschil', label: 'Verschil: zet naast elkaar', round: 6, build: d => setItems(d.gram.mod_contrast, 'mc') },
       ] },
 
@@ -1126,7 +1140,6 @@
       ] },
     { id: 'woordkoppel', group: 'Woorden', engine: 'bomb', title: 'Woordkoppel', sub: 'Use each word: fill it into its example sentence, or pick the Dutch for the English. The wrong options are words of the same kind.',
       topics: [
-        { id: 'woorden', label: 'Woorden (je hele woordenlijst)', build: words(d => pairItems(d.vocab, v => !isIdiom(v))) },
         { id: 'uitdrukkingen', label: 'Uitdrukkingen', build: words(d => [...pairItems(d.vocab, isIdiom), ...bankPairs(d.gram.uitdrukkingen, 'uitd')]) },
         { id: 'brief', label: 'Briefzinnen', build: words(d => bankPairs(d.gram.brief_paren, 'brp')) },
       ] },
@@ -1134,8 +1147,10 @@
     // Examen
     { id: 'schrijven', group: 'Examen', engine: 'bomb', title: 'Schrijfbom', sub: 'For the writing exam: linking words (bovendien, echter, daardoor), the word order after them, and fixed phrases for formal letters',
       topics: [
-        { id: 'verbinders', label: 'Welk signaalwoord past? (betekenis)', build: d => chooseItems(d.gram.verbinders, 'vb') },
-        { id: 'in-de-zin', label: 'Woordvolgorde na het signaalwoord', build: d => chooseItems(d.gram.verbinder_zin, 'vbz') },
+        mixedTopic('signaalwoorden', 'Signaalwoorden: welk woord past, en de woordvolgorde erna', [
+          { id: 'verbinders', label: 'Welk signaalwoord past? (betekenis)', use: 'Betekenis', build: d => chooseItems(d.gram.verbinders, 'vb') },
+          { id: 'in-de-zin', label: 'Woordvolgorde na het signaalwoord', use: 'Woordvolgorde', build: d => chooseItems(d.gram.verbinder_zin, 'vbz') },
+        ]),
         { id: 'brief', label: 'Formele brief', build: d => chooseItems(d.gram.brief_zinnen, 'brf') },
         { id: 'formeel', label: 'Formeler schrijven', build: d => chooseItems(L(d.gram.formeel), 'frm') },
       ] },
@@ -1148,10 +1163,13 @@
       ] },
     { id: 'zou', group: 'Werkwoorden', engine: 'bomb', title: 'Zou(den)', sub: 'Every use of zou: a wish, the unreal (als ik ... had), unconfirmed news, advice, polite requests',
       topics: [
-        { id: 'wens', label: 'Een wens', build: d => chooseItems(L(d.gram.zou_wens), 'zw') },
-        { id: 'irrealis', label: 'Als ik ... had (irrealis)', build: d => chooseItems(L(d.gram.zou_irrealis), 'zir') },
-        { id: 'onzeker', label: 'Onzekere informatie', build: d => chooseItems(L(d.gram.zou_onzeker), 'zon') },
-        { id: 'advies', label: 'Een advies', build: d => chooseItems(L(d.gram.zou_advies), 'zad') },
+        mixedTopic('alle', 'Wanneer zou? Wens, irrealis, onzeker nieuws, advies en zou of zal door elkaar', [
+          { id: 'wens', label: 'Een wens', use: 'Gebruik: een wens', build: d => chooseItems(L(d.gram.zou_wens), 'zw') },
+          { id: 'irrealis', label: 'Als ik ... had (irrealis)', use: 'Gebruik: niet echt (als ik ... had)', build: d => chooseItems(L(d.gram.zou_irrealis), 'zir') },
+          { id: 'onzeker', label: 'Onzekere informatie', use: 'Gebruik: onzeker nieuws', build: d => chooseItems(L(d.gram.zou_onzeker), 'zon') },
+          { id: 'advies', label: 'Een advies', use: 'Gebruik: een advies', build: d => chooseItems(L(d.gram.zou_advies), 'zad') },
+          { id: 'zal', label: 'Zou of zal', use: 'Zou of zal?', build: d => chooseItems(L(d.gram.zou), 'zou') },
+        ]),
         { id: 'verschil', label: 'Verschil: zet naast elkaar', round: 6, build: d => setItems(d.gram.zou_contrast, 'zc') },
       ] },
     { id: 'passief', group: 'Zinnen', engine: 'bomb', title: 'Passief', sub: 'Passive in every tense, with modals, worden or zijn, and the door phrase',
@@ -1220,17 +1238,15 @@
       }) },
     { id: 'situaties', group: 'Woorden', engine: 'bomb', title: 'Woorden per situatie', sub: 'Concrete words for describing a picture or a situation: clothing, appearance, the kitchen, safety, graphs and more',
       topics: THEMES.map(([id, label]) => ({ id, label, build: words(d => bankPairs(L(d.gram['thema_' + id]), 'th-' + id)) })) },
-    { id: 'woordtypen', group: 'Woorden', engine: 'typ', title: 'Woorden typen', sub: 'Every word of your vocabulary list in its example sentence: type the word, or the form the sentence needs (bewegen: bewoog)',
-      how: 'Typ wat er op ___ hoort en druk Enter. Tussen haakjes: de betekenis, of het woord als de zin een andere vorm nodig heeft (bewegen: bewoog). Hint: eerst de eerste letters, dan de helft. Weet ik niet: je ziet het antwoord (telt als fout).',
+    { id: 'woordtypen', group: 'Woorden', engine: 'typ', title: 'Woorden typen', sub: 'Every word of an Op Niveau chapter in its example sentence (type the word, or the form the sentence needs: bewegen, bewoog), and every verb as a row (koos, heeft gekozen)',
+      how: 'Typ wat er op ___ hoort en druk Enter. Tussen haakjes: de betekenis, of het woord als de zin een andere vorm nodig heeft (bewegen: bewoog). Zie je alleen een werkwoord? Typ dan de rij: imperfectum en perfectum (koos, heeft gekozen). Hint: eerst de eerste letters, dan de helft. Weet ik niet: je ziet het antwoord (telt als fout).',
       topics: [
-        ...OP_NIVEAU.map(([n, name]) => ({ id: 'h' + n, label: 'Op Niveau H' + n + ' ' + name + ': typ het woord in de zin', build: d => wordTypeItems(d.vocab, d.verbs, inChapter(n), 'wt') })),
-        { id: 'alle', label: 'Alle woorden uit je woordenlijst', build: d => wordTypeItems(d.vocab, d.verbs, () => true, 'wt') },
+        ...OP_NIVEAU.map(([n, name]) => ({ id: 'h' + n, label: 'Op Niveau H' + n + ' ' + name + ': typ de woorden in de zin en de verleden tijd van de werkwoorden', build: d => wordTypeItems(d.vocab, d.verbs, inChapter(n), 'wt').concat(verbRowWriteItems(chapterVerbRows(d.vocab, d.verbs, n))) })),
       ] },
     { id: 'meervoud', group: 'Woorden', engine: 'typ', title: 'Meervoud', sub: 'Type the plural: -en, -s, \'s, -ën, -eren, spelling changes (vriendinnen, bomen, brieven) and words with no plural',
       how: 'Typ het meervoud en druk Enter (de mag erbij). Geen meervoud? Typ een streepje (-). Hint: eerst de eerste letters, dan de helft. Na elk antwoord zie je de regel.',
       topics: [
         { id: 'regels', label: 'Meervoud: alle regels (vriendinnen, bomen, auto\'s, kinderen, geen meervoud)', build: d => plurBank(d.gram.meervoud) },
-        { id: 'woordenlijst', label: 'Meervoud: woorden uit je woordenlijst', build: d => plurFromVocab(d.vocab, d.gram.meervoud) },
       ] },
     { id: 'vervoegen', group: 'Werkwoorden', engine: 'typ', title: 'Vul in en vervoeg', sub: 'Type the verb phrase in the right form and order: Gisteren ___ niet aan de afwas (ik · ontkomen aan · imperfectum). Hint helps.',
       how: 'Typ alleen wat er op ___ hoort (het werkwoord, en wat er tussen staat) en druk Enter. Hoofdletters en leestekens tellen niet, spelling wel. Hint: eerst de eerste letters, dan de helft van elk woord. Weet ik niet: je ziet het antwoord (telt als fout).',

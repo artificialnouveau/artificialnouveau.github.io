@@ -816,13 +816,249 @@
    "ex": "werken · werkte · gewerkt (zwak). lopen · liep · gelopen (sterk)."
   },
   "*": {
-   "points": [
-    "Bij de onregelmatige werkwoorden en de werkwoorden per hoofdstuk typ je twee vormen: <b>imperfectum</b> en <b>perfectum</b>, bijvoorbeeld <i>koos, heeft gekozen</i>.",
-    "Een komma, schuine streep of spatie ertussen mag allemaal.",
-    "Perfectum met <b>is</b>: verandering van plaats of toestand (<i>is gegaan, is geworden, is gestorven</i>). Soms kan beide: <i>heeft gefietst</i> / <i>is naar huis gefietst</i>.",
-    "Scheidbare werkwoorden: <i>ving op, heeft opgevangen</i>; geen ge- bij be-, ge-, her-, ont-, ver-, er-: <i>benadrukte, heeft benadrukt</i>."
+   "tables": [
+    {
+     "t": "Welke tijd?",
+     "h": [
+      "Tijd",
+      "Wanneer",
+      "Vorm",
+      "Voorbeeld"
+     ],
+     "r": [
+      [
+       "Presens",
+       "nu, of een gewoonte",
+       "stam (+ t)",
+       "Ik <b>werk</b> thuis. Hij <b>werkt</b> thuis."
+      ],
+      [
+       "Imperfectum",
+       "een verhaal over vroeger; een situatie of gewoonte in het verleden",
+       "zwak: stam + te / de; sterk: andere klinker",
+       "Vroeger <b>werkte</b> ik in Utrecht. Gisteren <b>koos</b> ik de bus."
+      ],
+      [
+       "Perfectum",
+       "iets is gebeurd en nu klaar; het resultaat of nieuws telt",
+       "heeft / is + deelwoord",
+       "Ik <b>heb</b> mijn huiswerk <b>gemaakt</b>. Hij <b>is vertrokken</b>."
+      ],
+      [
+       "Plusquamperfectum",
+       "nog eerder dan een ander moment in het verleden",
+       "had / was + deelwoord",
+       "Toen ik aankwam, <b>was</b> de trein al <b>vertrokken</b>."
+      ]
+     ]
+    },
+    {
+     "t": "Zwak: d of t? ('t kofschip)",
+     "h": [
+      "Stam eindigt op",
+      "Imperfectum",
+      "Deelwoord",
+      "Voorbeeld"
+     ],
+     "r": [
+      [
+       "t, k, f, s, ch, p ('t kofschip)",
+       "-te / -ten",
+       "ge- ... -t",
+       "werken: <b>werkte</b>, <b>gewerkt</b>; fietsen: <b>fietste</b>, <b>gefietst</b>"
+      ],
+      [
+       "een andere letter",
+       "-de / -den",
+       "ge- ... -d",
+       "wonen: <b>woonde</b>, <b>gewoond</b>; bellen: <b>belde</b>, <b>gebeld</b>"
+      ],
+      [
+       "f of s, maar v of z in de infinitief",
+       "-de: kijk naar de infinitief",
+       "ge- ... -d",
+       "leven: <b>leefde</b>, <b>geleefd</b>; verhuizen: <b>verhuisde</b>, <b>verhuisd</b>"
+      ],
+      [
+       "t of d al aan het eind",
+       "-tte / -dde",
+       "geen extra t of d",
+       "praten: <b>praatte</b>, <b>gepraat</b>; antwoorden: <b>antwoordde</b>, <b>geantwoord</b>"
+      ]
+     ]
+    },
+    {
+     "t": "Hebben of zijn?",
+     "h": [
+      "Hulpwerkwoord",
+      "Wanneer",
+      "Voorbeeld"
+     ],
+     "r": [
+      [
+       "hebben",
+       "de meeste werkwoorden, en altijd als er een lijdend voorwerp is",
+       "Ik <b>heb</b> gewerkt. Ik <b>heb</b> een boek gelezen."
+      ],
+      [
+       "zijn",
+       "verandering van plaats of toestand: gaan, komen, vertrekken, worden, sterven, groeien, stijgen",
+       "Ze <b>is</b> vertrokken. Hij <b>is</b> ziek geworden."
+      ],
+      [
+       "zijn",
+       "ook: zijn, blijven, gebeuren, beginnen, slagen",
+       "Ik <b>ben</b> thuis gebleven. Wat <b>is</b> er gebeurd?"
+      ],
+      [
+       "allebei",
+       "beweging: zijn met een richting, hebben zonder richting",
+       "Ik <b>heb</b> gefietst. / Ik <b>ben</b> naar huis gefietst."
+      ]
+     ]
+    },
+    {
+     "t": "Onregelmatig (sterk): de klinker verandert",
+     "h": [
+      "Patroon",
+      "Infinitief",
+      "Imperfectum (ev / mv)",
+      "Perfectum"
+     ],
+     "r": [
+      [
+       "ij &rarr; ee &rarr; e",
+       "blijven, schrijven",
+       "bleef / bleven",
+       "is gebleven"
+      ],
+      [
+       "ie, ui &rarr; oo &rarr; o",
+       "kiezen, sluiten",
+       "koos / kozen; sloot / sloten",
+       "heeft gekozen, heeft gesloten"
+      ],
+      [
+       "i &rarr; o &rarr; o",
+       "beginnen, drinken",
+       "begon / begonnen",
+       "is begonnen"
+      ],
+      [
+       "e &rarr; a &rarr; e",
+       "eten, geven, lezen",
+       "at / aten; gaf / gaven",
+       "heeft gegeten, heeft gegeven"
+      ],
+      [
+       "e &rarr; ie &rarr; o",
+       "helpen, sterven",
+       "hielp / hielpen; stierf / stierven",
+       "heeft geholpen, is gestorven"
+      ],
+      [
+       "a &rarr; ie &rarr; a",
+       "vallen, laten, slapen",
+       "viel / vielen",
+       "is gevallen"
+      ],
+      [
+       "a &rarr; oe &rarr; a",
+       "dragen, slaan",
+       "droeg / droegen; sloeg / sloegen",
+       "heeft gedragen, heeft geslagen"
+      ],
+      [
+       "gemengd: zwak imperfectum, deelwoord op -en",
+       "lachen, bakken, vouwen",
+       "lachte / lachten",
+       "heeft gelachen"
+      ]
+     ]
+    },
+    {
+     "t": "Echt onregelmatig: uit je hoofd",
+     "h": [
+      "Infinitief",
+      "Imperfectum (ev / mv)",
+      "Perfectum"
+     ],
+     "r": [
+      [
+       "zijn",
+       "was / waren",
+       "is geweest"
+      ],
+      [
+       "hebben",
+       "had / hadden",
+       "heeft gehad"
+      ],
+      [
+       "gaan",
+       "ging / gingen",
+       "is gegaan"
+      ],
+      [
+       "doen",
+       "deed / deden",
+       "heeft gedaan"
+      ],
+      [
+       "komen",
+       "kwam / kwamen",
+       "is gekomen"
+      ],
+      [
+       "zien",
+       "zag / zagen",
+       "heeft gezien"
+      ],
+      [
+       "staan",
+       "stond / stonden",
+       "heeft gestaan"
+      ],
+      [
+       "weten",
+       "wist / wisten",
+       "heeft geweten"
+      ],
+      [
+       "zeggen",
+       "zei / zeiden",
+       "heeft gezegd"
+      ],
+      [
+       "kunnen",
+       "kon / konden",
+       "heeft gekund"
+      ],
+      [
+       "willen",
+       "wilde / wilden",
+       "heeft gewild"
+      ],
+      [
+       "brengen, denken",
+       "bracht, dacht",
+       "heeft gebracht, heeft gedacht"
+      ],
+      [
+       "kopen, zoeken",
+       "kocht, zocht",
+       "heeft gekocht, heeft gezocht"
+      ]
+     ]
+    }
    ],
-   "ex": "kiezen &rarr; <b>koos, heeft gekozen</b>; opvangen &rarr; <b>ving op, heeft opgevangen</b>"
+   "points": [
+    "<b>Deelwoord</b>: zwak ge- + stam + t / d (<i>gewerkt, gewoond</i>), sterk ge- + ... + en (<i>gekozen</i>).",
+    "Geen ge- bij be-, ge-, her-, ont-, ver-, er-: <i>benadrukt, vergeten, ontmoet</i>. Scheidbaar: ge- in het midden: <i>opgevangen</i>; imperfectum: <i>ving op</i>.",
+    "Typen: imperfectum en perfectum met heeft of is, bijvoorbeeld <i>koos, heeft gekozen</i>. Een komma, schuine streep of spatie ertussen mag."
+   ],
+   "trick": "Twijfel je tussen d en t? Haal -en van de infinitief en kijk naar de laatste letter (bij v of z van de infinitief zelf). Zit die in <b>'t kofschip</b>, dan t; anders d. Sterk werkwoord? Leer het als rijtje van drie: kiezen, koos, gekozen.",
+   "ex": "werken &rarr; <b>werkte, heeft gewerkt</b>; verhuizen &rarr; <b>verhuisde, is verhuisd</b>; kiezen &rarr; <b>koos, heeft gekozen</b>"
   }
  },
  "werkwoordrenner": {
@@ -1344,74 +1580,6 @@
     }
    ],
    "ex": "Ik ga naar de bieb <b>om</b> te studeren (in order to). Ik <b>moet</b> werken (geen te). Ik probeer <b>te</b> slapen."
-  },
-  "zou": {
-   "points": [
-    "<b>Onwerkelijk verleden</b>: als ik het <b>had geweten</b>, <b>had</b> ik het anders gedaan / <b>was</b> ik niet gekomen. 'Zou ik gedaan' is fout."
-   ],
-   "trick": "Is het echt of kan het nog gebeuren? Presens. Is het alleen een idee, een wens of beleefdheid? Zou.",
-   "tables": [
-    {
-     "t": null,
-     "h": [
-      "Vorm",
-      "Situatie",
-      "Voorbeeld",
-      "Engels"
-     ],
-     "r": [
-      [
-       "als + verleden tijd, zou + infinitief",
-       "onwerkelijk nu",
-       "Als ik tijd had, zou ik sporten.",
-       "<i>If I had time, I would exercise.</i>"
-      ],
-      [
-       "als + had/was + deelwoord, had/was + deelwoord",
-       "onwerkelijk verleden",
-       "Als ik het had geweten, was ik niet gekomen.",
-       "<i>If I had known, I wouldn't have come.</i>"
-      ],
-      [
-       "zou ... willen / kunnen",
-       "beleefd",
-       "Zou u de deur willen sluiten?",
-       "<i>Would you mind closing the door?</i>"
-      ],
-      [
-       "zou moeten",
-       "advies",
-       "Je zou meer moeten slapen.",
-       "<i>You should sleep more.</i>"
-      ],
-      [
-       "zou",
-       "verleden toekomst",
-       "Hij zei dat hij zou komen.",
-       "<i>He said (that) he would come.</i>"
-      ],
-      [
-       "zou",
-       "onbevestigd nieuws",
-       "De minister zou aftreden.",
-       "<i>The minister is reportedly resigning (not confirmed).</i>"
-      ],
-      [
-       "presens, geen zou",
-       "echte mogelijkheid",
-       "Als het morgen regent, blijven we thuis.",
-       "<i>If it rains tomorrow, we'll stay at home.</i>"
-      ],
-      [
-       "zal / zullen",
-       "belofte / voorstel",
-       "Ik zal je bellen. Zullen we gaan?",
-       "<i>I'll call you. Shall we go?</i>"
-      ]
-     ]
-    }
-   ],
-   "ex": "Als ik tijd heb, kom ik (dat kan echt). Als ik tijd had, <b>zou</b> ik komen (alleen een idee)."
   },
   "verschil": {
    "tables": [],
@@ -4353,16 +4521,6 @@
     }
    ],
    "ex": "Begin: <i>Naar aanleiding van uw advertentie schrijf ik u.</i> Verzoek: <i>Zou u mij ... kunnen sturen?</i> Slot: <i>Ik zie uw reactie graag tegemoet.</i>"
-  },
-  "woorden": {
-   "tables": [],
-   "points": [
-    "Alle woorden uit Op Niveau en de B2-woordenlijst. Je vult het woord in een zin in, of kiest het Nederlands bij het Engels; woorden zonder lijkende woorden komen als kaartje. Woorden die je fout had, komen terug bij Oefen mijn fouten.",
-    "Na elk goed paar zie je een voorbeeldzin. Lees hem hardop: zo leer je het woord in een zin, niet los."
-   ],
-   "trick": "Ken je de woorden? Speel Zwaar: dan typ je het Nederlands zelf.",
-   "more": [],
-   "ex": "Normaal kies je: De ___ van mijn overhemd is vies. In Zwaar typ je zelf: <b>kraag</b>."
   }
  },
  "schrijven": {
@@ -4979,6 +5137,74 @@
    "trick": "Zeker en echt: zal / is / moet. Niet echt, niet zeker of beleefd: zou.",
    "more": [],
    "ex": "Ik kom morgen (zeker). <b>Zou</b> je het raam willen sluiten? (beleefd). Als ik tijd had, <b>zou</b> ik komen (niet echt)."
+  },
+  "zal": {
+   "points": [
+    "<b>Onwerkelijk verleden</b>: als ik het <b>had geweten</b>, <b>had</b> ik het anders gedaan / <b>was</b> ik niet gekomen. 'Zou ik gedaan' is fout."
+   ],
+   "trick": "Is het echt of kan het nog gebeuren? Presens. Is het alleen een idee, een wens of beleefdheid? Zou.",
+   "tables": [
+    {
+     "t": null,
+     "h": [
+      "Vorm",
+      "Situatie",
+      "Voorbeeld",
+      "Engels"
+     ],
+     "r": [
+      [
+       "als + verleden tijd, zou + infinitief",
+       "onwerkelijk nu",
+       "Als ik tijd had, zou ik sporten.",
+       "<i>If I had time, I would exercise.</i>"
+      ],
+      [
+       "als + had/was + deelwoord, had/was + deelwoord",
+       "onwerkelijk verleden",
+       "Als ik het had geweten, was ik niet gekomen.",
+       "<i>If I had known, I wouldn't have come.</i>"
+      ],
+      [
+       "zou ... willen / kunnen",
+       "beleefd",
+       "Zou u de deur willen sluiten?",
+       "<i>Would you mind closing the door?</i>"
+      ],
+      [
+       "zou moeten",
+       "advies",
+       "Je zou meer moeten slapen.",
+       "<i>You should sleep more.</i>"
+      ],
+      [
+       "zou",
+       "verleden toekomst",
+       "Hij zei dat hij zou komen.",
+       "<i>He said (that) he would come.</i>"
+      ],
+      [
+       "zou",
+       "onbevestigd nieuws",
+       "De minister zou aftreden.",
+       "<i>The minister is reportedly resigning (not confirmed).</i>"
+      ],
+      [
+       "presens, geen zou",
+       "echte mogelijkheid",
+       "Als het morgen regent, blijven we thuis.",
+       "<i>If it rains tomorrow, we'll stay at home.</i>"
+      ],
+      [
+       "zal / zullen",
+       "belofte / voorstel",
+       "Ik zal je bellen. Zullen we gaan?",
+       "<i>I'll call you. Shall we go?</i>"
+      ]
+     ]
+    }
+   ],
+   "ex": "Als ik tijd heb, kom ik (dat kan echt). Als ik tijd had, <b>zou</b> ik komen (alleen een idee)."
   }
  },
  "passief": {
@@ -14029,114 +14255,220 @@
     "Uit je hoofd: -eren (kind, kinderen; ei, eieren; lied, liederen) en klankverandering (stad, steden; schip, schepen; dag, dagen)."
    ],
    "ex": "Ik heb twee <b>vriendinnen</b>, drie <b>broodjes</b> en vier <b>auto's</b>, maar geen <b>geld</b>."
-  },
-  "woordenlijst": {
-   "tables": [
-    {
-     "t": "Zo maak je het meervoud",
-     "h": [
-      "Regel",
-      "Wanneer",
-      "Voorbeeld"
-     ],
-     "r": [
-      [
-       "-en",
-       "De gewone regel: <b>-en</b> erachter. Vooral na een beklemtoonde lettergreep (de krant, de kranten).",
-       "krant, kranten"
-      ],
-      [
-       "-en, medeklinker dubbel",
-       "Korte klank (één klinker + één medeklinker aan het eind): de <b>medeklinker dubbel</b>, zodat de klank kort blijft (de vriendin, de vriendi<b>nn</b>en).",
-       "vriendin, vriendinnen"
-      ],
-      [
-       "-en, klinker enkel",
-       "Lange klank met twee dezelfde klinkers (aa, ee, oo, uu): in het meervoud is de lettergreep open, dus <b>één klinker</b> is genoeg (de boom, de b<b>o</b>men).",
-       "boom, bomen"
-      ],
-      [
-       "-en, f wordt v",
-       "Na een lange klank wordt <b>f</b> een <b>v</b> (de brief, de brie<b>v</b>en). Net als bij werkwoorden: leef, leven.",
-       "brief, brieven"
-      ],
-      [
-       "-en, s wordt z",
-       "Na een lange klank wordt <b>s</b> vaak een <b>z</b> (het huis, de hui<b>z</b>en).",
-       "huis, huizen"
-      ],
-      [
-       "-s",
-       "Woorden op onbeklemtoond <b>-el, -em, -en, -er, -je</b> krijgen <b>-s</b> (de tafel, de tafel<b>s</b>; het meisje, de meisje<b>s</b>). Ook veel woorden op -ie en leenwoorden (de reactie<b>s</b>, de computer<b>s</b>).",
-       "tafel, tafels; meisje, meisjes"
-      ],
-      [
-       "'s",
-       "Eindigt het woord op een lange klinker <b>a, i, o, u, y</b>: <b>'s</b>, anders verandert de klank (de auto, de auto<b>'s</b>; de baby, de baby<b>'s</b>).",
-       "auto, auto's"
-      ],
-      [
-       "-ën",
-       "Eindigt het woord op <b>-ee</b> of een beklemtoonde <b>-ie</b>: <b>-ën</b> met trema, zodat je de e apart hoort (de zee, de zee<b>ën</b>; de knie, de knie<b>ën</b>).",
-       "zee, zeeën"
-      ],
-      [
-       "-eren",
-       "Een klein groepje <b>het</b>-woorden krijgt <b>-eren</b> (het kind, de kind<b>eren</b>; het ei, de ei<b>eren</b>). Uit je hoofd leren.",
-       "kind, kinderen"
-      ],
-      [
-       "-en, klank wordt lang",
-       "Uitzondering: de korte klank wordt <b>lang</b> in het meervoud, de medeklinker wordt dus niet dubbel (de dag, de d<b>a</b>gen; de stad, de st<b>e</b>den).",
-       "stad, steden; dag, dagen"
-      ],
-      [
-       "-heid wordt -heden",
-       "Woorden op <b>-heid</b> krijgen <b>-heden</b> (de mogelijkheid, de mogelijk<b>heden</b>).",
-       "mogelijkheid, mogelijkheden"
-      ],
-      [
-       "Latijns",
-       "Latijnse woorden op <b>-um</b>: <b>-a</b> (formeel) of <b>-s</b> (het museum, de muse<b>a</b> of de museum<b>s</b>).",
-       "museum, musea / museums"
-      ],
-      [
-       "-s of -en",
-       "Beide kan: woorden op <b>-aar</b>, <b>-or</b> en enkele andere krijgen <b>-s</b> of <b>-en</b> (de leraar, de leraren of de leraars).",
-       "leraar, leraren / leraars"
-      ],
-      [
-       "geen meervoud",
-       "Dit woord heeft <b>geen meervoud</b>: een stof of massa, of iets dat je niet kunt tellen (het geld, de melk). Typ dan een streepje (-). Wil je toch tellen, gebruik dan een ander woord (het bedrag, de bedragen).",
-       "het geld (-)"
-      ]
-     ]
-    }
-   ],
-   "points": [
-    "Het meervoud is altijd een <b>de</b>-woord: het boek, de boeken.",
-    "Hoor je de klemtoon op de laatste lettergreep? Meestal <b>-en</b>. Eindigt het woord op een toonloze -el, -em, -en, -er of -je? <b>-s</b>.",
-    "Let bij -en op de spelling: korte klank, medeklinker dubbel (bus, bussen); lange klank, klinker enkel (boom, bomen); f wordt v en s wordt z (brief, brieven; huis, huizen).",
-    "Een lange klinker aan het eind (a, i, o, u, y): <b>'s</b>. Op -ee of -ie (met klemtoon): <b>-ën</b>."
-   ],
-   "trick": "Twijfel tussen -s en -en? Zeg het woord hardop: valt de klemtoon op het eind (de agent, de agen<b>ten</b>), dan -en; is het eind zwak en toonloos (de tafel, de tafel<b>s</b>), dan -s.",
-   "more": [
-    "Geen meervoud: stoffen en massa (het geld, de melk, het vee) en veel abstracte woorden (de informatie, het onderwijs). Tellen? Gebruik een ander woord: het bedrag, de bedragen; de inlichting, de inlichtingen.",
-    "Uit je hoofd: -eren (kind, kinderen; ei, eieren; lied, liederen) en klankverandering (stad, steden; schip, schepen; dag, dagen)."
-   ],
-   "ex": "Ik heb twee <b>vriendinnen</b>, drie <b>broodjes</b> en vier <b>auto's</b>, maar geen <b>geld</b>."
   }
  },
  "woordtypen": {
   "*": {
    "points": [
-    "Je ziet een zin uit je woordenlijst met een gat. Typ het woord zoals het <b>in deze zin</b> staat.",
+    "Je ziet een voorbeeldzin uit het hoofdstuk met een gat. Typ het woord zoals het <b>in deze zin</b> staat.",
     "Staat er tussen haakjes een Nederlands woord (<i>begeleiden · to guide</i>)? Dan moet je de vorm aanpassen: werkwoord vervoegen (<i>zij begeleidt</i>), bijvoeglijk naamwoord met of zonder -e (<i>een charmante gastheer</i>), meervoud (<i>twee kroegen</i>).",
     "Staat er alleen Engels? Dan zoek je het Nederlandse woord zelf.",
+    "Zie je alleen een werkwoord met de Engelse betekenis? Typ dan de rij: <b>imperfectum</b> en <b>perfectum</b> met heeft of is, bijvoorbeeld <i>koos, heeft gekozen</i>. Een komma, schuine streep of spatie ertussen mag.",
     "Hint: eerst de eerste letters, dan de helft van het woord. Weet je het niet, dan zie je het antwoord en komt het woord later terug."
    ],
    "trick": "Kijk eerst naar het onderwerp en de tijd van de zin: <i>gisteren</i> = verleden tijd, <i>hij / zij</i> = stam + t.",
-   "ex": "Zij ___ nieuwe medewerkers. (begeleiden · to guide) &rarr; <b>begeleidt</b>"
+   "ex": "Zij ___ nieuwe medewerkers. (begeleiden · to guide) &rarr; <b>begeleidt</b>",
+   "tables": [
+    {
+     "t": "Zwak: d of t? ('t kofschip)",
+     "h": [
+      "Stam eindigt op",
+      "Imperfectum",
+      "Deelwoord",
+      "Voorbeeld"
+     ],
+     "r": [
+      [
+       "t, k, f, s, ch, p ('t kofschip)",
+       "-te / -ten",
+       "ge- ... -t",
+       "werken: <b>werkte</b>, <b>gewerkt</b>; fietsen: <b>fietste</b>, <b>gefietst</b>"
+      ],
+      [
+       "een andere letter",
+       "-de / -den",
+       "ge- ... -d",
+       "wonen: <b>woonde</b>, <b>gewoond</b>; bellen: <b>belde</b>, <b>gebeld</b>"
+      ],
+      [
+       "f of s, maar v of z in de infinitief",
+       "-de: kijk naar de infinitief",
+       "ge- ... -d",
+       "leven: <b>leefde</b>, <b>geleefd</b>; verhuizen: <b>verhuisde</b>, <b>verhuisd</b>"
+      ],
+      [
+       "t of d al aan het eind",
+       "-tte / -dde",
+       "geen extra t of d",
+       "praten: <b>praatte</b>, <b>gepraat</b>; antwoorden: <b>antwoordde</b>, <b>geantwoord</b>"
+      ]
+     ]
+    },
+    {
+     "t": "Hebben of zijn?",
+     "h": [
+      "Hulpwerkwoord",
+      "Wanneer",
+      "Voorbeeld"
+     ],
+     "r": [
+      [
+       "hebben",
+       "de meeste werkwoorden, en altijd als er een lijdend voorwerp is",
+       "Ik <b>heb</b> gewerkt. Ik <b>heb</b> een boek gelezen."
+      ],
+      [
+       "zijn",
+       "verandering van plaats of toestand: gaan, komen, vertrekken, worden, sterven, groeien, stijgen",
+       "Ze <b>is</b> vertrokken. Hij <b>is</b> ziek geworden."
+      ],
+      [
+       "zijn",
+       "ook: zijn, blijven, gebeuren, beginnen, slagen",
+       "Ik <b>ben</b> thuis gebleven. Wat <b>is</b> er gebeurd?"
+      ],
+      [
+       "allebei",
+       "beweging: zijn met een richting, hebben zonder richting",
+       "Ik <b>heb</b> gefietst. / Ik <b>ben</b> naar huis gefietst."
+      ]
+     ]
+    },
+    {
+     "t": "Onregelmatig (sterk): de klinker verandert",
+     "h": [
+      "Patroon",
+      "Infinitief",
+      "Imperfectum (ev / mv)",
+      "Perfectum"
+     ],
+     "r": [
+      [
+       "ij &rarr; ee &rarr; e",
+       "blijven, schrijven",
+       "bleef / bleven",
+       "is gebleven"
+      ],
+      [
+       "ie, ui &rarr; oo &rarr; o",
+       "kiezen, sluiten",
+       "koos / kozen; sloot / sloten",
+       "heeft gekozen, heeft gesloten"
+      ],
+      [
+       "i &rarr; o &rarr; o",
+       "beginnen, drinken",
+       "begon / begonnen",
+       "is begonnen"
+      ],
+      [
+       "e &rarr; a &rarr; e",
+       "eten, geven, lezen",
+       "at / aten; gaf / gaven",
+       "heeft gegeten, heeft gegeven"
+      ],
+      [
+       "e &rarr; ie &rarr; o",
+       "helpen, sterven",
+       "hielp / hielpen; stierf / stierven",
+       "heeft geholpen, is gestorven"
+      ],
+      [
+       "a &rarr; ie &rarr; a",
+       "vallen, laten, slapen",
+       "viel / vielen",
+       "is gevallen"
+      ],
+      [
+       "a &rarr; oe &rarr; a",
+       "dragen, slaan",
+       "droeg / droegen; sloeg / sloegen",
+       "heeft gedragen, heeft geslagen"
+      ],
+      [
+       "gemengd: zwak imperfectum, deelwoord op -en",
+       "lachen, bakken, vouwen",
+       "lachte / lachten",
+       "heeft gelachen"
+      ]
+     ]
+    },
+    {
+     "t": "Echt onregelmatig: uit je hoofd",
+     "h": [
+      "Infinitief",
+      "Imperfectum (ev / mv)",
+      "Perfectum"
+     ],
+     "r": [
+      [
+       "zijn",
+       "was / waren",
+       "is geweest"
+      ],
+      [
+       "hebben",
+       "had / hadden",
+       "heeft gehad"
+      ],
+      [
+       "gaan",
+       "ging / gingen",
+       "is gegaan"
+      ],
+      [
+       "doen",
+       "deed / deden",
+       "heeft gedaan"
+      ],
+      [
+       "komen",
+       "kwam / kwamen",
+       "is gekomen"
+      ],
+      [
+       "zien",
+       "zag / zagen",
+       "heeft gezien"
+      ],
+      [
+       "staan",
+       "stond / stonden",
+       "heeft gestaan"
+      ],
+      [
+       "weten",
+       "wist / wisten",
+       "heeft geweten"
+      ],
+      [
+       "zeggen",
+       "zei / zeiden",
+       "heeft gezegd"
+      ],
+      [
+       "kunnen",
+       "kon / konden",
+       "heeft gekund"
+      ],
+      [
+       "willen",
+       "wilde / wilden",
+       "heeft gewild"
+      ],
+      [
+       "brengen, denken",
+       "bracht, dacht",
+       "heeft gebracht, heeft gedacht"
+      ],
+      [
+       "kopen, zoeken",
+       "kocht, zocht",
+       "heeft gekocht, heeft gezocht"
+      ]
+     ]
+    }
+   ]
   }
  },
  "vervoegen": {
@@ -14185,7 +14517,7 @@
   "*": {
    "points": [
     "Schrijven: een e-mail, reactie of kort betoog. Spreken: typ wat je zou zeggen, dan oefen je de zinnen.",
-    "Gebruik minstens 3 van de woorden; ze worden groen als je ze gebruikt. De bonuswoorden komen uit je hele woordenlijst.",
+    "Gebruik minstens 3 van de woorden; ze worden groen als je ze gebruikt. De bonuswoorden zijn willekeurige B1- en B2-woorden, elke ronde nieuwe.",
     "Verbind je zinnen: <i>daarom, bovendien, echter, omdat, hoewel, kortom</i>. De teller laat zien hoeveel verbindingswoorden je gebruikt.",
     "Klaar? Vergelijk met het modelantwoord en kies eerlijk: goed gelukt of nog oefenen."
    ],

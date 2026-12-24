@@ -9,7 +9,7 @@
   const { Sound } = global.SpeelhalKit;
   const $ = (s, r) => (r || document).querySelector(s);
   const pickN = (a, n) => shuffle(a).slice(0, n); // shuffle from util.js returns a copy
-  const CHAPTERS = [...OP_NIVEAU, [0, 'Alle woorden uit je woordenlijst']];
+  const CHAPTERS = OP_NIVEAU;
 
   const GAMES = [
     { id: 'dertig', title: '30 seconden', who: '2 teams', sub: 'Eén speler legt 5 woorden uit in het Nederlands, zonder het woord zelf te zeggen en zonder Engels. Het team raadt. 5 rondes per team.' },
@@ -18,18 +18,16 @@
   ];
 
   // chapters for the group games, remembered
-  const chosen = () => { const c = store.get('games.partyCh', [3, 4]); return Array.isArray(c) && c.length ? c : [3, 4]; };
-  const inCh = (v, chs) => chs.includes(0) || chaptersOf(v).some(n => chs.includes(n));
+  const chosen = () => { const c = (Array.isArray(store.get('games.partyCh')) ? store.get('games.partyCh') : []).filter(n => CHAPTERS.some(([k]) => k === n)); return c.length ? c : [3, 4]; };
+  const inCh = (v, chs) => chaptersOf(v).some(n => chs.includes(n));
   function pools(d) {
     const chs = chosen();
     const seen = new Set();
     const mine = d.vocab.filter(v => v.nl && inCh(v, chs) && !seen.has(v.nl) && seen.add(v.nl));
     const words = mine.filter(v => !(v.tags || []).some(isPrepTag) && v.nl.length < 32 && !/\.\.\.|\//.test(v.nl));
     let preps = mine.filter(v => (v.tags || []).some(isPrepTag) && PREPS.includes(v.nl.replace(/[()]/g, '').trim().split(/\s+/).pop()));
-    // Alles: also every verb + preposition from the preposition list
-    if (chs.includes(0)) preps = preps.concat((d.preps || []).map(p => ({ nl: p.phrase, en: p.en, example: p.example })));
-    let verbs = (chs.includes(0) ? Object.values(ONREG_OP_NIVEAU).flat() : chs.flatMap(n => ONREG_OP_NIVEAU[n] || [])).map(([inf, s, p, aux, pp, en, ex]) => ({ inf, s, p, aux, pp, en, ex }));
-    if (!verbs.length || chs.includes(0)) verbs = verbs.concat( d.verbs.filter(v => v.level === 'B1' && v.imp_s && !/(de|te)$/.test(v.imp_s) && v.pp && v.pp !== '-')
+    let verbs = chs.flatMap(n => ONREG_OP_NIVEAU[n] || []).map(([inf, s, p, aux, pp, en, ex]) => ({ inf, s, p, aux, pp, en, ex }));
+    if (!verbs.length) verbs = verbs.concat( d.verbs.filter(v => v.level === 'B1' && v.imp_s && !/(de|te)$/.test(v.imp_s) && v.pp && v.pp !== '-')
       .map(v => ({ inf: v.inf, s: v.imp_s, p: v.imp_p, aux: v.aux, pp: v.pp, en: v.en, ex: '' })));
     return { words, preps, verbs, chs };
   }
@@ -39,8 +37,8 @@
     const chs = chosen();
     return '<div class="hub-test pt-intro"><span><b>Samen spelen</b><br>Spelletjes voor een groep, op één telefoon of laptop. Kies de hoofdstukken van Op Niveau; de woorden, voorzetsels en onregelmatige werkwoorden komen daaruit. Scores worden niet bewaard.</span></div>' +
       '<div class="pt-ch"><b>Hoofdstukken:</b> ' + CHAPTERS.map(([n, name]) =>
-        '<button type="button" class="chip pt-chip" data-pch="' + n + '" aria-pressed="' + chs.includes(n) + '" title="' + esc(name) + '">' + (n ? 'H' + n : 'Alles') + '</button>').join('') +
-      '<span class="pt-ch-note">Alles = je hele woordenlijst, niet alleen Op Niveau. Onregelmatige werkwoorden: de lijsten van H3 en H4, plus (bij Alles of zonder H3/H4) veelgebruikte sterke werkwoorden.</span></div>' +
+        '<button type="button" class="chip pt-chip" data-pch="' + n + '" aria-pressed="' + chs.includes(n) + '" title="' + esc(name) + '">' + 'H' + n + '</button>').join('') +
+      '<span class="pt-ch-note">Onregelmatige werkwoorden: de lijsten van H3 en H4; zonder H3 of H4 veelgebruikte sterke werkwoorden.</span></div>' +
       '<ul class="sk-list pt-list">' + GAMES.map(g => '<li class="pt-row"><div class="pt-txt"><h3>' + esc(g.title) + ' <span class="pt-who">' + esc(g.who) + '</span></h3><p>' + esc(g.sub) + '</p></div>' +
         '<a class="btn btn-go" href="#/samen/' + g.id + '">Speel</a></li>').join('') + '</ul>';
   }
