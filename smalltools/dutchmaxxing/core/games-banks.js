@@ -627,6 +627,15 @@
   }
   // Quick drills: no sentences, just the rules. Per verb: type imperfectum, perfectum and plusquamperfectum
   // (werkte, heeft gewerkt, had gewerkt), with the rule of the verb above it when it helps.
+  // feedback per row for the multi-box drills: each form goed or fout, with the right form
+  // rows: [label, [accepted forms], form to show]
+  function rowsFeedback(rows, g) {
+    const parts = norm(g || '').split(/\s*[,;/]\s*/);
+    return '<ul class="x-list qd-check">' + rows.map(([lab, ok, show], i) => {
+      const good = ok.some(x => norm(x) === (parts[i] || ''));
+      return '<li class="' + (good ? 'ok' : 'no') + '">' + lab + ': ' + (good ? '<b>' + esc(show) + '</b> goed' : (parts[i] ? '<s>' + esc(parts[i]) + '</s> ' : '') + '<b>' + esc(show) + '</b>') + '</li>';
+    }).join('') + '</ul>';
+  }
   function quickDrillItems(verbs) {
     const list = shuffle(rowVerbs(verbs).filter(v => ruleOf(v)));
     return list.flatMap(v => {
@@ -1469,9 +1478,11 @@
       const ans = [];
       auxes.forEach(a => [', ', ',', ' / ', '/', '; '].forEach(sep => { ans.push([v.imp_s, a + ' ' + v.pp, te].join(sep)); ans.push([v.imp_s, a + ' ' + v.pp, 'om ' + te].join(sep)); }));
       return {
-        kind: 'typed', noTimer: true, key: 'qs:' + v.inf,
+        kind: 'typed', noTimer: true, rowInputs: true, chartLabel: v.inf, key: 'qs:' + v.inf,
         q: '<span class="q-rule">Hoofdzin: het deeltje achteraan (kwam ... aan). Deelwoord en te: in het midden (aangekomen, aan te komen).</span><br><b class="qd-inf">' + esc(v.inf) + '</b>' + (v.en ? ' <span class="q-hint">' + esc(v.en) + '</span>' : '') +
-          '<br>imperfectum: hij ___ &middot; perfectum: hij ___ &middot; om ___' + '<span class="q-how"><br><span class="q-hint">typ alle drie met een komma (bv. kwam aan, is aangekomen, aan te komen)</span></span>',
+          '<span class="qd-rows"><span class="qd-row"><span class="qd-t">imperfectum</span><span class="qd-f">hij ___</span></span><span class="qd-row"><span class="qd-t">perfectum</span><span class="qd-f">hij ___</span></span><span class="qd-row"><span class="qd-t">om ... te</span><span class="qd-f">om ___</span></span></span>' +
+          '<span class="q-how"><span class="q-hint">typ elke vorm in zijn eigen vak; Enter gaat naar het volgende vak (bv. kwam aan, is aangekomen, aan te komen)</span></span>',
+        feedback: g => rowsFeedback([['imperfectum', [v.imp_s], v.imp_s], ['perfectum', auxes.map(a => a + ' ' + v.pp), auxes[0] + ' ' + v.pp], ['om ... te', [te, 'om ' + te], te]], String(g || '').replace(/(^|,\s*)hij\s+/g, '$1')),
         a: ans, show: v.imp_s + ', ' + auxes[0] + ' ' + v.pp + ', ' + te,
         x: '<b>' + esc(v.inf) + '</b> = ' + esc(part) + ' + ' + esc(base) + '<br>hij ' + esc(v.imp_s) + ' &middot; hij ' + esc(auxes[0] + ' ' + v.pp) + ' &middot; om ' + esc(te) + '<br>In een bijzin weer aan elkaar: ..., omdat hij ' + esc(v.imp_s.split(' ').reverse().join('')) + '.',
         rule: 'kwam aan, is aangekomen, om aan te komen',
