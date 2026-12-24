@@ -150,6 +150,7 @@
     { group: 'Grammatica', rows: [
       { title: 'Voorzetsels van tijd en plaats', sub: 'Om drie uur, op maandag, in mei, over twee weken; op tafel, in de kast, aan de muur, bij de bakker, naar huis', parts: ['basis/vz-tijd', 'basis/vz-plaats'] },
       { title: 'Vraagwoorden en voornaamwoorden', sub: 'Wie, wat, waar, wanneer, hoe laat, welk of welke; ik / mij / me, hij / hem, zij / haar', parts: ['basis/vraagwoorden', 'basis/voornaamwoorden'] },
+      { title: 'Waar staat niet?', sub: 'Niet aan het eind, of voor het woord dat je ontkent: niet graag, niet warm, niet thuis, niet komen', parts: ['basis/niet'] },
       { title: 'Voorzetsels', sub: 'Welk voorzetsel hoort bij welk werkwoord: in een hele zin, met het werkwoord onderstreept', parts: ['voorzetselrenner/werkwoorden', 'voorzetselrenner/uitdrukkingen', 'voorzetsels/valkuilen'], diff: 'voorzetselrenner/verschil' },
       { title: 'Er en het voorzetsel', sub: 'Wanneer er, erop / eraan, er twee, hem / het / ze of op hem; daarmee, daarop, daarna; en waar er, het, niet en het voorzetsel in de zin staan', parts: ['er/er-of-niet', 'er/er-vz', 'er/verwijzen', 'er/er-getal', 'er/daar-vz', 'zinnenbouwer/het-er', 'zinnenbouwer/er-splitsen'] },
       { title: 'Signaalwoorden', sub: 'Bovendien, echter, daardoor: in de zin en voor het schrijfexamen', parts: ['schrijven/signaalwoorden'] },
@@ -187,7 +188,7 @@
     'H1 Positief': 'B2', 'H2 Sociaal': 'B2', 'H3 Progressief': 'B2', 'H4 Internationaal': 'B2', 'Party & taal: herhaling H3 en H4': 'B2', 'H5 Creatief': 'B2',
     'Woorden die op elkaar lijken': 'B1', 'Woorden per situatie': 'B1', 'Cijfers, grafieken en tabellen': 'B1', 'Spreken': 'B1',
     'Woordcombinaties': 'B2', 'Uitdrukkingen en vaste zinnen': 'B1', 'Examenopdracht': 'B2',
-    'De / het': 'A2', 'Meervoud': 'A2', 'Verkleinwoorden': 'A2', 'Gebiedende wijs': 'A2', 'Voorzetsels van tijd en plaats': 'A2', 'Vraagwoorden en voornaamwoorden': 'A2', 'Werkwoordvormen maken': 'B1', 'Welke tijd gebruik je?': 'B1', 'Dictee': 'B1',
+    'De / het': 'A2', 'Meervoud': 'A2', 'Verkleinwoorden': 'A2', 'Gebiedende wijs': 'A2', 'Voorzetsels van tijd en plaats': 'A2', 'Vraagwoorden en voornaamwoorden': 'A2', 'Waar staat niet?': 'A2', 'Werkwoordvormen maken': 'B1', 'Welke tijd gebruik je?': 'B1', 'Dictee': 'B1',
     'Moet, hoeft of mag': 'B1', 'Wanneer zou?': 'B2', 'Zich (wederkerend)': 'B1',
     'Conjuncties': 'B1', 'Signaalwoorden': 'B2', 'Lezen': 'B2', 'Voorzetsels': 'B1', 'Er en het voorzetsel': 'B2',
     'Die, dat, wat, waar(over), met wie': 'B1', 'Vergelijken': 'B1', 'Zijn, haar, hun, hen': 'A2', 'Niet / geen, mooi / mooie': 'A2',
