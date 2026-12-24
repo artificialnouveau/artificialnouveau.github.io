@@ -98,8 +98,12 @@
 
   // the right / wrong chart of a round: one column per answer (green up = goed, red down = fout, with the word),
   // a line for the running score, and the mistakes listed under it. History lives on the session (S.chartHist).
+  // Switched off: the user found the bars added nothing. The element is removed and drawing does nothing;
+  // the history is still kept, and the end screen lists the mistakes.
+  const CHARTS_ON = false;
   function makeChart(S, chart) {
     const hist = S.chartHist = S.chartHist || [];
+    if (!CHARTS_ON) { chart.remove(); return () => {}; }
     return function drawChart() {
       const slots = Math.max(hist.length, Math.min(S.items.length, 12)), good = hist.filter(h => h.ok).length, bad = hist.length - good;
       const pct = hist.length ? Math.round(good / hist.length * 100) : 0;
@@ -158,7 +162,7 @@
       if (calm) T = 26000 + Math.min(12000, opts.join(' ').length * 60);
       stage.classList.toggle('calm', calm);
       chart.hidden = !calm;
-      if (howEl) howEl.textContent = calm ? 'Rustig aan, er is geen tijdslimiet. Kies de goede (tik, klik of druk 1 tot ' + opts.length + '). De grafiek laat zien wat goed en fout ging.' : howText;
+      if (howEl) howEl.textContent = calm ? 'Rustig aan, er is geen tijdslimiet. Kies de goede (tik, klik of druk 1 tot ' + opts.length + ').' : howText;
       if (calm) drawChart();
     }
     function choose(i) {
