@@ -1869,7 +1869,7 @@
       ] },
     { id: 'vormbaas', group: 'Zinnen', engine: 'boss', title: 'Vormbaas', sub: 'Type the form yourself: groter, grotere, grootste',
       topics: [{ id: 'vergelijken', label: 'Vergelijken: typ de vorm zelf (groot → groter, grotere, grootste)', build: d => vglTypedItems(L(d.gram.vergelijken)) }] },
-    { id: 'grammatica', group: 'Zinnen', engine: 'bomb', title: 'Grammaticabom', sub: 'Relative pronouns, waar + preposition, passive, toen/als/of, possessives, hun/hen, zich',
+    { id: 'grammatica', group: 'Zinnen', engine: 'bomb', title: 'Grammaticabom', sub: 'Relative pronouns, waar + preposition, passive, possessives, hun/hen, zich',
       topics: [
         // die / dat / wat / waar, waar + voorzetsel and met wie in one topic; each bank keeps its own key prefix, so saved mistakes stay
         { id: 'die-dat', label: 'Die, dat, wat, waar(over), met wie', zelf: d => zelfItems(d.gram.zelf_rel, 'zrel'), build: d => uniqQ([...chooseItems(d.gram.die_dat_wat, 'ddw'), ...chooseItems(d.gram.waar_vz, 'wvz'), ...chooseItems(L(d.gram.rel_wie), 'rw')]) },
@@ -1877,7 +1877,6 @@
         { id: 'zijn-haar', label: 'Zijn / haar / hun / zich', build: d => chooseItems(d.gram.zijn_haar_zich, 'zh') },
         { id: 'hun-hen', label: 'Hun / hen / ze', build: d => chooseItems(d.gram.hun_hen, 'hh') },
         { id: 'zich', label: 'Zich (wederkerend)', build: d => chooseItems(d.gram.zich, 'zi') },
-        { id: 'indirect', label: 'Indirecte rede', zelf: d => zelfItems(d.gram.zelf_indirect, 'zind'), build: d => chooseItems(L(d.gram.indirect), 'ind') },
         { id: 'vergelijken', label: 'Vergelijken: kies de vorm, dan of als', zelf: d => zelfItems(d.gram.zelf_vgl, 'zvgl'), build: d => shuffle(chooseItems(L(d.gram.vergelijken), 'vgl').concat(chooseItems(d.gram.dan_als, 'da'))) },
         { id: 'vergelijken-verschil', label: 'Verschil: even / -er / -st', round: 6, build: d => setItems(d.gram.vergelijken_contrast, 'vglc') },
         { id: 'scheidbaar-zich', label: 'Scheidbaar + zich (invullen)', build: d => chooseItems(L(d.gram.scheidbaar_zich_choice), 'szc') },
