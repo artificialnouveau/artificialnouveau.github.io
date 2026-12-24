@@ -1290,6 +1290,20 @@
     const R = (mv && mv.rules) || {};
     return L(mv && mv.words).map(w => plurItem(w.nl, w.a, w.en, (R[w.rule] ? '<b>' + esc(R[w.rule].t) + '</b>: ' : '') + w.x, 'Meervoud: ' + (R[w.rule] || {}).t, 'mv:' + w.nl));
   }
+  // Verkleinwoord typen: de bal -> het balletje. Hand-written bank with a rule per word (-je, -tje, -pje, -etje, -kje, irregular).
+  function verkBank(vk) {
+    const R = (vk && vk.rules) || {};
+    return L(vk && vk.words).map(w => {
+      const r = R[w.rule] || {};
+      return {
+        kind: 'write', html: true, key: 'vk:' + w.nl, chartLabel: w.nl,
+        q: '<b>' + esc(w.nl) + '</b> <span class="q-br">(verkleinwoord' + (w.en ? ' · ' + esc(w.en) : '') + ')</span>',
+        a: w.a, show: w.a[0],
+        x: '<ul class="x-list">' + (r.t ? '<li><b>' + esc(r.t) + '</b>' + (w.x ? ': ' + w.x : '') + '</li>' : w.x ? '<li>' + w.x + '</li>' : '') + '<li>Een verkleinwoord is altijd een <b>het</b>-woord: het ' + esc(String(w.a[0]).replace(/^het\s+/, '')) + '.</li></ul>',
+        rule: 'Verkleinwoord: ' + (r.t || w.rule), hint: 'Typ het verkleinwoord (het mag erbij).', placeholder: 'Typ het verkleinwoord...',
+      };
+    });
+  }
   function writeItems(list, prefix) {
     return L(list).map(it => ({ kind: 'write', key: prefix + ':' + it.q, q: it.q, a: it.a, show: it.show || it.a[0], x: it.x || '', en: it.en || '', rule: it.rule || null, hint: it.hint || '' }));
   }
@@ -1909,5 +1923,9 @@
   function allItems(game, d) { return game.topics.flatMap(t => tagged(t, d)); }
   function tagged(t, d) { return t.build(d).map(it => { it.topic = t.label; it.topicId = t.id; return it; }); }
 
+  // Zwaar (type it all yourself) only where the questions are whole sentences; topics of single words or forms
+  // (de / het, verb forms, adjective -e, verb + preposition lists, vocabulary words, short reactions) have no Zwaar
+  const NO_HARD = /^(snelrenner\/(de-het|adjectief)|werkwoordrenner\/(dt|zwak-sterk|hebben-zijn)|voorzetselrenner\/(werkwoorden|uitdrukkingen)|zinnen\/(reageren|tijd|verbinden)|woordfamilies\/voorvoegsels|opniveau\/h\d+-woorden|situaties\/.+)$/;
+  GAMES.forEach(g => g.topics.forEach(t => { if (NO_HARD.test(g.id + '/' + t.id)) t.noHard = true; }));
   global.SpeelhalBanks = { GAMES, QUICK_DRILLS: QUICK_DRILLS.concat(QUICK_RULES), loadAll, esc, itemsFor, allItems, ONREG_OP_NIVEAU, OP_NIVEAU, PREPS, chaptersOf, isPrepTag };
 })(window);

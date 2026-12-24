@@ -6,8 +6,8 @@
   const { GAMES, QUICK_DRILLS, loadAll, esc, itemsFor, allItems } = window.SpeelhalBanks;
   const { Timer, Sound, Misses, Patterns, answerHtml, dayKey, Stats, blob, Pause, Feedback, ruleTable } = window.SpeelhalKit;
   const ENGINES = window.SpeelhalEngines;
-  const hasHard = g => ENGINES[g.engine].hard;
-  // a topic can opt out of Zwaar (noHard: de / het typed with its adjective was not useful)
+  const hasHard = g => ENGINES[g.engine].hard && g.topics.some(t => !t.noHard);
+  // Zwaar only for sentence topics: a topic of single words or forms has noHard (see NO_HARD in games-banks.js)
   const modeNoHard = (g, mode) => String(mode || '').split('+').some(m => (g.topics.find(t => t.id === m) || {}).noHard);
   const $ = (s, r) => (r || document).querySelector(s);
   function calendarHtml(weeks) {
@@ -180,7 +180,7 @@
     'H1 Positief': 'B2', 'H2 Sociaal': 'B2', 'H3 Progressief': 'B2', 'H4 Internationaal': 'B2', 'Party & taal: herhaling H3 en H4': 'B2', 'H5 Creatief': 'B2',
     'Woorden die op elkaar lijken': 'B1', 'Woorden per situatie': 'B1', 'Cijfers, grafieken en tabellen': 'B1', 'Spreken': 'B1',
     'Woordcombinaties': 'B2', 'Uitdrukkingen en vaste zinnen': 'B1', 'Examenopdracht': 'B2',
-    'De of het': 'A2', 'Meervoud': 'A2', 'Werkwoordvormen maken': 'B1', 'Welke tijd gebruik je?': 'B1', 'Dictee': 'B1',
+    'De of het': 'A2', 'Meervoud': 'A2', 'Verkleinwoorden': 'A2', 'Gebiedende wijs': 'A2', 'Voorzetsels van tijd en plaats': 'A2', 'Vraagwoorden en voornaamwoorden': 'A2', 'Werkwoordvormen maken': 'B1', 'Welke tijd gebruik je?': 'B1', 'Dictee': 'B1',
     'Moet, hoeft of mag': 'B1', 'Zou(den)': 'B2', 'Zich': 'B1',
     'Conjuncties': 'B1', 'Signaalwoorden': 'B2', 'Lezen': 'B2', 'Voorzetsels': 'B1', 'Er en het voorzetsel': 'B2',
     'Betrekkelijke voornaamwoorden': 'B1', 'Vergelijken': 'B1', 'Zijn, haar, hun, hen': 'A2', 'Niet / geen, mooi / mooie': 'A2',
