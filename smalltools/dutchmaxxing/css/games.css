@@ -1033,3 +1033,24 @@ body.no-timer .timer, body.no-timer .bm-fuse { visibility: hidden; }
 .pas-table .rule-table { margin-top: 6px; font-size: 13px; }
 .pas-table .rule-table tr.on td { background: #fff3b0; }
 .pas-table td, .pas-table th { hyphens: none; -webkit-hyphens: none; }
+.hc-expl { margin: 4px 0 0; font-size: 13px; color: #555; flex-basis: 100%; order: 3; }
+/* Spreken as on the exam */
+.sp-tag { font: 700 11px 'Space Mono', monospace; text-transform: uppercase; letter-spacing: .04em; color: #555; margin-bottom: 6px; }
+.sp-sit { font-size: 20px; }
+.sp-clock { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.sp-phase { font-weight: 700; font-size: 15px; }
+.sp-time { font: 700 32px 'Space Mono', monospace; }
+.sp-bar { height: 10px; border: var(--line); border-radius: 99px; overflow: hidden; background: var(--paper); margin: 6px 0 12px; }
+.sp-bar i { display: block; height: 100%; width: 100%; background: var(--mondrian-blue, #1d4f9b); transition: width .25s linear; }
+.sp-speaking .sp-bar i { background: var(--mondrian-red, #d40920); }
+.sp-speaking .sp-phase { color: var(--mondrian-red, #d40920); }
+.sp-type { width: 100%; font: inherit; font-size: 16px; border: var(--line); border-radius: var(--r); padding: 10px; box-sizing: border-box; }
+.sp-said { margin-bottom: 8px; }
+.sp-stats { list-style: none; padding: 0; margin: 8px 0; display: grid; gap: 4px; font-size: 14px; }
+.sp-stats li::before { content: '\2715'; display: inline-block; width: 18px; color: var(--mondrian-red, #d40920); font-weight: 700; }
+.sp-stats li.ok::before { content: '\2713'; color: #1f7a3a; }
+.sp-check { display: grid; gap: 6px; margin: 10px 0; font-size: 15px; }
+.sp-check label { display: flex; gap: 8px; align-items: flex-start; cursor: pointer; }
+.sp-check input { margin-top: 4px; width: 16px; height: 16px; }
+.sp-phr .chip.on { background: #d8f0dc; border-color: #1f7a3a; }
+.sp-model { margin-top: 10px; padding: 10px 12px; background: #f4f4f0; border-radius: var(--r); }

@@ -804,6 +804,7 @@
     function setup() {
       const it = S.item();
       heard = ''; live = true;
+      if (it.mode === 'opinion' && it.prep) { examSetup(it); return; }
       if (it.mode === 'opinion') {
         prompt.innerHTML = '<div class="q">' + esc(it.stelling) + '</div><div class="q-hint">' + esc(it.task || 'Geef je mening in 3 of 4 zinnen.') + ' Gebruik een paar van deze zinnen:</div>' +
           '<div class="sp-phr">' + (it.zinnen || []).map(z => '<span class="chip">' + esc(z) + '</span>').join('') + '</div>';
@@ -819,6 +820,78 @@
         '<div class="sp-heard"></div>' +
         '<div class="ty-actions">' + (Rec ? '<button class="btn btn-ghost btn-small" type="button" data-act="type">Liever typen</button>' : '') +
         (it.mode === 'opinion' ? '<button class="btn btn-ghost btn-small" type="button" data-act="model">Toon voorbeeld</button><button class="btn btn-small" type="button" data-act="done">Klaar</button>' : '<button class="btn btn-ghost btn-small" type="button" data-act="skip">Weet ik niet</button>') + '</div>';
+    }
+    // ---- exam simulation: preparation countdown, then a speaking countdown (the mic listens), then the review ----
+    let phase = '', tLeft = 0, tick = null, examText = '';
+    const fmt = t => Math.floor(t / 60) + ':' + String(Math.max(0, Math.ceil(t % 60)) % 60).padStart(2, '0');
+    const LINK = ['omdat', 'want', 'daarom', 'dus', 'maar', 'bovendien', 'ten eerste', 'ten tweede', 'ten slotte', 'aan de andere kant', 'kortom', 'hoewel', 'toch', 'eerst', 'daarna', 'uiteindelijk', 'als', 'zodat', 'doordat', 'daardoor', 'volgens mij', 'ik vind', 'ik denk'];
+    function examSetup(it) {
+      examText = ''; phase = 'prep';
+      prompt.innerHTML = '<div class="sp-tag">Spreken ' + esc(it.level || '') + ' &middot; ' + fmt(it.prep) + ' bedenktijd, ' + fmt(it.speak) + ' spreektijd</div>' +
+        '<div class="q sp-sit">' + esc(it.stelling).replace(/\n/g, '<br>') + '</div>' + (it.task ? '<div class="q-hint">' + esc(it.task) + '</div>' : '');
+      wrap.innerHTML = '<div class="sp-clock"><span class="sp-phase">Bedenktijd</span><b class="sp-time">' + fmt(it.prep) + '</b></div><div class="sp-bar"><i></i></div>' +
+        '<div class="sp-heard"></div>' +
+        (Rec ? '' : '<p class="hc-note">Je browser kan niet meeluisteren (probeer Chrome, Edge of Safari). Spreek hardop en typ daarna kort wat je zei, of typ meteen:</p><textarea class="sp-type" rows="4" placeholder="Wat je zei..."></textarea>') +
+        '<div class="ty-actions"><button class="btn btn-small" type="button" data-act="go">Ik ben klaar, begin met spreken</button></div>';
+      runClock(it.prep, () => examSpeak(it));
+    }
+    function runClock(sec, done) {
+      clearInterval(tick); tLeft = sec;
+      const start = Date.now(), timeEl = $('.sp-time', wrap), bar = $('.sp-bar i', wrap);
+      const step = () => {
+        tLeft = sec - (Date.now() - start) / 1000;
+        if (timeEl) timeEl.textContent = fmt(Math.max(0, tLeft));
+        if (bar) bar.style.width = Math.max(0, tLeft / sec * 100) + '%';
+        if (tLeft <= 0) { clearInterval(tick); done(); }
+      };
+      step(); tick = setInterval(step, 250);
+    }
+    function examSpeak(it) {
+      if (!live || phase !== 'prep') return;
+      phase = 'speak'; Sound.tick && Sound.tick();
+      $('.sp-phase', wrap).textContent = 'Spreek nu';
+      wrap.classList.add('sp-speaking');
+      $('.ty-actions', wrap).innerHTML = '<button class="btn btn-small" type="button" data-act="finish">Klaar met spreken</button>';
+      if (Rec) examListen();
+      else { const t = $('.sp-type', wrap); if (t) t.focus(); }
+      runClock(it.speak, () => examReview(it));
+    }
+    function examListen() {
+      rec = new Rec(); rec.lang = 'nl-NL'; rec.interimResults = true; rec.continuous = true;
+      let interim = '';
+      const show = () => { $('.sp-heard', wrap).innerHTML = '<span class="sp-lab">Ik hoor:</span> ' + esc((examText + ' ' + interim).trim() || '...'); };
+      rec.onresult = e => {
+        interim = '';
+        for (let i = e.resultIndex; i < e.results.length; i++) {
+          if (e.results[i].isFinal) examText += ' ' + e.results[i][0].transcript; else interim += e.results[i][0].transcript;
+        }
+        show();
+      };
+      rec.onerror = e => { if (e.error === 'not-allowed') $('.sp-heard', wrap).innerHTML = '<span class="hc-note">Geef de browser toegang tot je microfoon. Spreek gewoon door; na de tijd zie je het voorbeeldantwoord.</span>'; };
+      // the recognizer stops after a silence: start again while the speaking time runs
+      rec.onend = () => { rec = null; if (live && phase === 'speak') { try { examListen(); } catch (err) { /* no restart */ } } };
+      try { rec.start(); } catch (err) { /* already running */ }
+      show();
+    }
+    function examReview(it) {
+      if (!live || phase === 'review') return;
+      phase = 'review'; clearInterval(tick); hush();
+      wrap.classList.remove('sp-speaking');
+      const typed = $('.sp-type', wrap);
+      const said = (examText + ' ' + (typed ? typed.value : '')).replace(/\s+/g, ' ').trim();
+      heard = said;
+      const n = said ? said.split(' ').length : 0, low = ' ' + said.toLowerCase() + ' ';
+      const links = LINK.filter(w => low.includes(' ' + w + ' '));
+      const used = (it.zinnen || []).filter(z => normalizeAnswer(said, NORM).includes(normalizeAnswer(z.replace(/\.\.\.|…/g, ''), NORM).trim()));
+      $('.sp-phase', wrap).textContent = 'Klaar'; $('.sp-time', wrap).textContent = '';
+      $('.sp-heard', wrap).innerHTML =
+        '<div class="sp-said"><span class="sp-lab">Jij zei:</span> ' + (said ? esc(said) : '<i>(niets gehoord)</i>') + '</div>' +
+        '<ul class="sp-stats"><li class="' + (n >= it.min ? 'ok' : 'no') + '"><b>' + n + '</b> woorden (doel: ' + it.min + ' of meer)</li>' +
+        '<li class="' + (links.length >= 2 ? 'ok' : 'no') + '">Verbindingswoorden: ' + (links.length ? links.map(esc).join(', ') : 'geen') + '</li></ul>' +
+        '<div class="sp-check"><span class="sp-lab">Check jezelf: zat dit erin?</span>' + (it.points || []).map((p, i) => '<label><input type="checkbox" data-pt="' + i + '"> ' + esc(p) + '</label>').join('') + '</div>' +
+        (it.zinnen && it.zinnen.length ? '<div class="sp-phr"><span class="sp-lab">Handige zinnen:</span> ' + it.zinnen.map(z => '<span class="chip' + (used.includes(z) ? ' on' : '') + '">' + esc(z) + '</span>').join('') + '</div>' : '') +
+        '<div class="sp-model"><span class="sp-lab">Voorbeeldantwoord:</span> ' + esc(it.voorbeeld || '') + ' ' + sayBtn(it.voorbeeld || '') + '</div>';
+      $('.ty-actions', wrap).innerHTML = '<button class="btn btn-go btn-small" type="button" data-act="good">Gelukt</button><button class="btn btn-ghost btn-small" type="button" data-act="again">Nog oefenen</button>';
     }
     function listen() {
       if (!Rec || !live) return;
@@ -873,6 +946,13 @@
     wrap.addEventListener('click', e => {
       const b = e.target.closest('[data-act]'); if (!b) return;
       const it = S.item(), act = b.dataset.act;
+      if (act === 'go') { clearInterval(tick); examSpeak(it); return; }
+      if (act === 'finish') { examReview(it); return; }
+      if ((act === 'good' || act === 'again') && live && phase === 'review') {
+        live = false; phase = '';
+        if (act === 'good') S.right(it); else S.wrong(it, heard || null);
+        if (S.advance()) setup(); return;
+      }
       if (act === 'mic') listen();
       else if (act === 'type') { const f = $('.sp-form', wrap); f.hidden = false; $('input', f).focus(); }
       else if (act === 'model') $('.sp-heard', wrap).insertAdjacentHTML('beforeend', '<div class="sp-model"><span class="sp-lab">Voorbeeld:</span> ' + esc(it.voorbeeld) + ' ' + sayBtn(it.voorbeeld) + '</div>');
@@ -881,7 +961,7 @@
     });
     wrap.addEventListener('submit', e => { e.preventDefault(); const v = $('.sp-form input', wrap).value.trim(); if (v && live) { hush(); evaluate(v); } });
     setup();
-    return { key() {}, stop() { live = false; if (rec) { rec.onend = null; rec.abort(); rec = null; } } };
+    return { key() {}, stop() { live = false; clearInterval(tick); phase = ''; if (rec) { rec.onend = null; rec.abort(); rec = null; } } };
   }
 
   // ======================================================================

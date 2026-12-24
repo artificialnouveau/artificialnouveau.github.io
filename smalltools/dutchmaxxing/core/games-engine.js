@@ -102,6 +102,7 @@
     // a game may explain itself (game.how) when it plays on its own engine; Zwaar keeps the typ explanation
     let how = game.how && game.engine === eng ? game.how : ENGINES[eng].how;
     if (eng === 'typ' && !S.hard) how = how.replace(/^Zwaar: geen keuzes en geen blokjes\. /, ''); // 'Zwaar' only when it is
+    if (it.prep) how = 'Zoals op het examen: lees de situatie, gebruik de bedenktijd, en spreek als de klok op Spreek nu springt. De browser luistert mee. Daarna zie je wat je zei, een checklist en een voorbeeldantwoord.';
     if (it.zelf) how = it.zelfWord ? 'Nu zelf: dezelfde woorden van deze ronde, nu getypt en zonder keuzes.' : 'Nu zelf: bouw de zin zelf, zoals de opdracht zegt. Typ de hele zin en druk Enter. Vast? Hint geeft eerst de woorden.';
 
     $('#stageHow').textContent = how;
@@ -162,12 +163,16 @@
       { title: 'Vergelijken', sub: 'Stap 1: kies de vorm, dan of als. Stap 2: typ de vorm zelf (een groter huis, een duurdere fiets, het beste wat)', parts: ['grammatica/vergelijken', 'vormbaas/vergelijken'], diff: 'grammatica/vergelijken-verschil' },
     ] },
     { group: 'Examen', rows: [
-      { title: 'Lezen', sub: 'Praktische teksten (brief van de gemeente, huisregels, bijsluiter) en artikelen met examenvragen: hoofdgedachte, verwijswoorden, signaalwoorden, bedoeling van de schrijver', parts: ['lezen/praktisch', 'lezen/teksten'] },
+      { title: 'Lezen B1', sub: 'Praktische teksten zoals op het B1-examen: een brief van de gemeente, huisregels, een advertentie, een bijsluiter. Vragen over wat er staat en wat je moet doen.', parts: ['lezen/praktisch'] },
+      { title: 'Lezen B2', sub: 'Artikelen en meningen zoals op het B2-examen: hoofdgedachte, waar dit naar verwijst, signaalwoorden, de bedoeling van de schrijver.', parts: ['lezen/teksten'] },
+      { title: 'Schrijven B1', sub: 'Schrijfopdrachten zoals op het B1-examen: een formulier invullen, een korte e-mail, zinnen afmaken. Getypt, met woorden tellen en een modelantwoord.', parts: ['examenopdracht/schrijven-b1'] },
+      { title: 'Schrijven B2', sub: 'Schrijfopdrachten zoals op het B2-examen: een formele e-mail, een samenvatting, een betoog. Getypt, met woorden tellen en een modelantwoord.', parts: ['examenopdracht/schrijven-b2', 'examenopdracht/h3-h4'] },
+      { title: 'Spreken B1', sub: 'Zoals op het examen: je ziet een situatie, krijgt even bedenktijd en spreekt dan 30 seconden tot 1 minuut. Daarna een checklist en een voorbeeldantwoord.', parts: ['spreken/situatie', 'spreken/vertellen', 'spreken/advies', 'spreken/opdracht-b1'] },
+      { title: 'Spreken B2', sub: 'Zoals op het examen: vergelijken, je mening geven en een standpunt verdedigen, met bedenktijd en 1,5 tot 2 minuten spreektijd. Daarna een checklist en een voorbeeldantwoord.', parts: ['spreken/vergelijken', 'spreken/mening', 'spreken/betoog', 'spreken/opdracht-b2'] },
+      { title: 'Uitspraak', sub: 'Lastige klanken hardop lezen (ui, eu, ij / ei, sch, g) en een zin uit het Engels zelf zeggen: de browser luistert mee.', parts: ['spreken/voorlezen', 'spreken/vertalen'] },
       { title: 'Dictee', sub: 'Luister en typ: luisteren en spelling tegelijk', parts: ['dictee/zinnen', 'dictee/boek'] },
-      { title: 'Spreken', sub: 'Uitspraak van lastige klanken, zelf een goede zin maken en uitspreken, reageren op een situatie, vergelijken, advies geven en vertellen: de browser luistert mee', parts: ['spreken/voorlezen', 'spreken/vertalen', 'spreken/situatie', 'spreken/vergelijken', 'spreken/advies', 'spreken/vertellen'] },
-      { title: 'Een betoog opbouwen', sub: 'Ten eerste, ten tweede, ten slotte; bovendien, aan de andere kant, kortom; en een standpunt verdedigen', parts: ['betoog/opbouw', 'zinnenbouwer/betoog', 'zinnenbouwer/betoog-structuur', 'spreken/betoog', 'spreken/mening'], diff: 'betoog/verschil' },
-      { title: 'Examenopdracht', sub: 'Schrijf- en spreekopdrachten zoals op het examen (formulier, e-mail, zinnen afmaken, samenvatting, betoog; vertellen, vergelijken, advies), getypt: doelwoorden lichten op, woorden tellen en een modelantwoord', parts: ['examenopdracht/schrijven', 'examenopdracht/spreken', 'examenopdracht/h3-h4'] },
-      { title: 'Schrijven', sub: 'Twee zinnen tot één zin maken (hoewel, doordat, zodat), nominaliseren (door de stijging van), een zin formeel maken, en vaste zinnen voor brieven en e-mails', parts: ['schrijven/formeel', 'schrijven/brief', 'woordkoppel/brief', 'combineren/combineren', 'combineren/nominaliseren', 'combineren/formeler'] },
+      { title: 'Een betoog opbouwen', sub: 'Ten eerste, ten tweede, ten slotte; bovendien, aan de andere kant, kortom: de signaalwoorden en de volgorde', parts: ['betoog/opbouw', 'zinnenbouwer/betoog', 'zinnenbouwer/betoog-structuur'], diff: 'betoog/verschil' },
+      { title: 'Schrijven: zinnen en brieven', sub: 'Oefenen voor het schrijfexamen: twee zinnen tot één zin maken (hoewel, doordat, zodat), nominaliseren (door de stijging van), een zin formeel maken, en vaste zinnen voor brieven en e-mails', parts: ['schrijven/formeel', 'schrijven/brief', 'woordkoppel/brief', 'combineren/combineren', 'combineren/nominaliseren', 'combineren/formeler'] },
     ] },
     { group: 'Op Niveau', rows: [
       // one card per chapter of the book: its words, idioms and verbs with a preposition, and the grammar of the chapter (H6 to come)
@@ -185,14 +190,14 @@
   // CEFR level of each card, so you can see what to do first on the way to B2
   const CEFR = {
     'H1 Positief': 'B2', 'H2 Sociaal': 'B2', 'H3 Progressief': 'B2', 'H4 Internationaal': 'B2', 'Party & taal: herhaling H3 en H4': 'B2', 'H5 Creatief': 'B2',
-    'Woorden die op elkaar lijken': 'B1', 'Woorden per situatie': 'B1', 'Cijfers, grafieken en tabellen': 'B1', 'Spreken': 'B1',
-    'Woordcombinaties': 'B2', 'Uitdrukkingen en vaste zinnen': 'B1', 'Examenopdracht': 'B2',
+    'Woorden die op elkaar lijken': 'B1', 'Woorden per situatie': 'B1', 'Cijfers, grafieken en tabellen': 'B1', 'Spreken B1': 'B1', 'Spreken B2': 'B2', 'Uitspraak': 'A2',
+    'Woordcombinaties': 'B2', 'Uitdrukkingen en vaste zinnen': 'B1', 'Schrijven B1': 'B1', 'Schrijven B2': 'B2',
     'De / het': 'A2', 'Meervoud': 'A2', 'Verkleinwoorden': 'A2', 'Gebiedende wijs': 'A2', 'Voorzetsels van tijd en plaats': 'A2', 'Vraagwoorden en voornaamwoorden': 'A2', 'Waar staat niet?': 'A2', 'Werkwoordvormen maken': 'B1', 'Welke tijd gebruik je?': 'B1', 'Dictee': 'B1',
     'Moet, hoeft of mag': 'B1', 'Wanneer zou?': 'B2', 'Zich (wederkerend)': 'B1',
-    'Conjuncties': 'B1', 'Signaalwoorden': 'B2', 'Lezen': 'B2', 'Voorzetsels': 'B1', 'Er en het voorzetsel': 'B2',
+    'Conjuncties': 'B1', 'Signaalwoorden': 'B2', 'Lezen B1': 'B1', 'Lezen B2': 'B2', 'Voorzetsels': 'B1', 'Er en het voorzetsel': 'B2',
     'Die, dat, wat, waar(over), met wie': 'B1', 'Vergelijken': 'A2', 'Zijn, haar, hun, hen': 'A2', 'Niet / geen, mooi / mooie': 'A2',
     'Woordvolgorde': 'B1', 'Passief': 'B1',
-    'Een betoog opbouwen': 'B2', 'Schrijven': 'B2',
+    'Een betoog opbouwen': 'B2', 'Schrijven: zinnen en brieven': 'B2',
   };
   const cefrOf = title => CEFR[title] || 'B1';
   const cefrBadge = title => '<span class="sk-cefr cefr-' + cefrOf(title).toLowerCase() + '" title="Niveau ' + cefrOf(title) + '">' + cefrOf(title) + '</span>';
@@ -610,7 +615,7 @@
       return '<h3>Je vaakst gemaakte fouten</h3><p class="m-empty">Nog geen patronen. Na een paar rondes zie je hier welke fouten steeds terugkomen.</p>';
     }
     return '<h3>Je vaakst gemaakte fouten <span class="h-sub">(alle rondes van dit spel)</span></h3><ul class="end-common">' + top.map(([lab, p]) =>
-      '<li><div class="c-head"><span class="c-n">' + p.n + 'x</span><b>' + esc(lab) + '</b>' + (thisRound.has(lab) ? '<span class="c-now">ook deze ronde</span>' : '') + ruleLink(gameId, p.topic) + '</div>' +
+      '<li><div class="c-head"><span class="c-n" title="Zo vaak fout bij deze regel">' + p.n + 'x fout</span><b>' + esc(lab) + '</b>' + (thisRound.has(lab) ? '<span class="c-now">ook deze ronde</span>' : '') + ruleLink(gameId, p.topic) + '</div>' +
       '<div class="c-ex">' + p.ex.map(e => '<div class="m-row"><span class="m-ans">' + e.ans + '</span>' + (e.given ? '<span class="m-given">jij: <s>' + esc(e.given) + '</s></span>' : '') + '</div>').join('') + '</div>' +
       (p.x ? '<details class="m-why"><summary>Waarom?</summary><div class="m-x">' + p.x + '</div></details>' : '') + '</li>'
     ).join('') + '</ul>';
@@ -694,9 +699,9 @@
     const rows = GAMES.flatMap(g => Patterns.top(g.id, 2, 5).map(([lab, p]) => ({ g, lab, p })))
       .sort((a, b) => (b.p.n - a.p.n) || (b.p.last - a.p.last)).slice(0, 6);
     if (!rows.length) return '';
-    return '<section class="hub-common"><div class="hc-top"><h2 class="hub-h">Je veelgemaakte fouten</h2><button type="button" class="btn btn-small btn-ghost" data-clear="">Wis alles</button></div>' +
+    return '<section class="hub-common"><div class="hc-top"><h2 class="hub-h">Je veelgemaakte fouten</h2><p class="hc-expl">Het getal is hoe vaak je bij die regel een fout maakte, in alle rondes samen. Oefen gaat meteen naar die regel.</p><button type="button" class="btn btn-small btn-ghost" data-clear="">Wis alles</button></div>' +
       '<p class="hc-note">Elk goed antwoord op een vraag die je eerder fout had, telt een fout af. Op 0 verdwijnt hij.</p><ul>' + rows.map(r =>
-      '<li><span class="c-n">' + r.p.n + 'x</span><span class="hc-lab"><b>' + esc(r.lab) + '</b><span class="hc-game">' + esc(r.g.title) + ' &middot; ' + ruleLink(r.g.id, r.p.topic) + '</span></span>' +
+      '<li><span class="c-n" title="Zo vaak fout bij deze regel">' + r.p.n + 'x fout</span><span class="hc-lab"><b>' + esc(r.lab) + '</b><span class="hc-game">' + esc(r.g.title) + ' &middot; ' + ruleLink(r.g.id, r.p.topic) + '</span></span>' +
       (Misses.list(r.g.id).length ? '<a class="btn btn-small" href="#/spel/' + r.g.id + '/fouten">Oefen</a>' : '') + '</li>'
     ).join('') + '</ul></section>';
   }
@@ -784,7 +789,7 @@
     $('#rulesBox').innerHTML =
       '<div class="rules-head"><a class="btn btn-small btn-ghost" href="#/">&larr; Speelhal</a><h1>Regels: ' + esc(game.title) + '</h1></div>' +
       (top.length ? '<div class="rules-mine"><h2>Hier ga jij vaak de mist in</h2><ul>' + top.map(([lab, p]) =>
-        '<li><span class="c-n">' + p.n + 'x</span> ' + esc(lab) + '</li>').join('') + '</ul>' +
+        '<li><span class="c-n" title="Zo vaak fout bij deze regel">' + p.n + 'x fout</span> ' + esc(lab) + '</li>').join('') + '</ul>' +
         '<button type="button" class="btn btn-small" data-clear="' + id + '">Wis fouten van dit spel</button></div>' : '') +
       // '*' = how the whole game works, for topics without a rule card of their own
       (rules['*'] ? '<section class="rule-card" id="r-all"><h2>Zo werkt het</h2>' + ruleBodyHtml(rules['*']) + '</section>' : '') +
