@@ -1729,6 +1729,14 @@
         { id: 'verschil', label: 'Verschil: zet naast elkaar', round: 6, build: d => setItems(d.gram.gram_contrast, 'gc') },
       ] },
 
+    // A2 basis: the small words you need everywhere
+    { id: 'basis', group: 'Woorden', engine: 'bomb', title: 'Basis', sub: 'A2 basics: prepositions of time and place, question words, pronouns',
+      topics: [
+        { id: 'vz-tijd', label: 'Voorzetsels van tijd: om drie uur, op maandag, in mei', build: d => chooseItems(L(d.gram.vz_tijd), 'vzt') },
+        { id: 'vz-plaats', label: 'Voorzetsels van plaats: op tafel, in de kast, aan de muur, naar huis', build: d => chooseItems(L(d.gram.vz_plaats), 'vzp') },
+        { id: 'vraagwoorden', label: 'Vraagwoorden: wie, wat, waar, wanneer, hoe, welk / welke', build: d => chooseItems(L(d.gram.vraagwoorden), 'vrw') },
+        { id: 'voornaamwoorden', label: 'Persoonlijke voornaamwoorden: ik / mij / me, hij / hem', build: d => chooseItems(L(d.gram.voornaamwoorden), 'pvn') },
+      ] },
     // Woorden
     { id: 'snelrenner', group: 'Woorden', engine: 'runner', title: 'Snelrenner', sub: 'Two-way choices at speed: de or het, niet or geen, mooi or mooie, dan or als',
       topics: [
@@ -1866,10 +1874,12 @@
       how: 'Typ het meervoud en druk Enter (de mag erbij). Geen meervoud? Typ een streepje (-). Hint: eerst de eerste letters, dan de helft. Na elk antwoord zie je de regel.',
       topics: [
         { id: 'regels', label: 'Meervoud: alle regels (vriendinnen, bomen, auto\'s, kinderen, geen meervoud)', build: d => plurBank(d.gram.meervoud) },
+        { id: 'verkleinwoord', label: 'Verkleinwoorden: huisje, autootje, boompje, balletje, koninkje', build: d => verkBank(d.gram.verkleinwoord) },
       ] },
     { id: 'vervoegen', group: 'Werkwoorden', engine: 'typ', title: 'Vul in en vervoeg', sub: 'Type the verb phrase in the right form and order: Gisteren ___ niet aan de afwas (ik · ontkomen aan · imperfectum). Hint helps.',
       how: 'Typ alleen wat er op ___ hoort (het werkwoord, en wat er tussen staat) en druk Enter. Hoofdletters en leestekens tellen niet, spelling wel. Hint: eerst de eerste letters, dan de helft van elk woord. Weet ik niet: je ziet het antwoord (telt als fout).',
       topics: [
+        { id: 'gebiedende-wijs', label: 'Gebiedende wijs: Doe het raam dicht. Wacht u hier maar.', build: d => writeItems(L(d.gram.gebiedende_wijs), 'gbw') },
         { id: 'h3-zinnen', label: 'Op Niveau H3: vul in en vervoeg', build: d => vervoegItems(d.gram.zin_vervoegen_h3, 'vv3') },
         { id: 'h4-zinnen', label: 'Op Niveau H4: vul in en vervoeg', build: d => vervoegItems(d.gram.zin_vervoegen_h4, 'vv4') },
       ] },

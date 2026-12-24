@@ -133,8 +133,10 @@
       { title: 'Woordcombinaties', sub: 'Een besluit nemen, een rol spelen; be- / ver- / ont-, -ing en -heid', parts: ['combinaties/collocaties', 'combinaties/woordvorming'] },
       { title: 'De of het', sub: 'Het lidwoord bij elk zelfstandig naamwoord', parts: ['snelrenner/de-het'] },
       { title: 'Meervoud', sub: 'Typ het meervoud: -en of -s, \'s en -ën, de spelling (vriendinnen, bomen, brieven, huizen), -eren (kinderen) en woorden zonder meervoud (het geld)', parts: ['meervoud/regels'] },
+      { title: 'Verkleinwoorden', sub: 'Typ het verkleinwoord: -je, -tje, -pje, -etje, -kje (huisje, autootje, boompje, balletje, koninkje); altijd het', parts: ['meervoud/verkleinwoord'] },
     ] },
     { group: 'Werkwoorden', rows: [
+      { title: 'Gebiedende wijs', sub: 'Een opdracht of verzoek: Doe het raam dicht. Kom binnen. Wees voorzichtig. Wacht u hier maar.', parts: ['vervoegen/gebiedende-wijs'] },
       { title: 'Werkwoordvormen maken', sub: "Hoe maak je de vorm? Presens (hij werkt), en de verleden tijd: zwak (-te / -de, 't kofschip) of sterk (de klinker verandert), d of t, heeft of is. Eerst kiezen, dan typen: werkte, heeft gewerkt; liep, is gelopen", parts: ['werkwoordrenner/zwak-sterk', 'werkwoordrenner/dt', 'werkwoordrenner/hebben-zijn', 'werkwoordbaas/presens', 'werkwoordbaas/verleden'] },
       { title: 'Welke tijd gebruik je?', sub: 'Presens, imperfectum, perfectum of plusquamperfectum: kies de tijd die bij de situatie past, gebruik het plusquamperfectum in een zin (toen ik aankwam, was de trein al vertrokken), en de toekomst met zal, gaan of zou', parts: ['werkwoordrenner/welke-tijd', 'werkwoordrenner/toekomst', 'werkwoordbaas/plusquamperfectum'], diff: 'werkwoordrenner/tijden-verschil' },
       { title: 'Moet, hoeft of mag', sub: 'Modale werkwoorden en te / om te', parts: ['modalen/modalen', 'modalen/te'], diff: 'modalen/verschil' },
@@ -143,6 +145,8 @@
       { title: 'Passief', sub: 'In alle tijden, met kan / moet / zou kunnen, worden of zijn, door, en er wordt gedanst', parts: ['passief/tijden', 'passief/modaal', 'passief/worden-zijn', 'passief/door', 'passief/er', 'grammatica/passief'] },
     ] },
     { group: 'Grammatica', rows: [
+      { title: 'Voorzetsels van tijd en plaats', sub: 'Om drie uur, op maandag, in mei, over twee weken; op tafel, in de kast, aan de muur, bij de bakker, naar huis', parts: ['basis/vz-tijd', 'basis/vz-plaats'] },
+      { title: 'Vraagwoorden en voornaamwoorden', sub: 'Wie, wat, waar, wanneer, hoe laat, welk of welke; ik / mij / me, hij / hem, zij / haar', parts: ['basis/vraagwoorden', 'basis/voornaamwoorden'] },
       { title: 'Voorzetsels', sub: 'Welk voorzetsel hoort bij welk werkwoord, los en in een zin', parts: ['voorzetselrenner/werkwoorden', 'voorzetselrenner/uitdrukkingen', 'voorzetsels/valkuilen', 'voorzetsels/alle'], diff: 'voorzetselrenner/verschil' },
       { title: 'Er en het voorzetsel', sub: 'Wanneer er, erop / eraan, er twee, hem / het / ze of op hem; daarmee, daarop, daarna; en waar er, het, niet en het voorzetsel in de zin staan', parts: ['er/er-of-niet', 'er/er-vz', 'er/verwijzen', 'er/er-getal', 'er/daar-vz', 'zinnenbouwer/het-er', 'zinnenbouwer/er-splitsen'] },
       { title: 'Signaalwoorden', sub: 'Bovendien, echter, daardoor: in de zin en voor het schrijfexamen', parts: ['schrijven/signaalwoorden'] },

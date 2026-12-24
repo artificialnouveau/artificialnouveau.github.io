@@ -47027,5 +47027,2721 @@
    "x": "<ul class=\"x-list\"><li><b>Conclusie</b> na een rij argumenten: <b>Uit dit alles blijkt dat</b> = all this shows that.</li><li><s>Daar staat tegenover</s> en <s>In tegenstelling tot</s> zijn tegenstelling.</li></ul>",
    "en": "Employees are more satisfied and less often ill, and companies save on office space. All this shows that working from home will stay popular."
   }
- ]
+ ],
+ "vz_tijd": [
+  {
+   "q": "De film begint ___ acht uur.",
+   "o": [
+    "om",
+    "op",
+    "in"
+   ],
+   "a": "om",
+   "x": "<ul class=\"x-list\"><li>Een tijd op de klok: <b>om</b> acht uur.</li><li><s>op</s> gebruik je voor dagen en datums, <s>in</s> voor maanden, seizoenen en jaren.</li></ul>",
+   "en": "The film starts at eight o'clock.",
+   "rule": "om + kloktijd"
+  },
+  {
+   "q": "Ik heb ___ maandag een afspraak bij de tandarts.",
+   "o": [
+    "op",
+    "in",
+    "om"
+   ],
+   "a": "op",
+   "x": "<ul class=\"x-list\"><li>Een dag van de week: <b>op</b> maandag.</li><li><s>om</s> is voor de klok, <s>in</s> voor langere periodes zoals mei of de zomer.</li></ul>",
+   "en": "I have a dentist appointment on Monday.",
+   "rule": "op + dag"
+  },
+  {
+   "q": "Mijn verjaardag is ___ mei.",
+   "o": [
+    "in",
+    "op",
+    "om"
+   ],
+   "a": "in",
+   "x": "<ul class=\"x-list\"><li>Een maand: <b>in</b> mei.</li><li>Met een datum wordt het wel <b>op</b>: op 12 mei. Alleen de maand: <s>op</s> kan niet.</li></ul>",
+   "en": "My birthday is in May.",
+   "rule": "in + maand"
+  },
+  {
+   "q": "We gaan ___ de zomer naar Spanje.",
+   "o": [
+    "in",
+    "op",
+    "om"
+   ],
+   "a": "in",
+   "x": "<ul class=\"x-list\"><li>Een seizoen: <b>in</b> de zomer, in de winter.</li><li><s>op</s> en <s>om</s> passen niet bij een seizoen.</li></ul>",
+   "en": "We are going to Spain in the summer.",
+   "rule": "in + seizoen"
+  },
+  {
+   "q": "Ze is ___ 1995 geboren.",
+   "o": [
+    "in",
+    "op",
+    "om"
+   ],
+   "a": "in",
+   "x": "<ul class=\"x-list\"><li>Een jaartal: <b>in</b> 1995.</li><li><s>op</s> gebruik je pas met een hele datum: op 4 juni 1995.</li></ul>",
+   "en": "She was born in 1995.",
+   "rule": "in + jaar"
+  },
+  {
+   "q": "Ik ben ___ 3 mei jarig.",
+   "o": [
+    "op",
+    "in",
+    "om"
+   ],
+   "a": "op",
+   "x": "<ul class=\"x-list\"><li>Een datum (dag + maand): <b>op</b> 3 mei.</li><li>Alleen de maand is <s>in</s> mei; met een dag erbij wordt het <b>op</b>.</li></ul>",
+   "en": "My birthday is on 3 May.",
+   "rule": "op + datum"
+  },
+  {
+   "q": "Wat doe je ___ het weekend?",
+   "o": [
+    "in",
+    "op",
+    "om"
+   ],
+   "a": "in",
+   "x": "<ul class=\"x-list\"><li>In Nederland zeg je <b>in</b> het weekend.</li><li><s>op</s> het weekend hoor je in België, niet in Nederland. <s>om</s> is alleen voor kloktijden.</li></ul>",
+   "en": "What are you doing at the weekend?",
+   "rule": "in het weekend"
+  },
+  {
+   "q": "Ik zie je ___ twee weken weer.",
+   "o": [
+    "over",
+    "geleden",
+    "sinds"
+   ],
+   "a": "over",
+   "x": "<ul class=\"x-list\"><li>Een moment in de toekomst, gerekend vanaf nu: <b>over</b> twee weken.</li><li><s>geleden</s> is het verleden en staat achter de tijd (twee weken geleden). <s>sinds</s> begint in het verleden en loopt door tot nu.</li></ul>",
+   "en": "I'll see you again in two weeks.",
+   "rule": "over + tijd = in de toekomst"
+  },
+  {
+   "q": "Ik ben hier drie dagen ___ aangekomen.",
+   "o": [
+    "geleden",
+    "over",
+    "sinds"
+   ],
+   "a": "geleden",
+   "x": "<ul class=\"x-list\"><li>Een moment in het verleden: drie dagen <b>geleden</b>. Geleden staat <b>achter</b> de tijd.</li><li><s>over</s> drie dagen is de toekomst en past niet bij <i>ben aangekomen</i>. <s>sinds</s> staat vóór de tijd.</li></ul>",
+   "en": "I arrived here three days ago.",
+   "rule": "tijd + geleden = verleden"
+  },
+  {
+   "q": "Ik woon ___ 2019 in Utrecht.",
+   "o": [
+    "sinds",
+    "in",
+    "tot"
+   ],
+   "a": "sinds",
+   "x": "<ul class=\"x-list\"><li>Begonnen in 2019 en het is nog steeds zo (ik <i>woon</i>, presens): <b>sinds</b> 2019.</li><li><s>in</s> 2019 past bij iets wat toen gebeurde: Ik verhuisde in 2019. <s>tot</s> 2019 is een eindpunt in het verleden en past niet bij <i>woon</i>.</li></ul>",
+   "en": "I have lived in Utrecht since 2019.",
+   "rule": "sinds = vanaf toen tot nu"
+  },
+  {
+   "q": "De winkel is open van negen ___ zes.",
+   "o": [
+    "tot",
+    "naar",
+    "om"
+   ],
+   "a": "tot",
+   "x": "<ul class=\"x-list\"><li>Begin en eind van een periode: van ... <b>tot</b> ...</li><li><s>naar</s> is voor een richting (naar huis), niet voor tijd. <s>om</s> zes is één moment.</li></ul>",
+   "en": "The shop is open from nine to six.",
+   "rule": "van ... tot"
+  },
+  {
+   "q": "Je mag ___ de les niet bellen.",
+   "o": [
+    "tijdens",
+    "sinds",
+    "over"
+   ],
+   "a": "tijdens",
+   "x": "<ul class=\"x-list\"><li>Op een moment binnen een activiteit: <b>tijdens</b> de les.</li><li><s>sinds</s> de les betekent vanaf de les tot nu. <s>over</s> de les betekent <i>about</i> de les.</li></ul>",
+   "en": "You are not allowed to make calls during the lesson.",
+   "rule": "tijdens = during"
+  },
+  {
+   "q": "Ik poets mijn tanden altijd ___ het ontbijt.",
+   "o": [
+    "na",
+    "sinds",
+    "over"
+   ],
+   "a": "na",
+   "x": "<ul class=\"x-list\"><li>Eerst het ontbijt, dan tanden poetsen: <b>na</b> het ontbijt.</li><li><s>sinds</s> het ontbijt past bij iets wat nog doorloopt. <s>over</s> + tijd is de toekomst: over een uur.</li></ul>",
+   "en": "I always brush my teeth after breakfast.",
+   "rule": "na = after"
+  },
+  {
+   "q": "Was je handen ___ het eten.",
+   "o": [
+    "voor",
+    "sinds",
+    "over"
+   ],
+   "a": "voor",
+   "x": "<ul class=\"x-list\"><li>Eerst handen wassen, dan eten: <b>voor</b> het eten (before).</li><li><s>sinds</s> het eten = vanaf het eten tot nu. <s>over</s> het eten = about the food.</li></ul>",
+   "en": "Wash your hands before dinner.",
+   "rule": "voor = before"
+  },
+  {
+   "q": "Ik wacht hier ___ je terugkomt.",
+   "o": [
+    "tot",
+    "over",
+    "tijdens"
+   ],
+   "a": "tot",
+   "x": "<ul class=\"x-list\"><li>Wachten met een eindpunt: <b>tot</b> je terugkomt.</li><li><s>over</s> en <s>tijdens</s> kunnen geen bijzin beginnen; je zegt <i>over een uur</i>, <i>tijdens de les</i>.</li></ul>",
+   "en": "I'll wait here until you come back.",
+   "rule": "tot = until"
+  },
+  {
+   "q": "Hij werkt hier al ___ januari.",
+   "o": [
+    "sinds",
+    "in",
+    "over"
+   ],
+   "a": "sinds",
+   "x": "<ul class=\"x-list\"><li><i>al</i> + presens: het begon in januari en loopt nog: <b>sinds</b> januari.</li><li><s>in</s> januari is één moment. <s>over</s> januari = about January.</li></ul>",
+   "en": "He has been working here since January.",
+   "rule": "sinds = vanaf toen tot nu"
+  },
+  {
+   "q": "De trein vertrekt ___ kwart over negen.",
+   "o": [
+    "om",
+    "op",
+    "in"
+   ],
+   "a": "om",
+   "x": "<ul class=\"x-list\"><li>Een tijd op de klok: <b>om</b> kwart over negen.</li><li><s>op</s> is voor dagen en datums, <s>in</s> voor maanden en jaren.</li></ul>",
+   "en": "The train leaves at a quarter past nine.",
+   "rule": "om + kloktijd"
+  },
+  {
+   "q": "We eten ___ zondag bij mijn moeder.",
+   "o": [
+    "op",
+    "in",
+    "om"
+   ],
+   "a": "op",
+   "x": "<ul class=\"x-list\"><li>Een dag: <b>op</b> zondag.</li><li><s>in</s> en <s>om</s> passen niet bij een dag van de week.</li></ul>",
+   "en": "We are having dinner at my mother's on Sunday.",
+   "rule": "op + dag"
+  },
+  {
+   "q": "Het is ___ de winter vroeg donker.",
+   "o": [
+    "in",
+    "op",
+    "om"
+   ],
+   "a": "in",
+   "x": "<ul class=\"x-list\"><li>Een seizoen: <b>in</b> de winter.</li><li><s>op</s> de winter en <s>om</s> de winter bestaan niet als tijd.</li></ul>",
+   "en": "It gets dark early in the winter.",
+   "rule": "in + seizoen"
+  },
+  {
+   "q": "Ik drink ___ de ochtend altijd koffie.",
+   "o": [
+    "in",
+    "op",
+    "om"
+   ],
+   "a": "in",
+   "x": "<ul class=\"x-list\"><li>Een deel van de dag: <b>in</b> de ochtend (of 's ochtends).</li><li><s>om</s> is voor een precies klokuur, <s>op</s> voor een dag.</li></ul>",
+   "en": "I always drink coffee in the morning.",
+   "rule": "in de ochtend"
+  },
+  {
+   "q": "Ik ga ___ mijn verjaardag uit eten.",
+   "o": [
+    "op",
+    "in",
+    "om"
+   ],
+   "a": "op",
+   "x": "<ul class=\"x-list\"><li>Een speciale dag: <b>op</b> mijn verjaardag, op Koningsdag.</li><li><s>in</s> is voor een maand of jaar, <s>om</s> voor de klok.</li></ul>",
+   "en": "I'm going out for dinner on my birthday.",
+   "rule": "op + speciale dag"
+  },
+  {
+   "q": "Ik heb hem ___ vorig jaar niet meer gezien.",
+   "o": [
+    "sinds",
+    "geleden",
+    "over"
+   ],
+   "a": "sinds",
+   "x": "<ul class=\"x-list\"><li>Vanaf vorig jaar tot nu: <b>sinds</b> vorig jaar.</li><li><s>geleden</s> staat achter een tijdsduur (een jaar geleden). <s>over</s> vorig jaar = about last year.</li></ul>",
+   "en": "I haven't seen him since last year.",
+   "rule": "sinds = vanaf toen tot nu"
+  },
+  {
+   "q": "Ze heeft ___ een week vakantie.",
+   "o": [
+    "over",
+    "geleden",
+    "sinds"
+   ],
+   "a": "over",
+   "x": "<ul class=\"x-list\"><li>Nog een week en dan begint de vakantie: <b>over</b> een week.</li><li><s>geleden</s> staat altijd achter de tijd (een week geleden). <s>sinds</s> een week past bij iets wat al loopt.</li></ul>",
+   "en": "She goes on holiday in a week.",
+   "rule": "over + tijd = in de toekomst"
+  },
+  {
+   "q": "Hij is twee jaar ___ gestopt met roken.",
+   "o": [
+    "geleden",
+    "over",
+    "sinds"
+   ],
+   "a": "geleden",
+   "x": "<ul class=\"x-list\"><li>Een moment in het verleden, terug vanaf nu: twee jaar <b>geleden</b>.</li><li><s>over</s> en <s>sinds</s> staan vóór de tijd, niet erachter.</li></ul>",
+   "en": "He quit smoking two years ago.",
+   "rule": "tijd + geleden = verleden"
+  },
+  {
+   "q": "Ik ben ___ half acht thuis.",
+   "o": [
+    "om",
+    "op",
+    "in"
+   ],
+   "a": "om",
+   "x": "<ul class=\"x-list\"><li>Een kloktijd: <b>om</b> half acht.</li><li><s>op</s> en <s>in</s> passen niet bij de klok.</li></ul>",
+   "en": "I'll be home at half past seven.",
+   "rule": "om + kloktijd"
+  },
+  {
+   "q": "Ik viel ___ de film in slaap.",
+   "o": [
+    "tijdens",
+    "sinds",
+    "tot"
+   ],
+   "a": "tijdens",
+   "x": "<ul class=\"x-list\"><li>Op een moment binnen de film: <b>tijdens</b> de film.</li><li><s>sinds</s> de film = vanaf de film tot nu. <s>tot</s> de film is een eindpunt en past niet bij in slaap vallen.</li></ul>",
+   "en": "I fell asleep during the film.",
+   "rule": "tijdens = during"
+  },
+  {
+   "q": "Ik werk elke dag ___ negen tot vijf.",
+   "o": [
+    "van",
+    "om",
+    "sinds"
+   ],
+   "a": "van",
+   "x": "<ul class=\"x-list\"><li>Een periode met begin en eind: <b>van</b> negen tot vijf.</li><li><s>om</s> negen is één moment. <s>sinds</s> negen past niet bij <i>tot vijf</i>.</li></ul>",
+   "en": "I work from nine to five every day.",
+   "rule": "van ... tot"
+  },
+  {
+   "q": "We zien elkaar ___ de vakantie weer.",
+   "o": [
+    "na",
+    "sinds",
+    "geleden"
+   ],
+   "a": "na",
+   "x": "<ul class=\"x-list\"><li>Eerst de vakantie, dan weer zien: <b>na</b> de vakantie.</li><li><s>sinds</s> past bij iets wat nu al doorloopt. <s>geleden</s> staat achter een tijdsduur (een week geleden).</li></ul>",
+   "en": "We'll see each other again after the holidays.",
+   "rule": "na = after"
+  },
+  {
+   "q": "Je moet je huiswerk ___ vrijdag inleveren.",
+   "o": [
+    "voor",
+    "sinds",
+    "geleden"
+   ],
+   "a": "voor",
+   "x": "<ul class=\"x-list\"><li>Uiterlijk vrijdag, niet later: <b>voor</b> vrijdag (before).</li><li><s>sinds</s> vrijdag = vanaf vrijdag tot nu. <s>geleden</s> staat achter een tijdsduur.</li></ul>",
+   "en": "You have to hand in your homework before Friday.",
+   "rule": "voor = before"
+  },
+  {
+   "q": "Ik ben ___ vijf minuten klaar.",
+   "o": [
+    "over",
+    "geleden",
+    "sinds"
+   ],
+   "a": "over",
+   "x": "<ul class=\"x-list\"><li>Nog vijf minuten, dan ben ik klaar: <b>over</b> vijf minuten.</li><li><s>geleden</s> is verleden en staat achter de tijd. <s>sinds</s> vijf minuten past bij iets wat al doorloopt.</li></ul>",
+   "en": "I'll be ready in five minutes.",
+   "rule": "over + tijd = in de toekomst"
+  }
+ ],
+ "vz_plaats": [
+  {
+   "q": "Het boek ligt ___ tafel.",
+   "o": [
+    "op",
+    "in",
+    "aan"
+   ],
+   "a": "op",
+   "x": "<ul class=\"x-list\"><li>Bovenop iets: <b>op</b> tafel.</li><li><s>aan</s> tafel betekent dat je erbij zit om te eten. <s>in</s> tafel kan niet: een tafel is geen doos.</li></ul>",
+   "en": "The book is on the table.",
+   "rule": "op = bovenop"
+  },
+  {
+   "q": "We zitten ___ tafel te eten.",
+   "o": [
+    "aan",
+    "op",
+    "in"
+   ],
+   "a": "aan",
+   "x": "<ul class=\"x-list\"><li>Mensen die bij de tafel zitten om te eten: <b>aan</b> tafel.</li><li><s>op</s> tafel zitten betekent bovenop de tafel. <s>in</s> past niet.</li></ul>",
+   "en": "We are sitting at the table eating.",
+   "rule": "aan tafel"
+  },
+  {
+   "q": "Het schilderij hangt ___ de muur.",
+   "o": [
+    "aan",
+    "op",
+    "in"
+   ],
+   "a": "aan",
+   "x": "<ul class=\"x-list\"><li>Iets wat vastzit en hangt: <b>aan</b> de muur, aan de kapstok.</li><li><s>op</s> de muur gebruik je als iets erop geschilderd of geschreven is. <s>in</s> de muur zit binnenin.</li></ul>",
+   "en": "The painting is hanging on the wall.",
+   "rule": "aan = vast aan, hangend"
+  },
+  {
+   "q": "De handdoeken liggen ___ de kast.",
+   "o": [
+    "in",
+    "aan",
+    "naar"
+   ],
+   "a": "in",
+   "x": "<ul class=\"x-list\"><li>Binnenin een ruimte: <b>in</b> de kast.</li><li><s>aan</s> is voor iets wat hangt. <s>naar</s> is een richting en past niet bij <i>liggen</i>.</li></ul>",
+   "en": "The towels are in the cupboard.",
+   "rule": "in = binnenin"
+  },
+  {
+   "q": "Hij is nog ___ het werk.",
+   "o": [
+    "op",
+    "in",
+    "aan"
+   ],
+   "a": "op",
+   "x": "<ul class=\"x-list\"><li>Vaste combinaties: <b>op</b> het werk, op school, op kantoor.</li><li><s>aan</s> het werk zijn betekent iets anders: bezig zijn met werken. <s>in</s> het werk zeg je niet.</li></ul>",
+   "en": "He is still at work.",
+   "rule": "op het werk"
+  },
+  {
+   "q": "Mijn zoon zit nog ___ de basisschool.",
+   "o": [
+    "op",
+    "in",
+    "aan"
+   ],
+   "a": "op",
+   "x": "<ul class=\"x-list\"><li>Leerling van een school: <b>op</b> school, op de basisschool.</li><li><s>in</s> de school is het gebouw. <s>aan</s> past niet.</li></ul>",
+   "en": "My son is still at primary school.",
+   "rule": "op school"
+  },
+  {
+   "q": "Ga ___ bed, het is al laat.",
+   "o": [
+    "naar",
+    "bij",
+    "aan"
+   ],
+   "a": "naar",
+   "x": "<ul class=\"x-list\"><li>Een richting: <b>naar</b> bed gaan.</li><li><s>bij</s> bed is ernaast. <s>aan</s> past niet bij bed.</li></ul>",
+   "en": "Go to bed, it's already late.",
+   "rule": "naar = richting"
+  },
+  {
+   "q": "Ik zit ___ de trein, ik ben er over tien minuten.",
+   "o": [
+    "in",
+    "aan",
+    "bij"
+   ],
+   "a": "in",
+   "x": "<ul class=\"x-list\"><li>Binnenin een vervoermiddel: <b>in</b> de trein, in de bus, in de auto.</li><li><s>bij</s> de trein is ernaast, op het perron. <s>aan</s> past niet.</li></ul>",
+   "en": "I'm on the train, I'll be there in ten minutes.",
+   "rule": "in de trein"
+  },
+  {
+   "q": "Er staat iemand ___ de deur.",
+   "o": [
+    "aan",
+    "op",
+    "naar"
+   ],
+   "a": "aan",
+   "x": "<ul class=\"x-list\"><li>Bij de deur, om aan te bellen: er staat iemand <b>aan</b> de deur.</li><li><s>op</s> de deur is erop geplakt. <s>naar</s> is een richting en past niet bij <i>staan</i>.</li></ul>",
+   "en": "There's someone at the door.",
+   "rule": "aan de deur"
+  },
+  {
+   "q": "Ik heb dit brood ___ de bakker gekocht.",
+   "o": [
+    "bij",
+    "naar",
+    "op"
+   ],
+   "a": "bij",
+   "x": "<ul class=\"x-list\"><li>In de winkel of praktijk van een persoon: <b>bij</b> de bakker, bij de dokter.</li><li><s>naar</s> de bakker is de richting: ik ga naar de bakker. <s>op</s> past niet.</li></ul>",
+   "en": "I bought this bread at the baker's.",
+   "rule": "bij + persoon/winkel"
+  },
+  {
+   "q": "Ik ga even ___ de bakker.",
+   "o": [
+    "naar",
+    "op",
+    "aan"
+   ],
+   "a": "naar",
+   "x": "<ul class=\"x-list\"><li>Met <i>gaan</i> naar een plek: <b>naar</b> de bakker.</li><li><s>op</s> en <s>aan</s> geven geen richting naar een winkel.</li></ul>",
+   "en": "I'm just going to the baker's.",
+   "rule": "naar = richting"
+  },
+  {
+   "q": "Ik heb morgen een afspraak ___ de huisarts.",
+   "o": [
+    "bij",
+    "naar",
+    "op"
+   ],
+   "a": "bij",
+   "x": "<ul class=\"x-list\"><li>Bij een persoon of praktijk: een afspraak <b>bij</b> de huisarts.</li><li><s>naar</s> past bij gaan: ik ga naar de huisarts. <s>op</s> past niet bij een persoon.</li></ul>",
+   "en": "I have an appointment with the GP tomorrow.",
+   "rule": "bij + persoon"
+  },
+  {
+   "q": "Met kerst ben ik ___ mijn ouders.",
+   "o": [
+    "bij",
+    "naar",
+    "aan"
+   ],
+   "a": "bij",
+   "x": "<ul class=\"x-list\"><li>In het huis van iemand: <b>bij</b> mijn ouders.</li><li><s>naar</s> past bij gaan, niet bij <i>zijn</i>. <s>aan</s> past niet.</li></ul>",
+   "en": "At Christmas I'm at my parents' place.",
+   "rule": "bij + persoon = in hun huis"
+  },
+  {
+   "q": "Na het werk ga ik meteen ___ huis.",
+   "o": [
+    "naar",
+    "bij",
+    "in"
+   ],
+   "a": "naar",
+   "x": "<ul class=\"x-list\"><li>Richting huis: <b>naar</b> huis. Ben je er al, dan zeg je <i>thuis</i>.</li><li><s>bij</s> huis is ernaast. <s>in</s> huis gaan zeg je niet zo.</li></ul>",
+   "en": "After work I go straight home.",
+   "rule": "naar huis"
+  },
+  {
+   "q": "Ik fiets elke dag ___ school.",
+   "o": [
+    "naar",
+    "bij",
+    "aan"
+   ],
+   "a": "naar",
+   "x": "<ul class=\"x-list\"><li>Een richting: <b>naar</b> school.</li><li><s>bij</s> school is dichtbij de school. <s>aan</s> past niet.</li></ul>",
+   "en": "I cycle to school every day.",
+   "rule": "naar = richting"
+  },
+  {
+   "q": "Zaterdag gaan we ___ de stad om te winkelen.",
+   "o": [
+    "naar",
+    "bij",
+    "op"
+   ],
+   "a": "naar",
+   "x": "<ul class=\"x-list\"><li>Met gaan naar een plek: <b>naar</b> de stad.</li><li><s>bij</s> de stad = in de buurt van de stad. <s>op</s> de stad past niet.</li></ul>",
+   "en": "On Saturday we're going into town to shop.",
+   "rule": "naar = richting"
+  },
+  {
+   "q": "Hij woont ___ de stad, niet op het platteland.",
+   "o": [
+    "in",
+    "aan",
+    "naar"
+   ],
+   "a": "in",
+   "x": "<ul class=\"x-list\"><li>Binnen een gebied: <b>in</b> de stad, in Nederland.</li><li><s>aan</s> past niet bij een stad. <s>naar</s> is een richting, niet bij <i>wonen</i>.</li></ul>",
+   "en": "He lives in the city, not in the countryside.",
+   "rule": "in = binnen een gebied"
+  },
+  {
+   "q": "De kat slaapt ___ de tafel.",
+   "o": [
+    "onder",
+    "tussen",
+    "uit"
+   ],
+   "a": "onder",
+   "x": "<ul class=\"x-list\"><li>Lager dan iets, eronder: <b>onder</b> de tafel.</li><li><s>tussen</s> heeft twee dingen nodig (tussen de stoelen). <s>uit</s> is voor naar buiten komen.</li></ul>",
+   "en": "The cat is sleeping under the table.",
+   "rule": "onder = under"
+  },
+  {
+   "q": "Ik zit ___ mijn broer en mijn zus.",
+   "o": [
+    "tussen",
+    "naast",
+    "onder"
+   ],
+   "a": "tussen",
+   "x": "<ul class=\"x-list\"><li>Aan elke kant iemand: <b>tussen</b> mijn broer <i>en</i> mijn zus.</li><li><s>naast</s> is één kant; met <i>en</i> erbij wordt het tussen. <s>onder</s> past niet.</li></ul>",
+   "en": "I'm sitting between my brother and my sister.",
+   "rule": "tussen ... en ..."
+  },
+  {
+   "q": "De bank is ___ het station, aan de overkant van de straat.",
+   "o": [
+    "tegenover",
+    "tussen",
+    "onder"
+   ],
+   "a": "tegenover",
+   "x": "<ul class=\"x-list\"><li>Aan de andere kant van de straat: <b>tegenover</b> het station.</li><li><s>tussen</s> heeft twee dingen nodig. <s>onder</s> klopt niet met <i>aan de overkant</i>.</li></ul>",
+   "en": "The bank is opposite the station, across the street.",
+   "rule": "tegenover = opposite"
+  },
+  {
+   "q": "Onze tuin ligt ___ het huis, je ziet hem niet vanaf de straat.",
+   "o": [
+    "achter",
+    "boven",
+    "tussen"
+   ],
+   "a": "achter",
+   "x": "<ul class=\"x-list\"><li>Aan de achterkant: <b>achter</b> het huis.</li><li><s>boven</s> het huis is in de lucht. <s>tussen</s> heeft twee dingen nodig.</li></ul>",
+   "en": "Our garden is behind the house, you can't see it from the street.",
+   "rule": "achter = behind"
+  },
+  {
+   "q": "Mijn buren wonen ___ ons: wij op de eerste verdieping, zij op de tweede.",
+   "o": [
+    "boven",
+    "onder",
+    "naast"
+   ],
+   "a": "boven",
+   "x": "<ul class=\"x-list\"><li>Een verdieping hoger: <b>boven</b> ons.</li><li><s>onder</s> is lager. <s>naast</s> is op dezelfde verdieping.</li></ul>",
+   "en": "My neighbours live above us: we're on the first floor, they're on the second.",
+   "rule": "boven = above"
+  },
+  {
+   "q": "Mag ik ___ je zitten?",
+   "o": [
+    "naast",
+    "tussen",
+    "boven"
+   ],
+   "a": "naast",
+   "x": "<ul class=\"x-list\"><li>Aan de zijkant van iemand: <b>naast</b> je.</li><li><s>tussen</s> heeft twee mensen nodig. <s>boven</s> past niet bij zitten.</li></ul>",
+   "en": "May I sit next to you?",
+   "rule": "naast = next to"
+  },
+  {
+   "q": "Haal de melk even ___ de koelkast.",
+   "o": [
+    "uit",
+    "naar",
+    "op"
+   ],
+   "a": "uit",
+   "x": "<ul class=\"x-list\"><li>Van binnen naar buiten: <b>uit</b> de koelkast halen.</li><li><s>naar</s> de koelkast is de andere richting. <s>op</s> de koelkast is bovenop.</li></ul>",
+   "en": "Just get the milk out of the fridge.",
+   "rule": "uit = out of"
+  },
+  {
+   "q": "De sleutels liggen ___ de bank, tussen de kussens.",
+   "o": [
+    "op",
+    "aan",
+    "uit"
+   ],
+   "a": "op",
+   "x": "<ul class=\"x-list\"><li>Op een meubel om op te zitten: <b>op</b> de bank, op een stoel.</li><li><s>aan</s> past niet bij liggen. <s>uit</s> is een beweging naar buiten.</li></ul>",
+   "en": "The keys are on the sofa, between the cushions.",
+   "rule": "op = bovenop"
+  },
+  {
+   "q": "De lamp hangt ___ de tafel.",
+   "o": [
+    "boven",
+    "onder",
+    "tussen"
+   ],
+   "a": "boven",
+   "x": "<ul class=\"x-list\"><li>Hoger dan de tafel, zonder hem te raken: <b>boven</b> de tafel.</li><li><s>onder</s> de tafel hangt geen lamp. <s>tussen</s> heeft twee dingen nodig.</li></ul>",
+   "en": "The lamp hangs above the table.",
+   "rule": "boven = above"
+  },
+  {
+   "q": "Ik ben nog ___ de supermarkt, heb je iets nodig?",
+   "o": [
+    "in",
+    "aan",
+    "naar"
+   ],
+   "a": "in",
+   "x": "<ul class=\"x-list\"><li>Binnen in een gebouw: <b>in</b> de supermarkt.</li><li><s>naar</s> is een richting en past niet bij <i>ben</i>. <s>aan</s> past niet.</li></ul>",
+   "en": "I'm still in the supermarket, do you need anything?",
+   "rule": "in = binnenin"
+  },
+  {
+   "q": "De apotheek zit direct ___ de supermarkt.",
+   "o": [
+    "naast",
+    "tussen",
+    "uit"
+   ],
+   "a": "naast",
+   "x": "<ul class=\"x-list\"><li>Aan de zijkant, deur aan deur: <b>naast</b> de supermarkt.</li><li><s>tussen</s> heeft twee dingen nodig. <s>uit</s> is een beweging naar buiten.</li></ul>",
+   "en": "The pharmacy is right next to the supermarket.",
+   "rule": "naast = next to"
+  },
+  {
+   "q": "Zet je fiets maar ___ de schuur.",
+   "o": [
+    "in",
+    "aan",
+    "uit"
+   ],
+   "a": "in",
+   "x": "<ul class=\"x-list\"><li>Binnenin een ruimte: <b>in</b> de schuur.</li><li><s>uit</s> is de andere richting. <s>aan</s> past niet bij een schuur.</li></ul>",
+   "en": "Just put your bike in the shed.",
+   "rule": "in = binnenin"
+  },
+  {
+   "q": "Hij woont ___ de derde verdieping.",
+   "o": [
+    "op",
+    "in",
+    "aan"
+   ],
+   "a": "op",
+   "x": "<ul class=\"x-list\"><li>Een verdieping is een vloer: <b>op</b> de derde verdieping.</li><li><s>in</s> en <s>aan</s> passen niet bij een verdieping.</li></ul>",
+   "en": "He lives on the third floor.",
+   "rule": "op + verdieping"
+  }
+ ],
+ "vraagwoorden": [
+  {
+   "q": "___ heet je?",
+   "o": [
+    "Hoe",
+    "Wat",
+    "Wie"
+   ],
+   "a": "Hoe",
+   "x": "<ul class=\"x-list\"><li>Naar je naam vragen: <b>Hoe</b> heet je?</li><li><s>Wat</s> heet je zeg je niet; wel: Wat is je naam? <s>Wie</s> heet je kan niet.</li></ul>",
+   "en": "What's your name?",
+   "rule": "hoe heet je"
+  },
+  {
+   "q": "___ woon je?",
+   "o": [
+    "Waar",
+    "Wanneer",
+    "Wie"
+   ],
+   "a": "Waar",
+   "x": "<ul class=\"x-list\"><li>Vragen naar een plaats: <b>waar</b>.</li><li><s>Wanneer</s> vraagt naar tijd, <s>wie</s> naar een persoon.</li></ul>",
+   "en": "Where do you live?",
+   "rule": "waar = plaats"
+  },
+  {
+   "q": "___ is je verjaardag?",
+   "o": [
+    "Wanneer",
+    "Hoe",
+    "Wie"
+   ],
+   "a": "Wanneer",
+   "x": "<ul class=\"x-list\"><li>Vragen naar een dag of tijd: <b>wanneer</b>.</li><li><s>Hoe</s> en <s>wie</s> passen niet bij een datum.</li></ul>",
+   "en": "When is your birthday?",
+   "rule": "wanneer = tijd"
+  },
+  {
+   "q": "___ kinderen heb je?",
+   "o": [
+    "Hoeveel",
+    "Hoe",
+    "Wanneer"
+   ],
+   "a": "Hoeveel",
+   "x": "<ul class=\"x-list\"><li>Vragen naar een aantal: <b>hoeveel</b> + zelfstandig naamwoord.</li><li><s>Hoe</s> kinderen en <s>wanneer</s> kinderen kunnen niet.</li></ul>",
+   "en": "How many children do you have?",
+   "rule": "hoeveel = aantal"
+  },
+  {
+   "q": "___ laat is het?",
+   "o": [
+    "Hoe",
+    "Wat",
+    "Welk"
+   ],
+   "a": "Hoe",
+   "x": "<ul class=\"x-list\"><li>Vragen naar de tijd op de klok: <b>hoe laat</b>.</li><li><s>Wat</s> laat en <s>welk</s> laat bestaan niet.</li></ul>",
+   "en": "What time is it?",
+   "rule": "hoe laat = kloktijd"
+  },
+  {
+   "q": "___ is die man? Ken je hem?",
+   "o": [
+    "Wie",
+    "Wat",
+    "Welke"
+   ],
+   "a": "Wie",
+   "x": "<ul class=\"x-list\"><li>Vragen naar een persoon: <b>wie</b>.</li><li><s>Wat</s> is voor dingen. <s>Welke</s> staat voor een zelfstandig naamwoord: welke man?</li></ul>",
+   "en": "Who is that man? Do you know him?",
+   "rule": "wie = persoon"
+  },
+  {
+   "q": "___ doe je in het weekend?",
+   "o": [
+    "Wat",
+    "Wie",
+    "Hoe"
+   ],
+   "a": "Wat",
+   "x": "<ul class=\"x-list\"><li>Vragen naar een ding of activiteit: <b>wat</b>.</li><li><s>Hoe</s> doe je vraagt naar de manier en past hier niet. <s>Wie</s> is voor personen.</li></ul>",
+   "en": "What do you do at the weekend?",
+   "rule": "wat = ding of activiteit"
+  },
+  {
+   "q": "___ ben je zo laat? De les begon om negen uur.",
+   "o": [
+    "Waarom",
+    "Wanneer",
+    "Hoe"
+   ],
+   "a": "Waarom",
+   "x": "<ul class=\"x-list\"><li>Vragen naar de reden: <b>waarom</b>.</li><li><s>Wanneer</s> ben je zo laat kan niet. <s>Hoe</s> ben je zo laat zeg je niet; dan: Hoe komt het dat je zo laat bent?</li></ul>",
+   "en": "Why are you so late? The lesson started at nine.",
+   "rule": "waarom = reden"
+  },
+  {
+   "q": "___ gaat het met je?",
+   "o": [
+    "Hoe",
+    "Wat",
+    "Waar"
+   ],
+   "a": "Hoe",
+   "x": "<ul class=\"x-list\"><li>De vaste vraag: <b>Hoe</b> gaat het?</li><li><s>Wat</s> en <s>waar</s> passen niet in deze vaste vraag.</li></ul>",
+   "en": "How are you?",
+   "rule": "hoe gaat het"
+  },
+  {
+   "q": "___ boek lees je nu?",
+   "o": [
+    "Welk",
+    "Welke",
+    "Wat"
+   ],
+   "a": "Welk",
+   "x": "<ul class=\"x-list\"><li>Het boek is een <b>het</b>-woord in het enkelvoud: <b>welk</b> boek.</li><li><s>welke</s> is voor de-woorden en meervoud. <s>wat</s> boek zeg je niet; wel: wat voor boek.</li></ul>",
+   "en": "Which book are you reading now?",
+   "rule": "welk + het-woord enkelvoud"
+  },
+  {
+   "q": "___ fiets is van jou?",
+   "o": [
+    "Welke",
+    "Welk",
+    "Wie"
+   ],
+   "a": "Welke",
+   "x": "<ul class=\"x-list\"><li>De fiets is een <b>de</b>-woord: <b>welke</b> fiets.</li><li><s>welk</s> alleen bij het-woorden in het enkelvoud. <s>wie</s> fiets kan niet.</li></ul>",
+   "en": "Which bike is yours?",
+   "rule": "welke + de-woord"
+  },
+  {
+   "q": "___ boeken moet ik lezen voor het examen?",
+   "o": [
+    "Welke",
+    "Welk",
+    "Wat"
+   ],
+   "a": "Welke",
+   "x": "<ul class=\"x-list\"><li>Meervoud krijgt altijd <b>welke</b>, ook bij het-woorden: welke boeken.</li><li><s>welk</s> alleen bij een het-woord in het enkelvoud. <s>wat</s> boeken zeg je niet.</li></ul>",
+   "en": "Which books do I have to read for the exam?",
+   "rule": "welke + meervoud"
+  },
+  {
+   "q": "___ ga je naartoe op vakantie? Naar Italië?",
+   "o": [
+    "Waar",
+    "Wat",
+    "Wie"
+   ],
+   "a": "Waar",
+   "x": "<ul class=\"x-list\"><li>Vragen naar een richting: <b>waar</b> ... naartoe.</li><li><s>Wat</s> en <s>wie</s> passen niet bij naartoe.</li></ul>",
+   "en": "Where are you going on holiday? To Italy?",
+   "rule": "waar ... naartoe = richting"
+  },
+  {
+   "q": "___ is de wc?",
+   "o": [
+    "Waar",
+    "Wat",
+    "Wie"
+   ],
+   "a": "Waar",
+   "x": "<ul class=\"x-list\"><li>Vragen naar een plaats: <b>waar</b>.</li><li><s>Wat</s> is de wc vraagt wat het ding is. <s>Wie</s> is voor personen.</li></ul>",
+   "en": "Where is the toilet?",
+   "rule": "waar = plaats"
+  },
+  {
+   "q": "___ oud ben je?",
+   "o": [
+    "Hoe",
+    "Wat",
+    "Hoeveel"
+   ],
+   "a": "Hoe",
+   "x": "<ul class=\"x-list\"><li>Vragen naar leeftijd: <b>hoe</b> oud.</li><li><s>Hoeveel</s> oud en <s>wat</s> oud bestaan niet: hoe + bijvoeglijk naamwoord.</li></ul>",
+   "en": "How old are you?",
+   "rule": "hoe + bijvoeglijk naamwoord"
+  },
+  {
+   "q": "___ vind je van dit restaurant?",
+   "o": [
+    "Wat",
+    "Hoe",
+    "Wie"
+   ],
+   "a": "Wat",
+   "x": "<ul class=\"x-list\"><li>Met <i>vinden van</i>: <b>Wat</b> vind je <i>van</i> ...?</li><li>Zonder van zeg je: <s>Hoe</s> vind je dit restaurant? Met van erbij is het wat. <s>Wie</s> past niet.</li></ul>",
+   "en": "What do you think of this restaurant?",
+   "rule": "wat vind je van"
+  },
+  {
+   "q": "___ vind je mijn nieuwe jas?",
+   "o": [
+    "Hoe",
+    "Wat",
+    "Welke"
+   ],
+   "a": "Hoe",
+   "x": "<ul class=\"x-list\"><li>Zonder <i>van</i>: <b>Hoe</b> vind je ...?</li><li><s>Wat</s> vind je wordt <i>wat vind je van</i>. <s>Welke</s> past niet bij een mening.</li></ul>",
+   "en": "What do you think of my new coat?",
+   "rule": "hoe vind je"
+  },
+  {
+   "q": "___ heeft mijn telefoon gepakt?",
+   "o": [
+    "Wie",
+    "Wat",
+    "Welk"
+   ],
+   "a": "Wie",
+   "x": "<ul class=\"x-list\"><li>Vragen naar een persoon die iets doet: <b>wie</b>.</li><li><s>Wat</s> is voor dingen. <s>Welk</s> staat voor een zelfstandig naamwoord.</li></ul>",
+   "en": "Who took my phone?",
+   "rule": "wie = persoon"
+  },
+  {
+   "q": "___ dag is het vandaag?",
+   "o": [
+    "Welke",
+    "Welk",
+    "Wat"
+   ],
+   "a": "Welke",
+   "x": "<ul class=\"x-list\"><li>De dag is een <b>de</b>-woord: <b>welke</b> dag.</li><li><s>welk</s> bij het-woorden. <s>wat</s> dag zeg je niet.</li></ul>",
+   "en": "What day is it today?",
+   "rule": "welke + de-woord"
+  },
+  {
+   "q": "___ huis is van jullie?",
+   "o": [
+    "Welk",
+    "Welke",
+    "Wie"
+   ],
+   "a": "Welk",
+   "x": "<ul class=\"x-list\"><li>Het huis is een <b>het</b>-woord in het enkelvoud: <b>welk</b> huis.</li><li><s>welke</s> is voor de-woorden en meervoud. <s>wie</s> huis kan niet.</li></ul>",
+   "en": "Which house is yours?",
+   "rule": "welk + het-woord enkelvoud"
+  },
+  {
+   "q": "___ geld heb je nodig?",
+   "o": [
+    "Hoeveel",
+    "Hoe",
+    "Welk"
+   ],
+   "a": "Hoeveel",
+   "x": "<ul class=\"x-list\"><li>Vragen naar een hoeveelheid: <b>hoeveel</b>.</li><li><s>Hoe</s> geld kan niet. <s>Welk</s> geld vraagt naar een keuze, niet naar een bedrag.</li></ul>",
+   "en": "How much money do you need?",
+   "rule": "hoeveel = hoeveelheid"
+  },
+  {
+   "q": "___ kom je vandaan?",
+   "o": [
+    "Waar",
+    "Wat",
+    "Hoe"
+   ],
+   "a": "Waar",
+   "x": "<ul class=\"x-list\"><li>Vragen naar herkomst: <b>Waar</b> kom je vandaan?</li><li><s>Wat</s> en <s>hoe</s> passen niet bij vandaan.</li></ul>",
+   "en": "Where are you from?",
+   "rule": "waar ... vandaan"
+  },
+  {
+   "q": "___ begint de vakantie? Volgende week?",
+   "o": [
+    "Wanneer",
+    "Waar",
+    "Hoe"
+   ],
+   "a": "Wanneer",
+   "x": "<ul class=\"x-list\"><li>Vragen naar tijd: <b>wanneer</b>.</li><li><s>Waar</s> en <s>hoe</s> passen niet bij het antwoord <i>volgende week</i>.</li></ul>",
+   "en": "When do the holidays start? Next week?",
+   "rule": "wanneer = tijd"
+  },
+  {
+   "q": "___ huil je? Is er iets gebeurd?",
+   "o": [
+    "Waarom",
+    "Wat",
+    "Wanneer"
+   ],
+   "a": "Waarom",
+   "x": "<ul class=\"x-list\"><li>Vragen naar de reden: <b>waarom</b>.</li><li><s>Wat</s> huil je en <s>wanneer</s> huil je passen niet bij <i>Is er iets gebeurd?</i></li></ul>",
+   "en": "Why are you crying? Has something happened?",
+   "rule": "waarom = reden"
+  },
+  {
+   "q": "___ is jouw telefoonnummer?",
+   "o": [
+    "Wat",
+    "Hoe",
+    "Welk"
+   ],
+   "a": "Wat",
+   "x": "<ul class=\"x-list\"><li>Vragen naar een nummer, naam of adres: <b>Wat</b> is ...?</li><li><s>Hoe</s> is je nummer is een Engelse fout. <s>Welk</s> heeft een zelfstandig naamwoord nodig.</li></ul>",
+   "en": "What is your phone number?",
+   "rule": "wat is je nummer"
+  },
+  {
+   "q": "___ mensen komen er op je feest?",
+   "o": [
+    "Hoeveel",
+    "Hoe",
+    "Wat"
+   ],
+   "a": "Hoeveel",
+   "x": "<ul class=\"x-list\"><li>Vragen naar een aantal: <b>hoeveel</b> mensen.</li><li><s>Hoe</s> mensen en <s>wat</s> mensen kunnen niet.</li></ul>",
+   "en": "How many people are coming to your party?",
+   "rule": "hoeveel = aantal"
+  },
+  {
+   "q": "___ kom je naar je werk? Met de fiets?",
+   "o": [
+    "Hoe",
+    "Waar",
+    "Wat"
+   ],
+   "a": "Hoe",
+   "x": "<ul class=\"x-list\"><li>Vragen naar de manier: <b>hoe</b>.</li><li><s>Waar</s> en <s>wat</s> passen niet bij het antwoord <i>met de fiets</i>.</li></ul>",
+   "en": "How do you get to work? By bike?",
+   "rule": "hoe = manier"
+  },
+  {
+   "q": "Van ___ is deze tas?",
+   "o": [
+    "wie",
+    "wat",
+    "welk"
+   ],
+   "a": "wie",
+   "x": "<ul class=\"x-list\"><li>Vragen naar de eigenaar: <b>Van wie</b> is ...?</li><li><s>wat</s> is voor dingen. <s>welk</s> heeft een zelfstandig naamwoord nodig.</li></ul>",
+   "en": "Whose bag is this?",
+   "rule": "van wie = eigenaar"
+  },
+  {
+   "q": "Met ___ ga je naar het feest?",
+   "o": [
+    "wie",
+    "wat",
+    "welke"
+   ],
+   "a": "wie",
+   "x": "<ul class=\"x-list\"><li>Na een voorzetsel, vragen naar een persoon: met <b>wie</b>.</li><li><s>wat</s> is voor dingen (en na een voorzetsel wordt het waarmee). <s>welke</s> heeft een zelfstandig naamwoord nodig.</li></ul>",
+   "en": "Who are you going to the party with?",
+   "rule": "voorzetsel + wie"
+  },
+  {
+   "q": "___ lang woon je al in Nederland?",
+   "o": [
+    "Hoe",
+    "Wanneer",
+    "Hoeveel"
+   ],
+   "a": "Hoe",
+   "x": "<ul class=\"x-list\"><li>Vragen naar een tijdsduur: <b>hoe lang</b>.</li><li><s>Wanneer</s> lang en <s>hoeveel</s> lang bestaan niet.</li></ul>",
+   "en": "How long have you been living in the Netherlands?",
+   "rule": "hoe lang = duur"
+  }
+ ],
+ "voornaamwoorden": [
+  {
+   "q": "Kun je ___ helpen? (I)",
+   "o": [
+    "mij",
+    "ik",
+    "mijn"
+   ],
+   "a": "mij",
+   "x": "<ul class=\"x-list\"><li>Het is het voorwerp (wie wordt geholpen?): <b>mij</b> of me.</li><li><s>ik</s> is alleen onderwerp. <s>mijn</s> is bezit (mijn fiets).</li></ul>",
+   "en": "Can you help me?",
+   "rule": "voorwerp: mij/me"
+  },
+  {
+   "q": "___ woon in Amsterdam. (I)",
+   "o": [
+    "Ik",
+    "Mij",
+    "Mijn"
+   ],
+   "a": "Ik",
+   "x": "<ul class=\"x-list\"><li>Het onderwerp (wie woont?): <b>ik</b>.</li><li><s>Mij</s> is voorwerp. <s>Mijn</s> is bezit.</li></ul>",
+   "en": "I live in Amsterdam.",
+   "rule": "onderwerp: ik"
+  },
+  {
+   "q": "Ik zie ___ morgen op het werk. (you)",
+   "o": [
+    "jou",
+    "jij",
+    "jouw"
+   ],
+   "a": "jou",
+   "x": "<ul class=\"x-list\"><li>Voorwerp (wie zie ik?): <b>jou</b> of je.</li><li><s>jij</s> is onderwerp. <s>jouw</s> is bezit (jouw jas).</li></ul>",
+   "en": "I'll see you at work tomorrow.",
+   "rule": "voorwerp: jou/je"
+  },
+  {
+   "q": "Heb ___ honger? (you)",
+   "o": [
+    "jij",
+    "jou",
+    "jouw"
+   ],
+   "a": "jij",
+   "x": "<ul class=\"x-list\"><li>Onderwerp (wie heeft honger?): <b>jij</b>. Let op: bij <i>jij</i> na het werkwoord valt de -t weg: heb jij.</li><li><s>jou</s> is voorwerp, <s>jouw</s> is bezit.</li></ul>",
+   "en": "Are you hungry?",
+   "rule": "onderwerp: jij/je"
+  },
+  {
+   "q": "Ken je Peter? Ik heb ___ gisteren gezien. (he)",
+   "o": [
+    "hem",
+    "hij",
+    "zijn"
+   ],
+   "a": "hem",
+   "x": "<ul class=\"x-list\"><li>Voorwerp (wie heb ik gezien?): <b>hem</b>.</li><li><s>hij</s> is onderwerp. <s>zijn</s> is bezit.</li></ul>",
+   "en": "Do you know Peter? I saw him yesterday.",
+   "rule": "voorwerp: hem"
+  },
+  {
+   "q": "Waar is Peter? ___ is nog op zijn werk. (he)",
+   "o": [
+    "Hij",
+    "Hem",
+    "Zijn"
+   ],
+   "a": "Hij",
+   "x": "<ul class=\"x-list\"><li>Onderwerp (wie is op zijn werk?): <b>hij</b>.</li><li><s>Hem</s> is voorwerp. <s>Zijn</s> is bezit.</li></ul>",
+   "en": "Where is Peter? He is still at work.",
+   "rule": "onderwerp: hij"
+  },
+  {
+   "q": "Ik bel mijn zus vanavond. Ik bel ___ om acht uur. (she)",
+   "o": [
+    "haar",
+    "zij",
+    "hun"
+   ],
+   "a": "haar",
+   "x": "<ul class=\"x-list\"><li>Voorwerp (wie bel ik?): <b>haar</b> of ze.</li><li><s>zij</s> is onderwerp. <s>hun</s> is voor meer personen.</li></ul>",
+   "en": "I'm calling my sister tonight. I'll call her at eight.",
+   "rule": "voorwerp: haar/ze"
+  },
+  {
+   "q": "Mijn zus is ziek. ___ ligt in bed. (she)",
+   "o": [
+    "Zij",
+    "Haar",
+    "Hem"
+   ],
+   "a": "Zij",
+   "x": "<ul class=\"x-list\"><li>Onderwerp (wie ligt in bed?): <b>zij</b> of ze.</li><li><s>Haar</s> is voorwerp of bezit. <s>Hem</s> is voor een man en voorwerp.</li></ul>",
+   "en": "My sister is ill. She is in bed.",
+   "rule": "onderwerp: zij/ze"
+  },
+  {
+   "q": "Kom je ook bij ___ eten? (we)",
+   "o": [
+    "ons",
+    "wij",
+    "onze"
+   ],
+   "a": "ons",
+   "x": "<ul class=\"x-list\"><li>Na een voorzetsel (bij) staat de voorwerpsvorm: bij <b>ons</b>.</li><li><s>wij</s> is onderwerp. <s>onze</s> is bezit (onze kinderen).</li></ul>",
+   "en": "Are you coming to eat at our place too?",
+   "rule": "na voorzetsel: ons"
+  },
+  {
+   "q": "___ gaan morgen naar het strand. (we)",
+   "o": [
+    "Wij",
+    "Ons",
+    "Onze"
+   ],
+   "a": "Wij",
+   "x": "<ul class=\"x-list\"><li>Onderwerp (wie gaan?): <b>wij</b> of we.</li><li><s>Ons</s> is voorwerp of bezit. <s>Onze</s> is bezit.</li></ul>",
+   "en": "We are going to the beach tomorrow.",
+   "rule": "onderwerp: wij/we"
+  },
+  {
+   "q": "Zijn ___ allebei klaar? (you, plural)",
+   "o": [
+    "jullie",
+    "jou",
+    "jouw"
+   ],
+   "a": "jullie",
+   "x": "<ul class=\"x-list\"><li>Meer personen aanspreken: <b>jullie</b>, ook als onderwerp.</li><li><s>jou</s> en <s>jouw</s> zijn enkelvoud, en geen onderwerp.</li></ul>",
+   "en": "Are you both ready?",
+   "rule": "jullie = you (plural)"
+  },
+  {
+   "q": "Ik heb een cadeautje voor ___. (you, plural)",
+   "o": [
+    "jullie",
+    "jij",
+    "ons"
+   ],
+   "a": "jullie",
+   "x": "<ul class=\"x-list\"><li>Meer personen, na een voorzetsel: voor <b>jullie</b>. Jullie verandert nooit.</li><li><s>jij</s> is enkelvoud en onderwerp. <s>ons</s> is we.</li></ul>",
+   "en": "I have a little present for you.",
+   "rule": "jullie = you (plural)"
+  },
+  {
+   "q": "Mijn ouders komen morgen. Ik haal ___ op van het station. (they)",
+   "o": [
+    "ze",
+    "zij",
+    "hij"
+   ],
+   "a": "ze",
+   "x": "<ul class=\"x-list\"><li>Voorwerp (wie haal ik op?): <b>ze</b>. Voor personen mag ook hen.</li><li><s>zij</s> is onderwerp. <s>hij</s> is één man.</li></ul>",
+   "en": "My parents are coming tomorrow. I'm picking them up from the station.",
+   "rule": "voorwerp: ze/hen"
+  },
+  {
+   "q": "Waar zijn de kinderen? ___ spelen buiten. (they)",
+   "o": [
+    "Zij",
+    "Hem",
+    "Haar"
+   ],
+   "a": "Zij",
+   "x": "<ul class=\"x-list\"><li>Onderwerp (wie spelen?): <b>zij</b> of ze.</li><li><s>Hem</s> en <s>Haar</s> zijn voorwerpsvormen voor één persoon.</li></ul>",
+   "en": "Where are the children? They're playing outside.",
+   "rule": "onderwerp: zij/ze"
+  },
+  {
+   "q": "Kunt ___ mij helpen? (you, polite)",
+   "o": [
+    "u",
+    "uw",
+    "jij"
+   ],
+   "a": "u",
+   "x": "<ul class=\"x-list\"><li>Beleefd tegen een onbekende: <b>u</b>, met de vorm <i>kunt</i>.</li><li><s>uw</s> is bezit (uw paspoort). <s>jij</s> past niet bij <i>kunt</i>: kun jij.</li></ul>",
+   "en": "Can you help me?",
+   "rule": "beleefd: u"
+  },
+  {
+   "q": "Ik stuur ___ morgen een e-mail. (you, polite)",
+   "o": [
+    "u",
+    "uw",
+    "jij"
+   ],
+   "a": "u",
+   "x": "<ul class=\"x-list\"><li>Beleefd, als voorwerp: <b>u</b>. U blijft altijd u.</li><li><s>uw</s> is bezit. <s>jij</s> is onderwerp en niet beleefd.</li></ul>",
+   "en": "I'll send you an email tomorrow.",
+   "rule": "beleefd: u"
+  },
+  {
+   "q": "Wil je ___ even bellen? (I)",
+   "o": [
+    "mij",
+    "ik",
+    "mijn"
+   ],
+   "a": "mij",
+   "x": "<ul class=\"x-list\"><li>Voorwerp (wie moet je bellen?): <b>mij</b> of me.</li><li><s>ik</s> is onderwerp. <s>mijn</s> is bezit.</li></ul>",
+   "en": "Could you give me a call?",
+   "rule": "voorwerp: mij/me"
+  },
+  {
+   "q": "Dit cadeau is voor ___. (he)",
+   "o": [
+    "hem",
+    "hij",
+    "zijn"
+   ],
+   "a": "hem",
+   "x": "<ul class=\"x-list\"><li>Na een voorzetsel (voor): <b>hem</b>.</li><li><s>hij</s> is onderwerp. <s>zijn</s> is bezit.</li></ul>",
+   "en": "This present is for him.",
+   "rule": "na voorzetsel: hem"
+  },
+  {
+   "q": "Ik ga met ___ naar de bioscoop. (she)",
+   "o": [
+    "haar",
+    "zij",
+    "hem"
+   ],
+   "a": "haar",
+   "x": "<ul class=\"x-list\"><li>Na een voorzetsel (met): <b>haar</b>.</li><li><s>zij</s> is onderwerp. <s>hem</s> is voor een man.</li></ul>",
+   "en": "I'm going to the cinema with her.",
+   "rule": "na voorzetsel: haar"
+  },
+  {
+   "q": "Hoe gaat het met ___? (you)",
+   "o": [
+    "jou",
+    "jij",
+    "jouw"
+   ],
+   "a": "jou",
+   "x": "<ul class=\"x-list\"><li>Na een voorzetsel (met): <b>jou</b>.</li><li><s>jij</s> is onderwerp. <s>jouw</s> is bezit.</li></ul>",
+   "en": "How are you doing?",
+   "rule": "na voorzetsel: jou"
+  },
+  {
+   "q": "Mag ik ___ iets vragen? (you)",
+   "o": [
+    "jou",
+    "jij",
+    "jouw"
+   ],
+   "a": "jou",
+   "x": "<ul class=\"x-list\"><li>Voorwerp (wie vraag ik iets?): <b>jou</b> of je.</li><li><s>jij</s> is onderwerp. <s>jouw</s> is bezit.</li></ul>",
+   "en": "May I ask you something?",
+   "rule": "voorwerp: jou/je"
+  },
+  {
+   "q": "Heeft ___ ook een fiets? (he)",
+   "o": [
+    "hij",
+    "hem",
+    "zijn"
+   ],
+   "a": "hij",
+   "x": "<ul class=\"x-list\"><li>Onderwerp (wie heeft een fiets?): <b>hij</b>.</li><li><s>hem</s> is voorwerp. <s>zijn</s> is bezit.</li></ul>",
+   "en": "Does he have a bike too?",
+   "rule": "onderwerp: hij"
+  },
+  {
+   "q": "Bel ___ als je er bent. (I)",
+   "o": [
+    "me",
+    "ik",
+    "mijn"
+   ],
+   "a": "me",
+   "x": "<ul class=\"x-list\"><li>Voorwerp (wie moet je bellen?): <b>me</b>, de korte vorm van mij.</li><li><s>ik</s> is onderwerp. <s>mijn</s> is bezit.</li></ul>",
+   "en": "Call me when you get there.",
+   "rule": "voorwerp: me/mij"
+  },
+  {
+   "q": "Ik zie ___ straks! (you)",
+   "o": [
+    "je",
+    "jij",
+    "jouw"
+   ],
+   "a": "je",
+   "x": "<ul class=\"x-list\"><li>Voorwerp zonder nadruk: <b>je</b> (of jou).</li><li><s>jij</s> is onderwerp. <s>jouw</s> is bezit.</li></ul>",
+   "en": "See you later!",
+   "rule": "voorwerp: je/jou"
+  },
+  {
+   "q": "Wij wachten op ___. Komen jullie nog? (you, plural)",
+   "o": [
+    "jullie",
+    "jij",
+    "jouw"
+   ],
+   "a": "jullie",
+   "x": "<ul class=\"x-list\"><li>Meer personen, na een voorzetsel: op <b>jullie</b>.</li><li><s>jij</s> is enkelvoud en onderwerp. <s>jouw</s> is bezit.</li></ul>",
+   "en": "We're waiting for you. Are you still coming?",
+   "rule": "jullie = you (plural)"
+  },
+  {
+   "q": "Ze heeft ___ niet uitgenodigd. (we)",
+   "o": [
+    "ons",
+    "wij",
+    "onze"
+   ],
+   "a": "ons",
+   "x": "<ul class=\"x-list\"><li>Voorwerp (wie heeft ze niet uitgenodigd?): <b>ons</b>.</li><li><s>wij</s> is onderwerp. <s>onze</s> is bezit.</li></ul>",
+   "en": "She didn't invite us.",
+   "rule": "voorwerp: ons"
+  },
+  {
+   "q": "Weet ___ waar het station is? (you, polite)",
+   "o": [
+    "u",
+    "uw",
+    "jou"
+   ],
+   "a": "u",
+   "x": "<ul class=\"x-list\"><li>Beleefd tegen een onbekende, als onderwerp: <b>u</b>.</li><li><s>uw</s> is bezit. <s>jou</s> is voorwerp en niet beleefd.</li></ul>",
+   "en": "Do you know where the station is?",
+   "rule": "beleefd: u"
+  },
+  {
+   "q": "Ken je mijn broer? Ik ga vanavond met ___ eten. (he)",
+   "o": [
+    "hem",
+    "hij",
+    "zijn"
+   ],
+   "a": "hem",
+   "x": "<ul class=\"x-list\"><li>Na een voorzetsel (met): <b>hem</b>.</li><li><s>hij</s> is onderwerp. <s>zijn</s> is bezit.</li></ul>",
+   "en": "Do you know my brother? I'm having dinner with him tonight.",
+   "rule": "na voorzetsel: hem"
+  },
+  {
+   "q": "Is deze jas van ___? (you)",
+   "o": [
+    "jou",
+    "jij",
+    "jouw"
+   ],
+   "a": "jou",
+   "x": "<ul class=\"x-list\"><li>Na <i>van</i>: <b>van jou</b> = yours.</li><li><s>van jij</s> kan niet: jij is onderwerp. <s>van jouw</s> kan alleen met een woord erachter: van jouw zus.</li></ul>",
+   "en": "Is this coat yours?",
+   "rule": "van jou = yours"
+  },
+  {
+   "q": "Mijn vriend en ik gaan verhuizen. ___ hebben een huis gevonden. (we)",
+   "o": [
+    "We",
+    "Ons",
+    "Onze"
+   ],
+   "a": "We",
+   "x": "<ul class=\"x-list\"><li>Onderwerp (wie hebben gevonden?): <b>we</b>, de korte vorm van wij.</li><li><s>Ons</s> is voorwerp. <s>Onze</s> is bezit.</li></ul>",
+   "en": "My boyfriend and I are moving. We have found a house.",
+   "rule": "onderwerp: we/wij"
+  }
+ ],
+ "gebiedende_wijs": [
+  {
+   "q": "Je moet het raam dichtdoen. (Maak er een gebiedende wijs van)",
+   "a": [
+    "Doe het raam dicht.",
+    "Doe het raam dicht!"
+   ],
+   "show": "Doe het raam dicht.",
+   "x": "<ul class=\"x-list\"><li>Gebiedende wijs = de <b>stam</b>: doen, <b>doe</b>.</li><li>Dichtdoen is scheidbaar: <b>doe</b> vooraan, <b>dicht</b> achteraan. <s>Dichtdoe het raam</s> kan niet.</li></ul>",
+   "en": "Close the window.",
+   "rule": "scheidbaar: stam vooraan, deeltje achteraan"
+  },
+  {
+   "q": "Je moet binnenkomen. (Maak er een gebiedende wijs van)",
+   "a": [
+    "Kom binnen.",
+    "Kom binnen!"
+   ],
+   "show": "Kom binnen.",
+   "x": "<ul class=\"x-list\"><li>Stam van komen: <b>kom</b>.</li><li>Binnenkomen is scheidbaar: <b>Kom binnen</b>, niet <s>Binnenkom</s>.</li></ul>",
+   "en": "Come in.",
+   "rule": "scheidbaar: stam vooraan, deeltje achteraan"
+  },
+  {
+   "q": "Je moet me morgen opbellen. (Maak er een gebiedende wijs van)",
+   "a": [
+    "Bel me morgen op.",
+    "Bel me morgen op!"
+   ],
+   "show": "Bel me morgen op.",
+   "x": "<ul class=\"x-list\"><li>Stam van bellen: <b>bel</b>.</li><li>Opbellen is scheidbaar: <b>op</b> gaat naar het eind: Bel me morgen <b>op</b>.</li></ul>",
+   "en": "Call me tomorrow.",
+   "rule": "scheidbaar: stam vooraan, deeltje achteraan"
+  },
+  {
+   "q": "Je moet voorzichtig zijn. (Maak er een gebiedende wijs van)",
+   "a": [
+    "Wees voorzichtig.",
+    "Wees voorzichtig!"
+   ],
+   "show": "Wees voorzichtig.",
+   "x": "<ul class=\"x-list\"><li>Zijn is onregelmatig: de gebiedende wijs is <b>wees</b>.</li><li><s>Ben voorzichtig</s> is fout; ben is de ik-vorm, geen gebiedende wijs.</li></ul>",
+   "en": "Be careful.",
+   "rule": "zijn: wees"
+  },
+  {
+   "q": "Je moet geduldig zijn. (Maak er een gebiedende wijs van)",
+   "a": [
+    "Wees geduldig.",
+    "Wees geduldig!"
+   ],
+   "show": "Wees geduldig.",
+   "x": "<ul class=\"x-list\"><li>Zijn wordt <b>wees</b>.</li><li>Niet <s>Ben geduldig</s>.</li></ul>",
+   "en": "Be patient.",
+   "rule": "zijn: wees"
+  },
+  {
+   "q": "Je moet je schoenen uittrekken. (Maak er een gebiedende wijs van)",
+   "a": [
+    "Trek je schoenen uit.",
+    "Trek je schoenen uit!"
+   ],
+   "show": "Trek je schoenen uit.",
+   "x": "<ul class=\"x-list\"><li>Stam van trekken: <b>trek</b>.</li><li>Uittrekken is scheidbaar: Trek je schoenen <b>uit</b>.</li></ul>",
+   "en": "Take your shoes off.",
+   "rule": "scheidbaar: stam vooraan, deeltje achteraan"
+  },
+  {
+   "q": "Je moet de deur op slot doen. (Maak er een gebiedende wijs van)",
+   "a": [
+    "Doe de deur op slot.",
+    "Doe de deur op slot!"
+   ],
+   "show": "Doe de deur op slot.",
+   "x": "<ul class=\"x-list\"><li>Stam van doen: <b>doe</b>, vooraan.</li><li><b>op slot</b> blijft achteraan staan.</li></ul>",
+   "en": "Lock the door.",
+   "rule": "gebiedende wijs = stam"
+  },
+  {
+   "q": "Je moet hier links afslaan. (Maak er een gebiedende wijs van)",
+   "a": [
+    "Sla hier links af.",
+    "Sla hier links af!",
+    "Sla hier linksaf.",
+    "Sla hier linksaf!"
+   ],
+   "show": "Sla hier links af.",
+   "x": "<ul class=\"x-list\"><li>Stam van slaan: <b>sla</b>.</li><li>Afslaan is scheidbaar: Sla hier links <b>af</b>.</li></ul>",
+   "en": "Turn left here.",
+   "rule": "scheidbaar: stam vooraan, deeltje achteraan"
+  },
+  {
+   "q": "Je moet even wachten. (Maak er een gebiedende wijs van)",
+   "a": [
+    "Wacht even.",
+    "Wacht even!"
+   ],
+   "show": "Wacht even.",
+   "x": "<ul class=\"x-list\"><li>Stam van wachten: <b>wacht</b>.</li><li>Geen extra -t erbij: <s>Wachtt</s>; de stam eindigt al op t.</li></ul>",
+   "en": "Wait a moment.",
+   "rule": "gebiedende wijs = stam"
+  },
+  {
+   "q": "Je moet niet zo hard praten. (Maak er een gebiedende wijs van)",
+   "a": [
+    "Praat niet zo hard.",
+    "Praat niet zo hard!"
+   ],
+   "show": "Praat niet zo hard.",
+   "x": "<ul class=\"x-list\"><li>Stam van praten: <b>praat</b> (lange aa blijft lang: twee a's).</li><li><b>niet</b> komt direct na het werkwoord.</li></ul>",
+   "en": "Don't talk so loudly.",
+   "rule": "gebiedende wijs = stam"
+  },
+  {
+   "q": "Je moet je jas aantrekken, het is koud. (Maak er een gebiedende wijs van)",
+   "a": [
+    "Trek je jas aan, het is koud.",
+    "Trek je jas aan, het is koud!",
+    "Trek je jas aan het is koud.",
+    "Trek je jas aan het is koud!"
+   ],
+   "show": "Trek je jas aan, het is koud.",
+   "x": "<ul class=\"x-list\"><li>Stam van trekken: <b>trek</b>.</li><li>Aantrekken is scheidbaar: Trek je jas <b>aan</b>.</li></ul>",
+   "en": "Put your coat on, it's cold.",
+   "rule": "scheidbaar: stam vooraan, deeltje achteraan"
+  },
+  {
+   "q": "Je moet het licht uitdoen. (Maak er een gebiedende wijs van)",
+   "a": [
+    "Doe het licht uit.",
+    "Doe het licht uit!"
+   ],
+   "show": "Doe het licht uit.",
+   "x": "<ul class=\"x-list\"><li>Stam van doen: <b>doe</b>.</li><li>Uitdoen is scheidbaar: Doe het licht <b>uit</b>.</li></ul>",
+   "en": "Turn the light off.",
+   "rule": "scheidbaar: stam vooraan, deeltje achteraan"
+  },
+  {
+   "q": "Je moet niet te laat komen. (Maak er een gebiedende wijs van)",
+   "a": [
+    "Kom niet te laat.",
+    "Kom niet te laat!"
+   ],
+   "show": "Kom niet te laat.",
+   "x": "<ul class=\"x-list\"><li>Stam van komen: <b>kom</b>, met één o.</li><li><b>niet</b> komt direct na het werkwoord.</li></ul>",
+   "en": "Don't be late.",
+   "rule": "gebiedende wijs = stam"
+  },
+  {
+   "q": "Je moet goed opletten. (Maak er een gebiedende wijs van)",
+   "a": [
+    "Let goed op.",
+    "Let goed op!"
+   ],
+   "show": "Let goed op.",
+   "x": "<ul class=\"x-list\"><li>Stam van letten: <b>let</b> (één t aan het eind).</li><li>Opletten is scheidbaar: Let goed <b>op</b>.</li></ul>",
+   "en": "Pay close attention.",
+   "rule": "scheidbaar: stam vooraan, deeltje achteraan"
+  },
+  {
+   "q": "Je moet je huiswerk maken. (Maak er een gebiedende wijs van)",
+   "a": [
+    "Maak je huiswerk.",
+    "Maak je huiswerk!"
+   ],
+   "show": "Maak je huiswerk.",
+   "x": "<ul class=\"x-list\"><li>Stam van maken: <b>maak</b> (twee a's, want de klank blijft lang).</li><li><s>Mak</s> zou een korte a zijn.</li></ul>",
+   "en": "Do your homework.",
+   "rule": "gebiedende wijs = stam"
+  },
+  {
+   "q": "Jullie moeten opschieten. (Maak er een gebiedende wijs van)",
+   "a": [
+    "Schiet op.",
+    "Schiet op!"
+   ],
+   "show": "Schiet op.",
+   "x": "<ul class=\"x-list\"><li>Ook tegen meer mensen gebruik je gewoon de <b>stam</b>: <b>Schiet op!</b></li><li>Opschieten is scheidbaar: <b>op</b> naar achteren.</li></ul>",
+   "en": "Hurry up.",
+   "rule": "scheidbaar: stam vooraan, deeltje achteraan"
+  },
+  {
+   "q": "Je moet de groente in kleine stukjes snijden. (Maak er een gebiedende wijs van)",
+   "a": [
+    "Snijd de groente in kleine stukjes.",
+    "Snijd de groente in kleine stukjes!",
+    "Snij de groente in kleine stukjes.",
+    "Snij de groente in kleine stukjes!"
+   ],
+   "show": "Snijd de groente in kleine stukjes.",
+   "x": "<ul class=\"x-list\"><li>Stam van snijden: <b>snijd</b>. In de spreektaal hoor je ook <b>snij</b>.</li><li>Het werkwoord staat vooraan, de rest van de zin blijft hetzelfde.</li></ul>",
+   "en": "Cut the vegetables into small pieces.",
+   "rule": "gebiedende wijs = stam"
+  },
+  {
+   "q": "Je moet me even helpen. (Maak er een gebiedende wijs van)",
+   "a": [
+    "Help me even.",
+    "Help me even!"
+   ],
+   "show": "Help me even.",
+   "x": "<ul class=\"x-list\"><li>Stam van helpen: <b>help</b>.</li><li><b>me</b> komt direct na het werkwoord.</li></ul>",
+   "en": "Help me for a moment.",
+   "rule": "gebiedende wijs = stam"
+  },
+  {
+   "q": "Je moet je telefoon wegleggen. (Maak er een gebiedende wijs van)",
+   "a": [
+    "Leg je telefoon weg.",
+    "Leg je telefoon weg!"
+   ],
+   "show": "Leg je telefoon weg.",
+   "x": "<ul class=\"x-list\"><li>Stam van leggen: <b>leg</b> (één g).</li><li>Wegleggen is scheidbaar: Leg je telefoon <b>weg</b>.</li></ul>",
+   "en": "Put your phone away.",
+   "rule": "scheidbaar: stam vooraan, deeltje achteraan"
+  },
+  {
+   "q": "U moet hier wachten. (beleefd, met u)",
+   "a": [
+    "Wacht u hier maar.",
+    "Wacht u hier maar!",
+    "Wacht u hier.",
+    "Wacht u hier!",
+    "Wacht hier, alstublieft.",
+    "Wacht hier, alstublieft!",
+    "Wacht hier alstublieft.",
+    "Wacht hier alstublieft!",
+    "Wacht u hier, alstublieft.",
+    "Wacht u hier, alstublieft!",
+    "Wacht u hier alstublieft.",
+    "Wacht u hier alstublieft!",
+    "Wacht u hier maar, alstublieft.",
+    "Wacht u hier maar, alstublieft!",
+    "Wacht u hier maar alstublieft.",
+    "Wacht u hier maar alstublieft!"
+   ],
+   "show": "Wacht u hier maar.",
+   "x": "<ul class=\"x-list\"><li>Beleefd: werkwoord + <b>u</b>: <b>Wacht u</b> hier maar. <b>maar</b> maakt het vriendelijker.</li><li>Of gewoon de stam met <b>alstublieft</b>: Wacht hier, alstublieft.</li></ul>",
+   "en": "Please wait here.",
+   "rule": "beleefd: stam + t + u"
+  },
+  {
+   "q": "U moet gaan zitten. (beleefd, met u)",
+   "a": [
+    "Gaat u zitten.",
+    "Gaat u zitten!",
+    "Gaat u maar zitten.",
+    "Gaat u maar zitten!",
+    "Ga zitten, alstublieft.",
+    "Ga zitten, alstublieft!",
+    "Ga zitten alstublieft.",
+    "Ga zitten alstublieft!",
+    "Gaat u zitten, alstublieft.",
+    "Gaat u zitten, alstublieft!",
+    "Gaat u zitten alstublieft.",
+    "Gaat u zitten alstublieft!"
+   ],
+   "show": "Gaat u zitten.",
+   "x": "<ul class=\"x-list\"><li>Met <b>u</b> erachter krijgt het werkwoord een <b>-t</b>: <b>Gaat u</b> zitten.</li><li><s>Ga u zitten</s> is fout: met u erbij is het gaat. Zonder u kan: Ga zitten, alstublieft.</li></ul>",
+   "en": "Please sit down.",
+   "rule": "beleefd: stam + t + u"
+  },
+  {
+   "q": "U moet binnenkomen. (beleefd, met u)",
+   "a": [
+    "Komt u binnen.",
+    "Komt u binnen!",
+    "Komt u maar binnen.",
+    "Komt u maar binnen!",
+    "Kom binnen, alstublieft.",
+    "Kom binnen, alstublieft!",
+    "Kom binnen alstublieft.",
+    "Kom binnen alstublieft!",
+    "Komt u binnen, alstublieft.",
+    "Komt u binnen, alstublieft!",
+    "Komt u binnen alstublieft.",
+    "Komt u binnen alstublieft!"
+   ],
+   "show": "Komt u binnen.",
+   "x": "<ul class=\"x-list\"><li>Met <b>u</b>: stam + <b>t</b>: <b>Komt u</b> maar binnen.</li><li><s>Kom u binnen</s> is fout. <b>binnen</b> blijft achteraan.</li></ul>",
+   "en": "Please come in.",
+   "rule": "beleefd: stam + t + u"
+  },
+  {
+   "q": "U moet dit formulier invullen. (beleefd, met u)",
+   "a": [
+    "Vult u dit formulier in.",
+    "Vult u dit formulier in!",
+    "Vult u dit formulier maar in.",
+    "Vult u dit formulier maar in!",
+    "Vul dit formulier in, alstublieft.",
+    "Vul dit formulier in, alstublieft!",
+    "Vul dit formulier in alstublieft.",
+    "Vul dit formulier in alstublieft!",
+    "Vult u dit formulier in, alstublieft.",
+    "Vult u dit formulier in, alstublieft!",
+    "Vult u dit formulier in alstublieft.",
+    "Vult u dit formulier in alstublieft!"
+   ],
+   "show": "Vult u dit formulier in.",
+   "x": "<ul class=\"x-list\"><li>Met <b>u</b>: stam + <b>t</b>: <b>Vult u</b>.</li><li>Invullen is scheidbaar: <b>in</b> gaat naar het eind.</li></ul>",
+   "en": "Please fill in this form.",
+   "rule": "beleefd: stam + t + u"
+  },
+  {
+   "q": "U moet uw paspoort laten zien. (beleefd, met u)",
+   "a": [
+    "Laat u uw paspoort maar zien.",
+    "Laat u uw paspoort maar zien!",
+    "Laat u uw paspoort zien.",
+    "Laat u uw paspoort zien!",
+    "Laat uw paspoort zien, alstublieft.",
+    "Laat uw paspoort zien, alstublieft!",
+    "Laat uw paspoort zien alstublieft.",
+    "Laat uw paspoort zien alstublieft!",
+    "Laat u uw paspoort zien, alstublieft.",
+    "Laat u uw paspoort zien, alstublieft!",
+    "Laat u uw paspoort zien alstublieft.",
+    "Laat u uw paspoort zien alstublieft!"
+   ],
+   "show": "Laat u uw paspoort maar zien.",
+   "x": "<ul class=\"x-list\"><li>Stam van laten: <b>laat</b>; die eindigt al op t, dus <b>Laat u</b>.</li><li><b>zien</b> blijft achteraan, net als in de gewone zin.</li></ul>",
+   "en": "Please show your passport.",
+   "rule": "beleefd: stam + t + u"
+  },
+  {
+   "q": "Je moet niet bang zijn. (Maak er een gebiedende wijs van)",
+   "a": [
+    "Wees niet bang.",
+    "Wees niet bang!"
+   ],
+   "show": "Wees niet bang.",
+   "x": "<ul class=\"x-list\"><li>Zijn wordt <b>wees</b>.</li><li><b>niet</b> komt direct erna: Wees <b>niet</b> bang.</li></ul>",
+   "en": "Don't be afraid.",
+   "rule": "zijn: wees"
+  }
+ ],
+ "verkleinwoord": {
+  "_about": "Verkleinwoord typen: woord met lidwoord, verkleinwoord(en) in a (met en zonder het), rule = id in rules.",
+  "rules": {
+   "je": {
+    "t": "-je",
+    "x": "<ul class=\"x-list\"><li>Na de meeste medeklinkers: <b>-je</b> erachter.</li><li>Vooral na b, d, f, g, k, p, s, t, ch: huis<b>je</b>, boek<b>je</b>, hond<b>je</b>.</li></ul>"
+   },
+   "tje": {
+    "t": "-tje",
+    "x": "<ul class=\"x-list\"><li>Na een klinker: auto<b>otje</b>, oma<b>atje</b> (lange a, o, u worden dubbel).</li><li>Na een lange klank + l, n, r, w: stoel<b>tje</b>, deur<b>tje</b>, schoen<b>tje</b>.</li><li>Na een toonloze -el, -en, -er: tafel<b>tje</b>, keuken<b>tje</b>, kamer<b>tje</b>.</li></ul>"
+   },
+   "pje": {
+    "t": "-pje",
+    "x": "<ul class=\"x-list\"><li>Na een <b>m</b> met een lange klank ervoor: boom<b>pje</b>, raam<b>pje</b>.</li><li>Ook na -lm, -rm en een toonloze -em: film<b>pje</b>, arm<b>pje</b>, bezem<b>pje</b>.</li><li>De p maakt de overgang van m naar j makkelijker om te zeggen.</li></ul>"
+   },
+   "etje": {
+    "t": "-etje",
+    "x": "<ul class=\"x-list\"><li>Korte klank + één l, m, n, r of ng aan het eind: <b>-etje</b>.</li><li>Bij l, m, n, r gaat de medeklinker dubbel: bal, ba<b>lletje</b>; kam, ka<b>mmetje</b>.</li><li>Bij ng: ring, ring<b>etje</b>.</li></ul>"
+   },
+   "kje": {
+    "t": "-kje",
+    "x": "<ul class=\"x-list\"><li>Woorden op <b>-ing</b> zonder klemtoon op die laatste lettergreep: de g valt weg en er komt <b>-kje</b>.</li><li>ko<b>ning</b>: koni<b>nkje</b>; wandeling: wandeli<b>nkje</b>.</li></ul>"
+   },
+   "irregular": {
+    "t": "onregelmatig",
+    "x": "<ul class=\"x-list\"><li>Een paar korte woorden krijgen een <b>lange klank</b>: glas, gl<b>aa</b>sje; schip, sch<b>ee</b>pje; blad, bl<b>aa</b>dje; gat, g<b>aa</b>tje; pad, p<b>aa</b>dje.</li><li>Korte klank + g: g dubbel + <b>-etje</b>: weg, we<b>ggetje</b>; brug, bru<b>ggetje</b>.</li><li>Apart: jongen, jo<b>ngetje</b>.</li></ul>"
+   }
+  },
+  "words": [
+   {
+    "nl": "het huis",
+    "a": [
+     "het huisje",
+     "huisje"
+    ],
+    "en": "the little house",
+    "rule": "je",
+    "x": "<ul class=\"x-list\"><li>Eindigt op een gewone medeklinker: <b>-je</b>.</li><li>Een verkleinwoord is altijd een <b>het</b>-woord: <b>het huisje</b>.</li></ul>"
+   },
+   {
+    "nl": "het boek",
+    "a": [
+     "het boekje",
+     "boekje"
+    ],
+    "en": "the little book",
+    "rule": "je",
+    "x": "<ul class=\"x-list\"><li>Eindigt op een gewone medeklinker: <b>-je</b>.</li><li>Een verkleinwoord is altijd een <b>het</b>-woord: <b>het boekje</b>.</li></ul>"
+   },
+   {
+    "nl": "de hond",
+    "a": [
+     "het hondje",
+     "hondje"
+    ],
+    "en": "the little dog",
+    "rule": "je",
+    "x": "<ul class=\"x-list\"><li>Eindigt op een gewone medeklinker: <b>-je</b>.</li><li>Een verkleinwoord is altijd een <b>het</b>-woord: <b>het hondje</b>.</li></ul>"
+   },
+   {
+    "nl": "het brood",
+    "a": [
+     "het broodje",
+     "broodje"
+    ],
+    "en": "the bread roll (sandwich)",
+    "rule": "je",
+    "x": "<ul class=\"x-list\"><li>Eindigt op een gewone medeklinker: <b>-je</b>.</li><li>Een verkleinwoord is altijd een <b>het</b>-woord: <b>het broodje</b>.</li></ul>"
+   },
+   {
+    "nl": "de kop",
+    "a": [
+     "het kopje",
+     "kopje"
+    ],
+    "en": "the cup",
+    "rule": "je",
+    "x": "<ul class=\"x-list\"><li>Eindigt op een gewone medeklinker: <b>-je</b>.</li><li>Een verkleinwoord is altijd een <b>het</b>-woord: <b>het kopje</b>.</li></ul>"
+   },
+   {
+    "nl": "de kat",
+    "a": [
+     "het katje",
+     "katje"
+    ],
+    "en": "the little cat",
+    "rule": "je",
+    "x": "<ul class=\"x-list\"><li>Eindigt op een gewone medeklinker: <b>-je</b>.</li><li>Een verkleinwoord is altijd een <b>het</b>-woord: <b>het katje</b>.</li></ul>"
+   },
+   {
+    "nl": "het bed",
+    "a": [
+     "het bedje",
+     "bedje"
+    ],
+    "en": "the little bed",
+    "rule": "je",
+    "x": "<ul class=\"x-list\"><li>Eindigt op een gewone medeklinker: <b>-je</b>.</li><li>Een verkleinwoord is altijd een <b>het</b>-woord: <b>het bedje</b>.</li></ul>"
+   },
+   {
+    "nl": "de tas",
+    "a": [
+     "het tasje",
+     "tasje"
+    ],
+    "en": "the little bag",
+    "rule": "je",
+    "x": "<ul class=\"x-list\"><li>Eindigt op een gewone medeklinker: <b>-je</b>.</li><li>Een verkleinwoord is altijd een <b>het</b>-woord: <b>het tasje</b>.</li></ul>"
+   },
+   {
+    "nl": "de fles",
+    "a": [
+     "het flesje",
+     "flesje"
+    ],
+    "en": "the little bottle",
+    "rule": "je",
+    "x": "<ul class=\"x-list\"><li>Eindigt op een gewone medeklinker: <b>-je</b>.</li><li>Een verkleinwoord is altijd een <b>het</b>-woord: <b>het flesje</b>.</li></ul>"
+   },
+   {
+    "nl": "de brief",
+    "a": [
+     "het briefje",
+     "briefje"
+    ],
+    "en": "the little letter",
+    "rule": "je",
+    "x": "<ul class=\"x-list\"><li>Eindigt op een gewone medeklinker: <b>-je</b>.</li><li>Een verkleinwoord is altijd een <b>het</b>-woord: <b>het briefje</b>.</li></ul>"
+   },
+   {
+    "nl": "de kast",
+    "a": [
+     "het kastje",
+     "kastje"
+    ],
+    "en": "the little cupboard",
+    "rule": "je",
+    "x": "<ul class=\"x-list\"><li>Eindigt op een gewone medeklinker: <b>-je</b>.</li><li>Een verkleinwoord is altijd een <b>het</b>-woord: <b>het kastje</b>.</li></ul>"
+   },
+   {
+    "nl": "de zak",
+    "a": [
+     "het zakje",
+     "zakje"
+    ],
+    "en": "the little bag (sack)",
+    "rule": "je",
+    "x": "<ul class=\"x-list\"><li>Eindigt op een gewone medeklinker: <b>-je</b>.</li><li>Een verkleinwoord is altijd een <b>het</b>-woord: <b>het zakje</b>.</li></ul>"
+   },
+   {
+    "nl": "de lamp",
+    "a": [
+     "het lampje",
+     "lampje"
+    ],
+    "en": "the little lamp",
+    "rule": "je",
+    "x": "<ul class=\"x-list\"><li>Eindigt op een gewone medeklinker: <b>-je</b>.</li><li>Een verkleinwoord is altijd een <b>het</b>-woord: <b>het lampje</b>.</li></ul>"
+   },
+   {
+    "nl": "het hart",
+    "a": [
+     "het hartje",
+     "hartje"
+    ],
+    "en": "the little heart",
+    "rule": "je",
+    "x": "<ul class=\"x-list\"><li>Eindigt op een gewone medeklinker: <b>-je</b>.</li><li>Een verkleinwoord is altijd een <b>het</b>-woord: <b>het hartje</b>.</li></ul>"
+   },
+   {
+    "nl": "de jurk",
+    "a": [
+     "het jurkje",
+     "jurkje"
+    ],
+    "en": "the little dress",
+    "rule": "je",
+    "x": "<ul class=\"x-list\"><li>Eindigt op een gewone medeklinker: <b>-je</b>.</li><li>Een verkleinwoord is altijd een <b>het</b>-woord: <b>het jurkje</b>.</li></ul>"
+   },
+   {
+    "nl": "de koek",
+    "a": [
+     "het koekje",
+     "koekje"
+    ],
+    "en": "the biscuit",
+    "rule": "je",
+    "x": "<ul class=\"x-list\"><li>Eindigt op een gewone medeklinker: <b>-je</b>.</li><li>Een verkleinwoord is altijd een <b>het</b>-woord: <b>het koekje</b>.</li></ul>"
+   },
+   {
+    "nl": "het dorp",
+    "a": [
+     "het dorpje",
+     "dorpje"
+    ],
+    "en": "the little village",
+    "rule": "je",
+    "x": "<ul class=\"x-list\"><li>Eindigt op een gewone medeklinker: <b>-je</b>.</li><li>Een verkleinwoord is altijd een <b>het</b>-woord: <b>het dorpje</b>.</li></ul>"
+   },
+   {
+    "nl": "de vis",
+    "a": [
+     "het visje",
+     "visje"
+    ],
+    "en": "the little fish",
+    "rule": "je",
+    "x": "<ul class=\"x-list\"><li>Eindigt op een gewone medeklinker: <b>-je</b>.</li><li>Een verkleinwoord is altijd een <b>het</b>-woord: <b>het visje</b>.</li></ul>"
+   },
+   {
+    "nl": "het feest",
+    "a": [
+     "het feestje",
+     "feestje"
+    ],
+    "en": "the little party",
+    "rule": "je",
+    "x": "<ul class=\"x-list\"><li>Eindigt op een gewone medeklinker: <b>-je</b>.</li><li>Een verkleinwoord is altijd een <b>het</b>-woord: <b>het feestje</b>.</li></ul>"
+   },
+   {
+    "nl": "de plant",
+    "a": [
+     "het plantje",
+     "plantje"
+    ],
+    "en": "the little plant",
+    "rule": "je",
+    "x": "<ul class=\"x-list\"><li>Eindigt op een gewone medeklinker: <b>-je</b>.</li><li>Een verkleinwoord is altijd een <b>het</b>-woord: <b>het plantje</b>.</li></ul>"
+   },
+   {
+    "nl": "de pop",
+    "a": [
+     "het popje",
+     "popje"
+    ],
+    "en": "the little doll",
+    "rule": "je",
+    "x": "<ul class=\"x-list\"><li>Eindigt op een gewone medeklinker: <b>-je</b>.</li><li>Een verkleinwoord is altijd een <b>het</b>-woord: <b>het popje</b>.</li></ul>"
+   },
+   {
+    "nl": "de hoed",
+    "a": [
+     "het hoedje",
+     "hoedje"
+    ],
+    "en": "the little hat",
+    "rule": "je",
+    "x": "<ul class=\"x-list\"><li>Eindigt op een gewone medeklinker: <b>-je</b>.</li><li>Een verkleinwoord is altijd een <b>het</b>-woord: <b>het hoedje</b>.</li></ul>"
+   },
+   {
+    "nl": "de auto",
+    "a": [
+     "het autootje",
+     "autootje"
+    ],
+    "en": "the little car",
+    "rule": "tje",
+    "x": "<ul class=\"x-list\"><li>Eindigt op een lange o: de o wordt dubbel + <b>-tje</b>.</li><li>Een verkleinwoord is altijd een <b>het</b>-woord: <b>het autootje</b>.</li></ul>"
+   },
+   {
+    "nl": "de oma",
+    "a": [
+     "het omaatje",
+     "omaatje"
+    ],
+    "en": "the little grandma",
+    "rule": "tje",
+    "x": "<ul class=\"x-list\"><li>Eindigt op een lange a: de a wordt dubbel + <b>-tje</b>.</li><li>Een verkleinwoord is altijd een <b>het</b>-woord: <b>het omaatje</b>.</li></ul>"
+   },
+   {
+    "nl": "de baby",
+    "a": [
+     "het baby'tje",
+     "baby'tje"
+    ],
+    "en": "the little baby",
+    "rule": "tje",
+    "x": "<ul class=\"x-list\"><li>Eindigt op y: apostrof + <b>-tje</b>.</li><li>Een verkleinwoord is altijd een <b>het</b>-woord: <b>het baby'tje</b>.</li></ul>"
+   },
+   {
+    "nl": "de la",
+    "a": [
+     "het laatje",
+     "laatje"
+    ],
+    "en": "the little drawer",
+    "rule": "tje",
+    "x": "<ul class=\"x-list\"><li>Eindigt op een lange a: aa + <b>-tje</b>.</li><li>Een verkleinwoord is altijd een <b>het</b>-woord: <b>het laatje</b>.</li></ul>"
+   },
+   {
+    "nl": "het menu",
+    "a": [
+     "het menuutje",
+     "menuutje"
+    ],
+    "en": "the little menu",
+    "rule": "tje",
+    "x": "<ul class=\"x-list\"><li>Eindigt op een lange u: uu + <b>-tje</b>.</li><li>Een verkleinwoord is altijd een <b>het</b>-woord: <b>het menuutje</b>.</li></ul>"
+   },
+   {
+    "nl": "het café",
+    "a": [
+     "het cafeetje",
+     "cafeetje"
+    ],
+    "en": "the little café",
+    "rule": "tje",
+    "x": "<ul class=\"x-list\"><li>Eindigt op een lange e: ee + <b>-tje</b>, zonder accent.</li><li>Een verkleinwoord is altijd een <b>het</b>-woord: <b>het cafeetje</b>.</li></ul>"
+   },
+   {
+    "nl": "het ei",
+    "a": [
+     "het eitje",
+     "eitje"
+    ],
+    "en": "the little egg",
+    "rule": "tje",
+    "x": "<ul class=\"x-list\"><li>Eindigt op een klinker (ei): <b>-tje</b>.</li><li>Een verkleinwoord is altijd een <b>het</b>-woord: <b>het eitje</b>.</li></ul>"
+   },
+   {
+    "nl": "de vrouw",
+    "a": [
+     "het vrouwtje",
+     "vrouwtje"
+    ],
+    "en": "the little woman",
+    "rule": "tje",
+    "x": "<ul class=\"x-list\"><li>Eindigt op -w: <b>-tje</b>.</li><li>Een verkleinwoord is altijd een <b>het</b>-woord: <b>het vrouwtje</b>.</li></ul>"
+   },
+   {
+    "nl": "de stoel",
+    "a": [
+     "het stoeltje",
+     "stoeltje"
+    ],
+    "en": "the little chair",
+    "rule": "tje",
+    "x": "<ul class=\"x-list\"><li>Lange klank (oe) + l: <b>-tje</b>.</li><li>Een verkleinwoord is altijd een <b>het</b>-woord: <b>het stoeltje</b>.</li></ul>"
+   },
+   {
+    "nl": "de deur",
+    "a": [
+     "het deurtje",
+     "deurtje"
+    ],
+    "en": "the little door",
+    "rule": "tje",
+    "x": "<ul class=\"x-list\"><li>Lange klank (eu) + r: <b>-tje</b>.</li><li>Een verkleinwoord is altijd een <b>het</b>-woord: <b>het deurtje</b>.</li></ul>"
+   },
+   {
+    "nl": "de tafel",
+    "a": [
+     "het tafeltje",
+     "tafeltje"
+    ],
+    "en": "the little table",
+    "rule": "tje",
+    "x": "<ul class=\"x-list\"><li>Toonloze -el: <b>-tje</b>.</li><li>Een verkleinwoord is altijd een <b>het</b>-woord: <b>het tafeltje</b>.</li></ul>"
+   },
+   {
+    "nl": "de vogel",
+    "a": [
+     "het vogeltje",
+     "vogeltje"
+    ],
+    "en": "the little bird",
+    "rule": "tje",
+    "x": "<ul class=\"x-list\"><li>Toonloze -el: <b>-tje</b>.</li><li>Een verkleinwoord is altijd een <b>het</b>-woord: <b>het vogeltje</b>.</li></ul>"
+   },
+   {
+    "nl": "de kamer",
+    "a": [
+     "het kamertje",
+     "kamertje"
+    ],
+    "en": "the little room",
+    "rule": "tje",
+    "x": "<ul class=\"x-list\"><li>Toonloze -er: <b>-tje</b>.</li><li>Een verkleinwoord is altijd een <b>het</b>-woord: <b>het kamertje</b>.</li></ul>"
+   },
+   {
+    "nl": "de keuken",
+    "a": [
+     "het keukentje",
+     "keukentje"
+    ],
+    "en": "the little kitchen",
+    "rule": "tje",
+    "x": "<ul class=\"x-list\"><li>Toonloze -en: <b>-tje</b>.</li><li>Een verkleinwoord is altijd een <b>het</b>-woord: <b>het keukentje</b>.</li></ul>"
+   },
+   {
+    "nl": "de zoon",
+    "a": [
+     "het zoontje",
+     "zoontje"
+    ],
+    "en": "the little son",
+    "rule": "tje",
+    "x": "<ul class=\"x-list\"><li>Lange klank (oo) + n: <b>-tje</b>.</li><li>Een verkleinwoord is altijd een <b>het</b>-woord: <b>het zoontje</b>.</li></ul>"
+   },
+   {
+    "nl": "de schoen",
+    "a": [
+     "het schoentje",
+     "schoentje"
+    ],
+    "en": "the little shoe",
+    "rule": "tje",
+    "x": "<ul class=\"x-list\"><li>Lange klank (oe) + n: <b>-tje</b>.</li><li>Een verkleinwoord is altijd een <b>het</b>-woord: <b>het schoentje</b>.</li></ul>"
+   },
+   {
+    "nl": "de tuin",
+    "a": [
+     "het tuintje",
+     "tuintje"
+    ],
+    "en": "the little garden",
+    "rule": "tje",
+    "x": "<ul class=\"x-list\"><li>Lange klank (ui) + n: <b>-tje</b>.</li><li>Een verkleinwoord is altijd een <b>het</b>-woord: <b>het tuintje</b>.</li></ul>"
+   },
+   {
+    "nl": "het uur",
+    "a": [
+     "het uurtje",
+     "uurtje"
+    ],
+    "en": "the short hour",
+    "rule": "tje",
+    "x": "<ul class=\"x-list\"><li>Lange klank (uu) + r: <b>-tje</b>.</li><li>Een verkleinwoord is altijd een <b>het</b>-woord: <b>het uurtje</b>.</li></ul>"
+   },
+   {
+    "nl": "het been",
+    "a": [
+     "het beentje",
+     "beentje"
+    ],
+    "en": "the little leg",
+    "rule": "tje",
+    "x": "<ul class=\"x-list\"><li>Lange klank (ee) + n: <b>-tje</b>.</li><li>Een verkleinwoord is altijd een <b>het</b>-woord: <b>het beentje</b>.</li></ul>"
+   },
+   {
+    "nl": "de trein",
+    "a": [
+     "het treintje",
+     "treintje"
+    ],
+    "en": "the little train",
+    "rule": "tje",
+    "x": "<ul class=\"x-list\"><li>Lange klank (ei) + n: <b>-tje</b>.</li><li>Een verkleinwoord is altijd een <b>het</b>-woord: <b>het treintje</b>.</li></ul>"
+   },
+   {
+    "nl": "de knie",
+    "a": [
+     "het knietje",
+     "knietje"
+    ],
+    "en": "the little knee",
+    "rule": "tje",
+    "x": "<ul class=\"x-list\"><li>Eindigt op een klinker (ie): <b>-tje</b>.</li><li>Een verkleinwoord is altijd een <b>het</b>-woord: <b>het knietje</b>.</li></ul>"
+   },
+   {
+    "nl": "de koe",
+    "a": [
+     "het koetje",
+     "koetje"
+    ],
+    "en": "the little cow",
+    "rule": "tje",
+    "x": "<ul class=\"x-list\"><li>Eindigt op een klinker (oe): <b>-tje</b>.</li><li>Een verkleinwoord is altijd een <b>het</b>-woord: <b>het koetje</b>.</li></ul>"
+   },
+   {
+    "nl": "de mouw",
+    "a": [
+     "het mouwtje",
+     "mouwtje"
+    ],
+    "en": "the little sleeve",
+    "rule": "tje",
+    "x": "<ul class=\"x-list\"><li>Eindigt op -w: <b>-tje</b>.</li><li>Een verkleinwoord is altijd een <b>het</b>-woord: <b>het mouwtje</b>.</li></ul>"
+   },
+   {
+    "nl": "de appel",
+    "a": [
+     "het appeltje",
+     "appeltje"
+    ],
+    "en": "the little apple",
+    "rule": "tje",
+    "x": "<ul class=\"x-list\"><li>Toonloze -el: <b>-tje</b>.</li><li>Een verkleinwoord is altijd een <b>het</b>-woord: <b>het appeltje</b>.</li></ul>"
+   },
+   {
+    "nl": "de sleutel",
+    "a": [
+     "het sleuteltje",
+     "sleuteltje"
+    ],
+    "en": "the little key",
+    "rule": "tje",
+    "x": "<ul class=\"x-list\"><li>Toonloze -el: <b>-tje</b>.</li><li>Een verkleinwoord is altijd een <b>het</b>-woord: <b>het sleuteltje</b>.</li></ul>"
+   },
+   {
+    "nl": "het kussen",
+    "a": [
+     "het kussentje",
+     "kussentje"
+    ],
+    "en": "the little cushion",
+    "rule": "tje",
+    "x": "<ul class=\"x-list\"><li>Toonloze -en: <b>-tje</b>.</li><li>Een verkleinwoord is altijd een <b>het</b>-woord: <b>het kussentje</b>.</li></ul>"
+   },
+   {
+    "nl": "de emmer",
+    "a": [
+     "het emmertje",
+     "emmertje"
+    ],
+    "en": "the little bucket",
+    "rule": "tje",
+    "x": "<ul class=\"x-list\"><li>Toonloze -er: <b>-tje</b>.</li><li>Een verkleinwoord is altijd een <b>het</b>-woord: <b>het emmertje</b>.</li></ul>"
+   },
+   {
+    "nl": "de spiegel",
+    "a": [
+     "het spiegeltje",
+     "spiegeltje"
+    ],
+    "en": "the little mirror",
+    "rule": "tje",
+    "x": "<ul class=\"x-list\"><li>Toonloze -el: <b>-tje</b>.</li><li>Een verkleinwoord is altijd een <b>het</b>-woord: <b>het spiegeltje</b>.</li></ul>"
+   },
+   {
+    "nl": "de boom",
+    "a": [
+     "het boompje",
+     "boompje"
+    ],
+    "en": "the little tree",
+    "rule": "pje",
+    "x": "<ul class=\"x-list\"><li>Lange klank (oo) + m: <b>-pje</b>.</li><li>Een verkleinwoord is altijd een <b>het</b>-woord: <b>het boompje</b>.</li></ul>"
+   },
+   {
+    "nl": "het raam",
+    "a": [
+     "het raampje",
+     "raampje"
+    ],
+    "en": "the little window",
+    "rule": "pje",
+    "x": "<ul class=\"x-list\"><li>Lange klank (aa) + m: <b>-pje</b>.</li><li>Een verkleinwoord is altijd een <b>het</b>-woord: <b>het raampje</b>.</li></ul>"
+   },
+   {
+    "nl": "de bezem",
+    "a": [
+     "het bezempje",
+     "bezempje"
+    ],
+    "en": "the little broom",
+    "rule": "pje",
+    "x": "<ul class=\"x-list\"><li>Toonloze -em: <b>-pje</b>.</li><li>Een verkleinwoord is altijd een <b>het</b>-woord: <b>het bezempje</b>.</li></ul>"
+   },
+   {
+    "nl": "de film",
+    "a": [
+     "het filmpje",
+     "filmpje"
+    ],
+    "en": "the short video",
+    "rule": "pje",
+    "x": "<ul class=\"x-list\"><li>Eindigt op -lm: <b>-pje</b>.</li><li>Een verkleinwoord is altijd een <b>het</b>-woord: <b>het filmpje</b>.</li></ul>"
+   },
+   {
+    "nl": "de arm",
+    "a": [
+     "het armpje",
+     "armpje"
+    ],
+    "en": "the little arm",
+    "rule": "pje",
+    "x": "<ul class=\"x-list\"><li>Eindigt op -rm: <b>-pje</b>.</li><li>Een verkleinwoord is altijd een <b>het</b>-woord: <b>het armpje</b>.</li></ul>"
+   },
+   {
+    "nl": "de duim",
+    "a": [
+     "het duimpje",
+     "duimpje"
+    ],
+    "en": "the little thumb",
+    "rule": "pje",
+    "x": "<ul class=\"x-list\"><li>Lange klank (ui) + m: <b>-pje</b>.</li><li>Een verkleinwoord is altijd een <b>het</b>-woord: <b>het duimpje</b>.</li></ul>"
+   },
+   {
+    "nl": "de droom",
+    "a": [
+     "het droompje",
+     "droompje"
+    ],
+    "en": "the little dream",
+    "rule": "pje",
+    "x": "<ul class=\"x-list\"><li>Lange klank (oo) + m: <b>-pje</b>.</li><li>Een verkleinwoord is altijd een <b>het</b>-woord: <b>het droompje</b>.</li></ul>"
+   },
+   {
+    "nl": "de naam",
+    "a": [
+     "het naampje",
+     "naampje"
+    ],
+    "en": "the little name",
+    "rule": "pje",
+    "x": "<ul class=\"x-list\"><li>Lange klank (aa) + m: <b>-pje</b>.</li><li>Een verkleinwoord is altijd een <b>het</b>-woord: <b>het naampje</b>.</li></ul>"
+   },
+   {
+    "nl": "de riem",
+    "a": [
+     "het riempje",
+     "riempje"
+    ],
+    "en": "the little belt",
+    "rule": "pje",
+    "x": "<ul class=\"x-list\"><li>Lange klank (ie) + m: <b>-pje</b>.</li><li>Een verkleinwoord is altijd een <b>het</b>-woord: <b>het riempje</b>.</li></ul>"
+   },
+   {
+    "nl": "de bal",
+    "a": [
+     "het balletje",
+     "balletje"
+    ],
+    "en": "the little ball",
+    "rule": "etje",
+    "x": "<ul class=\"x-list\"><li>Korte a + l: l dubbel + <b>-etje</b>.</li><li>Een verkleinwoord is altijd een <b>het</b>-woord: <b>het balletje</b>.</li></ul>"
+   },
+   {
+    "nl": "de kam",
+    "a": [
+     "het kammetje",
+     "kammetje"
+    ],
+    "en": "the little comb",
+    "rule": "etje",
+    "x": "<ul class=\"x-list\"><li>Korte a + m: m dubbel + <b>-etje</b>.</li><li>Een verkleinwoord is altijd een <b>het</b>-woord: <b>het kammetje</b>.</li></ul>"
+   },
+   {
+    "nl": "de ring",
+    "a": [
+     "het ringetje",
+     "ringetje"
+    ],
+    "en": "the little ring",
+    "rule": "etje",
+    "x": "<ul class=\"x-list\"><li>Korte i + ng: <b>-etje</b>.</li><li>Een verkleinwoord is altijd een <b>het</b>-woord: <b>het ringetje</b>.</li></ul>"
+   },
+   {
+    "nl": "de pan",
+    "a": [
+     "het pannetje",
+     "pannetje"
+    ],
+    "en": "the little pan",
+    "rule": "etje",
+    "x": "<ul class=\"x-list\"><li>Korte a + n: n dubbel + <b>-etje</b>.</li><li>Een verkleinwoord is altijd een <b>het</b>-woord: <b>het pannetje</b>.</li></ul>"
+   },
+   {
+    "nl": "de man",
+    "a": [
+     "het mannetje",
+     "mannetje"
+    ],
+    "en": "the little man",
+    "rule": "etje",
+    "x": "<ul class=\"x-list\"><li>Korte a + n: n dubbel + <b>-etje</b>.</li><li>Een verkleinwoord is altijd een <b>het</b>-woord: <b>het mannetje</b>.</li></ul>"
+   },
+   {
+    "nl": "de bel",
+    "a": [
+     "het belletje",
+     "belletje"
+    ],
+    "en": "the little bell",
+    "rule": "etje",
+    "x": "<ul class=\"x-list\"><li>Korte e + l: l dubbel + <b>-etje</b>.</li><li>Een verkleinwoord is altijd een <b>het</b>-woord: <b>het belletje</b>.</li></ul>"
+   },
+   {
+    "nl": "de pen",
+    "a": [
+     "het pennetje",
+     "pennetje"
+    ],
+    "en": "the little pen",
+    "rule": "etje",
+    "x": "<ul class=\"x-list\"><li>Korte e + n: n dubbel + <b>-etje</b>.</li><li>Een verkleinwoord is altijd een <b>het</b>-woord: <b>het pennetje</b>.</li></ul>"
+   },
+   {
+    "nl": "de ster",
+    "a": [
+     "het sterretje",
+     "sterretje"
+    ],
+    "en": "the little star",
+    "rule": "etje",
+    "x": "<ul class=\"x-list\"><li>Korte e + r: r dubbel + <b>-etje</b>.</li><li>Een verkleinwoord is altijd een <b>het</b>-woord: <b>het sterretje</b>.</li></ul>"
+   },
+   {
+    "nl": "de bon",
+    "a": [
+     "het bonnetje",
+     "bonnetje"
+    ],
+    "en": "the receipt",
+    "rule": "etje",
+    "x": "<ul class=\"x-list\"><li>Korte o + n: n dubbel + <b>-etje</b>.</li><li>Een verkleinwoord is altijd een <b>het</b>-woord: <b>het bonnetje</b>.</li></ul>"
+   },
+   {
+    "nl": "het ding",
+    "a": [
+     "het dingetje",
+     "dingetje"
+    ],
+    "en": "the little thing",
+    "rule": "etje",
+    "x": "<ul class=\"x-list\"><li>Korte i + ng: <b>-etje</b>.</li><li>Een verkleinwoord is altijd een <b>het</b>-woord: <b>het dingetje</b>.</li></ul>"
+   },
+   {
+    "nl": "de tong",
+    "a": [
+     "het tongetje",
+     "tongetje"
+    ],
+    "en": "the little tongue",
+    "rule": "etje",
+    "x": "<ul class=\"x-list\"><li>Korte o + ng: <b>-etje</b>.</li><li>Een verkleinwoord is altijd een <b>het</b>-woord: <b>het tongetje</b>.</li></ul>"
+   },
+   {
+    "nl": "de zon",
+    "a": [
+     "het zonnetje",
+     "zonnetje"
+    ],
+    "en": "the little sun",
+    "rule": "etje",
+    "x": "<ul class=\"x-list\"><li>Korte o + n: n dubbel + <b>-etje</b>.</li><li>Een verkleinwoord is altijd een <b>het</b>-woord: <b>het zonnetje</b>.</li></ul>"
+   },
+   {
+    "nl": "de stem",
+    "a": [
+     "het stemmetje",
+     "stemmetje"
+    ],
+    "en": "the little voice",
+    "rule": "etje",
+    "x": "<ul class=\"x-list\"><li>Korte e + m: m dubbel + <b>-etje</b>.</li><li>Een verkleinwoord is altijd een <b>het</b>-woord: <b>het stemmetje</b>.</li></ul>"
+   },
+   {
+    "nl": "de kom",
+    "a": [
+     "het kommetje",
+     "kommetje"
+    ],
+    "en": "the little bowl",
+    "rule": "etje",
+    "x": "<ul class=\"x-list\"><li>Korte o + m: m dubbel + <b>-etje</b>.</li><li>Een verkleinwoord is altijd een <b>het</b>-woord: <b>het kommetje</b>.</li></ul>"
+   },
+   {
+    "nl": "de bril",
+    "a": [
+     "het brilletje",
+     "brilletje"
+    ],
+    "en": "the little glasses",
+    "rule": "etje",
+    "x": "<ul class=\"x-list\"><li>Korte i + l: l dubbel + <b>-etje</b>.</li><li>Een verkleinwoord is altijd een <b>het</b>-woord: <b>het brilletje</b>.</li></ul>"
+   },
+   {
+    "nl": "de koning",
+    "a": [
+     "het koninkje",
+     "koninkje"
+    ],
+    "en": "the little king",
+    "rule": "kje",
+    "x": "<ul class=\"x-list\"><li>-ing zonder klemtoon: g valt weg, <b>-kje</b> erachter.</li><li>Een verkleinwoord is altijd een <b>het</b>-woord: <b>het koninkje</b>.</li></ul>"
+   },
+   {
+    "nl": "de woning",
+    "a": [
+     "het woninkje",
+     "woninkje"
+    ],
+    "en": "the little home",
+    "rule": "kje",
+    "x": "<ul class=\"x-list\"><li>-ing zonder klemtoon: g valt weg, <b>-kje</b> erachter.</li><li>Een verkleinwoord is altijd een <b>het</b>-woord: <b>het woninkje</b>.</li></ul>"
+   },
+   {
+    "nl": "de ketting",
+    "a": [
+     "het kettinkje",
+     "kettinkje"
+    ],
+    "en": "the little necklace",
+    "rule": "kje",
+    "x": "<ul class=\"x-list\"><li>-ing zonder klemtoon: g valt weg, <b>-kje</b> erachter.</li><li>Een verkleinwoord is altijd een <b>het</b>-woord: <b>het kettinkje</b>.</li></ul>"
+   },
+   {
+    "nl": "de leerling",
+    "a": [
+     "het leerlinkje",
+     "leerlinkje"
+    ],
+    "en": "the little pupil",
+    "rule": "kje",
+    "x": "<ul class=\"x-list\"><li>-ing zonder klemtoon: g valt weg, <b>-kje</b> erachter.</li><li>Een verkleinwoord is altijd een <b>het</b>-woord: <b>het leerlinkje</b>.</li></ul>"
+   },
+   {
+    "nl": "de haring",
+    "a": [
+     "het harinkje",
+     "harinkje"
+    ],
+    "en": "the little herring",
+    "rule": "kje",
+    "x": "<ul class=\"x-list\"><li>-ing zonder klemtoon: g valt weg, <b>-kje</b> erachter.</li><li>Een verkleinwoord is altijd een <b>het</b>-woord: <b>het harinkje</b>.</li></ul>"
+   },
+   {
+    "nl": "de wandeling",
+    "a": [
+     "het wandelinkje",
+     "wandelinkje"
+    ],
+    "en": "the short walk",
+    "rule": "kje",
+    "x": "<ul class=\"x-list\"><li>-ing zonder klemtoon: g valt weg, <b>-kje</b> erachter.</li><li>Een verkleinwoord is altijd een <b>het</b>-woord: <b>het wandelinkje</b>.</li></ul>"
+   },
+   {
+    "nl": "het glas",
+    "a": [
+     "het glaasje",
+     "glaasje"
+    ],
+    "en": "the little glass",
+    "rule": "irregular",
+    "x": "<ul class=\"x-list\"><li>Korte a wordt lang: gl<b>aa</b>sje.</li><li>Een verkleinwoord is altijd een <b>het</b>-woord: <b>het glaasje</b>.</li></ul>"
+   },
+   {
+    "nl": "het schip",
+    "a": [
+     "het scheepje",
+     "scheepje"
+    ],
+    "en": "the little ship",
+    "rule": "irregular",
+    "x": "<ul class=\"x-list\"><li>Korte i wordt <b>ee</b>: sch<b>ee</b>pje.</li><li>Een verkleinwoord is altijd een <b>het</b>-woord: <b>het scheepje</b>.</li></ul>"
+   },
+   {
+    "nl": "het blad",
+    "a": [
+     "het blaadje",
+     "blaadje"
+    ],
+    "en": "the little leaf",
+    "rule": "irregular",
+    "x": "<ul class=\"x-list\"><li>Korte a wordt lang: bl<b>aa</b>dje.</li><li>Een verkleinwoord is altijd een <b>het</b>-woord: <b>het blaadje</b>.</li></ul>"
+   },
+   {
+    "nl": "het gat",
+    "a": [
+     "het gaatje",
+     "gaatje"
+    ],
+    "en": "the little hole",
+    "rule": "irregular",
+    "x": "<ul class=\"x-list\"><li>Korte a wordt lang: g<b>aa</b>tje.</li><li>Een verkleinwoord is altijd een <b>het</b>-woord: <b>het gaatje</b>.</li></ul>"
+   },
+   {
+    "nl": "het pad",
+    "a": [
+     "het paadje",
+     "paadje"
+    ],
+    "en": "the little path",
+    "rule": "irregular",
+    "x": "<ul class=\"x-list\"><li>Korte a wordt lang: p<b>aa</b>dje.</li><li>Een verkleinwoord is altijd een <b>het</b>-woord: <b>het paadje</b>.</li></ul>"
+   },
+   {
+    "nl": "de weg",
+    "a": [
+     "het weggetje",
+     "weggetje"
+    ],
+    "en": "the little road",
+    "rule": "irregular",
+    "x": "<ul class=\"x-list\"><li>Korte e + g: g dubbel + <b>-etje</b>.</li><li>Een verkleinwoord is altijd een <b>het</b>-woord: <b>het weggetje</b>.</li></ul>"
+   },
+   {
+    "nl": "de brug",
+    "a": [
+     "het bruggetje",
+     "bruggetje"
+    ],
+    "en": "the little bridge",
+    "rule": "irregular",
+    "x": "<ul class=\"x-list\"><li>Korte u + g: g dubbel + <b>-etje</b>.</li><li>Een verkleinwoord is altijd een <b>het</b>-woord: <b>het bruggetje</b>.</li></ul>"
+   },
+   {
+    "nl": "de vlag",
+    "a": [
+     "het vlaggetje",
+     "vlaggetje"
+    ],
+    "en": "the little flag",
+    "rule": "irregular",
+    "x": "<ul class=\"x-list\"><li>Korte a + g: g dubbel + <b>-etje</b>.</li><li>Een verkleinwoord is altijd een <b>het</b>-woord: <b>het vlaggetje</b>.</li></ul>"
+   },
+   {
+    "nl": "de rug",
+    "a": [
+     "het ruggetje",
+     "ruggetje"
+    ],
+    "en": "the little back",
+    "rule": "irregular",
+    "x": "<ul class=\"x-list\"><li>Korte u + g: g dubbel + <b>-etje</b>.</li><li>Een verkleinwoord is altijd een <b>het</b>-woord: <b>het ruggetje</b>.</li></ul>"
+   },
+   {
+    "nl": "de jongen",
+    "a": [
+     "het jongetje",
+     "jongetje"
+    ],
+    "en": "the little boy",
+    "rule": "irregular",
+    "x": "<ul class=\"x-list\"><li>Apart woord: de -en valt weg: <b>jongetje</b>, niet <s>jongentje</s>.</li><li>Een verkleinwoord is altijd een <b>het</b>-woord: <b>het jongetje</b>.</li></ul>"
+   }
+  ]
+ }
 }
