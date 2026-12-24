@@ -615,7 +615,7 @@
         o: Object.values(KIND_OPT), a: KIND_OPT[k], x: '<span class="x-kind">' + verbKindText(v) + '</span>',
       }, {
         kind: 'typed', key: 'qdf:' + v.inf,
-        q: head + ' <span class="q-hint">(' + esc(KIND_OPT[k].toLowerCase()) + ')</span><br>imperfectum: hij ___ &middot; perfectum: hij ___ &middot; plusquamperfectum: hij ___' +
+        q: (ruleTxt ? '<span class="q-rule">' + ruleTxt + '</span><br>' : '') + head + ' <span class="q-hint">(' + esc(KIND_OPT[k].toLowerCase()) + ')</span><br>imperfectum: hij ___ &middot; perfectum: hij ___ &middot; plusquamperfectum: hij ___' +
           '<span class="q-how"><br><span class="q-hint">typ imperfectum, perfectum, plusquamperfectum met een komma (bv. werkte, heeft gewerkt, had gewerkt)</span></span>',
         a: ans, show: v.imp_s + ', ' + auxes[0] + ' ' + v.pp + ', ' + pqOf(auxes[0]) + ' ' + v.pp,
         x: verbLine(v, 'pq', 'had / was + deelwoord') + (ruleTxt ? '<br><span class="q-rule">' + ruleTxt + '</span>' : ''),
