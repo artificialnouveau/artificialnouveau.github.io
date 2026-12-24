@@ -372,11 +372,12 @@
     })));
     return out;
   }
-  // the topics that pass the level, score and group filters, weakest first (f.desc: strongest first); not played yet always last
+  // the topics that pass the level, score and group filters, weakest first (f.desc: strongest first); not played yet always last,
+  // and without a score (or the same score) by niveau: A2, B1, B2
   function focusList(all, f) {
     const dir = f.desc ? -1 : 1;
     return all.filter(e => passesSel(e, f.sel, ['lv', 'band']))
-      .sort((a, b) => (a.sc.pct == null) - (b.sc.pct == null) || dir * ((a.sc.pct || 0) - (b.sc.pct || 0)) || b.sc.n - a.sc.n);
+      .sort((a, b) => (a.sc.pct == null) - (b.sc.pct == null) || dir * ((a.sc.pct || 0) - (b.sc.pct || 0)) || a.lv.localeCompare(b.lv) || b.sc.n - a.sc.n);
   }
   function hubFocusHtml() {
     const f = focusSel(), on = new Set(f.sel);
