@@ -625,10 +625,28 @@
   document.addEventListener('input', e => { if (e.target.id === 'hubSearch') renderPanel(); });
   // Quick drills: vervoegen, at the top of Werk hieraan: one rule of the recipe per button, 10 quick questions
   function quickDrillsHtml() {
-    return '<section class="hub-quick"><h2>Quick drills</h2><p>Korte reflexen, geen zinnen: één regel per drill, snel achter elkaar. Bovenaan zie je de regel als hij helpt.</p><div class="hq-list">' +
-      QUICK_DRILLS.map(q => { const l = Stats.level(Stats.get(q.game, q.id)); return '<a class="hq-card" href="#/spel/' + q.game + '/' + q.id + '"><b>' + esc(q.short) + (l.pct != null ? ' <span class="hq-pct">' + l.pct + '%</span>' : '') + '</b><span>' + esc(q.ex) + '</span></a>'; }).join('') +
+    const any = QUICK_DRILLS.some(q => Stats.get(q.game, q.id));
+    return '<section class="hub-quick"><h2>Quick drills</h2>' + (any ? '<button type="button" class="btn btn-small btn-ghost hq-reset-all" data-qreset="all">Alle scores resetten</button>' : '') +
+      '<p>Korte reflexen, geen zinnen: één regel per drill, snel achter elkaar. Bovenaan zie je de regel als hij helpt.</p><div class="hq-list">' +
+      QUICK_DRILLS.map(q => {
+        const l = Stats.level(Stats.get(q.game, q.id));
+        return '<div class="hq-item' + (l.pct != null ? ' has-reset' : '') + '"><a class="hq-card" href="#/spel/' + q.game + '/' + q.id + '"><b>' + esc(q.short) + (l.pct != null ? ' <span class="hq-pct">' + l.pct + '%</span>' : '') + '</b><span>' + esc(q.ex) + '</span></a>' +
+          (l.pct != null ? '<button type="button" class="hq-reset" data-qreset="' + q.game + '/' + q.id + '" title="Score resetten" aria-label="Score van ' + esc(q.short) + ' resetten">Reset</button>' : '') + '</div>';
+      }).join('') +
       '</div></section>';
   }
+  // Reset on a Quick drill card (or all of them): the score starts again, saved mistakes stay
+  document.addEventListener('click', e => {
+    const c = e.target.closest('[data-qreset]');
+    if (!c) return;
+    const refs = c.dataset.qreset === 'all' ? QUICK_DRILLS.map(q => q.game + '/' + q.id) : [c.dataset.qreset];
+    const name = c.dataset.qreset === 'all' ? 'alle Quick drills' : (QUICK_DRILLS.find(q => q.game + '/' + q.id === c.dataset.qreset) || {}).short;
+    if (!confirm('De score van ' + name + ' wissen? Je begint dan opnieuw (je bewaarde fouten blijven).')) return;
+    const st = store.get('games.stats', {});
+    refs.forEach(r => { delete st[r.replace('/', '|')]; delete st[r.replace('/', '|') + '|zwaar']; });
+    store.set('games.stats', st);
+    renderHub();
+  });
 
   // #/voortgang: every topic with its recent score
   function renderProgress() {
