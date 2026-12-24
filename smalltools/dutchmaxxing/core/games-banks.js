@@ -1471,6 +1471,22 @@
   }
 
   // separable verbs: imperfectum, perfectum, om ... te
+  // step by step: the base verb, the particle at the end, ge- and te in the middle, heeft or is, and the bijzin
+  function sepWhy(v, part, base, auxes, te) {
+    const b = VERB_BY_INF[base], k = verbKind(v), impBase = v.imp_s.split(' ')[0];
+    const kindTxt = k === 'zwak' ? 'zwak: stam + -te / -de (\'t kofschip)' : k === 'gemengd' ? 'gemengd: half zwak, half sterk' : 'sterk: de klinker verandert, leer de rij';
+    const li = t => '<li>' + t + '</li>';
+    return '<b>' + esc(v.inf) + '</b> = <b>' + esc(part) + '</b> + <b>' + esc(base) + '</b>' + (v.en ? ' (' + esc(v.en) + ')' : '') +
+      '<ul class="x-list">' +
+      li('<b>Het werkwoord zelf</b>: ' + esc(base) + (b ? ' → ' + esc(b.imp_s) + ', ' + esc(b.pp) : '') + ' (' + kindTxt + '). Een scheidbaar werkwoord gaat precies zo, met het deeltje erbij.') +
+      li('<b>Imperfectum</b>: hij <b>' + esc(impBase) + '</b> ... <b>' + esc(part) + '</b>. In een hoofdzin staat het vervoegde werkwoord op plek 2 en gaat het deeltje naar het <b>eind</b> van de zin (alles wat erbij komt, staat ertussen).') +
+      li('<b>Perfectum</b>: hij <b>' + esc(auxes[0]) + '</b> ' + esc(v.pp) + '. Het deelwoord is één woord: <b>' + esc(part) + '</b> + <b>' + esc(v.pp.slice(part.length)) + '</b>' +
+        (/^ge/.test(v.pp.slice(part.length)) ? ': <b>ge-</b> staat tussen het deeltje en het werkwoord, niet ervoor (niet <s>ge' + esc(v.pp) + '</s>).' : '.') +
+        ' Hulpwerkwoord <b>' + esc(auxes.join(' / ')) + '</b>' + (auxes.includes('is') ? ': het gaat om een beweging of verandering (van plaats of toestand).' : ': gewone handeling, dus hebben.')) +
+      li('<b>Om ... te</b>: om <b>' + esc(te) + '</b>. Ook <b>te</b> staat in het midden, tussen ' + esc(part) + ' en ' + esc(base) + ' (niet <s>te ' + esc(v.inf) + '</s>).') +
+      li('<b>Bijzin</b>: alles weer aan elkaar, achteraan: ..., omdat hij <b>' + esc(part + impBase) + '</b> / ..., omdat hij <b>' + esc(v.pp) + '</b> ' + esc(auxes[0]) + '.') +
+      '</ul>';
+  }
   function sepItems(verbs) {
     const ok = verbs.filter(v => /\s/.test(v.imp_s || '') && v.pp && v.pp !== '-' && /heeft|is/.test(v.aux) && v.inf.startsWith(v.imp_s.split(' ').pop()));
     return shuffle(ok).map(v => {
@@ -1484,7 +1500,7 @@
           '<span class="q-how"><span class="q-hint">typ elke vorm in zijn eigen vak; Enter gaat naar het volgende vak (bv. kwam aan, is aangekomen, aan te komen)</span></span>',
         feedback: g => rowsFeedback([['imperfectum', [v.imp_s], v.imp_s], ['perfectum', auxes.map(a => a + ' ' + v.pp), auxes[0] + ' ' + v.pp], ['om ... te', [te, 'om ' + te], te]], String(g || '').replace(/(^|,\s*)hij\s+/g, '$1')),
         a: ans, show: v.imp_s + ', ' + auxes[0] + ' ' + v.pp + ', ' + te,
-        x: '<b>' + esc(v.inf) + '</b> = ' + esc(part) + ' + ' + esc(base) + '<br>hij ' + esc(v.imp_s) + ' &middot; hij ' + esc(auxes[0] + ' ' + v.pp) + ' &middot; om ' + esc(te) + '<br>In een bijzin weer aan elkaar: ..., omdat hij ' + esc(v.imp_s.split(' ').reverse().join('')) + '.',
+        x: sepWhy(v, part, base, auxes, te),
         rule: 'kwam aan, is aangekomen, om aan te komen',
       };
     });
