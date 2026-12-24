@@ -155,7 +155,7 @@
     if (key === 'wij') return 'Meervoud = de infinitief (' + esc(inf) + ').';
     if (stem.endsWith('t')) return 'Stam eindigt al op t (' + esc(stem) + '): geen extra t.';
     if (stem.endsWith('d')) return 'Jij/u/hij = stam + t. De stam is ' + esc(inf) + ' min -en = <b>' + esc(stem) + '</b>; die eindigt op d. ' +
-      'De d hoort bij de stam, de t bij jij/u/hij, dus je schrijft ze allebei: ' + esc(stem) + ' + t = <b>' + esc(stem) + 't</b> (net als hij word<b>t</b>, hij vind<b>t</b>). Ik = alleen de stam: ik ' + esc(stem) + '.';
+      'De d hoort bij de stam, de t bij jij/u/hij, dus je schrijft ze allebei: ' + esc(stem) + ' + t = <b>' + esc(stem) + 't</b> (net als ' + (stem === 'word' ? 'hij vind<b>t</b>, hij houd<b>t</b>' : stem === 'vind' ? 'hij word<b>t</b>, hij houd<b>t</b>' : 'hij word<b>t</b>, hij vind<b>t</b>') + '). Ik = alleen de stam: ik ' + esc(stem) + '.';
     return 'Jij/u/hij = stam + t: ' + esc(stem) + ' + t = <b>' + esc(form) + '</b>.';
   }
   // Short pattern names used for "Je vaakst gemaakte fouten".
