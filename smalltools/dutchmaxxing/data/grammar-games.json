@@ -4258,6 +4258,714 @@
    "rule": "Hen = lijdend voorwerp of na een voorzetsel",
    "x": "Wie heb ik ontmoet? Hen zelf: <b>ontmoeten</b> heeft een <b>lijdend voorwerp</b>, dus <b>hen</b>. Je kunt er geen aan voor zetten. <s>hun</s> is voor aan + persoon of voor bezit.",
    "en": "I met them in town yesterday."
+  },
+  {
+   "q": "___ komen morgen pas terug uit Spanje.",
+   "o": [
+    "Zij",
+    "Hun",
+    "Hen"
+   ],
+   "a": "Zij",
+   "x": "<ul class=\"x-list\"><li>Wie doet het? Zij: dat is het <b>onderwerp</b>, dus <b>zij</b> of <b>ze</b>.</li><li><s>Hun</s> als onderwerp (<i>hun hebben</i>) hoor je in spreektaal, maar het is fout.</li></ul>",
+   "rule": "Onderwerp: zij / ze (nooit hun of hen)",
+   "en": "They are only coming back from Spain tomorrow."
+  },
+  {
+   "q": "Mijn buren zijn aardig. ___ helpen me altijd met de tuin.",
+   "o": [
+    "Zij",
+    "Hun",
+    "Hen"
+   ],
+   "a": "Zij",
+   "x": "<ul class=\"x-list\"><li>Wie doet het? Zij: dat is het <b>onderwerp</b>, dus <b>zij</b> of <b>ze</b>.</li><li><s>Hun</s> als onderwerp (<i>hun hebben</i>) hoor je in spreektaal, maar het is fout.</li></ul>",
+   "rule": "Onderwerp: zij / ze (nooit hun of hen)",
+   "en": "My neighbours are nice. They always help me with the garden."
+  },
+  {
+   "q": "Waar zijn je ouders? ___ zitten in de tuin.",
+   "o": [
+    "Zij",
+    "Hun",
+    "Hen"
+   ],
+   "a": "Zij",
+   "x": "<ul class=\"x-list\"><li>Wie doet het? Zij: dat is het <b>onderwerp</b>, dus <b>zij</b> of <b>ze</b>.</li><li><s>Hun</s> als onderwerp (<i>hun hebben</i>) hoor je in spreektaal, maar het is fout.</li></ul>",
+   "rule": "Onderwerp: zij / ze (nooit hun of hen)",
+   "en": "Where are your parents? They are sitting in the garden."
+  },
+  {
+   "q": "De studenten zijn moe, want ___ hebben de hele nacht gestudeerd.",
+   "o": [
+    "Zij",
+    "Hun",
+    "Hen"
+   ],
+   "a": "Zij",
+   "x": "<ul class=\"x-list\"><li>Na <b>want</b> begint een nieuwe hoofdzin met een eigen onderwerp.</li><li>Wie doet het? Zij: dat is het <b>onderwerp</b>, dus <b>zij</b> of <b>ze</b>.</li><li><s>Hun</s> als onderwerp (<i>hun hebben</i>) hoor je in spreektaal, maar het is fout.</li></ul>",
+   "rule": "Onderwerp: zij / ze (nooit hun of hen)",
+   "en": "The students are tired, because they studied all night."
+  },
+  {
+   "q": "Ik weet niet of ___ vanavond meegaan.",
+   "o": [
+    "Zij",
+    "Hun",
+    "Hen"
+   ],
+   "a": "Zij",
+   "x": "<ul class=\"x-list\"><li>Ook in een bijzin (na of, dat, omdat) is het onderwerp <b>zij / ze</b>.</li><li>Wie doet het? Zij: dat is het <b>onderwerp</b>, dus <b>zij</b> of <b>ze</b>.</li><li><s>Hun</s> als onderwerp (<i>hun hebben</i>) hoor je in spreektaal, maar het is fout.</li></ul>",
+   "rule": "Onderwerp: zij / ze (nooit hun of hen)",
+   "en": "I don't know whether they are coming along tonight."
+  },
+  {
+   "q": "___ hebben het huis vorig jaar gekocht.",
+   "o": [
+    "Zij",
+    "Hun",
+    "Hen"
+   ],
+   "a": "Zij",
+   "x": "<ul class=\"x-list\"><li>Wie doet het? Zij: dat is het <b>onderwerp</b>, dus <b>zij</b> of <b>ze</b>.</li><li><s>Hun</s> als onderwerp (<i>hun hebben</i>) hoor je in spreektaal, maar het is fout.</li></ul>",
+   "rule": "Onderwerp: zij / ze (nooit hun of hen)",
+   "en": "They bought the house last year."
+  },
+  {
+   "q": "Mijn collega's zeggen dat ___ het niet eens zijn met het plan.",
+   "o": [
+    "Zij",
+    "Hun",
+    "Hen"
+   ],
+   "a": "Zij",
+   "x": "<ul class=\"x-list\"><li>Wie doet het? Zij: dat is het <b>onderwerp</b>, dus <b>zij</b> of <b>ze</b>.</li><li><s>Hun</s> als onderwerp (<i>hun hebben</i>) hoor je in spreektaal, maar het is fout.</li></ul>",
+   "rule": "Onderwerp: zij / ze (nooit hun of hen)",
+   "en": "My colleagues say that they do not agree with the plan."
+  },
+  {
+   "q": "Hebben ___ al gegeten?",
+   "o": [
+    "Zij",
+    "Hun",
+    "Hen"
+   ],
+   "a": "Zij",
+   "x": "<ul class=\"x-list\"><li>In een vraag staat het onderwerp na het werkwoord, maar het blijft het onderwerp.</li><li>Wie doet het? Zij: dat is het <b>onderwerp</b>, dus <b>zij</b> of <b>ze</b>.</li><li><s>Hun</s> als onderwerp (<i>hun hebben</i>) hoor je in spreektaal, maar het is fout.</li></ul>",
+   "rule": "Onderwerp: zij / ze (nooit hun of hen)",
+   "en": "Have they eaten yet?"
+  },
+  {
+   "q": "De buren hebben ___ auto verkocht.",
+   "o": [
+    "hun",
+    "hen",
+    "zij"
+   ],
+   "a": "hun",
+   "x": "<ul class=\"x-list\"><li>Van wie is het? Van hen: dat is <b>bezit</b>, dus <b>hun</b> (their).</li><li><s>hen</s> is nooit bezit, en <s>zij</s> is het onderwerp.</li></ul>",
+   "rule": "Hun = bezit (their)",
+   "en": "The neighbours have sold their car."
+  },
+  {
+   "q": "Mijn ouders vieren volgend jaar ___ veertigjarig huwelijk.",
+   "o": [
+    "hun",
+    "hen",
+    "zij"
+   ],
+   "a": "hun",
+   "x": "<ul class=\"x-list\"><li>Van wie is het? Van hen: dat is <b>bezit</b>, dus <b>hun</b> (their).</li><li><s>hen</s> is nooit bezit, en <s>zij</s> is het onderwerp.</li></ul>",
+   "rule": "Hun = bezit (their)",
+   "en": "My parents celebrate their fortieth wedding anniversary next year."
+  },
+  {
+   "q": "De kinderen moeten ___ kamer opruimen.",
+   "o": [
+    "hun",
+    "hen",
+    "zij"
+   ],
+   "a": "hun",
+   "x": "<ul class=\"x-list\"><li>Van wie is het? Van hen: dat is <b>bezit</b>, dus <b>hun</b> (their).</li><li><s>hen</s> is nooit bezit, en <s>zij</s> is het onderwerp.</li></ul>",
+   "rule": "Hun = bezit (their)",
+   "en": "The children have to tidy their room."
+  },
+  {
+   "q": "Veel mensen werken vanuit ___ eigen huis.",
+   "o": [
+    "hun",
+    "hen",
+    "zij"
+   ],
+   "a": "hun",
+   "x": "<ul class=\"x-list\"><li>Van wie is het? Van hen: dat is <b>bezit</b>, dus <b>hun</b> (their).</li><li><s>hen</s> is nooit bezit, en <s>zij</s> is het onderwerp.</li></ul>",
+   "rule": "Hun = bezit (their)",
+   "en": "Many people work from their own home."
+  },
+  {
+   "q": "De leerlingen krijgen morgen ___ cijfers.",
+   "o": [
+    "hun",
+    "hen",
+    "zij"
+   ],
+   "a": "hun",
+   "x": "<ul class=\"x-list\"><li>Van wie is het? Van hen: dat is <b>bezit</b>, dus <b>hun</b> (their).</li><li><s>hen</s> is nooit bezit, en <s>zij</s> is het onderwerp.</li></ul>",
+   "rule": "Hun = bezit (their)",
+   "en": "The pupils get their marks tomorrow."
+  },
+  {
+   "q": "Jan en Lisa zijn met ___ hond gaan wandelen.",
+   "o": [
+    "hun",
+    "hen",
+    "zij"
+   ],
+   "a": "hun",
+   "x": "<ul class=\"x-list\"><li>Hier staat wel een voorzetsel (met), maar het voorzetsel hoort bij <i>de hond</i>: het is <b>hun</b> hond. Met <b>hen</b> zou betekenen: samen met Jan en Lisa.</li><li>Van wie is het? Van hen: dat is <b>bezit</b>, dus <b>hun</b> (their).</li><li><s>hen</s> is nooit bezit, en <s>zij</s> is het onderwerp.</li></ul>",
+   "rule": "Hun = bezit (their)",
+   "en": "Jan and Lisa went for a walk with their dog."
+  },
+  {
+   "q": "De patiënten moeten ___ medicijnen elke ochtend innemen.",
+   "o": [
+    "hun",
+    "hen",
+    "zij"
+   ],
+   "a": "hun",
+   "x": "<ul class=\"x-list\"><li>Van wie is het? Van hen: dat is <b>bezit</b>, dus <b>hun</b> (their).</li><li><s>hen</s> is nooit bezit, en <s>zij</s> is het onderwerp.</li></ul>",
+   "rule": "Hun = bezit (their)",
+   "en": "The patients must take their medicines every morning."
+  },
+  {
+   "q": "Mijn vrienden hebben ___ bruiloft in Italië gehouden.",
+   "o": [
+    "hun",
+    "hen",
+    "zij"
+   ],
+   "a": "hun",
+   "x": "<ul class=\"x-list\"><li>Van wie is het? Van hen: dat is <b>bezit</b>, dus <b>hun</b> (their).</li><li><s>hen</s> is nooit bezit, en <s>zij</s> is het onderwerp.</li></ul>",
+   "rule": "Hun = bezit (their)",
+   "en": "My friends held their wedding in Italy."
+  },
+  {
+   "q": "Mijn grootouders wonen nog steeds in ___ oude huis.",
+   "o": [
+    "hun",
+    "hen",
+    "zij"
+   ],
+   "a": "hun",
+   "x": "<ul class=\"x-list\"><li>Van wie is het? Van hen: dat is <b>bezit</b>, dus <b>hun</b> (their).</li><li><s>hen</s> is nooit bezit, en <s>zij</s> is het onderwerp.</li></ul>",
+   "rule": "Hun = bezit (their)",
+   "en": "My grandparents still live in their old house."
+  },
+  {
+   "q": "De medewerkers zijn tevreden over ___ nieuwe kantoor.",
+   "o": [
+    "hun",
+    "hen",
+    "zij"
+   ],
+   "a": "hun",
+   "x": "<ul class=\"x-list\"><li>Van wie is het? Van hen: dat is <b>bezit</b>, dus <b>hun</b> (their).</li><li><s>hen</s> is nooit bezit, en <s>zij</s> is het onderwerp.</li></ul>",
+   "rule": "Hun = bezit (their)",
+   "en": "The employees are happy with their new office."
+  },
+  {
+   "q": "Ik stuur ___ morgen een uitnodiging.",
+   "o": [
+    "hun",
+    "hen",
+    "zij"
+   ],
+   "a": "hun",
+   "x": "<ul class=\"x-list\"><li>Test: Ik stuur een uitnodiging <b>aan hen</b>. Kan, dus zonder aan: <b>hun</b>.</li><li>Wie krijgt iets? Zij: dat is het <b>meewerkend voorwerp</b>.</li><li>Test: kun je <b>aan</b> of <b>voor</b> ervoor zetten zonder dat de zin verandert? Dan zonder voorzetsel: <b>hun</b>.</li></ul>",
+   "rule": "Hun = aan hen (meewerkend voorwerp)",
+   "en": "I will send them an invitation tomorrow."
+  },
+  {
+   "q": "Kun je ___ de foto's laten zien?",
+   "o": [
+    "hun",
+    "hen",
+    "zij"
+   ],
+   "a": "hun",
+   "x": "<ul class=\"x-list\"><li>Wat laat je zien? De foto's (het ding). Aan wie? Aan hen, dus <b>hun</b>.</li><li>Wie krijgt iets? Zij: dat is het <b>meewerkend voorwerp</b>.</li><li>Test: kun je <b>aan</b> of <b>voor</b> ervoor zetten zonder dat de zin verandert? Dan zonder voorzetsel: <b>hun</b>.</li></ul>",
+   "rule": "Hun = aan hen (meewerkend voorwerp)",
+   "en": "Can you show them the photos?"
+  },
+  {
+   "q": "De docent heeft ___ veel huiswerk gegeven.",
+   "o": [
+    "hun",
+    "hen",
+    "zij"
+   ],
+   "a": "hun",
+   "x": "<ul class=\"x-list\"><li>Wie krijgt iets? Zij: dat is het <b>meewerkend voorwerp</b>.</li><li>Test: kun je <b>aan</b> of <b>voor</b> ervoor zetten zonder dat de zin verandert? Dan zonder voorzetsel: <b>hun</b>.</li></ul>",
+   "rule": "Hun = aan hen (meewerkend voorwerp)",
+   "en": "The teacher gave them a lot of homework."
+  },
+  {
+   "q": "We hebben ___ een fijne vakantie gewenst.",
+   "o": [
+    "hun",
+    "hen",
+    "zij"
+   ],
+   "a": "hun",
+   "x": "<ul class=\"x-list\"><li>Wie krijgt iets? Zij: dat is het <b>meewerkend voorwerp</b>.</li><li>Test: kun je <b>aan</b> of <b>voor</b> ervoor zetten zonder dat de zin verandert? Dan zonder voorzetsel: <b>hun</b>.</li></ul>",
+   "rule": "Hun = aan hen (meewerkend voorwerp)",
+   "en": "We wished them a nice holiday."
+  },
+  {
+   "q": "Ik heb ___ beloofd dat ik op tijd kom.",
+   "o": [
+    "hun",
+    "hen",
+    "zij"
+   ],
+   "a": "hun",
+   "x": "<ul class=\"x-list\"><li>Wat beloof je? Dat ik op tijd kom. Aan wie? Aan hen, dus <b>hun</b>.</li><li>Wie krijgt iets? Zij: dat is het <b>meewerkend voorwerp</b>.</li><li>Test: kun je <b>aan</b> of <b>voor</b> ervoor zetten zonder dat de zin verandert? Dan zonder voorzetsel: <b>hun</b>.</li></ul>",
+   "rule": "Hun = aan hen (meewerkend voorwerp)",
+   "en": "I promised them that I will be on time."
+  },
+  {
+   "q": "Wil je ___ even laten weten hoe laat de trein vertrekt?",
+   "o": [
+    "hun",
+    "hen",
+    "zij"
+   ],
+   "a": "hun",
+   "x": "<ul class=\"x-list\"><li>Wie krijgt iets? Zij: dat is het <b>meewerkend voorwerp</b>.</li><li>Test: kun je <b>aan</b> of <b>voor</b> ervoor zetten zonder dat de zin verandert? Dan zonder voorzetsel: <b>hun</b>.</li></ul>",
+   "rule": "Hun = aan hen (meewerkend voorwerp)",
+   "en": "Could you let them know what time the train leaves?"
+  },
+  {
+   "q": "De gemeente heeft ___ een brief gestuurd over de nieuwe regels.",
+   "o": [
+    "hun",
+    "hen",
+    "zij"
+   ],
+   "a": "hun",
+   "x": "<ul class=\"x-list\"><li>Wie krijgt iets? Zij: dat is het <b>meewerkend voorwerp</b>.</li><li>Test: kun je <b>aan</b> of <b>voor</b> ervoor zetten zonder dat de zin verandert? Dan zonder voorzetsel: <b>hun</b>.</li></ul>",
+   "rule": "Hun = aan hen (meewerkend voorwerp)",
+   "en": "The municipality sent them a letter about the new rules."
+  },
+  {
+   "q": "Ik heb ___ uitgelegd hoe de machine werkt.",
+   "o": [
+    "hun",
+    "hen",
+    "zij"
+   ],
+   "a": "hun",
+   "x": "<ul class=\"x-list\"><li>Wie krijgt iets? Zij: dat is het <b>meewerkend voorwerp</b>.</li><li>Test: kun je <b>aan</b> of <b>voor</b> ervoor zetten zonder dat de zin verandert? Dan zonder voorzetsel: <b>hun</b>.</li></ul>",
+   "rule": "Hun = aan hen (meewerkend voorwerp)",
+   "en": "I explained to them how the machine works."
+  },
+  {
+   "q": "Mijn oom heeft ___ geld geleend voor een nieuwe auto.",
+   "o": [
+    "hun",
+    "hen",
+    "zij"
+   ],
+   "a": "hun",
+   "x": "<ul class=\"x-list\"><li>Wie krijgt iets? Zij: dat is het <b>meewerkend voorwerp</b>.</li><li>Test: kun je <b>aan</b> of <b>voor</b> ervoor zetten zonder dat de zin verandert? Dan zonder voorzetsel: <b>hun</b>.</li></ul>",
+   "rule": "Hun = aan hen (meewerkend voorwerp)",
+   "en": "My uncle lent them money for a new car."
+  },
+  {
+   "q": "Heb je ___ al verteld dat je gaat verhuizen?",
+   "o": [
+    "hun",
+    "hen",
+    "zij"
+   ],
+   "a": "hun",
+   "x": "<ul class=\"x-list\"><li>Wie krijgt iets? Zij: dat is het <b>meewerkend voorwerp</b>.</li><li>Test: kun je <b>aan</b> of <b>voor</b> ervoor zetten zonder dat de zin verandert? Dan zonder voorzetsel: <b>hun</b>.</li></ul>",
+   "rule": "Hun = aan hen (meewerkend voorwerp)",
+   "en": "Have you told them yet that you are moving?"
+  },
+  {
+   "q": "Ze waren verdwaald, dus ik heb ___ de weg gewezen.",
+   "o": [
+    "hun",
+    "hen",
+    "zij"
+   ],
+   "a": "hun",
+   "x": "<ul class=\"x-list\"><li>Wie krijgt iets? Zij: dat is het <b>meewerkend voorwerp</b>.</li><li>Test: kun je <b>aan</b> of <b>voor</b> ervoor zetten zonder dat de zin verandert? Dan zonder voorzetsel: <b>hun</b>.</li></ul>",
+   "rule": "Hun = aan hen (meewerkend voorwerp)",
+   "en": "They were lost, so I showed them the way."
+  },
+  {
+   "q": "We bieden ___ een tijdelijk contract aan.",
+   "o": [
+    "hun",
+    "hen",
+    "zij"
+   ],
+   "a": "hun",
+   "x": "<ul class=\"x-list\"><li>Wie krijgt iets? Zij: dat is het <b>meewerkend voorwerp</b>.</li><li>Test: kun je <b>aan</b> of <b>voor</b> ervoor zetten zonder dat de zin verandert? Dan zonder voorzetsel: <b>hun</b>.</li></ul>",
+   "rule": "Hun = aan hen (meewerkend voorwerp)",
+   "en": "We are offering them a temporary contract."
+  },
+  {
+   "q": "De ober bracht ___ de rekening.",
+   "o": [
+    "hun",
+    "hen",
+    "zij"
+   ],
+   "a": "hun",
+   "x": "<ul class=\"x-list\"><li>Wie krijgt iets? Zij: dat is het <b>meewerkend voorwerp</b>.</li><li>Test: kun je <b>aan</b> of <b>voor</b> ervoor zetten zonder dat de zin verandert? Dan zonder voorzetsel: <b>hun</b>.</li></ul>",
+   "rule": "Hun = aan hen (meewerkend voorwerp)",
+   "en": "The waiter brought them the bill."
+  },
+  {
+   "q": "Ik heb vorige week met ___ gesproken.",
+   "o": [
+    "hen",
+    "hun",
+    "zij"
+   ],
+   "a": "hen",
+   "x": "<ul class=\"x-list\"><li>Er staat een <b>voorzetsel</b> voor (met, voor, aan, bij, over, op, van, zonder, naast). Na een voorzetsel is het altijd <b>hen</b>.</li><li><s>hun</s> na een voorzetsel is fout; <s>zij</s> is het onderwerp.</li></ul>",
+   "rule": "Hen na een voorzetsel",
+   "en": "I spoke with them last week."
+  },
+  {
+   "q": "Zonder ___ hadden we het nooit gered.",
+   "o": [
+    "hen",
+    "hun",
+    "zij"
+   ],
+   "a": "hen",
+   "x": "<ul class=\"x-list\"><li>Er staat een <b>voorzetsel</b> voor (met, voor, aan, bij, over, op, van, zonder, naast). Na een voorzetsel is het altijd <b>hen</b>.</li><li><s>hun</s> na een voorzetsel is fout; <s>zij</s> is het onderwerp.</li></ul>",
+   "rule": "Hen na een voorzetsel",
+   "en": "Without them we would never have made it."
+  },
+  {
+   "q": "Ik heb een cadeau voor ___ gekocht.",
+   "o": [
+    "hen",
+    "hun",
+    "zij"
+   ],
+   "a": "hen",
+   "x": "<ul class=\"x-list\"><li>Hier staat <b>voor</b> echt in de zin, dus na het voorzetsel: <b>hen</b>. Zonder voorzetsel zou het <i>Ik heb hun een cadeau gekocht</i> zijn.</li><li>Er staat een <b>voorzetsel</b> voor (met, voor, aan, bij, over, op, van, zonder, naast). Na een voorzetsel is het altijd <b>hen</b>.</li><li><s>hun</s> na een voorzetsel is fout; <s>zij</s> is het onderwerp.</li></ul>",
+   "rule": "Hen na een voorzetsel",
+   "en": "I bought a present for them."
+  },
+  {
+   "q": "We hebben veel van ___ geleerd.",
+   "o": [
+    "hen",
+    "hun",
+    "zij"
+   ],
+   "a": "hen",
+   "x": "<ul class=\"x-list\"><li>Er staat een <b>voorzetsel</b> voor (met, voor, aan, bij, over, op, van, zonder, naast). Na een voorzetsel is het altijd <b>hen</b>.</li><li><s>hun</s> na een voorzetsel is fout; <s>zij</s> is het onderwerp.</li></ul>",
+   "rule": "Hen na een voorzetsel",
+   "en": "We learned a lot from them."
+  },
+  {
+   "q": "Ik maak me zorgen over ___.",
+   "o": [
+    "hen",
+    "hun",
+    "zij"
+   ],
+   "a": "hen",
+   "x": "<ul class=\"x-list\"><li>Er staat een <b>voorzetsel</b> voor (met, voor, aan, bij, over, op, van, zonder, naast). Na een voorzetsel is het altijd <b>hen</b>.</li><li><s>hun</s> na een voorzetsel is fout; <s>zij</s> is het onderwerp.</li></ul>",
+   "rule": "Hen na een voorzetsel",
+   "en": "I am worried about them."
+  },
+  {
+   "q": "Kun je naast ___ gaan zitten?",
+   "o": [
+    "hen",
+    "hun",
+    "zij"
+   ],
+   "a": "hen",
+   "x": "<ul class=\"x-list\"><li>Er staat een <b>voorzetsel</b> voor (met, voor, aan, bij, over, op, van, zonder, naast). Na een voorzetsel is het altijd <b>hen</b>.</li><li><s>hun</s> na een voorzetsel is fout; <s>zij</s> is het onderwerp.</li></ul>",
+   "rule": "Hen na een voorzetsel",
+   "en": "Can you sit next to them?"
+  },
+  {
+   "q": "Ik heb de sleutel aan ___ gegeven.",
+   "o": [
+    "hen",
+    "hun",
+    "zij"
+   ],
+   "a": "hen",
+   "x": "<ul class=\"x-list\"><li>Vergelijk: Ik heb <b>hun</b> de sleutel gegeven (geen voorzetsel), maar: de sleutel <b>aan hen</b> gegeven.</li><li>Er staat een <b>voorzetsel</b> voor (met, voor, aan, bij, over, op, van, zonder, naast). Na een voorzetsel is het altijd <b>hen</b>.</li><li><s>hun</s> na een voorzetsel is fout; <s>zij</s> is het onderwerp.</li></ul>",
+   "rule": "Hen na een voorzetsel",
+   "en": "I gave the key to them."
+  },
+  {
+   "q": "Wij wachten al een uur op ___.",
+   "o": [
+    "hen",
+    "hun",
+    "zij"
+   ],
+   "a": "hen",
+   "x": "<ul class=\"x-list\"><li>Er staat een <b>voorzetsel</b> voor (met, voor, aan, bij, over, op, van, zonder, naast). Na een voorzetsel is het altijd <b>hen</b>.</li><li><s>hun</s> na een voorzetsel is fout; <s>zij</s> is het onderwerp.</li></ul>",
+   "rule": "Hen na een voorzetsel",
+   "en": "We have been waiting for them for an hour."
+  },
+  {
+   "q": "Ik ben trots op ___.",
+   "o": [
+    "hen",
+    "hun",
+    "zij"
+   ],
+   "a": "hen",
+   "x": "<ul class=\"x-list\"><li>Er staat een <b>voorzetsel</b> voor (met, voor, aan, bij, over, op, van, zonder, naast). Na een voorzetsel is het altijd <b>hen</b>.</li><li><s>hun</s> na een voorzetsel is fout; <s>zij</s> is het onderwerp.</li></ul>",
+   "rule": "Hen na een voorzetsel",
+   "en": "I am proud of them."
+  },
+  {
+   "q": "Het feest is bij ___ thuis.",
+   "o": [
+    "hen",
+    "hun",
+    "zij"
+   ],
+   "a": "hen",
+   "x": "<ul class=\"x-list\"><li>Er staat een <b>voorzetsel</b> voor (met, voor, aan, bij, over, op, van, zonder, naast). Na een voorzetsel is het altijd <b>hen</b>.</li><li><s>hun</s> na een voorzetsel is fout; <s>zij</s> is het onderwerp.</li></ul>",
+   "rule": "Hen na een voorzetsel",
+   "en": "The party is at their place."
+  },
+  {
+   "q": "Volgens ___ is de vergadering verplaatst.",
+   "o": [
+    "hen",
+    "hun",
+    "zij"
+   ],
+   "a": "hen",
+   "x": "<ul class=\"x-list\"><li>Er staat een <b>voorzetsel</b> voor (met, voor, aan, bij, over, op, van, zonder, naast). Na een voorzetsel is het altijd <b>hen</b>.</li><li><s>hun</s> na een voorzetsel is fout; <s>zij</s> is het onderwerp.</li></ul>",
+   "rule": "Hen na een voorzetsel",
+   "en": "According to them the meeting has been moved."
+  },
+  {
+   "q": "Ik reken op ___.",
+   "o": [
+    "hen",
+    "hun",
+    "zij"
+   ],
+   "a": "hen",
+   "x": "<ul class=\"x-list\"><li>Er staat een <b>voorzetsel</b> voor (met, voor, aan, bij, over, op, van, zonder, naast). Na een voorzetsel is het altijd <b>hen</b>.</li><li><s>hun</s> na een voorzetsel is fout; <s>zij</s> is het onderwerp.</li></ul>",
+   "rule": "Hen na een voorzetsel",
+   "en": "I am counting on them."
+  },
+  {
+   "q": "Ik ken ___ al sinds de basisschool.",
+   "o": [
+    "hen",
+    "hun",
+    "zij"
+   ],
+   "a": "hen",
+   "x": "<ul class=\"x-list\"><li>Zij zelf zijn wie je ziet, helpt, belt of kent: het <b>lijdend voorwerp</b>. Er gaat geen ding naar hen toe, dus <b>hen</b>.</li><li>Test: <i>Wie zie / help / bel ik?</i> Hen. (In spreektaal mag ook <b>ze</b>.)</li></ul>",
+   "rule": "Hen = lijdend voorwerp (personen)",
+   "en": "I have known them since primary school."
+  },
+  {
+   "q": "We hebben ___ op het station opgehaald.",
+   "o": [
+    "hen",
+    "hun",
+    "zij"
+   ],
+   "a": "hen",
+   "x": "<ul class=\"x-list\"><li>Zij zelf zijn wie je ziet, helpt, belt of kent: het <b>lijdend voorwerp</b>. Er gaat geen ding naar hen toe, dus <b>hen</b>.</li><li>Test: <i>Wie zie / help / bel ik?</i> Hen. (In spreektaal mag ook <b>ze</b>.)</li></ul>",
+   "rule": "Hen = lijdend voorwerp (personen)",
+   "en": "We picked them up at the station."
+  },
+  {
+   "q": "De politie heeft ___ gisteren gearresteerd.",
+   "o": [
+    "hen",
+    "hun",
+    "zij"
+   ],
+   "a": "hen",
+   "x": "<ul class=\"x-list\"><li>Zij zelf zijn wie je ziet, helpt, belt of kent: het <b>lijdend voorwerp</b>. Er gaat geen ding naar hen toe, dus <b>hen</b>.</li><li>Test: <i>Wie zie / help / bel ik?</i> Hen. (In spreektaal mag ook <b>ze</b>.)</li></ul>",
+   "rule": "Hen = lijdend voorwerp (personen)",
+   "en": "The police arrested them yesterday."
+  },
+  {
+   "q": "Ik mis ___ heel erg.",
+   "o": [
+    "hen",
+    "hun",
+    "zij"
+   ],
+   "a": "hen",
+   "x": "<ul class=\"x-list\"><li>Zij zelf zijn wie je ziet, helpt, belt of kent: het <b>lijdend voorwerp</b>. Er gaat geen ding naar hen toe, dus <b>hen</b>.</li><li>Test: <i>Wie zie / help / bel ik?</i> Hen. (In spreektaal mag ook <b>ze</b>.)</li></ul>",
+   "rule": "Hen = lijdend voorwerp (personen)",
+   "en": "I miss them very much."
+  },
+  {
+   "q": "Heb je ___ al gefeliciteerd met hun nieuwe baan?",
+   "o": [
+    "hen",
+    "hun",
+    "zij"
+   ],
+   "a": "hen",
+   "x": "<ul class=\"x-list\"><li>Wie feliciteer je? Hen. Let op: daarna staat <b>hun</b> nieuwe baan, dat is bezit.</li><li>Zij zelf zijn wie je ziet, helpt, belt of kent: het <b>lijdend voorwerp</b>. Er gaat geen ding naar hen toe, dus <b>hen</b>.</li><li>Test: <i>Wie zie / help / bel ik?</i> Hen. (In spreektaal mag ook <b>ze</b>.)</li></ul>",
+   "rule": "Hen = lijdend voorwerp (personen)",
+   "en": "Have you congratulated them on their new job yet?"
+  },
+  {
+   "q": "De trainer heeft ___ goed voorbereid op de wedstrijd.",
+   "o": [
+    "hen",
+    "hun",
+    "zij"
+   ],
+   "a": "hen",
+   "x": "<ul class=\"x-list\"><li>Zij zelf zijn wie je ziet, helpt, belt of kent: het <b>lijdend voorwerp</b>. Er gaat geen ding naar hen toe, dus <b>hen</b>.</li><li>Test: <i>Wie zie / help / bel ik?</i> Hen. (In spreektaal mag ook <b>ze</b>.)</li></ul>",
+   "rule": "Hen = lijdend voorwerp (personen)",
+   "en": "The coach prepared them well for the match."
+  },
+  {
+   "q": "Ik zal ___ morgen even bellen.",
+   "o": [
+    "hen",
+    "hun",
+    "zij"
+   ],
+   "a": "hen",
+   "x": "<ul class=\"x-list\"><li>Bellen heeft geen ding dat naar hen toe gaat: je belt hen zelf. Dus <b>hen</b>.</li><li>Zij zelf zijn wie je ziet, helpt, belt of kent: het <b>lijdend voorwerp</b>. Er gaat geen ding naar hen toe, dus <b>hen</b>.</li><li>Test: <i>Wie zie / help / bel ik?</i> Hen. (In spreektaal mag ook <b>ze</b>.)</li></ul>",
+   "rule": "Hen = lijdend voorwerp (personen)",
+   "en": "I will give them a call tomorrow."
+  },
+  {
+   "q": "We hebben ___ uitgenodigd, maar ze konden niet komen.",
+   "o": [
+    "hen",
+    "hun",
+    "zij"
+   ],
+   "a": "hen",
+   "x": "<ul class=\"x-list\"><li>Zij zelf zijn wie je ziet, helpt, belt of kent: het <b>lijdend voorwerp</b>. Er gaat geen ding naar hen toe, dus <b>hen</b>.</li><li>Test: <i>Wie zie / help / bel ik?</i> Hen. (In spreektaal mag ook <b>ze</b>.)</li></ul>",
+   "rule": "Hen = lijdend voorwerp (personen)",
+   "en": "We invited them, but they could not come."
+  },
+  {
+   "q": "De gids heeft ___ door het museum rondgeleid.",
+   "o": [
+    "hen",
+    "hun",
+    "zij"
+   ],
+   "a": "hen",
+   "x": "<ul class=\"x-list\"><li>Zij zelf zijn wie je ziet, helpt, belt of kent: het <b>lijdend voorwerp</b>. Er gaat geen ding naar hen toe, dus <b>hen</b>.</li><li>Test: <i>Wie zie / help / bel ik?</i> Hen. (In spreektaal mag ook <b>ze</b>.)</li></ul>",
+   "rule": "Hen = lijdend voorwerp (personen)",
+   "en": "The guide showed them around the museum."
+  },
+  {
+   "q": "Ik herken ___ niet meer; ze zijn zo groot geworden.",
+   "o": [
+    "hen",
+    "hun",
+    "zij"
+   ],
+   "a": "hen",
+   "x": "<ul class=\"x-list\"><li>Zij zelf zijn wie je ziet, helpt, belt of kent: het <b>lijdend voorwerp</b>. Er gaat geen ding naar hen toe, dus <b>hen</b>.</li><li>Test: <i>Wie zie / help / bel ik?</i> Hen. (In spreektaal mag ook <b>ze</b>.)</li></ul>",
+   "rule": "Hen = lijdend voorwerp (personen)",
+   "en": "I don't recognise them anymore; they have grown so big."
+  },
+  {
+   "q": "Waar zijn mijn schoenen? Ik heb ___ gisteren nog gedragen.",
+   "o": [
+    "ze",
+    "hen",
+    "hun"
+   ],
+   "a": "ze",
+   "x": "<ul class=\"x-list\"><li>Het gaat om <b>dingen</b>, geen mensen. Voor dingen in het meervoud gebruik je <b>ze</b>.</li><li><s>hen</s> en <s>hun</s> zijn alleen voor personen.</li></ul>",
+   "rule": "Dingen: ze (nooit hun of hen)",
+   "en": "Where are my shoes? I wore them only yesterday."
+  },
+  {
+   "q": "De tomaten zijn rijp. Je kunt ___ plukken.",
+   "o": [
+    "ze",
+    "hen",
+    "hun"
+   ],
+   "a": "ze",
+   "x": "<ul class=\"x-list\"><li>Het gaat om <b>dingen</b>, geen mensen. Voor dingen in het meervoud gebruik je <b>ze</b>.</li><li><s>hen</s> en <s>hun</s> zijn alleen voor personen.</li></ul>",
+   "rule": "Dingen: ze (nooit hun of hen)",
+   "en": "The tomatoes are ripe. You can pick them."
+  },
+  {
+   "q": "Ik heb de formulieren ingevuld en ___ naar de gemeente gestuurd.",
+   "o": [
+    "ze",
+    "hen",
+    "hun"
+   ],
+   "a": "ze",
+   "x": "<ul class=\"x-list\"><li>Het gaat om <b>dingen</b>, geen mensen. Voor dingen in het meervoud gebruik je <b>ze</b>.</li><li><s>hen</s> en <s>hun</s> zijn alleen voor personen.</li></ul>",
+   "rule": "Dingen: ze (nooit hun of hen)",
+   "en": "I filled in the forms and sent them to the municipality."
+  },
+  {
+   "q": "Mijn planten gaan dood als ik ___ geen water geef.",
+   "o": [
+    "ze",
+    "hen",
+    "hun"
+   ],
+   "a": "ze",
+   "x": "<ul class=\"x-list\"><li>Ook als planten of dieren iets krijgen: geen personen, dus <b>ze</b>.</li><li>Het gaat om <b>dingen</b>, geen mensen. Voor dingen in het meervoud gebruik je <b>ze</b>.</li><li><s>hen</s> en <s>hun</s> zijn alleen voor personen.</li></ul>",
+   "rule": "Dingen: ze (nooit hun of hen)",
+   "en": "My plants die if I don't give them water."
+  },
+  {
+   "q": "Die boeken zijn van de bibliotheek. Ik moet ___ vrijdag terugbrengen.",
+   "o": [
+    "ze",
+    "hen",
+    "hun"
+   ],
+   "a": "ze",
+   "x": "<ul class=\"x-list\"><li>Het gaat om <b>dingen</b>, geen mensen. Voor dingen in het meervoud gebruik je <b>ze</b>.</li><li><s>hen</s> en <s>hun</s> zijn alleen voor personen.</li></ul>",
+   "rule": "Dingen: ze (nooit hun of hen)",
+   "en": "Those books are from the library. I have to bring them back on Friday."
+  },
+  {
+   "q": "Hoe vind je mijn nieuwe gordijnen? Ik heb ___ zelf gemaakt.",
+   "o": [
+    "ze",
+    "hen",
+    "hun"
+   ],
+   "a": "ze",
+   "x": "<ul class=\"x-list\"><li>Het gaat om <b>dingen</b>, geen mensen. Voor dingen in het meervoud gebruik je <b>ze</b>.</li><li><s>hen</s> en <s>hun</s> zijn alleen voor personen.</li></ul>",
+   "rule": "Dingen: ze (nooit hun of hen)",
+   "en": "What do you think of my new curtains? I made them myself."
   }
  ],
  "zich": [
