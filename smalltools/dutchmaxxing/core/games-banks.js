@@ -547,6 +547,8 @@
     ['plusquamperfectum', '<b>Eerder dan een ander moment in het verleden</b>: er staat al een verleden tijd in de zin, en dit gebeurde daarvóór (toen ... al, voordat, nadat, de dag ervoor). <b>Plusquamperfectum</b>: hij had gewerkt.'],
     ['toekomst', '<b>Later</b> dan nu (<b>zal</b>, gaat) of later dan een moment in het verleden (<b>zou</b>).'],
   ];
+  // questions that need thinking: the calm bomb (no timer, the chart), not the runner
+  const noRush = it => Object.assign({}, it, { eng: 'bomb', calm: true });
   function tijdSteps(it) {
     const r = String(it.rule || '').toLowerCase();
     const here = /^plusq/.test(r) ? 'plusquamperfectum' : /^perfectum/.test(r) ? 'perfectum' : /^imperfectum/.test(r) ? 'imperfectum' : /^presens/.test(r) ? 'presens' : /^(zou|zullen)/.test(r) ? 'toekomst' : '';
@@ -1734,8 +1736,8 @@
         { id: 'dt', label: 'd, t of dt: kies de spelling', build: d => dtItems(d.gram, d.verbs) },
         { id: 'zwak-sterk', label: 'Kies de goede vorm: liep of loopte, werkte of werkde?', build: d => verbFormItems(d.verbs) },
         { id: 'hebben-zijn', label: 'Hebben of zijn: heb / ben en had / was', build: d => shuffle(hebbenZijnItems(d.verbs).concat(hadWasItems(d.verbs))) },
-        { id: 'welke-tijd', label: 'Welke tijd?', build: d => chooseItems(L(d.gram.tijd_kiezen), 'tk').map(tijdSteps) },
-        { id: 'toekomst', label: 'Toekomst: zal, gaat of zou + infinitief', build: d => chooseItems(L(d.gram.futurum), 'fut').map(toekomstSteps) },
+        { id: 'welke-tijd', label: 'Welke tijd?', build: d => chooseItems(L(d.gram.tijd_kiezen), 'tk').map(tijdSteps).map(noRush) },
+        { id: 'toekomst', label: 'Toekomst: zal, gaat of zou + infinitief', build: d => chooseItems(L(d.gram.futurum), 'fut').map(toekomstSteps).map(noRush) },
         { id: 'tijden-verschil', label: 'Verschil: tijden', round: 6, build: d => setItems(d.gram.tijden_contrast, 'tc') },
       ] },
     { id: 'modalen', group: 'Werkwoorden', engine: 'bomb', title: 'Moet, hoeft of mag?', sub: 'moeten / hoeven / mogen, te or om te or no te',

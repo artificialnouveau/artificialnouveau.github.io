@@ -149,7 +149,7 @@
       wide = it.wide || opts.some(o => String(label(o)).trim().split(/\s+/).length >= 3 || String(label(o)).length > 18);
       optsEl.className = 'bm-opts n' + opts.length + (wide ? ' rows' : '');
       // learning (a word you have not got right yet, it.grad) or reading long options: no fuse and no timer, the chart instead
-      calm = wide || !!it.grad;
+      calm = wide || !!it.grad || !!it.calm;
       optsEl.innerHTML = opts.map((o, i) => '<button type="button" class="bm-opt" data-i="' + i + '"><span class="kbd">' + (i + 1) + '</span>' + esc(label(o)) + '</button>').join('');
       bombEl.classList.remove('boom', 'safe', 'hurry');
       t = 0; live = true;
