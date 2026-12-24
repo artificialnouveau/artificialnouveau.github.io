@@ -554,7 +554,8 @@
         shake(wrap);
         const given = val == null ? '(weet ik niet)' : val.trim() || '(niets)';
         S.wrong(it, given);
-        const extra = (it.kind === 'order' || it.kind === 'write') && val ? sentenceHint(it, val) : '';
+        const own = it.feedback && val ? it.feedback(val) : '';
+        const extra = own || ((it.kind === 'order' || it.kind === 'write') && val ? sentenceHint(it, val) : '');
         later(S, () => {
           // last heart too: show the explanation first, game over comes after Verder
           showFeedback(explainHtml(it, answerShown(it), given, extra), () => { if (S.advance()) setup(); });

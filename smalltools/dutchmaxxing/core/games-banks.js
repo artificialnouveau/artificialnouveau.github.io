@@ -543,6 +543,43 @@
   // step 1: choose the right form (verleden tijd or deelwoord) out of the mistakes learners make:
   // a strong verb made weak (loopte, geloopt), the wrong kofschip ending (werkde), a weak participle made strong (gewerken)
   // Welke tijd? Every explanation ends with the same checklist, the step of this sentence marked, so you learn how to tell
+  // Passief typen: which helper verb? Copy the tense of the active sentence. A table with this sentence's row marked,
+  // and, when the typed helper belongs to another tense, what that sentence would mean instead
+  const PAS_ROWS = [
+    { t: 'presens', act: 'bouwt / bouwen', pas: 'wordt / worden', en: 'het gebeurt nu (of altijd)', h: ['wordt', 'worden'], cue: [] },
+    { t: 'imperfectum', act: 'bouwde / bouwden', pas: 'werd / werden', en: 'het gebeurde toen', h: ['werd', 'werden'], cue: [] },
+    { t: 'perfectum', act: 'heeft / hebben ... gebouwd', pas: 'is / zijn', en: 'het is al gebeurd', h: ['is', 'zijn'], cue: ['heeft', 'hebben'] },
+    { t: 'plusquamperfectum', act: 'had / hadden ... gebouwd', pas: 'was / waren', en: 'het was al eerder gebeurd', h: ['was', 'waren'], cue: ['had', 'hadden'] },
+  ];
+  function pasSteps(it) {
+    const tense = (/Passief (\w+)/.exec(it.rule || '') || [])[1];
+    const cur = PAS_ROWS.find(r => r.t === tense);
+    const modal = !cur, futurum = tense === 'futurum';
+    const rows = [
+      ['presens', 'De gemeente <b>bouwt</b> een school.', 'De school <b>wordt</b> gebouwd.<br>De scholen <b>worden</b> gebouwd.', 'is being built', cur === PAS_ROWS[0]],
+      ['imperfectum', 'De gemeente <b>bouwde</b> een school.', 'De school <b>werd</b> gebouwd.<br>De scholen <b>werden</b> gebouwd.', 'was built', cur === PAS_ROWS[1]],
+      ['perfectum', 'De gemeente <b>heeft</b> een school gebouwd.', 'De school <b>is</b> gebouwd.<br>De scholen <b>zijn</b> gebouwd.', 'has been built', cur === PAS_ROWS[2]],
+      ['plusquamperfectum', 'De gemeente <b>had</b> een school gebouwd.', 'De school <b>was</b> gebouwd.<br>De scholen <b>waren</b> gebouwd.', 'had been built', cur === PAS_ROWS[3]],
+      ['met moet / kan / mag', 'De gemeente <b>moet</b> een school bouwen.', 'De school <b>moet</b> gebouwd <b>worden</b>.', 'must be built', modal && !futurum],
+      ['met zal (futurum)', 'De gemeente <b>zal</b> een school bouwen.', 'De school <b>zal</b> gebouwd <b>worden</b>.', 'will be built', futurum],
+    ];
+    const table = '<div class="pas-table"><b>Wordt, werd, is of was? Houd de tijd van de actieve zin.</b>' +
+      '<table class="rule-table"><thead><tr><th>Tijd</th><th>Actief</th><th>Passief</th><th>Engels</th></tr></thead><tbody>' +
+      rows.map(r => '<tr' + (r[4] ? ' class="on"' : '') + '><td>' + r[0] + (r[4] ? ' <span class="ts-here">deze zin</span>' : '') + '</td><td>' + r[1] + '</td><td>' + r[2] + '</td><td><i>' + r[3] + '</i></td></tr>').join('') +
+      '</tbody></table><p class="ts-eng">Let op: <b>heeft</b> in de actieve zin wordt <b>is</b>, niet wordt. Nooit <s>heeft</s> en nooit <s>geworden</s> in het passief perfectum.</p></div>';
+    // the bullet that says the tense rule in words is replaced by the table
+    const x = String(it.x || '').replace(/<li>(Presens|Imperfectum|Perfectum|Plusquamperfectum|Futurum|Met een modaal|Met zal)[^]*?<\/li>/g, '');
+    const out = Object.assign({}, it, { x: x + table });
+    const qWords = String(it.q).toLowerCase().split(/[^\p{L}]+/u), cueOf = r => r.cue.find(c => qWords.includes(c));
+    if (cur) out.feedback = given => {
+      const words = String(given || '').toLowerCase().split(/[^\p{L}]+/u);
+      const got = PAS_ROWS.find(r => r !== cur && r.h.some(h => words.includes(h)) && !cur.h.some(h => words.includes(h)));
+      return got ? '<div class="fb-given">Jij schreef <b>' + got.pas.split(' / ')[words.includes(got.h[1]) ? 1 : 0] + '</b>: dat is ' + got.t + ', ' + got.en + '. ' +
+        'De actieve zin staat in het <b>' + cur.t + '</b>' + (cueOf(cur) ? ' (er staat <b>' + cueOf(cur) + '</b>)' : '') + ', dus <b>' + cur.pas + '</b>: ' + cur.en + '.' +
+        (it.en ? ' <i>' + esc(it.en) + '</i>' : '') + '</div>' : '';
+    };
+    return out;
+  }
   const TIJD_STEPS = [
     ['presens', '<b>Nu, altijd, of iets wat nog duurt</b> (sinds, al drie jaar)? Of later, met een tijdwoord (morgen)? <b>Presens</b>: hij werkt.'],
     ['imperfectum', '<b>Een verhaal of beschrijving in het verleden</b>: wat toen gebeurde, hoe het was, een gewoonte vroeger (toen, vroeger, elke dag, gisteren in een verhaal). <b>Imperfectum</b>: hij werkte.'],
@@ -1889,9 +1926,9 @@
     // the passive typed: the active sentence is given, you type the passive one
     { id: 'passieftypen', group: 'Zinnen', engine: 'typ', title: 'Passief typen', sub: 'Rewrite an active sentence as a passive one, in the same tense',
       topics: [
-        { id: 'tijden', label: 'Actief naar passief: alle tijden, met of zonder door', build: d => writeItems(L(d.gram.passief_omzetten), 'pot') },
-        { id: 'modaal', label: 'Actief naar passief: met moet / kan / mag', build: d => writeItems(L(d.gram.passief_omzetten_modaal), 'pom') },
-        { id: 'er', label: 'Actief naar passief: met er (Er is een fiets gestolen)', build: d => writeItems(L(d.gram.passief_omzetten_er), 'poe') },
+        { id: 'tijden', label: 'Actief naar passief: alle tijden, met of zonder door', build: d => writeItems(L(d.gram.passief_omzetten), 'pot').map(pasSteps) },
+        { id: 'modaal', label: 'Actief naar passief: met moet / kan / mag', build: d => writeItems(L(d.gram.passief_omzetten_modaal), 'pom').map(pasSteps) },
+        { id: 'er', label: 'Actief naar passief: met er (Er is een fiets gestolen)', build: d => writeItems(L(d.gram.passief_omzetten_er), 'poe').map(pasSteps) },
       ] },
     { id: 'combinaties', group: 'Woorden', engine: 'runner', title: 'Woordcombinaties', sub: 'Fixed verb + noun pairs (een besluit nemen) and word formation (be- / ver- / ont-, -ing, -heid)',
       topics: [
