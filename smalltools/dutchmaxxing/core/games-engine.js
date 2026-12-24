@@ -100,7 +100,9 @@
     field.innerHTML = ''; field.className = 'field field-' + eng;
     $('#stage').className = 'stage stage-' + eng;
     // a game may explain itself (game.how) when it plays on its own engine; Zwaar keeps the typ explanation
-    const how = game.how && game.engine === eng ? game.how : ENGINES[eng].how;
+    let how = game.how && game.engine === eng ? game.how : ENGINES[eng].how;
+    if (eng === 'typ' && !S.hard) how = how.replace(/^Zwaar: geen keuzes en geen blokjes\. /, ''); // 'Zwaar' only when it is
+
     $('#stageHow').textContent = how;
     if (S.mixed) cardTitle(S);
     current.engine = liveEngine = ENGINES[eng].mount(S, field, prompt, game);
@@ -142,7 +144,7 @@
       { title: 'Moet, hoeft of mag', sub: 'Modale werkwoorden en te / om te', parts: ['modalen/modalen', 'modalen/te'], diff: 'modalen/verschil' },
       { title: 'Zou(den)', sub: 'Een wens, als ik ... had (irrealis), onzekere informatie, een advies, beleefd vragen', parts: ['zou/alle'], diff: 'zou/verschil' },
       { title: 'Zich', sub: 'Wederkerende werkwoorden: me, je, zich, ons', parts: ['grammatica/zich'] },
-      { title: 'Passief', sub: 'In alle tijden, met kan / moet / zou kunnen, worden of zijn, door, en er wordt gedanst', parts: ['passief/tijden', 'passief/modaal', 'passief/worden-zijn', 'passief/door', 'passief/er', 'grammatica/passief'] },
+      { title: 'Passief', sub: 'Je krijgt een actieve zin en typt de passieve: in alle tijden, met moet / kan / mag, met of zonder door, en met er (Er is een fiets gestolen)', parts: ['passieftypen/tijden', 'passieftypen/modaal', 'passieftypen/er'] },
     ] },
     { group: 'Grammatica', rows: [
       { title: 'Voorzetsels van tijd en plaats', sub: 'Om drie uur, op maandag, in mei, over twee weken; op tafel, in de kast, aan de muur, bij de bakker, naar huis', parts: ['basis/vz-tijd', 'basis/vz-plaats'] },

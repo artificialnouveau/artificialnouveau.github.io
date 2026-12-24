@@ -18175,5 +18175,227 @@
    "more": [],
    "ex": "<b>Ik</b> zie <b>hem</b>. <b>Hij</b> ziet <b>mij</b>. <b>Wij</b> bellen <b>jullie</b>."
   }
+ },
+ "passieftypen": {
+  "tijden": {
+   "tables": [
+    {
+     "t": "Actief en passief in alle tijden",
+     "h": [
+      "Tijd",
+      "Actief",
+      "Passief",
+      "Engels"
+     ],
+     "r": [
+      [
+       "presens",
+       "De gemeente <b>bouwt</b> een school.",
+       "Er <b>wordt</b> een school <b>gebouwd</b>. / De scholen <b>worden gebouwd</b>.",
+       "<i>A school is being built. / The schools are being built.</i>"
+      ],
+      [
+       "imperfectum",
+       "De gemeente <b>bouwde</b> een school.",
+       "De school <b>werd gebouwd</b>. / De scholen <b>werden gebouwd</b>.",
+       "<i>The school was built. / The schools were built.</i>"
+      ],
+      [
+       "perfectum",
+       "De gemeente <b>heeft</b> een school <b>gebouwd</b>.",
+       "De school <b>is gebouwd</b>. / De scholen <b>zijn gebouwd</b>.",
+       "<i>The school has been built. / The schools have been built.</i>"
+      ],
+      [
+       "plusquamperfectum",
+       "De gemeente <b>had</b> een school <b>gebouwd</b>.",
+       "De school <b>was gebouwd</b>. / De scholen <b>waren gebouwd</b>.",
+       "<i>The school had been built. / The schools had been built.</i>"
+      ],
+      [
+       "met modaal",
+       "De gemeente <b>moet</b> een school <b>bouwen</b>.",
+       "De school <b>moet gebouwd worden</b>.",
+       "<i>The school has to be built.</i>"
+      ],
+      [
+       "zou kunnen",
+       "De gemeente <b>zou</b> een school <b>kunnen bouwen</b>.",
+       "De school <b>zou gebouwd kunnen worden</b>.",
+       "<i>The school could be built.</i>"
+      ]
+     ]
+    }
+   ],
+   "points": [
+    "Passief = <b>worden</b> (presens/imperfectum) of <b>zijn</b> (perfectum/plusquamperfectum) + voltooid deelwoord.",
+    "Nooit <s>heeft gebouwd</s> in een passief: hebben maakt de zin actief.",
+    "Perfectum passief zonder geworden: <b>is gebouwd</b>, niet <s>is gebouwd geworden</s>.",
+    "Enkelvoud of meervoud: wordt/worden, werd/werden, is/zijn, was/waren."
+   ],
+   "trick": "Doet het onderwerp zelf niets? Dan geen hebben, maar worden of zijn.",
+   "more": [],
+   "ex": "De brief <b>wordt</b> geschreven / <b>werd</b> geschreven / <b>is</b> geschreven / <b>was</b> geschreven."
+  },
+  "modaal": {
+   "tables": [
+    {
+     "t": "Modaal werkwoord in het passief",
+     "h": [
+      "Modaal",
+      "Betekenis",
+      "Voorbeeld",
+      "Engels"
+     ],
+     "r": [
+      [
+       "kan / kunnen",
+       "mogelijk",
+       "Dit <b>kan</b> online <b>betaald worden</b>.",
+       "<i>This can be paid online.</i>"
+      ],
+      [
+       "mag / mogen",
+       "toegestaan (niet mogen = verboden)",
+       "Hier <b>mogen</b> geen foto's <b>gemaakt worden</b>.",
+       "<i>No photos may be taken here.</i>"
+      ],
+      [
+       "moet / moeten",
+       "nodig, plicht",
+       "De auto <b>moet gerepareerd worden</b>.",
+       "<i>The car needs to be repaired.</i>"
+      ],
+      [
+       "wil / willen",
+       "wens",
+       "De baby <b>wil gedragen worden</b>.",
+       "<i>The baby wants to be carried.</i>"
+      ],
+      [
+       "zal / zullen",
+       "toekomst",
+       "Het rapport <b>zal gepubliceerd worden</b>.",
+       "<i>The report will be published.</i>"
+      ],
+      [
+       "zou(den) kunnen",
+       "mogelijk, niet zeker",
+       "De brug <b>zou vervangen kunnen worden</b>.",
+       "<i>The bridge could be replaced.</i>"
+      ],
+      [
+       "had moeten",
+       "had moeten gebeuren, maar is niet gebeurd",
+       "De brief <b>had verstuurd moeten worden</b>.",
+       "<i>The letter should have been sent.</i>"
+      ]
+     ]
+    },
+    {
+     "t": "Twee volgordes, allebei goed",
+     "h": [
+      "Volgorde 1",
+      "Volgorde 2",
+      "Engels"
+     ],
+     "r": [
+      [
+       "Het <b>moet gerepareerd worden</b>.",
+       "Het <b>moet worden gerepareerd</b>.",
+       "<i>It has to be repaired. (both orders mean the same)</i>"
+      ]
+     ]
+    }
+   ],
+   "points": [
+    "Het modale werkwoord is vervoegd (kan, moeten, zal); <b>worden</b> blijft infinitief.",
+    "Niet <s>moet wordt gerepareerd</s>, niet <s>moet gerepareerd zijn</s> als je de handeling bedoelt.",
+    "Enkelvoud of meervoud kies je met het onderwerp: het formulier <b>moet</b>, de formulieren <b>moeten</b>."
+   ],
+   "trick": "Modaal vooraan, deelwoord + worden achteraan.",
+   "more": [],
+   "ex": "Het formulier <b>moet</b> vandaag <b>ingevuld worden</b>."
+  },
+  "er": {
+   "tables": [
+    {
+     "t": "Passief zonder onderwerp: er + worden / zijn",
+     "h": [
+      "Tijd",
+      "Vorm",
+      "Voorbeeld",
+      "Engels"
+     ],
+     "r": [
+      [
+       "presens",
+       "er <b>wordt</b> + deelwoord",
+       "Er <b>wordt</b> hier veel <b>gefietst</b>.",
+       "<i>People cycle a lot here.</i>"
+      ],
+      [
+       "imperfectum",
+       "er <b>werd</b> + deelwoord",
+       "Er <b>werd</b> tot laat <b>gedanst</b>.",
+       "<i>There was dancing until late.</i>"
+      ],
+      [
+       "perfectum",
+       "er <b>is</b> + deelwoord",
+       "Er <b>is</b> gisteren <b>ingebroken</b>.",
+       "<i>There was a break-in yesterday.</i>"
+      ],
+      [
+       "met modaal",
+       "er + modaal + deelwoord + <b>worden</b>",
+       "Er <b>mag</b> hier niet <b>geparkeerd worden</b>.",
+       "<i>Parking is not allowed here.</i>"
+      ],
+      [
+       "plaatswoord vooraan",
+       "er mag weg",
+       "Hier <b>wordt</b> niet <b>gerookt</b>.",
+       "<i>There is no smoking here.</i>"
+      ]
+     ]
+    },
+    {
+     "t": "Waar staat er?",
+     "h": [
+      "Zinsvorm",
+      "Voorbeeld"
+     ],
+     "r": [
+      [
+       "gewone zin",
+       "<b>Er</b> wordt gewerkt."
+      ],
+      [
+       "inversie",
+       "Vanavond wordt <b>er</b> gekookt."
+      ],
+      [
+       "vraag",
+       "Wordt <b>er</b> op zondag gewerkt?"
+      ],
+      [
+       "bijzin",
+       "Ik weet niet of <b>er</b> morgen vergaderd wordt."
+      ]
+     ]
+    }
+   ],
+   "points": [
+    "Dit passief heeft geen onderwerp: het gaat om de activiteit, niet om wie het doet.",
+    "Het werkwoord is altijd <b>enkelvoud</b>: er <b>wordt</b>, nooit <s>er worden</s> zonder onderwerp.",
+    "Perfectum met <b>zijn</b>, nooit met hebben: er <b>is</b> gestemd, niet <s>er heeft gestemd</s>.",
+    "Wie het doet, mag erbij met <b>door</b>: Er is <b>door de buren</b> geklaagd.",
+    "Niet verwarren met <b>het wordt</b> + bijvoeglijk naamwoord: <b>Het</b> wordt druk (geen passief)."
+   ],
+   "trick": "Kun je geen ding noemen dat het onderwerp is? Begin dan met er: er wordt ... + deelwoord.",
+   "more": [],
+   "ex": "Er <b>wordt</b> gedanst. Er <b>werd</b> gedanst. Er <b>is</b> gedanst. Er <b>moet</b> gedanst <b>worden</b>."
+  }
  }
 }

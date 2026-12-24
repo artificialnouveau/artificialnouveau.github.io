@@ -50410,5 +50410,509 @@
     "x": "<ul class=\"x-list\"><li>Apart woord: de -en valt weg: <b>jongetje</b>, niet <s>jongentje</s>.</li><li>Een verkleinwoord is altijd een <b>het</b>-woord: <b>het jongetje</b>.</li></ul>"
    }
   ]
- }
+ },
+ "passief_omzetten": [
+  {
+   "q": "De postbode bezorgt de pakketten. (maak er een passieve zin van, met door)",
+   "a": [
+    "De pakketten worden door de postbode bezorgd.",
+    "De pakketten worden bezorgd door de postbode.",
+    "De worden pakketten door de postbode bezorgd."
+   ],
+   "show": "De pakketten worden door de postbode bezorgd.",
+   "x": "<ul class=\"x-list\"><li>Het lijdend voorwerp wordt het <b>onderwerp</b>: <b>de pakketten</b> staat vooraan.</li><li>Presens: <b>wordt / worden</b> + voltooid deelwoord.</li><li>Wie het doet, komt na <b>door</b>: door de postbode. Mag ook achteraan: De pakketten worden bezorgd door de postbode.</li></ul>",
+   "en": "The parcels are delivered by the postman.",
+   "rule": "Passief presens"
+  },
+  {
+   "q": "De directeur opent de vergadering. (maak er een passieve zin van, met door)",
+   "a": [
+    "De vergadering wordt door de directeur geopend.",
+    "De vergadering wordt geopend door de directeur."
+   ],
+   "show": "De vergadering wordt door de directeur geopend.",
+   "x": "<ul class=\"x-list\"><li>Het lijdend voorwerp wordt het <b>onderwerp</b>: <b>de vergadering</b> staat vooraan.</li><li>Presens: <b>wordt / worden</b> + voltooid deelwoord.</li><li>Wie het doet, komt na <b>door</b>: door de directeur. Mag ook achteraan: De vergadering wordt geopend door de directeur.</li></ul>",
+   "en": "The meeting is opened by the director.",
+   "rule": "Passief presens"
+  },
+  {
+   "q": "Veel toeristen bezoeken het museum. (maak er een passieve zin van, met door)",
+   "a": [
+    "Het museum wordt door veel toeristen bezocht.",
+    "Het museum wordt bezocht door veel toeristen."
+   ],
+   "show": "Het museum wordt door veel toeristen bezocht.",
+   "x": "<ul class=\"x-list\"><li>Het lijdend voorwerp wordt het <b>onderwerp</b>: <b>het museum</b> staat vooraan.</li><li>Presens: <b>wordt / worden</b> + voltooid deelwoord.</li><li>Wie het doet, komt na <b>door</b>: door veel toeristen. Mag ook achteraan: Het museum wordt bezocht door veel toeristen.</li><li>Het onderwerp is nu <b>het museum</b> (enkelvoud), dus <b>wordt</b>, ook al zijn het veel toeristen.</li></ul>",
+   "en": "The museum is visited by many tourists.",
+   "rule": "Passief presens"
+  },
+  {
+   "q": "De kinderen versieren de klas. (maak er een passieve zin van, met door)",
+   "a": [
+    "De klas wordt door de kinderen versierd.",
+    "De klas wordt versierd door de kinderen."
+   ],
+   "show": "De klas wordt door de kinderen versierd.",
+   "x": "<ul class=\"x-list\"><li>Het lijdend voorwerp wordt het <b>onderwerp</b>: <b>de klas</b> staat vooraan.</li><li>Presens: <b>wordt / worden</b> + voltooid deelwoord.</li><li>Wie het doet, komt na <b>door</b>: door de kinderen. Mag ook achteraan: De klas wordt versierd door de kinderen.</li></ul>",
+   "en": "The classroom is decorated by the children.",
+   "rule": "Passief presens"
+  },
+  {
+   "q": "De gemeente repareerde de weg. (maak er een passieve zin van, met door)",
+   "a": [
+    "De weg werd door de gemeente gerepareerd.",
+    "De weg werd gerepareerd door de gemeente."
+   ],
+   "show": "De weg werd door de gemeente gerepareerd.",
+   "x": "<ul class=\"x-list\"><li>Het lijdend voorwerp wordt het <b>onderwerp</b>: <b>de weg</b> staat vooraan.</li><li>Imperfectum: <b>werd / werden</b> + voltooid deelwoord.</li><li>Wie het doet, komt na <b>door</b>: door de gemeente. Mag ook achteraan: De weg werd gerepareerd door de gemeente.</li></ul>",
+   "en": "The road was repaired by the municipality.",
+   "rule": "Passief imperfectum"
+  },
+  {
+   "q": "Rembrandt schilderde dit schilderij. (maak er een passieve zin van, met door)",
+   "a": [
+    "Dit schilderij werd door Rembrandt geschilderd.",
+    "Dit schilderij werd geschilderd door Rembrandt."
+   ],
+   "show": "Dit schilderij werd door Rembrandt geschilderd.",
+   "x": "<ul class=\"x-list\"><li>Het lijdend voorwerp wordt het <b>onderwerp</b>: <b>dit schilderij</b> staat vooraan.</li><li>Imperfectum: <b>werd / werden</b> + voltooid deelwoord.</li><li>Wie het doet, komt na <b>door</b>: door Rembrandt. Mag ook achteraan: Dit schilderij werd geschilderd door Rembrandt.</li></ul>",
+   "en": "This painting was painted by Rembrandt.",
+   "rule": "Passief imperfectum"
+  },
+  {
+   "q": "De politie arresteerde twee mannen. (maak er een passieve zin van, met door)",
+   "a": [
+    "Twee mannen werden door de politie gearresteerd.",
+    "Twee mannen werden gearresteerd door de politie."
+   ],
+   "show": "Twee mannen werden door de politie gearresteerd.",
+   "x": "<ul class=\"x-list\"><li>Het lijdend voorwerp wordt het <b>onderwerp</b>: <b>twee mannen</b> staat vooraan.</li><li>Imperfectum: <b>werd / werden</b> + voltooid deelwoord.</li><li>Wie het doet, komt na <b>door</b>: door de politie. Mag ook achteraan: Twee mannen werden gearresteerd door de politie.</li><li>Twee mannen is meervoud, dus <b>werden</b>.</li></ul>",
+   "en": "Two men were arrested by the police.",
+   "rule": "Passief imperfectum"
+  },
+  {
+   "q": "Mijn oma breide deze trui. (maak er een passieve zin van, met door)",
+   "a": [
+    "Deze trui werd door mijn oma gebreid.",
+    "Deze trui werd gebreid door mijn oma."
+   ],
+   "show": "Deze trui werd door mijn oma gebreid.",
+   "x": "<ul class=\"x-list\"><li>Het lijdend voorwerp wordt het <b>onderwerp</b>: <b>deze trui</b> staat vooraan.</li><li>Imperfectum: <b>werd / werden</b> + voltooid deelwoord.</li><li>Wie het doet, komt na <b>door</b>: door mijn oma. Mag ook achteraan: Deze trui werd gebreid door mijn oma.</li></ul>",
+   "en": "This sweater was knitted by my grandmother.",
+   "rule": "Passief imperfectum"
+  },
+  {
+   "q": "De buurman heeft de auto gewassen. (maak er een passieve zin van, met door)",
+   "a": [
+    "De auto is door de buurman gewassen.",
+    "De auto is gewassen door de buurman."
+   ],
+   "show": "De auto is door de buurman gewassen.",
+   "x": "<ul class=\"x-list\"><li>Het lijdend voorwerp wordt het <b>onderwerp</b>: <b>de auto</b> staat vooraan.</li><li>Perfectum: <b>is / zijn</b> + voltooid deelwoord. Het passief perfectum heeft geen <s>geworden</s> en geen <s>heeft</s>.</li><li>Wie het doet, komt na <b>door</b>: door de buurman. Mag ook achteraan: De auto is gewassen door de buurman.</li></ul>",
+   "en": "The car has been washed by the neighbour.",
+   "rule": "Passief perfectum"
+  },
+  {
+   "q": "De docent heeft de toetsen nagekeken. (maak er een passieve zin van, met door)",
+   "a": [
+    "De toetsen zijn door de docent nagekeken.",
+    "De toetsen zijn nagekeken door de docent."
+   ],
+   "show": "De toetsen zijn door de docent nagekeken.",
+   "x": "<ul class=\"x-list\"><li>Het lijdend voorwerp wordt het <b>onderwerp</b>: <b>de toetsen</b> staat vooraan.</li><li>Perfectum: <b>is / zijn</b> + voltooid deelwoord. Het passief perfectum heeft geen <s>geworden</s> en geen <s>heeft</s>.</li><li>Wie het doet, komt na <b>door</b>: door de docent. Mag ook achteraan: De toetsen zijn nagekeken door de docent.</li></ul>",
+   "en": "The tests have been marked by the teacher.",
+   "rule": "Passief perfectum"
+  },
+  {
+   "q": "Een bekende architect heeft het gebouw ontworpen. (maak er een passieve zin van, met door)",
+   "a": [
+    "Het gebouw is door een bekende architect ontworpen.",
+    "Het gebouw is ontworpen door een bekende architect."
+   ],
+   "show": "Het gebouw is door een bekende architect ontworpen.",
+   "x": "<ul class=\"x-list\"><li>Het lijdend voorwerp wordt het <b>onderwerp</b>: <b>het gebouw</b> staat vooraan.</li><li>Perfectum: <b>is / zijn</b> + voltooid deelwoord. Het passief perfectum heeft geen <s>geworden</s> en geen <s>heeft</s>.</li><li>Wie het doet, komt na <b>door</b>: door een bekende architect. Mag ook achteraan: Het gebouw is ontworpen door een bekende architect.</li></ul>",
+   "en": "The building was designed by a well-known architect.",
+   "rule": "Passief perfectum"
+  },
+  {
+   "q": "Hij heeft de brief geschreven. (maak er een passieve zin van, met door)",
+   "a": [
+    "De brief is door hem geschreven.",
+    "De brief is geschreven door hem."
+   ],
+   "show": "De brief is door hem geschreven.",
+   "x": "<ul class=\"x-list\"><li>Het lijdend voorwerp wordt het <b>onderwerp</b>: <b>de brief</b> staat vooraan.</li><li>Perfectum: <b>is / zijn</b> + voltooid deelwoord. Het passief perfectum heeft geen <s>geworden</s> en geen <s>heeft</s>.</li><li>Wie het doet, komt na <b>door</b>: door hem. Mag ook achteraan: De brief is geschreven door hem.</li><li>Na <b>door</b> komt de objectvorm: hij wordt <b>door hem</b>.</li></ul>",
+   "en": "The letter has been written by him.",
+   "rule": "Passief perfectum"
+  },
+  {
+   "q": "De monteur had de verwarming al gerepareerd. (maak er een passieve zin van, met door)",
+   "a": [
+    "De verwarming was al door de monteur gerepareerd.",
+    "De verwarming was al gerepareerd door de monteur."
+   ],
+   "show": "De verwarming was al door de monteur gerepareerd.",
+   "x": "<ul class=\"x-list\"><li>Het lijdend voorwerp wordt het <b>onderwerp</b>: <b>de verwarming</b> staat vooraan.</li><li>Plusquamperfectum: <b>was / waren</b> + voltooid deelwoord (zonder geworden).</li><li>Wie het doet, komt na <b>door</b>: door de monteur. Mag ook achteraan: De verwarming was al gerepareerd door de monteur.</li></ul>",
+   "en": "The heating had already been repaired by the mechanic.",
+   "rule": "Passief plusquamperfectum"
+  },
+  {
+   "q": "De organisatie had alle kaartjes verkocht. (maak er een passieve zin van, met door)",
+   "a": [
+    "Alle kaartjes waren door de organisatie verkocht.",
+    "Alle kaartjes waren verkocht door de organisatie."
+   ],
+   "show": "Alle kaartjes waren door de organisatie verkocht.",
+   "x": "<ul class=\"x-list\"><li>Het lijdend voorwerp wordt het <b>onderwerp</b>: <b>alle kaartjes</b> staat vooraan.</li><li>Plusquamperfectum: <b>was / waren</b> + voltooid deelwoord (zonder geworden).</li><li>Wie het doet, komt na <b>door</b>: door de organisatie. Mag ook achteraan: Alle kaartjes waren verkocht door de organisatie.</li></ul>",
+   "en": "All the tickets had been sold by the organisation.",
+   "rule": "Passief plusquamperfectum"
+  },
+  {
+   "q": "De burgemeester zal het nieuwe zwembad openen. (maak er een passieve zin van, met door)",
+   "a": [
+    "Het nieuwe zwembad zal door de burgemeester geopend worden.",
+    "Het nieuwe zwembad zal geopend worden door de burgemeester.",
+    "Het nieuwe zwembad zal door de burgemeester worden geopend.",
+    "Het nieuwe zwembad zal worden geopend door de burgemeester."
+   ],
+   "show": "Het nieuwe zwembad zal door de burgemeester geopend worden.",
+   "x": "<ul class=\"x-list\"><li>Het lijdend voorwerp wordt het <b>onderwerp</b>: <b>het nieuwe zwembad</b> staat vooraan.</li><li>Futurum: <b>zal / zullen</b> + voltooid deelwoord + <b>worden</b> achteraan.</li><li>Wie het doet, komt na <b>door</b>: door de burgemeester. Mag ook achteraan: Het nieuwe zwembad zal geopend worden door de burgemeester.</li></ul>",
+   "en": "The new swimming pool will be opened by the mayor.",
+   "rule": "Passief futurum"
+  },
+  {
+   "q": "Wij zullen de resultaten volgende week bekendmaken. (maak er een passieve zin van, met door)",
+   "a": [
+    "De resultaten zullen volgende week door ons bekendgemaakt worden.",
+    "De resultaten zullen volgende week bekendgemaakt worden door ons.",
+    "De resultaten zullen volgende week door ons worden bekendgemaakt.",
+    "De resultaten zullen volgende week worden bekendgemaakt door ons."
+   ],
+   "show": "De resultaten zullen volgende week door ons bekendgemaakt worden.",
+   "x": "<ul class=\"x-list\"><li>Het lijdend voorwerp wordt het <b>onderwerp</b>: <b>de resultaten</b> staat vooraan.</li><li>Futurum: <b>zal / zullen</b> + voltooid deelwoord + <b>worden</b> achteraan.</li><li>Wie het doet, komt na <b>door</b>: door ons. Mag ook achteraan: De resultaten zullen volgende week bekendgemaakt worden door ons.</li><li>Na <b>door</b>: wij wordt <b>door ons</b>.</li></ul>",
+   "en": "The results will be announced by us next week.",
+   "rule": "Passief futurum"
+  },
+  {
+   "q": "Men bouwt hier een nieuwe school. (maak er een passieve zin van, zonder door)",
+   "a": [
+    "Hier wordt een nieuwe school gebouwd.",
+    "Er wordt hier een nieuwe school gebouwd."
+   ],
+   "show": "Hier wordt een nieuwe school gebouwd.",
+   "x": "<ul class=\"x-list\"><li>Presens: <b>wordt / worden</b> + voltooid deelwoord.</li><li>Wie het doet is niet bekend of niet belangrijk (men, ze, iemand, je), dus <b>geen door</b>.</li><li>Het lijdend voorwerp is onbepaald (<i>een</i> nieuwe school), maar met <b>hier</b> vooraan hoeft er geen er: Hier wordt een nieuwe school gebouwd.</li></ul>",
+   "en": "A new school is being built here.",
+   "rule": "Passief presens"
+  },
+  {
+   "q": "Ze hebben mijn fiets gestolen. (maak er een passieve zin van, zonder door)",
+   "a": [
+    "Mijn fiets is gestolen."
+   ],
+   "show": "Mijn fiets is gestolen.",
+   "x": "<ul class=\"x-list\"><li>Het lijdend voorwerp wordt het <b>onderwerp</b>: <b>mijn fiets</b> staat vooraan.</li><li>Perfectum: <b>is / zijn</b> + voltooid deelwoord. Het passief perfectum heeft geen <s>geworden</s> en geen <s>heeft</s>.</li><li>Wie het doet is niet bekend of niet belangrijk (men, ze, iemand, je), dus <b>geen door</b>.</li></ul>",
+   "en": "My bike has been stolen.",
+   "rule": "Passief perfectum"
+  },
+  {
+   "q": "Iemand had de deur op slot gedaan. (maak er een passieve zin van, zonder door)",
+   "a": [
+    "De deur was op slot gedaan."
+   ],
+   "show": "De deur was op slot gedaan.",
+   "x": "<ul class=\"x-list\"><li>Het lijdend voorwerp wordt het <b>onderwerp</b>: <b>de deur</b> staat vooraan.</li><li>Plusquamperfectum: <b>was / waren</b> + voltooid deelwoord (zonder geworden).</li><li>Wie het doet is niet bekend of niet belangrijk (men, ze, iemand, je), dus <b>geen door</b>.</li></ul>",
+   "en": "The door had been locked.",
+   "rule": "Passief plusquamperfectum"
+  },
+  {
+   "q": "Ze sloten het station vanwege de storm. (maak er een passieve zin van, zonder door)",
+   "a": [
+    "Het station werd vanwege de storm gesloten."
+   ],
+   "show": "Het station werd vanwege de storm gesloten.",
+   "x": "<ul class=\"x-list\"><li>Het lijdend voorwerp wordt het <b>onderwerp</b>: <b>het station</b> staat vooraan.</li><li>Imperfectum: <b>werd / werden</b> + voltooid deelwoord.</li><li>Wie het doet is niet bekend of niet belangrijk (men, ze, iemand, je), dus <b>geen door</b>.</li></ul>",
+   "en": "The station was closed because of the storm.",
+   "rule": "Passief imperfectum"
+  },
+  {
+   "q": "Men verbouwt de bibliotheek. (maak er een passieve zin van, zonder door)",
+   "a": [
+    "De bibliotheek wordt verbouwd."
+   ],
+   "show": "De bibliotheek wordt verbouwd.",
+   "x": "<ul class=\"x-list\"><li>Het lijdend voorwerp wordt het <b>onderwerp</b>: <b>de bibliotheek</b> staat vooraan.</li><li>Presens: <b>wordt / worden</b> + voltooid deelwoord.</li><li>Wie het doet is niet bekend of niet belangrijk (men, ze, iemand, je), dus <b>geen door</b>.</li></ul>",
+   "en": "The library is being renovated.",
+   "rule": "Passief presens"
+  },
+  {
+   "q": "Ze zullen het concert verplaatsen. (maak er een passieve zin van, zonder door)",
+   "a": [
+    "Het concert zal verplaatst worden.",
+    "Het concert zal worden verplaatst."
+   ],
+   "show": "Het concert zal verplaatst worden.",
+   "x": "<ul class=\"x-list\"><li>Het lijdend voorwerp wordt het <b>onderwerp</b>: <b>het concert</b> staat vooraan.</li><li>Futurum: <b>zal / zullen</b> + voltooid deelwoord + <b>worden</b> achteraan.</li><li>Wie het doet is niet bekend of niet belangrijk (men, ze, iemand, je), dus <b>geen door</b>.</li></ul>",
+   "en": "The concert will be moved.",
+   "rule": "Passief futurum"
+  },
+  {
+   "q": "Ze hebben de vergadering afgezegd. (maak er een passieve zin van, zonder door)",
+   "a": [
+    "De vergadering is afgezegd."
+   ],
+   "show": "De vergadering is afgezegd.",
+   "x": "<ul class=\"x-list\"><li>Het lijdend voorwerp wordt het <b>onderwerp</b>: <b>de vergadering</b> staat vooraan.</li><li>Perfectum: <b>is / zijn</b> + voltooid deelwoord. Het passief perfectum heeft geen <s>geworden</s> en geen <s>heeft</s>.</li><li>Wie het doet is niet bekend of niet belangrijk (men, ze, iemand, je), dus <b>geen door</b>.</li></ul>",
+   "en": "The meeting has been cancelled.",
+   "rule": "Passief perfectum"
+  },
+  {
+   "q": "Men vond het lichaam in het bos. (maak er een passieve zin van, zonder door)",
+   "a": [
+    "Het lichaam werd in het bos gevonden."
+   ],
+   "show": "Het lichaam werd in het bos gevonden.",
+   "x": "<ul class=\"x-list\"><li>Het lijdend voorwerp wordt het <b>onderwerp</b>: <b>het lichaam</b> staat vooraan.</li><li>Imperfectum: <b>werd / werden</b> + voltooid deelwoord.</li><li>Wie het doet is niet bekend of niet belangrijk (men, ze, iemand, je), dus <b>geen door</b>.</li></ul>",
+   "en": "The body was found in the forest.",
+   "rule": "Passief imperfectum"
+  }
+ ],
+ "passief_omzetten_modaal": [
+  {
+   "q": "De loodgieter moet de lekkage repareren. (maak er een passieve zin van, met door)",
+   "a": [
+    "De lekkage moet door de loodgieter gerepareerd worden.",
+    "De lekkage moet gerepareerd worden door de loodgieter.",
+    "De lekkage moet door de loodgieter worden gerepareerd.",
+    "De lekkage moet worden gerepareerd door de loodgieter."
+   ],
+   "show": "De lekkage moet door de loodgieter gerepareerd worden.",
+   "x": "<ul class=\"x-list\"><li>Het lijdend voorwerp wordt het <b>onderwerp</b>: <b>de lekkage</b> staat vooraan.</li><li>Met een modaal werkwoord: <b>moet / kan / mag ...</b> + voltooid deelwoord + <b>worden</b> achteraan.</li><li>Wie het doet, komt na <b>door</b>: door de loodgieter. Mag ook achteraan: De lekkage moet gerepareerd worden door de loodgieter.</li></ul>",
+   "en": "The leak must be repaired by the plumber.",
+   "rule": "Passief modaal"
+  },
+  {
+   "q": "Je kunt het formulier online invullen. (maak er een passieve zin van, zonder door)",
+   "a": [
+    "Het formulier kan online ingevuld worden.",
+    "Het formulier kan online worden ingevuld."
+   ],
+   "show": "Het formulier kan online ingevuld worden.",
+   "x": "<ul class=\"x-list\"><li>Het lijdend voorwerp wordt het <b>onderwerp</b>: <b>het formulier</b> staat vooraan.</li><li>Met een modaal werkwoord: <b>moet / kan / mag ...</b> + voltooid deelwoord + <b>worden</b> achteraan.</li><li>Wie het doet is niet bekend of niet belangrijk (men, ze, iemand, je), dus <b>geen door</b>.</li><li><b>je</b> is hier: iedereen. Dat noem je niet in het passief.</li></ul>",
+   "en": "The form can be filled in online.",
+   "rule": "Passief modaal"
+  },
+  {
+   "q": "Je mag de fietsen niet in de gang zetten. (maak er een passieve zin van, zonder door)",
+   "a": [
+    "De fietsen mogen niet in de gang gezet worden.",
+    "De fietsen mogen niet in de gang worden gezet."
+   ],
+   "show": "De fietsen mogen niet in de gang gezet worden.",
+   "x": "<ul class=\"x-list\"><li>Het lijdend voorwerp wordt het <b>onderwerp</b>: <b>de fietsen</b> staat vooraan.</li><li>Met een modaal werkwoord: <b>moet / kan / mag ...</b> + voltooid deelwoord + <b>worden</b> achteraan.</li><li>Wie het doet is niet bekend of niet belangrijk (men, ze, iemand, je), dus <b>geen door</b>.</li><li>De fietsen is meervoud, dus <b>mogen</b>.</li></ul>",
+   "en": "Bikes may not be put in the hallway.",
+   "rule": "Passief modaal"
+  },
+  {
+   "q": "De klant moet de rekening binnen dertig dagen betalen. (maak er een passieve zin van, met door)",
+   "a": [
+    "De rekening moet binnen dertig dagen door de klant betaald worden.",
+    "De rekening moet binnen dertig dagen betaald worden door de klant.",
+    "De rekening moet binnen dertig dagen door de klant worden betaald.",
+    "De rekening moet binnen dertig dagen worden betaald door de klant."
+   ],
+   "show": "De rekening moet binnen dertig dagen door de klant betaald worden.",
+   "x": "<ul class=\"x-list\"><li>Het lijdend voorwerp wordt het <b>onderwerp</b>: <b>de rekening</b> staat vooraan.</li><li>Met een modaal werkwoord: <b>moet / kan / mag ...</b> + voltooid deelwoord + <b>worden</b> achteraan.</li><li>Wie het doet, komt na <b>door</b>: door de klant. Mag ook achteraan: De rekening moet binnen dertig dagen betaald worden door de klant.</li></ul>",
+   "en": "The bill must be paid by the customer within thirty days.",
+   "rule": "Passief modaal"
+  },
+  {
+   "q": "De gemeente zou de regels kunnen veranderen. (maak er een passieve zin van, met door)",
+   "a": [
+    "De regels zouden door de gemeente veranderd kunnen worden.",
+    "De regels zouden veranderd kunnen worden door de gemeente.",
+    "De regels zouden door de gemeente kunnen worden veranderd.",
+    "De regels zouden kunnen worden veranderd door de gemeente."
+   ],
+   "show": "De regels zouden door de gemeente veranderd kunnen worden.",
+   "x": "<ul class=\"x-list\"><li>Het lijdend voorwerp wordt het <b>onderwerp</b>: <b>de regels</b> staat vooraan.</li><li>Met een modaal werkwoord: <b>moet / kan / mag ...</b> + voltooid deelwoord + <b>worden</b> achteraan.</li><li>Wie het doet, komt na <b>door</b>: door de gemeente. Mag ook achteraan: De regels zouden veranderd kunnen worden door de gemeente.</li><li>Twee werkwoorden achteraan bij <b>zou kunnen</b>: veranderd <b>kunnen worden</b>.</li></ul>",
+   "en": "The rules could be changed by the municipality.",
+   "rule": "Passief modaal"
+  },
+  {
+   "q": "Men moet het afval scheiden. (maak er een passieve zin van, zonder door)",
+   "a": [
+    "Het afval moet gescheiden worden.",
+    "Het afval moet worden gescheiden."
+   ],
+   "show": "Het afval moet gescheiden worden.",
+   "x": "<ul class=\"x-list\"><li>Het lijdend voorwerp wordt het <b>onderwerp</b>: <b>het afval</b> staat vooraan.</li><li>Met een modaal werkwoord: <b>moet / kan / mag ...</b> + voltooid deelwoord + <b>worden</b> achteraan.</li><li>Wie het doet is niet bekend of niet belangrijk (men, ze, iemand, je), dus <b>geen door</b>.</li></ul>",
+   "en": "Waste must be separated.",
+   "rule": "Passief modaal"
+  },
+  {
+   "q": "Je kunt deze vraag niet makkelijk beantwoorden. (maak er een passieve zin van, zonder door)",
+   "a": [
+    "Deze vraag kan niet makkelijk beantwoord worden.",
+    "Deze vraag kan niet makkelijk worden beantwoord."
+   ],
+   "show": "Deze vraag kan niet makkelijk beantwoord worden.",
+   "x": "<ul class=\"x-list\"><li>Het lijdend voorwerp wordt het <b>onderwerp</b>: <b>deze vraag</b> staat vooraan.</li><li>Met een modaal werkwoord: <b>moet / kan / mag ...</b> + voltooid deelwoord + <b>worden</b> achteraan.</li><li>Wie het doet is niet bekend of niet belangrijk (men, ze, iemand, je), dus <b>geen door</b>.</li></ul>",
+   "en": "This question cannot be answered easily.",
+   "rule": "Passief modaal"
+  },
+  {
+   "q": "De dokter moet de patiënt onderzoeken. (maak er een passieve zin van, met door)",
+   "a": [
+    "De patiënt moet door de dokter onderzocht worden.",
+    "De patiënt moet onderzocht worden door de dokter.",
+    "De patiënt moet door de dokter worden onderzocht.",
+    "De patiënt moet worden onderzocht door de dokter."
+   ],
+   "show": "De patiënt moet door de dokter onderzocht worden.",
+   "x": "<ul class=\"x-list\"><li>Het lijdend voorwerp wordt het <b>onderwerp</b>: <b>de patiënt</b> staat vooraan.</li><li>Met een modaal werkwoord: <b>moet / kan / mag ...</b> + voltooid deelwoord + <b>worden</b> achteraan.</li><li>Wie het doet, komt na <b>door</b>: door de dokter. Mag ook achteraan: De patiënt moet onderzocht worden door de dokter.</li></ul>",
+   "en": "The patient must be examined by the doctor.",
+   "rule": "Passief modaal"
+  },
+  {
+   "q": "Studenten mogen woordenboeken gebruiken tijdens het examen. (maak er een passieve zin van, met door)",
+   "a": [
+    "Woordenboeken mogen tijdens het examen door studenten gebruikt worden.",
+    "Woordenboeken mogen tijdens het examen gebruikt worden door studenten.",
+    "Woordenboeken mogen tijdens het examen door studenten worden gebruikt.",
+    "Woordenboeken mogen tijdens het examen worden gebruikt door studenten."
+   ],
+   "show": "Woordenboeken mogen tijdens het examen door studenten gebruikt worden.",
+   "x": "<ul class=\"x-list\"><li>Het lijdend voorwerp wordt het <b>onderwerp</b>: <b>woordenboeken</b> staat vooraan.</li><li>Met een modaal werkwoord: <b>moet / kan / mag ...</b> + voltooid deelwoord + <b>worden</b> achteraan.</li><li>Wie het doet, komt na <b>door</b>: door studenten. Mag ook achteraan: Woordenboeken mogen tijdens het examen gebruikt worden door studenten.</li></ul>",
+   "en": "Dictionaries may be used by students during the exam.",
+   "rule": "Passief modaal"
+  },
+  {
+   "q": "De huurder moet de schade betalen. (maak er een passieve zin van, met door)",
+   "a": [
+    "De schade moet door de huurder betaald worden.",
+    "De schade moet betaald worden door de huurder.",
+    "De schade moet door de huurder worden betaald.",
+    "De schade moet worden betaald door de huurder."
+   ],
+   "show": "De schade moet door de huurder betaald worden.",
+   "x": "<ul class=\"x-list\"><li>Het lijdend voorwerp wordt het <b>onderwerp</b>: <b>de schade</b> staat vooraan.</li><li>Met een modaal werkwoord: <b>moet / kan / mag ...</b> + voltooid deelwoord + <b>worden</b> achteraan.</li><li>Wie het doet, komt na <b>door</b>: door de huurder. Mag ook achteraan: De schade moet betaald worden door de huurder.</li></ul>",
+   "en": "The damage must be paid for by the tenant.",
+   "rule": "Passief modaal"
+  },
+  {
+   "q": "Men kan dit probleem snel oplossen. (maak er een passieve zin van, zonder door)",
+   "a": [
+    "Dit probleem kan snel opgelost worden.",
+    "Dit probleem kan snel worden opgelost."
+   ],
+   "show": "Dit probleem kan snel opgelost worden.",
+   "x": "<ul class=\"x-list\"><li>Het lijdend voorwerp wordt het <b>onderwerp</b>: <b>dit probleem</b> staat vooraan.</li><li>Met een modaal werkwoord: <b>moet / kan / mag ...</b> + voltooid deelwoord + <b>worden</b> achteraan.</li><li>Wie het doet is niet bekend of niet belangrijk (men, ze, iemand, je), dus <b>geen door</b>.</li></ul>",
+   "en": "This problem can be solved quickly.",
+   "rule": "Passief modaal"
+  }
+ ],
+ "passief_omzetten_er": [
+  {
+   "q": "Iemand heeft een fiets gestolen. (maak er een passieve zin van, begin met Er)",
+   "a": [
+    "Er is een fiets gestolen."
+   ],
+   "show": "Er is een fiets gestolen.",
+   "x": "<ul class=\"x-list\"><li>Het lijdend voorwerp is <b>onbepaald</b> (een, twee, veel, geen lidwoord): dan begin je met <b>Er</b> en komt het daarna: Er is een fiets gestolen.</li><li>Perfectum: <b>is / zijn</b> + voltooid deelwoord. Het passief perfectum heeft geen <s>geworden</s> en geen <s>heeft</s>.</li><li><b>men, iemand, ze</b> noem je niet in het passief.</li></ul>",
+   "en": "A bike has been stolen.",
+   "rule": "Passief perfectum"
+  },
+  {
+   "q": "Men danst hier op zaterdag. (maak er een passieve zin van, begin met Er)",
+   "a": [
+    "Er wordt hier op zaterdag gedanst."
+   ],
+   "show": "Er wordt hier op zaterdag gedanst.",
+   "x": "<ul class=\"x-list\"><li>Er is geen lijdend voorwerp: het gaat om de handeling zelf. Dan begin je met <b>Er</b> + <b>wordt / werd / is</b> + deelwoord.</li><li>Presens: <b>wordt / worden</b> + voltooid deelwoord.</li><li><b>men, iemand, ze</b> noem je niet in het passief.</li></ul>",
+   "en": "There is dancing here on Saturdays.",
+   "rule": "Passief presens"
+  },
+  {
+   "q": "Op het feest lachten de mensen veel. (maak er een passieve zin van, begin met Er)",
+   "a": [
+    "Er werd op het feest veel gelachen."
+   ],
+   "show": "Er werd op het feest veel gelachen.",
+   "x": "<ul class=\"x-list\"><li>Er is geen lijdend voorwerp: het gaat om de handeling zelf. Dan begin je met <b>Er</b> + <b>wordt / werd / is</b> + deelwoord.</li><li>Imperfectum: <b>werd / werden</b> + voltooid deelwoord.</li><li><b>men, iemand, ze</b> noem je niet in het passief.</li></ul>",
+   "en": "There was a lot of laughing at the party.",
+   "rule": "Passief imperfectum"
+  },
+  {
+   "q": "Men bouwt veel nieuwe huizen in deze wijk. (maak er een passieve zin van, begin met Er)",
+   "a": [
+    "Er worden veel nieuwe huizen in deze wijk gebouwd."
+   ],
+   "show": "Er worden veel nieuwe huizen in deze wijk gebouwd.",
+   "x": "<ul class=\"x-list\"><li>Het lijdend voorwerp is <b>onbepaald</b> (een, twee, veel, geen lidwoord): dan begin je met <b>Er</b> en komt het daarna: Er worden veel nieuwe huizen in deze wijk gebouwd.</li><li>Presens: <b>wordt / worden</b> + voltooid deelwoord.</li><li><b>men, iemand, ze</b> noem je niet in het passief.</li></ul>",
+   "en": "Many new houses are being built in this neighbourhood.",
+   "rule": "Passief presens"
+  },
+  {
+   "q": "Iemand heeft op de deur geklopt. (maak er een passieve zin van, begin met Er)",
+   "a": [
+    "Er is op de deur geklopt."
+   ],
+   "show": "Er is op de deur geklopt.",
+   "x": "<ul class=\"x-list\"><li>Er is geen lijdend voorwerp: het gaat om de handeling zelf. Dan begin je met <b>Er</b> + <b>wordt / werd / is</b> + deelwoord.</li><li>Perfectum: <b>is / zijn</b> + voltooid deelwoord. Het passief perfectum heeft geen <s>geworden</s> en geen <s>heeft</s>.</li><li><b>men, iemand, ze</b> noem je niet in het passief.</li></ul>",
+   "en": "Someone knocked on the door.",
+   "rule": "Passief perfectum"
+  },
+  {
+   "q": "Ze hebben twee nieuwe collega's aangenomen. (maak er een passieve zin van, begin met Er)",
+   "a": [
+    "Er zijn twee nieuwe collega's aangenomen."
+   ],
+   "show": "Er zijn twee nieuwe collega's aangenomen.",
+   "x": "<ul class=\"x-list\"><li>Het lijdend voorwerp is <b>onbepaald</b> (een, twee, veel, geen lidwoord): dan begin je met <b>Er</b> en komt het daarna: Er zijn twee nieuwe collega's aangenomen.</li><li>Perfectum: <b>is / zijn</b> + voltooid deelwoord. Het passief perfectum heeft geen <s>geworden</s> en geen <s>heeft</s>.</li><li><b>men, iemand, ze</b> noem je niet in het passief.</li></ul>",
+   "en": "Two new colleagues have been hired.",
+   "rule": "Passief perfectum"
+  },
+  {
+   "q": "Men praat te veel tijdens de les. (maak er een passieve zin van, begin met Er)",
+   "a": [
+    "Er wordt te veel tijdens de les gepraat."
+   ],
+   "show": "Er wordt te veel tijdens de les gepraat.",
+   "x": "<ul class=\"x-list\"><li>Er is geen lijdend voorwerp: het gaat om de handeling zelf. Dan begin je met <b>Er</b> + <b>wordt / werd / is</b> + deelwoord.</li><li>Presens: <b>wordt / worden</b> + voltooid deelwoord.</li><li><b>men, iemand, ze</b> noem je niet in het passief.</li></ul>",
+   "en": "There is too much talking during the lesson.",
+   "rule": "Passief presens"
+  },
+  {
+   "q": "Iemand zal een oplossing vinden. (maak er een passieve zin van, begin met Er)",
+   "a": [
+    "Er zal een oplossing gevonden worden.",
+    "Er zal een oplossing worden gevonden."
+   ],
+   "show": "Er zal een oplossing gevonden worden.",
+   "x": "<ul class=\"x-list\"><li>Het lijdend voorwerp is <b>onbepaald</b> (een, twee, veel, geen lidwoord): dan begin je met <b>Er</b> en komt het daarna: Er zal een oplossing gevonden worden.</li><li>Futurum: <b>zal / zullen</b> + voltooid deelwoord + <b>worden</b> achteraan.</li><li><b>men, iemand, ze</b> noem je niet in het passief.</li></ul>",
+   "en": "A solution will be found.",
+   "rule": "Passief futurum"
+  },
+  {
+   "q": "In Nederland fietst men veel. (maak er een passieve zin van, begin met Er)",
+   "a": [
+    "Er wordt in Nederland veel gefietst."
+   ],
+   "show": "Er wordt in Nederland veel gefietst.",
+   "x": "<ul class=\"x-list\"><li>Er is geen lijdend voorwerp: het gaat om de handeling zelf. Dan begin je met <b>Er</b> + <b>wordt / werd / is</b> + deelwoord.</li><li>Presens: <b>wordt / worden</b> + voltooid deelwoord.</li><li><b>men, iemand, ze</b> noem je niet in het passief.</li></ul>",
+   "en": "People cycle a lot in the Netherlands.",
+   "rule": "Passief presens"
+  },
+  {
+   "q": "Men moet nog veel werk doen. (maak er een passieve zin van, begin met Er)",
+   "a": [
+    "Er moet nog veel werk gedaan worden.",
+    "Er moet nog veel werk worden gedaan."
+   ],
+   "show": "Er moet nog veel werk gedaan worden.",
+   "x": "<ul class=\"x-list\"><li>Het lijdend voorwerp is <b>onbepaald</b> (een, twee, veel, geen lidwoord): dan begin je met <b>Er</b> en komt het daarna: Er moet nog veel werk gedaan worden.</li><li>Met een modaal werkwoord: <b>moet / kan / mag ...</b> + voltooid deelwoord + <b>worden</b> achteraan.</li><li><b>men, iemand, ze</b> noem je niet in het passief.</li></ul>",
+   "en": "A lot of work still has to be done.",
+   "rule": "Passief modaal"
+  }
+ ]
 }

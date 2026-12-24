@@ -1185,7 +1185,8 @@
       if (others.length < 2) {
         const g = kind !== 'phrase' && gapped(firstSentence(p.example), w);
         const x = '<b>' + esc(p.nl) + '</b> = ' + esc(p.en) + useHtml(p) + (p.x && !p.use ? '<br>' + p.x : '');
-        if (!g) return Object.assign({}, p, { eng: 'typ', pair: p, x, order: KIND_ORDER.indexOf(kind) });
+        // typed from the English: with a scaffold (de k__ uit de b___ k_____), since nobody can guess an expression from its meaning
+        if (!g) return Object.assign({}, p, { eng: 'typ', pair: p, scaffold: true, x, order: KIND_ORDER.indexOf(kind) });
         return {
           kind: 'write', html: true, eng: 'typ', key: p.key, pair: p, rule: p.rule, order: KIND_ORDER.indexOf(kind),
           q: g.q.replace('___', '<span class="q-gap">___</span>') + ' <span class="q-br">(' + esc(p.enShort || p.en) + ')</span>',
@@ -1798,6 +1799,13 @@
         { id: 'worden-zijn', label: 'Worden of zijn', build: d => chooseItems(L(d.gram.passief_worden_zijn), 'pwz') },
         { id: 'door', label: 'Met door', build: d => chooseItems(L(d.gram.passief_door), 'pd') },
         { id: 'er', label: 'Er wordt gedanst: passief zonder onderwerp', build: d => chooseItems(L(d.gram.passief_er), 'per') },
+      ] },
+    // the passive typed: the active sentence is given, you type the passive one
+    { id: 'passieftypen', group: 'Zinnen', engine: 'typ', title: 'Passief typen', sub: 'Rewrite an active sentence as a passive one, in the same tense',
+      topics: [
+        { id: 'tijden', label: 'Actief naar passief: alle tijden, met of zonder door', build: d => writeItems(L(d.gram.passief_omzetten), 'pot') },
+        { id: 'modaal', label: 'Actief naar passief: met moet / kan / mag', build: d => writeItems(L(d.gram.passief_omzetten_modaal), 'pom') },
+        { id: 'er', label: 'Actief naar passief: met er (Er is een fiets gestolen)', build: d => writeItems(L(d.gram.passief_omzetten_er), 'poe') },
       ] },
     { id: 'combinaties', group: 'Woorden', engine: 'runner', title: 'Woordcombinaties', sub: 'Fixed verb + noun pairs (een besluit nemen) and word formation (be- / ver- / ont-, -ing, -heid)',
       topics: [
