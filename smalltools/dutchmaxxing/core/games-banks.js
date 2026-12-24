@@ -1459,7 +1459,6 @@
   const QUICK_RULES = [
     { id: 'adjectief', short: 'Bijvoeglijk naamwoord: -e of niet', ex: 'een groot huis, het grote huis', build: d => adjEItems(d.gram) },
     { id: 'te', short: 'Te of geen te', ex: 'ik moet werken, ik probeer te werken', build: d => teItems(d.verbs) },
-    { id: 'niet-geen', short: 'Niet of geen', ex: 'ik heb geen auto, ik zie de auto niet', build: d => nietGeenItems(d.gram) },
     { id: 'woordvolgorde', short: 'Woordvolgorde na een verbindingswoord', ex: 'maar ik werkte, daarom werkte ik, omdat ik werkte', build: d => woItems(d.verbs) },
     { id: 'scheidbaar', short: 'Scheidbare werkwoorden', ex: 'kwam aan, is aangekomen, om aan te komen', build: d => sepItems(d.verbs) },
     { id: 'die-dat-wat', short: 'Die, dat of wat', ex: 'de man die, het huis dat, alles wat', build: d => relItems(d.gram) },
