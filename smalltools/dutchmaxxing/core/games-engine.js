@@ -149,7 +149,7 @@
     { group: 'Grammatica', rows: [
       { title: 'Voorzetsels van tijd en plaats', sub: 'Om drie uur, op maandag, in mei, over twee weken; op tafel, in de kast, aan de muur, bij de bakker, naar huis', parts: ['basis/vz-tijd', 'basis/vz-plaats'] },
       { title: 'Vraagwoorden en voornaamwoorden', sub: 'Wie, wat, waar, wanneer, hoe laat, welk of welke; ik / mij / me, hij / hem, zij / haar', parts: ['basis/vraagwoorden', 'basis/voornaamwoorden'] },
-      { title: 'Voorzetsels', sub: 'Welk voorzetsel hoort bij welk werkwoord, los en in een zin', parts: ['voorzetselrenner/werkwoorden', 'voorzetselrenner/uitdrukkingen', 'voorzetsels/valkuilen', 'voorzetsels/alle'], diff: 'voorzetselrenner/verschil' },
+      { title: 'Voorzetsels', sub: 'Welk voorzetsel hoort bij welk werkwoord: in een hele zin, met het werkwoord onderstreept', parts: ['voorzetselrenner/werkwoorden', 'voorzetselrenner/uitdrukkingen', 'voorzetsels/valkuilen'], diff: 'voorzetselrenner/verschil' },
       { title: 'Er en het voorzetsel', sub: 'Wanneer er, erop / eraan, er twee, hem / het / ze of op hem; daarmee, daarop, daarna; en waar er, het, niet en het voorzetsel in de zin staan', parts: ['er/er-of-niet', 'er/er-vz', 'er/verwijzen', 'er/er-getal', 'er/daar-vz', 'zinnenbouwer/het-er', 'zinnenbouwer/er-splitsen'] },
       { title: 'Signaalwoorden', sub: 'Bovendien, echter, daardoor: in de zin en voor het schrijfexamen', parts: ['schrijven/signaalwoorden'] },
       { title: 'Conjuncties', sub: 'Dus, want, toen, nadat, zodra, doordat, zodat, mits, tenzij, hoewel; omdat of daarom, doordat of daardoor: het woord en de woordvolgorde erna', parts: ['conjuncties/tijd', 'conjuncties/reden', 'conjuncties/voorwaarde', 'zinnenbouwer/voegwoorden'], diff: 'conjuncties/verschil' },

@@ -79,16 +79,19 @@
     return s.replace(re, (all, pre) => pre + '___');
   }
   function prepItem(phrase, prep, example, en, exampleEn, key) {
-    let q = example ? blankWord(example, prep) : null;
+    // the sentence with the verb (or word) underlined, when the preposition is in it once; else the old way
+    const und = example ? prepSentence({ phrase, prep, example }) : null;
+    let q = und ? null : example ? blankWord(example, prep) : null;
     let hint = '';
-    if (q) {
+    if (und) hint = ' <span class="q-hint">' + esc(en) + '</span>';
+    else if (q) {
       hint = '<span class="q-hint">' + esc(phrase.replace(new RegExp('\\s' + prep + '$'), ' ...')) + ' = ' + esc(en) + '</span>';
     } else {
       q = blankWord(phrase, prep) || (phrase + ' ___');
       hint = '<span class="q-hint">' + esc(en) + '</span>';
     }
     return {
-      kind: 'choice', key: 'vz:' + key, q: esc(q) + hint, o: prepOptions(prep, phrase), a: prep,
+      kind: 'choice', key: 'vz:' + key, q: (und || esc(q)) + hint, o: prepOptions(prep, phrase), a: prep,
       x: '<b>' + esc(phrase) + '</b> = ' + esc(en) + (example ? '<br>' + esc(example) : ''), en: exampleEn || '',
     };
   }
@@ -1421,13 +1424,41 @@
     d.preps.forEach(p => { (byHead[headOf(p)] = byHead[headOf(p)] || new Set()).add(p.prep); });
     return d.preps.filter(filter || (() => true)).map(p => prepRunItem(p, byHead[headOf(p)]));
   }
+  // the example sentence with the preposition as the gap and the verb (or word) it belongs to underlined:
+  // Je kunt altijd ___ mij <u>rekenen</u>. null when the preposition is not in the sentence exactly once
+  const PREP_SKIP = new Set(['zich', 'iets', 'iemand', 'zijn', 'worden', 'hebben', 'een', 'de', 'het', 'er']);
+  function prepSentence(p) {
+    const ex = String(p.example || ''), re = new RegExp('(^|[^\\p{L}])(' + p.prep + ')(?![\\p{L}])', 'giu');
+    const hits = [...ex.matchAll(re)];
+    if (hits.length !== 1) return null;
+    // the phrase's own words and every form of them: wijzen -> wijs, wees, gewezen; ingaan -> ga, ging, in; zin -> zin
+    const own = p.phrase.toLowerCase().split(/\s+/).filter(w => w !== p.prep && !PREP_SKIP.has(w) && w.length > 1);
+    const forms = new Set(), stems = [];
+    const addVerb = inf => {
+      const st = stemOf(inf), v = VERB_BY_INF[inf];
+      [inf, st, st + 't', st.replace(/d$/, '')].forEach(f => forms.add(f));
+      if (v) [v.imp_s, v.imp_p, v.pp].forEach(f => String(f || '').split(' ').forEach(x => x && x !== '-' && forms.add(x)));
+      stems.push(st);
+    };
+    own.forEach(w => {
+      forms.add(w);
+      if (!/en$/.test(w) || w.length < 5) return;
+      addVerb(w);
+      const pre = PARTICLES.concat(SEP).sort((a, b) => b.length - a.length).find(x => w.startsWith(x) && w.length - x.length > 3);
+      if (pre) { forms.add(pre); addVerb(w.slice(pre.length)); }
+    });
+    const isVerbWord = w => { const l = w.toLowerCase(); return forms.has(l) || stems.some(st => st.length >= 3 && (l.startsWith(st) || l.replace(/^ge/, '').startsWith(st))); };
+    const m = hits[0], at = m.index + m[1].length;
+    const mark = t => esc(t).replace(/[\p{L}'-]+/gu, w => isVerbWord(w) ? '<u class="q-verb">' + w + '</u>' : w);
+    return mark(ex.slice(0, at)) + '___' + mark(ex.slice(at + m[2].length));
+  }
   function prepRunItem(p, valid) {
     const other = [...new Set([...(valid || []), ...alsoOk(p.phrase, p.prep)])].filter(x => x !== p.prep);
     const pool = [...shuffle(CONFUSE[p.prep] || []), ...shuffle(PREPS)].filter(x => x !== p.prep && !other.includes(x));
     const conf = [...new Set(pool)].slice(0, 2);
-    const q = (blankWord(p.phrase, p.prep) || p.phrase + ' ___');
+    const q = prepSentence(p) || '<b>' + esc(blankWord(p.phrase, p.prep) || p.phrase + ' ___') + '</b>';
     return {
-      kind: 'choice', key: 'vzr:' + p.id, q: '<b>' + esc(q) + '</b> <span class="q-hint">' + esc(p.en) + '</span>', o: shuffle([p.prep, ...conf]), a: p.prep,
+      kind: 'choice', key: 'vzr:' + p.id, q: q + ' <span class="q-hint">' + esc(p.en) + '</span>', o: shuffle([p.prep, ...conf]), a: p.prep,
       x: '<b>' + esc(p.phrase) + '</b> = ' + esc(p.en) + (p.example ? '<br>' + esc(p.example) : '') + (PREP_IDEA[p.prep] ? '<br><span class="x-idea">' + PREP_IDEA[p.prep] + '</span>' : ''),
       en: p.example_en || '', rule: 'Werkwoorden en uitdrukkingen met ' + p.prep, alsoOk: other,
     };
@@ -1806,7 +1837,7 @@
         { id: 'valkuilen', label: 'Mijn valkuilen', build: d => prepsAll(d).filter((it, i) => WEAK_PREPS.includes(d.preps[i].phrase)) },
         { id: 'alle', label: 'Werkwoord + voorzetsel in een zin', build: prepsAll },
       ] },
-    { id: 'voorzetselrenner', group: 'Woorden', engine: 'runner', title: 'Voorzetselrenner', sub: 'Which preposition goes with which verb or phrase? Only the verb is shown (wachten ___): learn them as one block.',
+    { id: 'voorzetselrenner', group: 'Woorden', engine: 'runner', title: 'Voorzetselrenner', sub: 'Which preposition goes with which verb or phrase, in a whole sentence with the verb underlined.',
       topics: [
         { id: 'werkwoorden', label: 'Snel: werkwoord + welk voorzetsel?', build: d => prepRunItems(d, p => !isPhrase(p)) },
         { id: 'uitdrukkingen', label: 'Snel: zijn / hebben + welk voorzetsel?', build: d => prepRunItems(d, isPhrase) },
