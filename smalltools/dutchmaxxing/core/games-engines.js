@@ -112,11 +112,14 @@
       const it = S.item();
       prompt.innerHTML = '<div class="q">' + gapHtml(it.q) + '</div>';
       opts = shuffle(it.o);
-      optsEl.className = 'bm-opts n' + opts.length;
+      // long options (whole word orders) stand one per row
+      optsEl.className = 'bm-opts n' + opts.length + (it.wide ? ' rows' : '');
       optsEl.innerHTML = opts.map((o, i) => '<button type="button" class="bm-opt" data-i="' + i + '"><span class="kbd">' + (i + 1) + '</span>' + esc(label(o)) + '</button>').join('');
       bombEl.classList.remove('boom', 'safe', 'hurry');
       t = 0; live = true;
       T = Math.max(8000, 16000 - S.streak * 450) + Math.min(6000, it.q.replace(/<[^>]+>/g, '').length * 45);
+      // reading three long options takes time: about twice as long, and it does not shrink with a streak
+      if (it.wide) T = 26000 + Math.min(12000, opts.join(' ').length * 60);
     }
     function choose(i) {
       if (!live || i >= opts.length) return;

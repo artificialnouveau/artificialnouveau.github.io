@@ -1441,7 +1441,6 @@
   }
 
 
-  // te or no te
   // a question in English is a question in Dutch: end with ? instead of . (word order drill)
   const endMark = en => /\?\s*$/.test(en || '') ? '?' : '.';
 
@@ -1455,7 +1454,7 @@
       const forms = { v2: w.subj + ' ' + w.verb + ' ' + w.rest, inv: w.verb + ' ' + w.subj + ' ' + w.rest, end: w.subj + ' ' + w.rest + ' ' + w.verb };
       const word = w.conn.replace(/^[,.]?\s*/, '');
       return {
-        kind: 'choice', eng: 'bomb', key: 'qw:' + w.lead + w.conn + w.rest, q: esc(w.lead + w.conn) + ' ___' + endMark(w.en) + enLine(w.en),
+        kind: 'choice', eng: 'bomb', wide: true, key: 'qw:' + w.lead + w.conn + w.rest, q: esc(w.lead + w.conn) + ' ___' + endMark(w.en) + enLine(w.en),
         o: ['v2', 'inv', 'end'].map(k => forms[k]), a: forms[w.order],
         x: '<ul class="x-list"><li>Na <b>' + esc(word) + '</b>: ' + name[w.order] + '.</li><li>' + WO_RULE + '</li></ul>', rule: 'maar ik werkte; daarom werkte ik; omdat ik werkte',
       };

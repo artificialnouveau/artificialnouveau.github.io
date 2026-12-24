@@ -998,3 +998,8 @@ body.no-timer .timer, body.no-timer .bm-fuse { visibility: hidden; }
 .adj-check { list-style: none; padding-left: 0; }
 .adj-check li.ok, .adj-check li.no { color: inherit; }
 .adj-out { margin-top: 6px; font-size: 15px; }
+
+/* long options (word orders): one per row, left aligned, easy to read */
+.bm-opts.rows, .bm-opts.rows.n3 { grid-template-columns: 1fr; gap: 8px; }
+.bm-opts.rows .bm-opt { text-align: left; justify-content: flex-start; font: 600 19px 'Space Grotesk', system-ui, sans-serif; letter-spacing: 0; padding: 12px 14px; grid-column: auto; }
+@media (max-width: 640px) { .bm-opts.rows, .bm-opts.rows.n3 { grid-template-columns: 1fr; } .bm-opts.rows.n3 .bm-opt:last-child { grid-column: auto; } }
