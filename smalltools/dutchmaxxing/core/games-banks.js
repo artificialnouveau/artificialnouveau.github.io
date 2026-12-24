@@ -387,9 +387,11 @@
     return verbs.filter(v => v.imp_s && v.imp_s !== '-' && (!strongOnly || v.pattern !== 'regular')).map(v => {
       const sub = zinSub(v.inf, pick(PAST_SUBJ));
       const a = sub.p === 's' ? v.imp_s : v.imp_p, sep = /\s/.test(a);
+      // the sentence says mijn zus for zij (she); the short form shows zij (she) itself
+      const zin = verbZin(v.inf, 'imp', sub, { part: sep }), who = zin ? SAY[sub.s] || sub.s : sub.s;
       return {
-        kind: 'typed', key: 'imp:' + v.inf, q: (verbZin(v.inf, 'imp', sub, { part: sep }) || 'gisteren &middot; <b>' + esc(sub.s) + '</b> ___') + ' ' + vHint(v.inf, ''),
-        a: withSplit([a]), show: zinOf(v.inf) ? splitForm(a) : a, x: verbLine(v, 'imp', 'gisteren = verleden tijd, en <b>' + esc(SAY[sub.s] || sub.s) + '</b> is ' + (sub.p === 's' ? 'enkelvoud' : 'meervoud')) +
+        kind: 'typed', key: 'imp:' + v.inf, q: (zin || 'gisteren &middot; <b>' + esc(sub.s) + '</b> ___') + ' ' + vHint(v.inf, ''),
+        a: withSplit([a]), show: zinOf(v.inf) ? splitForm(a) : a, x: verbLine(v, 'imp', 'gisteren = verleden tijd, en <b>' + esc(who) + '</b> is ' + (sub.p === 's' ? 'enkelvoud' : 'meervoud')) +
           (/\s/.test(a) ? '<br>Scheidbaar: het deel achteraan staat aan het eind van de zin (' + esc(a) + ').' : ''),
         rule: /→/.test(v.pattern) ? 'Sterke verleden tijd (' + v.pattern + ')' : 'Onregelmatige verleden tijd',
         diagnose: g => {
@@ -411,13 +413,18 @@
     if (/is/.test(v.aux)) out.push(AUX[k][1]);
     return out;
   }
+  // why a verb takes both hebben and zijn
+  const MOVE_VERBS = /^(rijden|vliegen|zwemmen|springen|varen|lopen|reizen|wandelen|fietsen|klimmen|rennen|kruipen|sluipen|treden)$/;
+  const bothAux = v => v.inf === 'vergeten' ? 'Allebei goed: <b>ben vergeten</b> is het gewone perfectum; <b>heb vergeten</b> (= niet meer weten) is formeel en zeldzaam.'
+    : MOVE_VERBS.test(v.inf) ? 'Allebei goed: met een richting of doel <b>zijn</b> (ik ben naar huis gefietst), alleen de activiteit <b>hebben</b> (ik heb een uur gefietst).'
+    : 'Allebei goed: <b>zijn</b> als het om een verandering of het resultaat gaat, <b>hebben</b> voor de handeling zelf.';
   function perfectItems(verbs) {
     return verbs.filter(v => v.pp && v.pp !== '-' && /heeft|is/.test(v.aux)).map(v => {
       const sub = zinSub(v.inf, pick([{ s: 'ik', k: 'ik' }, { s: 'jij', k: 'jij' }, { s: 'hij', k: 'hij' }, { s: 'wij', k: 'wij' }])), k = sub.k;
       const ans = auxFor(v, k).map(a => a + ' ' + v.pp), z = verbZin(v.inf, 'perf', sub);
       return {
         kind: 'typed', key: 'perf:' + v.inf, q: (z || '<b>' + k + '</b> ___') + ' ' + vHint(v.inf, ', perfectum'),
-        a: withSplit(ans), show: (z ? ans.map(splitForm) : ans).join(' / '), x: verbLine(v, 'pp', 'perfectum = ' + esc(k) + ' + ' + (auxFor(v, k).join(' / ')) + ' + deelwoord') + (ans.length > 1 ? '<br>Allebei goed: met een richting of doel meestal zijn.' : ''),
+        a: withSplit(ans), show: (z ? ans.map(splitForm) : ans).join(' / '), x: verbLine(v, 'pp', 'perfectum = ' + esc(k) + ' + ' + (auxFor(v, k).join(' / ')) + ' + deelwoord') + (ans.length > 1 ? '<br>' + bothAux(v) : ''),
         rule: 'Perfectum',
         diagnose: g => {
           const parts = norm(g).split(' ');
@@ -582,10 +589,10 @@
   // Passief typen: which helper verb? Copy the tense of the active sentence. A table with this sentence's row marked,
   // and, when the typed helper belongs to another tense, what that sentence would mean instead
   const PAS_ROWS = [
-    { t: 'presens', act: 'bouwt / bouwen', pas: 'wordt / worden', en: 'het gebeurt nu (of altijd)', h: ['wordt', 'worden'], cue: [] },
-    { t: 'imperfectum', act: 'bouwde / bouwden', pas: 'werd / werden', en: 'het gebeurde toen', h: ['werd', 'werden'], cue: [] },
-    { t: 'perfectum', act: 'heeft / hebben ... gebouwd', pas: 'is / zijn', en: 'het is al gebeurd', h: ['is', 'zijn'], cue: ['heeft', 'hebben'] },
-    { t: 'plusquamperfectum', act: 'had / hadden ... gebouwd', pas: 'was / waren', en: 'het was al eerder gebeurd', h: ['was', 'waren'], cue: ['had', 'hadden'] },
+    { t: 'presens', pas: 'wordt / worden', en: 'het gebeurt nu (of altijd)', h: ['wordt', 'worden'], cue: [] },
+    { t: 'imperfectum', pas: 'werd / werden', en: 'het gebeurde toen', h: ['werd', 'werden'], cue: [] },
+    { t: 'perfectum', pas: 'is / zijn', en: 'het is al gebeurd', h: ['is', 'zijn'], cue: ['heeft', 'hebben'] },
+    { t: 'plusquamperfectum', pas: 'was / waren', en: 'het was al eerder gebeurd', h: ['was', 'waren'], cue: ['had', 'hadden'] },
   ];
   function pasSteps(it) {
     const tense = (/Passief (\w+)/.exec(it.rule || '') || [])[1];
@@ -765,37 +772,43 @@
       return '<li class="' + (good ? 'ok' : 'no') + '">' + lab + ': ' + (good ? '<b>' + esc(show) + '</b> goed' : (parts[i] ? '<s>' + esc(parts[i]) + '</s> ' : '') + '<b>' + esc(show) + '</b>') + '</li>';
     }).join('') + '</ul>';
   }
+  const DRILL_SUBJ = [{ s: 'ik', p: 's', h: 'heb', z: 'ben' }, { s: 'jij', p: 's', h: 'hebt', z: 'bent' }, { s: 'hij', p: 's', h: 'heeft', z: 'is' }, { s: 'mijn zus', p: 's', h: 'heeft', z: 'is' },
+    { s: 'u', p: 's', h: 'heeft', z: 'is' }, { s: 'wij', p: 'p', h: 'hebben', z: 'zijn' }, { s: 'jullie', p: 'p', h: 'hebben', z: 'zijn' }, { s: 'de buren', p: 'p', h: 'hebben', z: 'zijn' }];
   function quickDrillItems(verbs) {
     const list = shuffle(rowVerbs(verbs).filter(v => ruleOf(v)));
     return list.flatMap(v => {
       const r = ruleOf(v), auxes = String(v.aux).split('/');
-      const pqOf = a => a === 'is' ? 'was' : 'had';
+      // a different person each time (not always hij): the helper verbs change with it
+      const su = pick(DRILL_SUBJ), pl = su.p === 'p', imp = pl ? v.imp_p : v.imp_s;
+      const perfA = a => a === 'is' ? su.z : su.h;
+      const pqOf = a => a === 'is' ? (pl ? 'waren' : 'was') : (pl ? 'hadden' : 'had');
+      const noSub = g => norm(g || '').replace(new RegExp('(^|[,;/])\\s*' + norm(su.s) + '\\s+', 'g'), '$1');
       const head = '<b class="qd-inf">' + esc(v.inf) + '</b>' + (v.en ? ' <span class="q-hint">' + esc(v.en) + '</span>' : '');
       const ans = [];
       auxes.forEach(a => [', ', ',', ' / ', '/', '; ', ';', ' '].forEach(sep => {
-        ans.push([v.imp_s, a + ' ' + v.pp, pqOf(a) + ' ' + v.pp].join(sep));
-        ans.push(['hij ' + v.imp_s, 'hij ' + a + ' ' + v.pp, 'hij ' + pqOf(a) + ' ' + v.pp].join(sep));
+        ans.push([imp, perfA(a) + ' ' + v.pp, pqOf(a) + ' ' + v.pp].join(sep));
+        ans.push([su.s + ' ' + imp, su.s + ' ' + perfA(a) + ' ' + v.pp, su.s + ' ' + pqOf(a) + ' ' + v.pp].join(sep));
       }));
       const ruleTxt = r ? r.rule : '';
       return [{
-        kind: 'typed', noTimer: true, rowInputs: true, chartLabel: v.inf, key: 'qdf:' + v.inf,
+        kind: 'typed', noTimer: true, rowInputs: true, key: 'qdf:' + v.inf + ':' + su.s,
         q: (ruleTxt && !['te', 'de'].includes(r.id) ? '<span class="q-rule">' + ruleTxt + '</span><br>' : '') + head +
-          '<span class="qd-rows"><span class="qd-row"><span class="qd-t">imperfectum</span><span class="qd-f">hij ___</span></span><span class="qd-row"><span class="qd-t">perfectum</span><span class="qd-f">hij ___</span></span><span class="qd-row"><span class="qd-t">plusquamperfectum</span><span class="qd-f">hij ___</span></span></span>' +
-          '<span class="q-how"><span class="q-hint">typ elke vorm in zijn eigen vak; Enter gaat naar het volgende vak (bv. werkte, heeft gewerkt, had gewerkt)</span></span>',
-        a: ans, show: v.imp_s + ', ' + auxes[0] + ' ' + v.pp + ', ' + pqOf(auxes[0]) + ' ' + v.pp,
+          '<span class="qd-rows"><span class="qd-row"><span class="qd-t">imperfectum</span><span class="qd-f">' + esc(su.s) + ' ___</span></span><span class="qd-row"><span class="qd-t">perfectum</span><span class="qd-f">' + esc(su.s) + ' ___</span></span><span class="qd-row"><span class="qd-t">plusquamperfectum</span><span class="qd-f">' + esc(su.s) + ' ___</span></span></span>' +
+          '<span class="q-how"><span class="q-hint">typ elke vorm in zijn eigen vak; Enter gaat naar het volgende vak (bv. ' + esc(su.s) + ' ' + (pl ? 'werkten, ' : 'werkte, ') + su.h + ' gewerkt, ' + (pl ? 'hadden' : 'had') + ' gewerkt)</span></span>',
+        a: ans, show: imp + ', ' + perfA(auxes[0]) + ' ' + v.pp + ', ' + pqOf(auxes[0]) + ' ' + v.pp,
         x: verbLine(v, 'pq', 'had / was + deelwoord') + (ruleTxt ? '<br><span class="q-rule">' + ruleTxt + '</span>' : ''),
         rule: ruleTxt.replace(/<[^>]+>/g, ''),
         // per form: goed or fout, so you see which of the three went wrong
         feedback: g => {
-          const parts = norm(g || '').replace(/^hij\s+|(?<=[,;/])\s*hij\s+/g, '').split(/\s*[,;/]\s*/);
-          const rows = [['imperfectum', [v.imp_s], v.imp_s], ['perfectum', auxes.map(a => a + ' ' + v.pp), auxes[0] + ' ' + v.pp], ['plusquamperfectum', auxes.map(a => pqOf(a) + ' ' + v.pp), pqOf(auxes[0]) + ' ' + v.pp]];
+          const parts = noSub(g).split(/\s*[,;/]\s*/);
+          const rows = [['imperfectum', [imp], imp], ['perfectum', auxes.map(a => perfA(a) + ' ' + v.pp), perfA(auxes[0]) + ' ' + v.pp], ['plusquamperfectum', auxes.map(a => pqOf(a) + ' ' + v.pp), pqOf(auxes[0]) + ' ' + v.pp]];
           const stem = String(v.imp_s).replace(/(de|te)$/, '');
-          const tip = parts[0] !== norm(v.imp_s) && /(dde|tte)$/.test(v.imp_s) && parts[0] === norm(stem)
+          const tip = !pl && parts[0] !== norm(v.imp_s) && /(dde|tte)$/.test(v.imp_s) && parts[0] === norm(stem)
             ? '<li>De stam <b>' + esc(stem) + '</b> eindigt al op ' + stem.slice(-1) + ', maar <b>-' + v.imp_s.slice(-2) + '</b> komt er toch achter: ' + esc(stem) + ' + ' + v.imp_s.slice(-2) + ' = <b>' + esc(v.imp_s) + '</b>. Twee keer ' + stem.slice(-1) + ' is hier goed (zo hoor je dat het verleden tijd is).</li>' : '';
           // a real form of another verb (gestoken is steken, not stinken): say whose form it is
           const other = typed => {
             const w = String(typed || '').split(' ').pop();
-            const o = w && Object.values(VERB_BY_INF).find(x => x.inf !== v.inf && (norm(x.pp) === w || norm(x.imp_s) === w));
+            const o = w && Object.values(VERB_BY_INF).find(x => x.inf !== v.inf && (norm(x.pp) === w || norm(x.imp_s) === w || norm(x.imp_p) === w));
             return o ? ' <span class="x-note">(' + esc(w) + ' hoort bij <b>' + esc(o.inf) + '</b>' + (o.en ? ', ' + esc(o.en) : '') + ')</span>' : '';
           };
           return '<ul class="x-list qd-check">' + rows.map(([lab, ok, show], i) => {
@@ -804,10 +817,10 @@
           }).join('') + tip + '</ul>';
         },
         diagnose: g => {
-          const parts = norm(g).replace(/^hij\s+|(?<=[,;/])\s*hij\s+/g, '').split(/\s*[,;/]\s*/);
+          const parts = noSub(g).split(/\s*[,;/]\s*/);
           const bad = [];
-          if (parts[0] !== norm(v.imp_s)) bad.push('imperfectum: ' + v.imp_s);
-          if (!parts[1] || !auxes.some(a => parts[1] === norm(a + ' ' + v.pp))) bad.push('perfectum: ' + auxes[0] + ' ' + v.pp);
+          if (parts[0] !== norm(imp)) bad.push('imperfectum: ' + imp);
+          if (!parts[1] || !auxes.some(a => parts[1] === norm(perfA(a) + ' ' + v.pp))) bad.push('perfectum: ' + perfA(auxes[0]) + ' ' + v.pp);
           if (!parts[2] || !auxes.some(a => parts[2] === norm(pqOf(a) + ' ' + v.pp))) bad.push('plusquamperfectum: ' + pqOf(auxes[0]) + ' ' + v.pp);
           return parts.length < 3 ? 'Typ alle drie, met komma\'s: imperfectum, perfectum, plusquamperfectum' : bad.length ? 'Fout: ' + bad.join('; ') : '';
         },
@@ -851,7 +864,7 @@
         kind: 'typed', key: 'pq:' + v.inf,
         q: (verbZin(v.inf, 'pq', sub) || esc(pick(PQ_CONTEXT)) + ' &middot; <b>' + k + '</b> ___') + ' ' + vHint(v.inf, ', plusquamperfectum'),
         a: withSplit(ans), show: (zinOf(v.inf) ? ans.map(splitForm) : ans).join(' / '),
-        x: verbLine(v, 'pq', 'nog eerder dan een ander moment in het verleden') + '<br>Plusquamperfectum = <b>had / hadden</b> of <b>was / waren</b> + deelwoord. Was / waren als het werkwoord in het perfectum <b>zijn</b> krijgt (gaan, komen, worden).' + (ans.length > 1 ? '<br>Allebei goed: met een richting of doel meestal was/waren.' : ''),
+        x: verbLine(v, 'pq', 'nog eerder dan een ander moment in het verleden') + '<br>Plusquamperfectum = <b>had / hadden</b> of <b>was / waren</b> + deelwoord. Was / waren als het werkwoord in het perfectum <b>zijn</b> krijgt (gaan, komen, worden).' + (ans.length > 1 ? '<br>' + bothAux(v).replace(/\bben\b/g, 'was').replace(/\bheb\b/g, 'had').replace('het gewone perfectum', 'het gewone plusquamperfectum') : ''),
         rule: 'Plusquamperfectum',
         diagnose: g => {
           const parts = norm(g).split(' ');
@@ -1429,7 +1442,7 @@
     return L(vk && vk.words).map(w => {
       const r = R[w.rule] || {};
       return {
-        kind: 'write', html: true, key: 'vk:' + w.nl, chartLabel: w.nl,
+        kind: 'write', html: true, key: 'vk:' + w.nl,
         q: '<b>' + esc(w.nl) + '</b> <span class="q-br">(verkleinwoord' + (w.en ? ' · ' + esc(w.en) : '') + ')</span>',
         a: w.a, show: w.a[0],
         x: '<ul class="x-list">' + (r.t ? '<li><b>' + esc(r.t) + '</b>' + (w.x ? ': ' + w.x : '') + '</li>' : w.x ? '<li>' + w.x + '</li>' : '') + '<li>Een verkleinwoord is altijd een <b>het</b>-woord: het ' + esc(String(w.a[0]).replace(/^het\s+/, '')) + '.</li></ul>',
@@ -1594,11 +1607,11 @@
     return '';
   }
   const Art = a => a.charAt(0).toUpperCase() + a.slice(1);
-  const aEn = w => (/^[aeiou]/i.test(w) ? 'an ' : 'a ') + w;
+  const aEn = w => (/^[aeiou]/i.test(w) && !/^(eu|uni|use)/i.test(w) ? 'an ' : 'a ') + w;
   const enLine = t => '<span class="q-verb-en">' + esc(t) + '</span>';
 
   // nouns with an adjective that fits them (grammar-games.json drill_nouns), so every phrase makes sense
-  const drillNouns = gram => (gram.drill_nouns || []).map(n => ({ art: n.art, w: n.w, en: n.en, cmp: n.cmp, a: [n.adj.b, n.adj.e, n.adj.c, n.adj.s, n.adj.en, n.adj.cen, n.adj.sen] }));
+  const drillNouns = gram => (gram.drill_nouns || []).map(n => ({ art: n.art, w: n.w, en: n.en, cmp: n.cmp, mass: n.mass, a: [n.adj.b, n.adj.e, n.adj.c, n.adj.s, n.adj.en, n.adj.cen, n.adj.sen] }));
   // The -e check as three yes / no questions about this phrase (het-woord? enkelvoud? een / geen / niets ervoor?):
   // three times ja means no -e, one nee is enough for -e. After the verb there is never an -e.
   function adjCheck(art, w, before, full, ans, het) {
@@ -1613,10 +1626,14 @@
     return '<ol class="x-list qd-check adj-check">' + rows.join('') + '</ol>' +
       '<div class="adj-out">' + (allYes ? 'Drie keer ja, dus <b>geen -e</b>' : 'Eén keer nee is genoeg, dus <b>-e</b>') + ': <b>' + esc(full) + '</b></div>';
   }
+  const ONLY_BEFORE = /^(flink|enkel|zogenaamd|voormalig|hevig|ander|volgend|absoluut|lekkend|centraal|publiek|landelijk|dagelijks|wereldwijd|digitaal|Europees|persoonlijk)$/;
   function adjEItems(gram) {
-    return shuffle(drillNouns(gram)).map(({ art, w, en, a }, i) => {
+    return shuffle(drillNouns(gram)).map(({ art, w, en, a, mass }, n) => {
       const het = art === 'het';
-      if (i % 5 === 3 && /^(flink|enkel|zogenaamd|voormalig|hevig)$/.test(a[0])) i++; // only before a noun
+      // which of the five phrases fit this noun: no een with an uncountable noun (gft), no 'is ___' with an
+      // adjective that only goes before a noun (de volgende, niet: is volgend), no 'heel' with one that has no degrees
+      const fits = [0, 1, 2, 3, 4].filter(k => !(mass && (k === 0 || k === 4)) && !(k === 3 && ONLY_BEFORE.test(a[0])) && !(k === 4 && !a[2]));
+      const i = fits.includes(n % 5) ? n % 5 : fits[n % fits.length];
       // [question, answer, English, word in front of the adjective (null = after the verb), extra note]
       const F = [
         ['een ___ ' + w, het ? a[0] : a[1], aEn(a[4] + ' ' + en), 'een'],
@@ -1625,14 +1642,14 @@
         [Art(art) + ' ' + w + ' is ___.', a[0], 'The ' + en + ' is ' + a[4] + '.', null],
         ['een heel ___ ' + w, het ? a[0] : a[1], aEn('very ' + a[4] + ' ' + en), 'een', '<i>heel</i> ertussen telt niet mee: kijk naar het woord daarvoor (een).'],
       ];
-      const [q, ans, qen, before, note] = F[i % F.length];
+      const [q, ans, qen, before, note] = F[i];
       const full = q.replace('___', ans);
       const sp = ans === a[1] ? adjSpell(a, a[1]) : '';
       const x = before === null
         ? '<ul class="x-list"><li>Het bijvoeglijk naamwoord staat <b>na het werkwoord</b> (is), niet vóór ' + esc(w) + ': dan <b>nooit -e</b>.</li><li><b>' + esc(full) + '</b> (maar: ' + esc(art + ' ' + a[1] + ' ' + w) + ')</li></ul>'
         : adjCheck(art, w, before, full, ans, het) + (note ? '<div class="x-note">' + note + '</div>' : '') + (sp ? '<div class="x-note">' + sp + '</div>' : '');
       return {
-        kind: 'typed', key: 'qe:' + w + ':' + (i % F.length), q: esc(q) + ' <span class="q-hint">(' + esc(a[0]) + ')</span>' + enLine(qen) + '<span class="q-how"><br><span class="q-hint">typ het bijvoeglijk naamwoord, met of zonder -e</span></span>',
+        kind: 'typed', key: 'qe:' + w + ':' + i, q: esc(q) + ' <span class="q-hint">(' + esc(a[0]) + ')</span>' + enLine(qen) + '<span class="q-how"><br><span class="q-hint">typ het bijvoeglijk naamwoord, met of zonder -e</span></span>',
         a: [ans], show: ans, x, rule: 'een groot huis, het grote huis, een grote tafel',
       };
     });
@@ -1683,7 +1700,7 @@
       const ans = [];
       auxes.forEach(a => [', ', ',', ' / ', '/', '; '].forEach(sep => { ans.push([v.imp_s, a + ' ' + v.pp, te].join(sep)); ans.push([v.imp_s, a + ' ' + v.pp, 'om ' + te].join(sep)); }));
       return {
-        kind: 'typed', noTimer: true, rowInputs: true, chartLabel: v.inf, key: 'qs:' + v.inf,
+        kind: 'typed', noTimer: true, rowInputs: true, key: 'qs:' + v.inf,
         q: '<span class="q-rule">Hoofdzin: het deeltje achteraan (kwam ... aan). Deelwoord en te: in het midden (aangekomen, aan te komen).</span><br><b class="qd-inf">' + esc(v.inf) + '</b>' + (v.en ? ' <span class="q-hint">' + esc(v.en) + '</span>' : '') +
           '<span class="qd-rows"><span class="qd-row"><span class="qd-t">imperfectum</span><span class="qd-f">hij ___</span></span><span class="qd-row"><span class="qd-t">perfectum</span><span class="qd-f">hij ___</span></span><span class="qd-row"><span class="qd-t">om ... te</span><span class="qd-f">om ___</span></span></span>' +
           '<span class="q-how"><span class="q-hint">typ elke vorm in zijn eigen vak; Enter gaat naar het volgende vak (bv. kwam aan, is aangekomen, aan te komen)</span></span>',
@@ -1799,7 +1816,7 @@
     const lines = [sylLine(from, fromEnd), sylLine(ans, ansEnd !== false)];
     const fv = fvNote(from, ans);
     return {
-      kind: 'typed', key: 'kl:' + key, chartLabel: from,
+      kind: 'typed', key: 'kl:' + key,
       q: q + enLine(en) + '<span class="q-how"><br><span class="q-hint">' + KL_HOW + '</span></span>',
       a: [ans], show: ans, rule: 'Eén of twee klinkers: open en gesloten lettergrepen',
       x: '<ul class="x-list">' + lines.map(l => '<li>' + l + '</li>').join('') + (fv ? '<li>' + fv + '</li>' : '') + '<li>Dus: <b>' + esc(from) + '</b> → <b>' + esc(ans) + '</b>' + (kind ? ' (' + kind + ')' : '') + '.</li></ul>',
@@ -2090,7 +2107,6 @@
     { id: 'examenopdracht', group: 'Examen', engine: 'opdracht', title: 'Examenopdracht', sub: 'A B2 writing or speaking task, typed: target words light up as you use them, word count, linking words, sentence starters and a model answer',
       topics: [
         { id: 'h3-h4', label: 'Op Niveau H3 en H4: schrijven en spreken (typen)', build: d => opdrachtItems(d.gram.examen_opdracht_h34, 'exo', d) },
-        { id: 'schrijven', label: 'Schrijven: formulier, e-mail, zinnen afmaken, samenvatting, betoog', build: d => opdrachtItems(L(d.gram.examen_opdracht).filter(t => t.type === 'schrijven'), 'exs', d) },
         { id: 'schrijven-b1', label: 'Schrijven B1: formulier, e-mail, zinnen afmaken', build: d => opdrachtItems(L(d.gram.examen_opdracht).filter(t => t.type === 'schrijven' && t.level === 'B1'), 'exs', d) },
         { id: 'schrijven-b2', label: 'Schrijven B2: formele e-mail, samenvatting, betoog', build: d => opdrachtItems(L(d.gram.examen_opdracht).filter(t => t.type === 'schrijven' && t.level === 'B2'), 'exs', d) },
       ] },

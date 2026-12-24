@@ -50,7 +50,7 @@
     const gid = item.gameId || this.game.id;
     const pattern = Patterns.record(GAMES.find(g => g.id === gid) || this.game, item, given);
     this.log.push({ item, ok: false, given, pattern });
-    Misses.add(gid, item.key);
+    if (!item.zelf) Misses.add(gid, item.key); // Nu zelf items are not in the topic lists, so Oefen mijn fouten could not replay them
     Stats.note(gid, item, false, this.hard, this.rid);
     Sound.bad(); hud();
   };
@@ -73,7 +73,6 @@
     if (!current) return;
     const S = current.S;
     // the current streak (3 or more in a row)
-    $('#hudScore').textContent = ''; // the bar shows the question number (3/15) and the streak; the score is on the end screen
     const c = $('#hudCombo');
     c.textContent = S.streak >= 3 ? S.streak + ' op rij' : '';
     c.className = 'hud-combo' + (S.streak >= 3 ? ' on' : '');
@@ -92,7 +91,6 @@
   let liveEngine = null; // the engine on screen, stopped before another mounts (even if current was replaced)
   function mountEngine(S) {
     if (liveEngine) liveEngine.stop();
-    if (current && current.engine && current.engine !== liveEngine) current.engine.stop();
     const it = S.item(), eng = engineOf(S, it);
     const game = S.mixed ? (GAMES.find(g => g.id === it.gameId) || S.game) : S.game;
     const field = $('#field'), prompt = $('#prompt');
@@ -103,7 +101,7 @@
     let how = game.how && game.engine === eng ? game.how : ENGINES[eng].how;
     if (eng === 'typ' && !S.hard) how = how.replace(/^Zwaar: geen keuzes en geen blokjes\. /, ''); // 'Zwaar' only when it is
     if (it.prep) how = 'Zoals op het examen: lees de situatie, gebruik de bedenktijd, en spreek als de klok op Spreek nu springt. De browser luistert mee. Daarna zie je wat je zei, een checklist en een voorbeeldantwoord.';
-    if (it.zelf) how = it.zelfWord ? 'Nu zelf: dezelfde woorden van deze ronde, nu getypt en zonder keuzes.' : 'Nu zelf: bouw de zin zelf, zoals de opdracht zegt. Typ de hele zin en druk Enter. Vast? Hint geeft eerst de woorden.';
+    if (it.zelf) how = it.zelfWord ? 'Nu zelf: dezelfde woorden van deze ronde, nu getypt en zonder keuzes.' : 'Nu zelf: bouw de zin zelf, zoals de opdracht zegt. Typ de hele zin en druk Enter. Vast? Hint geeft eerst de eerste letters.';
 
     $('#stageHow').textContent = how;
     if (S.mixed) cardTitle(S);
@@ -213,7 +211,7 @@
   function cefrSummaryHtml() {
     // one entry per card: a card is one exercise (its parts mixed in one round)
     const lv = { A2: [], B1: [], B2: [] };
-    ALL_ROWS().forEach(row => lv[cefrOf(row.title)].push(cardScore(row).pct));
+    ALL_ROWS().filter(r => !r.soon).forEach(row => lv[cefrOf(row.title)].push(cardScore(row).pct));
     return '<div class="hub-cefr">' + Object.entries(lv).map(([k, xs]) => {
       const done = xs.filter(x => x != null), pct = done.length ? Math.round(done.reduce((a, b) => a + b, 0) / done.length) : null;
       const cls = pct == null ? 'none' : pct >= 90 ? 'good' : pct >= 70 ? 'mid' : 'low';
@@ -251,7 +249,7 @@
   const TEST_N = { kaart: 20, groep: 30 };
   function testOf(kind, slug) {
     if (kind === 'groep') { const gr = SKILLS.find(g => slugOf(g.group) === slug); return gr && { title: gr.group, rows: gr.rows.filter(r => !r.soon) }; }
-    const row = ALL_ROWS().find(r => slugOf(r.title) === slug); return row && { title: row.title, rows: [row] };
+    const row = ALL_ROWS().find(r => slugOf(r.title) === slug && !r.soon); return row && { title: row.title, rows: [row] };
   }
   const testHref = (kind, title) => '#/toets/' + kind + '/' + slugOf(title);
   function testBest(kind, title) { const t = store.get('games.tests', {})[kind + '|' + slugOf(title)]; return t && t.n ? t.pct : null; }
@@ -267,7 +265,7 @@
   }
   async function startCard(slug, hard, testKind) {
     const test = testKind ? testOf(testKind, slug) : null;
-    const row = test ? { title: test.title, parts: [...new Set(test.rows.flatMap(r => r.parts))] } : ALL_ROWS().find(r => slugOf(r.title) === slug);
+    const row = test ? { title: test.title, parts: [...new Set(test.rows.flatMap(r => r.parts))] } : ALL_ROWS().find(r => slugOf(r.title) === slug && !r.soon);
     if (!row) { location.hash = '#/'; return; }
     hard = !test && !!hard && cardHasHard(row);
     stopCurrent();
@@ -867,7 +865,7 @@
   document.addEventListener('keydown', e => {
     if (!$('#ruleSheet').hidden) { if (e.key === 'Escape' || e.key === '?') { e.preventDefault(); closeRuleSheet(); } return; }
     if (e.key === '?' && current && !$('#stage').hidden && e.target.tagName !== 'INPUT' && e.target.tagName !== 'TEXTAREA') { e.preventDefault(); openRuleSheet(); return; }
-    if (Feedback.go && !$('#stage').hidden && (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowRight')) { e.preventDefault(); Feedback.go(); return; }
+    if (Feedback.go && !$('#stage').hidden && (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowRight') && !(e.target.closest && e.target.closest('[data-say]'))) { e.preventDefault(); Feedback.go(); return; }
     if (e.key === 'Escape' && (!$('#stage').hidden || !$('#party').hidden || !$('#story').hidden)) { location.hash = '#/'; return; }
     if (e.target.tagName === 'INPUT') return;
     if (current && current.engine && !Feedback.go) current.engine.key(e);

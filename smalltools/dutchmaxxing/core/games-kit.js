@@ -101,6 +101,7 @@
     if (it.kind === 'dict') return esc(it.text);
     if (it.kind === 'speak') return esc(it.show || it.text || it.stelling || '');
     if (it.kind === 'read') return esc(it.q) + ' <b>' + esc(it.a) + '</b>';
+    if (it.kind === 'opdracht') return esc(it.title || '');
     return it.kind === 'order' ? esc(orderText(it, it.t)) : it.kind === 'typed' ? filledHtml(it) : gapHtml(it.q, label(it.a), 'filled');
   }
   // a typed item with the answer in place: in its ___, or after the question when there is no gap (koos, heeft gekozen)
@@ -167,7 +168,7 @@
     nextVoice() {
       const vs = this.voices().sort((a, b) => this.score(b) - this.score(a));
       if (!vs.length) return null;
-      const i = vs.indexOf(this.voice);
+      const i = vs.findIndex(v => this.voice && v.name === this.voice.name); // getVoices() can return new objects
       this.voice = vs[(i + 1) % vs.length]; store.set('games.voice', this.voice.name);
       return this.voice;
     },
@@ -198,6 +199,7 @@
   function gapHtml(q, fill, cls) {
     const gap = f => '<span class="gap ' + (cls || '') + '">' + (f != null ? esc(f) : '&nbsp;?&nbsp;') + '</span>';
     const n = q.split('___').length - 1;
+    if (!n) return fill != null && cls === 'filled' ? q + ' ' + gap(fill) : q; // a question without a gap (Wat betekent ff?): the answer after it
     const parts = fill != null ? String(fill).split(/\s*,\s*|\s+\.\.\.\s+/) : []; // 'heb ... gedronken' fills two gaps
     if (n < 2 || (fill != null && parts.length !== n)) return q.replace('___', gap(fill));
     let i = 0;

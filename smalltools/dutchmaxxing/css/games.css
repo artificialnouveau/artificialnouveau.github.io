@@ -227,24 +227,6 @@ h1, h2, h3, .sh-logo, .hud-title { font-family: 'Syne', sans-serif; font-weight:
 .mt-ex { font-style: italic; color: #333; margin-top: 3px; }
 
 /* ---------- boss ---------- */
-.bs-chart { border: var(--line); border-radius: var(--r); box-shadow: var(--pop); background: var(--paper); padding: 10px 12px; }
-.bc-head { display: flex; gap: 14px; align-items: baseline; font: 700 15px 'Space Grotesk', sans-serif; margin-bottom: 6px; }
-.bc-ok { color: #1d7a45; } .bc-no { color: var(--mondrian-red); } .bc-pct { margin-left: auto; font: 600 12px 'Space Mono', monospace; opacity: .7; }
-.bc-plot { position: relative; height: 120px; border-top: 1px dashed #bbb; border-bottom: 1px dashed #bbb; }
-.bc-plot::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; border-top: 2px solid var(--ink); }
-.bc-cols { position: absolute; inset: 0; display: flex; gap: 3px; }
-.bc-col { flex: 1; position: relative; min-width: 0; }
-.bc-bar { position: absolute; left: 10%; right: 10%; border: 2px solid var(--ink); border-radius: 4px; }
-.bc-bar.ok { bottom: 50%; height: 42%; background: var(--mondrian-green, #3fa36b); border-bottom: 0; border-radius: 4px 4px 0 0; }
-.bc-bar.no { top: 50%; height: 42%; background: var(--mondrian-red); border-top: 0; border-radius: 0 0 4px 4px; }
-.bc-bar.todo { bottom: 50%; height: 4px; border: 0; background: #ddd; }
-.bc-lab { position: absolute; top: 2px; left: 50%; transform: translateX(-50%); font: 700 10px 'Space Mono', monospace; color: var(--mondrian-red); white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
-.bc-line { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.bc-line polyline { fill: none; stroke: var(--mondrian-blue); stroke-width: 2; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
-.bc-miss { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; align-items: center; font-size: 13px; }
-.bc-mh { font: 700 11px 'Space Mono', monospace; text-transform: uppercase; letter-spacing: .06em; }
-.bc-m { border: 2px solid var(--mondrian-red); border-radius: 8px; padding: 1px 7px; background: #fff5f5; }
-.bc-m s { opacity: .6; }
 .qd-rows { display: grid; gap: 6px; margin-top: 8px; }
 .qd-row { display: grid; grid-template-columns: 11em 1fr; align-items: center; gap: 8px; font-size: 18px; text-align: left; }
 .qd-f { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
@@ -487,7 +469,6 @@ h1, h2, h3, .sh-logo, .hud-title { font-family: 'Syne', sans-serif; font-weight:
   .bs-form { order: -1; margin: 0 0 10px; }
   .bs-form input { font-size: 19px; padding: 9px 12px; }
   .bs-form .btn { padding: 9px 12px; }
-  .bc-plot { height: 90px; }
   .qd-row { grid-template-columns: 1fr; gap: 2px; }
 
   .bd-wrap { padding: 12px 10px; }
@@ -1019,7 +1000,6 @@ body.no-timer .timer, body.no-timer .bm-fuse { visibility: hidden; }
 .rule-first .rf-mnem { background: #fff; border-left: 4px solid var(--ink); padding: 6px 10px; }
 /* bomb with sentence options: no bomb or fuse, the chart below the options */
 .bm-stage.calm .bm-bomb { display: none; }
-.bm-chart { margin-top: 14px; }
 .ct-mean { font-size: 17px; }
 /* Welke tijd: the checklist under every explanation, this sentence's step marked */
 .tijd-steps { margin-top: 10px; font-size: 14px; }

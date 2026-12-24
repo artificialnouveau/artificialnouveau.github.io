@@ -5,7 +5,7 @@
 (function (global) {
   'use strict';
   const { esc } = global.SpeelhalBanks;
-  const { Timer, orderText, orderListHtml, el, RM, Sound, Speech, sayBtn, gapHtml, filledHtml, label, blob, floatText, shake, loop, later, Feedback, showFeedback, showRight, explainHtml, ruleTable } = global.SpeelhalKit;
+  const { Timer, orderText, orderListHtml, el, RM, Sound, Speech, sayBtn, gapHtml, filledHtml, label, blob, floatText, shake, loop, later, Pause, Feedback, showFeedback, showRight, explainHtml, ruleTable } = global.SpeelhalKit;
   const $ = (s, r) => (r || document).querySelector(s);
 
   // ======================================================================
@@ -96,35 +96,6 @@
     };
   }
 
-  // the right / wrong chart of a round: one column per answer (green up = goed, red down = fout, with the word),
-  // a line for the running score, and the mistakes listed under it. History lives on the session (S.chartHist).
-  // Switched off: the user found the bars added nothing. The element is removed and drawing does nothing;
-  // the history is still kept, and the end screen lists the mistakes.
-  const CHARTS_ON = false;
-  function makeChart(S, chart) {
-    const hist = S.chartHist = S.chartHist || [];
-    if (!CHARTS_ON) { chart.remove(); return () => {}; }
-    return function drawChart() {
-      const slots = Math.max(hist.length, Math.min(S.items.length, 12)), good = hist.filter(h => h.ok).length, bad = hist.length - good;
-      const pct = hist.length ? Math.round(good / hist.length * 100) : 0;
-      let run = 0;
-      const pts = hist.map((h, i) => { run += h.ok ? 1 : 0; return ((i + .5) / slots * 100).toFixed(2) + ',' + (100 - run / (i + 1) * 100).toFixed(2); }).join(' ');
-      const cols = Array.from({ length: slots }, (_, i) => {
-        const h = hist[i];
-        if (!h) return '<div class="bc-col"><i class="bc-bar todo"></i></div>';
-        return '<div class="bc-col' + (h.ok ? '' : ' no') + '" title="' + esc(h.word + (h.ok ? ': goed' : ': fout, ' + (h.given ? 'jij: ' + h.given + ', ' : '') + 'goed: ' + h.show)) + '">' +
-          '<i class="bc-bar ' + (h.ok ? 'ok' : 'no') + '"></i>' + (h.ok ? '' : '<span class="bc-lab">' + esc(h.word.slice(0, 16)) + '</span>') + '</div>';
-      }).join('');
-      const miss = hist.filter(h => !h.ok);
-      chart.innerHTML =
-        '<div class="bc-head"><span class="bc-ok">' + good + ' goed</span><span class="bc-no">' + bad + ' fout</span>' + (hist.length ? '<span class="bc-pct">' + pct + '%</span>' : '<span class="bc-pct">nog geen antwoorden</span>') + '</div>' +
-        '<div class="bc-plot"><div class="bc-cols">' + cols + '</div>' +
-        (hist.length > 1 ? '<svg class="bc-line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="' + pts + '" /></svg>' : '') + '</div>' +
-        (miss.length ? '<div class="bc-miss"><span class="bc-mh">Fouten</span>' + miss.map(h => '<span class="bc-m"><b>' + esc(h.word) + '</b>' + (h.given ? ' <s>' + esc(h.given) + '</s>' : '') + (h.show !== h.word ? ' ' + esc(h.show) : '') + '</span>').join('') + '</div>' : '');
-      chart.setAttribute('aria-label', good + ' goed, ' + bad + ' fout');
-    };
-  }
-
   // ======================================================================
   // BOMB: all options stay on screen; answer before the fuse burns down
   // ======================================================================
@@ -134,12 +105,6 @@
       '<div class="bm-body"><span class="eye l"><i></i></span><span class="eye r"><i></i></span><span class="bm-shine"></span></div></div>' +
       '<div class="bm-opts"></div>');
     field.appendChild(stage);
-    // sentence options: one per row, no fuse and no timer, and the right / wrong chart in place of the bomb
-    const chart = el('div', 'bs-chart bm-chart');
-    chart.hidden = true;
-    stage.after(chart);
-    const drawChart = makeChart(S, chart), hist = S.chartHist;
-    const plainA = it => String(label(it.a)).replace(/<[^>]+>/g, '').trim();
     let wide = false, calm = false;
     const howEl = document.getElementById('stageHow'), howText = howEl ? howEl.textContent : '';
     const optsEl = $('.bm-opts', stage), fuse = $('.bm-fuse i', stage), spark = $('.bm-spark', stage), bombEl = $('.bm-bomb', stage);
@@ -152,7 +117,7 @@
       // long options (sentences, phrases of 3+ words) stand one per row, so they are easy to read
       wide = it.wide || opts.some(o => String(label(o)).trim().split(/\s+/).length >= 3 || String(label(o)).length > 18);
       optsEl.className = 'bm-opts n' + opts.length + (wide ? ' rows' : '');
-      // learning (a word you have not got right yet, it.grad) or reading long options: no fuse and no timer, the chart instead
+      // learning (a word you have not got right yet, it.grad) or reading long options: no fuse and no timer
       calm = wide || !!it.grad || !!it.calm;
       optsEl.innerHTML = opts.map((o, i) => '<button type="button" class="bm-opt" data-i="' + i + '"><span class="kbd">' + (i + 1) + '</span>' + esc(label(o)) + '</button>').join('');
       bombEl.classList.remove('boom', 'safe', 'hurry');
@@ -161,9 +126,7 @@
       // reading three long options takes time: about twice as long, and it does not shrink with a streak
       if (calm) T = 26000 + Math.min(12000, opts.join(' ').length * 60);
       stage.classList.toggle('calm', calm);
-      chart.hidden = !calm;
       if (howEl) howEl.textContent = calm ? 'Rustig aan, er is geen tijdslimiet. Kies de goede (tik, klik of druk 1 tot ' + opts.length + ').' : howText;
-      if (calm) drawChart();
     }
     function choose(i) {
       if (!live || i >= opts.length) return;
@@ -171,7 +134,6 @@
       const it = S.item(), btns = optsEl.querySelectorAll('.bm-opt'), chosen = opts[i];
       if (chosen === it.a) {
         btns[i].classList.add('ok'); bombEl.classList.add('safe');
-        hist.push({ ok: true, word: plainA(it), show: plainA(it) }); if (calm) drawChart();
         const cheer = S.right(it);
         floatText(stage, cheer, 'good', 20, 10);
         prompt.querySelector('.q').innerHTML = gapHtml(it.q, label(it.a), 'filled');
@@ -185,7 +147,6 @@
       btns[opts.indexOf(it.a)].classList.add('ok');
       if (!calm) { bombEl.classList.add('boom'); shake(stage); }
       Sound.bonk();
-      hist.push({ ok: false, word: plainA(it).split(' ').slice(0, 3).join(' '), given: given || '', show: plainA(it) }); if (calm) drawChart();
       S.wrong(it, given);
       prompt.querySelector('.q').innerHTML = gapHtml(it.q, label(it.a), 'filled');
       later(S, () => {
@@ -214,21 +175,12 @@
   // BOSS: type the answer, every correct answer hits the boss
   // ======================================================================
   function boss(S, field, prompt, game) {
-    // a chart of this round instead of a cartoon fight: one column per question (green up = goed, red down = fout,
-    // with the word under it), a line for the running score, and the mistakes listed under the chart
-    const chart = el('div', 'bs-chart');
-    field.appendChild(chart);
     const form = el('form', 'bs-form', '<input id="bsInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="60" placeholder="Typ je antwoord..."><button class="btn" type="submit">Check <span class="kbd">Enter</span></button>');
     field.appendChild(form);
     const timer = el('div', 'timer', '<i></i>');
     prompt.after(timer);
     const input = $('input', form);
     let t = 0, T = 25000, live = false;
-    const hist = S.chartHist = S.chartHist || [];
-    const plain = h => String(h || '').replace(/<[^>]+>/g, '').replace(/&middot;/g, '·').replace(/&nbsp;/g, ' ').trim();
-    // the word the question is about: the first bold word of the question
-    const wordOf = it => it.chartLabel || plain((/<b[^>]*>(.*?)<\/b>/.exec(it.q || '') || [])[1]) || plain(it.show);
-    const drawChart = makeChart(S, chart);
     // questions with several gaps in rows (werkte / heeft gewerkt / had gewerkt): one box per gap, in its row
     const rowInputs = () => [...prompt.querySelectorAll('.qd-in')];
     function setup() {
@@ -267,7 +219,6 @@
       live = false; input.disabled = true; rowInputs().forEach(x => { x.disabled = true; });
       if (r !== 'no') {
         S.right(it);
-        hist.push({ ok: true, word: wordOf(it), show: it.show }); drawChart();
         prompt.querySelector('.q').innerHTML = filledHtml(it);
         later(S, () => showRight(it, filledHtml(it), () => { if (S.advance()) setup(); }, r === 'accent' ? 'Let op de accenten: ' + it.show : ''), RM ? 0 : 250);
       } else miss(val);
@@ -276,7 +227,6 @@
       live = false; input.disabled = true; rowInputs().forEach(x => { x.disabled = true; });
       const it = S.item();
       S.wrong(it, given);
-      hist.push({ ok: false, word: wordOf(it), given: given || '', show: it.show }); drawChart();
       prompt.querySelector('.q').innerHTML = gapHtml(it.q, it.show, 'filled');
       later(S, () => {
         // last heart too: show the explanation first, game over comes after Verder
@@ -292,7 +242,7 @@
       $('i', timer).style.width = Math.max(0, 100 - t / T * 100) + '%';
       if (t >= T) miss(valueNow() || null);
     });
-    drawChart(); setup();
+    setup();
     return { key() {}, stop() { stopLoop(); timer.remove(); } };
   }
 
@@ -677,7 +627,7 @@
         (it.table && it.table.length ? ruleTable({ t: 'Het verschil', h: it.th, r: it.table }) : '') +
         (it.x ? '<div class="fb-x">' + it.x + '</div>' : '') +
         '<div class="ct-actions"><span class="ct-score ' + (all ? 'good' : 'bad') + '">' + (all ? 'Alles goed!' : ok.filter(Boolean).length + ' van ' + ok.length + ' goed') + '</span>' +
-        '<button class="btn btn-go" type="button" data-act="next">' + (S.hearts <= 0 ? 'Naar de uitslag' : 'Verder') + ' <span class="kbd">&rarr;</span></button></div>';
+        '<button class="btn btn-go" type="button" data-act="next">' + (Feedback.final() ? 'Naar de uitslag' : 'Verder') + ' <span class="kbd">&rarr;</span></button></div>';
       if (!all) shake(wrap);
       const t0 = performance.now();
       const go = () => { if (performance.now() - t0 < 300) return; Feedback.go = null; if (S.advance()) setup(); };
@@ -793,7 +743,7 @@
 
   // ======================================================================
   // SPREEK: say a sentence; the browser's speech recognition writes it down
-  // modes: read (Dutch shown), say (English shown, say it in Dutch), opinion (free answer, no score)
+  // modes: read (Dutch shown), say (English shown, say it in Dutch), opinion (an exam task: bedenktijd, spreektijd, review)
   // ======================================================================
   const Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
   function spreek(S, field, prompt) {
@@ -804,26 +754,21 @@
     function setup() {
       const it = S.item();
       heard = ''; live = true;
-      if (it.mode === 'opinion' && it.prep) { examSetup(it); return; }
-      if (it.mode === 'opinion') {
-        prompt.innerHTML = '<div class="q">' + esc(it.stelling) + '</div><div class="q-hint">' + esc(it.task || 'Geef je mening in 3 of 4 zinnen.') + ' Gebruik een paar van deze zinnen:</div>' +
-          '<div class="sp-phr">' + (it.zinnen || []).map(z => '<span class="chip">' + esc(z) + '</span>').join('') + '</div>';
-      } else {
-        prompt.innerHTML = it.mode === 'read'
-          ? '<div class="q">' + esc(it.text) + '</div><div class="q-hint">Lees deze zin hardop voor. ' + sayBtn(it.text, 'Hoe klinkt het?') + '</div>'
-          : '<div class="q">' + esc(it.en) + '</div><div class="q-hint">Zeg dit in het Nederlands.</div>';
-      }
+      if (it.mode === 'opinion') { examSetup(it); return; } // every opinion task is an exam simulation
+      prompt.innerHTML = it.mode === 'read'
+        ? '<div class="q">' + esc(it.text) + '</div><div class="q-hint">Lees deze zin hardop voor. ' + sayBtn(it.text, 'Hoe klinkt het?') + '</div>'
+        : '<div class="q">' + esc(it.en) + '</div><div class="q-hint">Zeg dit in het Nederlands.</div>';
       wrap.innerHTML = (Rec
         ? '<div class="sp-mic"><button class="btn btn-go sp-btn" type="button" data-act="mic"><span class="sp-dot"></span> Spreek</button><span class="sp-state" aria-live="polite">Druk op Spreek en praat.</span></div>'
         : '<p class="hc-note">Je browser ondersteunt geen spraakherkenning (probeer Chrome, Edge of Safari). Typ wat je zou zeggen:</p>') +
         '<form class="bs-form ty-form sp-form"' + (Rec ? ' hidden' : '') + '><input type="text" autocomplete="off" spellcheck="false" maxlength="400" placeholder="Wat je zei..."><button class="btn" type="submit">Check</button></form>' +
         '<div class="sp-heard"></div>' +
         '<div class="ty-actions">' + (Rec ? '<button class="btn btn-ghost btn-small" type="button" data-act="type">Liever typen</button>' : '') +
-        (it.mode === 'opinion' ? '<button class="btn btn-ghost btn-small" type="button" data-act="model">Toon voorbeeld</button><button class="btn btn-small" type="button" data-act="done">Klaar</button>' : '<button class="btn btn-ghost btn-small" type="button" data-act="skip">Weet ik niet</button>') + '</div>';
+        '<button class="btn btn-ghost btn-small" type="button" data-act="skip">Weet ik niet</button></div>';
     }
     // ---- exam simulation: preparation countdown, then a speaking countdown (the mic listens), then the review ----
     let phase = '', tLeft = 0, tick = null, examText = '';
-    const fmt = t => Math.floor(t / 60) + ':' + String(Math.max(0, Math.ceil(t % 60)) % 60).padStart(2, '0');
+    const fmt = t => { const s = Math.max(0, Math.ceil(t)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
     const LINK = ['omdat', 'want', 'daarom', 'dus', 'maar', 'bovendien', 'ten eerste', 'ten tweede', 'ten slotte', 'aan de andere kant', 'kortom', 'hoewel', 'toch', 'eerst', 'daarna', 'uiteindelijk', 'als', 'zodat', 'doordat', 'daardoor', 'volgens mij', 'ik vind', 'ik denk'];
     function examSetup(it) {
       examText = ''; phase = 'prep';
@@ -837,9 +782,13 @@
     }
     function runClock(sec, done) {
       clearInterval(tick); tLeft = sec;
-      const start = Date.now(), timeEl = $('.sp-time', wrap), bar = $('.sp-bar i', wrap);
+      let start = Date.now(), last = start;
+      const timeEl = $('.sp-time', wrap), bar = $('.sp-bar i', wrap);
       const step = () => {
-        tLeft = sec - (Date.now() - start) / 1000;
+        const now = Date.now();
+        if (Pause.on) start += now - last; // the rule sheet is open: the clock waits
+        last = now;
+        tLeft = sec - (now - start) / 1000;
         if (timeEl) timeEl.textContent = fmt(Math.max(0, tLeft));
         if (bar) bar.style.width = Math.max(0, tLeft / sec * 100) + '%';
         if (tLeft <= 0) { clearInterval(tick); done(); }
@@ -848,7 +797,7 @@
     }
     function examSpeak(it) {
       if (!live || phase !== 'prep') return;
-      phase = 'speak'; Sound.tick && Sound.tick();
+      phase = 'speak';
       $('.sp-phase', wrap).textContent = 'Spreek nu';
       wrap.classList.add('sp-speaking');
       $('.ty-actions', wrap).innerHTML = '<button class="btn btn-small" type="button" data-act="finish">Klaar met spreken</button>';
@@ -858,7 +807,7 @@
     }
     function examListen() {
       rec = new Rec(); rec.lang = 'nl-NL'; rec.interimResults = true; rec.continuous = true;
-      let interim = '';
+      let interim = '', fatal = false;
       const show = () => { $('.sp-heard', wrap).innerHTML = '<span class="sp-lab">Ik hoor:</span> ' + esc((examText + ' ' + interim).trim() || '...'); };
       rec.onresult = e => {
         interim = '';
@@ -867,9 +816,9 @@
         }
         show();
       };
-      rec.onerror = e => { if (e.error === 'not-allowed') $('.sp-heard', wrap).innerHTML = '<span class="hc-note">Geef de browser toegang tot je microfoon. Spreek gewoon door; na de tijd zie je het voorbeeldantwoord.</span>'; };
+      rec.onerror = e => { if (/not-allowed|service-not-allowed|audio-capture|network/.test(e.error)) fatal = true; if (/not-allowed/.test(e.error)) $('.sp-heard', wrap).innerHTML = '<span class="hc-note">Geef de browser toegang tot je microfoon. Spreek gewoon door; na de tijd zie je het voorbeeldantwoord.</span>'; };
       // the recognizer stops after a silence: start again while the speaking time runs
-      rec.onend = () => { rec = null; if (live && phase === 'speak') { try { examListen(); } catch (err) { /* no restart */ } } };
+      rec.onend = () => { rec = null; if (live && phase === 'speak' && !fatal) { try { examListen(); } catch (err) { /* no restart */ } } };
       try { rec.start(); } catch (err) { /* already running */ }
       show();
     }
@@ -896,7 +845,7 @@
     function listen() {
       if (!Rec || !live) return;
       if (rec) { rec.stop(); return; }
-      rec = new Rec(); rec.lang = 'nl-NL'; rec.interimResults = true; rec.continuous = S.item().mode === 'opinion';
+      rec = new Rec(); rec.lang = 'nl-NL'; rec.interimResults = true; rec.continuous = false;
       const btn = $('[data-act="mic"]', wrap), state = $('.sp-state', wrap);
       btn.classList.add('on'); state.textContent = 'Ik luister... (druk nog een keer om te stoppen)';
       let finalText = '';
@@ -913,7 +862,7 @@
         if (finalText.trim()) { state.textContent = ''; evaluate(finalText.trim()); }
         else if (live && state.textContent.startsWith('Ik luister')) state.textContent = 'Ik hoorde niets. Probeer het nog eens.';
       };
-      rec.start();
+      try { rec.start(); } catch (err) { rec = null; btn.classList.remove('on'); state.textContent = ''; }
     }
     // stop listening without the recognizer reporting back (after Weet ik niet, Klaar or a typed answer)
     function hush() { if (rec) { rec.onend = null; rec.onresult = null; rec.abort(); rec = null; const b = $('[data-act="mic"]', wrap); if (b) b.classList.remove('on'); } }
@@ -921,11 +870,6 @@
       if (!live) return; // this question was already answered
       const it = S.item();
       heard = said;
-      if (it.mode === 'opinion') {
-        $('.sp-heard', wrap).innerHTML = '<span class="sp-lab">Jij zei:</span> ' + esc(said) +
-          '<div class="hc-note">Gebruikte zinnen: ' + ((it.zinnen || []).filter(z => normalizeAnswer(said, NORM).includes(normalizeAnswer(z.replace(/\.\.\.|…/g, ''), NORM).trim())).length) + ' van ' + (it.zinnen || []).length + '.</div>';
-        return;
-      }
       const best = targets(it).map(t => ({ t, m: wordMatch(t, said) })).sort((a, b) => b.m.ratio - a.m.ratio)[0];
       const pct = Math.round(best.m.ratio * 100);
       live = false;
@@ -950,13 +894,11 @@
       if (act === 'finish') { examReview(it); return; }
       if ((act === 'good' || act === 'again') && live && phase === 'review') {
         live = false; phase = '';
-        if (act === 'good') S.right(it); else S.wrong(it, heard || null);
+        if (act === 'good') S.right(it); else S.wrong(it, heard || null, true); // your own check: no heart
         if (S.advance()) setup(); return;
       }
       if (act === 'mic') listen();
       else if (act === 'type') { const f = $('.sp-form', wrap); f.hidden = false; $('input', f).focus(); }
-      else if (act === 'model') $('.sp-heard', wrap).insertAdjacentHTML('beforeend', '<div class="sp-model"><span class="sp-lab">Voorbeeld:</span> ' + esc(it.voorbeeld) + ' ' + sayBtn(it.voorbeeld) + '</div>');
-      else if (act === 'done' && live) { hush(); live = false; S.right(it); if (S.advance()) setup(); }
       else if (act === 'skip' && live) { hush(); live = false; S.wrong(it, null); const t = targets(it)[0]; showFeedback('<div class="fb-answer">' + esc(t) + '</div>' + sayBtn(t), () => { if (S.advance()) setup(); }); }
     });
     wrap.addEventListener('submit', e => { e.preventDefault(); const v = $('.sp-form input', wrap).value.trim(); if (v && live) { hush(); evaluate(v); } });
