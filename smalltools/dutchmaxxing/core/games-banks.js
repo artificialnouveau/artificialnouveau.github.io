@@ -1145,7 +1145,7 @@
     const a = none ? ['-', 'geen', 'geen meervoud', 'niets'] : plurals.flatMap(p => [p, 'de ' + p]);
     return {
       kind: 'write', html: true, keepPunct: true, key,
-      q: '<b>' + esc(nl) + '</b> &rarr; <b>de</b> <span class="q-gap">___</span> <span class="q-br">(meervoud' + (en ? ' · ' + esc(en) : '') + ')</span>',
+      q: '<b>' + esc(nl) + '</b> <span class="q-br">(meervoud' + (en ? ' · ' + esc(en) : '') + ')</span>',
       a, show: none ? '- (geen meervoud)' : plurals[0], x: x || '', rule,
       hint: 'Typ het meervoud. Bestaat er geen meervoud? Typ een streepje (-).', placeholder: 'Typ het meervoud...',
       diagnose: none ? null : g => {
