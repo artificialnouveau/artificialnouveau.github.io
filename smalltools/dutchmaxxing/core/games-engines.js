@@ -164,43 +164,58 @@
   // BOSS: type the answer, every correct answer hits the boss
   // ======================================================================
   function boss(S, field, prompt, game) {
-    const COLORS = ['red', 'blue', 'green'];
-    const HP = 5;
-    const arena = el('div', 'bs-arena');
-    arena.innerHTML =
-      '<div class="bs-hero">' + blob('yellow', 'hero-blob') + '</div>' +
-      '<div class="bs-boss"><div class="bs-name"></div><div class="bs-hp"><i></i></div><div class="bs-body">' + blob('red', 'boss-blob') + '<span class="horn l"></span><span class="horn r"></span></div></div>' +
-      '<div class="bs-shot"></div>';
-    field.appendChild(arena);
-    const form = el('form', 'bs-form', '<input id="bsInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="60" placeholder="Typ je antwoord..."><button class="btn" type="submit">Aanval <span class="kbd">Enter</span></button>');
+    // a chart of this round instead of a cartoon fight: one column per question (green up = goed, red down = fout,
+    // with the word under it), a line for the running score, and the mistakes listed under the chart
+    const chart = el('div', 'bs-chart');
+    field.appendChild(chart);
+    const form = el('form', 'bs-form', '<input id="bsInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="60" placeholder="Typ je antwoord..."><button class="btn" type="submit">Check <span class="kbd">Enter</span></button>');
     field.appendChild(form);
     const timer = el('div', 'timer', '<i></i>');
     prompt.after(timer);
-    const input = $('input', form), bossEl = $('.bs-boss', arena), shot = $('.bs-shot', arena), hero = $('.bs-hero', arena);
-    let hp = HP, t = 0, T = 25000, live = false;
-    // the opponent is named after the topic of the question it guards (Presens, Imperfectum), so you see what you practise;
-    // a topic you meet again gets a round number
-    let bi = 0;
-    const met = {};
-    function newBoss(item) {
-      hp = HP;
-      const ti = Math.max(0, game.topics.findIndex(tp => tp.id === ((item || S.item() || {}).topicId)));
-      const lab = (item || S.item() || {}).topic || (game.topics[ti] || {}).label || game.title;
-      const name = String(lab).split(':')[0].trim();
-      met[name] = (met[name] || 0) + 1;
-      bi = ti;
-      $('.bs-name', arena).innerHTML = '<small>Onderwerp</small> ' + esc(name) + (met[name] > 1 ? ' (ronde ' + met[name] + ')' : '');
-      const b = $('.boss-blob', arena);
-      b.className = 'blob ' + COLORS[bi % COLORS.length] + ' boss-blob';
-      bossEl.classList.remove('ko'); bossEl.classList.add('enter');
-      later(S, () => bossEl.classList.remove('enter'), 600);
-      hpBar();
+    const input = $('input', form);
+    let t = 0, T = 25000, live = false;
+    const hist = S.chartHist = S.chartHist || [];
+    const plain = h => String(h || '').replace(/<[^>]+>/g, '').replace(/&middot;/g, '·').replace(/&nbsp;/g, ' ').trim();
+    // the word the question is about: the first bold word of the question
+    const wordOf = it => it.chartLabel || plain((/<b[^>]*>(.*?)<\/b>/.exec(it.q || '') || [])[1]) || plain(it.show);
+    function drawChart() {
+      const slots = Math.max(hist.length, Math.min(S.items.length, 12)), good = hist.filter(h => h.ok).length, bad = hist.length - good;
+      const pct = hist.length ? Math.round(good / hist.length * 100) : 0;
+      let run = 0;
+      const pts = hist.map((h, i) => { run += h.ok ? 1 : 0; return ((i + .5) / slots * 100).toFixed(2) + ',' + (100 - run / (i + 1) * 100).toFixed(2); }).join(' ');
+      const cols = Array.from({ length: slots }, (_, i) => {
+        const h = hist[i];
+        if (!h) return '<div class="bc-col"><i class="bc-bar todo"></i></div>';
+        return '<div class="bc-col' + (h.ok ? '' : ' no') + '" title="' + esc(h.word + (h.ok ? ': goed' : ': fout, ' + (h.given ? 'jij: ' + h.given + ', ' : '') + 'goed: ' + h.show)) + '">' +
+          '<i class="bc-bar ' + (h.ok ? 'ok' : 'no') + '"></i>' + (h.ok ? '' : '<span class="bc-lab">' + esc(h.word.slice(0, 16)) + '</span>') + '</div>';
+      }).join('');
+      const miss = hist.filter(h => !h.ok);
+      chart.innerHTML =
+        '<div class="bc-head"><span class="bc-ok">' + good + ' goed</span><span class="bc-no">' + bad + ' fout</span>' + (hist.length ? '<span class="bc-pct">' + pct + '%</span>' : '<span class="bc-pct">nog geen antwoorden</span>') + '</div>' +
+        '<div class="bc-plot"><div class="bc-cols">' + cols + '</div>' +
+        (hist.length > 1 ? '<svg class="bc-line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="' + pts + '" /></svg>' : '') + '</div>' +
+        (miss.length ? '<div class="bc-miss"><span class="bc-mh">Fouten</span>' + miss.map(h => '<span class="bc-m"><b>' + esc(h.word) + '</b>' + (h.given ? ' <s>' + esc(h.given) + '</s>' : '') + ' ' + esc(h.show) + '</span>').join('') + '</div>' : '');
+      chart.setAttribute('aria-label', good + ' goed, ' + bad + ' fout');
     }
-    function hpBar() { $('.bs-hp i', arena).style.width = (hp / HP * 100) + '%'; }
+    // questions with several gaps in rows (werkte / heeft gewerkt / had gewerkt): one box per gap, in its row
+    const rowInputs = () => [...prompt.querySelectorAll('.qd-in')];
     function setup() {
       const it = S.item();
-      prompt.innerHTML = '<div class="q">' + gapHtml(it.q) + '</div>';
-      input.value = ''; input.disabled = false; input.focus({ preventScroll: true });
+      if (it.rowInputs) {
+        let k = 0;
+        prompt.innerHTML = '<div class="q">' + it.q.replace(/___/g, () => '<input class="qd-in" data-k="' + (k++) + '" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40" aria-label="vorm ' + k + '">') + '</div>';
+        input.hidden = true;
+        rowInputs().forEach((x, i, all) => x.addEventListener('keydown', e => {
+          if (e.key !== 'Enter') return;
+          e.preventDefault();
+          const next = all.slice(i + 1).find(y => !y.value.trim());
+          if (next && x.value.trim()) next.focus(); else form.requestSubmit();
+        }));
+        const first = rowInputs()[0]; if (first) first.focus({ preventScroll: true });
+      } else {
+        prompt.innerHTML = '<div class="q">' + gapHtml(it.q) + '</div>';
+        input.hidden = false; input.value = ''; input.disabled = false; input.focus({ preventScroll: true });
+      }
       t = 0; T = Math.max(12000, 25000 - S.streak * 600); live = true;
     }
     function check(val) {
@@ -209,40 +224,32 @@
       if (grade(val, it.a, { punct: 'all', diacritics: true })) return 'accent';
       return 'no';
     }
+    const valueNow = () => S.item().rowInputs ? rowInputs().map(x => x.value.trim()).join(', ') : input.value;
     form.addEventListener('submit', e => {
       e.preventDefault();
-      if (!live || !input.value.trim()) return;
-      const it = S.item(), val = input.value, r = check(val);
-      live = false; input.disabled = true;
+      if (!live) return;
+      const it = S.item();
+      if (it.rowInputs) { const empty = rowInputs().find(x => !x.value.trim()); if (empty) { empty.focus(); return; } }
+      else if (!input.value.trim()) return;
+      const val = valueNow(), r = check(val);
+      live = false; input.disabled = true; rowInputs().forEach(x => { x.disabled = true; });
       if (r !== 'no') {
-        const cheer = S.right(it);
-        shot.style.setProperty('--shot-x', Math.max(80, bossEl.offsetLeft - shot.offsetLeft + 30) + 'px');
-        if (!RM) { shot.classList.remove('fly'); void shot.offsetWidth; shot.classList.add('fly'); }
-        later(S, () => {
-          Sound.bonk(); hp--; hpBar(); shake(bossEl);
-          floatText(arena, cheer, 'good', bossEl.offsetLeft + 40, bossEl.offsetTop + 10);
-          if (r === 'accent') floatText(arena, 'let op: ' + it.show, 'warn', bossEl.offsetLeft - 60, bossEl.offsetTop + 60);
-          prompt.querySelector('.q').innerHTML = filledHtml(it);
-          const next = () => showRight(it, filledHtml(it), () => { if (S.advance()) setup(); }, r === 'accent' ? 'Let op de accenten: ' + it.show : '');
-          if (hp <= 0) {
-            bossEl.classList.add('ko'); Sound.win();
-            floatText(arena, 'K.O.!', 'ko', arena.clientWidth / 2 - 60, 30);
-            later(S, () => { newBoss(S.items[S.i + 1]); next(); }, RM ? 400 : 1300);
-          } else later(S, next, RM ? 0 : 450);
-        }, RM ? 0 : 280);
+        S.right(it);
+        hist.push({ ok: true, word: wordOf(it), show: it.show }); drawChart();
+        prompt.querySelector('.q').innerHTML = filledHtml(it);
+        later(S, () => showRight(it, filledHtml(it), () => { if (S.advance()) setup(); }, r === 'accent' ? 'Let op de accenten: ' + it.show : ''), RM ? 0 : 250);
       } else miss(val);
     });
     function miss(given) {
-      live = false; input.disabled = true;
+      live = false; input.disabled = true; rowInputs().forEach(x => { x.disabled = true; });
       const it = S.item();
-      bossEl.classList.remove('lunge'); void bossEl.offsetWidth; bossEl.classList.add('lunge');
-      shake(hero);
       S.wrong(it, given);
+      hist.push({ ok: false, word: wordOf(it), given: given || '', show: it.show }); drawChart();
       prompt.querySelector('.q').innerHTML = gapHtml(it.q, it.show, 'filled');
       later(S, () => {
         // last heart too: show the explanation first, game over comes after Verder
-        showFeedback(explainHtml(it, '<b>' + esc(it.show) + '</b>', given || '(te laat)'), () => { if (S.advance()) setup(); });
-      }, 450);
+        showFeedback(explainHtml(it, '<b>' + esc(it.show) + '</b>', given || '(te laat)', it.feedback ? it.feedback(given) : ''), () => { if (S.advance()) setup(); });
+      }, 300);
     }
     const stopLoop = loop(dt => {
       if (!live || !Timer.on) return;
@@ -251,9 +258,9 @@
       if (cur && cur.noTimer) return;
       t += dt;
       $('i', timer).style.width = Math.max(0, 100 - t / T * 100) + '%';
-      if (t >= T) miss(input.value || null);
+      if (t >= T) miss(valueNow() || null);
     });
-    newBoss(); setup();
+    drawChart(); setup();
     return { key() {}, stop() { stopLoop(); timer.remove(); } };
   }
 
@@ -712,7 +719,7 @@
       const it = S.item();
       heard = ''; live = true;
       if (it.mode === 'opinion') {
-        prompt.innerHTML = '<div class="q">' + esc(it.stelling) + '</div><div class="q-hint">Geef je mening in 3 of 4 zinnen. Gebruik een paar van deze zinnen:</div>' +
+        prompt.innerHTML = '<div class="q">' + esc(it.stelling) + '</div><div class="q-hint">' + esc(it.task || 'Geef je mening in 3 of 4 zinnen.') + ' Gebruik een paar van deze zinnen:</div>' +
           '<div class="sp-phr">' + (it.zinnen || []).map(z => '<span class="chip">' + esc(z) + '</span>').join('') + '</div>';
       } else {
         prompt.innerHTML = it.mode === 'read'
@@ -980,7 +987,7 @@
   global.SpeelhalEngines = {
     runner: { mount: runner, round: 15, hard: true, how: 'Tik op het goede poortje of druk 1, 2 of 3: je kiest meteen. Toetsenbord: pijltje omhoog/omlaag wisselt van baan, rechts rent meteen door het poortje, links stapt terug voor meer bedenktijd.' },
     bomb: { mount: bomb, round: 12, hard: true, how: 'Kies het goede antwoord voordat de lont op is. Tik, klik of druk 1 tot 5.' },
-    boss: { mount: boss, round: 15, hard: false, how: 'Typ het antwoord en druk Enter. Elk goed antwoord is een klap voor de baas.' },
+    boss: { mount: boss, round: 15, hard: false, how: 'Typ het antwoord en druk Enter. De grafiek laat zien wat goed (groen) en fout (rood) ging, en welke woorden je fout had.' },
     build: { mount: build, round: 8, hard: true, how: 'Klik de blokjes in de goede volgorde (of druk 1 tot 9). Backspace = terug.' },
     contrast: { mount: contrast, round: 6, hard: true, how: 'Kies voor elke zin het goede woord (tik, of druk 1 tot 3 voor de eerste lege zin) en druk op Check. Daarna zie je de zinnen naast elkaar met het verschil in een tabel.' },
     typ: { mount: typ, round: 10, hard: false, how: 'Zwaar: geen keuzes en geen blokjes. Typ het Nederlands en druk Enter. Hoofdletters en leestekens tellen niet, spelling wel. Vast? Hint geeft je eerst de keuzes of de woorden, daarna de helft van elk woord.' },

@@ -106,7 +106,11 @@
   // a card round (the only mixed session): the card and the subtopic of this question
   function cardTitle(S) {
     const sub = S.item().topic;
-    $('#stageTitle').textContent = S.game.title + (sub ? ': ' + sub : '') + (S.hard ? ' (zwaar)' : '');
+    stageTitle(S.game.title, sub, S.hard);
+  }
+  // the game name small on top, the topic under it in full (it wraps, never cut off)
+  function stageTitle(game, sub, hard) {
+    $('#stageTitle').innerHTML = '<small>' + esc(game) + (hard ? ' (zwaar)' : '') + '</small>' + esc(sub || game);
   }
 
   // ---------- screens ----------
@@ -120,9 +124,9 @@
     // (voorzetsels, er, signaalwoorden, conjuncties, hun / hen ..., and word order), Examen (the exam skills),
     // Op Niveau (one card per chapter). A card is one thing to practise; its parts are the exercises.
     { group: 'Woordenschat', rows: [
-      { title: 'Uitdrukkingen en vaste zinnen', sub: 'Uitdrukkingen en kant-en-klare zinnen voor elke dag en voor je mening: Ik ben het ermee eens, iets onder de knie krijgen, Mijn band is lek', parts: ['woordkoppel/uitdrukkingen', 'zinnen/alledaags', 'zinnen/boek', 'zinnen/gesprek', 'zinnen/uitdrukkingen'] },
-      { title: 'Woorden die op elkaar lijken', sub: 'Eén werkwoord met andere voorvoegsels (aankijken, opkijken, nakijken), woorden met bijna dezelfde betekenis (kennen of weten, liggen of leggen, al of nog), en per werkwoordfamilie (gaan, stellen, vallen, plegen, raken ...). Je leert welk woord bij welke situatie past', parts: ['woordfamilies/werkwoorden', 'woordfamilies/verwar', 'combinaties/families'] },
-      { title: 'Woorden per situatie', sub: 'Kleding (kraag, knoop), uiterlijk (snor, baard), keuken (vaatwasser, afzuigkap), veiligheid, grafieken: om een foto of situatie te beschrijven', parts: ['situaties/kleding', 'situaties/uiterlijk', 'situaties/keuken', 'situaties/huis', 'situaties/lichaam-gezondheid', 'situaties/verkeer', 'situaties/werk-kantoor', 'situaties/veiligheid', 'situaties/school-opleiding', 'situaties/winkel-geld', 'situaties/gemeente-overheid', 'situaties/natuur-weer-milieu', 'situaties/vrije-tijd-sport', 'situaties/media-technologie'] },
+      { title: 'Uitdrukkingen en vaste zinnen', sub: 'Uitdrukkingen en kant-en-klare zinnen voor elke dag en voor je mening: Ik ben het ermee eens, iets onder de knie krijgen, Mijn band is lek', parts: ['woordkoppel/uitdrukkingen', 'zinnen/alledaags', 'zinnen/boek', 'zinnen/gesprek', 'zinnen/uitdrukkingen', 'zinnen/reageren', 'zinnen/tijd', 'zinnen/formeel', 'zinnen/verbinden'] },
+      { title: 'Woorden die op elkaar lijken', sub: 'Eén werkwoord met andere voorvoegsels (aankijken, opkijken, nakijken), woorden met bijna dezelfde betekenis (kennen of weten, liggen of leggen, al of nog), en per werkwoordfamilie (gaan, stellen, vallen, plegen, raken ...). Je leert welk woord bij welke situatie past', parts: ['woordfamilies/werkwoorden', 'woordfamilies/verwar', 'woordfamilies/voorvoegsels', 'combinaties/families'] },
+      { title: 'Woorden per situatie', sub: 'Kleding (kraag, knoop), uiterlijk (snor, baard), keuken (vaatwasser, afzuigkap), veiligheid, grafieken: om een foto of situatie te beschrijven', parts: ['situaties/kleding', 'situaties/uiterlijk', 'situaties/keuken', 'situaties/huis', 'situaties/lichaam-gezondheid', 'situaties/verkeer', 'situaties/werk-kantoor', 'situaties/veiligheid', 'situaties/school-opleiding', 'situaties/winkel-geld', 'situaties/gemeente-overheid', 'situaties/natuur-weer-milieu', 'situaties/vrije-tijd-sport', 'situaties/media-technologie', 'situaties/gevoel-karakter', 'situaties/praten-overleggen', 'situaties/dagelijks-leven'] },
       { title: 'Cijfers, grafieken en tabellen', sub: 'Optellen, aftrekken, vermenigvuldigen, delen; stijgen, dalen, verdubbelen, de piek, ruim de helft, uit de tabel blijkt dat ...', parts: ['combinaties/rekenen', 'combinaties/grafiek', 'situaties/grafieken-cijfers'] },
       { title: 'Woordcombinaties', sub: 'Een besluit nemen, een rol spelen; be- / ver- / ont-, -ing en -heid', parts: ['combinaties/collocaties', 'combinaties/woordvorming'] },
       { title: 'De of het', sub: 'Het lidwoord bij elk zelfstandig naamwoord', parts: ['snelrenner/de-het'] },
@@ -130,11 +134,11 @@
     ] },
     { group: 'Werkwoorden', rows: [
       { title: 'Werkwoordvormen maken', sub: "Hoe maak je de vorm? Presens (hij werkt), en de verleden tijd: zwak (-te / -de, 't kofschip) of sterk (de klinker verandert), d of t, heeft of is. Eerst kiezen, dan typen: werkte, heeft gewerkt; liep, is gelopen", parts: ['werkwoordrenner/zwak-sterk', 'werkwoordrenner/dt', 'werkwoordrenner/hebben-zijn', 'werkwoordbaas/presens', 'werkwoordbaas/verleden'] },
-      { title: 'Welke tijd gebruik je?', sub: 'Presens, imperfectum, perfectum of plusquamperfectum: kies de tijd die bij de situatie past, en gebruik het plusquamperfectum in een zin (toen ik aankwam, was de trein al vertrokken)', parts: ['werkwoordrenner/welke-tijd', 'werkwoordbaas/plusquamperfectum'], diff: 'werkwoordrenner/tijden-verschil' },
+      { title: 'Welke tijd gebruik je?', sub: 'Presens, imperfectum, perfectum of plusquamperfectum: kies de tijd die bij de situatie past, gebruik het plusquamperfectum in een zin (toen ik aankwam, was de trein al vertrokken), en de toekomst met zal, gaan of zou', parts: ['werkwoordrenner/welke-tijd', 'werkwoordbaas/plusquamperfectum'], diff: 'werkwoordrenner/tijden-verschil' },
       { title: 'Moet, hoeft of mag', sub: 'Modale werkwoorden en te / om te', parts: ['modalen/modalen', 'modalen/te'], diff: 'modalen/verschil' },
       { title: 'Zou(den)', sub: 'Een wens, als ik ... had (irrealis), onzekere informatie, een advies, beleefd vragen', parts: ['zou/alle'], diff: 'zou/verschil' },
       { title: 'Zich', sub: 'Wederkerende werkwoorden: me, je, zich, ons', parts: ['grammatica/zich'] },
-      { title: 'Passief', sub: 'In alle tijden, met kan / moet / zou kunnen, worden of zijn, en door', parts: ['passief/tijden', 'passief/modaal', 'passief/worden-zijn', 'passief/door', 'grammatica/passief'] },
+      { title: 'Passief', sub: 'In alle tijden, met kan / moet / zou kunnen, worden of zijn, door, en er wordt gedanst', parts: ['passief/tijden', 'passief/modaal', 'passief/worden-zijn', 'passief/door', 'grammatica/passief'] },
     ] },
     { group: 'Grammatica', rows: [
       { title: 'Voorzetsels', sub: 'Welk voorzetsel hoort bij welk werkwoord, los en in een zin', parts: ['voorzetselrenner/werkwoorden', 'voorzetselrenner/uitdrukkingen', 'voorzetsels/valkuilen', 'voorzetsels/alle'], diff: 'voorzetselrenner/verschil' },
@@ -144,17 +148,17 @@
       { title: 'Zijn, haar, hun, hen', sub: 'Bezit (zijn / haar / hun) en hun / hen / ze', parts: ['grammatica/zijn-haar', 'grammatica/hun-hen'], diff: 'grammatica/verschil' },
       { title: 'Betrekkelijke voornaamwoorden', sub: 'Die, dat, wat, waar, wie: de man die, het huis dat, alles wat, met wie, waarmee', parts: ['grammatica/die-dat'], diff: 'grammatica/verschil' },
       { title: 'Niet / geen, mooi / mooie', sub: 'Snelle keuzes tussen twee kleine woorden', parts: ['snelrenner/niet-geen', 'snelrenner/adjectief'], diff: 'snelrenner/verschil' },
-      { title: 'Woordvolgorde', sub: 'Inversie, bijzinnen, scheidbare werkwoorden (ik bereid me voor op ...), en alle werkwoorden achteraan (dat hij het had kunnen weten): zet de woorden op hun plek', parts: ['zinnenbouwer/woordvolgorde', 'zinnenbouwer/scheidbaar', 'zinnenbouwer/bijzin-werkwoorden', 'zinnenbouwer/scheidbaar-zich', 'grammatica/scheidbaar-zich'] },
+      { title: 'Woordvolgorde', sub: 'Inversie, waar niet staat, bijzinnen, scheidbare werkwoorden (ik bereid me voor op ...), en alle werkwoorden achteraan (dat hij het had kunnen weten): zet de woorden op hun plek', parts: ['zinnenbouwer/woordvolgorde', 'zinnenbouwer/scheidbaar', 'zinnenbouwer/bijzin-werkwoorden', 'zinnenbouwer/scheidbaar-zich', 'grammatica/scheidbaar-zich'] },
       { title: 'Vergelijken', sub: 'Stap 1: kies de vorm, dan of als. Stap 2: typ de vorm zelf (een groter huis, een duurdere fiets, het beste wat)', parts: ['grammatica/vergelijken', 'vormbaas/vergelijken'], diff: 'grammatica/vergelijken-verschil' },
       { title: 'Indirecte rede', sub: 'Hij zegt dat hij moe is; ze vroeg of ik kwam', parts: ['grammatica/indirect'] },
     ] },
     { group: 'Examen', rows: [
-      { title: 'Lezen', sub: 'Korte teksten met examenvragen: hoofdgedachte, verwijswoorden, signaalwoorden', parts: ['lezen/teksten'] },
+      { title: 'Lezen', sub: 'Praktische teksten (brief van de gemeente, huisregels, bijsluiter) en artikelen met examenvragen: hoofdgedachte, verwijswoorden, signaalwoorden, bedoeling van de schrijver', parts: ['lezen/teksten'] },
       { title: 'Dictee', sub: 'Luister en typ: luisteren en spelling tegelijk', parts: ['dictee/zinnen', 'dictee/boek'] },
-      { title: 'Spreken', sub: 'Uitspraak van lastige klanken, zelf een goede zin maken en uitspreken, en je mening geven: de browser luistert mee', parts: ['spreken/voorlezen', 'spreken/vertalen'] },
+      { title: 'Spreken', sub: 'Uitspraak van lastige klanken, zelf een goede zin maken en uitspreken, reageren op een situatie, vergelijken, advies geven en vertellen: de browser luistert mee', parts: ['spreken/voorlezen', 'spreken/vertalen', 'spreken/situatie', 'spreken/vergelijken', 'spreken/advies', 'spreken/vertellen'] },
       { title: 'Een betoog opbouwen', sub: 'Ten eerste, ten tweede, ten slotte; bovendien, aan de andere kant, kortom; en een standpunt verdedigen', parts: ['betoog/opbouw', 'zinnenbouwer/betoog', 'zinnenbouwer/betoog-structuur', 'spreken/betoog', 'spreken/mening'], diff: 'betoog/verschil' },
-      { title: 'Examenopdracht', sub: 'Een B2-schrijf- of spreekopdracht, getypt: doelwoorden lichten op, woorden tellen, verbindingswoorden en een modelantwoord', parts: ['examenopdracht/h3-h4'] },
-      { title: 'Schrijven', sub: 'Twee zinnen tot één zin maken (hoewel, doordat, zodat), formele woorden en vaste zinnen voor brieven en e-mails', parts: ['schrijven/formeel', 'schrijven/brief', 'woordkoppel/brief', 'combineren/combineren'] },
+      { title: 'Examenopdracht', sub: 'Schrijf- en spreekopdrachten zoals op het examen (formulier, e-mail, zinnen afmaken, samenvatting, betoog; vertellen, vergelijken, advies), getypt: doelwoorden lichten op, woorden tellen en een modelantwoord', parts: ['examenopdracht/schrijven', 'examenopdracht/spreken', 'examenopdracht/h3-h4'] },
+      { title: 'Schrijven', sub: 'Twee zinnen tot één zin maken (hoewel, doordat, zodat), nominaliseren (door de stijging van), een zin formeel maken, en vaste zinnen voor brieven en e-mails', parts: ['schrijven/formeel', 'schrijven/brief', 'woordkoppel/brief', 'combineren/combineren'] },
     ] },
     { group: 'Op Niveau', rows: [
       // one card per chapter of the book: its words, idioms and verbs with a preposition, and the grammar of the chapter (H6 to come)
@@ -519,7 +523,7 @@
     S.hard = hard;
     // for Zwaar: other words with the same meaning also count
     S.pool = hard ? allItems(game, data).map(it => it.zwaar || it.pair || it) : pool;
-    $('#stageTitle').textContent = game.title + (mode === 'fouten' ? ': fouten' : topic && game.topics.length > 1 ? ': ' + topic.label : multi ? (multi.length > 2 ? ': ' + multi.length + ' onderwerpen door elkaar' : ': ' + multi.map(t => t.label).join(' + ')) : '') + (hard ? ' (zwaar)' : '');
+    stageTitle(game.title, mode === 'fouten' ? 'Je fouten' : topic && game.topics.length > 1 ? topic.label : multi ? (multi.length > 2 ? multi.length + ' onderwerpen door elkaar' : multi.map(t => t.label).join(' + ')) : '', hard);
     show('stage');
     current = { S };
     hud();

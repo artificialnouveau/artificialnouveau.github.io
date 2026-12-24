@@ -42842,5 +42842,1563 @@
    "te": true,
    "en": "It is not permitted to smoke here."
   }
+ ],
+ "examen_opdracht": [
+  {
+   "type": "schrijven",
+   "title": "Formulier: lid worden van een tennisclub",
+   "level": "B1",
+   "q": "Je wilt lid worden van de tennisvereniging in je woonplaats. Vul het inschrijfformulier in. Beantwoord elke vraag in een hele zin.\n1. Waarom wilt u lid worden van onze vereniging?\n2. Hebt u eerder tennis gespeeld? Zo ja, waar en hoe lang?\n3. Op welke dagen en tijden kunt u trainen?\n4. Hebt u lichamelijke klachten waar de trainer rekening mee moet houden?\n5. Wilt u ook vrijwilligerswerk doen bij de vereniging? Waarom wel of niet?",
+   "points": [
+    "Beantwoord elke vraag",
+    "Schrijf bij elke vraag een hele zin, met onderwerp en werkwoord",
+    "Geef concrete informatie (dagen, tijden, voorbeelden)",
+    "Nummer je antwoorden zoals op het formulier"
+   ],
+   "words": [
+    {
+     "w": "lid worden",
+     "re": "\\blid\\b"
+    },
+    {
+     "w": "last hebben van",
+     "re": "\\blast\\b.{0,20}\\bvan\\b"
+    },
+    {
+     "w": "af en toe",
+     "re": "\\baf en toe\\b"
+    },
+    {
+     "w": "omdat",
+     "re": "\\bomdat\\b"
+    },
+    {
+     "w": "want",
+     "re": "\\bwant\\b"
+    }
+   ],
+   "min": 40,
+   "starters": [
+    "1. Ik wil lid worden, omdat ...",
+    "2. Ja, ik heb ... jaar getennist bij ...",
+    "3. Ik kan op ... en ... trainen.",
+    "4. Ik heb soms last van ...",
+    "5. Ja, ik wil graag ..., want ..."
+   ],
+   "model": "1. Ik wil lid worden, omdat ik meer wil bewegen en graag nieuwe mensen in mijn buurt wil leren kennen.\n2. Ik heb twee jaar getennist bij een club in mijn vorige woonplaats, maar de laatste drie jaar heb ik niet meer gespeeld.\n3. Ik kan op dinsdagavond en donderdagavond na half acht trainen, en ook op zaterdagochtend.\n4. Ik heb soms last van mijn rechterknie, dus ik kan niet te lang achter elkaar rennen.\n5. Ja, ik wil graag af en toe helpen achter de bar, want dan leer ik de andere leden beter kennen.",
+   "x": "Bij een formulier telt elke vraag: schrijf altijd een hele zin en geef precies het antwoord op de vraag, niet meer en niet minder."
+  },
+  {
+   "type": "schrijven",
+   "title": "Formulier: waterschade melden bij de verzekering",
+   "level": "B1",
+   "q": "Bij jou thuis is de slang van de wasmachine losgeschoten. Je vloer en een kast zijn beschadigd. Vul het schadeformulier van je inboedelverzekering in. Beantwoord elke vraag in een hele zin.\n1. Op welke datum en hoe laat ontdekte u de schade?\n2. Hoe is de schade ontstaan?\n3. Welke spullen zijn beschadigd?\n4. Wat hebt u gedaan om verdere schade te voorkomen?\n5. Hebt u ook schade bij anderen veroorzaakt, bijvoorbeeld bij de buren?",
+   "points": [
+    "Beantwoord elke vraag",
+    "Schrijf bij elke vraag een hele zin, met onderwerp en werkwoord",
+    "Geef concrete informatie (dagen, tijden, voorbeelden)",
+    "Nummer je antwoorden zoals op het formulier"
+   ],
+   "words": [
+    {
+     "w": "de schade",
+     "re": "\\bschade\\b"
+    },
+    {
+     "w": "beschadigd",
+     "re": "\\bbeschadig(d|de|t|en)\\b"
+    },
+    {
+     "w": "ontdekken",
+     "re": "\\b(ontdek|ontdekt|ontdekken|ontdekte|ontdekten)\\b"
+    },
+    {
+     "w": "waardoor",
+     "re": "\\bwaardoor\\b"
+    },
+    {
+     "w": "meteen",
+     "re": "\\bmeteen\\b"
+    }
+   ],
+   "min": 40,
+   "starters": [
+    "1. Ik ontdekte de schade op ... om ...",
+    "2. De slang van de wasmachine was losgeschoten, waardoor ...",
+    "3. ... is beschadigd.",
+    "4. Ik heb meteen ...",
+    "5. Ja / Nee, ..."
+   ],
+   "model": "1. Ik ontdekte de schade op maandag 3 november om ongeveer zeven uur 's avonds, toen ik thuiskwam van mijn werk.\n2. De slang van de wasmachine was losgeschoten, waardoor er water over de vloer van de badkamer en de gang is gelopen.\n3. Het laminaat in de gang is opgezwollen en de onderkant van een houten kast is beschadigd.\n4. Ik heb meteen de kraan dichtgedraaid, het water opgedweild en foto's van de schade gemaakt.\n5. Ja, de benedenburen hebben een vochtplek in hun plafond, en zij hebben hun eigen verzekering ook al gebeld.",
+   "x": "Bij een formulier telt elke vraag: schrijf altijd een hele zin en geef precies het antwoord op de vraag, niet meer en niet minder."
+  },
+  {
+   "type": "schrijven",
+   "title": "Formulier: vrijwilliger bij het Taalcafé",
+   "level": "B1",
+   "q": "De bibliotheek in jouw wijk zoekt vrijwilligers voor het Taalcafé, waar nieuwkomers samen Nederlands oefenen. Vul het reactieformulier in. Beantwoord elke vraag in een hele zin.\n1. Waarom wilt u vrijwilliger worden bij het Taalcafé?\n2. Welke ervaring hebt u die nuttig is voor dit werk?\n3. Hoeveel uur per week bent u beschikbaar, en op welke dagen?\n4. Wat vindt u moeilijk of spannend aan dit werk?",
+   "points": [
+    "Beantwoord elke vraag",
+    "Schrijf bij elke vraag een hele zin, met onderwerp en werkwoord",
+    "Geef concrete informatie (dagen, tijden, voorbeelden)",
+    "Nummer je antwoorden zoals op het formulier"
+   ],
+   "words": [
+    {
+     "w": "vrijwilliger",
+     "re": "\\bvrijwilliger(s)?\\b"
+    },
+    {
+     "w": "beschikbaar",
+     "re": "\\bbeschikbaar\\b"
+    },
+    {
+     "w": "begeleiden",
+     "re": "\\b(begeleid|begeleidt|begeleiden|begeleidde|begeleidden)\\b"
+    },
+    {
+     "w": "geduldig",
+     "re": "\\bgeduldig(e)?\\b"
+    },
+    {
+     "w": "spannend",
+     "re": "\\bspannend(e)?\\b"
+    }
+   ],
+   "min": 40,
+   "starters": [
+    "1. Ik wil vrijwilliger worden, omdat ...",
+    "2. Ik heb ... ervaring met ...",
+    "3. Ik ben ... uur per week beschikbaar, op ...",
+    "4. Ik vind het een beetje spannend om ..."
+   ],
+   "model": "1. Ik wil vrijwilliger worden, omdat ik zelf Nederlands heb geleerd en nu andere mensen wil helpen.\n2. Ik heb op mijn werk vaak nieuwe collega's begeleid, dus ik kan goed uitleggen en geduldig luisteren.\n3. Ik ben ongeveer drie uur per week beschikbaar, op woensdagmiddag of op zaterdagochtend.\n4. Ik vind het een beetje spannend om een groep te leiden, maar ik denk dat ik dat snel zal leren.",
+   "x": "Bij een formulier telt elke vraag: schrijf altijd een hele zin en geef precies het antwoord op de vraag, niet meer en niet minder."
+  },
+  {
+   "type": "schrijven",
+   "title": "Formulier: een cursus evalueren",
+   "level": "B1",
+   "q": "Je hebt bij een taalschool tien weken de cursus Nederlands B1 gevolgd. De school vraagt je om een evaluatieformulier in te vullen. Beantwoord elke vraag in een hele zin.\n1. Wat vond u het nuttigste onderdeel van de cursus?\n2. Wat vond u minder goed, en waarom?\n3. Wat vond u van de docent?\n4. Wat zou u de school adviseren om te verbeteren?\n5. Zou u de cursus aan anderen aanraden? Waarom wel of niet?",
+   "points": [
+    "Beantwoord elke vraag",
+    "Schrijf bij elke vraag een hele zin, met onderwerp en werkwoord",
+    "Geef concrete informatie (dagen, tijden, voorbeelden)",
+    "Nummer je antwoorden zoals op het formulier"
+   ],
+   "words": [
+    {
+     "w": "nuttig",
+     "re": "\\bnuttig(e|er|st|ste)?\\b"
+    },
+    {
+     "w": "adviseren",
+     "re": "\\b(adviseer|adviseert|adviseren|adviseerde|adviseerden|geadviseerd)\\b"
+    },
+    {
+     "w": "aanraden",
+     "re": "\\baan(ge|\\s+te\\s+)?raden\\b|\\b(raad|raadt|raden|raadde|raadden)\\b.{0,30}\\baan\\b"
+    },
+    {
+     "w": "vooruitgaan",
+     "re": "\\bvooruit(gaan|gegaan|gaat|ging|gingen)?\\b"
+    },
+    {
+     "w": "duidelijk",
+     "re": "\\bduidelijk(e|er)?\\b"
+    }
+   ],
+   "min": 40,
+   "starters": [
+    "1. Ik vond ... het nuttigst, omdat ...",
+    "2. Ik vond ... minder goed, want ...",
+    "3. De docent ...",
+    "4. Ik zou de school adviseren om ...",
+    "5. Ja, ik zou de cursus zeker aanraden, omdat ..."
+   ],
+   "model": "1. Ik vond de spreekoefeningen in kleine groepjes het nuttigst, omdat ik daardoor minder bang werd om fouten te maken.\n2. Ik vond het huiswerk soms te veel, want ik werk fulltime en had niet elke week genoeg tijd.\n3. De docent legde de grammatica duidelijk uit en had altijd geduld met onze vragen.\n4. Ik zou de school adviseren om meer luisteroefeningen met echte gesprekken te gebruiken.\n5. Ja, ik zou de cursus zeker aanraden, omdat ik in tien weken veel vooruit ben gegaan.",
+   "x": "Bij een formulier telt elke vraag: schrijf altijd een hele zin en geef precies het antwoord op de vraag, niet meer en niet minder."
+  },
+  {
+   "type": "schrijven",
+   "title": "E-mail: een afspraak bij de tandarts verzetten",
+   "level": "B1",
+   "q": "Je hebt volgende week dinsdag om 10.00 uur een afspraak bij de tandarts. Je kunt dan niet, omdat je een sollicitatiegesprek hebt. Schrijf een e-mail aan de tandartspraktijk.",
+   "points": [
+    "Zeg wie je bent en welke afspraak je hebt",
+    "Leg uit waarom je niet kunt komen",
+    "Vraag om een nieuwe afspraak en zeg wanneer je wel kunt",
+    "Bied je excuses aan en sluit formeel af"
+   ],
+   "words": [
+    {
+     "w": "helaas",
+     "re": "\\bhelaas\\b"
+    },
+    {
+     "w": "verzetten",
+     "re": "\\b(verzet|verzetten|verzette|verzetten)\\b"
+    },
+    {
+     "w": "de afspraak",
+     "re": "\\bafspra(ak|ken)\\b"
+    },
+    {
+     "w": "mogelijk",
+     "re": "\\bmogelijk(e|heid)?\\b"
+    },
+    {
+     "w": "excuses",
+     "re": "\\b(excuus|excuses)\\b"
+    },
+    {
+     "w": "daarom",
+     "re": "\\bdaarom\\b"
+    }
+   ],
+   "min": 70,
+   "starters": [
+    "Geachte heer, mevrouw,",
+    "Mijn naam is ... en ik heb op ... een afspraak voor ...",
+    "Helaas kan ik dan niet komen, omdat ...",
+    "Ik wil de afspraak daarom graag verzetten.",
+    "Zou het mogelijk zijn om ...?",
+    "Ik kan op ...",
+    "Met vriendelijke groet,"
+   ],
+   "model": "Geachte heer, mevrouw,\n\nMijn naam is Lucas Moreno en ik heb volgende week dinsdag 14 januari om 10.00 uur een afspraak voor een controle bij tandarts De Vries.\n\nHelaas kan ik dan niet komen, omdat ik op dat moment een sollicitatiegesprek heb. Ik wil de afspraak daarom graag verzetten. Zou het mogelijk zijn om een nieuwe afspraak te maken? Ik kan op maandag en woensdag de hele dag, en op vrijdag na 14.00 uur.\n\nMijn excuses voor het ongemak. Alvast bedankt voor uw moeite.\n\nMet vriendelijke groet,\n\nLucas Moreno",
+   "x": "Zeg in de eerste zin om welke afspraak het gaat (dag, tijd, naam) en geef zelf een paar momenten waarop je wel kunt. Dat maakt het antwoord voor de praktijk makkelijk."
+  },
+  {
+   "type": "schrijven",
+   "title": "E-mail: informatie vragen over een EHBO-cursus",
+   "level": "B1",
+   "q": "In de bibliotheek heb je een folder gezien over een EHBO-cursus (eerste hulp) in jouw stad. In de folder staat weinig informatie. Schrijf een e-mail aan de organisatie om informatie te vragen.",
+   "points": [
+    "Zeg waar je over de cursus hebt gelezen",
+    "Leg uit waarom je de cursus wilt doen",
+    "Vraag naar de dagen, tijden en het aantal lessen",
+    "Vraag naar de kosten en of je een certificaat krijgt",
+    "Vraag hoe je je kunt aanmelden en sluit formeel af"
+   ],
+   "words": [
+    {
+     "w": "geïnteresseerd",
+     "re": "\\bge[ïi]nteresseerd\\b"
+    },
+    {
+     "w": "daarnaast",
+     "re": "\\bdaarnaast\\b"
+    },
+    {
+     "w": "plaatsvinden",
+     "re": "\\b(vindt|vinden|vond|vonden)\\b.{0,40}\\bplaats\\b|\\bplaats(vinden|vindt|gevonden)\\b"
+    },
+    {
+     "w": "zich aanmelden",
+     "re": "\\baan(\\s*te\\s*)?melden\\b|\\baangemeld\\b|\\b(meld|meldt|melden|meldde)\\b.{0,30}\\baan\\b"
+    },
+    {
+     "w": "tot slot",
+     "re": "\\btot slot\\b"
+    },
+    {
+     "w": "kosten",
+     "re": "\\b(kost|kosten|kostte|kostten)\\b"
+    }
+   ],
+   "min": 70,
+   "starters": [
+    "Geachte heer, mevrouw,",
+    "In ... heb ik uw folder over ... gezien.",
+    "Ik ben erg geïnteresseerd in deze cursus, omdat ...",
+    "Op welke dagen en hoe laat vindt de cursus plaats?",
+    "Daarnaast wil ik graag weten ...",
+    "Tot slot vraag ik me af ...",
+    "Alvast bedankt voor uw antwoord.",
+    "Met vriendelijke groet,"
+   ],
+   "model": "Geachte heer, mevrouw,\n\nIn de bibliotheek heb ik uw folder over de EHBO-cursus gezien. Ik ben erg geïnteresseerd in deze cursus, omdat ik op mijn werk graag eerste hulp wil kunnen geven als er iets gebeurt. Ik heb nog een paar vragen.\n\nOp welke dagen en hoe laat vindt de cursus plaats, en hoeveel lessen zijn er? Daarnaast wil ik graag weten hoeveel de cursus kost. Krijg ik aan het einde een certificaat? Tot slot vraag ik me af hoe ik me kan aanmelden.\n\nAlvast bedankt voor uw antwoord.\n\nMet vriendelijke groet,\n\nAmina El Idrissi",
+   "x": "Zet je vragen in een logische volgorde en gebruik verbindingswoorden zoals <i>daarnaast</i> en <i>tot slot</i>, zodat je e-mail geen losse lijst met vragen wordt."
+  },
+  {
+   "type": "schrijven",
+   "title": "E-mail: klacht over een late en kapotte bezorging",
+   "level": "B2",
+   "q": "Je hebt drie weken geleden bij een webwinkel een bureaustoel besteld. Op de website stond dat de bezorging binnen twee werkdagen zou zijn. Het pakket kwam pas na tien dagen, en de stoel was beschadigd. De klantenservice neemt de telefoon niet op. Schrijf een klachtmail aan de webwinkel.",
+   "points": [
+    "Noem je bestelnummer en wat je hebt besteld",
+    "Beschrijf de twee problemen in de verleden tijd",
+    "Vertel wat je al hebt geprobeerd",
+    "Zeg wat je wilt (een nieuwe stoel of je geld terug) en noem een termijn",
+    "Sluit formeel af"
+   ],
+   "words": [
+    {
+     "w": "een klacht indienen",
+     "re": "\\bin(\\s*te\\s*)?dienen\\b|\\bingediend\\b|\\b(dien|dient|diende|dienden)\\b.{0,40}\\bin\\b"
+    },
+    {
+     "w": "teleurgesteld",
+     "re": "\\bteleurgesteld\\b"
+    },
+    {
+     "w": "verzoeken",
+     "re": "\\b(verzoek|verzoekt|verzoeken|verzocht)\\b"
+    },
+    {
+     "w": "bijvoegen",
+     "re": "\\bbijgevoegd\\b|\\bbij(\\s*te\\s*)?voegen\\b|\\b(voeg|voegt|voegde)\\b.{0,30}\\bbij\\b"
+    },
+    {
+     "w": "blijken",
+     "re": "\\b(blijkt|blijken|bleek|bleken|gebleken)\\b"
+    },
+    {
+     "w": "ten eerste / ten tweede",
+     "re": "\\bten (eerste|tweede)\\b"
+    }
+   ],
+   "min": 110,
+   "starters": [
+    "Geachte heer, mevrouw,",
+    "Op ... heb ik in uw webwinkel ... besteld (bestelnummer ...).",
+    "Met deze e-mail wil ik een klacht indienen over ...",
+    "Ten eerste ... Ten tweede ...",
+    "Bij het uitpakken bleek ...",
+    "Ik verzoek u daarom om ...",
+    "Ik zie uw reactie graag tegemoet.",
+    "Met vriendelijke groet,"
+   ],
+   "model": "Geachte heer, mevrouw,\n\nOp 2 november heb ik in uw webwinkel een bureaustoel besteld (bestelnummer 458213). Op uw website stond dat de bestelling binnen twee werkdagen zou worden bezorgd. Met deze e-mail wil ik een klacht indienen, want er is helaas veel misgegaan.\n\nTen eerste werd het pakket pas na tien dagen bezorgd, zonder dat ik daarover bericht had gekregen. Ten tweede bleek de stoel bij het uitpakken beschadigd te zijn: de rugleuning was gebroken en er zat een grote kras op de zitting. Ik heb verschillende keren geprobeerd uw klantenservice te bellen, maar ik werd nooit geholpen.\n\nIk ben zeer teleurgesteld over uw service. Ik verzoek u daarom om mij binnen veertien dagen een nieuwe, onbeschadigde stoel te sturen of het aankoopbedrag van 189 euro terug te betalen. Ik heb foto's van de schade bijgevoegd.\n\nIk zie uw reactie graag tegemoet.\n\nMet vriendelijke groet,\n\nDaniel Kowalski",
+   "x": "Een sterke klachtmail is feitelijk en beleefd: geef details (datum, bestelnummer, bedrag), beschrijf de problemen in de verleden tijd en eindig met een concreet verzoek met een termijn."
+  },
+  {
+   "type": "schrijven",
+   "title": "E-mail: de verhuurder vragen de verwarming te repareren",
+   "level": "B1",
+   "q": "In je huurwoning is de verwarming al een week kapot. Je hebt de verhuurder, meneer Bakker, al een keer gebeld, maar er is nog niemand geweest. Het is koud in huis en je hebt een klein kind. Schrijf een e-mail aan je verhuurder.",
+   "points": [
+    "Zeg wie je bent en op welk adres je woont",
+    "Beschrijf het probleem en sinds wanneer het er is",
+    "Vertel wat je al hebt gedaan",
+    "Leg uit waarom het dringend is",
+    "Vraag wanneer de reparatie plaatsvindt en sluit formeel af"
+   ],
+   "words": [
+    {
+     "w": "repareren",
+     "re": "\\b(repareer|repareert|repareren|repareerde|repareerden|gerepareerd|reparatie)\\b"
+    },
+    {
+     "w": "de monteur",
+     "re": "\\bmonteur(s)?\\b"
+    },
+    {
+     "w": "beloven",
+     "re": "\\b(beloof|belooft|beloven|beloofde|beloofden|beloofd)\\b"
+    },
+    {
+     "w": "ervoor zorgen dat",
+     "re": "\\bervoor\\b.{0,20}\\b(zorg|zorgt|zorgen|zorgde|zorgden|gezorgd)\\b|\\b(zorg|zorgt|zorgen|zorgde|zorgden|gezorgd)\\b.{0,20}\\bervoor\\b"
+    },
+    {
+     "w": "sinds",
+     "re": "\\bsinds\\b"
+    },
+    {
+     "w": "helaas",
+     "re": "\\bhelaas\\b"
+    }
+   ],
+   "min": 80,
+   "starters": [
+    "Geachte heer Bakker,",
+    "Ik ben ... en ik huur de woning aan ...",
+    "Ik schrijf u omdat ...",
+    "Ik heb u op ... gebeld en u beloofde dat ...",
+    "Helaas is er tot nu toe ...",
+    "Wilt u ervoor zorgen dat ...?",
+    "Met vriendelijke groet,"
+   ],
+   "model": "Geachte heer Bakker,\n\nIk ben Fatima Yilmaz en ik huur de woning aan de Lindenstraat 24 in Utrecht. Ik schrijf u omdat de verwarming in mijn huis sinds vorige week maandag niet meer werkt.\n\nIk heb u op woensdag gebeld en u beloofde dat er snel een monteur zou komen. Helaas is er tot nu toe nog niemand geweest. Het is erg koud in huis, 's nachts maar veertien graden. Dat is vooral een probleem omdat ik een dochter van twee jaar heb.\n\nWilt u ervoor zorgen dat de verwarming deze week nog gerepareerd wordt? Kunt u mij ook laten weten wanneer de monteur komt?\n\nAlvast bedankt.\n\nMet vriendelijke groet,\n\nFatima Yilmaz",
+   "x": "Vertel wat je al hebt gedaan (gebeld, op welke dag) en waarom het dringend is. Sluit af met een duidelijke vraag, zodat de verhuurder weet wat je van hem verwacht."
+  },
+  {
+   "type": "schrijven",
+   "title": "E-mail: excuses aan de docent en uitstel vragen",
+   "level": "B2",
+   "q": "Je volgt een avondopleiding. Afgelopen vrijdag moest je een verslag inleveren bij je docent, mevrouw Smit, maar dat is je niet gelukt, omdat je moeder plotseling in het ziekenhuis werd opgenomen. Je hebt meer tijd nodig. Schrijf een e-mail aan je docent.",
+   "points": [
+    "Bied je excuses aan",
+    "Leg uit waarom je het verslag niet op tijd hebt ingeleverd",
+    "Vertel wat je al af hebt",
+    "Vraag om uitstel en stel een nieuwe datum voor",
+    "Sluit beleefd af"
+   ],
+   "words": [
+    {
+     "w": "excuses aanbieden",
+     "re": "\\bexcuses\\b"
+    },
+    {
+     "w": "uitstel",
+     "re": "\\buitstel\\b"
+    },
+    {
+     "w": "inleveren",
+     "re": "\\bin(\\s*te\\s*)?leveren\\b|\\bingeleverd\\b|\\b(lever|levert|leverde|leverden)\\b.{0,30}\\bin\\b"
+    },
+    {
+     "w": "daardoor",
+     "re": "\\bdaardoor\\b"
+    },
+    {
+     "w": "inmiddels",
+     "re": "\\binmiddels\\b"
+    },
+    {
+     "w": "uiterlijk",
+     "re": "\\buiterlijk\\b"
+    },
+    {
+     "w": "begrip",
+     "re": "\\bbegrip\\b"
+    }
+   ],
+   "min": 90,
+   "starters": [
+    "Beste mevrouw Smit,",
+    "Allereerst wil ik mijn excuses aanbieden, omdat ...",
+    "Vorige week ...",
+    "Daardoor ben ik niet aan ... toegekomen.",
+    "Inmiddels ...",
+    "Ik wil u daarom om uitstel vragen.",
+    "Zou ik het verslag uiterlijk ... mogen inleveren?",
+    "Ik hoop op uw begrip."
+   ],
+   "model": "Beste mevrouw Smit,\n\nAllereerst wil ik mijn excuses aanbieden, omdat ik mijn verslag afgelopen vrijdag niet heb ingeleverd. Ik weet dat de deadline duidelijk was en ik vind het vervelend dat ik me er niet aan heb gehouden.\n\nVorige week werd mijn moeder plotseling opgenomen in het ziekenhuis. Omdat ik haar enige kind ben, moest ik veel regelen en ben ik elke dag bij haar geweest. Daardoor ben ik niet aan mijn verslag toegekomen.\n\nInmiddels gaat het beter met haar. Ik heb de inleiding en het eerste hoofdstuk al af. Ik wil u daarom om uitstel vragen. Zou ik het verslag uiterlijk volgende week vrijdag mogen inleveren? Als u een verklaring nodig hebt, kan ik die natuurlijk sturen.\n\nIk hoop op uw begrip.\n\nMet vriendelijke groet,\n\nYusuf Demir",
+   "x": "Begin met je excuses, geef een eerlijke reden en laat zien dat je al aan het werk bent. Een concrete nieuwe datum maakt je verzoek om uitstel geloofwaardiger."
+  },
+  {
+   "type": "schrijven",
+   "title": "Sollicitatie: medewerker Klantcontact bij de gemeente",
+   "level": "B2",
+   "q": "Je ziet deze vacature op de website van je gemeente: 'Wij zoeken een medewerker Klantcontact (24 tot 32 uur). Je beantwoordt vragen van inwoners aan de telefoon en aan de balie. Je spreekt goed Nederlands en Engels, je bent klantvriendelijk en je kunt goed samenwerken.' Schrijf een sollicitatiebrief per e-mail.",
+   "points": [
+    "Zeg op welke vacature je reageert en waar je die hebt gezien",
+    "Vertel over je opleiding en werkervaring",
+    "Leg uit waarom je geschikt bent (koppel dit aan de eisen in de vacature)",
+    "Vertel waarom je deze baan wilt",
+    "Vraag om een gesprek en sluit formeel af"
+   ],
+   "words": [
+    {
+     "w": "belangstelling",
+     "re": "\\bbelangstelling\\b"
+    },
+    {
+     "w": "solliciteren",
+     "re": "\\b(solliciteer|solliciteert|solliciteren|solliciteerde|solliciteerden|gesolliciteerd)\\b"
+    },
+    {
+     "w": "geschikt",
+     "re": "\\bgeschikt(e)?\\b"
+    },
+    {
+     "w": "bovendien",
+     "re": "\\bbovendien\\b"
+    },
+    {
+     "w": "toelichten",
+     "re": "\\btoe(\\s*te\\s*)?lichten\\b|\\btoegelicht\\b|\\b(licht|lichtte)\\b.{0,30}\\btoe\\b"
+    },
+    {
+     "w": "bijgevoegd",
+     "re": "\\bbijgevoegd\\b|\\bin de bijlage\\b"
+    }
+   ],
+   "min": 110,
+   "starters": [
+    "Geachte heer, mevrouw,",
+    "Met veel belangstelling heb ik ... gelezen.",
+    "Graag solliciteer ik naar deze functie.",
+    "Ik heb ... gevolgd en daarna ... gewerkt.",
+    "Ik denk dat ik geschikt ben voor deze functie, omdat ...",
+    "Bovendien ...",
+    "Ik zou het fijn vinden om mijn motivatie in een gesprek toe te lichten.",
+    "Met vriendelijke groet,"
+   ],
+   "model": "Geachte heer, mevrouw,\n\nMet veel belangstelling heb ik op uw website de vacature voor medewerker Klantcontact gelezen. Graag solliciteer ik naar deze functie.\n\nIn mijn land van herkomst heb ik een opleiding toerisme gevolgd, en daarna heb ik vijf jaar bij een hotel aan de receptie gewerkt. Sinds drie jaar woon ik in Nederland. Op dit moment werk ik bij een zorgverzekeraar op de klantenservice, waar ik dagelijks vragen van klanten beantwoord. Ik spreek vloeiend Engels en mijn Nederlands is op B2-niveau.\n\nIk denk dat ik geschikt ben voor deze functie, omdat ik klantvriendelijk ben en ook rustig blijf als een klant boos is. Bovendien werk ik graag samen in een team. Ik wil graag voor de gemeente werken, omdat ik inwoners wil helpen die de weg nog niet goed kennen, net als ik vroeger.\n\nIk zou het fijn vinden om mijn motivatie in een gesprek toe te lichten. Mijn cv heb ik bijgevoegd.\n\nMet vriendelijke groet,\n\nMaria Santos",
+   "x": "Koppel je ervaring steeds aan de eisen uit de vacature (klantvriendelijk, talen, samenwerken). Een sollicitatiebrief gaat over wat jij de werkgever te bieden hebt."
+  },
+  {
+   "type": "schrijven",
+   "title": "Zinnen afmaken: onderweg en op het werk",
+   "level": "B1",
+   "q": "Maak de zinnen af. Schrijf logische, hele zinnen.\n1. Ik kom vandaag later op mijn werk, omdat ...\n2. De trein had veel vertraging, doordat ...\n3. Ik zet elke avond een wekker, zodat ...\n4. Hoewel het hard regende, ...\n5. Als je ziek bent, ...\n6. Nadat ik mijn boodschappen had gedaan, ...",
+   "points": [
+    "Maak alle zes zinnen af",
+    "Maak logische zinnen: doordat geeft een oorzaak, zodat een doel, hoewel een tegenstelling",
+    "Na omdat, doordat, zodat, hoewel, als en nadat staat het werkwoord achteraan",
+    "Begint de zin met een bijzin? Dan volgt eerst de persoonsvorm (Hoewel het regende, ging ik ...)"
+   ],
+   "words": [
+    {
+     "w": "omdat",
+     "re": "\\bomdat\\b"
+    },
+    {
+     "w": "doordat",
+     "re": "\\bdoordat\\b"
+    },
+    {
+     "w": "zodat",
+     "re": "\\bzodat\\b"
+    },
+    {
+     "w": "hoewel",
+     "re": "\\bhoewel\\b"
+    },
+    {
+     "w": "toch",
+     "re": "\\btoch\\b"
+    }
+   ],
+   "min": 40,
+   "starters": [
+    "1. ... omdat ik eerst ... moet.",
+    "2. ... doordat er ... was.",
+    "3. ... zodat ik ...",
+    "4. Hoewel het hard regende, ging ik toch ...",
+    "5. Als je ziek bent, moet je ...",
+    "6. Nadat ik mijn boodschappen had gedaan, ben ik ..."
+   ],
+   "model": "1. Ik kom vandaag later op mijn werk, omdat ik eerst met mijn zoon naar de huisarts moet.\n2. De trein had veel vertraging, doordat er een storing aan het spoor was.\n3. Ik zet elke avond een wekker, zodat ik 's ochtends niet te laat opsta.\n4. Hoewel het hard regende, ging ik toch op de fiets naar school.\n5. Als je ziek bent, moet je je voor negen uur bij je leidinggevende afmelden.\n6. Nadat ik mijn boodschappen had gedaan, ben ik koffie gaan drinken bij mijn zus.",
+   "x": "Let bij zinnen afmaken vooral op de woordvolgorde: in de bijzin staat het werkwoord achteraan, en na een bijzin aan het begin komt eerst de persoonsvorm."
+  },
+  {
+   "type": "schrijven",
+   "title": "Zinnen afmaken: thuis en in de buurt",
+   "level": "B1",
+   "q": "Maak de zinnen af. Schrijf logische, hele zinnen.\n1. Ik wil volgend jaar een cursus volgen, zodat ...\n2. Mijn buurman is boos, omdat ...\n3. Hoewel ik al drie jaar in Nederland woon, ...\n4. Nadat de vergadering was afgelopen, ...\n5. Het pakket kwam te laat, doordat ...\n6. Als het morgen mooi weer is, ...",
+   "points": [
+    "Maak alle zes zinnen af",
+    "Maak logische zinnen: doordat geeft een oorzaak, zodat een doel, hoewel een tegenstelling",
+    "Na omdat, doordat, zodat, hoewel, als en nadat staat het werkwoord achteraan",
+    "Begint de zin met een bijzin? Dan volgt eerst de persoonsvorm (Hoewel het regende, ging ik ...)"
+   ],
+   "words": [
+    {
+     "w": "zodat",
+     "re": "\\bzodat\\b"
+    },
+    {
+     "w": "omdat",
+     "re": "\\bomdat\\b"
+    },
+    {
+     "w": "hoewel",
+     "re": "\\bhoewel\\b"
+    },
+    {
+     "w": "nadat",
+     "re": "\\bnadat\\b"
+    },
+    {
+     "w": "doordat",
+     "re": "\\bdoordat\\b"
+    },
+    {
+     "w": "nog steeds",
+     "re": "\\bnog steeds\\b"
+    }
+   ],
+   "min": 40,
+   "starters": [
+    "1. ... zodat ik meer kans heb op ...",
+    "2. ... omdat mijn ... steeds ...",
+    "3. Hoewel ..., vind ik ... nog steeds ...",
+    "4. Nadat ..., gingen we ...",
+    "5. ... doordat de bezorger ...",
+    "6. Als het morgen mooi weer is, gaan we ..."
+   ],
+   "model": "1. Ik wil volgend jaar een cursus volgen, zodat ik meer kans heb op een betere baan.\n2. Mijn buurman is boos, omdat mijn fiets steeds voor zijn deur staat.\n3. Hoewel ik al drie jaar in Nederland woon, vind ik de regels voor het afval nog steeds lastig.\n4. Nadat de vergadering was afgelopen, gingen we samen lunchen in de kantine.\n5. Het pakket kwam te laat, doordat de bezorger het bij het verkeerde adres had afgeleverd.\n6. Als het morgen mooi weer is, gaan we met de kinderen naar het strand.",
+   "x": "Let bij zinnen afmaken vooral op de woordvolgorde: in de bijzin staat het werkwoord achteraan, en na een bijzin aan het begin komt eerst de persoonsvorm."
+  },
+  {
+   "type": "schrijven",
+   "title": "Samenvatting: thuiswerken blijft populair",
+   "level": "B2",
+   "q": "Lees de tekst en schrijf een samenvatting van 60 tot 80 woorden. Gebruik je eigen woorden.\n\nThuiswerken blijft populair\n\nSinds de coronacrisis werken veel Nederlanders een deel van de week thuis. Volgens recent onderzoek werkt bijna de helft van de werknemers minstens een dag per week vanuit huis. Werknemers noemen vooral de voordelen: ze verliezen geen tijd in de file of in de trein, en ze kunnen werk en privé beter combineren. Ouders met jonge kinderen zijn er bijzonder tevreden over.\n\nToch is thuiswerken niet voor iedereen een succes. Jongeren die net aan hun eerste baan beginnen, missen vaak het contact met collega's. Zij leren veel door mee te kijken en vragen te stellen, en dat gaat online minder makkelijk. Ook klagen sommige werknemers dat ze thuis moeilijker kunnen stoppen met werken, waardoor ze 's avonds nog e-mails lezen.\n\nWerkgevers zoeken daarom naar een goede balans. Veel bedrijven vragen hun personeel nu om minstens twee of drie dagen per week op kantoor te komen. Op die dagen worden vergaderingen en teamactiviteiten gepland. Deskundigen verwachten dat deze mengvorm, het zogenaamde hybride werken, de komende jaren de norm blijft. Wel waarschuwen ze dat bedrijven duidelijke afspraken moeten maken, zodat thuiswerkers niet het gevoel krijgen dat ze er minder bij horen.",
+   "points": [
+    "Noem het onderwerp van de tekst in je eerste zin",
+    "Noem alleen de hoofdpunten, geen voorbeelden of details",
+    "Gebruik je eigen woorden, schrijf geen zinnen over",
+    "Geef geen eigen mening",
+    "Schrijf 60 tot 80 woorden"
+   ],
+   "words": [
+    {
+     "w": "de tekst gaat over",
+     "re": "\\btekst gaat over\\b"
+    },
+    {
+     "w": "het voordeel",
+     "re": "\\bvoorde(el|len)\\b"
+    },
+    {
+     "w": "het nadeel",
+     "re": "\\bnade(el|len)\\b"
+    },
+    {
+     "w": "bovendien",
+     "re": "\\bbovendien\\b"
+    },
+    {
+     "w": "daarom",
+     "re": "\\bdaarom\\b"
+    }
+   ],
+   "min": 60,
+   "starters": [
+    "De tekst gaat over ...",
+    "Het voordeel is dat ...",
+    "Een nadeel is dat ...",
+    "Bovendien ...",
+    "Daarom ..."
+   ],
+   "model": "De tekst gaat over thuiswerken in Nederland. Sinds corona werkt bijna de helft van de werknemers minstens een dag per week thuis. Het voordeel is dat ze minder reistijd hebben en werk en gezin beter kunnen combineren. Een nadeel is dat vooral jonge werknemers het contact met collega's missen. Bovendien vinden sommigen het lastig om thuis te stoppen met werken. Daarom kiezen veel bedrijven voor hybride werken, met duidelijke afspraken over kantoordagen.",
+   "x": "Een goede samenvatting volgt de volgorde van de tekst, laat voorbeelden en getallen weg en gebruikt verbindingswoorden zoals <i>daarom</i> en <i>bovendien</i>."
+  },
+  {
+   "type": "schrijven",
+   "title": "Samenvatting: de nieuwe rol van de bibliotheek",
+   "level": "B2",
+   "q": "Lees de tekst en schrijf een samenvatting van 60 tot 80 woorden. Gebruik je eigen woorden.\n\nVan boekenkast naar huiskamer van de wijk\n\nDe bibliotheek is allang niet meer alleen een plek om boeken te lenen. Het aantal uitleningen daalt al jaren, omdat mensen steeds vaker e-books lezen of naar luisterboeken luisteren. Toch komen er niet minder bezoekers. Veel bibliotheken hebben zich namelijk ontwikkeld tot een ontmoetingsplek voor de hele buurt.\n\nWie nu een bibliotheek binnenloopt, ziet studenten die er rustig studeren, ouderen die hulp krijgen bij het invullen van formulieren van de overheid, en nieuwkomers die in een taalcafé Nederlands oefenen. Ook zijn er spreekuren waar inwoners vragen kunnen stellen over geld, belastingen of digitale zaken, zoals het gebruik van DigiD.\n\nDeze nieuwe rol is belangrijk, vinden gemeenten. Steeds meer diensten zijn alleen nog online beschikbaar, terwijl miljoenen Nederlanders moeite hebben met lezen, schrijven of computers. De bibliotheek is gratis, laagdrempelig en dichtbij, en is daardoor voor die groep vaak de eerste plek waar ze hulp zoeken.\n\nEr zijn wel zorgen. Bibliotheken krijgen hun geld grotendeels van de gemeente, en sommige gemeenten moeten bezuinigen. Daardoor dreigen vooral in kleinere dorpen vestigingen te sluiten. Bibliotheekmedewerkers waarschuwen dat juist de mensen die de bibliotheek het hardst nodig hebben, daar de dupe van worden.",
+   "points": [
+    "Noem het onderwerp van de tekst in je eerste zin",
+    "Noem alleen de hoofdpunten, geen voorbeelden of details",
+    "Gebruik je eigen woorden, schrijf geen zinnen over",
+    "Geef geen eigen mening",
+    "Schrijf 60 tot 80 woorden"
+   ],
+   "words": [
+    {
+     "w": "volgens de tekst",
+     "re": "\\bvolgens de tekst\\b"
+    },
+    {
+     "w": "de ontmoetingsplek",
+     "re": "\\bontmoetingsplek(ken)?\\b"
+    },
+    {
+     "w": "bezuinigen",
+     "re": "\\b(bezuinig|bezuinigt|bezuinigen|bezuinigde|bezuinigden|bezuinigd|bezuiniging|bezuinigingen)\\b"
+    },
+    {
+     "w": "waardoor",
+     "re": "\\bwaardoor\\b"
+    },
+    {
+     "w": "omdat",
+     "re": "\\bomdat\\b"
+    }
+   ],
+   "min": 60,
+   "starters": [
+    "Volgens de tekst ...",
+    "Er worden minder boeken geleend, maar ...",
+    "Mensen kunnen er ...",
+    "Dat is belangrijk, want ...",
+    "Een probleem is dat ..., waardoor ..."
+   ],
+   "model": "Volgens de tekst verandert de rol van de bibliotheek. Er worden minder boeken geleend, maar er komen niet minder bezoekers, omdat de bibliotheek een ontmoetingsplek is geworden. Mensen kunnen er studeren, Nederlands oefenen en hulp krijgen bij formulieren en digitale zaken. Dat is belangrijk, want veel diensten zijn alleen online en veel mensen vinden dat moeilijk. Een probleem is dat gemeenten bezuinigen, waardoor kleine vestigingen misschien moeten sluiten.",
+   "x": "Een goede samenvatting volgt de volgorde van de tekst, laat voorbeelden en getallen weg en gebruikt verbindingswoorden zoals <i>daarom</i> en <i>bovendien</i>."
+  },
+  {
+   "type": "schrijven",
+   "title": "Betoog: de vierdaagse werkweek",
+   "level": "B2",
+   "q": "In Nederland wordt veel gediscussieerd over de vierdaagse werkweek: vier dagen werken voor hetzelfde salaris. Een opiniewebsite vraagt lezers om een betoog. Schrijf een betoog: moeten werkgevers een vierdaagse werkweek invoeren?",
+   "points": [
+    "Een inleiding met het onderwerp en je standpunt",
+    "Twee argumenten, met signaalwoorden (ten eerste, ten tweede, bovendien)",
+    "Een tegenargument en je reactie daarop",
+    "Een conclusie die je standpunt herhaalt (kortom, ...)",
+    "Minimaal 200 woorden, in alinea's"
+   ],
+   "words": [
+    {
+     "w": "ten eerste",
+     "re": "\\bten eerste\\b"
+    },
+    {
+     "w": "ten tweede",
+     "re": "\\bten tweede\\b"
+    },
+    {
+     "w": "bovendien",
+     "re": "\\bbovendien\\b"
+    },
+    {
+     "w": "beweren",
+     "re": "\\b(beweer|beweert|beweren|beweerde|beweerden|beweerd)\\b"
+    },
+    {
+     "w": "daardoor",
+     "re": "\\bdaardoor\\b"
+    },
+    {
+     "w": "toch",
+     "re": "\\btoch\\b"
+    },
+    {
+     "w": "kortom",
+     "re": "\\bkortom\\b"
+    },
+    {
+     "w": "overtuigd zijn van",
+     "re": "\\bovertuigd\\b"
+    }
+   ],
+   "min": 200,
+   "starters": [
+    "De laatste jaren experimenteren steeds meer bedrijven met ...",
+    "Ik ben ervan overtuigd dat ...",
+    "Ten eerste blijkt uit ... dat ...",
+    "Ten tweede ...",
+    "Bovendien ...",
+    "Tegenstanders beweren dat ... Dat is een terecht punt. Toch ...",
+    "Kortom, ..."
+   ],
+   "model": "De laatste jaren experimenteren steeds meer bedrijven met een vierdaagse werkweek: werknemers werken vier dagen in plaats van vijf, maar ze houden hetzelfde salaris. Moeten alle werkgevers dit invoeren? Ik ben ervan overtuigd dat de vierdaagse werkweek veel voordelen heeft, al past hij niet bij elke sector.\n\nTen eerste blijkt uit proeven in onder andere het Verenigd Koninkrijk dat werknemers in vier dagen vaak net zoveel werk doen als vroeger in vijf. Ze vergaderen korter, worden minder afgeleid en zijn gemotiveerder. Ten tweede hebben werknemers met een extra vrije dag meer tijd om uit te rusten, voor hun kinderen te zorgen of te sporten. Daardoor melden ze zich minder vaak ziek, en dat scheelt werkgevers veel geld. Bovendien wordt een bedrijf met een vierdaagse werkweek aantrekkelijker voor nieuw personeel, wat in een krappe arbeidsmarkt erg belangrijk is.\n\nTegenstanders beweren dat de vierdaagse werkweek in de zorg, het onderwijs en het openbaar vervoer onmogelijk is, omdat daar al grote personeelstekorten zijn. Dat is een terecht punt: in die sectoren kun je niet zomaar een dag minder open zijn. Toch hoeft dat geen reden te zijn om het idee helemaal af te wijzen. Ook daar kunnen roosters slimmer worden ingedeeld, en zelfs een kleine vermindering van de werkdruk kan al helpen.\n\nKortom, een verplichte vierdaagse werkweek voor iedereen gaat te ver, maar werkgevers zouden hem waar mogelijk wel moeten invoeren. Het levert gezondere werknemers op, en uiteindelijk ook betere bedrijven.",
+   "x": "Gebruik voor elk deel van je betoog een eigen alinea. Een tegenargument dat je netjes weerlegt (<i>Dat is waar, maar ...</i>) maakt je betoog sterker."
+  },
+  {
+   "type": "schrijven",
+   "title": "Betoog: een vuurwerkverbod in de gemeente",
+   "level": "B2",
+   "q": "Elk jaar rond oud en nieuw begint de discussie over vuurwerk opnieuw. Sommige gemeenten hebben al een vuurwerkverbod, andere niet. De lokale krant vraagt inwoners om hun mening. Schrijf een betoog: moeten gemeenten consumentenvuurwerk verbieden?",
+   "points": [
+    "Een inleiding met het onderwerp en je standpunt",
+    "Twee argumenten, met signaalwoorden (ten eerste, ten tweede, bovendien)",
+    "Een tegenargument en je reactie daarop",
+    "Een conclusie die je standpunt herhaalt (kortom, ...)",
+    "Minimaal 200 woorden, in alinea's"
+   ],
+   "words": [
+    {
+     "w": "ten eerste",
+     "re": "\\bten eerste\\b"
+    },
+    {
+     "w": "ten tweede",
+     "re": "\\bten tweede\\b"
+    },
+    {
+     "w": "bovendien",
+     "re": "\\bbovendien\\b"
+    },
+    {
+     "w": "de overlast",
+     "re": "\\boverlast\\b"
+    },
+    {
+     "w": "verbieden",
+     "re": "\\b(verbied|verbiedt|verbieden|verbood|verboden|verbod)\\b"
+    },
+    {
+     "w": "toch",
+     "re": "\\btoch\\b"
+    },
+    {
+     "w": "kortom",
+     "re": "\\bkortom\\b"
+    },
+    {
+     "w": "daarom",
+     "re": "\\bdaarom\\b"
+    }
+   ],
+   "min": 200,
+   "starters": [
+    "Elk jaar raken rond de jaarwisseling ...",
+    "Ik vind van wel: ...",
+    "Ten eerste is vuurwerk ...",
+    "Ten tweede zorgt vuurwerk voor ...",
+    "Bovendien ...",
+    "Tegenstanders vinden dat ... Ik begrijp dat argument, maar ...",
+    "Kortom, ... Daarom vind ik dat ..."
+   ],
+   "model": "Elk jaar raken rond de jaarwisseling honderden mensen gewond door vuurwerk, en ook dit jaar is de discussie weer begonnen. Moeten gemeenten het afsteken van vuurwerk door inwoners verbieden? Ik vind van wel: een verbod op consumentenvuurwerk, met een professionele vuurwerkshow in plaats daarvan, is de beste oplossing.\n\nTen eerste is vuurwerk gevaarlijk. Op de spoedeisende hulp worden elke jaarwisseling mensen behandeld met verbrande handen en beschadigde ogen. Opvallend is dat veel slachtoffers omstanders zijn, vaak kinderen, die zelf niets afstaken. Ten tweede zorgt vuurwerk voor veel overlast. Huisdieren raken in paniek, ouderen durven niet naar buiten en hulpverleners worden in sommige wijken zelfs met vuurwerk bekogeld. Bovendien kost het opruimen van de schade gemeenten elk jaar miljoenen euro's.\n\nTegenstanders vinden dat vuurwerk een oude traditie is, en dat een kleine groep die zich misdraagt het feest niet voor iedereen mag verpesten. Ik begrijp dat argument, want voor veel gezinnen hoort vuurwerk bij oud en nieuw. Toch hoeft een verbod niet het einde van de traditie te betekenen. Een centrale vuurwerkshow of een lichtshow met drones zorgt voor hetzelfde feestelijke gevoel, maar dan veilig en onder toezicht.\n\nKortom, de nadelen van vuurwerk zijn veel groter dan de voordelen. Daarom vind ik dat alle gemeenten consumentenvuurwerk moeten verbieden, zodat iedereen het nieuwe jaar veilig kan beginnen.",
+   "x": "Gebruik voor elk deel van je betoog een eigen alinea. Een tegenargument dat je netjes weerlegt (<i>Dat is waar, maar ...</i>) maakt je betoog sterker."
+  },
+  {
+   "type": "spreken",
+   "title": "Vertel: je eerste week in Nederland",
+   "level": "B1",
+   "q": "De examinator vraagt: 'Vertel eens over je eerste week in Nederland. Wat is je bijgebleven?' Vertel ongeveer een minuut over je ervaring. Typ wat je zou zeggen.",
+   "points": [
+    "Wanneer kwam je en waar woonde je?",
+    "Wat moest je die eerste week doen of regelen?",
+    "Wat viel je op of wat was moeilijk?",
+    "Hoe denk je er nu over?"
+   ],
+   "words": [
+    {
+     "w": "zich herinneren",
+     "re": "\\b(herinner|herinnert|herinneren|herinnerde|herinnerden|herinnerd)\\b"
+    },
+    {
+     "w": "opvallen",
+     "re": "\\bop(ge)?vallen\\b|\\bopgevallen\\b|\\bopvi(e)?l\\b|\\bopvalt\\b|\\b(valt|viel|vielen)\\b.{0,30}\\bop\\b"
+    },
+    {
+     "w": "ingewikkeld",
+     "re": "\\bingewikkeld(e|er)?\\b"
+    },
+    {
+     "w": "toen",
+     "re": "\\btoen\\b"
+    },
+    {
+     "w": "omdat",
+     "re": "\\bomdat\\b"
+    }
+   ],
+   "min": 60,
+   "starters": [
+    "Ik kwam in ... naar Nederland.",
+    "De eerste week woonde ik ...",
+    "Ik herinner me vooral dat ...",
+    "Ik moest ..., en dat was best ingewikkeld, omdat ...",
+    "Wat me opviel, was dat ...",
+    "Nu ..."
+   ],
+   "model": "Ik kwam in februari 2021 naar Nederland, en de eerste week woonde ik bij een vriendin in Rotterdam. Ik herinner me vooral dat het koud was en dat het elke dag regende. Ik moest me inschrijven bij de gemeente en een bankrekening openen, en dat was best ingewikkeld, omdat ik nog geen Nederlands sprak. Wat me opviel, was dat iedereen fietste, ook in de regen. Ik heb toen meteen een tweedehands fiets gekocht. Nu moet ik erom lachen, want ik fiets zelf ook elke dag in de regen.",
+   "x": "Vertel in de verleden tijd en in een logische volgorde (eerst, toen, daarna). Sluit af met hoe je er nu over denkt: zo laat je ook de tegenwoordige tijd zien."
+  },
+  {
+   "type": "spreken",
+   "title": "Vergelijken: met de trein of de auto naar je werk",
+   "level": "B2",
+   "q": "De examinator vraagt: 'Je gaat volgende maand werken in een stad op veertig kilometer van je huis. Ga je met de trein of met de auto? Vergelijk de twee en maak een keuze.' Typ wat je zou zeggen.",
+   "points": [
+    "Noem een voordeel en een nadeel van de auto",
+    "Noem een voordeel en een nadeel van de trein",
+    "Maak een duidelijke keuze",
+    "Geef een reden voor je keuze"
+   ],
+   "words": [
+    {
+     "w": "vergelijken",
+     "re": "\\b(vergelijk|vergelijkt|vergelijken|vergeleek|vergeleken)\\b"
+    },
+    {
+     "w": "het voordeel van",
+     "re": "\\bvoordeel van\\b"
+    },
+    {
+     "w": "aan de andere kant",
+     "re": "\\baan de andere kant\\b"
+    },
+    {
+     "w": "een nadeel",
+     "re": "\\bnade(el|len)\\b"
+    },
+    {
+     "w": "afhankelijk van",
+     "re": "\\bafhankelijk\\b"
+    },
+    {
+     "w": "kiezen voor",
+     "re": "\\b(kies|kiest|kiezen|koos|kozen|gekozen)\\b"
+    }
+   ],
+   "min": 70,
+   "starters": [
+    "Als ik de trein en de auto vergelijk, ...",
+    "Het voordeel van de auto is dat ...",
+    "Aan de andere kant ...",
+    "Een nadeel van de trein is dat ...",
+    "Alles bij elkaar kies ik voor ..., omdat ..."
+   ],
+   "model": "Als ik de trein en de auto vergelijk, zie ik bij allebei voor- en nadelen. Het voordeel van de auto is dat ik niet afhankelijk ben van een dienstregeling en dat ik van deur tot deur kan reizen. Aan de andere kant sta ik in de spits waarschijnlijk elke dag in de file, en benzine en parkeren zijn duur. De trein is in de spits meestal sneller, en ik kan onderweg lezen of mijn e-mails beantwoorden. Een nadeel is dat treinen soms vertraging hebben. Alles bij elkaar kies ik toch voor de trein, vooral omdat mijn werkgever het abonnement vergoedt en het beter is voor het milieu.",
+   "x": "Bespreek beide opties eerlijk met <i>het voordeel van ... is dat</i> en <i>aan de andere kant</i>, en sluit af met een duidelijke keuze en een reden. Zonder keuze is je antwoord niet compleet."
+  },
+  {
+   "type": "spreken",
+   "title": "Advies geven: een vriend met stress op het werk",
+   "level": "B1",
+   "q": "Een vriend vertelt je: 'Ik slaap slecht, want ik heb zoveel werk. Mijn baas geeft me steeds meer taken en ik durf geen nee te zeggen.' Geef je vriend advies. Typ wat je zou zeggen.",
+   "points": [
+    "Reageer begripvol op het probleem",
+    "Geef minstens twee concrete adviezen",
+    "Zeg wat hij kan doen als het niet beter wordt"
+   ],
+   "words": [
+    {
+     "w": "aanraden",
+     "re": "\\baan(ge|\\s+te\\s+)?raden\\b|\\b(raad|raadt|raden|raadde)\\b.{0,30}\\baan\\b"
+    },
+    {
+     "w": "misschien",
+     "re": "\\bmisschien\\b"
+    },
+    {
+     "w": "proberen",
+     "re": "\\b(probeer|probeert|proberen|probeerde|probeerden|geprobeerd)\\b"
+    },
+    {
+     "w": "verder",
+     "re": "\\bverder\\b"
+    },
+    {
+     "w": "de gezondheid",
+     "re": "\\bgezondheid\\b"
+    }
+   ],
+   "min": 50,
+   "starters": [
+    "Wat vervelend dat ...",
+    "Ik zou je aanraden om ...",
+    "Misschien kun je ...",
+    "Verder moet je proberen om ...",
+    "Als het niet beter wordt, zou ik ..."
+   ],
+   "model": "Wat vervelend dat je zo slecht slaapt. Ik zou je aanraden om eerlijk met je baas te praten. Vertel dat je te veel taken hebt en vraag welke taken het belangrijkst zijn. Misschien kun je ook een keer nee zeggen, dat is echt niet onbeleefd. Verder moet je proberen om 's avonds je werkmail niet meer te lezen. Als het niet beter wordt, zou ik naar de huisarts gaan. Je gezondheid is belangrijker dan je werk.",
+   "x": "Laat eerst merken dat je het probleem begrijpt en geef dan concrete adviezen met <i>ik zou je aanraden om</i>, <i>misschien kun je</i> en <i>als ik jou was</i>."
+  },
+  {
+   "type": "spreken",
+   "title": "Uitleggen: je inschrijven bij de gemeente",
+   "level": "B2",
+   "q": "Een nieuwe collega komt net uit het buitenland en vraagt je: 'Hoe schrijf ik me in bij de gemeente?' Leg stap voor stap uit wat je collega moet doen. Typ wat je zou zeggen.",
+   "points": [
+    "Zeg hoe en wanneer je collega een afspraak maakt",
+    "Noem welke papieren nodig zijn",
+    "Vertel wat er tijdens en na de afspraak gebeurt",
+    "Gebruik woorden voor volgorde (eerst, daarna, tot slot)"
+   ],
+   "words": [
+    {
+     "w": "eerst",
+     "re": "\\beerst\\b"
+    },
+    {
+     "w": "daarna",
+     "re": "\\bdaarna\\b"
+    },
+    {
+     "w": "tot slot",
+     "re": "\\btot slot\\b"
+    },
+    {
+     "w": "zich inschrijven",
+     "re": "\\bin(\\s*te\\s*)?schrijven\\b|\\bingeschreven\\b|\\b(schrijf|schrijft|schreef)\\b.{0,20}\\bin\\b"
+    },
+    {
+     "w": "aanvragen",
+     "re": "\\baan(\\s*te\\s*)?vragen\\b|\\baangevraagd\\b|\\b(vraag|vraagt|vroeg)\\b.{0,30}\\baan\\b"
+    },
+    {
+     "w": "meenemen",
+     "re": "\\bmee(\\s*te\\s*)?nemen\\b|\\bmeegenomen\\b|\\b(neem|neemt|nam|namen)\\b.{0,40}\\bmee\\b"
+    }
+   ],
+   "min": 80,
+   "starters": [
+    "Eerst moet je ...",
+    "Je moet je binnen vijf dagen ...",
+    "Neem naar de afspraak ... mee.",
+    "Tijdens de afspraak ...",
+    "Daarna krijg je ...",
+    "Tot slot kun je ..."
+   ],
+   "model": "Eerst moet je online een afspraak maken op de website van de gemeente. Je moet je binnen vijf dagen na je aankomst inschrijven, dus wacht er niet te lang mee. Neem naar de afspraak je paspoort mee, en een huurcontract of een andere verklaring dat je op dat adres woont. Als je getrouwd bent of kinderen hebt, heb je soms ook een huwelijksakte of geboorteakte nodig. Tijdens de afspraak controleert een medewerker je papieren. Daarna krijg je je burgerservicenummer, je BSN. Dat nummer heb je nodig voor je werk, de bank en de huisarts. Tot slot kun je een DigiD aanvragen, zodat je zaken met de overheid online kunt regelen.",
+   "x": "Bij het uitleggen van een procedure helpt een vaste volgorde: <i>eerst, daarna, tot slot</i>. Zeg bij elke stap ook waarom die nodig is."
+  },
+  {
+   "type": "spreken",
+   "title": "Reageren: je buurvrouw klaagt over lawaai",
+   "level": "B1",
+   "q": "Je buurvrouw belt aan en zegt boos: 'Jullie maken elke avond tot laat lawaai. Ik kan niet slapen!' Je wist dit niet. Reageer op je buurvrouw. Typ wat je zou zeggen.",
+   "points": [
+    "Reageer rustig en beleefd",
+    "Bied je excuses aan",
+    "Leg uit wat er misschien aan de hand is",
+    "Doe een voorstel om het op te lossen"
+   ],
+   "words": [
+    {
+     "w": "het spijt me",
+     "re": "\\bhet spijt me\\b"
+    },
+    {
+     "w": "last hebben van",
+     "re": "\\blast\\b.{0,20}\\bvan\\b"
+    },
+    {
+     "w": "afspreken",
+     "re": "\\baf(\\s*te\\s*)?spreken\\b|\\bafgesproken\\b|\\b(spreek|spreekt|sprak|spraken)\\b.{0,30}\\baf\\b"
+    },
+    {
+     "w": "oplossen",
+     "re": "\\bop(\\s*te\\s*)?lossen\\b|\\bopgelost\\b|\\b(los|lost|lossen|loste|losten)\\b.{0,30}\\bop\\b"
+    },
+    {
+     "w": "vervelend",
+     "re": "\\bvervelend(e)?\\b"
+    }
+   ],
+   "min": 50,
+   "starters": [
+    "Oh, wat vervelend, dat wist ik niet.",
+    "Het spijt me echt.",
+    "Ik denk dat het komt doordat ...",
+    "Ik zal met ... afspreken dat ...",
+    "Als u er toch nog last van hebt, ..."
+   ],
+   "model": "Oh, wat vervelend, dat wist ik helemaal niet. Het spijt me echt. Mijn zoon speelt 's avonds vaak computerspelletjes met een koptelefoon op, maar hij praat dan heel hard met zijn vrienden. Ik had niet door dat u dat kon horen. Ik zal met hem afspreken dat hij na tien uur stil is. Als u er toch nog last van hebt, mag u altijd even aanbellen. Dan lossen we het samen op.",
+   "x": "Ook als iemand boos is: blijf rustig, bied je excuses aan en doe een concreet voorstel. Gebruik <i>u</i> tegen een buurvrouw die je niet goed kent."
+  },
+  {
+   "type": "spreken",
+   "title": "Een foto beschrijven: de markt op zaterdag",
+   "level": "B1",
+   "q": "De examinator laat een foto zien. Op de foto zie je een drukke markt op zaterdagochtend. Er zijn kramen met groente, fruit, kaas en bloemen. Veel mensen lopen met boodschappentassen, een vrouw betaalt bij een groentekraam en op de voorgrond staat een vader met een kinderwagen. Het is zonnig. Beschrijf de foto en vertel of jij zelf naar de markt gaat. Typ wat je zou zeggen.",
+   "points": [
+    "Zeg wat je ziet en waar het is",
+    "Beschrijf de mensen en wat ze doen",
+    "Gebruik woorden voor plaats (op de voorgrond, in het midden)",
+    "Vertel of jij zelf naar de markt gaat en waarom"
+   ],
+   "words": [
+    {
+     "w": "op de foto",
+     "re": "\\bop de foto\\b"
+    },
+    {
+     "w": "op de voorgrond",
+     "re": "\\bop de voorgrond\\b"
+    },
+    {
+     "w": "in het midden",
+     "re": "\\bin het midden\\b"
+    },
+    {
+     "w": "waarschijnlijk",
+     "re": "\\bwaarschijnlijk\\b"
+    },
+    {
+     "w": "er staan",
+     "re": "\\ber\\s+(staat|staan)\\b"
+    },
+    {
+     "w": "gezellig",
+     "re": "\\bgezellig(e|er)?\\b"
+    }
+   ],
+   "min": 50,
+   "starters": [
+    "Op de foto zie ik ...",
+    "Het is waarschijnlijk ..., want ...",
+    "Er staan kramen met ...",
+    "Op de voorgrond staat ...",
+    "In het midden ...",
+    "Zelf ga ik ... naar de markt, omdat ..."
+   ],
+   "model": "Op de foto zie ik een drukke markt. Het is waarschijnlijk zaterdagochtend, want er zijn heel veel mensen. Er staan kramen met groente, fruit, kaas en bloemen. Op de voorgrond staat een vader met een kinderwagen, en in het midden betaalt een vrouw bij de groentekraam. Het weer is mooi, de zon schijnt. Zelf ga ik ook graag naar de markt, omdat de groente daar vers en goedkoop is. Bovendien vind ik de sfeer gezellig.",
+   "x": "Beschrijf een foto van groot naar klein: eerst wat je in het algemeen ziet, dan de details met <i>op de voorgrond</i> en <i>in het midden</i>, en sluit af met je eigen ervaring."
+  }
+ ],
+ "spreken_situatie": [
+  {
+   "stelling": "Je collega vraagt of je zaterdag haar dienst wilt overnemen, maar je kunt niet. Wat zeg je?",
+   "task": "Reageer beleefd in 2 of 3 zinnen.",
+   "voorbeeld": "Het spijt me, maar zaterdag kan ik echt niet, want dan is mijn moeder jarig. Heb je het al aan iemand anders gevraagd? Een andere keer help ik je graag.",
+   "zinnen": [
+    "Het spijt me, maar ...",
+    "Heb je het al aan iemand anders gevraagd?",
+    "Een andere keer help ik je graag."
+   ]
+  },
+  {
+   "stelling": "Je staat in de supermarkt in de rij. Iemand gaat zomaar voor je staan. Wat zeg je?",
+   "task": "Reageer beleefd maar duidelijk in 2 of 3 zinnen.",
+   "voorbeeld": "Pardon, ik geloof dat ik eerst was. Ik sta hier al een tijdje. Zou u achter mij willen aansluiten?",
+   "zinnen": [
+    "Pardon, ik geloof dat ...",
+    "Ik sta hier al een tijdje.",
+    "Zou u achter mij willen aansluiten?"
+   ]
+  },
+  {
+   "stelling": "Je belt de huisarts. De assistente zegt dat er pas over twee weken plaats is, maar je hebt al dagen veel pijn. Wat zeg je?",
+   "task": "Leg uit waarom het dringend is en vraag om een oplossing, in 2 of 3 zinnen.",
+   "voorbeeld": "Ik begrijp dat het druk is, maar ik heb al vijf dagen veel pijn in mijn rug. Ik kan bijna niet lopen. Is het mogelijk om vandaag of morgen even langs te komen?",
+   "zinnen": [
+    "Ik begrijp dat het druk is, maar ...",
+    "Ik heb al vijf dagen ...",
+    "Is het mogelijk om ..."
+   ]
+  },
+  {
+   "stelling": "Je zit in de stiltecoupé van de trein. Je buurman belt al twintig minuten heel luid, en je wilt rustig werken. Wat zeg je?",
+   "task": "Reageer vriendelijk in 2 zinnen.",
+   "voorbeeld": "Sorry dat ik u stoor, maar zou u iets zachter willen praten? Dit is een stiltecoupé en ik probeer te werken.",
+   "zinnen": [
+    "Sorry dat ik u stoor, maar ...",
+    "zou u iets zachter willen praten?",
+    "ik probeer te werken"
+   ]
+  },
+  {
+   "stelling": "Je hebt een broodrooster gekocht, maar thuis blijkt dat hij niet werkt. Je gaat terug naar de winkel. Wat zeg je tegen de verkoper?",
+   "task": "Leg het probleem uit en zeg wat je wilt, in 2 of 3 zinnen.",
+   "voorbeeld": "Goedemiddag, ik heb gisteren deze broodrooster bij u gekocht, maar hij doet het niet. Hier is mijn bonnetje. Ik zou hem graag willen ruilen of mijn geld terugkrijgen.",
+   "zinnen": [
+    "maar hij doet het niet",
+    "Hier is mijn bonnetje.",
+    "Ik zou hem graag willen ruilen"
+   ]
+  },
+  {
+   "stelling": "Je nieuwe buren geven een feestje en ze nodigen jou ook uit. Je hebt die avond al iets anders. Wat zeg je?",
+   "task": "Bedank en zeg beleefd nee, in 2 of 3 zinnen.",
+   "voorbeeld": "Wat leuk dat jullie aan mij denken, bedankt voor de uitnodiging! Helaas kan ik die avond niet, want ik heb al een afspraak. Ik kom binnenkort graag een keer kennismaken.",
+   "zinnen": [
+    "Wat leuk dat jullie aan mij denken",
+    "bedankt voor de uitnodiging",
+    "Helaas kan ik ..."
+   ]
+  },
+  {
+   "stelling": "Je krijgt een aanslag van de gemeente voor de afvalstoffenheffing, maar het bedrag is twee keer zo hoog als vorig jaar. Je belt de gemeente. Wat zeg je?",
+   "task": "Leg uit waarom je belt en stel een vraag, in 2 of 3 zinnen.",
+   "voorbeeld": "Goedemorgen, ik bel over de aanslag voor de afvalstoffenheffing die ik vorige week heb ontvangen. Het bedrag is twee keer zo hoog als vorig jaar, terwijl er niets veranderd is. Kunt u mij uitleggen hoe dat komt?",
+   "zinnen": [
+    "Ik bel over ...",
+    "terwijl er niets veranderd is",
+    "Kunt u mij uitleggen hoe dat komt?"
+   ]
+  },
+  {
+   "stelling": "Je komt tien minuten te laat bij een sollicitatiegesprek, omdat je bus niet reed. Wat zeg je als je binnenkomt?",
+   "task": "Bied je excuses aan en leg kort uit wat er gebeurd is, in 2 zinnen.",
+   "voorbeeld": "Goedemiddag, mijn excuses dat ik te laat ben. Mijn bus is uitgevallen, dus ik moest op de volgende wachten.",
+   "zinnen": [
+    "mijn excuses dat ...",
+    "Mijn bus is uitgevallen",
+    "dus ik moest ..."
+   ]
+  },
+  {
+   "stelling": "Een collega maakt in de vergadering een grapje over jouw accent. Andere collega's lachen. Je vindt dat niet prettig. Wat zeg je na de vergadering tegen die collega?",
+   "task": "Zeg rustig wat je voelt en wat je wilt, in 2 of 3 zinnen.",
+   "voorbeeld": "Mag ik even iets zeggen over de vergadering van vanochtend? Ik vond je grapje over mijn accent niet prettig. Ik zou het fijn vinden als je dat voortaan niet meer doet.",
+   "zinnen": [
+    "Mag ik even iets zeggen over ...",
+    "Ik zou het fijn vinden als ...",
+    "voortaan niet meer"
+   ]
+  },
+  {
+   "stelling": "Je fiets is gestolen bij het station. Je gaat naar het politiebureau om aangifte te doen. Wat zeg je aan de balie?",
+   "task": "Leg uit wat er gebeurd is, in 3 zinnen.",
+   "voorbeeld": "Goedemiddag, ik wil graag aangifte doen van fietsdiefstal. Ik had mijn fiets gisteravond om zes uur bij het station gezet, en vanochtend was hij weg. Het is een zwarte damesfiets met een rood slot.",
+   "zinnen": [
+    "Ik wil graag aangifte doen van ...",
+    "Ik had mijn fiets ...",
+    "vanochtend was hij weg"
+   ]
+  },
+  {
+   "stelling": "Je zoon is ziek en kan vandaag niet naar school. Je belt de school. Wat zeg je?",
+   "task": "Meld je kind ziek in 2 of 3 zinnen.",
+   "voorbeeld": "Goedemorgen, u spreekt met Lina Haddad, de moeder van Noah uit groep 5. Noah is helaas ziek, hij heeft koorts, dus hij blijft vandaag thuis. Ik laat het weten als hij weer beter is.",
+   "zinnen": [
+    "u spreekt met ...",
+    "hij blijft vandaag thuis",
+    "Ik laat het weten als ..."
+   ]
+  },
+  {
+   "stelling": "Je hebt online een kaartje voor een concert gekocht, maar je hebt geen bevestiging ontvangen. Je belt de klantenservice. Wat zeg je?",
+   "task": "Leg het probleem uit en vraag om hulp, in 2 of 3 zinnen.",
+   "voorbeeld": "Goedemiddag, ik heb gisteren via uw website een kaartje gekocht, maar ik heb nog geen bevestiging ontvangen. Het geld is wel van mijn rekening afgeschreven. Kunt u nagaan wat er is misgegaan?",
+   "zinnen": [
+    "ik heb nog geen bevestiging ontvangen",
+    "Het geld is wel van mijn rekening afgeschreven.",
+    "Kunt u nagaan wat er is misgegaan?"
+   ]
+  }
+ ],
+ "spreken_vergelijken": [
+  {
+   "stelling": "Je wilt meer sporten. Ga je naar de sportschool of ga je buiten hardlopen?",
+   "task": "Vergelijk de twee en kies. Geef een reden.",
+   "voorbeeld": "Het voordeel van de sportschool is dat je bij elk weer kunt trainen. Aan de andere kant kost een abonnement veel geld. Hardlopen is gratis en je bent lekker buiten. Ik kies voor hardlopen, omdat ik na een dag op kantoor graag frisse lucht wil.",
+   "zinnen": [
+    "Het voordeel van ...",
+    "Aan de andere kant ...",
+    "Ik kies voor ..."
+   ]
+  },
+  {
+   "stelling": "Je zoekt een woning. Kies je een klein appartement in het centrum of een groter huis buiten de stad?",
+   "task": "Vergelijk de twee en kies. Geef een reden.",
+   "voorbeeld": "Een appartement in het centrum is handig, want winkels en het station zijn dichtbij. Een huis buiten de stad is daarentegen groter en vaak goedkoper. Omdat ik kinderen heb, geef ik de voorkeur aan het huis buiten de stad. Daar hebben we meer ruimte en een tuin.",
+   "zinnen": [
+    "daarentegen",
+    "geef ik de voorkeur aan ...",
+    "Omdat ik ..."
+   ]
+  },
+  {
+   "stelling": "Je wilt Nederlands oefenen. Volg je een cursus bij een taalschool of oefen je met een taalmaatje?",
+   "task": "Vergelijk de twee en kies. Geef een reden.",
+   "voorbeeld": "Bij een taalschool krijg je les van een docent die de grammatica goed uitlegt. Een taalmaatje is gratis, en je oefent echte gesprekken. Allebei hebben ze voordelen, maar ik zou voor een taalmaatje kiezen. Ik wil vooral meer durven spreken, en dat leer je het best in een gewoon gesprek.",
+   "zinnen": [
+    "Bij een taalschool krijg je ...",
+    "Allebei hebben ze voordelen, maar ...",
+    "dat leer je het best"
+   ]
+  },
+  {
+   "stelling": "Je gaat op vakantie. Ga je met het vliegtuig naar Spanje of met de trein naar Duitsland?",
+   "task": "Vergelijk de twee en kies. Geef een reden.",
+   "voorbeeld": "Met het vliegtuig ben je sneller op je bestemming, en in Spanje is het weer meestal beter. Met de trein ben je langer onderweg, maar het is veel beter voor het milieu. Bovendien hoef je niet zo vroeg op het vliegveld te zijn. Uiteindelijk kies ik voor de trein naar Duitsland, omdat ik het reizen zelf ook leuk vind.",
+   "zinnen": [
+    "ben je sneller",
+    "Bovendien hoef je niet ...",
+    "Uiteindelijk kies ik voor ..."
+   ]
+  },
+  {
+   "stelling": "Je moet boodschappen doen. Ga je naar de supermarkt of bestel je online?",
+   "task": "Vergelijk de twee en kies. Geef een reden.",
+   "voorbeeld": "Online bestellen scheelt veel tijd, en je hoeft geen zware tassen te dragen. Een nadeel is dat je de groente en het fruit niet zelf kunt uitzoeken. In de supermarkt zie je precies wat je koopt. Toch kies ik voor online bestellen, want ik werk fulltime en heb weinig tijd.",
+   "zinnen": [
+    "scheelt veel tijd",
+    "Een nadeel is dat ...",
+    "Toch kies ik voor ..."
+   ]
+  },
+  {
+   "stelling": "Je hebt een nieuwe telefoon nodig. Koop je een nieuwe of een refurbished (gebruikte, opgeknapte) telefoon?",
+   "task": "Vergelijk de twee en kies. Geef een reden.",
+   "voorbeeld": "Een nieuwe telefoon heeft de nieuwste functies en een lange garantie. Een refurbished telefoon is daarentegen veel goedkoper, en hij is vaak bijna net zo goed. Ik vind het belangrijk om niet te veel geld uit te geven. Daarom kies ik voor een refurbished telefoon.",
+   "zinnen": [
+    "bijna net zo goed",
+    "Ik vind het belangrijk om ...",
+    "Daarom kies ik voor ..."
+   ]
+  },
+  {
+   "stelling": "Je wilt een avond iets leuks doen met vrienden. Ga je naar de bioscoop of ga je samen thuis koken?",
+   "task": "Vergelijk de twee en kies. Geef een reden.",
+   "voorbeeld": "In de bioscoop zie je een film op een groot scherm, maar je kunt tijdens de film niet met elkaar praten. Als je samen kookt, heb je meer tijd voor elkaar en is het ook goedkoper. Ik denk dat samen koken gezelliger is. Daarom zou ik voor een avond thuis kiezen.",
+   "zinnen": [
+    "Als je samen kookt, ...",
+    "Ik denk dat ...",
+    "Daarom zou ik voor ..."
+   ]
+  },
+  {
+   "stelling": "Je kind gaat naar de basisschool. Kies je een school vlak bij huis of een tweetalige school die verder weg ligt?",
+   "task": "Vergelijk de twee en kies. Geef een reden.",
+   "voorbeeld": "Een school vlak bij huis is praktisch, want mijn kind kan zelf lopen en vriendjes wonen in de buurt. De school verder weg heeft een tweetalig programma, en dat lijkt me ook interessant. Toch weegt de afstand voor mij zwaarder. Ik kies voor de school bij ons in de buurt.",
+   "zinnen": [
+    "is praktisch, want ...",
+    "dat lijkt me ook interessant",
+    "Toch weegt de afstand voor mij zwaarder."
+   ]
+  },
+  {
+   "stelling": "Je wilt een cursus volgen voor je werk. Kies je een online cursus of een cursus in een klaslokaal?",
+   "task": "Vergelijk de twee en kies. Geef een reden.",
+   "voorbeeld": "Een online cursus is flexibel: je kunt studeren wanneer het jou uitkomt. In een klaslokaal heb je juist direct contact met de docent en andere cursisten. Ik merk dat ik thuis snel afgeleid ben. Daarom heb ik liever een cursus in een klaslokaal.",
+   "zinnen": [
+    "wanneer het jou uitkomt",
+    "heb je juist",
+    "Daarom heb ik liever ..."
+   ]
+  },
+  {
+   "stelling": "Je bent ziek, maar je hebt een belangrijke deadline. Werk je thuis door of meld je je ziek?",
+   "task": "Vergelijk de twee en kies. Geef een reden.",
+   "voorbeeld": "Als ik thuis doorwerk, haal ik misschien mijn deadline, maar dan word ik minder snel beter. Als ik me ziek meld, kan ik goed uitrusten. Voor mij gaat mijn gezondheid voor. Ik meld me ziek en vraag mijn leidinggevende of een collega mijn werk kan overnemen.",
+   "zinnen": [
+    "Als ik me ziek meld, ...",
+    "Voor mij gaat mijn gezondheid voor.",
+    "Ik meld me ziek"
+   ]
+  },
+  {
+   "stelling": "Je wilt een huisdier. Neem je een hond of een kat?",
+   "task": "Vergelijk de twee en kies. Geef een reden.",
+   "voorbeeld": "Een hond is heel trouw, maar je moet er drie keer per dag mee wandelen. Een kat is zelfstandiger en kan best een dag alleen thuis zijn. Omdat ik lange dagen werk, past een kat beter bij mij. Ik zou dus een kat nemen.",
+   "zinnen": [
+    "is zelfstandiger",
+    "Omdat ik lange dagen werk, ...",
+    "Ik zou dus ..."
+   ]
+  },
+  {
+   "stelling": "Je verjaardag komt eraan. Geef je een groot feest of ga je met een paar vrienden uit eten?",
+   "task": "Vergelijk de twee en kies. Geef een reden.",
+   "voorbeeld": "Een groot feest is gezellig, maar het kost veel tijd om alles te organiseren. Uit eten gaan met een paar vrienden is rustiger, en dan heb je echt tijd voor elkaar. Ik vind een goed gesprek belangrijker dan veel gasten. Daarom ga ik liever met een paar vrienden uit eten.",
+   "zinnen": [
+    "het kost veel tijd om ...",
+    "en dan heb je echt tijd voor elkaar",
+    "Daarom ga ik liever ..."
+   ]
+  }
+ ],
+ "spreken_advies": [
+  {
+   "stelling": "Een vriendin wil graag een baan vinden in Nederland, maar ze heeft nog geen netwerk. Wat raad je haar aan?",
+   "task": "Geef advies in 2 of 3 zinnen.",
+   "voorbeeld": "Ik zou je aanraden om vrijwilligerswerk te doen, want zo leer je snel mensen kennen. Daarnaast is het slim om een profiel op LinkedIn te maken. Misschien kun je ook naar netwerkbijeenkomsten in je stad gaan.",
+   "zinnen": [
+    "Ik zou je aanraden om ...",
+    "Daarnaast is het slim om ...",
+    "Misschien kun je ook ..."
+   ]
+  },
+  {
+   "stelling": "Een collega slaapt slecht, omdat de buren 's nachts veel lawaai maken. Wat zeg je tegen je collega?",
+   "task": "Geef advies in 2 of 3 zinnen.",
+   "voorbeeld": "Als ik jou was, zou ik eerst gewoon met je buren gaan praten. Misschien weten ze niet dat je er last van hebt. Helpt dat niet, dan kun je contact opnemen met de woningcorporatie.",
+   "zinnen": [
+    "Als ik jou was, zou ik ...",
+    "Misschien weten ze niet dat ...",
+    "dan kun je contact opnemen met ..."
+   ]
+  },
+  {
+   "stelling": "Een vriend wil zijn rijbewijs halen, maar hij is al twee keer gezakt voor het examen. Hij is erg nerveus. Welk advies geef je?",
+   "task": "Geef advies in 2 of 3 zinnen.",
+   "voorbeeld": "Het is verstandig om voor het examen nog een paar extra lessen te nemen. Probeer de avond ervoor goed te slapen en er niet te veel over na te denken. Bedenk ook dat bijna iedereen zenuwachtig is, en dat dat heel normaal is.",
+   "zinnen": [
+    "Het is verstandig om ...",
+    "Probeer ...",
+    "Bedenk ook dat ..."
+   ]
+  },
+  {
+   "stelling": "Je buurvrouw is net met pensioen en voelt zich eenzaam. Wat raad je haar aan?",
+   "task": "Geef advies in 2 of 3 zinnen.",
+   "voorbeeld": "Je zou je kunnen aanmelden bij een wandelclub of een koor in de wijk. Het buurthuis organiseert ook elke week een koffieochtend. Ik denk dat het je goed zou doen om weer regelmatig onder de mensen te komen.",
+   "zinnen": [
+    "Je zou je kunnen aanmelden bij ...",
+    "Ik denk dat het je goed zou doen om ...",
+    "onder de mensen te komen"
+   ]
+  },
+  {
+   "stelling": "Een vriend heeft al weken brieven van de Belastingdienst liggen die hij niet begrijpt. Hij doet er niets mee. Wat zeg je?",
+   "task": "Geef advies in 2 of 3 zinnen.",
+   "voorbeeld": "Je moet die brieven echt niet laten liggen, want dan kunnen er boetes komen. Ik zou je aanraden om naar het spreekuur in de bibliotheek te gaan, daar helpen ze je gratis. Anders kun je ook de BelastingTelefoon bellen.",
+   "zinnen": [
+    "want dan kunnen er boetes komen",
+    "Ik zou je aanraden om ...",
+    "Anders kun je ook ..."
+   ]
+  },
+  {
+   "stelling": "Je nichtje van 16 twijfelt welke opleiding ze moet kiezen. Wat zeg je tegen haar?",
+   "task": "Geef advies in 2 of 3 zinnen.",
+   "voorbeeld": "Het beste is om naar een paar open dagen te gaan, dan zie je hoe de sfeer is. Kies vooral iets wat je zelf leuk vindt, en niet wat anderen van je verwachten. Je kunt ook eens met de decaan op school praten.",
+   "zinnen": [
+    "Het beste is om ...",
+    "Kies vooral iets wat ...",
+    "Je kunt ook eens ..."
+   ]
+  },
+  {
+   "stelling": "Een collega wil gezonder leven, maar heeft weinig tijd. Welk advies geef je?",
+   "task": "Geef advies in 2 of 3 zinnen.",
+   "voorbeeld": "Je kunt het beste klein beginnen, bijvoorbeeld door elke dag met de fiets naar je werk te gaan. Neem ook je lunch van huis mee, dan eet je gezonder. Zo hoef je er nauwelijks extra tijd voor vrij te maken.",
+   "zinnen": [
+    "Je kunt het beste ...",
+    "bijvoorbeeld door ...",
+    "Zo hoef je ..."
+   ]
+  },
+  {
+   "stelling": "Een vriendin heeft ruzie met haar huisgenoot over het schoonmaken. Wat raad je haar aan?",
+   "task": "Geef advies in 2 of 3 zinnen.",
+   "voorbeeld": "Als ik jou was, zou ik een rustig moment kiezen om erover te praten. Misschien kunnen jullie samen een schoonmaakrooster maken. Dan is voor iedereen duidelijk wie wat moet doen.",
+   "zinnen": [
+    "Als ik jou was, zou ik ...",
+    "Misschien kunnen jullie samen ...",
+    "Dan is voor iedereen duidelijk ..."
+   ]
+  },
+  {
+   "stelling": "Je broer wil via internet een tweedehands auto kopen. Wat zeg je tegen hem?",
+   "task": "Geef advies in 2 of 3 zinnen.",
+   "voorbeeld": "Het is verstandig om de auto eerst zelf te bekijken en een proefrit te maken. Vraag ook naar het onderhoudsboekje. Betaal nooit vooruit voordat je de auto hebt gezien, want er zijn veel oplichters.",
+   "zinnen": [
+    "Het is verstandig om ...",
+    "Betaal nooit vooruit voordat ...",
+    "want er zijn veel ..."
+   ]
+  },
+  {
+   "stelling": "Een nieuwe collega uit het buitenland vindt het moeilijk om tijdens de lunch in het Nederlands mee te praten. Wat raad je aan?",
+   "task": "Geef advies in 2 of 3 zinnen.",
+   "voorbeeld": "Ik zou je aanraden om gewoon mee te doen, ook als je niet alles begrijpt. Je mag best vragen of mensen iets langzamer willen praten. Je zult merken dat het elke week een beetje makkelijker wordt.",
+   "zinnen": [
+    "Ik zou je aanraden om ...",
+    "Je mag best vragen of ...",
+    "Je zult merken dat ..."
+   ]
+  },
+  {
+   "stelling": "Een vriend heeft veel schulden en weet niet meer wat hij moet doen. Welk advies geef je?",
+   "task": "Geef advies in 2 of 3 zinnen.",
+   "voorbeeld": "Het belangrijkste is dat je hulp vraagt, en dat je dat niet te lang uitstelt. Je kunt bij de gemeente terecht voor gratis schuldhulp. Maak in de tussentijd een overzicht van al je rekeningen.",
+   "zinnen": [
+    "Het belangrijkste is dat ...",
+    "Je kunt bij de gemeente terecht",
+    "Maak in de tussentijd ..."
+   ]
+  },
+  {
+   "stelling": "Je vriendin wil in Amsterdam gaan wonen, maar ze vindt de huren daar erg hoog. Wat raad je haar aan?",
+   "task": "Geef advies in 2 of 3 zinnen.",
+   "voorbeeld": "Misschien kun je eerst in een stad in de buurt gaan wonen, zoals Almere of Zaandam. Daar zijn de huren lager, en met de trein ben je zo in Amsterdam. Je zou je ook alvast kunnen inschrijven bij een woningcorporatie.",
+   "zinnen": [
+    "Misschien kun je eerst ...",
+    "ben je zo in ...",
+    "Je zou je ook alvast kunnen ..."
+   ]
+  }
+ ],
+ "spreken_vertellen": [
+  {
+   "stelling": "Vertel over een keer dat je verdwaald was.",
+   "task": "Vertel erover in 4 of 5 zinnen.",
+   "voorbeeld": "Vorig jaar was ik voor het eerst in Antwerpen voor een concert. Mijn telefoon was leeg, dus ik kon de route niet opzoeken. Ik heb toen een vrouw op straat de weg gevraagd. Ze liep zelfs een stukje met me mee. Uiteindelijk kwam ik precies op tijd aan.",
+   "zinnen": [
+    "Vorig jaar ...",
+    "Ik heb toen ...",
+    "Uiteindelijk ..."
+   ]
+  },
+  {
+   "stelling": "Vertel over je eerste werkdag bij een nieuwe baan.",
+   "task": "Vertel erover in 4 of 5 zinnen.",
+   "voorbeeld": "Mijn eerste werkdag was in maart, bij een logistiek bedrijf in Venlo. Ik was erg zenuwachtig, want ik kende niemand. Gelukkig kreeg ik een collega die me alles liet zien. 's Middags hebben we samen geluncht in de kantine. Achteraf was het een heel fijne dag.",
+   "zinnen": [
+    "Ik was erg zenuwachtig, want ...",
+    "Gelukkig ...",
+    "Achteraf ..."
+   ]
+  },
+  {
+   "stelling": "Vertel over een feest of feestdag die voor jou belangrijk is.",
+   "task": "Vertel erover in 4 of 5 zinnen.",
+   "voorbeeld": "Voor mij is het Suikerfeest elk jaar een belangrijk moment. Dan komt de hele familie bij mijn ouders samen. We eten de hele dag lekkere gerechten en de kinderen krijgen cadeautjes. Sinds ik in Nederland woon, vier ik het ook met vrienden die geen moslim zijn. Dat vind ik heel bijzonder.",
+   "zinnen": [
+    "een belangrijk moment",
+    "Sinds ik in Nederland woon, ...",
+    "Dat vind ik heel bijzonder."
+   ]
+  },
+  {
+   "stelling": "Vertel over een keer dat je iemand hebt geholpen.",
+   "task": "Vertel erover in 4 of 5 zinnen.",
+   "voorbeeld": "Een paar maanden geleden zag ik een oudere man vallen in de supermarkt. Ik ben meteen naar hem toe gegaan en heb gevraagd of hij pijn had. Daarna heb ik een stoel voor hem gehaald en zijn dochter gebeld. Ze kwam hem een kwartier later ophalen en was me erg dankbaar.",
+   "zinnen": [
+    "Een paar maanden geleden ...",
+    "Ik ben meteen ...",
+    "Daarna heb ik ..."
+   ]
+  },
+  {
+   "stelling": "Vertel over een probleem in je huis en hoe je het hebt opgelost.",
+   "task": "Vertel erover in 4 of 5 zinnen.",
+   "voorbeeld": "Vorige winter had ik ineens een lekkage in mijn badkamer. Het water liep door het plafond van de benedenburen. Ik heb direct de woningcorporatie gebeld. Er kwam dezelfde dag nog een loodgieter, die de leiding heeft vervangen. Sindsdien heb ik gelukkig geen problemen meer gehad.",
+   "zinnen": [
+    "Vorige winter ...",
+    "Ik heb direct ...",
+    "Sindsdien ..."
+   ]
+  },
+  {
+   "stelling": "Vertel over een vakantie die je je goed herinnert.",
+   "task": "Vertel erover in 4 of 5 zinnen.",
+   "voorbeeld": "Toen ik tien was, gingen we met het hele gezin naar de bergen. We sliepen in een klein huisje zonder internet. Elke dag maakten we lange wandelingen en 's avonds speelden we spelletjes. Ik herinner me vooral hoe stil het daar was. Het was de mooiste vakantie van mijn jeugd.",
+   "zinnen": [
+    "Toen ik tien was, ...",
+    "Ik herinner me vooral ...",
+    "Het was de mooiste ..."
+   ]
+  },
+  {
+   "stelling": "Vertel over een keer dat er iets helemaal misging.",
+   "task": "Vertel erover in 4 of 5 zinnen.",
+   "voorbeeld": "Vorig jaar wilde ik voor mijn schoonouders een Nederlandse appeltaart bakken. Ik had het recept goed gelezen, dacht ik. Maar ik had de suiker en het zout door elkaar gehaald. Toen we gingen eten, trok iedereen een raar gezicht. Gelukkig konden we er later samen hard om lachen.",
+   "zinnen": [
+    "Ik had het recept goed gelezen, dacht ik.",
+    "Toen we gingen eten, ...",
+    "Gelukkig konden we er later samen hard om lachen."
+   ]
+  },
+  {
+   "stelling": "Vertel over een keer dat je naar de huisarts of het ziekenhuis moest.",
+   "task": "Vertel erover in 4 of 5 zinnen.",
+   "voorbeeld": "Twee jaar geleden brak ik mijn pols, toen ik met de fiets op het ijs uitgleed. Een voorbijganger heeft me naar de spoedeisende hulp gebracht. Daar werd een foto gemaakt, en ik moest zes weken in het gips. In die tijd kon ik bijna niets zelf doen. Sindsdien fiets ik veel voorzichtiger als het glad is.",
+   "zinnen": [
+    "toen ik ...",
+    "In die tijd ...",
+    "Sindsdien ..."
+   ]
+  },
+  {
+   "stelling": "Vertel over iets wat je onlangs voor het eerst hebt gedaan.",
+   "task": "Vertel erover in 4 of 5 zinnen.",
+   "voorbeeld": "Vorige maand heb ik voor het eerst geschaatst op natuurijs. Een collega had me uitgenodigd om mee te gaan naar een meer in de buurt. In het begin viel ik steeds, maar mijn collega bleef geduldig. Na een uur ging het al veel beter. Ik wil het volgende winter zeker weer doen.",
+   "zinnen": [
+    "voor het eerst",
+    "In het begin ...",
+    "Na een uur ging het al veel beter."
+   ]
+  },
+  {
+   "stelling": "Vertel over een buurman of buurvrouw die je goed kent.",
+   "task": "Vertel erover in 4 of 5 zinnen.",
+   "voorbeeld": "Naast mij woont mevrouw Jansen, een vrouw van tachtig. Toen ik hier net woonde, bracht ze me een zelfgebakken cake. Sindsdien drinken we elke week samen koffie. Ze vertelt me vaak hoe de wijk vroeger was. Van haar heb ik veel Nederlandse uitdrukkingen geleerd.",
+   "zinnen": [
+    "Toen ik hier net woonde, ...",
+    "Sindsdien ...",
+    "Van haar heb ik ..."
+   ]
+  },
+  {
+   "stelling": "Vertel over een keer dat je trots was op jezelf.",
+   "task": "Vertel erover in 4 of 5 zinnen.",
+   "voorbeeld": "Vorig jaar heb ik mijn inburgeringsexamen gehaald. Ik had maandenlang elke avond na mijn werk geoefend. Op de dag van de uitslag was ik ontzettend zenuwachtig. Toen ik las dat ik geslaagd was, heb ik meteen mijn familie gebeld. Ik was echt trots op mezelf.",
+   "zinnen": [
+    "Ik had maandenlang ...",
+    "Toen ik las dat ...",
+    "Ik was echt trots op mezelf."
+   ]
+  },
+  {
+   "stelling": "Vertel over een keer dat de trein niet reed terwijl je ergens op tijd moest zijn.",
+   "task": "Vertel erover in 4 of 5 zinnen.",
+   "voorbeeld": "Afgelopen herfst was er een storing op het spoor, terwijl ik een belangrijk examen had. Er reden geen treinen tussen Leiden en Den Haag. Ik heb toen samen met twee andere reizigers een taxi gedeeld. We kwamen net op tijd aan. Sindsdien vertrek ik altijd een uur eerder als ik iets belangrijks heb.",
+   "zinnen": [
+    "terwijl ik ...",
+    "Ik heb toen ...",
+    "Sindsdien ..."
+   ]
+  }
  ]
 }
