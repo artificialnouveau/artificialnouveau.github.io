@@ -191,7 +191,7 @@
     'De / het': 'A2', 'Meervoud': 'A2', 'Verkleinwoorden': 'A2', 'Gebiedende wijs': 'A2', 'Voorzetsels van tijd en plaats': 'A2', 'Vraagwoorden en voornaamwoorden': 'A2', 'Waar staat niet?': 'A2', 'Werkwoordvormen maken': 'B1', 'Welke tijd gebruik je?': 'B1', 'Dictee': 'B1',
     'Moet, hoeft of mag': 'B1', 'Wanneer zou?': 'B2', 'Zich (wederkerend)': 'B1',
     'Conjuncties': 'B1', 'Signaalwoorden': 'B2', 'Lezen': 'B2', 'Voorzetsels': 'B1', 'Er en het voorzetsel': 'B2',
-    'Die, dat, wat, waar(over), met wie': 'B1', 'Vergelijken': 'B1', 'Zijn, haar, hun, hen': 'A2', 'Niet / geen, mooi / mooie': 'A2',
+    'Die, dat, wat, waar(over), met wie': 'B1', 'Vergelijken': 'A2', 'Zijn, haar, hun, hen': 'A2', 'Niet / geen, mooi / mooie': 'A2',
     'Woordvolgorde': 'B1', 'Passief': 'B1',
     'Indirecte rede': 'B1', 'Een betoog opbouwen': 'B2', 'Schrijven': 'B2',
   };
