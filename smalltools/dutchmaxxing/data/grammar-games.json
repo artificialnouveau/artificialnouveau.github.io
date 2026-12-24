@@ -49221,7 +49221,7 @@
     "Wees voorzichtig."
    ],
    "show": "Wees voorzichtig.",
-   "x": "<ul class=\"x-list\"><li>Zijn is onregelmatig: de gebiedende wijs is <b>wees</b>.</li><li><s>Ben voorzichtig</s> is fout; ben is de ik-vorm, geen gebiedende wijs.</li></ul>",
+   "x": "<ul class=\"x-list\"><li>Zijn is onregelmatig: de gebiedende wijs is <b>wees</b>.</li><li><s>Ben voorzichtig</s> is fout; ben is de ik-vorm, geen gebiedende wijs.</li><li>De zin heeft <b>je</b>, dus zonder u: <b>Wees</b> ... Staat er <b>u</b> in de zin (beleefd), dan houd je u en krijgt het werkwoord een -t: <b>Weest u</b> voorzichtig.</li></ul>",
    "en": "Be careful.",
    "rule": "zijn: wees"
   },
@@ -49231,7 +49231,7 @@
     "Wees geduldig."
    ],
    "show": "Wees geduldig.",
-   "x": "<ul class=\"x-list\"><li>Zijn wordt <b>wees</b>.</li><li>Niet <s>Ben geduldig</s>.</li></ul>",
+   "x": "<ul class=\"x-list\"><li>Zijn wordt <b>wees</b>.</li><li>Niet <s>Ben geduldig</s>.</li><li>De zin heeft <b>je</b>, dus zonder u: <b>Wees</b> ... Staat er <b>u</b> in de zin (beleefd), dan houd je u en krijgt het werkwoord een -t: <b>Weest u</b> geduldig.</li></ul>",
    "en": "Be patient.",
    "rule": "zijn: wees"
   },
@@ -49449,9 +49449,35 @@
     "Wees niet bang."
    ],
    "show": "Wees niet bang.",
-   "x": "<ul class=\"x-list\"><li>Zijn wordt <b>wees</b>.</li><li><b>niet</b> komt direct erna: Wees <b>niet</b> bang.</li></ul>",
+   "x": "<ul class=\"x-list\"><li>Zijn wordt <b>wees</b>.</li><li><b>niet</b> komt direct erna: Wees <b>niet</b> bang.</li><li>De zin heeft <b>je</b>, dus zonder u: <b>Wees</b> ... Staat er <b>u</b> in de zin (beleefd), dan houd je u en krijgt het werkwoord een -t: <b>Weest u</b> niet bang.</li></ul>",
    "en": "Don't be afraid.",
    "rule": "zijn: wees"
+  },
+  {
+   "q": "U moet geduldig zijn. (beleefd, met u)",
+   "a": [
+    "Weest u geduldig.",
+    "Weest u maar geduldig.",
+    "Wees geduldig, alstublieft.",
+    "Weest u geduldig, alstublieft."
+   ],
+   "show": "Weest u geduldig.",
+   "x": "<ul class=\"x-list\"><li>De zin heeft <b>u</b>, dus beleefd: houd <b>u</b> en het werkwoord krijgt een <b>-t</b>: wees wordt <b>weest u</b>.</li><li>Niet <s>Wees u</s> en niet <s>Ben u</s>. Zonder u kan ook: Wees ..., alstublieft.</li><li>Tegen <b>je</b> is het gewoon <b>Wees</b> ...: Wees geduldig.</li></ul>",
+   "en": "Please be patient.",
+   "rule": "zijn met u: weest u"
+  },
+  {
+   "q": "U moet voorzichtig zijn. (beleefd, met u)",
+   "a": [
+    "Weest u voorzichtig.",
+    "Weest u maar voorzichtig.",
+    "Wees voorzichtig, alstublieft.",
+    "Weest u voorzichtig, alstublieft."
+   ],
+   "show": "Weest u voorzichtig.",
+   "x": "<ul class=\"x-list\"><li>De zin heeft <b>u</b>, dus beleefd: houd <b>u</b> en het werkwoord krijgt een <b>-t</b>: wees wordt <b>weest u</b>.</li><li>Niet <s>Wees u</s> en niet <s>Ben u</s>. Zonder u kan ook: Wees ..., alstublieft.</li><li>Tegen <b>je</b> is het gewoon <b>Wees</b> ...: Wees geduldig.</li></ul>",
+   "en": "Please be careful.",
+   "rule": "zijn met u: weest u"
   }
  ],
  "verkleinwoord": {
