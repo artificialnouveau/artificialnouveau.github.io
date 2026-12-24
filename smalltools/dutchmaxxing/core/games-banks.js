@@ -1442,18 +1442,9 @@
 
 
   // te or no te
-  const TE_RULE = 'Geen te na <b>moeten, willen, kunnen, mogen, zullen, gaan, komen, blijven, laten</b> en na <b>zien, horen, voelen</b> (ik moet werken, ik laat mijn haar knippen, ik zie hem komen, blijf maar zitten).</li>' +
-    '<li>Wel te na <b>proberen, beginnen, hopen, besluiten, (niet) hoeven, vergeten, beloven, weigeren</b> (ik probeer te werken), en altijd na <b>om</b> (om ... te).';
-  // natural sentences (grammar-games.json drill_te): before ___ infinitive
-  // a question in English is a question in Dutch: end with ? instead of .
+  // a question in English is a question in Dutch: end with ? instead of . (word order drill)
   const endMark = en => /\?\s*$/.test(en || '') ? '?' : '.';
-  function teItems(gram) {
-    return shuffle((gram.drill_te || []).slice()).map(t => ({
-      kind: 'choice', eng: 'bomb', key: 'qt:' + t.before + t.after, q: esc(t.before) + ' ___ ' + esc(t.after) + endMark(t.en) + enLine(t.en),
-      o: ['te', '(niets)'], a: t.te ? 'te' : '(niets)', x: '<ul class="x-list"><li>' + (t.te ? 'Hier komt <b>te</b> voor de infinitief.' : 'Hier <b>geen te</b>: alleen de infinitief.') + '</li><li>' + TE_RULE + '</li></ul>',
-      rule: 'ik moet werken; ik probeer te werken',
-    }));
-  }
+
 
   // word order after a linking word
   const WO_RULE = '<b>Gewoon</b> (onderwerp, werkwoord) na <b>en, maar, want, of (or)</b>. Na <b>dus</b> mag allebei. <b>Inversie</b> (werkwoord, onderwerp) als iets anders op plek 1 staat: daarom, toch, daarna, bovendien, gisteren. <b>Werkwoord achteraan</b> na <b>omdat, hoewel, terwijl, toen, als, dat, of (whether), zodat</b>.';
@@ -1632,7 +1623,6 @@
   }
   const QUICK_RULES = [
     { id: 'adjectief', short: 'Bijvoeglijk naamwoord: -e of niet', ex: 'een groot huis, het grote huis', build: d => adjEItems(d.gram) },
-    { id: 'te', short: 'Te of geen te', ex: 'ik moet werken, ik probeer te werken', build: d => teItems(d.gram) },
     { id: 'woordvolgorde', short: 'Woordvolgorde na een verbindingswoord', ex: 'maar ik werkte, daarom werkte ik, omdat ik werkte', build: d => woItems(d.gram) },
     { id: 'scheidbaar', short: 'Scheidbare werkwoorden', ex: 'kwam aan, is aangekomen, om aan te komen', build: d => sepItems(d.verbs) },
     { id: 'vergelijken', short: 'Vergelijken', ex: 'groter dan, het grootst, de grootste', build: d => cmpItems(d.gram) },
