@@ -615,7 +615,7 @@
         o: Object.values(KIND_OPT), a: KIND_OPT[k], x: '<span class="x-kind">' + verbKindText(v) + '</span>',
       }, {
         kind: 'typed', key: 'qdf:' + v.inf,
-        q: (ruleTxt ? '<span class="q-rule">' + ruleTxt + '</span><br>' : '') + head + ' <span class="q-hint">(' + esc(KIND_OPT[k].toLowerCase()) + ')</span><br>imperfectum: hij ___ &middot; perfectum: hij ___ &middot; plusquamperfectum: hij ___' +
+        q: (ruleTxt && !['te', 'de'].includes(r.id) ? '<span class="q-rule">' + ruleTxt + '</span><br>' : '') + head + ' <span class="q-hint">(' + esc(KIND_OPT[k].toLowerCase()) + ')</span><br>imperfectum: hij ___ &middot; perfectum: hij ___ &middot; plusquamperfectum: hij ___' +
           '<span class="q-how"><br><span class="q-hint">typ imperfectum, perfectum, plusquamperfectum met een komma (bv. werkte, heeft gewerkt, had gewerkt)</span></span>',
         a: ans, show: v.imp_s + ', ' + auxes[0] + ' ' + v.pp + ', ' + pqOf(auxes[0]) + ' ' + v.pp,
         x: verbLine(v, 'pq', 'had / was + deelwoord') + (ruleTxt ? '<br><span class="q-rule">' + ruleTxt + '</span>' : ''),
@@ -1217,12 +1217,9 @@
       en: p.example_en || '', rule: 'Werkwoorden en uitdrukkingen met ' + p.prep, alsoOk: other,
     };
   }
+  // one drill: all verb kinds mixed (the id stays drill-alles, so earlier scores count)
   const QUICK_DRILLS = [
-    { id: 'drill-zwak', short: "1. Regelmatig: -te of -de", sub: "Regelmatige werkwoorden: stam + -te of -de ('t kofschip), deelwoord ge- + stam + t of d. werken: werkte, gewerkt · horen: hoorde, gehoord", label: "Quick drill: zwak, het recept (stam + -te / -de, ge- ... -t / -d, 't kofschip)", only: id => id === 'te' || id === 'de' },
-    { id: 'drill-stam', short: '2. Regelmatig, lastige stam', sub: 'Regelmatig, maar de stam verandert: koken → kookte (klinker dubbel), zetten → zette (één letter), leven → leefde (v wordt f), betalen → betaald (geen ge-)', label: 'Quick drill: de stam (klinker dubbel, twee letters worden één, v / z, geen ge-)', only: id => ['lang', 'dubbel', 'vz', 'geenge'].includes(id) },
-    { id: 'drill-sterk', short: '3. Onregelmatig: klinker verandert', sub: 'Onregelmatig: de klinker verandert, geen -de / -te, deelwoord op -en. schrijven · schreef · geschreven, drinken · dronk · gedronken', label: 'Quick drill: sterk (ij → ee → e, i → o → o, ie → oo → o ...)', only: id => /^sterk:/.test(id) },
-    { id: 'drill-gemengd', short: '4. Gemengd en -cht', sub: 'Half regelmatig: lachen · lachte · gelachen, vragen · vroeg · gevraagd, en alles op -cht: brengen · bracht · gebracht', label: 'Quick drill: gemengd (lachte, gelachen; vroeg, gevraagd; bracht, gebracht)', only: id => ['gem-en', 'gem-vr', 'cht'].includes(id) },
-    { id: 'drill-alles', short: '5. Alles door elkaar', sub: 'Alle soorten gemixt: je moet zelf herkennen welke regel het is', label: 'Quick drill: alle regels door elkaar', only: null },
+    { id: 'drill-alles', short: 'Quick drill: werkwoordstijden', label: 'Quick drill: werkwoordstijden (regelmatig of onregelmatig, dan imperfectum, perfectum, plusquamperfectum)', only: null },
   ];
   const GAMES = [
     // Werkwoorden

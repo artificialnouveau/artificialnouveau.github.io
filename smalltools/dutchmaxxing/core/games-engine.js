@@ -700,10 +700,12 @@
   document.addEventListener('input', e => { if (e.target.id === 'hubSearch') renderPanel(); });
   // Quick drills: vervoegen, at the top of Werk hieraan: one rule of the recipe per button, 10 quick questions
   function quickDrillsHtml() {
-    return '<section class="hub-quick"><h2>Quick drills: vervoegen</h2><p>Alleen de regels, geen zinnen. Je ziet het werkwoord: regelmatig of onregelmatig? Daarna typ je imperfectum, perfectum en plusquamperfectum (werkte, heeft gewerkt, had gewerkt). 10 werkwoorden per ronde.</p><div class="hq-list">' +
-      QUICK_DRILLS.map(q => { const l = Stats.level(Stats.get('werkwoordbaas', q.id)); return '<a class="hq-card" href="#/spel/werkwoordbaas/' + q.id + '"><b>' + esc(q.short) + (l.pct != null ? ' <span class="hq-pct">' + l.pct + '%</span>' : '') + '</b><span>' + esc(q.sub) + '</span></a>'; }).join('') +
-      '</div></section>';
+    const q = QUICK_DRILLS[0], l = Stats.level(Stats.get('werkwoordbaas', q.id));
+    return '<section class="hub-quick"><h2>Quick drills: werkwoordstijden</h2>' +
+      '<p>Geen zinnen, alleen de werkwoorden. Regelmatig of onregelmatig? Daarna typ je imperfectum, perfectum en plusquamperfectum (schreef, heeft geschreven, had geschreven). Bij een lastige stam, een sterk of een gemengd werkwoord zie je bovenaan de regel. 10 werkwoorden per ronde.</p>' +
+      '<a class="btn" href="#/spel/werkwoordbaas/' + q.id + '">Start' + (l.pct != null ? ' <b class="hq-pct">' + l.pct + '%</b>' : '') + '</a></section>';
   }
+
   function hubTodayHtml() {
     const streak = Stats.streak(), mixed = store.get('games.mixDays', {})[dayKey(new Date())];
     return '<section class="hub-today slim"><div class="ht-text"><b>Dagmix</b> ' +
