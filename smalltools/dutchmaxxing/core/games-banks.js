@@ -1461,7 +1461,6 @@
     { id: 'te', short: 'Te of geen te', ex: 'ik moet werken, ik probeer te werken', build: d => teItems(d.verbs) },
     { id: 'woordvolgorde', short: 'Woordvolgorde na een verbindingswoord', ex: 'maar ik werkte, daarom werkte ik, omdat ik werkte', build: d => woItems(d.verbs) },
     { id: 'scheidbaar', short: 'Scheidbare werkwoorden', ex: 'kwam aan, is aangekomen, om aan te komen', build: d => sepItems(d.verbs) },
-    { id: 'die-dat-wat', short: 'Die, dat of wat', ex: 'de man die, het huis dat, alles wat', build: d => relItems(d.gram) },
     { id: 'vergelijken', short: 'Vergelijken', ex: 'groter dan, het grootst, de grootste', build: d => cmpItems(d.gram) },
   ];
   QUICK_RULES.forEach(q => { q.game = 'snelregels'; });
