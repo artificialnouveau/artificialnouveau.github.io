@@ -248,7 +248,7 @@ h1, h2, h3, .sh-logo, .hud-title { font-family: 'Syne', sans-serif; font-weight:
 .qd-rows { display: grid; gap: 6px; margin-top: 8px; }
 .qd-row { display: grid; grid-template-columns: 11em 1fr; align-items: center; gap: 8px; font-size: 18px; text-align: left; }
 .qd-f { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-.qd-t { font: 700 13px 'Space Mono', monospace; }
+.qd-t { font-weight: 700; font-size: inherit; font-family: inherit; }
 .qd-in { font: inherit; font-size: 18px; padding: 5px 9px; border: 3px solid var(--ink); border-radius: 10px; width: min(100%, 16em); }
 .qd-in:focus { outline: none; border-color: var(--mondrian-blue); }
 .qd-in:disabled { background: #f3f3f3; }

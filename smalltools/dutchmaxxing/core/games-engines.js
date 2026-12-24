@@ -1153,7 +1153,7 @@
   global.SpeelhalEngines = {
     runner: { mount: runner, round: 15, hard: true, how: 'Tik op het goede poortje of druk 1, 2 of 3: je kiest meteen. Toetsenbord: pijltje omhoog/omlaag wisselt van baan, rechts rent meteen door het poortje, links stapt terug voor meer bedenktijd.' },
     bomb: { mount: bomb, round: 12, hard: true, how: 'Kies het goede antwoord voordat de lont op is. Tik, klik of druk 1 tot 5.' },
-    boss: { mount: boss, round: 15, hard: false, how: 'Typ het antwoord en druk Enter. De grafiek laat zien wat goed (groen) en fout (rood) ging, en welke woorden je fout had.' },
+    boss: { mount: boss, round: 15, hard: false, how: 'Typ het antwoord en druk Enter. Een fout? Dan zie je meteen de goede vorm en waarom.' },
     build: { mount: build, round: 8, hard: true, how: 'Klik de blokjes in de goede volgorde (of druk 1 tot 9). Backspace = terug.' },
     contrast: { mount: contrast, round: 6, hard: true, how: 'Eerst de betekenissen: kies bij elke betekenis het woord. Dan de zinnen: kies voor elke zin het goede woord (tik, of druk 1 tot 3 voor de eerste lege zin) en druk op Check. Daarna zie je de zinnen naast elkaar met het verschil in een tabel.' },
     typ: { mount: typ, round: 10, hard: false, how: 'Zwaar: geen keuzes en geen blokjes. Typ het Nederlands en druk Enter. Hoofdletters en leestekens tellen niet, spelling wel. Vast? Hint geeft je eerst de keuzes of de woorden, daarna de helft van elk woord.' },
