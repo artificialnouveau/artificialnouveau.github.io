@@ -63,7 +63,7 @@
   // word + two prepositions that are both standard Dutch (bang voor / bang van): the other one is never a wrong option
   const ALSO_OK = [[/\bdromen\b/, ['over', 'van']], [/\bhelpen\b/, ['met', 'bij']], [/\bleveren\b/, ['aan', 'naar']], [/\bwijzen\b/, ['naar', 'op']],
     [/schakel(en|t)? over|overschakel/, ['op', 'naar']], [/afkomstig/, ['uit', 'van']], [/zorgen maken/, ['over', 'om']], [/\berger/, ['aan', 'over']],
-    [/\bbang\b/, ['voor', 'van']], [/\bstemmen\b/, ['op', 'voor']]];
+    [/\bbang\b/, ['voor', 'van']], [/\bstemmen\b/, ['op', 'voor']], [/\bschrijven\b/, ['aan', 'naar']]];
   const alsoOk = (phrase, a) => { const m = ALSO_OK.find(([re, ps]) => re.test(phrase || '') && ps.includes(a)); return m ? m[1].filter(x => x !== a) : []; };
   function prepOptions(a, phrase) {
     const also = alsoOk(phrase, a);
@@ -81,7 +81,7 @@
     if (!m || m.length !== 1) return null;
     return s.replace(re, (all, pre) => pre + '___');
   }
-  function prepItem(phrase, prep, example, en, exampleEn, key) {
+  function prepItem(phrase, prep, example, en, exampleEn, key, diff) {
     // the sentence with the verb (or word) underlined, when the preposition is in it once; else the old way
     const und = example ? prepSentence({ phrase, prep, example }) : null;
     let q = und ? null : example ? blankWord(example, prep) : null;
@@ -96,7 +96,7 @@
     return {
       // typed, not chosen: you write the preposition yourself (the options stay for the Snelrenner-style rounds and the gloss)
       kind: 'choice', eng: 'typ', key: 'vz:' + key, q: (und || esc(q)) + hint, o: prepOptions(prep, phrase), a: prep, alsoOk: alsoOk(phrase, prep).filter(x => x !== prep),
-      x: '<b>' + esc(phrase) + '</b> = ' + esc(en) + (example ? '<br>' + esc(example) : ''), en: exampleEn || '',
+      x: '<b>' + esc(phrase) + '</b> = ' + esc(en) + (example ? '<br>' + esc(example) : '') + (diff || ''), en: exampleEn || '',
     };
   }
 
@@ -2118,7 +2118,7 @@
           { id: 'h' + n + '-uitdrukkingen', label: 'H' + n + ' ' + name + ': uitdrukkingen', build: words(d => pairItems(d.vocab, v => inCh(v) && isIdiom(v))) },
           { id: 'h' + n + '-voorzetsels', label: 'H' + n + ' ' + name + ': werkwoord + voorzetsel', build: d => d.vocab.filter(v => inCh(v) && v.tags.some(isPrepTag)).map(v => {
             const last = v.nl.split(' ').pop();
-            return PREPS.includes(last) && v.example ? prepItem(v.nl, last, v.example, v.en, v.example_en || '', 'onvz:' + v.nl) : null;
+            return PREPS.includes(last) && v.example ? prepItem(v.nl, last, v.example, v.en, v.example_en || '', 'onvz:' + v.nl, v.diff) : null;
           }).filter(Boolean) },
         ];
       }) },
