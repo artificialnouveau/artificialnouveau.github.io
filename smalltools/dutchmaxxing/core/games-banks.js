@@ -2138,7 +2138,6 @@
         { id: 'formeel', label: 'Formeel vragen en schrijven: Zou u mij kunnen vertellen, Naar aanleiding van', build: words(d => bankPairs(L(d.phrases).filter(p => p.cat === 'formal'), 'phf')) },
         { id: 'verbinden', label: 'Verbindingswoorden in een zin: zodra, terwijl, tenzij', build: words(d => bankPairs(L(d.phrases).filter(p => p.cat === 'connectors'), 'phc')) },
         { id: 'chattaal', label: 'Chattaal: ff, idd, mss, sws, m\'n (en hoe je het netjes zegt)', build: d => chooseItems(L(d.gram.chattaal), 'cht') },
-        { id: 'partikels', label: 'Even, maar, eens, hoor, toch, wel, pas: kleine woorden in gesprekken', build: d => chooseItems(L(d.gram.partikels), 'prt') },
         { id: 'ter', label: 'Ter plaatse, ter sprake, ter beschikking: vaste combinaties met ter', zelf: d => zelfItems(d.gram.zelf_ter, 'zter'), build: d => chooseItems(L(d.gram.ter), 'ter') },
       ] },
     { id: 'betoog', group: 'Examen', engine: 'bomb', title: 'Betoog', sub: 'Build an argument: ten eerste / ten tweede / ten slotte, bovendien, enerzijds ... anderzijds, weliswaar ... maar, kortom',
