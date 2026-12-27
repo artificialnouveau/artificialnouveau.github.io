@@ -219,6 +219,11 @@ h1, h2, h3, .sh-logo, .hud-title { font-family: 'Syne', sans-serif; font-weight:
 .bm-opt:hover { background: #fff6c2; transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--ink); }
 .bm-opt:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--ink); }
 .bm-opt .kbd { font-family: 'Space Grotesk', sans-serif; }
+.bm-spell { display: grid; gap: 10px; }
+.bm-spell-q { font: 600 18px/1.4 'Space Grotesk', system-ui, sans-serif; }
+.bm-spell-q b { letter-spacing: .12em; font-size: 22px; }
+.bm-spell-row { display: flex; gap: 10px; }
+.bm-spell-row input { flex: 1; min-width: 0; font: 600 20px 'Space Grotesk', system-ui, sans-serif; padding: 12px 14px; border: var(--line); border-radius: 12px; }
 .bm-opt.ok { background: var(--mondrian-green); color: #fff; animation: burst .4s var(--spring); }
 .bm-opt.bad { background: var(--mondrian-red); color: #fff; }
 

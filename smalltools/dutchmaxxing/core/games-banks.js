@@ -94,7 +94,8 @@
       hint = '<span class="q-hint">' + esc(en) + '</span>';
     }
     return {
-      kind: 'choice', key: 'vz:' + key, q: (und || esc(q)) + hint, o: prepOptions(prep, phrase), a: prep,
+      // typed, not chosen: you write the preposition yourself (the options stay for the Snelrenner-style rounds and the gloss)
+      kind: 'choice', eng: 'typ', key: 'vz:' + key, q: (und || esc(q)) + hint, o: prepOptions(prep, phrase), a: prep, alsoOk: alsoOk(phrase, prep).filter(x => x !== prep),
       x: '<b>' + esc(phrase) + '</b> = ' + esc(en) + (example ? '<br>' + esc(example) : ''), en: exampleEn || '',
     };
   }
@@ -1354,8 +1355,10 @@
       // every option with its English (the table under the answer), from the words these options came from
       const enOf = t => { const l = t.toLowerCase(), m = [p, ...pool].find(z => z.nl.toLowerCase() === l || bareWord(z.nl).toLowerCase() === l); return m ? m.enShort || m.en : ''; };
       const gloss = o.map(t => [t, enOf(t) || GLOSS[glossKey(t)] || '(geen vertaling)']);
+      // spell: the options show with letters missing; after the right pick you type the word in full (up to four words)
+      const target = inSentence ? a : bareWord(a), spell = /\p{L}{4}/u.test(target) && target.split(/\s+/).length <= 4 ? target : null;
       return {
-        kind: 'choice', grad: true, typed, key: p.key, q, o: shuffle(o), a, pair: p, rule: p.rule, order: KIND_ORDER.indexOf(kind),
+        kind: 'choice', grad: true, typed, spell, key: p.key, q, o: shuffle(o), a, pair: p, rule: p.rule, order: KIND_ORDER.indexOf(kind),
         x: inSentence ? x : x + exLine, en: inSentence ? p.exampleEn || '' : '', gloss,
       };
     });
@@ -1578,7 +1581,7 @@
     const conf = [...new Set(pool)].slice(0, 2);
     const q = prepSentence(p) || '<b>' + esc(blankWord(p.phrase, p.prep) || p.phrase + ' ___') + '</b>';
     return {
-      kind: 'choice', key: 'vzr:' + p.id, q: q + ' <span class="q-hint">' + esc(p.en) + '</span>', o: shuffle([p.prep, ...conf]), a: p.prep,
+      kind: 'choice', eng: 'typ', key: 'vzr:' + p.id, q: q + ' <span class="q-hint">' + esc(p.en) + '</span>', o: shuffle([p.prep, ...conf]), a: p.prep,
       x: '<b>' + esc(p.phrase) + '</b> = ' + esc(p.en) + (p.example ? '<br>' + esc(p.example) : '') + (PREP_IDEA[p.prep] ? '<br><span class="x-idea">' + PREP_IDEA[p.prep] + '</span>' : ''),
       en: p.example_en || '', rule: 'Werkwoorden en uitdrukkingen met ' + p.prep, alsoOk: other,
     };
@@ -1997,8 +2000,8 @@
       ] },
     { id: 'voorzetselrenner', group: 'Woorden', engine: 'runner', title: 'Voorzetselrenner', sub: 'Which preposition goes with which verb or phrase, in a whole sentence with the verb underlined.',
       topics: [
-        { id: 'werkwoorden', label: 'Snel: werkwoord + welk voorzetsel?', build: d => prepRunItems(d, p => !isPhrase(p)) },
-        { id: 'uitdrukkingen', label: 'Snel: zijn / hebben + welk voorzetsel?', build: d => prepRunItems(d, isPhrase) },
+        { id: 'werkwoorden', label: 'Werkwoord + voorzetsel: typ het voorzetsel', build: d => prepRunItems(d, p => !isPhrase(p)) },
+        { id: 'uitdrukkingen', label: 'Zijn / hebben + voorzetsel: typ het voorzetsel', build: d => prepRunItems(d, isPhrase) },
         { id: 'verschil', label: 'Verschil: aan / van / over, aan / naar', round: 6, build: d => setItems(d.gram.vz_contrast, 'vzc') },
       ] },
     { id: 'woordkoppel', group: 'Woorden', engine: 'bomb', title: 'Woordkoppel', sub: 'Use each word: fill it into its example sentence, or pick the Dutch for the English. The wrong options are words of the same kind.',

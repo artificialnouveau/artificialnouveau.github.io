@@ -5,6 +5,17 @@
 (function (global) {
   'use strict';
   const { esc } = global.SpeelhalBanks;
+  // a word with about a quarter of its letters hidden (at most three) (never the first letter of a word, words of 1 to 3 letters stay whole),
+  // the same mask every time for the same word, so the options do not change when you look again
+  function maskWord(t) {
+    let h = 0; for (const c of t) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+    return t.replace(/\p{L}+/gu, w => {
+      if (w.length < 4) return w;
+      const chars = [...w], n = Math.min(3, Math.max(1, Math.round(chars.length / 4))), idx = chars.map((_, i) => i).slice(1);
+      for (let k = 0; k < n && idx.length; k++) { h = (h * 1103515245 + 12345) >>> 0; const at = idx.splice(h % idx.length, 1)[0]; chars[at] = '_'; }
+      return chars.join('');
+    });
+  }
   const { Timer, orderText, orderListHtml, el, RM, Sound, Speech, sayBtn, gapHtml, filledHtml, label, blob, floatText, shake, loop, later, Pause, Feedback, showFeedback, showRight, explainHtml, ruleTable } = global.SpeelhalKit;
   const $ = (s, r) => (r || document).querySelector(s);
 
@@ -119,7 +130,8 @@
       optsEl.className = 'bm-opts n' + opts.length + (wide ? ' rows' : '');
       // learning (a word you have not got right yet, it.grad) or reading long options: no fuse and no timer
       calm = wide || !!it.grad || !!it.calm;
-      optsEl.innerHTML = opts.map((o, i) => '<button type="button" class="bm-opt" data-i="' + i + '"><span class="kbd">' + (i + 1) + '</span>' + esc(label(o)) + '</button>').join('');
+      const show = o => it.spell ? maskWord(label(o)) : label(o);
+      optsEl.innerHTML = opts.map((o, i) => '<button type="button" class="bm-opt" data-i="' + i + '"><span class="kbd">' + (i + 1) + '</span>' + esc(show(o)) + '</button>').join('');
       bombEl.classList.remove('boom', 'safe', 'hurry');
       t = 0; live = true;
       T = Math.max(8000, 16000 - S.streak * 450) + Math.min(6000, it.q.replace(/<[^>]+>/g, '').length * 45);
@@ -132,6 +144,7 @@
       if (!live || i >= opts.length) return;
       live = false;
       const it = S.item(), btns = optsEl.querySelectorAll('.bm-opt'), chosen = opts[i];
+      if (chosen === it.a && it.spell) { spellStep(it, btns[i]); return; }
       if (chosen === it.a) {
         btns[i].classList.add('ok'); bombEl.classList.add('safe');
         const cheer = S.right(it);
@@ -139,6 +152,38 @@
         prompt.querySelector('.q').innerHTML = gapHtml(it.q, label(it.a), 'filled');
         later(S, () => showRight(it, gapHtml(it.q, label(it.a), 'filled'), () => { if (S.advance()) setup(); }), RM ? 150 : 450);
       } else explode(label(chosen), btns[i]);
+    }
+    // the right word is picked; now spell it: the masked word stays as the clue, you type it in full
+    function spellStep(it, btn) {
+      btn.classList.add('ok');
+      if (howEl) howEl.textContent = 'Typ het hele woord en druk Enter. De streepjes zijn de letters die ontbreken.';
+      const masked = btn.textContent.replace(/^\d/, '');
+      optsEl.className = 'bm-opts rows';
+      optsEl.innerHTML = '<form class="bm-spell"><div class="bm-spell-q">Goed gekozen. Typ het nu helemaal: <b>' + esc(masked) + '</b></div>' +
+        '<div class="bm-spell-row"><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="80" placeholder="Typ het woord..." aria-label="Typ het woord">' +
+        '<button class="btn" type="submit">Check <span class="kbd">Enter</span></button></div></form>';
+      const form = $('form', optsEl), input = $('input', form);
+      input.focus({ preventScroll: true });
+      form.addEventListener('submit', e => {
+        e.preventDefault();
+        const v = input.value.trim();
+        if (!v) return;
+        input.disabled = true;
+        const ok = grade(v, [it.spell, label(it.a)], { punct: 'all' });
+        if (ok) {
+          bombEl.classList.add('safe');
+          floatText(stage, S.right(it), 'good', 20, 10);
+          const filled = gapHtml(it.q, label(it.a), 'filled');
+          prompt.querySelector('.q').innerHTML = filled;
+          later(S, () => showRight(it, filled, () => { if (S.advance()) setup(); }), RM ? 150 : 450);
+        } else {
+          Sound.bonk();
+          S.wrong(it, v);
+          const filled = gapHtml(it.q, label(it.a), 'filled');
+          prompt.querySelector('.q').innerHTML = filled;
+          later(S, () => showFeedback(explainHtml(it, filled, v + ' (spelling: ' + it.spell + ')'), () => { if (S.advance()) setup(); }), 400);
+        }
+      });
     }
     function explode(given, btn) {
       live = false;
