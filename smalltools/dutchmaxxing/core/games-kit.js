@@ -88,7 +88,8 @@
     return item.topic || 'Overig';
   }
   // an order item as text: words joined into one sentence, or (it.sentences) blocks that are sentences themselves
-  function orderText(it, toks) { return it.sentences ? toks.map(s => /[.!?:]$/.test(s) ? s : s + '.').join(' ') : toks.join(' ') + '.'; }
+  // the end mark follows the English: a question gets ?, an exclamation !, the rest a full stop
+  function orderText(it, toks) { const end = (/[?!]$/.exec(String(it.en || '').trim()) || ['.'])[0]; return it.sentences ? toks.map(s => /[.!?:]$/.test(s) ? s : s + '.').join(' ') : toks.join(' ') + end; }
   // sentence blocks in the correct order, the ones that were in another place marked
   function orderListHtml(it, got) {
     return '<ol class="ord-sent">' + it.t.map((s, i) => '<li' + (got && got[i] !== s ? ' class="bad"' : '') + '>' + esc(s) + '</li>').join('') + '</ol>';
