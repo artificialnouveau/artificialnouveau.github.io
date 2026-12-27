@@ -205,7 +205,8 @@
     let i = 0;
     return q.replace(/___/g, () => gap(fill != null ? parts[i++] : null));
   }
-  function label(o) { return o === 'niets' ? '(niets)' : o; }
+  // '-' in a bank = nothing goes in the gap; shown as (niets). The word niets itself is just a word
+  function label(o) { return o === '-' ? '(niets)' : o; }
   function blob(color, extra) {
     return '<div class="blob ' + (color || '') + ' ' + (extra || '') + '"><span class="eye l"><i></i></span><span class="eye r"><i></i></span><span class="mouth"></span></div>';
   }

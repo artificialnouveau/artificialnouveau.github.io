@@ -1979,7 +1979,7 @@
     // Zinnen
     { id: 'er', group: 'Zinnen', engine: 'bomb', title: 'Er-bom', sub: 'Use er: there is, erop / eraan / ermee, ik heb er twee, ik ben er geweest, and when to say hem / het / ze or op hem instead',
       topics: [
-        { id: 'er-of-niet', label: 'Er of niets', build: d => chooseItems(d.gram.er_of_niet, 'ern', ['er', 'niets']) },
+        { id: 'er-of-niet', label: 'Er of niets', build: d => chooseItems(d.gram.er_of_niet, 'ern', ['er', '-']) },
         { id: 'er-vz', label: 'Er + voorzetsel', zelf: d => zelfItems(d.gram.zelf_er, 'zer'), build: d => chooseItems(d.gram.er_vz, 'ervz') },
         { id: 'verwijzen', label: 'Hem, het, ze of er?', build: d => chooseItems(d.gram.er_verwijzen, 'erv') },
         { id: 'er-getal', label: 'Er bij getal en plaats', build: d => chooseItems(d.gram.er_getal_plaats, 'ergp') },
@@ -2009,7 +2009,6 @@
         { id: 'hun-hen', label: 'Hun / hen / ze', build: d => chooseItems(d.gram.hun_hen, 'hh') },
         { id: 'zich', label: 'Zich (wederkerend)', build: d => chooseItems(d.gram.zich, 'zi') },
         { id: 'deelwoord', label: 'Deelwoord als bijvoeglijk naamwoord: de stijgende prijzen, het gestolen geld', build: d => chooseItems(L(d.gram.deelwoord_adj), 'dwa') },
-        { id: 'ontkenning', label: 'Geen ... meer, nog niet, nog geen, nooit, niemand, niets, nergens', zelf: d => zelfItems(d.gram.zelf_ontkenning, 'zont'), build: d => chooseItems(L(d.gram.ontkenning), 'ont') },
         { id: 'indirect', label: 'Indirecte rede', zelf: d => zelfItems(d.gram.zelf_indirect, 'zind'), build: d => chooseItems(L(d.gram.indirect), 'ind') },
         { id: 'vergelijken', label: 'Vergelijken: kies de vorm, dan of als', zelf: d => zelfItems(d.gram.zelf_vgl, 'zvgl'), build: d => shuffle(chooseItems(L(d.gram.vergelijken), 'vgl').concat(chooseItems(d.gram.dan_als, 'da'))) },
         { id: 'vergelijken-verschil', label: 'Verschil: even / -er / -st', round: 6, build: d => setItems(d.gram.vergelijken_contrast, 'vglc') },
@@ -2139,7 +2138,7 @@
         { id: 'formeel', label: 'Formeel vragen en schrijven: Zou u mij kunnen vertellen, Naar aanleiding van', build: words(d => bankPairs(L(d.phrases).filter(p => p.cat === 'formal'), 'phf')) },
         { id: 'verbinden', label: 'Verbindingswoorden in een zin: zodra, terwijl, tenzij', build: words(d => bankPairs(L(d.phrases).filter(p => p.cat === 'connectors'), 'phc')) },
         { id: 'chattaal', label: 'Chattaal: ff, idd, mss, sws, m\'n (en hoe je het netjes zegt)', build: d => chooseItems(L(d.gram.chattaal), 'cht') },
-        { id: 'partikels', label: 'Even, maar, eens, hoor, toch, wel: kleine woorden in gesprekken', build: d => chooseItems(L(d.gram.partikels), 'prt') },
+        { id: 'partikels', label: 'Even, maar, eens, hoor, toch, wel, pas: kleine woorden in gesprekken', build: d => chooseItems(L(d.gram.partikels), 'prt') },
         { id: 'ter', label: 'Ter plaatse, ter sprake, ter beschikking: vaste combinaties met ter', zelf: d => zelfItems(d.gram.zelf_ter, 'zter'), build: d => chooseItems(L(d.gram.ter), 'ter') },
       ] },
     { id: 'betoog', group: 'Examen', engine: 'bomb', title: 'Betoog', sub: 'Build an argument: ten eerste / ten tweede / ten slotte, bovendien, enerzijds ... anderzijds, weliswaar ... maar, kortom',

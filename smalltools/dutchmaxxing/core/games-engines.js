@@ -485,7 +485,7 @@
         q = gapHtml(it.q);
         const long = String(it.a).split(' ').length > 2;
         hint = long ? 'Typ wat er op de plek van ? hoort (een hele zin).' + (it.en ? ' <i>' + esc(it.en) + '</i>' : '') : 'Typ wat er op de plek van ? hoort.';
-        if ((it.o || []).includes('niets')) hint += ' Hoort er niets? Typ dan een streepje (-).';
+        if ((it.o || []).includes('-')) hint += ' Hoort er niets? Typ dan een streepje (-).';
         input.placeholder = 'Typ je antwoord...';
       }
       prompt.innerHTML = '<div class="q">' + q + '</div><div class="q-hint">' + hint + '</div>';
@@ -508,7 +508,7 @@
         const twin = (S.pool || []).find(p => p.kind === 'pair' && p.nl !== it.nl && glosses(p.en).some(g => mine.has(g)) && tryBoth(pairForms(p.nl)));
         return twin ? { note: 'Ook goed. Hier werd bedoeld: ' + it.nl } : false;
       }
-      if (it.a === 'niets') return /^(-|–|niets|\(niets\)|0)?$/i.test(v) ? 'ok' : false;
+      if (it.a === '-') return /^(-|–|niets|\(niets\)|0)?$/i.test(v) ? 'ok' : false;
       const r = tryBoth([it.a]);
       if (r) return r;
       // a verb that also takes another preposition (helpen met / bij)
@@ -565,7 +565,7 @@
       e.preventDefault();
       const it = S.item();
       // an empty answer only counts when nothing belongs in the gap
-      const canEmpty = it.kind === 'choice' && (it.o || []).includes('niets');
+      const canEmpty = it.kind === 'choice' && (it.o || []).includes('-');
       if (!input.value.trim() && !canEmpty) return;
       submit(input.value.trim() || canEmpty ? input.value : null);
     });
@@ -659,7 +659,7 @@
       if (!S.hard && !ready()) return;
       live = false;
       const ok = it.parts.map((pt, i) => S.hard
-        ? (pt.a === 'niets' ? /^(-|–|niets|\(niets\)|0)?$/i.test(picks[i]) : grade(picks[i], [pt.a], { punct: 'all' }) || grade(picks[i], [pt.a], { punct: 'all', diacritics: true }))
+        ? (pt.a === '-' ? /^(-|–|niets|\(niets\)|0)?$/i.test(picks[i]) : grade(picks[i], [pt.a], { punct: 'all' }) || grade(picks[i], [pt.a], { punct: 'all', diacritics: true }))
         : picks[i] === pt.a);
       const all = ok.every(Boolean);
       if (all) S.right(it);
@@ -667,7 +667,7 @@
       // the sentences stay, each with its right answer; then the comparison
       wrap.innerHTML = '<ol class="ct-list done">' + it.parts.map((pt, i) =>
         '<li class="ct-row ' + (ok[i] ? 'ok' : 'bad') + '"><div class="ct-q">' + gapHtml(esc(pt.q), label(pt.a), 'filled') +
-        (!ok[i] ? ' <span class="ct-was">jij: <s>' + esc(picks[i] ? label(picks[i]) : '(leeg)') + '</s></span>' : '') + ' ' + sayBtn(pt.q.replace('___', pt.a === 'niets' ? '' : pt.a).replace(/\s+/g, ' ')) + '</div>' +
+        (!ok[i] ? ' <span class="ct-was">jij: <s>' + esc(picks[i] ? label(picks[i]) : '(leeg)') + '</s></span>' : '') + ' ' + sayBtn(pt.q.replace('___', pt.a === '-' ? '' : pt.a).replace(/\s+/g, ' ')) + '</div>' +
         (pt.en ? '<div class="ct-en">' + esc(pt.en) + '</div>' : '') + '</li>').join('') + '</ol>' +
         (it.table && it.table.length ? ruleTable({ t: 'Het verschil', h: it.th, r: it.table }) : '') +
         (it.x ? '<div class="fb-x">' + it.x + '</div>' : '') +
