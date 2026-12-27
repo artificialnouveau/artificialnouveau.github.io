@@ -1999,7 +1999,7 @@
       topics: [
         { id: 'werkwoorden', label: 'Snel: werkwoord + welk voorzetsel?', build: d => prepRunItems(d, p => !isPhrase(p)) },
         { id: 'uitdrukkingen', label: 'Snel: zijn / hebben + welk voorzetsel?', build: d => prepRunItems(d, isPhrase) },
-        { id: 'verschil', label: 'Verschil: aan / van / over', round: 6, build: d => setItems(d.gram.vz_contrast, 'vzc') },
+        { id: 'verschil', label: 'Verschil: aan / van / over, aan / naar', round: 6, build: d => setItems(d.gram.vz_contrast, 'vzc') },
       ] },
     { id: 'woordkoppel', group: 'Woorden', engine: 'bomb', title: 'Woordkoppel', sub: 'Use each word: fill it into its example sentence, or pick the Dutch for the English. The wrong options are words of the same kind.',
       topics: [
