@@ -176,6 +176,7 @@
       { title: 'Even, maar, eens, hoor, toch', sub: 'De kleine woorden die een gesprek vriendelijk maken: Kun je even helpen? Kom maar binnen. Het komt goed, hoor. Je komt toch ook?', parts: ['zinnen/partikels'] },
       { title: 'Voorzetsels', sub: 'Welk voorzetsel hoort bij welk werkwoord: in een hele zin, met het werkwoord onderstreept', parts: ['voorzetselrenner/werkwoorden', 'voorzetselrenner/uitdrukkingen', 'voorzetsels/valkuilen'], diff: 'voorzetselrenner/verschil' },
       { title: 'Er en het voorzetsel', sub: 'Wanneer er, erop / eraan, er twee, hem / het / ze of op hem; daarmee, daarop, daarna; en waar er, het, niet en het voorzetsel in de zin staan', parts: ['er/er-of-niet', 'er/er-vz', 'er/verwijzen', 'er/er-getal', 'er/daar-vz', 'er/er-dat', 'zinnenbouwer/het-er', 'zinnenbouwer/er-splitsen'] },
+      { title: 'Daarom, daardoor, nadat, zodat', sub: 'Alle daar-woorden (daarom of daardoor, daarvoor, daarna, daarnaast, daarentegen, daarmee) en de voegwoorden die erop lijken (doordat, zodat, voordat, nadat, terwijl): welk woord, en welke woordvolgorde erna', parts: ['conjuncties/daar-woorden', 'conjuncties/tijd', 'conjuncties/reden', 'conjuncties/voorwaarde'] },
       { title: 'Signaalwoorden', sub: 'Bovendien, echter, daardoor: in de zin en voor het schrijfexamen', parts: ['schrijven/signaalwoorden'] },
       { title: 'Conjuncties', sub: 'Dus, want, toen, nadat, zodra, doordat, zodat, mits, tenzij, hoewel; omdat of daarom, doordat of daardoor: het woord en de woordvolgorde erna', parts: ['conjuncties/tijd', 'conjuncties/reden', 'conjuncties/voorwaarde', 'zinnenbouwer/voegwoorden'], diff: 'conjuncties/verschil' },
       { title: 'Zijn, haar, hun, hen', sub: 'Bezit (zijn / haar / hun) en hun / hen / ze', parts: ['grammatica/zijn-haar', 'grammatica/hun-hen'], diff: 'grammatica/verschil' },
@@ -222,7 +223,7 @@
     'Conjuncties': 'B1', 'Signaalwoorden': 'B2', 'Lezen B1': 'B1', 'Lezen B2': 'B2', 'Voorzetsels': 'B1', 'Er en het voorzetsel': 'B2',
     'Die, dat, wat, waar(over), met wie': 'B1', 'Vergelijken': 'A2', 'Zijn, haar, hun, hen': 'A2', 'Niet / geen, mooi / mooie': 'A2',
     'Woordvolgorde': 'B1', 'Passief': 'B1',
-    'Indirecte rede': 'B1', 'Vaste combinaties met ter': 'B2', 'Hoe laat is het?': 'A2', 'Geen ... meer, nog niet, nergens': 'B1', 'Even, maar, eens, hoor, toch': 'B1', 'Deelwoord als bijvoeglijk naamwoord': 'B2', 'Een betoog opbouwen': 'B2', 'Schrijven: zinnen en brieven': 'B2',
+    'Indirecte rede': 'B1', 'Vaste combinaties met ter': 'B2', 'Daarom, daardoor, nadat, zodat': 'B1', 'Hoe laat is het?': 'A2', 'Geen ... meer, nog niet, nergens': 'B1', 'Even, maar, eens, hoor, toch': 'B1', 'Deelwoord als bijvoeglijk naamwoord': 'B2', 'Een betoog opbouwen': 'B2', 'Schrijven: zinnen en brieven': 'B2',
   };
   const cefrOf = title => CEFR[title] || 'B1';
   const cefrBadge = title => '<span class="sk-cefr cefr-' + cefrOf(title).toLowerCase() + '" title="Niveau ' + cefrOf(title) + '">' + cefrOf(title) + '</span>';

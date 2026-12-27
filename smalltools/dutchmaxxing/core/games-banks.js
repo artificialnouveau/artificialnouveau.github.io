@@ -2051,6 +2051,7 @@
       topics: [
         { id: 'tijd', label: 'Tijd: toen, nadat, zodra ...', zelf: d => zelfItems(d.gram.zelf_tijd, 'ztijd'), build: d => chooseItems(L(d.gram.conj_tijd), 'cjt') },
         { id: 'reden', label: 'Reden en gevolg: omdat, daarom, want, dus', zelf: d => zelfItems(d.gram.zelf_reden, 'zred'), build: d => uniqQ([...chooseItems(L(d.gram.conj_reden), 'cjr'), ...chooseItems(L(d.gram.conj_adverbia), 'cja')]) },
+        { id: 'daar-woorden', label: 'Daar-woorden en voegwoorden: daarom, daardoor, daarvoor, daarna; doordat, zodat, nadat', zelf: d => zelfItems(d.gram.zelf_daar, 'zdaar'), build: d => chooseItems(L(d.gram.daar_woorden), 'dwd') },
         { id: 'voorwaarde', label: 'Voorwaarde en tegenstelling', zelf: d => zelfItems(d.gram.zelf_voorwaarde, 'zvw'), build: d => chooseItems(L(d.gram.conj_voorwaarde), 'cjv') },
         { id: 'verschil', label: 'Verschil: zet naast elkaar', round: 6, build: d => setItems(d.gram.conj_contrast, 'cjc') },
       ] },

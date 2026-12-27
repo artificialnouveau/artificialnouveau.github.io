@@ -54182,5 +54182,431 @@
    "en": "There's a traffic jam on the A12, near Gouda.",
    "rule": "Vaste combinaties met ter"
   }
+ ],
+ "daar_woorden": [
+  {
+   "q": "Ik wil gezonder leven. ___ ga ik elke dag wandelen.",
+   "o": [
+    "Daarom",
+    "Daardoor",
+    "Daarvoor"
+   ],
+   "a": "Daarom",
+   "x": "<ul class=\"x-list\"><li><b>daarom</b> = om die reden: een keuze, iets wat je bewust doet.</li><li><b>daardoor</b> past niet: dat is een gevolg dat vanzelf gebeurt, zonder dat iemand het kiest.</li></ul>",
+   "en": "I want to live more healthily. That's why I go for a walk every day.",
+   "rule": "Daar-woorden: daarom, daardoor, daarvoor, daarna ..."
+  },
+  {
+   "q": "De trein had een uur vertraging. ___ heb ik een taxi genomen.",
+   "o": [
+    "Daarom",
+    "Daardoor",
+    "Daarna"
+   ],
+   "a": "Daarom",
+   "x": "<ul class=\"x-list\"><li>Een taxi nemen is een besluit: <b>daarom</b>.</li><li>Na daarom: eerst het werkwoord, dan het onderwerp: daarom <b>heb ik</b>.</li></ul>",
+   "en": "The train was an hour late. So I took a taxi.",
+   "rule": "Daar-woorden: daarom, daardoor, daarvoor, daarna ..."
+  },
+  {
+   "q": "Er lag ijs op de weg. ___ gebeurden er veel ongelukken.",
+   "o": [
+    "Daardoor",
+    "Daarom",
+    "Daarna"
+   ],
+   "a": "Daardoor",
+   "x": "<ul class=\"x-list\"><li><b>daardoor</b> = door die oorzaak: een gevolg dat niemand wil of kiest.</li><li>Ongelukken kies je niet, dus niet daarom.</li></ul>",
+   "en": "There was ice on the road. As a result, there were many accidents.",
+   "rule": "Daar-woorden: daarom, daardoor, daarvoor, daarna ..."
+  },
+  {
+   "q": "Hij had zich verslapen. ___ miste hij de trein.",
+   "o": [
+    "Daardoor",
+    "Daarom",
+    "Daarvoor"
+   ],
+   "a": "Daardoor",
+   "x": "<ul class=\"x-list\"><li>De trein missen is geen keuze: <b>daardoor</b> (oorzaak en gevolg).</li></ul>",
+   "en": "He had overslept. Because of that, he missed the train.",
+   "rule": "Daar-woorden: daarom, daardoor, daarvoor, daarna ..."
+  },
+  {
+   "q": "Om negen uur begint de les. ___ drink ik nog een kop koffie.",
+   "o": [
+    "Daarvoor",
+    "Daarna",
+    "Daardoor"
+   ],
+   "a": "Daarvoor",
+   "x": "<ul class=\"x-list\"><li><b>daarvoor</b> = voor die tijd, eerder (before that).</li><li><b>daarna</b> = na die tijd (after that).</li></ul>",
+   "en": "The lesson starts at nine. Before that, I have another cup of coffee.",
+   "rule": "Daar-woorden: daarom, daardoor, daarvoor, daarna ..."
+  },
+  {
+   "q": "Wil je een parkeervergunning? ___ moet je een formulier invullen.",
+   "o": [
+    "Daarvoor",
+    "Daarna",
+    "Daarbij"
+   ],
+   "a": "Daarvoor",
+   "x": "<ul class=\"x-list\"><li><b>daarvoor</b> kan ook betekenen: voor dat doel (for that). Voor de vergunning moet je een formulier invullen.</li></ul>",
+   "en": "Do you want a parking permit? For that, you have to fill in a form.",
+   "rule": "Daar-woorden: daarom, daardoor, daarvoor, daarna ..."
+  },
+  {
+   "q": "Je hebt me enorm geholpen. ___ wil ik je bedanken.",
+   "o": [
+    "Daarvoor",
+    "Daarna",
+    "Daaruit"
+   ],
+   "a": "Daarvoor",
+   "x": "<ul class=\"x-list\"><li>bedanken <b>voor</b> iets → <b>daarvoor</b> (for that).</li></ul>",
+   "en": "You helped me enormously. I want to thank you for that.",
+   "rule": "Daar-woorden: daarom, daardoor, daarvoor, daarna ..."
+  },
+  {
+   "q": "Eerst doe ik boodschappen. ___ ga ik koken.",
+   "o": [
+    "Daarna",
+    "Daarvoor",
+    "Daardoor"
+   ],
+   "a": "Daarna",
+   "x": "<ul class=\"x-list\"><li><b>daarna</b> = na dat moment, vervolgens (after that).</li></ul>",
+   "en": "First I'll do the shopping. After that, I'll cook.",
+   "rule": "Daar-woorden: daarom, daardoor, daarvoor, daarna ..."
+  },
+  {
+   "q": "Ik werk vier dagen per week. ___ volg ik een cursus Nederlands.",
+   "o": [
+    "Daarnaast",
+    "Daardoor",
+    "Daarvoor"
+   ],
+   "a": "Daarnaast",
+   "x": "<ul class=\"x-list\"><li><b>daarnaast</b> = ook nog, bovendien (besides, in addition).</li></ul>",
+   "en": "I work four days a week. In addition, I take a Dutch course.",
+   "rule": "Daar-woorden: daarom, daardoor, daarvoor, daarna ..."
+  },
+  {
+   "q": "Er was gisteren een brand in de fabriek. ___ raakten twee mensen gewond.",
+   "o": [
+    "Daarbij",
+    "Daarvoor",
+    "Daarentegen"
+   ],
+   "a": "Daarbij",
+   "x": "<ul class=\"x-list\"><li><b>daarbij</b> = bij die gebeurtenis (in the process, in that incident).</li></ul>",
+   "en": "There was a fire at the factory yesterday. Two people were injured in it.",
+   "rule": "Daar-woorden: daarom, daardoor, daarvoor, daarna ..."
+  },
+  {
+   "q": "Mijn broer houdt van sport. Mijn zus leest ___ liever een boek.",
+   "o": [
+    "daarentegen",
+    "daardoor",
+    "daarom"
+   ],
+   "a": "daarentegen",
+   "x": "<ul class=\"x-list\"><li><b>daarentegen</b> = juist het tegenovergestelde (on the other hand, by contrast).</li><li>Het staat vaak midden in de zin, na het werkwoord.</li></ul>",
+   "en": "My brother loves sport. My sister, on the other hand, prefers to read a book.",
+   "rule": "Daar-woorden: daarom, daardoor, daarvoor, daarna ..."
+  },
+  {
+   "q": "Ik heb een nieuwe laptop gekocht. ___ kan ik ook thuis werken.",
+   "o": [
+    "Daarmee",
+    "Daarna",
+    "Daarentegen"
+   ],
+   "a": "Daarmee",
+   "x": "<ul class=\"x-list\"><li><b>daarmee</b> = met dat ding (with it): met de laptop kan ik thuis werken.</li></ul>",
+   "en": "I bought a new laptop. With it, I can also work from home.",
+   "rule": "Daar-woorden: daarom, daardoor, daarvoor, daarna ..."
+  },
+  {
+   "q": "Hij stelde een moeilijke vraag, maar ik had ___ geen antwoord.",
+   "o": [
+    "daarop",
+    "daarvan",
+    "daarmee"
+   ],
+   "a": "daarop",
+   "x": "<ul class=\"x-list\"><li>een antwoord <b>op</b> iets → <b>daarop</b>.</li></ul>",
+   "en": "He asked a difficult question, but I didn't have an answer to it.",
+   "rule": "Daar-woorden: daarom, daardoor, daarvoor, daarna ..."
+  },
+  {
+   "q": "Ik heb de film gezien, maar ik weet ___ niet veel meer.",
+   "o": [
+    "daarvan",
+    "daarop",
+    "daarmee"
+   ],
+   "a": "daarvan",
+   "x": "<ul class=\"x-list\"><li>iets weten <b>van</b> iets → <b>daarvan</b> (of it, about it).</li></ul>",
+   "en": "I've seen the film, but I don't remember much of it.",
+   "rule": "Daar-woorden: daarom, daardoor, daarvoor, daarna ..."
+  },
+  {
+   "q": "We hebben de cijfers bekeken. ___ blijkt dat de prijzen stijgen.",
+   "o": [
+    "Daaruit",
+    "Daarvoor",
+    "Daarbij"
+   ],
+   "a": "Daaruit",
+   "x": "<ul class=\"x-list\"><li>blijken <b>uit</b> iets → <b>daaruit</b> (from that).</li></ul>",
+   "en": "We have looked at the figures. They show that prices are rising.",
+   "rule": "Daar-woorden: daarom, daardoor, daarvoor, daarna ..."
+  },
+  {
+   "q": "De gemeente wil minder afval op straat. ___ komen er meer afvalbakken.",
+   "o": [
+    "Daartoe",
+    "Daardoor",
+    "Daarna"
+   ],
+   "a": "Daartoe",
+   "x": "<ul class=\"x-list\"><li><b>daartoe</b> = om dat doel te bereiken (to that end). Formeel, B2.</li><li>In spreektaal zeg je: <b>daarom</b> of <b>daarvoor</b>.</li></ul>",
+   "en": "The council wants less litter on the streets. To that end, more bins are being placed.",
+   "rule": "Daar-woorden: daarom, daardoor, daarvoor, daarna ..."
+  },
+  {
+   "q": "Het regende de hele dag. Daarom ___ binnen.",
+   "o": [
+    "bleven we",
+    "we bleven"
+   ],
+   "a": "bleven we",
+   "x": "<ul class=\"x-list\"><li>Na <b>daarom</b> aan het begin: inversie. Eerst het werkwoord, dan het onderwerp: daarom <b>bleven we</b>.</li></ul>",
+   "en": "It rained all day. So we stayed inside.",
+   "rule": "Daar-woorden: daarom, daardoor, daarvoor, daarna ..."
+  },
+  {
+   "q": "De bus kwam niet. Daardoor ___ te laat op mijn werk.",
+   "o": [
+    "kwam ik",
+    "ik kwam"
+   ],
+   "a": "kwam ik",
+   "x": "<ul class=\"x-list\"><li><b>daardoor</b> staat op plek 1, dus het werkwoord op plek 2: daardoor <b>kwam ik</b>.</li></ul>",
+   "en": "The bus did not come. Because of that, I was late for work.",
+   "rule": "Daar-woorden: daarom, daardoor, daarvoor, daarna ..."
+  },
+  {
+   "q": "Eerst ruimen we op. Daarna ___ koffie.",
+   "o": [
+    "drinken we",
+    "we drinken"
+   ],
+   "a": "drinken we",
+   "x": "<ul class=\"x-list\"><li><b>daarna</b> op plek 1: werkwoord op plek 2, dan het onderwerp: daarna <b>drinken we</b>.</li></ul>",
+   "en": "First we'll tidy up. After that, we'll have coffee.",
+   "rule": "Daar-woorden: daarom, daardoor, daarvoor, daarna ..."
+  },
+  {
+   "q": "___ ik had gegeten, ging ik slapen.",
+   "o": [
+    "Nadat",
+    "Daarna"
+   ],
+   "a": "Nadat",
+   "x": "<ul class=\"x-list\"><li><b>nadat</b> is een voegwoord: het begint een bijzin, het werkwoord gaat naar het eind (nadat ik had gegeten).</li><li><b>daarna</b> verbindt twee hoofdzinnen: Ik at. Daarna ging ik slapen.</li></ul>",
+   "en": "After I had eaten, I went to sleep.",
+   "rule": "Daar-woorden: daarom, daardoor, daarvoor, daarna ..."
+  },
+  {
+   "q": "Ik at eerst. ___ ging ik slapen.",
+   "o": [
+    "Daarna",
+    "Nadat"
+   ],
+   "a": "Daarna",
+   "x": "<ul class=\"x-list\"><li>Twee hoofdzinnen: <b>daarna</b> + inversie (ging ik).</li><li><b>nadat</b> kan hier niet: daarna komt geen bijzin.</li></ul>",
+   "en": "I ate first. Then I went to sleep.",
+   "rule": "Daar-woorden: daarom, daardoor, daarvoor, daarna ..."
+  },
+  {
+   "q": "Ik bleef thuis, ___ ik ziek was.",
+   "o": [
+    "omdat",
+    "daarom"
+   ],
+   "a": "omdat",
+   "x": "<ul class=\"x-list\"><li><b>omdat</b> + bijzin (werkwoord aan het eind): omdat ik ziek <b>was</b>.</li><li><b>daarom</b> komt in de zin met het gevolg: Ik was ziek. Daarom bleef ik thuis.</li></ul>",
+   "en": "I stayed at home because I was ill.",
+   "rule": "Daar-woorden: daarom, daardoor, daarvoor, daarna ..."
+  },
+  {
+   "q": "Ik spreek langzaam, ___ iedereen me begrijpt.",
+   "o": [
+    "zodat",
+    "daardoor",
+    "daarom"
+   ],
+   "a": "zodat",
+   "x": "<ul class=\"x-list\"><li><b>zodat</b> = met als doel of gevolg (so that); een voegwoord: iedereen me <b>begrijpt</b> (werkwoord aan het eind).</li><li>Een <b>daar-woord</b> (daardoor, daarom, daarvoor, daarna) begint een hoofdzin met inversie: daardoor <b>kwam ik</b>.</li></ul>",
+   "en": "I speak slowly so that everyone understands me.",
+   "rule": "Daar-woord of voegwoord: daardoor of doordat, daarom of zodat"
+  },
+  {
+   "q": "Ik zet een wekker, ___ ik me niet verslaap.",
+   "o": [
+    "zodat",
+    "daardoor",
+    "nadat"
+   ],
+   "a": "zodat",
+   "x": "<ul class=\"x-list\"><li>Het doel van de wekker: <b>zodat</b> ik me niet verslaap.</li><li>Een <b>voegwoord</b> (doordat, zodat, voordat, nadat, omdat, terwijl) begint een bijzin: het werkwoord gaat naar het eind.</li></ul>",
+   "en": "I set an alarm so that I don't oversleep.",
+   "rule": "Daar-woord of voegwoord: daardoor of doordat, daarom of zodat"
+  },
+  {
+   "q": "Ik sprak heel langzaam. ___ begreep iedereen me.",
+   "o": [
+    "Daardoor",
+    "Zodat",
+    "Doordat"
+   ],
+   "a": "Daardoor",
+   "x": "<ul class=\"x-list\"><li>Een nieuwe hoofdzin met inversie (<b>begreep iedereen</b>): daar hoort een daar-woord bij, <b>daardoor</b>.</li><li>Een <b>voegwoord</b> (doordat, zodat, voordat, nadat, omdat, terwijl) begint een bijzin: het werkwoord gaat naar het eind.</li></ul>",
+   "en": "I spoke very slowly. As a result, everyone understood me.",
+   "rule": "Daar-woord of voegwoord: daardoor of doordat, daarom of zodat"
+  },
+  {
+   "q": "___ de trein vertraging had, kwam ik te laat.",
+   "o": [
+    "Doordat",
+    "Daardoor",
+    "Daarom"
+   ],
+   "a": "Doordat",
+   "x": "<ul class=\"x-list\"><li><b>doordat</b> + bijzin: doordat de trein vertraging <b>had</b> (werkwoord aan het eind).</li><li>Een <b>daar-woord</b> (daardoor, daarom, daarvoor, daarna) begint een hoofdzin met inversie: daardoor <b>kwam ik</b>.</li></ul>",
+   "en": "Because the train was delayed, I was late.",
+   "rule": "Daar-woord of voegwoord: daardoor of doordat, daarom of zodat"
+  },
+  {
+   "q": "De trein had vertraging. ___ kwam ik te laat.",
+   "o": [
+    "Daardoor",
+    "Doordat",
+    "Zodat"
+   ],
+   "a": "Daardoor",
+   "x": "<ul class=\"x-list\"><li>Twee hoofdzinnen: <b>daardoor</b> + inversie (kwam ik).</li><li><b>doordat</b> zou een bijzin beginnen: doordat de trein vertraging had, ...</li></ul>",
+   "en": "The train was delayed. Because of that, I was late.",
+   "rule": "Daar-woord of voegwoord: daardoor of doordat, daarom of zodat"
+  },
+  {
+   "q": "___ je vertrekt, moet je de deur op slot doen.",
+   "o": [
+    "Voordat",
+    "Daarvoor",
+    "Nadat"
+   ],
+   "a": "Voordat",
+   "x": "<ul class=\"x-list\"><li><b>voordat</b> + bijzin: voordat je <b>vertrekt</b>.</li><li><b>daarvoor</b> begint een hoofdzin: Je vertrekt. Daarvoor doe je de deur op slot.</li></ul>",
+   "en": "Before you leave, you have to lock the door.",
+   "rule": "Daar-woord of voegwoord: daardoor of doordat, daarom of zodat"
+  },
+  {
+   "q": "Mijn broer is heel rustig, ___ mijn zus altijd druk is.",
+   "o": [
+    "terwijl",
+    "daarentegen",
+    "zodat"
+   ],
+   "a": "terwijl",
+   "x": "<ul class=\"x-list\"><li><b>terwijl</b> = maar (contrast), een voegwoord: mijn zus altijd druk <b>is</b>.</li><li><b>daarentegen</b> staat in een hoofdzin: Mijn zus is daarentegen altijd druk.</li></ul>",
+   "en": "My brother is very calm, whereas my sister is always busy.",
+   "rule": "Daar-woord of voegwoord: daardoor of doordat, daarom of zodat"
+  },
+  {
+   "q": "___ de vergadering was afgelopen, gingen we lunchen.",
+   "o": [
+    "Nadat",
+    "Daarna",
+    "Zodat"
+   ],
+   "a": "Nadat",
+   "x": "<ul class=\"x-list\"><li><b>nadat</b> + bijzin met het werkwoord aan het eind: nadat de vergadering <b>was afgelopen</b>.</li><li>Daarna kan alleen in een nieuwe hoofdzin: De vergadering was afgelopen. Daarna gingen we lunchen.</li></ul>",
+   "en": "After the meeting had finished, we went for lunch.",
+   "rule": "Daar-woord of voegwoord: daardoor of doordat, daarom of zodat"
+  }
+ ],
+ "zelf_daar": [
+  {
+   "q": "Het regende. We bleven binnen. (Maak één zin met: daarom)",
+   "a": [
+    "Het regende. Daarom bleven we binnen.",
+    "Het regende, daarom bleven we binnen.",
+    "Het regende. We bleven daarom binnen."
+   ],
+   "show": "Het regende. Daarom bleven we binnen.",
+   "x": "<ul class=\"x-list\"><li>daarom + inversie: <b>daarom bleven we</b>.</li></ul>",
+   "en": "It was raining. So we stayed inside.",
+   "rule": "Daar-woorden: daarom, daardoor, daarvoor, daarna ..."
+  },
+  {
+   "q": "Er lag ijs op de weg. Er waren veel ongelukken. (Maak één zin met: daardoor)",
+   "a": [
+    "Er lag ijs op de weg. Daardoor waren er veel ongelukken.",
+    "Er lag ijs op de weg, daardoor waren er veel ongelukken."
+   ],
+   "show": "Er lag ijs op de weg. Daardoor waren er veel ongelukken.",
+   "x": "<ul class=\"x-list\"><li>daardoor + inversie: <b>daardoor waren er</b>.</li></ul>",
+   "en": "There was ice on the road. As a result, there were many accidents.",
+   "rule": "Daar-woorden: daarom, daardoor, daarvoor, daarna ..."
+  },
+  {
+   "q": "Ik doe eerst boodschappen. Ik ga koken. (Maak één zin met: daarna)",
+   "a": [
+    "Ik doe eerst boodschappen. Daarna ga ik koken.",
+    "Ik doe eerst boodschappen, daarna ga ik koken."
+   ],
+   "show": "Ik doe eerst boodschappen. Daarna ga ik koken.",
+   "x": "<ul class=\"x-list\"><li>daarna + inversie: <b>daarna ga ik</b>.</li></ul>",
+   "en": "First I'll do the shopping. After that, I'll cook.",
+   "rule": "Daar-woorden: daarom, daardoor, daarvoor, daarna ..."
+  },
+  {
+   "q": "De les begint om negen uur. Ik drink koffie. (Maak één zin met: daarvoor)",
+   "a": [
+    "De les begint om negen uur. Daarvoor drink ik koffie.",
+    "De les begint om negen uur, daarvoor drink ik koffie."
+   ],
+   "show": "De les begint om negen uur. Daarvoor drink ik koffie.",
+   "x": "<ul class=\"x-list\"><li>daarvoor (= eerder) + inversie: <b>daarvoor drink ik</b>.</li></ul>",
+   "en": "The lesson starts at nine. Before that, I drink coffee.",
+   "rule": "Daar-woorden: daarom, daardoor, daarvoor, daarna ..."
+  },
+  {
+   "q": "Ik werk vier dagen. Ik volg een cursus. (Maak één zin met: daarnaast)",
+   "a": [
+    "Ik werk vier dagen. Daarnaast volg ik een cursus.",
+    "Ik werk vier dagen, daarnaast volg ik een cursus."
+   ],
+   "show": "Ik werk vier dagen. Daarnaast volg ik een cursus.",
+   "x": "<ul class=\"x-list\"><li>daarnaast + inversie: <b>daarnaast volg ik</b>.</li></ul>",
+   "en": "I work four days. In addition, I take a course.",
+   "rule": "Daar-woorden: daarom, daardoor, daarvoor, daarna ..."
+  },
+  {
+   "q": "Mijn broer houdt van sport. Mijn zus leest liever. (Maak één zin met: daarentegen)",
+   "a": [
+    "Mijn broer houdt van sport. Mijn zus leest daarentegen liever.",
+    "Mijn broer houdt van sport. Mijn zus daarentegen leest liever.",
+    "Mijn broer houdt van sport. Daarentegen leest mijn zus liever."
+   ],
+   "show": "Mijn broer houdt van sport. Mijn zus leest daarentegen liever.",
+   "x": "<ul class=\"x-list\"><li>daarentegen staat meestal midden in de zin: mijn zus leest <b>daarentegen</b> liever.</li></ul>",
+   "en": "My brother loves sport. My sister, by contrast, prefers reading.",
+   "rule": "Daar-woorden: daarom, daardoor, daarvoor, daarna ..."
+  }
  ]
 }
