@@ -1314,9 +1314,34 @@
   // an example of several lines: the question shows only the line with the hidden word (the other lines would give it away)
   function hiddenIn(p, verbs) {
     const lines = String(p.example || '').split('\n');
-    if (lines.length < 2) return hiddenIn1(p, verbs);
-    for (const l of lines) { const h = hiddenIn1(Object.assign({}, p, { example: l }), verbs); if (h) return h; }
+    if (lines.length < 2) return hiddenIn1(p, verbs) || hiddenFuzzy(p, verbs);
+    for (const l of lines) { const q = Object.assign({}, p, { example: l }), h = hiddenIn1(q, verbs) || hiddenFuzzy(q, verbs); if (h) return h; }
     return null;
+  }
+  // last try: find each main word of the phrase in the sentence, also conjugated or split (iets voordoen: deed ... voor),
+  // and hide them all; only when every main word is found (else the question shows the English sentence)
+  const SKIP_W = new Set(['iets', 'iemand', 'zich', 'ergens', 'de', 'het', 'een', 'er', 'je', 'jezelf', 'zichzelf', 'elkaar']);
+  function hiddenFuzzy(p, verbs) {
+    const ex = p.example;
+    if (!ex || /<|___/.test(ex)) return null;
+    const words = bareWord(p.nl).replace(/[()]/g, ' ').split(/[\s/]+/).filter(w => w.length >= 3 && !SKIP_W.has(w.toLowerCase()) && !PREPS.includes(w.toLowerCase()));
+    if (!words.length) return null;
+    const toks = [...ex.matchAll(/\p{L}+/gu)].map(m => ({ w: m[0], lw: m[0].toLowerCase(), at: m.index, used: false }));
+    for (const w of words) {
+      const lw = w.toLowerCase();
+      const pt = /en$/.test(lw) ? PARTICLES.filter(x => lw.startsWith(x) && lw.length - x.length >= 4).sort((a, b) => b.length - a.length)[0] : null;
+      const base = pt ? lw.slice(pt.length) : lw;
+      const forms = new Set([lw, base].concat(/en$/.test(base) ? verbForms(base, verbs || []) : []).map(f => String(f).toLowerCase()));
+      if (pt) [...forms].forEach(f => forms.add(pt + f));
+      const stem = lw.slice(0, Math.max(4, lw.length - 3));
+      const t = toks.find(t => !t.used && (forms.has(t.lw) || t.lw.startsWith(stem)));
+      if (!t) return null;
+      t.used = true;
+      if (pt && !t.lw.startsWith(pt)) { const q = toks.find(x => !x.used && x.at > t.at && x.lw === pt); if (q) q.used = true; }
+    }
+    let out = '', i = 0;
+    toks.filter(t => t.used).forEach(t => { out += esc(ex.slice(i, t.at)) + hideSpan(t.w); i = t.at + t.w.length; });
+    return out + esc(ex.slice(i));
   }
   function hiddenIn1(p, verbs) {
     const ex = p.example;
