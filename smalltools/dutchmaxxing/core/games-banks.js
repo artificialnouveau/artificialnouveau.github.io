@@ -31,6 +31,10 @@
       fetchJSON('data/game-rules.json'),
       fetchJSON('data/phrases.json'),
     ]).then(([[verbs, preps], vocab, gram, rules, phrases]) => {
+      // a few vocabulary examples hold several sentences joined with <br> and bold tags (for the word list page):
+      // here they become plain lines, one sentence per line (css white-space: pre-line shows them)
+      const plain = t => String(t).replace(/<br\s*\/?>/gi, '\n').replace(/<[^>]+>/g, '').replace(/[ \t]*\n[ \t]*/g, '\n').trim();
+      vocab = vocab.map(v => /<[a-z/]/i.test((v.example || '') + (v.example_en || '')) ? Object.assign({}, v, { example: plain(v.example || ''), example_en: plain(v.example_en || '') }) : v);
       // English for the verb hints: verbs.json first, then the vocabulary list
       vocab.forEach(v => { const m = /^(?:zich )?([a-zë]+en|[a-z]+n)$/.exec(v.nl || ''); if (m && v.en && !VERB_EN[m[1]]) VERB_EN[m[1]] = v.en.split(' / ')[0]; });
       verbs.forEach(v => { if (v.en) VERB_EN[v.inf] = v.en; VERB_BY_INF[v.inf] = v; });
@@ -1315,7 +1319,14 @@
   // the vocabulary note as bullet points: one per sentence or per ';' part, without the chapter label (Op Niveau H1, H4.)
   const noteBullets = n => String(n || '').replace(/^\s*Op Niveau[^.]*\.\s*/i, '').split(/(?<=\.)\s+(?=[A-Z(])|;\s+/).map(t => t.trim().replace(/\.$/, '')).filter(Boolean);
   // the example sentence with the word (every part of it: nam ... waar) hidden, as a clue when the word is asked from the English
+  // an example of several lines: the question shows only the line with the hidden word (the other lines would give it away)
   function hiddenIn(p, verbs) {
+    const lines = String(p.example || '').split('\n');
+    if (lines.length < 2) return hiddenIn1(p, verbs);
+    for (const l of lines) { const h = hiddenIn1(Object.assign({}, p, { example: l }), verbs); if (h) return h; }
+    return null;
+  }
+  function hiddenIn1(p, verbs) {
     const ex = p.example;
     if (!ex || /<|___|\s\/\s/.test(ex)) return null;
     for (const c of typeForms(p, verbs || [])) {
@@ -1368,7 +1379,7 @@
       const x = '<ul class="x-list x-word"><li><b>' + esc(p.nl) + '</b> = ' + esc(p.en) + '</li>' + (p.use ? '' : noteBullets(p.note).map(t => '<li>' + esc(t) + '</li>').join('')) + '</ul>' + useHtml(p);
       const g = kind !== 'phrase' && gapped(firstSentence(p.example), w);
       // asked from the English, the example sentence (and its English) goes under the answer, so you see the word in use
-      const flat = t => String(t || '').replace(/<br\s*\/?>/g, ' / ').replace(/<[^>]+>/g, '').trim();
+      const flat = t => String(t || '').replace(/<br\s*\/?>/g, '\n').replace(/<[^>]+>/g, '').trim();
       const exLine = p.example ? '<div class="x-use x-ex"><span class="x-use-h">In een zin:</span> ' + esc(flat(p.example)) + (p.exampleEn ? '<br><i>' + esc(flat(p.exampleEn)) + '</i>' : '') + '</div>' : '';
       const typed = g ? {
         kind: 'write', html: true, eng: 'typ', key: p.key, pair: p, rule: p.rule, order: KIND_ORDER.indexOf(kind),
