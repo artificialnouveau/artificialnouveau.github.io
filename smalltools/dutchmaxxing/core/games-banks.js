@@ -37,6 +37,8 @@
       // Dutch word -> English, for the word table under a word choice (gloss)
       vocab.forEach(v => { const k = glossKey(v.nl); if (k && v.en && !GLOSS[k]) GLOSS[k] = String(v.en).split(' / ')[0]; });
       verbs.forEach(v => { if (v.en && !GLOSS[v.inf]) GLOSS[v.inf] = v.en; });
+      // words that are in no list (signaalwoorden, conjunctions, verb forms): data/grammar-games.json gloss_extra
+      Object.entries(gram.gloss_extra || {}).forEach(([k, e]) => { if (!GLOSS[k]) GLOSS[k] = e; });
       Object.assign(VERB_ZIN, gram.verb_zin || {});
       Object.assign(VERB_ZIN_EN, gram.verb_en || {});
       return { verbs, preps, vocab, gram, rules, phrases };
@@ -1395,7 +1397,7 @@
       }
       // every option with its English (the table under the answer), from the words these options came from
       const enOf = t => { const l = t.toLowerCase(), m = [p, ...pool].find(z => z.nl.toLowerCase() === l || bareWord(z.nl).toLowerCase() === l); return m ? m.enShort || m.en : ''; };
-      const gloss = o.map(t => [t, enOf(t) || GLOSS[glossKey(t)] || '(geen vertaling)']);
+      const gloss = o.map(t => [t, enOf(t) || GLOSS[glossKey(t)] || '']);
       // spell: the options show with letters missing; after the right pick you type the word in full (up to four words)
       const target = inSentence ? a : bareWord(a), spell = /\p{L}{4}/u.test(target) && target.split(/\s+/).length <= 4 ? target : null;
       return {
@@ -2159,8 +2161,8 @@
       topics: OP_NIVEAU.flatMap(([n, name]) => {
         const inCh = v => chaptersOf(v).includes(n);
         return [
-          { id: 'h' + n + '-woorden', label: 'H' + n + ' ' + name + ': woorden', build: words(d => pairItems(d.vocab, v => inCh(v) && !isIdiom(v))) },
-          { id: 'h' + n + '-uitdrukkingen', label: 'H' + n + ' ' + name + ': uitdrukkingen', build: words(d => pairItems(d.vocab, v => inCh(v) && isIdiom(v))) },
+          { id: 'h' + n + '-woorden', label: 'H' + n + ' ' + name + ': woorden', build: words(d => pairItems(d.vocab, v => inCh(v) && !isIdiom(v) && !v.tags.some(isPrepTag))) },
+          { id: 'h' + n + '-uitdrukkingen', label: 'H' + n + ' ' + name + ': uitdrukkingen', build: words(d => pairItems(d.vocab, v => inCh(v) && isIdiom(v) && !v.tags.some(isPrepTag))) },
           { id: 'h' + n + '-voorzetsels', label: 'H' + n + ' ' + name + ': werkwoord + voorzetsel', build: d => d.vocab.filter(v => inCh(v) && v.tags.some(isPrepTag)).map(v => {
             const last = v.nl.split(' ').pop();
             return PREPS.includes(last) && v.example ? prepItem(v.nl, last, v.example, v.en, v.example_en || '', 'onvz:' + v.nl, v.diff) : null;
@@ -2244,7 +2246,7 @@
     const opts = it.o.map(o => String(o).replace(/<[^>]+>/g, '').trim());
     if (opts.some(o => !o || o.split(/\s+/).length > 3)) return;
     const rows = opts.map(o => [o, GLOSS[glossKey(o)] || '']);
-    if (rows.filter(r => r[1]).length >= 2) it.gloss = rows.map(r => [r[0], r[1] || '(geen vertaling)']);
+    if (rows.filter(r => r[1]).length >= 2) it.gloss = rows.map(r => [r[0], r[1] || '']);
   }
 
   // Zwaar (type it all yourself) only where the questions are whole sentences; topics of single words or forms
