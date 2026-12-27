@@ -39,11 +39,26 @@
     set(slug, c) { const all = store.get('games.cover', {}); all[slug] = c; store.set('games.cover', all); },
     mark(slug, key) { const c = this.get(slug); if (!c.keys.includes(key)) { c.keys.push(key); this.set(slug, c); } },
   };
+  // how well you know each word (games.wordlvl = { key: n }): +1 for a right answer without a hint, back to 0 after a mistake.
+  // 0-1: choose (and spell); 2-3: type it, with a hint if you want; 4+: type it, no hint (zit erin)
+  const WORD_TYPE = 2, WORD_KNOWN = 4, COVER_ROUND = 15; // a word list round: 15 words
+  const WordLvl = {
+    all() { return store.get('games.wordlvl', {}); },
+    get(k) { return this.all()[k]; },
+    mark(k, ok, helped) { const a = this.all(), n = a[k] || 0; a[k] = ok ? (helped ? n : Math.min(n + 1, 9)) : 0; store.set('games.wordlvl', a); },
+  };
+  const isWordItem = it => !!(it.grad || it.zelfWord || it.kind === 'pair' || (it.kind === 'write' && it.pair));
+  // a word you picked right twice comes as a typed question from now on (same question, you type the answer)
+  function promoteWord(it) {
+    if (!it.grad || !it.pair || (WordLvl.get(it.key) || 0) < WORD_TYPE) return it;
+    return Object.assign({}, it, { eng: 'typ', promoted: true, noHint: WordLvl.get(it.key) >= WORD_KNOWN });
+  }
   // returns the cheer to float over the game: Goed! or a streak
   // helped: right with a hint (Zwaar), so a saved mistake stays saved until you get it without help
   Session.prototype.right = function (item, helped) {
     this.streak++; this.bestStreak = Math.max(this.bestStreak, this.streak); this.correct++;
     if (this.cover) Cover.mark(this.cover, item.key);
+    if (isWordItem(item)) WordLvl.mark(item.key, true, helped);
     this.log.push({ item, ok: true });
     const gid = item.gameId || this.game.id;
     if (!helped) { Misses.clear(gid, item.key); Patterns.improve(gid, item); }
@@ -55,6 +70,7 @@
   Session.prototype.wrong = function (item, given, keepHeart) {
     this.streak = 0; if (!keepHeart) this.hearts--;
     if (this.cover) Cover.mark(this.cover, item.key);
+    if (isWordItem(item)) WordLvl.mark(item.key, false);
     const gid = item.gameId || this.game.id;
     const pattern = Patterns.record(GAMES.find(g => g.id === gid) || this.game, item, given);
     this.log.push({ item, ok: false, given, pattern });
@@ -305,17 +321,18 @@
     const N = test ? TEST_N[testKind] : 15;
     const oneTask = l => (l[0] && l[0].engine === 'opdracht' ? l.slice(0, 1) : l); // one exam task, so the round keeps its length
     const lists = (test && testKind === 'groep' ? test.rows.map(r => takeTurns(r.parts.map(partList).map(oneTask).filter(l => l.length), 99)) : row.parts.map(partList).map(oneTask)).filter(l => l.length);
-    // a word list card: a third of the list per round, words you have not had yet first, so three rounds cover it all
+    // a word list card: 15 words per round, words you have not had yet first
     const cover = !test && row.cover;
     let out;
     if (cover) {
-      const all = lists.flat(), total = all.length, per = Math.ceil(total / 3);
+      const all = lists.flat(), total = all.length, per = Math.min(COVER_ROUND, total);
       const have = new Set(Cover.get(slug).keys.filter(k => all.some(it => it.key === k)));
       if (have.size >= total) have.clear(); // the whole list done: a new cycle
-      Cover.set(slug, { keys: [...have], total });
-      const fresh = shuffle(all.filter(it => !have.has(it.key))), old = shuffle(all.filter(it => have.has(it.key)));
+      Cover.set(slug, { keys: [...have], total, all: all.map(it => it.key) });
+      const lv = WordLvl.all(), fresh = shuffle(all.filter(it => !have.has(it.key))), old = shuffle(all.filter(it => have.has(it.key))).sort((x, y) => (lv[x.key] || 0) - (lv[y.key] || 0)); // then the weakest words
       out = fresh.concat(old).slice(0, per);
     } else out = takeTurns(lists, N);
+    if (!hard && !test) out = out.map(promoteWord);
     if (!out.length) { alert('Hier staan nog geen oefeningen in.'); location.hash = '#/'; return; }
     // the same kind of game together, so the screen does not change after every question
     const engKey = it => it.eng || it.engine; // a typed item inside a choice game (eng) counts as its own kind
@@ -366,7 +383,14 @@
   function coverLine(row) {
     if (!row.cover) return '';
     const c = Cover.get(slugOf(row.title));
-    return '<p class="sk-cover">' + (c.total ? 'Gezien: <b>' + Math.min(c.keys.length, c.total) + ' van ' + c.total + '</b> woorden. Elke ronde is een derde van de lijst, eerst de woorden die je nog niet had: na drie rondes heb je alles gehad.' : 'Elke ronde is een derde van de lijst, eerst de woorden die je nog niet had: na drie rondes heb je alles gehad.') + '</p>';
+    if (c.all && c.all.length) {
+      // per word: nieuw (never answered), bezig (answered, not yet typed right twice), zit erin (typed right without a hint)
+      const lv = WordLvl.all(); let nw = 0, busy = 0, known = 0;
+      c.all.forEach(k => { const n = lv[k]; if (n == null) nw++; else if (n >= WORD_KNOWN) known++; else busy++; });
+      return '<p class="sk-cover sk-wl"><span class="wl-n">Nieuw <b>' + nw + '</b></span><span class="wl-b">Bezig <b>' + busy + '</b></span><span class="wl-k">Zit erin <b>' + known + '</b></span></p>' +
+        '<p class="sk-cover">Elke ronde heeft ' + COVER_ROUND + ' woorden, eerst de woorden die je nog niet had. Twee keer goed gekozen? Dan typ je het woord voortaan zelf. Zit erin = vier keer goed, zonder hint.</p>';
+    }
+    return '<p class="sk-cover">' + (c.total ? 'Gezien: <b>' + Math.min(c.keys.length, c.total) + ' van ' + c.total + '</b> woorden. Elke ronde heeft ' + COVER_ROUND + ' woorden, eerst de woorden die je nog niet had.' : 'Elke ronde heeft ' + COVER_ROUND + ' woorden, eerst de woorden die je nog niet had.') + '</p>';
   }
   // "Werk hieraan": every topic with its score, filterable by score band and group, resettable
   // filter: games.focusSel = { sel: [chosen levels and score bands], desc }. Nothing chosen in a row = all of that row;
@@ -577,6 +601,7 @@
     if (!items.length) { alert('Hier staan nog geen oefeningen in.'); location.hash = '#/'; return; }
     // Zwaar on a word question: type the Dutch for the English (the pair it was made from); topics without Zwaar (de / het) stay out
     if (hard) items = items.filter(it => !modeNoHard(game, it.topicId)).map(it => it.typed || it.pair ? Object.assign({}, it.typed || it.pair, { topic: it.topic, topicId: it.topicId, gameId: it.gameId }) : it);
+    else items = items.map(promoteWord);
     const pool = items;
     const n = topic && topic.round ? topic.round : ENGINES[hard ? 'typ' : game.engine].round;
     if (!topic && items.some(it => it.kind === 'set')) {

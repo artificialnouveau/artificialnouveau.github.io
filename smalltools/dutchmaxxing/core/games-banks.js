@@ -31,10 +31,11 @@
       fetchJSON('data/game-rules.json'),
       fetchJSON('data/phrases.json'),
     ]).then(([[verbs, preps], vocab, gram, rules, phrases]) => {
-      // a few vocabulary examples hold several sentences joined with <br> and bold tags (for the word list page):
-      // here they become plain lines, one sentence per line (css white-space: pre-line shows them)
+      // a few vocabulary examples and notes hold <br>, bold and italic tags (for the word list page):
+      // here they become plain text, one sentence per line, one sentence per line (css white-space: pre-line shows them)
       const plain = t => String(t).replace(/<br\s*\/?>/gi, '\n').replace(/<[^>]+>/g, '').replace(/[ \t]*\n[ \t]*/g, '\n').trim();
-      vocab = vocab.map(v => /<[a-z/]/i.test((v.example || '') + (v.example_en || '')) ? Object.assign({}, v, { example: plain(v.example || ''), example_en: plain(v.example_en || '') }) : v);
+      const TXT = ['example', 'example_en', 'note', 'diff', 'en'];
+      vocab = vocab.map(v => TXT.some(k => /<[a-z/]/i.test(v[k] || '')) ? Object.assign({}, v, Object.fromEntries(TXT.filter(k => v[k]).map(k => [k, plain(v[k])]))) : v);
       // English for the verb hints: verbs.json first, then the vocabulary list
       vocab.forEach(v => { const m = /^(?:zich )?([a-zë]+en|[a-z]+n)$/.exec(v.nl || ''); if (m && v.en && !VERB_EN[m[1]]) VERB_EN[m[1]] = v.en.split(' / ')[0]; });
       verbs.forEach(v => { if (v.en) VERB_EN[v.inf] = v.en; VERB_BY_INF[v.inf] = v; });
@@ -1436,7 +1437,8 @@
     });
   }
   const words = build => d => wordQuestions(build(d), d.gram.phrase_use, d.verbs);
-  const useHtml = p => (p.lit ? '<div class="x-use x-lit"><span class="x-use-h">Letterlijk:</span> ' + p.lit.replace(/^\s*Letterlijk:\s*/i, '') + '</div>' : '') +
+  // the memory hook: Letterlijk (the literal picture) or Onthoud het zo (word parts, a false friend, a link to English)
+  const useHtml = p => (p.lit ? '<div class="x-use x-lit"><span class="x-use-h">' + (/^\s*Letterlijk:/i.test(p.lit) ? 'Letterlijk:' : 'Onthoud het zo:') + '</span> ' + p.lit.replace(/^\s*Letterlijk:\s*/i, '') + '</div>' : '') +
     (p.use ? '<div class="x-use"><span class="x-use-h">Zo gebruik je het:</span> ' + p.use + '</div>' : '');
 
   // B2 skills: typed sentences, dictation, speaking and reading

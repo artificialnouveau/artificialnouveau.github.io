@@ -1051,3 +1051,9 @@ body.no-timer .timer, body.no-timer .bm-fuse { visibility: hidden; }
 
 /* example sentences and translations with several sentences: one per line */
 .fb-en, .mt-ex, .x-use, .q-ctx, .ct-en { white-space: pre-line; }
+
+/* per-word progress on a word list card */
+.sk-wl { display: flex; gap: 8px; flex-wrap: wrap; }
+.sk-wl span { padding: 2px 8px; border-radius: 6px; font-size: 13px; }
+.wl-n { background: #eee; } .wl-b { background: #fbe9b7; } .wl-k { background: #c9ecd5; }
+.ty-lvl { margin-top: 4px; font-style: italic; }

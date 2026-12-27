@@ -7,6 +7,25 @@
   const { esc } = global.SpeelhalBanks;
   // a word with about a quarter of its letters hidden (at most three) (never the first letter of a word, words of 1 to 3 letters stay whole),
   // the same mask every time for the same word, so the options do not change when you look again
+  // choose, then spell, for any choice with a real word as the answer (not op / er / het, not whole sentences):
+  // { word, maskOpts } or null. Look-alike options (werkte / werkde) stay whole on the buttons, since the gaps
+  // could hide the very letter that differs; the gaps then show only in the typing step
+  function autoSpell(it, opts) {
+    if (it.kind !== 'choice' || it.wide || it.noSpell) return null;
+    const a = String(label(it.a)).trim(), ws = s => String(label(s)).trim().split(/\s+/);
+    if (it.a === '-' || opts.includes('-') || a.length > 30 || ws(a).length > 3 || !ws(a).some(w => [...w].filter(c => /\p{L}/u.test(c)).length >= 5)) return null;
+    if (opts.some(o => ws(o).length > 3)) return null;
+    const lab = opts.map(o => String(label(o)).toLowerCase());
+    const near = lab.some((x, i) => lab.some((y, k) => k > i && editDist(x, y) <= 2));
+    const masked = opts.map(o => maskWord(String(label(o))).toLowerCase());
+    return { word: a, maskOpts: !near && new Set(masked).size === masked.length };
+  }
+  function editDist(a, b) {
+    if (Math.abs(a.length - b.length) > 2) return 9;
+    let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+    for (let i = 1; i <= a.length; i++) { const cur = [i]; for (let k = 1; k <= b.length; k++) cur[k] = Math.min(prev[k] + 1, cur[k - 1] + 1, prev[k - 1] + (a[i - 1] === b[k - 1] ? 0 : 1)); prev = cur; }
+    return prev[b.length];
+  }
   function maskWord(t) {
     let h = 0; for (const c of t) h = (h * 31 + c.charCodeAt(0)) >>> 0;
     return t.replace(/\p{L}+/gu, w => {
@@ -116,7 +135,7 @@
       '<div class="bm-body"><span class="eye l"><i></i></span><span class="eye r"><i></i></span><span class="bm-shine"></span></div></div>' +
       '<div class="bm-opts"></div>');
     field.appendChild(stage);
-    let wide = false, calm = false;
+    let wide = false, calm = false, auto = null;
     const howEl = document.getElementById('stageHow'), howText = howEl ? howEl.textContent : '';
     const optsEl = $('.bm-opts', stage), fuse = $('.bm-fuse i', stage), spark = $('.bm-spark', stage), bombEl = $('.bm-bomb', stage);
     let opts = [], t = 0, T = 15000, live = false;
@@ -130,7 +149,8 @@
       optsEl.className = 'bm-opts n' + opts.length + (wide ? ' rows' : '');
       // learning (a word you have not got right yet, it.grad) or reading long options: no fuse and no timer
       calm = wide || !!it.grad || !!it.calm;
-      const show = o => it.spell ? maskWord(label(o)) : label(o);
+      auto = it.spell ? null : autoSpell(it, opts);
+      const show = o => it.spell || (auto && auto.maskOpts) ? maskWord(label(o)) : label(o);
       optsEl.innerHTML = opts.map((o, i) => '<button type="button" class="bm-opt" data-i="' + i + '"><span class="kbd">' + (i + 1) + '</span>' + esc(show(o)) + '</button>').join('');
       bombEl.classList.remove('boom', 'safe', 'hurry');
       t = 0; live = true;
@@ -144,7 +164,7 @@
       if (!live || i >= opts.length) return;
       live = false;
       const it = S.item(), btns = optsEl.querySelectorAll('.bm-opt'), chosen = opts[i];
-      if (chosen === it.a && it.spell) { spellStep(it, btns[i]); return; }
+      if (chosen === it.a && (it.spell || auto)) { spellStep(it, btns[i]); return; }
       if (chosen === it.a) {
         btns[i].classList.add('ok'); bombEl.classList.add('safe');
         const cheer = S.right(it);
@@ -157,7 +177,7 @@
     function spellStep(it, btn) {
       btn.classList.add('ok');
       if (howEl) howEl.textContent = 'Typ het hele woord en druk Enter. De streepjes zijn de letters die ontbreken.';
-      const masked = btn.textContent.replace(/^\d/, '');
+      const want = it.spell || auto.word, masked = it.spell ? btn.textContent.replace(/^\d/, '') : maskWord(auto.word);
       optsEl.className = 'bm-opts rows';
       optsEl.innerHTML = '<form class="bm-spell"><div class="bm-spell-q">Goed gekozen. Typ het nu helemaal: <b>' + esc(masked) + '</b></div>' +
         '<div class="bm-spell-row"><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="80" placeholder="Typ het woord..." aria-label="Typ het woord">' +
@@ -169,7 +189,7 @@
         const v = input.value.trim();
         if (!v) return;
         input.disabled = true;
-        const ok = grade(v, [it.spell, label(it.a)], { punct: 'all' });
+        const ok = grade(v, [want, label(it.a)], { punct: 'all' });
         if (ok) {
           bombEl.classList.add('safe');
           floatText(stage, S.right(it), 'good', 20, 10);
@@ -181,7 +201,7 @@
           S.wrong(it, v);
           const filled = gapHtml(it.q, label(it.a), 'filled');
           prompt.querySelector('.q').innerHTML = filled;
-          later(S, () => showFeedback(explainHtml(it, filled, v + ' (spelling: ' + it.spell + ')'), () => { if (S.advance()) setup(); }), 400);
+          later(S, () => showFeedback(explainHtml(it, filled, v + ' (spelling: ' + want + ')'), () => { if (S.advance()) setup(); }), 400);
         }
       });
     }
@@ -443,7 +463,7 @@
     // A right answer after a hint still counts, without the Zwaar bonus.
     const HINTS = 2;
     function answerText(it) {
-      return it.kind === 'order' ? it.t.join(' ') : it.kind === 'pair' ? it.nl : it.kind === 'write' ? it.show : label(it.a);
+      return it.kind === 'order' ? it.t.join(' ') : it.kind === 'pair' ? it.nl : it.kind === 'write' ? it.show : it.promoted && it.spell ? it.spell : label(it.a);
     }
     function masked(text, half) {
       return text.split(' ').map(w => {
@@ -453,7 +473,7 @@
       }).join('  ');
     }
     function hintHtml(it, step) {
-      if (step === 1 && it.kind === 'choice') return 'Kies uit: <b>' + shuffle(it.o).map(o => esc(label(o))).join('</b> / <b>') + '</b>';
+      if (step === 1 && it.kind === 'choice' && !it.promoted) return 'Kies uit: <b>' + shuffle(it.o).map(o => esc(label(o))).join('</b> / <b>') + '</b>';
       if (step === 1 && it.kind === 'order') return 'De woorden: <b>' + shuffle(it.t.slice()).map(esc).join('</b> &middot; <b>') + '</b>';
       return (step === 1 ? 'Eerste letters: ' : 'Half: ') + '<span class="ty-mask">' + esc(masked(answerText(it), step === 2)) + '</span>';
     }
@@ -490,7 +510,8 @@
       }
       prompt.innerHTML = '<div class="q">' + q + '</div><div class="q-hint">' + hint + '</div>';
       input.value = ''; input.disabled = false; input.focus({ preventScroll: true });
-      hints = 0; hintBtn.textContent = 'Hint'; hintBtn.disabled = false;
+      hints = 0; hintBtn.textContent = 'Hint'; hintBtn.disabled = false; hintBtn.hidden = !!it.noHint;
+      if (it.promoted) prompt.insertAdjacentHTML('beforeend', '<div class="q-hint ty-lvl">' + (it.noHint ? 'Dit woord ken je goed: typ het zonder hint.' : 'Je hebt dit woord twee keer goed gekozen: typ het nu zelf.') + '</div>');
       live = true;
     }
     // 'ok' | 'accent' (right but accents off) | { note } (right, with a remark) | false
@@ -511,6 +532,8 @@
       if (it.a === '-') return /^(-|–|niets|\(niets\)|0)?$/i.test(v) ? 'ok' : false;
       const r = tryBoth([it.a]);
       if (r) return r;
+      // a word question typed: the forms of the word (zich, iets, (on)verstandig, a / b) count too
+      if (it.pair) { const r2 = tryBoth(pairForms(it.pair.nl)); if (r2) return r2; }
       // a verb that also takes another preposition (helpen met / bij)
       return (it.alsoOk || []).some(x => tryBoth([x])) ? { note: 'Kan ook. Hier: ' + it.a } : false;
     }
