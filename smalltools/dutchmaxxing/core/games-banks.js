@@ -1327,10 +1327,25 @@
         const b = am[0].index + am[0][1].length;
         rest = rest.slice(0, b) + '\u0001' + rest.slice(b + am[0][2].length);
       }
-      return esc(ex.slice(0, at) + '\u0001' + rest).replace(/\u0001/g, '<span class="q-hide" aria-label="leeg"></span>');
+      if (c.multi) break; // a phrase: hide all its words, below
+      const words = [m[2]].concat(c.after ? [c.after] : []);
+      let k = 0;
+      return esc(ex.slice(0, at) + '\u0001' + rest).replace(/\u0001/g, () => hideSpan(words[k++]));
     }
-    return null;
+    // a phrase (zich iets voor de geest halen): each of its own words, in the order they come in the sentence
+    const own = bareWord(p.nl).split(/\s+/).filter(w => !/^(zich|iets|iemand|een|\.\.\.)$/i.test(w));
+    if (own.length < 2) return null;
+    let out = '', rest = ex, hid = 0;
+    for (const w of own) {
+      const m = reWord(w).exec(rest);
+      if (!m) continue;
+      const at = m.index + m[1].length;
+      out += esc(rest.slice(0, at)) + hideSpan(m[2]); rest = rest.slice(at + m[2].length); hid++;
+    }
+    return hid >= Math.min(2, own.length) ? out + esc(rest) : null;
   }
+  // a hidden word: a blank line in the question; the answer card shows the word in it (data-w, see games.css)
+  const hideSpan = w => '<span class="q-hide" data-w="' + esc(w) + '" aria-label="leeg"></span>';
   function wordQuestions(pairs, use, verbs) {
     return pairs.map(p => {
       const u = use && use[p.nl];
@@ -1367,14 +1382,14 @@
       const pick2 = f => uniq(pool.map(f)).filter(t => t.toLowerCase() !== f(p).toLowerCase()).slice(0, 2);
       const wrong = inSentence ? pick2(o => bareWord(o.nl)) : pick2(o => o.nl);
       if (wrong.length < 2) return typed; // nothing to choose from: typing it is
-      let q, a, o;
+      let q, a, o, ctx = null;
       if (inSentence) {
         const cap = /^\p{Lu}/u.test(g.surface), fit = t => cap ? t.charAt(0).toUpperCase() + t.slice(1) : t;
         a = g.surface; o = [a, ...wrong.map(fit)];
         q = g.q + ' <span class="q-hint">' + esc(p.enShort || p.en) + '</span>';
       } else {
         a = p.nl; o = [a, ...wrong];
-        const ctx = hiddenIn(p, verbs);
+        ctx = hiddenIn(p, verbs);
         q = '<span class="q-en">' + esc(p.enShort || p.en) + '</span> in het Nederlands: ___' +
           (ctx ? '<div class="q-ctx"><span class="q-ctx-h">In een zin:</span> ' + ctx + '</div>' : p.exampleEn ? '<div class="q-ctx"><span class="q-ctx-h">In een zin:</span> <i>' + esc(p.exampleEn) + '</i></div>' : '');
       }
@@ -1385,7 +1400,8 @@
       const target = inSentence ? a : bareWord(a), spell = /\p{L}{4}/u.test(target) && target.split(/\s+/).length <= 4 ? target : null;
       return {
         kind: 'choice', grad: true, typed, spell, key: p.key, q, o: shuffle(o), a, pair: p, rule: p.rule, order: KIND_ORDER.indexOf(kind),
-        x: inSentence ? x : x + exLine, en: inSentence ? p.exampleEn || '' : '', gloss,
+        // the sentence is in the question (with the word hidden): the answer card fills it in and gives the English, no second copy
+        x: inSentence || ctx ? x : x + exLine, en: inSentence || ctx ? p.exampleEn || '' : '', gloss,
       };
     });
   }

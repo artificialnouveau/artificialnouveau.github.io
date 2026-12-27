@@ -1044,6 +1044,8 @@ body.no-timer .timer, body.no-timer .bm-fuse { visibility: hidden; }
 .q-ctx { margin-top: 10px; font: 500 17px/1.5 'Space Grotesk', system-ui, sans-serif; color: #333; }
 .q-ctx-h { font-weight: 700; margin-right: 4px; }
 .q-hide { display: inline-block; width: 3.2em; height: 1em; border-bottom: 2px solid var(--ink); vertical-align: baseline; margin: 0 2px; }
+.fb-card .q-hide { width: auto; height: auto; border: 0; margin: 0; }
+.fb-card .q-hide::before { content: attr(data-w); font-weight: 700; color: #1d7a3a; }
 .x-word li + li { color: #333; }
 #fbGo { margin-top: 16px; }
 .fb-gloss tr.on td { background: #d8f0dc; }
