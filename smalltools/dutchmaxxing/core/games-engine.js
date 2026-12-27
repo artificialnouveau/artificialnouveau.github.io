@@ -23,21 +23,6 @@
     return '<div class="cal" style="--weeks:' + weeks + '">' + cells.join('') + '</div>';
   }
 
-  // merged topics (Dec 2026): their score and saved mistakes move to the topic that took them over
-  (function migrateMerged() {
-    const MOVED = [['grammatica|passief', 'passief|tijden', 'grammatica', 'passief', 'pas:'], ['vormbaas|vergelijken', 'snelregels|vergelijken', 'vormbaas', 'snelregels', '']];
-    const st = store.get('games.stats', {}), ms = Misses.all();
-    let a = false, b = false;
-    MOVED.forEach(([from, to, gFrom, gTo, pre]) => {
-      ['', '|zwaar'].forEach(z => { if (st[from + z]) { if (!st[to + z]) st[to + z] = st[from + z]; delete st[from + z]; a = true; } });
-      const keys = (ms[gFrom] || []).filter(k => k.startsWith(pre));
-      if (keys.length) { ms[gTo] = [...new Set([...(ms[gTo] || []), ...keys])]; ms[gFrom] = ms[gFrom].filter(k => !k.startsWith(pre)); b = true; }
-      if (ms[gFrom] && !ms[gFrom].length) { delete ms[gFrom]; b = true; }
-    });
-    if (a) store.set('games.stats', st);
-    if (b) store.set('games.misses', ms);
-  })();
-
   // ---------- session ----------
   let current = null; // { S, engine }
 
