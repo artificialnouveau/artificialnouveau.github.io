@@ -1325,12 +1325,15 @@
       // A word is a calm choice in normal play (grad: no timer) and typed in Zwaar (it.typed: in its example sentence, or from the English)
       const x = '<b>' + esc(p.nl) + '</b> = ' + esc(p.en) + useHtml(p) + (p.x && !p.use ? '<br>' + p.x : '');
       const g = kind !== 'phrase' && gapped(firstSentence(p.example), w);
+      // asked from the English, the example sentence (and its English) goes under the answer, so you see the word in use
+      const flat = t => String(t || '').replace(/<br\s*\/?>/g, ' / ').replace(/<[^>]+>/g, '').trim();
+      const exLine = p.example ? '<div class="x-use x-ex"><span class="x-use-h">In een zin:</span> ' + esc(flat(p.example)) + (p.exampleEn ? '<br><i>' + esc(flat(p.exampleEn)) + '</i>' : '') + '</div>' : '';
       const typed = g ? {
         kind: 'write', html: true, eng: 'typ', key: p.key, pair: p, rule: p.rule, order: KIND_ORDER.indexOf(kind),
         q: g.q.replace('___', '<span class="q-gap">___</span>') + ' <span class="q-br">(' + esc(p.enShort || p.en) + ')</span>',
         a: [g.surface], show: g.surface, x, en: p.exampleEn || '',
         hint: 'Welk Nederlands woord hoort op de lege plek? De betekenis staat tussen haakjes.', placeholder: 'Typ wat er op de lege plek hoort...',
-      } : Object.assign({}, p, { eng: 'typ', pair: p, x, order: KIND_ORDER.indexOf(kind) });
+      } : Object.assign({}, p, { eng: 'typ', pair: p, x: x + exLine, order: KIND_ORDER.indexOf(kind) });
       // the wrong options: look-alikes first (the hardest), else other words of the same kind from the same list
       let pool = others;
       if (pool.length < 2) pool = shuffle(alike).filter(o => ![...meaningWords(o.en)].some(w => mine.has(w)) && !(kind === 'phrase' && (within(p.nl, o.nl) || within(o.nl, p.nl))));
@@ -1353,7 +1356,7 @@
       const gloss = o.map(t => [t, enOf(t) || GLOSS[glossKey(t)] || '(geen vertaling)']);
       return {
         kind: 'choice', grad: true, typed, key: p.key, q, o: shuffle(o), a, pair: p, rule: p.rule, order: KIND_ORDER.indexOf(kind),
-        x, en: inSentence ? p.exampleEn || '' : '', gloss,
+        x: inSentence ? x : x + exLine, en: inSentence ? p.exampleEn || '' : '', gloss,
       };
     });
   }
@@ -1853,11 +1856,41 @@
     });
     return shuffle(out);
   }
+  // A2 telling the time: every five minutes, both ways (the clock to the words, the words to the clock).
+  // Wrong options are the two classic slips: half on the wrong hour (half negen = 8:30, not 9:30) and over / voor swapped.
+  function klokItems() {
+    const NL = ['twaalf', 'één', 'twee', 'drie', 'vier', 'vijf', 'zes', 'zeven', 'acht', 'negen', 'tien', 'elf'];
+    const EN = ['twelve', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven'];
+    const nl = (h, m) => { const H = NL[h % 12], N = NL[(h + 1) % 12];
+      return ({ 0: H + ' uur', 5: 'vijf over ' + H, 10: 'tien over ' + H, 15: 'kwart over ' + H, 20: 'tien voor half ' + N, 25: 'vijf voor half ' + N, 30: 'half ' + N,
+        35: 'vijf over half ' + N, 40: 'tien over half ' + N, 45: 'kwart voor ' + N, 50: 'tien voor ' + N, 55: 'vijf voor ' + N })[m]; };
+    const en = (h, m) => { const H = EN[h % 12], N = EN[(h + 1) % 12];
+      return ({ 0: H + " o'clock", 5: 'five past ' + H, 10: 'ten past ' + H, 15: 'quarter past ' + H, 20: 'twenty past ' + H, 25: 'twenty-five past ' + H, 30: 'half past ' + H,
+        35: 'twenty-five to ' + N, 40: 'twenty to ' + N, 45: 'quarter to ' + N, 50: 'ten to ' + N, 55: 'five to ' + N })[m]; };
+    const MIRROR = { 0: 30, 5: 55, 10: 50, 15: 45, 20: 40, 25: 35, 30: 0, 35: 25, 40: 20, 45: 15, 50: 10, 55: 5 };
+    const clock = (h, m) => h + ':' + String(m).padStart(2, '0');
+    // the same words, one hour off: half negen read as 9:30 (or, the other way, said as half acht)
+    const slips = (h, m) => [[h % 12 + 1, m], [h, MIRROR[m]], [(h + 11) % 12 || 12, m]];
+    const why = (h, m) => m >= 20 && m <= 40 ? '<b>half ' + NL[(h + 1) % 12] + '</b> = ' + clock(h, 30) + ': half op weg naar ' + NL[(h + 1) % 12] + '. ' +
+      (m === 30 ? '' : m < 30 ? 'Het is ' + (30 - m) + ' minuten vóór half: <b>' + nl(h, m) + '</b>.' : 'Het is ' + (m - 30) + ' minuten na half: <b>' + nl(h, m) + '</b>.')
+      : m === 0 ? 'Een heel uur: <b>' + nl(h, m) + '</b>.' : m < 20 ? 'Minder dan twintig minuten na het uur: <b>over</b> ' + NL[h % 12] + '.' : 'Na kwart voor tel je naar het volgende uur: <b>voor</b> ' + NL[(h + 1) % 12] + '.';
+    const out = [];
+    for (let h = 1; h <= 12; h++) for (let m = 0; m < 60; m += 5) {
+      const opts = slips(h, m).filter(([a, b]) => nl(a, b) !== nl(h, m));
+      const x = '<ul class="x-list"><li>' + why(h, m) + '</li></ul>', rule = 'Hoe laat is het? De klok';
+      const pm = Math.random() < .4, shown = pm ? clock(h % 12 + 12, m) : clock(h, m);
+      out.push({ kind: 'choice', key: 'klok:w:' + h + ':' + m, q: 'Het is <b>' + shown + '</b>' + (pm ? " ('s middags / 's avonds)" : '') + '. Hoe zeg je dat?',
+        o: shuffle([nl(h, m), ...uniq(opts.map(([a, b]) => nl(a, b))).slice(0, 2)]), a: nl(h, m), x, en: "It's " + en(h, m) + '.', rule, html: true });
+      out.push({ kind: 'choice', key: 'klok:c:' + h + ':' + m, q: 'Je hoort: <b>"' + nl(h, m) + '"</b>. Hoe laat is het?',
+        o: shuffle([clock(h, m), ...uniq(opts.map(([a, b]) => clock(a, b))).slice(0, 2)]), a: clock(h, m), x, en: "It's " + en(h, m) + '.', rule, html: true });
+    }
+    return shuffle(out);
+  }
   const QUICK_RULES = [
     { id: 'adjectief', short: 'Bijvoeglijk naamwoord: -e of niet', ex: 'een groot huis, het grote huis', build: d => adjEItems(d.gram) },
     { id: 'woordvolgorde', short: 'Woordvolgorde na een verbindingswoord', ex: 'maar ik werkte, daarom werkte ik, omdat ik werkte', build: d => woItems(d.gram) },
     { id: 'scheidbaar', short: 'Scheidbare werkwoorden', ex: 'kwam aan, is aangekomen, om aan te komen', build: d => sepItems(d.verbs) },
-    { id: 'vergelijken', short: 'Vergelijken', ex: 'groter dan, het grootst, de grootste', build: d => cmpItems(d.gram) },
+    { id: 'vergelijken', short: 'Vergelijken', ex: 'groter dan, het grootst, de grootste', build: d => shuffle(vglTypedItems(L(d.gram.vergelijken)).concat(cmpItems(d.gram))) },
     { id: 'klinkers', short: 'Spelling: één of twee klinkers, dubbele medeklinker', ex: 'groot, grote; maken, ik maak; strak, strakke', build: d => klinkerItems(d.gram, d.verbs) },
   ];
   QUICK_RULES.forEach(q => { q.game = 'snelregels'; });
@@ -1921,18 +1954,17 @@
         { id: 'betoog-structuur', label: 'Een betoog in de goede volgorde', build: d => orderItems(L(d.gram.betoog_structuur), 'bts', true) },
         { id: 'scheidbaar-zich', label: 'Scheidbaar + zich + voorzetsel (B2)', build: d => orderItems(L(d.gram.scheidbaar_zich), 'szo') },
         { id: 'bijzin-werkwoorden', label: 'Werkwoorden achteraan (B2)', build: d => orderItems(L(d.gram.bijzin_werkwoorden), 'bzw') },
+        { id: 'twee-objecten', label: 'Twee objecten: ik geef het hem, ik geef hem het boek', build: d => orderItems(L(d.gram.twee_objecten), 'two') },
       ] },
-    { id: 'vormbaas', group: 'Zinnen', engine: 'boss', title: 'Vormbaas', sub: 'Type the form yourself: groter, grotere, grootste',
-      topics: [{ id: 'vergelijken', label: 'Vergelijken: typ de vorm zelf (groot → groter, grotere, grootste)', build: d => vglTypedItems(L(d.gram.vergelijken)) }] },
-    { id: 'grammatica', group: 'Zinnen', engine: 'bomb', title: 'Grammaticabom', sub: 'Relative pronouns, waar + preposition, passive, possessives, hun/hen, zich',
+    { id: 'grammatica', group: 'Zinnen', engine: 'bomb', title: 'Grammaticabom', sub: 'Relative pronouns, waar + preposition, possessives, hun/hen, zich, comparing, reported speech',
       topics: [
         // die / dat / wat / waar, waar + voorzetsel and met wie in one topic; each bank keeps its own key prefix, so saved mistakes stay
         { id: 'die-dat', label: 'Die, dat, wat, waar(over), met wie', zelf: d => zelfItems(d.gram.zelf_rel, 'zrel'), build: d => uniqQ([...chooseItems(d.gram.die_dat_wat, 'ddw'), ...chooseItems(d.gram.waar_vz, 'wvz'), ...chooseItems(L(d.gram.rel_wie), 'rw')]) },
-        { id: 'passief', label: 'Passief', zelf: d => zelfItems(d.gram.passief_omzetten, 'pot', pasSteps), build: d => chooseItems(d.gram.passief, 'pas') },
         { id: 'zijn-haar', label: 'Zijn / haar / hun / zich', build: d => chooseItems(d.gram.zijn_haar_zich, 'zh') },
         { id: 'hun-hen', label: 'Hun / hen / ze', build: d => chooseItems(d.gram.hun_hen, 'hh') },
         { id: 'zich', label: 'Zich (wederkerend)', build: d => chooseItems(d.gram.zich, 'zi') },
         { id: 'deelwoord', label: 'Deelwoord als bijvoeglijk naamwoord: de stijgende prijzen, het gestolen geld', build: d => chooseItems(L(d.gram.deelwoord_adj), 'dwa') },
+        { id: 'ontkenning', label: 'Geen ... meer, nog niet, nog geen, nooit, niemand, niets, nergens', zelf: d => zelfItems(d.gram.zelf_ontkenning, 'zont'), build: d => chooseItems(L(d.gram.ontkenning), 'ont') },
         { id: 'indirect', label: 'Indirecte rede', zelf: d => zelfItems(d.gram.zelf_indirect, 'zind'), build: d => chooseItems(L(d.gram.indirect), 'ind') },
         { id: 'vergelijken', label: 'Vergelijken: kies de vorm, dan of als', zelf: d => zelfItems(d.gram.zelf_vgl, 'zvgl'), build: d => shuffle(chooseItems(L(d.gram.vergelijken), 'vgl').concat(chooseItems(d.gram.dan_als, 'da'))) },
         { id: 'vergelijken-verschil', label: 'Verschil: even / -er / -st', round: 6, build: d => setItems(d.gram.vergelijken_contrast, 'vglc') },
@@ -1947,6 +1979,7 @@
         { id: 'vz-plaats', label: 'Voorzetsels van plaats: op tafel, in de kast, aan de muur, naar huis', build: d => chooseItems(L(d.gram.vz_plaats), 'vzp') },
         { id: 'vraagwoorden', label: 'Vraagwoorden: wie, wat, waar, wanneer, hoe, welk / welke', build: d => chooseItems(L(d.gram.vraagwoorden), 'vrw') },
         { id: 'voornaamwoorden', label: 'Persoonlijke voornaamwoorden: ik / mij / me, hij / hem', build: d => chooseItems(L(d.gram.voornaamwoorden), 'pvn') },
+        { id: 'klok', label: 'Hoe laat is het? Tien voor half negen, kwart over zeven', build: () => klokItems() },
         { id: 'niet', label: 'Waar staat niet?', zelf: d => nietZelf(d.gram.niet_a2), build: d => nietItems(d.gram.niet_a2) },
       ] },
     // Woorden
@@ -2006,7 +2039,7 @@
       ] },
     { id: 'passief', group: 'Zinnen', engine: 'bomb', title: 'Passief', sub: 'Passive in every tense, with modals, worden or zijn, and the door phrase',
       topics: [
-        { id: 'tijden', label: 'In alle tijden', zelf: d => zelfItems(d.gram.passief_omzetten, 'pot', pasSteps), build: d => chooseItems(L(d.gram.passief_tijden), 'pt') },
+        { id: 'tijden', label: 'In alle tijden', zelf: d => zelfItems(d.gram.passief_omzetten, 'pot', pasSteps), build: d => uniqQ([...chooseItems(L(d.gram.passief_tijden), 'pt'), ...chooseItems(L(d.gram.passief), 'pas')]) },
         { id: 'modaal', label: 'Met kan / moet / zou kunnen', zelf: d => zelfItems(d.gram.passief_omzetten_modaal, 'pom', pasSteps), build: d => chooseItems(L(d.gram.passief_modaal), 'pm') },
         { id: 'worden-zijn', label: 'Worden of zijn', zelf: d => zelfItems(d.gram.passief_omzetten, 'pot', pasSteps), build: d => chooseItems(L(d.gram.passief_worden_zijn), 'pwz') },
         { id: 'door', label: 'Met door', zelf: d => zelfItems(d.gram.passief_omzetten.filter(i => /met door/.test(i.q)), 'pot', pasSteps), build: d => chooseItems(L(d.gram.passief_door), 'pd') },
@@ -2060,6 +2093,8 @@
         { id: 'formeel', label: 'Formeel vragen en schrijven: Zou u mij kunnen vertellen, Naar aanleiding van', build: words(d => bankPairs(L(d.phrases).filter(p => p.cat === 'formal'), 'phf')) },
         { id: 'verbinden', label: 'Verbindingswoorden in een zin: zodra, terwijl, tenzij', build: words(d => bankPairs(L(d.phrases).filter(p => p.cat === 'connectors'), 'phc')) },
         { id: 'chattaal', label: 'Chattaal: ff, idd, mss, sws, m\'n (en hoe je het netjes zegt)', build: d => chooseItems(L(d.gram.chattaal), 'cht') },
+        { id: 'partikels', label: 'Even, maar, eens, hoor, toch, wel: kleine woorden in gesprekken', build: d => chooseItems(L(d.gram.partikels), 'prt') },
+        { id: 'ter', label: 'Ter plaatse, ter sprake, ter beschikking: vaste combinaties met ter', zelf: d => zelfItems(d.gram.zelf_ter, 'zter'), build: d => chooseItems(L(d.gram.ter), 'ter') },
       ] },
     { id: 'betoog', group: 'Examen', engine: 'bomb', title: 'Betoog', sub: 'Build an argument: ten eerste / ten tweede / ten slotte, bovendien, enerzijds ... anderzijds, weliswaar ... maar, kortom',
       topics: [
@@ -2080,7 +2115,7 @@
           { id: 'h' + n + '-uitdrukkingen', label: 'H' + n + ' ' + name + ': uitdrukkingen', build: words(d => pairItems(d.vocab, v => inCh(v) && isIdiom(v))) },
           { id: 'h' + n + '-voorzetsels', label: 'H' + n + ' ' + name + ': werkwoord + voorzetsel', build: d => d.vocab.filter(v => inCh(v) && v.tags.some(isPrepTag)).map(v => {
             const last = v.nl.split(' ').pop();
-            return PREPS.includes(last) && v.example ? prepItem(v.nl, last, v.example, v.en, '', 'onvz:' + v.nl) : null;
+            return PREPS.includes(last) && v.example ? prepItem(v.nl, last, v.example, v.en, v.example_en || '', 'onvz:' + v.nl) : null;
           }).filter(Boolean) },
         ];
       }) },

@@ -3056,6 +3056,58 @@
    "trick": "Zet niet zo ver mogelijk naar achteren, maar voor het stuk dat bij het werkwoord hoort (naar huis, duur, gelezen, op).",
    "more": [],
    "ex": "Ik heb het boek gisteren <b>niet</b> gelezen. Ik ga <b>niet</b> naar huis. ... omdat ik het <b>niet</b> weet."
+  },
+  "twee-objecten": {
+   "tables": [
+    {
+     "t": "Twee objecten: de volgorde",
+     "h": [
+      "Situatie",
+      "Volgorde",
+      "Voorbeeld",
+      "Engels"
+     ],
+     "r": [
+      [
+       "twee voornaamwoorden",
+       "<b>het</b> + persoon",
+       "Ik geef <b>het hem</b>.",
+       "<i>I give it to him.</i>"
+      ],
+      [
+       "persoon is voornaamwoord",
+       "persoon + ding",
+       "Ik geef <b>hem het boek</b>.",
+       "<i>I give him the book.</i>"
+      ],
+      [
+       "twee zelfstandige naamwoorden",
+       "persoon + ding",
+       "Ik geef <b>mijn broer het boek</b>.",
+       "<i>I give my brother the book.</i>"
+      ],
+      [
+       "met aan",
+       "ding + <b>aan</b> + persoon",
+       "Ik geef <b>het boek aan mijn broer</b>.",
+       "<i>I give the book to my brother.</i>"
+      ],
+      [
+       "het + zelfstandig naamwoord",
+       "het + <b>aan</b> + persoon",
+       "Ik geef <b>het aan mijn broer</b>.",
+       "<i>I give it to my brother.</i>"
+      ]
+     ]
+    }
+   ],
+   "points": [
+    "Twee voornaamwoorden: eerst <b>het</b>, dan de persoon: ik geef het hem (niet <s>ik geef hem het</s>).",
+    "Zonder aan staat de persoon voor het ding: ik geef hem het boek.",
+    "Met aan staat het ding eerst: ik geef het boek aan hem.",
+    "Voornaamwoorden staan vroeg in de zin, voor de tijd en voor niet: ik heb het hem gisteren niet gegeven."
+   ],
+   "trick": "Klein voor groot: korte woorden (het, hem, je) zo vroeg mogelijk, lange groepen later."
   }
  },
  "grammatica": {
@@ -3196,47 +3248,6 @@
    ],
    "ex": "de man <b>die</b>, het huis <b>dat</b>, alles <b>wat</b> ik weet, de vriend <b>met wie</b> ik praat, de pen <b>waarmee</b> ik schrijf.",
    "more": []
-  },
-  "passief": {
-   "points": [
-    "Passief = <b>worden + voltooid deelwoord</b>: De brief <b>wordt verstuurd</b>.",
-    "De dader krijgt <b>door</b> (nooit voor of van): gebouwd <b>door</b> een architect.",
-    "Altijd het <b>deelwoord</b>, nooit de infinitief of een meervoudsvorm: gerepareerd, onderzocht, gebouwd (niet <s>gebouwden</s>).",
-    "Geen onderwerp? Begin met <b>er</b>: Er wordt veel geklaagd."
-   ],
-   "trick": "Bij twijfel: is de actie nog bezig of herhaald? <b>worden</b>. Is het al af? <b>zijn</b>.",
-   "more": [
-    {
-     "href": "cheatsheets/passief-er.html",
-     "label": "Spiekbriefje Passief & Er"
-    }
-   ],
-   "tables": [
-    {
-     "t": null,
-     "h": [
-      "",
-      "Presens",
-      "Verleden tijd",
-      "Voltooid"
-     ],
-     "r": [
-      [
-       "enkelvoud",
-       "wordt gebouwd",
-       "werd gebouwd",
-       "is gebouwd"
-      ],
-      [
-       "meervoud",
-       "worden gebouwd",
-       "werden gebouwd",
-       "zijn gebouwd"
-      ]
-     ]
-    }
-   ],
-   "ex": "Het huis <b>wordt</b> geschilderd (nog bezig). Het huis <b>is</b> geschilderd (klaar)."
   },
   "zijn-haar": {
    "points": [
@@ -3896,6 +3907,80 @@
    "trick": "Gebeurt het nu? -end(e). Is het al gebeurd? ge-...-d/-t/-en.",
    "more": [],
    "ex": "De <b>stijgende</b> prijzen, het <b>gestolen</b> geld, <b>lachend</b> binnenkomen."
+  },
+  "ontkenning": {
+   "tables": [
+    {
+     "t": "Positief en negatief",
+     "h": [
+      "Positief",
+      "Negatief",
+      "Voorbeeld",
+      "Engels"
+     ],
+     "r": [
+      [
+       "nog (een werkwoord)",
+       "<b>niet meer</b>",
+       "Hij werkt hier <b>niet meer</b>.",
+       "<i>not any more</i>"
+      ],
+      [
+       "nog (een ding)",
+       "<b>geen</b> ... <b>meer</b>",
+       "Er is <b>geen</b> melk <b>meer</b>.",
+       "<i>no ... left</i>"
+      ],
+      [
+       "al",
+       "<b>nog niet</b>",
+       "Ik ben <b>nog niet</b> klaar.",
+       "<i>not yet</i>"
+      ],
+      [
+       "al een",
+       "<b>nog geen</b>",
+       "Ik heb <b>nog geen</b> auto.",
+       "<i>no ... yet</i>"
+      ],
+      [
+       "al eens / ooit",
+       "<b>(nog) nooit</b>",
+       "Ik ben <b>nog nooit</b> in Japan geweest.",
+       "<i>never (yet)</i>"
+      ],
+      [
+       "iemand",
+       "<b>niemand</b>",
+       "Er was <b>niemand</b> thuis.",
+       "<i>nobody</i>"
+      ],
+      [
+       "iets",
+       "<b>niets</b> / niks",
+       "Hij zei <b>niets</b>.",
+       "<i>nothing</i>"
+      ],
+      [
+       "overal / ergens",
+       "<b>nergens</b>",
+       "Ik kan het <b>nergens</b> vinden.",
+       "<i>nowhere, not anywhere</i>"
+      ],
+      [
+       "ik ook",
+       "<b>ik ook niet</b>",
+       "\"Ik heb geen tijd.\" \"Ik ook niet.\"",
+       "<i>me neither</i>"
+      ]
+     ]
+    }
+   ],
+   "points": [
+    "<b>niet meer</b> bij een werkwoord, een plaats of een bijvoeglijk naamwoord; <b>geen ... meer</b> met een zelfstandig naamwoord ertussen.",
+    "Het tegendeel van <b>al</b> is <b>nog niet</b> / <b>nog geen</b>.",
+    "Eén ontkenning per zin: <s>Ik heb niemand niet gezien</s> → Ik heb niemand gezien."
+   ]
   }
  },
  "snelrenner": {
@@ -7049,6 +7134,221 @@
    "trick": "Onderschikkend voegwoord: werkwoord achteraan.",
    "more": [],
    "ex": "Zodra ik thuiskom, bel ik je."
+  },
+  "partikels": {
+   "tables": [
+    {
+     "t": "Kleine woorden in gesprekken",
+     "h": [
+      "Woord",
+      "Wat het doet",
+      "Voorbeeld",
+      "Engels"
+     ],
+     "r": [
+      [
+       "even",
+       "kort; maakt een vraag vriendelijker",
+       "Kun je <b>even</b> helpen?",
+       "<i>Could you help for a moment?</i>"
+      ],
+      [
+       "maar",
+       "toestemming, ga je gang",
+       "Kom <b>maar</b> binnen.",
+       "<i>Come on in.</i>"
+      ],
+      [
+       "eens",
+       "een keer; uitnodiging",
+       "Kom <b>eens</b> langs.",
+       "<i>Drop by sometime.</i>"
+      ],
+      [
+       "weleens",
+       "ooit",
+       "Ben je <b>weleens</b> in Gent geweest?",
+       "<i>Have you ever been to Ghent?</i>"
+      ],
+      [
+       "hoor",
+       "geruststellend, aan het eind",
+       "Het is niet erg, <b>hoor</b>.",
+       "<i>It's fine, really.</i>"
+      ],
+      [
+       "toch (vraag)",
+       "ik verwacht ja",
+       "Je komt <b>toch</b>?",
+       "<i>You're coming, right?</i>"
+      ],
+      [
+       "toch",
+       "ondanks dat",
+       "Het regende, maar we gingen <b>toch</b>.",
+       "<i>It rained, but we went anyway.</i>"
+      ],
+      [
+       "wel",
+       "tegenover niet",
+       "Ik kan het <b>wel</b>!",
+       "<i>I can so!</i>"
+      ],
+      [
+       "nou",
+       "twijfel, begin van een reactie",
+       "<b>Nou</b>, ik weet het niet.",
+       "<i>Well, I don't know.</i>"
+      ]
+     ]
+    }
+   ],
+   "points": [
+    "Zonder deze woorden is een zin niet fout, maar klinkt hij vaak kort of streng: Geef het zout. / Geef <b>even</b> het zout.",
+    "Je hoort ze vooral in gesprekken; op het spreekexamen klinkt je Nederlands er natuurlijker door.",
+    "Ze kunnen samen: Kom <b>maar eens</b> langs. Kijk <b>even</b>."
+   ]
+  },
+  "ter": {
+   "tables": [
+    {
+     "t": "Vaste combinaties met ter",
+     "h": [
+      "Combinatie",
+      "Betekenis",
+      "Voorbeeld",
+      "Engels"
+     ],
+     "r": [
+      [
+       "ter plaatse",
+       "op de plek zelf",
+       "De politie was snel <b>ter plaatse</b>.",
+       "<i>on the spot, at the scene</i>"
+      ],
+      [
+       "ter sprake komen / brengen",
+       "besproken worden / iets aankaarten",
+       "Het salaris kwam <b>ter sprake</b>.",
+       "<i>to come up / to bring up</i>"
+      ],
+      [
+       "ter beschikking stellen",
+       "beschikbaar maken",
+       "We stellen een zaal <b>ter beschikking</b>.",
+       "<i>to make available</i>"
+      ],
+      [
+       "ter wereld komen",
+       "geboren worden",
+       "Ze kwam in 1990 <b>ter wereld</b>.",
+       "<i>to be born</i>"
+      ],
+      [
+       "ter ere van",
+       "om iemand te eren",
+       "een feest <b>ter ere van</b> oma",
+       "<i>in honour of</i>"
+      ],
+      [
+       "ter gelegenheid van",
+       "vanwege een feestelijke gebeurtenis",
+       "<b>ter gelegenheid van</b> ons jubileum",
+       "<i>on the occasion of</i>"
+      ],
+      [
+       "ter discussie staan / stellen",
+       "er wordt nog over gepraat",
+       "Het plan staat <b>ter discussie</b>.",
+       "<i>to be under discussion / to question</i>"
+      ],
+      [
+       "ter vergelijking",
+       "om te vergelijken",
+       "<b>Ter vergelijking</b>: vorig jaar ...",
+       "<i>for comparison</i>"
+      ],
+      [
+       "ter voorbereiding op",
+       "om je voor te bereiden",
+       "<b>ter voorbereiding op</b> het examen",
+       "<i>in preparation for</i>"
+      ],
+      [
+       "ter informatie (ter info)",
+       "zodat je het weet",
+       "Ik stuur het <b>ter info</b>.",
+       "<i>for your information</i>"
+      ],
+      [
+       "ter herinnering aan",
+       "om te herdenken",
+       "<b>ter herinnering aan</b> de slachtoffers",
+       "<i>in memory of</i>"
+      ],
+      [
+       "ter hoogte van",
+       "bij, naast",
+       "file <b>ter hoogte van</b> Utrecht",
+       "<i>near, level with</i>"
+      ],
+      [
+       "(niet) ter zake doen",
+       "(niet) belangrijk voor het onderwerp",
+       "Dat doet niet <b>ter zake</b>.",
+       "<i>to be (ir)relevant</i>"
+      ],
+      [
+       "ter inzage liggen",
+       "iedereen mag het lezen",
+       "Het plan ligt <b>ter inzage</b>.",
+       "<i>to be open for inspection</i>"
+      ],
+      [
+       "ter bescherming van",
+       "om te beschermen",
+       "<b>ter bescherming van</b> je hoofd",
+       "<i>for the protection of</i>"
+      ],
+      [
+       "ter controle",
+       "om te controleren",
+       "<b>Ter controle</b> vragen we ...",
+       "<i>as a check</i>"
+      ],
+      [
+       "ter goedkeuring",
+       "om goed te keuren",
+       "<b>ter goedkeuring</b> voorleggen",
+       "<i>for approval</i>"
+      ],
+      [
+       "ter compensatie",
+       "als vergoeding",
+       "<b>ter compensatie</b> een tegoedbon",
+       "<i>as compensation</i>"
+      ],
+      [
+       "ter afsluiting",
+       "om af te ronden",
+       "<b>ter afsluiting</b> van de cursus",
+       "<i>to round off</i>"
+      ],
+      [
+       "ter kennismaking",
+       "om het te leren kennen",
+       "de eerste maand gratis <b>ter kennismaking</b>",
+       "<i>as an introduction</i>"
+      ]
+     ]
+    }
+   ],
+   "points": [
+    "<b>ter</b> = oud Nederlands voor <i>te der</i> (op de, aan de). Je kunt er geen nieuwe combinaties mee maken: leer ze als vaste woordgroep.",
+    "Na ter komt het woord zonder lidwoord: ter plaatse, niet <s>ter de plaats</s>.",
+    "Ze zijn formeel en komen veel voor in brieven, nieuws en examenteksten.",
+    "Hetzelfde met <b>ten</b> (oud: <i>te den</i>): ten eerste, ten slotte, ten koste van, ten opzichte van, ten gevolge van."
+   ]
   }
  },
  "dictee": {
@@ -17035,162 +17335,6 @@
    "trick": "Zeg het werkwoord altijd met het voorzetsel erbij, ook in je hoofd."
   }
  },
- "vormbaas": {
-  "vergelijken": {
-   "tables": [
-    {
-     "t": "Drie vormen",
-     "h": [
-      "basisvorm",
-      "vergrotende trap (-er)",
-      "overtreffende trap (-st)",
-      "Engels"
-     ],
-     "r": [
-      [
-       "groot",
-       "groter",
-       "grootst",
-       "<i>big, bigger, biggest</i>"
-      ],
-      [
-       "lekker",
-       "lekker<b>d</b>er",
-       "lekkerst",
-       "<i>tasty, tastier, tastiest</i>"
-      ],
-      [
-       "duur",
-       "duur<b>d</b>er",
-       "duurst",
-       "<i>expensive, more expensive, most expensive</i>"
-      ],
-      [
-       "dik",
-       "di<b>kk</b>er",
-       "dikst",
-       "<i>fat (thick), fatter, fattest</i>"
-      ],
-      [
-       "lief",
-       "lie<b>v</b>er",
-       "liefst",
-       "<i>sweet (kind), sweeter, sweetest</i>"
-      ],
-      [
-       "goed",
-       "<b>beter</b>",
-       "<b>best</b>",
-       "<i>good, better, best</i>"
-      ],
-      [
-       "graag",
-       "<b>liever</b>",
-       "<b>liefst</b>",
-       "<i>gladly (like to), rather (prefer), most of all</i>"
-      ],
-      [
-       "veel",
-       "<b>meer</b>",
-       "<b>meest</b>",
-       "<i>much (many), more, most</i>"
-      ],
-      [
-       "weinig",
-       "<b>minder</b>",
-       "<b>minst</b>",
-       "<i>little (few), less (fewer), least (fewest)</i>"
-      ]
-     ]
-    },
-    {
-     "t": "Zinnen om te vergelijken",
-     "h": [
-      "vorm",
-      "wat je zegt",
-      "voorbeeld",
-      "Engels"
-     ],
-     "r": [
-      [
-       "even / net zo + basisvorm + <b>als</b>",
-       "gelijk",
-       "Hij is even groot als ik.",
-       "<i>He is as tall as me.</i>"
-      ],
-      [
-       "niet zo + basisvorm + <b>als</b>",
-       "niet gelijk",
-       "Hij is niet zo groot als ik.",
-       "<i>He isn't as tall as me.</i>"
-      ],
-      [
-       "-er + <b>dan</b>",
-       "verschil (twee)",
-       "Hij is groter dan ik.",
-       "<i>He is taller than me.</i>"
-      ],
-      [
-       "het + -st",
-       "de top (drie of meer)",
-       "Hij is het grootst.",
-       "<i>He is the tallest.</i>"
-      ],
-      [
-       "de/het + -ste",
-       "vóór een naamwoord",
-       "de grootste man, het mooiste huis",
-       "<i>the tallest man, the most beautiful house</i>"
-      ],
-      [
-       "steeds + -er",
-       "iets neemt steeds toe (of af)",
-       "Het wordt steeds kouder.",
-       "<i>It's getting colder and colder.</i>"
-      ],
-      [
-       "hoe + -er, hoe + -er",
-       "the more, the ...",
-       "Hoe meer je oefent, hoe beter.",
-       "<i>The more you practise, the better.</i>"
-      ]
-     ]
-    },
-    {
-     "t": "Dan of als?",
-     "h": [
-      "Woord",
-      "Wanneer",
-      "Voorbeeld",
-      "Engels"
-     ],
-     "r": [
-      [
-       "dan",
-       "verschil (vergrotende trap, anders)",
-       "groter dan, meer dan, anders dan",
-       "<i>bigger than, more than, different from</i>"
-      ],
-      [
-       "als",
-       "gelijk",
-       "even groot als, zo duur als, hetzelfde als",
-       "<i>as big as, as expensive as, the same as</i>"
-      ]
-     ]
-    }
-   ],
-   "points": [
-    "De overtreffende trap vóór een naamwoord heeft altijd -e: de beste keuze, het mooiste huis, mijn grootste wens.",
-    "Woorden op <b>-r</b> krijgen <b>-der</b> (lekkerder, duurder). Na een korte klinker verdubbel je de medeklinker (dik, dikker). f/s kunnen v/z worden (lief, liever; vies, viezer).",
-    "'Groter als' en 'meer als' hoor je in spreektaal, maar op het examen is het fout.",
-    "<b>Met of zonder -e?</b> Bij -er en -ste gelden dezelfde regels als bij het gewone bijvoeglijk naamwoord: <i>een groter huis</i> (een + het-woord: geen -e), <i>een duurdere fiets</i> (de-woord: -e), <i>de grootste stad</i>. Na zijn / worden geen -e: <i>de dagen zijn langer</i>."
-   ],
-   "trick": "Even of zo? Dan <b>als</b>. Hoor je -er of meer? Dan <b>dan</b>.",
-   "more": [],
-   "ex": "Hij is <b>even</b> groot <b>als</b> ik. Hij is groter <b>dan</b> ik."
-  }
- },
  "meervoud": {
   "regels": {
    "tables": [
@@ -17871,7 +18015,153 @@
     "Overtreffende trap: + <b>st</b>: het grootst; voor een zelfstandig naamwoord + ste: de grootste auto.",
     "Even ... als / net zo ... als: gewone vorm: even groot als.",
     "Onregelmatig: goed, beter, best · veel, meer, meest · weinig, minder, minst · graag, liever, liefst."
-   ]
+   ],
+   "tables": [
+    {
+     "t": "Drie vormen",
+     "h": [
+      "basisvorm",
+      "vergrotende trap (-er)",
+      "overtreffende trap (-st)",
+      "Engels"
+     ],
+     "r": [
+      [
+       "groot",
+       "groter",
+       "grootst",
+       "<i>big, bigger, biggest</i>"
+      ],
+      [
+       "lekker",
+       "lekker<b>d</b>er",
+       "lekkerst",
+       "<i>tasty, tastier, tastiest</i>"
+      ],
+      [
+       "duur",
+       "duur<b>d</b>er",
+       "duurst",
+       "<i>expensive, more expensive, most expensive</i>"
+      ],
+      [
+       "dik",
+       "di<b>kk</b>er",
+       "dikst",
+       "<i>fat (thick), fatter, fattest</i>"
+      ],
+      [
+       "lief",
+       "lie<b>v</b>er",
+       "liefst",
+       "<i>sweet (kind), sweeter, sweetest</i>"
+      ],
+      [
+       "goed",
+       "<b>beter</b>",
+       "<b>best</b>",
+       "<i>good, better, best</i>"
+      ],
+      [
+       "graag",
+       "<b>liever</b>",
+       "<b>liefst</b>",
+       "<i>gladly (like to), rather (prefer), most of all</i>"
+      ],
+      [
+       "veel",
+       "<b>meer</b>",
+       "<b>meest</b>",
+       "<i>much (many), more, most</i>"
+      ],
+      [
+       "weinig",
+       "<b>minder</b>",
+       "<b>minst</b>",
+       "<i>little (few), less (fewer), least (fewest)</i>"
+      ]
+     ]
+    },
+    {
+     "t": "Zinnen om te vergelijken",
+     "h": [
+      "vorm",
+      "wat je zegt",
+      "voorbeeld",
+      "Engels"
+     ],
+     "r": [
+      [
+       "even / net zo + basisvorm + <b>als</b>",
+       "gelijk",
+       "Hij is even groot als ik.",
+       "<i>He is as tall as me.</i>"
+      ],
+      [
+       "niet zo + basisvorm + <b>als</b>",
+       "niet gelijk",
+       "Hij is niet zo groot als ik.",
+       "<i>He isn't as tall as me.</i>"
+      ],
+      [
+       "-er + <b>dan</b>",
+       "verschil (twee)",
+       "Hij is groter dan ik.",
+       "<i>He is taller than me.</i>"
+      ],
+      [
+       "het + -st",
+       "de top (drie of meer)",
+       "Hij is het grootst.",
+       "<i>He is the tallest.</i>"
+      ],
+      [
+       "de/het + -ste",
+       "vóór een naamwoord",
+       "de grootste man, het mooiste huis",
+       "<i>the tallest man, the most beautiful house</i>"
+      ],
+      [
+       "steeds + -er",
+       "iets neemt steeds toe (of af)",
+       "Het wordt steeds kouder.",
+       "<i>It's getting colder and colder.</i>"
+      ],
+      [
+       "hoe + -er, hoe + -er",
+       "the more, the ...",
+       "Hoe meer je oefent, hoe beter.",
+       "<i>The more you practise, the better.</i>"
+      ]
+     ]
+    },
+    {
+     "t": "Dan of als?",
+     "h": [
+      "Woord",
+      "Wanneer",
+      "Voorbeeld",
+      "Engels"
+     ],
+     "r": [
+      [
+       "dan",
+       "verschil (vergrotende trap, anders)",
+       "groter dan, meer dan, anders dan",
+       "<i>bigger than, more than, different from</i>"
+      ],
+      [
+       "als",
+       "gelijk",
+       "even groot als, zo duur als, hetzelfde als",
+       "<i>as big as, as expensive as, the same as</i>"
+      ]
+     ]
+    }
+   ],
+   "trick": "Even of zo? Dan <b>als</b>. Hoor je -er of meer? Dan <b>dan</b>.",
+   "more": [],
+   "ex": "Hij is <b>even</b> groot <b>als</b> ik. Hij is groter <b>dan</b> ik."
   },
   "klinkers": {
    "tables": [
@@ -18352,6 +18642,86 @@
    "trick": "Niet staat zo ver mogelijk naar achteren, maar voor het woord dat het ontkent.",
    "more": [],
    "ex": "Ik kom <b>niet</b>. Ik kom <b>niet</b> graag. Ik kan <b>niet</b> komen. Ik ben <b>niet</b> gekomen."
+  },
+  "klok": {
+   "tables": [
+    {
+     "t": "Hoe laat is het?",
+     "h": [
+      "Tijd",
+      "Nederlands",
+      "Engels"
+     ],
+     "r": [
+      [
+       "8:00",
+       "acht uur",
+       "<i>eight o'clock</i>"
+      ],
+      [
+       "8:05",
+       "vijf over acht",
+       "<i>five past eight</i>"
+      ],
+      [
+       "8:10",
+       "tien over acht",
+       "<i>ten past eight</i>"
+      ],
+      [
+       "8:15",
+       "kwart over acht",
+       "<i>quarter past eight</i>"
+      ],
+      [
+       "8:20",
+       "tien voor <b>half negen</b>",
+       "<i>twenty past eight</i>"
+      ],
+      [
+       "8:25",
+       "vijf voor <b>half negen</b>",
+       "<i>twenty-five past eight</i>"
+      ],
+      [
+       "8:30",
+       "<b>half negen</b>",
+       "<i>half past eight</i>"
+      ],
+      [
+       "8:35",
+       "vijf over <b>half negen</b>",
+       "<i>twenty-five to nine</i>"
+      ],
+      [
+       "8:40",
+       "tien over <b>half negen</b>",
+       "<i>twenty to nine</i>"
+      ],
+      [
+       "8:45",
+       "kwart voor negen",
+       "<i>quarter to nine</i>"
+      ],
+      [
+       "8:50",
+       "tien voor negen",
+       "<i>ten to nine</i>"
+      ],
+      [
+       "8:55",
+       "vijf voor negen",
+       "<i>five to nine</i>"
+      ]
+     ]
+    }
+   ],
+   "points": [
+    "<b>half negen</b> = 8:30: half op weg naar negen. Niet 9:30 (het Britse half nine)!",
+    "Van :20 tot :40 tel je vanaf <b>half</b> + het volgende uur: tien voor half negen (8:20), tien over half negen (8:40).",
+    "Het examen en de NS gebruiken ook 24 uur: 20:20 = tien voor half negen 's avonds."
+   ],
+   "trick": "Hoor je half? Denk aan het uur ervoor: half negen is acht uur dertig."
   }
  },
  "passieftypen": {

@@ -23,6 +23,21 @@
     return '<div class="cal" style="--weeks:' + weeks + '">' + cells.join('') + '</div>';
   }
 
+  // merged topics (Dec 2026): their score and saved mistakes move to the topic that took them over
+  (function migrateMerged() {
+    const MOVED = [['grammatica|passief', 'passief|tijden', 'grammatica', 'passief', 'pas:'], ['vormbaas|vergelijken', 'snelregels|vergelijken', 'vormbaas', 'snelregels', '']];
+    const st = store.get('games.stats', {}), ms = Misses.all();
+    let a = false, b = false;
+    MOVED.forEach(([from, to, gFrom, gTo, pre]) => {
+      ['', '|zwaar'].forEach(z => { if (st[from + z]) { if (!st[to + z]) st[to + z] = st[from + z]; delete st[from + z]; a = true; } });
+      const keys = (ms[gFrom] || []).filter(k => k.startsWith(pre));
+      if (keys.length) { ms[gTo] = [...new Set([...(ms[gTo] || []), ...keys])]; ms[gFrom] = ms[gFrom].filter(k => !k.startsWith(pre)); b = true; }
+      if (ms[gFrom] && !ms[gFrom].length) { delete ms[gFrom]; b = true; }
+    });
+    if (a) store.set('games.stats', st);
+    if (b) store.set('games.misses', ms);
+  })();
+
   // ---------- session ----------
   let current = null; // { S, engine }
 
@@ -132,6 +147,8 @@
       { title: 'Woorden die op elkaar lijken', sub: 'Eén werkwoord met andere voorvoegsels (aankijken, opkijken, nakijken), woorden met bijna dezelfde betekenis (kennen of weten, liggen of leggen, al of nog), en per werkwoordfamilie (gaan, stellen, vallen, plegen, raken ...). Je leert welk woord bij welke situatie past', parts: ['woordfamilies/werkwoorden', 'woordfamilies/verwar', 'woordfamilies/voorvoegsels', 'combinaties/families'] },
       { title: 'Woorden per situatie', sub: 'Kleding (kraag, knoop), uiterlijk (snor, baard), keuken (vaatwasser, afzuigkap), veiligheid, grafieken: om een foto of situatie te beschrijven', parts: ['situaties/kleding', 'situaties/uiterlijk', 'situaties/keuken', 'situaties/huis', 'situaties/lichaam-gezondheid', 'situaties/verkeer', 'situaties/werk-kantoor', 'situaties/veiligheid', 'situaties/school-opleiding', 'situaties/winkel-geld', 'situaties/gemeente-overheid', 'situaties/natuur-weer-milieu', 'situaties/vrije-tijd-sport', 'situaties/media-technologie', 'situaties/gevoel-karakter', 'situaties/praten-overleggen', 'situaties/dagelijks-leven'] },
       { title: 'Cijfers, grafieken en tabellen', sub: 'Optellen, aftrekken, vermenigvuldigen, delen; stijgen, dalen, verdubbelen, de piek, ruim de helft, uit de tabel blijkt dat ...', parts: ['combinaties/rekenen', 'combinaties/grafiek', 'situaties/grafieken-cijfers'] },
+      { title: 'Vaste combinaties met ter', sub: 'Ter plaatse, ter sprake komen, ter beschikking stellen, ter wereld komen, ter hoogte van, ter zake: formeel, veel in brieven en nieuws. Eerst kiezen, dan zelf typen', parts: ['zinnen/ter'] },
+      { title: 'Hoe laat is het?', sub: 'De klok in het Nederlands: kwart over zeven, tien voor half negen, vijf over half drie. Half negen is 8:30, niet 9:30', parts: ['basis/klok'] },
       { title: 'Woordcombinaties', sub: 'Een besluit nemen, een rol spelen; be- / ver- / ont-, -ing en -heid', parts: ['combinaties/collocaties', 'combinaties/woordvorming'] },
       { title: 'De / het', sub: 'Het lidwoord bij elk zelfstandig naamwoord', parts: ['snelrenner/de-het'] },
       { title: 'Meervoud', sub: 'Typ het meervoud: -en of -s, \'s en -ën, de spelling (vriendinnen, bomen, brieven, huizen), -eren (kinderen) en woorden zonder meervoud (het geld)', parts: ['meervoud/regels'] },
@@ -155,6 +172,8 @@
       { title: 'Voorzetsels van tijd en plaats', sub: 'Om drie uur, op maandag, in mei, over twee weken; op tafel, in de kast, aan de muur, bij de bakker, naar huis', parts: ['basis/vz-tijd', 'basis/vz-plaats'] },
       { title: 'Vraagwoorden en voornaamwoorden', sub: 'Wie, wat, waar, wanneer, hoe laat, welk of welke; ik / mij / me, hij / hem, zij / haar', parts: ['basis/vraagwoorden', 'basis/voornaamwoorden'] },
       { title: 'Waar staat niet?', sub: 'Niet aan het eind, of voor het woord dat je ontkent: niet graag, niet warm, niet thuis, niet komen', parts: ['basis/niet'] },
+      { title: 'Geen ... meer, nog niet, nergens', sub: 'Meer dan niet en geen: niet meer, geen ... meer, nog niet, nog geen, nog nooit, niemand, niets, nergens, ik ook niet', parts: ['grammatica/ontkenning'] },
+      { title: 'Even, maar, eens, hoor, toch', sub: 'De kleine woorden die een gesprek vriendelijk maken: Kun je even helpen? Kom maar binnen. Het komt goed, hoor. Je komt toch ook?', parts: ['zinnen/partikels'] },
       { title: 'Voorzetsels', sub: 'Welk voorzetsel hoort bij welk werkwoord: in een hele zin, met het werkwoord onderstreept', parts: ['voorzetselrenner/werkwoorden', 'voorzetselrenner/uitdrukkingen', 'voorzetsels/valkuilen'], diff: 'voorzetselrenner/verschil' },
       { title: 'Er en het voorzetsel', sub: 'Wanneer er, erop / eraan, er twee, hem / het / ze of op hem; daarmee, daarop, daarna; en waar er, het, niet en het voorzetsel in de zin staan', parts: ['er/er-of-niet', 'er/er-vz', 'er/verwijzen', 'er/er-getal', 'er/daar-vz', 'er/er-dat', 'zinnenbouwer/het-er', 'zinnenbouwer/er-splitsen'] },
       { title: 'Signaalwoorden', sub: 'Bovendien, echter, daardoor: in de zin en voor het schrijfexamen', parts: ['schrijven/signaalwoorden'] },
@@ -164,8 +183,8 @@
       { title: 'Indirecte rede', sub: 'Vertellen wat iemand zei of vroeg: Hij zegt dat hij moe is; ze vroeg of ik kwam; hij vroeg waar ik woon', parts: ['grammatica/indirect'] },
       { title: 'Deelwoord als bijvoeglijk naamwoord', sub: 'De stijgende prijzen (gebeurt nu), het gestolen geld (al gebeurd), lachend binnenkomen: veel in B2-teksten', parts: ['grammatica/deelwoord'] },
       { title: 'Niet / geen, mooi / mooie', sub: 'Snelle keuzes tussen twee kleine woorden', parts: ['snelrenner/niet-geen', 'snelrenner/adjectief'], diff: 'snelrenner/verschil' },
-      { title: 'Woordvolgorde', sub: 'Inversie, waar niet staat, bijzinnen, scheidbare werkwoorden (ik bereid me voor op ...), en alle werkwoorden achteraan (dat hij het had kunnen weten): zet de woorden op hun plek', parts: ['zinnenbouwer/woordvolgorde', 'zinnenbouwer/niet-plaats', 'zinnenbouwer/scheidbaar', 'zinnenbouwer/bijzin-werkwoorden', 'zinnenbouwer/scheidbaar-zich', 'grammatica/scheidbaar-zich'] },
-      { title: 'Vergelijken', sub: 'Stap 1: kies de vorm, dan of als. Stap 2: typ de vorm zelf (een groter huis, een duurdere fiets, het beste wat)', parts: ['grammatica/vergelijken', 'vormbaas/vergelijken'], diff: 'grammatica/vergelijken-verschil' },
+      { title: 'Woordvolgorde', sub: 'Inversie, waar niet staat, bijzinnen, scheidbare werkwoorden (ik bereid me voor op ...), alle werkwoorden achteraan (dat hij het had kunnen weten) en twee objecten (ik geef het hem): zet de woorden op hun plek', parts: ['zinnenbouwer/woordvolgorde', 'zinnenbouwer/twee-objecten', 'zinnenbouwer/niet-plaats', 'zinnenbouwer/scheidbaar', 'zinnenbouwer/bijzin-werkwoorden', 'zinnenbouwer/scheidbaar-zich', 'grammatica/scheidbaar-zich'] },
+      { title: 'Vergelijken', sub: 'Stap 1: kies de vorm, dan of als. Stap 2: typ de vorm zelf (een groter huis, een duurdere fiets, het beste wat)', parts: ['grammatica/vergelijken', 'snelregels/vergelijken'], diff: 'grammatica/vergelijken-verschil' },
     ] },
     { group: 'Examen', rows: [
       { title: 'Lezen B1', sub: 'Praktische teksten zoals op het B1-examen: een brief van de gemeente, huisregels, een advertentie, een bijsluiter. Vragen over wat er staat en wat je moet doen.', parts: ['lezen/praktisch'] },
@@ -203,7 +222,7 @@
     'Conjuncties': 'B1', 'Signaalwoorden': 'B2', 'Lezen B1': 'B1', 'Lezen B2': 'B2', 'Voorzetsels': 'B1', 'Er en het voorzetsel': 'B2',
     'Die, dat, wat, waar(over), met wie': 'B1', 'Vergelijken': 'A2', 'Zijn, haar, hun, hen': 'A2', 'Niet / geen, mooi / mooie': 'A2',
     'Woordvolgorde': 'B1', 'Passief': 'B1',
-    'Indirecte rede': 'B1', 'Deelwoord als bijvoeglijk naamwoord': 'B2', 'Een betoog opbouwen': 'B2', 'Schrijven: zinnen en brieven': 'B2',
+    'Indirecte rede': 'B1', 'Vaste combinaties met ter': 'B2', 'Hoe laat is het?': 'A2', 'Geen ... meer, nog niet, nergens': 'B1', 'Even, maar, eens, hoor, toch': 'B1', 'Deelwoord als bijvoeglijk naamwoord': 'B2', 'Een betoog opbouwen': 'B2', 'Schrijven: zinnen en brieven': 'B2',
   };
   const cefrOf = title => CEFR[title] || 'B1';
   const cefrBadge = title => '<span class="sk-cefr cefr-' + cefrOf(title).toLowerCase() + '" title="Niveau ' + cefrOf(title) + '">' + cefrOf(title) + '</span>';
