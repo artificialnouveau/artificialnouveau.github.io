@@ -247,7 +247,6 @@
     if (key === 'wij') return 'Meervoud = de infinitief (' + esc(inf) + ').';
     if (stem.endsWith('t')) return 'Stam eindigt al op t (' + esc(stem) + '): geen extra t.';
     if (stem.endsWith('d')) return '<ul class="x-list"><li>Stam: <b>' + esc(stem) + '</b>, die eindigt op d.</li><li>Jij / u / hij = stam + t: ' + esc(stem) + ' + t = <b>' + esc(stem) + 't</b>. De d blijft staan, de t komt erbij (net als ' + (stem === 'word' ? 'hij vind<b>t</b>, hij houd<b>t</b>' : stem === 'vind' ? 'hij word<b>t</b>, hij houd<b>t</b>' : 'hij word<b>t</b>, hij vind<b>t</b>') + ').</li><li>Ik = alleen de stam: ik ' + esc(stem) + '.</li></ul>';
-      'De d hoort bij de stam, de t bij jij/u/hij, dus je schrijft ze allebei: ' + esc(stem) + ' + t = <b>' + esc(stem) + 't</b> (net als ' + (stem === 'word' ? 'hij vind<b>t</b>, hij houd<b>t</b>' : stem === 'vind' ? 'hij word<b>t</b>, hij houd<b>t</b>' : 'hij word<b>t</b>, hij vind<b>t</b>') + '). Ik = alleen de stam: ik ' + esc(stem) + '.';
     return 'Jij/u/hij = stam + t: ' + esc(stem) + ' + t = <b>' + esc(form) + '</b>.';
   }
   // Short pattern names used for "Je vaakst gemaakte fouten".
@@ -559,9 +558,6 @@
     const m = st.match(/^(.*[^aeiou])([aeou])([^aeiouj])$/);
     return m && !/[aeiou]$/.test(m[1]) ? m[1] + m[2] + m[2] + m[3] : st;
   }
-  // step 1: choose the right form (verleden tijd or deelwoord) out of the mistakes learners make:
-  // a strong verb made weak (loopte, geloopt), the wrong kofschip ending (werkde), a weak participle made strong (gewerken)
-  // Welke tijd? Every explanation ends with the same checklist, the step of this sentence marked, so you learn how to tell
   // "Nu zelf": the end of a round, typed. Sentence games: two sentences in, one sentence out (with the linking word
   // given). Vocabulary: the words of this round again, typed in their sentence. Added by the engine (zelfTail).
   const ZELF_HINT = 'Nu zelf: maak er één zin van met het woord tussen haakjes.';
@@ -798,7 +794,7 @@
       }));
       const ruleTxt = r ? r.rule : '';
       return [{
-        kind: 'typed', noTimer: true, rowInputs: true, key: 'qdf:' + v.inf + ':' + su.s,
+        kind: 'typed', noTimer: true, rowInputs: true, key: 'qdf:' + v.inf,
         q: (ruleTxt && !['te', 'de'].includes(r.id) ? '<span class="q-rule">' + ruleTxt + '</span><br>' : '') + head +
           '<span class="qd-rows"><span class="qd-row"><span class="qd-t">imperfectum</span><span class="qd-f">' + esc(su.s) + ' ___</span></span><span class="qd-row"><span class="qd-t">perfectum</span><span class="qd-f">' + esc(su.s) + ' ___</span></span><span class="qd-row"><span class="qd-t">plusquamperfectum</span><span class="qd-f">' + esc(su.s) + ' ___</span></span></span>' +
           '<span class="q-how"><span class="q-hint">typ elke vorm in zijn eigen vak; Enter gaat naar het volgende vak (bv. ' + esc(su.s) + ' ' + (pl ? 'werkten, ' : 'werkte, ') + su.h + ' gewerkt, ' + (pl ? 'hadden' : 'had') + ' gewerkt)</span></span>',
@@ -965,11 +961,7 @@
       o: ['de', 'het'], a: art, x: '<b>' + art + ' ' + esc(n) + '</b>. ' + deHetHint(n, art, seen),
     }));
   }
-  // De / het Zwaar: type a whole phrase, so de or het decides the adjective and the word before it:
-  // een groot huis / een grote tafel (only een + het-woord has no -e); dit nieuwe huis / deze nieuwe tafel
-
-
-  // NL <-> EN pairs for the matching game
+  // NL <-> EN pairs (wordQuestions turns them into sentence or English -> Dutch questions)
   const isIdiom = v => v.tags.some(t => /idioom|uitdrukking/.test(t)) || v.pos === 'idiom';
   // a word that is in the list twice (flexibel in H1 and H2, beslaan with two meanings) gets a key per entry
   // (counted over the whole list, so the key does not depend on the chapter filter)
@@ -1219,8 +1211,8 @@
           const n = norm(g).replace(/[,/]/g, ' ').replace(/\s+/g, ' ');
           const impOk = n.startsWith(norm(s) + ' '), ppOk = n.endsWith(' ' + norm(pp));
           if (impOk && !ppOk) return 'Perfectum fout';
-          if (!impOk && ppOk && !auxes.some(a => n.endsWith(a + ' ' + norm(pp)))) return 'Hulpwerkwoord: heeft of is?';
-          if (!impOk && ppOk) return 'Imperfectum fout';
+          const auxOk = auxes.some(a => n.endsWith(a + ' ' + norm(pp)));
+          if (!impOk && ppOk) return auxOk ? 'Imperfectum fout' : 'Imperfectum en hulpwerkwoord fout';
           if (impOk && ppOk) return 'Hulpwerkwoord: heeft of is?';
           return null;
         },
@@ -1240,7 +1232,7 @@
     return Object.assign({
       id, label, parts: parts.map(p => ({ id: p.id, label: p.label })),
       build: d => parts.flatMap(p => p.build(d).map(it => Object.assign(it, {
-        ruleId: p.id, ruleLabel: p.label, x: (p.use ? '<span class="x-part">' + p.use + '</span> ' : '') + (it.x || ''),
+        ruleId: p.id, x: (p.use ? '<span class="x-part">' + p.use + '</span> ' : '') + (it.x || ''),
       }))),
     }, extra || {});
   }
@@ -1710,7 +1702,7 @@
         ? '<ul class="x-list"><li>Het bijvoeglijk naamwoord staat <b>na het werkwoord</b> (is), niet vóór ' + esc(w) + ': dan <b>nooit -e</b>.</li><li><b>' + esc(full) + '</b> (maar: ' + esc(art + ' ' + a[1] + ' ' + w) + ')</li></ul>'
         : adjCheck(art, w, before, full, ans, het) + (note ? '<div class="x-note">' + note + '</div>' : '') + (sp ? '<div class="x-note">' + sp + '</div>' : '');
       return {
-        kind: 'typed', key: 'qe:' + w + ':' + i, q: esc(q) + ' <span class="q-hint">(' + esc(a[0]) + ')</span>' + enLine(qen) + '<span class="q-how"><br><span class="q-hint">typ het bijvoeglijk naamwoord, met of zonder -e</span></span>',
+        kind: 'typed', key: 'qe:' + w, q: esc(q) + ' <span class="q-hint">(' + esc(a[0]) + ')</span>' + enLine(qen) + '<span class="q-how"><br><span class="q-hint">typ het bijvoeglijk naamwoord, met of zonder -e</span></span>',
         a: [ans], show: ans, x, rule: 'een groot huis, het grote huis, een grote tafel',
       };
     });
@@ -1807,7 +1799,7 @@
       ];
       const [q, ans, qen, why] = F[i % F.length], sp = ans !== a[0] ? adjSpellHint(a, ans) : '';
       return {
-        kind: 'typed', key: 'qc:' + w + ':' + (i % F.length), q: (sp ? '<span class="q-rule">' + sp + '</span><br>' : '') + esc(q) + ' <span class="q-hint">(' + esc(a[0]) + ')</span>' + enLine(qen),
+        kind: 'typed', key: 'qc:' + w, q: (sp ? '<span class="q-rule">' + sp + '</span><br>' : '') + esc(q) + ' <span class="q-hint">(' + esc(a[0]) + ')</span>' + enLine(qen),
         diagnose: g => {
           const t = norm(g);
           if (i % F.length === 2 && (t === norm(a[2]) || /e?r$/.test(t) && t !== norm(a[0]))) return 'Dat is de vergrotende trap (' + a[2] + ' dan). Bij even ... als zijn de twee gelijk: ' + a[0] + '.';
@@ -1896,8 +1888,8 @@
       const useCmp = cmp && c && /er$/.test(c) && Math.random() < .4;
       if (useCmp) {
         const dd = art === 'het' ? ['Dit', 'dat'] : ['Deze', 'die'];
-        out.push(klItem('c:' + b, esc(dd[0] + ' ' + w + ' is ') + '<span class="q-gap">___</span>' + esc(' dan ' + dd[1] + '.') + ' <span class="q-hint">(' + esc(b) + ')</span>', c, b, 'This ' + en + ' is ' + (a[5] || 'more ' + a[4]) + ' than that one.', 'vergrotende trap'));
-      } else out.push(klItem('e:' + b, esc(art + ' ') + '<span class="q-gap">___</span>' + esc(' ' + w) + ' <span class="q-hint">(' + esc(b) + ')</span>', e, b, 'the ' + a[4] + ' ' + en, 'met -e'));
+        out.push(klItem('n:' + b, esc(dd[0] + ' ' + w + ' is ') + '<span class="q-gap">___</span>' + esc(' dan ' + dd[1] + '.') + ' <span class="q-hint">(' + esc(b) + ')</span>', c, b, 'This ' + en + ' is ' + (a[5] || 'more ' + a[4]) + ' than that one.', 'vergrotende trap'));
+      } else out.push(klItem('n:' + b, esc(art + ' ') + '<span class="q-gap">___</span>' + esc(' ' + w) + ' <span class="q-hint">(' + esc(b) + ')</span>', e, b, 'the ' + a[4] + ' ' + en, 'met -e'));
     });
     const NONE = /^(werken|fietsen|antwoorden|helpen|zoeken|kijken|denken|wachten|bouwen|duren|groeien|huilen|lachen|rusten|poetsen|branden)$/;
     shuffle(L(verbs)).forEach(v => {
@@ -1908,9 +1900,9 @@
       if (!add && !dub && !NONE.test(inf)) return;
       const en = (VERB_EN[inf] || v.en || '').split(' / ')[0];
       const r = Math.random();
-      if (r < .45) out.push(klItem('s:' + inf, 'ik <span class="q-gap">___</span> <span class="q-hint">(' + esc(inf) + ')</span>', st, inf, 'I ' + en.replace(/^to /, ''), 'ik-vorm, de stam', true, false));
-      else if (r < .75) out.push(klItem('i:' + inf, 'ik ' + esc(st) + ', wij <span class="q-gap">___</span> <span class="q-hint">(meervoud)</span>', inf, st, 'I ' + en.replace(/^to /, '') + ', we ' + en.replace(/^to /, ''), 'wij-vorm'));
-      else out.push(klItem('p:' + inf, 'gisteren <span class="q-gap">___</span> hij <span class="q-hint">(' + esc(inf) + ', verleden tijd)</span>', v.imp_s, inf, en + ', past tense', 'imperfectum: stam + ' + v.imp_s.slice(-2), true));
+      if (r < .45) out.push(klItem('v:' + inf, 'ik <span class="q-gap">___</span> <span class="q-hint">(' + esc(inf) + ')</span>', st, inf, 'I ' + en.replace(/^to /, ''), 'ik-vorm, de stam', true, false));
+      else if (r < .75) out.push(klItem('v:' + inf, 'ik ' + esc(st) + ', wij <span class="q-gap">___</span> <span class="q-hint">(meervoud)</span>', inf, st, 'I ' + en.replace(/^to /, '') + ', we ' + en.replace(/^to /, ''), 'wij-vorm'));
+      else out.push(klItem('v:' + inf, 'gisteren <span class="q-gap">___</span> hij <span class="q-hint">(' + esc(inf) + ', verleden tijd)</span>', v.imp_s, inf, en + ', past tense', 'imperfectum: stam + ' + v.imp_s.slice(-2), true));
     });
     return shuffle(out);
   }
@@ -1938,9 +1930,9 @@
       const x = '<ul class="x-list"><li>' + why(h, m) + '</li></ul>', rule = 'Hoe laat is het? De klok';
       const pm = Math.random() < .4, shown = pm ? clock(h % 12 + 12, m) : clock(h, m);
       out.push({ kind: 'choice', key: 'klok:w:' + h + ':' + m, q: 'Het is <b>' + shown + '</b>' + (pm ? " ('s middags / 's avonds)" : '') + '. Hoe zeg je dat?',
-        o: shuffle([nl(h, m), ...uniq(opts.map(([a, b]) => nl(a, b))).slice(0, 2)]), a: nl(h, m), x, en: "It's " + en(h, m) + '.', rule, html: true });
+        o: shuffle([nl(h, m), ...uniq(opts.map(([a, b]) => nl(a, b))).slice(0, 2)]), a: nl(h, m), x, en: "It's " + en(h, m) + '.', rule });
       out.push({ kind: 'choice', key: 'klok:c:' + h + ':' + m, q: 'Je hoort: <b>"' + nl(h, m) + '"</b>. Hoe laat is het?',
-        o: shuffle([clock(h, m), ...uniq(opts.map(([a, b]) => clock(a, b))).slice(0, 2)]), a: clock(h, m), x, en: "It's " + en(h, m) + '.', rule, html: true });
+        o: shuffle([clock(h, m), ...uniq(opts.map(([a, b]) => clock(a, b))).slice(0, 2)]), a: clock(h, m), x, en: "It's " + en(h, m) + '.', rule });
     }
     return shuffle(out);
   }
@@ -1968,7 +1960,7 @@
         ]),
         { id: 'plusquamperfectum', label: 'Plusquamperfectum', build: d => plusquamItems(d.verbs) },
         // Quick drills (the red block at the top of the hub): one rule of the recipe at a time, 10 questions, rule shown
-        ...QUICK_DRILLS.map(q => ({ id: q.id, label: q.label, quick: true, keepOrder: true, round: 10, ruleId: 'regel-toepassen', build: d => quickDrillItems(d.verbs).map(it => Object.assign(it, { ruleId: 'regel-toepassen' })) })),
+        ...QUICK_DRILLS.map(q => ({ id: q.id, label: q.label, quick: true, keepOrder: true, round: 10, build: d => quickDrillItems(d.verbs).map(it => Object.assign(it, { ruleId: 'regel-toepassen' })) })),
         { id: 'h3-onregelmatig', label: 'Op Niveau H3: verleden tijd van de onregelmatige werkwoorden (koos, heeft gekozen)', build: () => onregOpNiveauItems(3) },
         { id: 'h4-onregelmatig', label: 'Op Niveau H4: verleden tijd van de onregelmatige werkwoorden (koos, heeft gekozen)', build: () => onregOpNiveauItems(4) },
       ] },
@@ -2052,7 +2044,6 @@
     { id: 'voorzetsels', group: 'Woorden', engine: 'bomb', title: 'Voorzetselbom', sub: 'Fixed prepositions',
       topics: [
         { id: 'valkuilen', label: 'Mijn valkuilen', build: d => prepsAll(d).filter((it, i) => WEAK_PREPS.includes(d.preps[i].phrase)) },
-        { id: 'alle', label: 'Werkwoord + voorzetsel in een zin', build: prepsAll },
       ] },
     { id: 'voorzetselrenner', group: 'Woorden', engine: 'runner', title: 'Voorzetselrenner', sub: 'Which preposition goes with which verb or phrase, in a whole sentence with the verb underlined.',
       topics: [

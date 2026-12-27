@@ -27,8 +27,8 @@
     const words = mine.filter(v => !(v.tags || []).some(isPrepTag) && v.nl.length < 32 && !/\.\.\.|\//.test(v.nl));
     let preps = mine.filter(v => (v.tags || []).some(isPrepTag) && PREPS.includes(v.nl.replace(/[()]/g, '').trim().split(/\s+/).pop()));
     let verbs = chs.flatMap(n => ONREG_OP_NIVEAU[n] || []).map(([inf, s, p, aux, pp, en, ex]) => ({ inf, s, p, aux, pp, en, ex }));
-    if (!verbs.length) verbs = verbs.concat( d.verbs.filter(v => v.level === 'B1' && v.imp_s && !/(de|te)$/.test(v.imp_s) && v.pp && v.pp !== '-')
-      .map(v => ({ inf: v.inf, s: v.imp_s, p: v.imp_p, aux: v.aux, pp: v.pp, en: v.en, ex: '' })));
+    if (!verbs.length) verbs = d.verbs.filter(v => v.level === 'B1' && v.imp_s && !/(de|te)$/.test(v.imp_s) && v.pp && v.pp !== '-')
+      .map(v => ({ inf: v.inf, s: v.imp_s, p: v.imp_p, aux: v.aux, pp: v.pp, en: v.en, ex: '' }));
     return { words, preps, verbs, chs };
   }
 

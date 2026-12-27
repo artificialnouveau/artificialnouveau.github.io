@@ -91,9 +91,8 @@
 
   function engineOf(S, it) {
     if (it.kind === 'set') return 'contrast';
-    if (it.kind === 'card') return 'kaart';
+    if (S.hard && !it.sentences) return 'typ'; // Zwaar: always type (typing a whole argument is not an exercise)
     if (it.eng) return it.eng; // a word with no look-alikes is typed, inside a choice game
-    if (S.hard && !it.sentences) return 'typ'; // typing a whole argument is not an exercise
     return S.mixed ? it.engine : S.game.engine;
   }
   let liveEngine = null; // the engine on screen, stopped before another mounts (even if current was replaced)
@@ -166,7 +165,7 @@
       { title: 'Moet, hoeft of mag', sub: 'Modale werkwoorden en te / om te', parts: ['modalen/modalen', 'modalen/te'], diff: 'modalen/verschil' },
       { title: 'Wanneer zou?', sub: 'Een wens, als ik ... had (irrealis), onzekere informatie, een advies, beleefd vragen', parts: ['zou/alle'], diff: 'zou/verschil' },
       { title: 'Zich (wederkerend)', sub: 'Wederkerende werkwoorden: me, je, zich, ons', parts: ['grammatica/zich'] },
-      { title: 'Passief', sub: 'Je krijgt een actieve zin en typt de passieve: in alle tijden, met moet / kan / mag, met of zonder door, en met er (Er is een fiets gestolen)', parts: ['passieftypen/tijden', 'passieftypen/modaal', 'passieftypen/er'] },
+      { title: 'Passief', sub: 'Je krijgt een actieve zin en typt de passieve: in alle tijden, met moet / kan / mag, met of zonder door, en met er (Er is een fiets gestolen)', parts: ['passief/worden-zijn', 'passief/door', 'passief/er', 'passieftypen/tijden', 'passieftypen/modaal', 'passieftypen/er'] },
     ] },
     { group: 'Grammatica', rows: [
       { title: 'Voorzetsels van tijd en plaats', sub: 'Om drie uur, op maandag, in mei, over twee weken; op tafel, in de kast, aan de muur, bij de bakker, naar huis', parts: ['basis/vz-tijd', 'basis/vz-plaats'] },
@@ -295,7 +294,7 @@
     // one shuffled list per subtopic, then take from each in turn so every subtopic gets its share
     const partList = ref => {
       const { g, t } = partOf(ref); if (!t) return [];
-      return (t.keepOrder ? itemsFor(g, data, t.id) : shuffle(itemsFor(g, data, t.id))).map(it => Object.assign(it, { gameId: g.id, engine: it.kind === 'set' ? 'contrast' : it.kind === 'card' ? 'kaart' : g.engine }));
+      return (t.keepOrder ? itemsFor(g, data, t.id) : shuffle(itemsFor(g, data, t.id))).map(it => Object.assign(it, { gameId: g.id, engine: it.kind === 'set' ? 'contrast' : g.engine }));
     };
     const takeTurns = (lists, n) => {
       const res = [];
@@ -311,9 +310,8 @@
     let out;
     if (cover) {
       const all = lists.flat(), total = all.length, per = Math.ceil(total / 3);
-      let c = Cover.get(slug);
-      const have = new Set(c.keys.filter(k => all.some(it => it.key === k)));
-      if (have.size >= total) { c = { keys: [], total }; have.clear(); } // the whole list done: a new cycle
+      const have = new Set(Cover.get(slug).keys.filter(k => all.some(it => it.key === k)));
+      if (have.size >= total) have.clear(); // the whole list done: a new cycle
       Cover.set(slug, { keys: [...have], total });
       const fresh = shuffle(all.filter(it => !have.has(it.key))), old = shuffle(all.filter(it => have.has(it.key)));
       out = fresh.concat(old).slice(0, per);
@@ -589,7 +587,7 @@
     // word cards after the questions, so the screen does not switch back and forth; within each, words of one type
     // together (it.order: nouns, verbs, adjectives, phrases)
     const byOrder = list => list.slice().sort((a, b) => (a.order || 0) - (b.order || 0));
-    items = [...byOrder(items.filter(it => it.kind !== 'card')), ...byOrder(items.filter(it => it.kind === 'card'))];
+    items = byOrder(items);
     if (!hard && mode !== 'fouten') items = items.concat(zelfTail(items, (topic ? [topic] : multi || game.topics).map(t => ({ g: game, t })), data));
     const S = new Session(game, items, mode);
     S.hard = hard;

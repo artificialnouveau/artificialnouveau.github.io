@@ -988,50 +988,6 @@
   }
 
   // ======================================================================
-  // KAART: a word with no look-alikes. See the English, think of the Dutch, reveal, say if you knew it
-  // ======================================================================
-  function kaart(S, field, prompt) {
-    const wrap = el('div', 'kt-wrap');
-    field.appendChild(wrap);
-    let live = false, shown = false;
-    function setup() {
-      const p = S.item().pair;
-      live = true; shown = false;
-      prompt.innerHTML = '<div class="q">' + esc(p.en) + '</div><div class="q-hint">Hoe zeg je dit in het Nederlands? Bedenk het eerst (zeg het hardop), druk dan op Toon.</div>';
-      wrap.innerHTML = '<button class="btn btn-go kt-show" type="button" data-act="show">Toon <span class="kbd">Enter</span></button>';
-    }
-    function reveal() {
-      if (!live || shown) return;
-      shown = true;
-      const p = S.item().pair;
-      wrap.innerHTML = '<div class="kt-ans"><div class="fb-answer"><b>' + esc(p.nl) + '</b></div>' + sayBtn(p.nl) +
-        (S.item().x ? '<div class="fb-x">' + S.item().x + '</div>' : '') + (p.exampleEn ? '<div class="fb-en">' + esc(p.exampleEn) + '</div>' : '') + '</div>' +
-        '<div class="kt-btns"><button class="btn btn-go" type="button" data-act="yes">Wist ik <span class="kbd">1</span></button>' +
-        '<button class="btn btn-ghost" type="button" data-act="no">Nog niet <span class="kbd">2</span></button></div>';
-    }
-    function mark(knew) {
-      if (!live || !shown) return;
-      live = false;
-      const it = S.item();
-      if (knew) S.right(it); else S.wrong(it, null, true);
-      if (S.advance()) setup();
-    }
-    wrap.addEventListener('click', e => {
-      const b = e.target.closest('[data-act]'); if (!b) return;
-      if (b.dataset.act === 'show') reveal(); else mark(b.dataset.act === 'yes');
-    });
-    setup();
-    return {
-      key(e) {
-        if (!shown && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); reveal(); }
-        else if (shown && e.key === '1') mark(true);
-        else if (shown && e.key === '2') mark(false);
-      },
-      stop() {},
-    };
-  }
-
-  // ======================================================================
   // OPDRACHT: a free B2 exam task (schrijven, or spreken practised by typing). Live help while you type:
   // the target words light up when you use them, word count, linking words; sentence starters on request.
   // Then a checklist of the task points, the model answer, and you say yourself how it went.
@@ -1146,7 +1102,6 @@
     typ: { mount: typ, round: 10, hard: false, how: 'Zwaar: geen keuzes en geen blokjes. Typ het Nederlands en druk Enter. Hoofdletters en leestekens tellen niet, spelling wel. Vast? Hint geeft je eerst de keuzes of de woorden, daarna de helft van elk woord.' },
     dictee: { mount: dictee, round: 8, hard: false, how: 'Luister naar de zin (Luister, of Langzaam) en typ wat je hoort. Hoofdletters en leestekens tellen niet, spelling wel.' },
     spreek: { mount: spreek, round: 6, hard: false, how: 'Druk op de microfoon en spreek de zin in. Je browser zet je stem om in tekst; daarna zie je welke woorden goed waren. Werkt in Chrome, Edge en Safari.' },
-    kaart: { mount: kaart, round: 12, hard: false, how: 'Bedenk het Nederlands, druk op Toon en zeg eerlijk of je het wist. Nog niet = het komt terug bij je fouten (kost geen hartje).' },
     opdracht: { mount: opdracht, round: 2, hard: false, how: 'Typ je tekst. De woorden lichten op als je ze gebruikt; Hulp geeft je een zinsbegin. Daarna vergelijk je met het voorbeeld en zeg je zelf hoe het ging (Nog oefenen kost geen hartje).' },
     lezen: { mount: lezen, round: 8, hard: false, how: 'Lees de tekst en kies het goede antwoord. Er is geen tijdslimiet: lees rustig.' },
   };

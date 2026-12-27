@@ -95,7 +95,6 @@
     return '<ol class="ord-sent">' + it.t.map((s, i) => '<li' + (got && got[i] !== s ? ' class="bad"' : '') + '>' + esc(s) + '</li>').join('') + '</ol>';
   }
   function answerHtml(it) {
-    if (it.kind === 'card') return answerHtml(it.pair);
     if (it.kind === 'pair') return it.q;
     if (it.kind === 'set') return it.parts.map(pt => gapHtml(esc(pt.q), label(pt.a), 'filled')).join('<br>');
     if (it.kind === 'write') return esc(it.show);

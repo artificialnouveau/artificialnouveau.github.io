@@ -655,5 +655,5 @@
       }).join('') + '</ul>';
   }
 
-  global.SpeelhalStory = { panelHtml, start, stop, EPISODES };
+  global.SpeelhalStory = { panelHtml, start, stop };
 })(window);
