@@ -212,8 +212,8 @@ h1, h2, h3, .sh-logo, .hud-title { font-family: 'Syne', sans-serif; font-weight:
 .bm-opts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
 .bm-opts.n3, .bm-opts.n5 { grid-template-columns: repeat(3, 1fr); }
 .bm-opt {
-  display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 64px; padding: 10px 12px;
-  font: 800 21px 'Syne', sans-serif; color: var(--ink); background: var(--paper); border: var(--line); border-radius: 14px;
+  display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 68px; padding: 14px 14px;
+  font: 700 21px/1.3 'Space Grotesk', system-ui, sans-serif; letter-spacing: 0; overflow-wrap: anywhere; color: var(--ink); background: var(--paper); border: var(--line); border-radius: 14px;
   box-shadow: 4px 4px 0 var(--ink); cursor: pointer; touch-action: manipulation; transition: transform .08s, box-shadow .08s, background .15s;
 }
 .bm-opt:hover { background: #fff6c2; transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--ink); }
@@ -463,7 +463,7 @@ h1, h2, h3, .sh-logo, .hud-title { font-family: 'Syne', sans-serif; font-weight:
   .bm-body { width: 60px; height: 60px; }
   .bm-opts, .bm-opts.n3, .bm-opts.n5 { grid-template-columns: 1fr 1fr; gap: 10px; }
   .bm-opts.n3 .bm-opt:last-child, .bm-opts.n5 .bm-opt:last-child { grid-column: span 2; }
-  .bm-opt { min-height: 58px; font-size: 18px; }
+  .bm-opt { min-height: 60px; font-size: 19px; }
 
   .field-boss { display: flex; flex-direction: column; }
   .bs-form { order: -1; margin: 0 0 10px; }
