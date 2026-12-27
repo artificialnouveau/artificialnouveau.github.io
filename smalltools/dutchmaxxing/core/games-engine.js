@@ -48,10 +48,17 @@
     this.rid = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
   }
   Session.prototype.item = function () { return this.items[this.i]; };
+  // word list cards: which words you have had this cycle (games.cover = { slug: { keys: [...], total } })
+  const Cover = {
+    get(slug) { return store.get('games.cover', {})[slug] || { keys: [], total: 0 }; },
+    set(slug, c) { const all = store.get('games.cover', {}); all[slug] = c; store.set('games.cover', all); },
+    mark(slug, key) { const c = this.get(slug); if (!c.keys.includes(key)) { c.keys.push(key); this.set(slug, c); } },
+  };
   // returns the cheer to float over the game: Goed! or a streak
   // helped: right with a hint (Zwaar), so a saved mistake stays saved until you get it without help
   Session.prototype.right = function (item, helped) {
     this.streak++; this.bestStreak = Math.max(this.bestStreak, this.streak); this.correct++;
+    if (this.cover) Cover.mark(this.cover, item.key);
     this.log.push({ item, ok: true });
     const gid = item.gameId || this.game.id;
     if (!helped) { Misses.clear(gid, item.key); Patterns.improve(gid, item); }
@@ -62,6 +69,7 @@
   // keepHeart: a self-marked "not yet" (word cards) is saved as a mistake but costs no heart
   Session.prototype.wrong = function (item, given, keepHeart) {
     this.streak = 0; if (!keepHeart) this.hearts--;
+    if (this.cover) Cover.mark(this.cover, item.key);
     const gid = item.gameId || this.game.id;
     const pattern = Patterns.record(GAMES.find(g => g.id === gid) || this.game, item, given);
     this.log.push({ item, ok: false, given, pattern });
@@ -153,11 +161,11 @@
       { title: 'De / het', sub: 'Het lidwoord bij elk zelfstandig naamwoord', parts: ['snelrenner/de-het'] },
       { title: 'Meervoud', sub: 'Typ het meervoud: -en of -s, \'s en -ën, de spelling (vriendinnen, bomen, brieven, huizen), -eren (kinderen) en woorden zonder meervoud (het geld)', parts: ['meervoud/regels'] },
       { title: 'Verkleinwoorden', sub: 'Typ het verkleinwoord: -je, -tje, -pje, -etje, -kje (huisje, autootje, boompje, balletje, koninkje); altijd het', parts: ['meervoud/verkleinwoord'] },
-      { title: 'Woorden H1 Positief', sub: 'De woordenschat van Op Niveau H1 (karakter, positief denken): de woorden, de uitdrukkingen en werkwoord + voorzetsel, zonder de grammatica', parts: ['opniveau/h1-woorden', 'opniveau/h1-uitdrukkingen', 'opniveau/h1-voorzetsels'] },
-      { title: 'Woorden H2 Sociaal', sub: 'De woordenschat van Op Niveau H2 (online, fietsetiquette, sociaal gedrag): de woorden, de uitdrukkingen en werkwoord + voorzetsel, zonder de grammatica', parts: ['opniveau/h2-woorden', 'opniveau/h2-uitdrukkingen', 'opniveau/h2-voorzetsels'] },
-      { title: 'Woorden H3 Progressief', sub: 'De woordenschat van Op Niveau H3: de woorden, de uitdrukkingen en werkwoord + voorzetsel, zonder de grammatica', parts: ['opniveau/h3-woorden', 'opniveau/h3-uitdrukkingen', 'opniveau/h3-voorzetsels'] },
-      { title: 'Woorden H4 Internationaal', sub: 'De woordenschat van Op Niveau H4: de woorden, de uitdrukkingen en werkwoord + voorzetsel, zonder de grammatica', parts: ['opniveau/h4-woorden', 'opniveau/h4-uitdrukkingen', 'opniveau/h4-voorzetsels'] },
-      { title: 'Woorden H5 Creatief', soon: true, sub: 'De woordenschat van Op Niveau H5: de woorden, de uitdrukkingen en werkwoord + voorzetsel, zonder de grammatica', parts: ['opniveau/h5-woorden', 'opniveau/h5-uitdrukkingen', 'opniveau/h5-voorzetsels'] },
+      { title: 'Woorden H1 Positief', cover: true, sub: 'De woordenschat van Op Niveau H1 (karakter, positief denken): de woorden, de uitdrukkingen en werkwoord + voorzetsel, zonder de grammatica', parts: ['opniveau/h1-woorden', 'opniveau/h1-uitdrukkingen', 'opniveau/h1-voorzetsels'] },
+      { title: 'Woorden H2 Sociaal', cover: true, sub: 'De woordenschat van Op Niveau H2 (online, fietsetiquette, sociaal gedrag): de woorden, de uitdrukkingen en werkwoord + voorzetsel, zonder de grammatica', parts: ['opniveau/h2-woorden', 'opniveau/h2-uitdrukkingen', 'opniveau/h2-voorzetsels'] },
+      { title: 'Woorden H3 Progressief', cover: true, sub: 'De woordenschat van Op Niveau H3: de woorden, de uitdrukkingen en werkwoord + voorzetsel, zonder de grammatica', parts: ['opniveau/h3-woorden', 'opniveau/h3-uitdrukkingen', 'opniveau/h3-voorzetsels'] },
+      { title: 'Woorden H4 Internationaal', cover: true, sub: 'De woordenschat van Op Niveau H4: de woorden, de uitdrukkingen en werkwoord + voorzetsel, zonder de grammatica', parts: ['opniveau/h4-woorden', 'opniveau/h4-uitdrukkingen', 'opniveau/h4-voorzetsels'] },
+      { title: 'Woorden H5 Creatief', cover: true, soon: true, sub: 'De woordenschat van Op Niveau H5: de woorden, de uitdrukkingen en werkwoord + voorzetsel, zonder de grammatica', parts: ['opniveau/h5-woorden', 'opniveau/h5-uitdrukkingen', 'opniveau/h5-voorzetsels'] },
     ] },
     { group: 'Werkwoorden', rows: [
       { title: 'Gebiedende wijs', sub: 'Een opdracht of verzoek: Doe het raam dicht. Kom binnen. Wees voorzichtig. Wacht u hier maar.', parts: ['vervoegen/gebiedende-wijs'] },
@@ -260,7 +268,8 @@
   const rowGames = row => [...new Set(row.parts.map(r => r.split('/')[0]))];
   function cardHref(row, hard) {
     const gs = rowGames(row);
-    if (gs.length === 1) return playHref(gs[0], row.parts.map(r => r.split('/')[1]).join('+'), hard);
+    // a word list card (cover) plays as a card round, so it can go through the whole list in three rounds
+    if (gs.length === 1 && !row.cover) return playHref(gs[0], row.parts.map(r => r.split('/')[1]).join('+'), hard);
     return '#/kaart/' + slugOf(row.title) + (hard ? '/zwaar' : '');
   }
   const cardHasHard = row => rowGames(row).every(id => { const g = GAMES.find(x => x.id === id); return g && hasHard(g); }) && !row.parts.some(r => { const [gid, tid] = r.split('/'); const g = GAMES.find(x => x.id === gid); return g && modeNoHard(g, tid); });
@@ -307,19 +316,32 @@
     const N = test ? TEST_N[testKind] : 15;
     const oneTask = l => (l[0] && l[0].engine === 'opdracht' ? l.slice(0, 1) : l); // one exam task, so the round keeps its length
     const lists = (test && testKind === 'groep' ? test.rows.map(r => takeTurns(r.parts.map(partList).map(oneTask).filter(l => l.length), 99)) : row.parts.map(partList).map(oneTask)).filter(l => l.length);
-    const out = takeTurns(lists, N);
+    // a word list card: a third of the list per round, words you have not had yet first, so three rounds cover it all
+    const cover = !test && row.cover;
+    let out;
+    if (cover) {
+      const all = lists.flat(), total = all.length, per = Math.ceil(total / 3);
+      let c = Cover.get(slug);
+      const have = new Set(c.keys.filter(k => all.some(it => it.key === k)));
+      if (have.size >= total) { c = { keys: [], total }; have.clear(); } // the whole list done: a new cycle
+      Cover.set(slug, { keys: [...have], total });
+      const fresh = shuffle(all.filter(it => !have.has(it.key))), old = shuffle(all.filter(it => have.has(it.key)));
+      out = fresh.concat(old).slice(0, per);
+    } else out = takeTurns(lists, N);
     if (!out.length) { alert('Hier staan nog geen oefeningen in.'); location.hash = '#/'; return; }
     // the same kind of game together, so the screen does not change after every question
-    const order = [...new Set(out.map(it => it.engine))].filter(e => e !== 'opdracht');
-    let items = order.flatMap(e => out.filter(it => it.engine === e));
+    const engKey = it => it.eng || it.engine; // a typed item inside a choice game (eng) counts as its own kind
+    const order = [...new Set(out.map(engKey))].filter(e => e !== 'opdracht');
+    let items = order.flatMap(e => out.filter(it => engKey(it) === e));
     // an exam task (Examenopdracht) is the finale: one, at the end
     const finale = out.find(it => it.engine === 'opdracht');
     if (finale) items.push(finale);
     if (hard) items = items.map(it => it.typed || it.pair ? Object.assign({}, it.typed || it.pair, { topic: it.topic, topicId: it.topicId, gameId: it.gameId, engine: it.engine }) : it);
-    if (!hard && !test) items = items.concat(zelfTail(items, row.parts.map(partOf), data));
+    if (!hard && !test && !cover) items = items.concat(zelfTail(items, row.parts.map(partOf), data));
     const S = new Session({ id: 'kaart', title: (test ? (testKind === 'groep' ? 'Toets: alles uit ' : 'Toets: ') : '') + row.title, engine: null, topics: [], slug, testKind } /* each item names its engine */, items, 'kaart');
     S.mixed = true; S.hard = hard;
-    if (test) { S.maxHearts = 0; S.hearts = Infinity; } // a test always runs to the end
+    if (test || cover) { S.maxHearts = 0; S.hearts = Infinity; } // a test (and a word list round) always runs to the end
+    if (cover) S.cover = slug;
     // Zwaar: other words with the same meaning count too, from every game in this card (as in a single game)
     S.pool = hard ? rowGames(row).flatMap(id => allItems(GAMES.find(g => g.id === id), data).map(it => it.pair || it)) : items;
     show('stage');
@@ -350,7 +372,13 @@
       (row.diff ? '<a class="btn btn-small btn-ghost" href="#/spel/' + row.diff + '" title="Zinnen naast elkaar: wat is het verschil?">Verschil</a>' : '') +
       (many ? testBtn('kaart', row.title, 'Toets') : '') +
       '<a class="btn btn-small btn-ghost" href="#/regels/' + ruleRef + '">Regel</a></span></summary>' +
-      '<div class="sk-more"><p>' + esc(row.sub) + '</p></div></details></li>';
+      '<div class="sk-more"><p>' + esc(row.sub) + '</p>' + coverLine(row) + '</div></details></li>';
+  }
+  // a word list card: how much of the list you have had this cycle
+  function coverLine(row) {
+    if (!row.cover) return '';
+    const c = Cover.get(slugOf(row.title));
+    return '<p class="sk-cover">' + (c.total ? 'Gezien: <b>' + Math.min(c.keys.length, c.total) + ' van ' + c.total + '</b> woorden. Elke ronde is een derde van de lijst, eerst de woorden die je nog niet had: na drie rondes heb je alles gehad.' : 'Elke ronde is een derde van de lijst, eerst de woorden die je nog niet had: na drie rondes heb je alles gehad.') + '</p>';
   }
   // "Werk hieraan": every topic with its score, filterable by score band and group, resettable
   // filter: games.focusSel = { sel: [chosen levels and score bands], desc }. Nothing chosen in a row = all of that row;
