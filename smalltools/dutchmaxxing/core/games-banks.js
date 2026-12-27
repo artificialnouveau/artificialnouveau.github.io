@@ -979,7 +979,7 @@
       let enShort = enPlain.split(' / ').slice(0, 2).join(' / ');
       if (enShort.length > 42) enShort = enPlain.split(' / ')[0];
       return {
-        kind: 'pair', key: 'voc:' + keyOf(v), nl: v.nl, en: v.en, enShort, example: v.example || '', exampleEn: v.example_en || '', pos: posOf(v.tags),
+        kind: 'pair', key: 'voc:' + keyOf(v), nl: v.nl, en: v.en, enShort, example: v.example || '', exampleEn: v.example_en || '', pos: posOf(v.tags), tags: v.tags, note: v.note || '',
         q: '<b>' + esc(v.nl) + '</b> = ' + esc(v.en), x: (v.note ? esc(v.note) : '') + (v.example ? '<br><i>' + esc(v.example) + '</i>' : ''),
         rule: 'Woord: ' + v.nl,
       };
@@ -1127,7 +1127,9 @@
         const w = words[0], vb = tags.includes('werkwoord') || /^[a-zë]+en$/.test(w) && !tags.includes('zelfstandig') && !tags.includes('bijvoeglijk');
         out.push({ f: w, br: en });
         if (vb) {
-          const pt = PARTICLES.filter(p => w.startsWith(p) && w.length - p.length >= 4 && /en$/.test(w)).sort((a, b) => b.length - a.length)[0];
+          // the separable part: a known particle, or the one verbs.json shows (waarnemen: nam waar)
+          const own = verbMap(verbs).get(w), split = own && /\s/.test(own.s || '') ? own.s.split(/\s+/).pop() : null;
+          const pt = PARTICLES.filter(p => w.startsWith(p) && w.length - p.length >= 4 && /en$/.test(w)).sort((a, b) => b.length - a.length)[0] || (split && w.startsWith(split) ? split : null);
           if (pt) {
             const base = w.slice(pt.length), bf = verbMap(verbs).get(base);
             out.push({ f: pt + (bf ? bf.pp : (noGe(base) ? '' : 'ge') + (stemGuess(base) || '') + 'd'), br: w + ' · ' + en });
@@ -1308,7 +1310,28 @@
   // the meaning words of an English gloss: two look-alikes that share one probably mean the same, so both would be right
   const EN_STOP = new Set('something someone somebody about with that this from have into your their them they what when there make take'.split(' '));
   const meaningWords = en => new Set(String(en || '').toLowerCase().split(/[^a-z]+/).filter(w => w.length > 3 && !EN_STOP.has(w)));
-  function wordQuestions(pairs, use) {
+  // the vocabulary note as bullet points: one per sentence or per ';' part, without the chapter label (Op Niveau H1, H4.)
+  const noteBullets = n => String(n || '').replace(/^\s*Op Niveau[^.]*\.\s*/i, '').split(/(?<=\.)\s+(?=[A-Z(])|;\s+/).map(t => t.trim().replace(/\.$/, '')).filter(Boolean);
+  // the example sentence with the word (every part of it: nam ... waar) hidden, as a clue when the word is asked from the English
+  function hiddenIn(p, verbs) {
+    const ex = p.example;
+    if (!ex || /<|___|\s\/\s/.test(ex)) return null;
+    for (const c of typeForms(p, verbs || [])) {
+      const ms = [...ex.matchAll(reWord(c.f))];
+      if (ms.length !== 1) continue;
+      const m = ms[0], at = m.index + m[1].length;
+      let rest = ex.slice(at + m[2].length);
+      if (c.after) {
+        const am = [...rest.matchAll(reWord(c.after))];
+        if (am.length !== 1) continue;
+        const b = am[0].index + am[0][1].length;
+        rest = rest.slice(0, b) + '\u0001' + rest.slice(b + am[0][2].length);
+      }
+      return esc(ex.slice(0, at) + '\u0001' + rest).replace(/\u0001/g, '<span class="q-hide" aria-label="leeg"></span>');
+    }
+    return null;
+  }
+  function wordQuestions(pairs, use, verbs) {
     return pairs.map(p => {
       const u = use && use[p.nl];
       if (u) { p.use = typeof u === 'string' ? u : u.use; p.lit = u.lit; }
@@ -1324,7 +1347,8 @@
       const others = shuffle(scored.slice(0, 5).map(x => x.o));
       const firstSentence = ex => { const parts = String(ex || '').split(/<br\s*\/?>|\n|\s+\/\s+/); return parts.find(x => gapped(x, w)) || parts[0]; };
       // A word is a calm choice in normal play (grad: no timer) and typed in Zwaar (it.typed: in its example sentence, or from the English)
-      const x = '<b>' + esc(p.nl) + '</b> = ' + esc(p.en) + useHtml(p) + (p.x && !p.use ? '<br>' + p.x : '');
+      // the explanation in parts: what it means, then the note one point per line (forms, related words), then how you use it
+      const x = '<ul class="x-list x-word"><li><b>' + esc(p.nl) + '</b> = ' + esc(p.en) + '</li>' + (p.use ? '' : noteBullets(p.note).map(t => '<li>' + esc(t) + '</li>').join('')) + '</ul>' + useHtml(p);
       const g = kind !== 'phrase' && gapped(firstSentence(p.example), w);
       // asked from the English, the example sentence (and its English) goes under the answer, so you see the word in use
       const flat = t => String(t || '').replace(/<br\s*\/?>/g, ' / ').replace(/<[^>]+>/g, '').trim();
@@ -1350,7 +1374,9 @@
         q = g.q + ' <span class="q-hint">' + esc(p.enShort || p.en) + '</span>';
       } else {
         a = p.nl; o = [a, ...wrong];
-        q = '<span class="q-en">' + esc(p.enShort || p.en) + '</span> in het Nederlands: ___';
+        const ctx = hiddenIn(p, verbs);
+        q = '<span class="q-en">' + esc(p.enShort || p.en) + '</span> in het Nederlands: ___' +
+          (ctx ? '<div class="q-ctx"><span class="q-ctx-h">In een zin:</span> ' + ctx + '</div>' : p.exampleEn ? '<div class="q-ctx"><span class="q-ctx-h">In een zin:</span> <i>' + esc(p.exampleEn) + '</i></div>' : '');
       }
       // every option with its English (the table under the answer), from the words these options came from
       const enOf = t => { const l = t.toLowerCase(), m = [p, ...pool].find(z => z.nl.toLowerCase() === l || bareWord(z.nl).toLowerCase() === l); return m ? m.enShort || m.en : ''; };
@@ -1363,7 +1389,7 @@
       };
     });
   }
-  const words = build => d => wordQuestions(build(d), d.gram.phrase_use);
+  const words = build => d => wordQuestions(build(d), d.gram.phrase_use, d.verbs);
   const useHtml = p => (p.lit ? '<div class="x-use x-lit"><span class="x-use-h">Letterlijk:</span> ' + p.lit.replace(/^\s*Letterlijk:\s*/i, '') + '</div>' : '') +
     (p.use ? '<div class="x-use"><span class="x-use-h">Zo gebruik je het:</span> ' + p.use + '</div>' : '');
 

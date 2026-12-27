@@ -1041,6 +1041,10 @@ body.no-timer .timer, body.no-timer .bm-fuse { visibility: hidden; }
 .sp-model { margin-top: 10px; padding: 10px 12px; background: #f4f4f0; border-radius: var(--r); }
 .fb-en-top { margin: 2px 0 8px; font-style: italic; color: #444; }
 .fb-gloss { margin-top: 10px; font-size: 14px; }
+.q-ctx { margin-top: 10px; font: 500 17px/1.5 'Space Grotesk', system-ui, sans-serif; color: #333; }
+.q-ctx-h { font-weight: 700; margin-right: 4px; }
+.q-hide { display: inline-block; width: 3.2em; height: 1em; border-bottom: 2px solid var(--ink); vertical-align: baseline; margin: 0 2px; }
+.x-word li + li { color: #333; }
 #fbGo { margin-top: 16px; }
 .fb-gloss tr.on td { background: #d8f0dc; }
 .sk-soon { opacity: .45; filter: grayscale(1); }

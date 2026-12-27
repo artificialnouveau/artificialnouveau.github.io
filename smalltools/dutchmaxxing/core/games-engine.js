@@ -576,7 +576,10 @@
     S.hard = hard;
     // for Zwaar: other words with the same meaning also count
     S.pool = hard ? allItems(game, data).filter(it => !modeNoHard(game, it.topicId)).map(it => it.typed || it.pair || it) : pool;
-    stageTitle(game.title, mode === 'fouten' ? 'Je fouten' : topic && game.topics.length > 1 ? topic.label : multi ? (multi.length > 2 ? multi.length + ' onderwerpen door elkaar' : multi.map(t => t.label).join(' + ')) : '', hard);
+    // played from a card (exactly its exercises): the card's name, so the title matches the hub
+    const played = (topic ? [topic] : multi || []).map(t => game.id + '/' + t.id).sort().join(' ');
+    const card = played && ALL_ROWS().find(r => !r.soon && r.parts.slice().sort().join(' ') === played);
+    stageTitle(game.title, mode === 'fouten' ? 'Je fouten' : card ? card.title : topic && game.topics.length > 1 ? topic.label : multi ? (multi.length > 2 ? multi.length + ' onderwerpen door elkaar' : multi.map(t => t.label).join(' + ')) : '', hard);
     show('stage');
     current = { S };
     hud();
