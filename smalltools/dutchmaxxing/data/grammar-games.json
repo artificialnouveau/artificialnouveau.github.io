@@ -29891,6 +29891,18 @@
    "en": "I don't know if I can make it tonight. I have to check whether I have a babysitter.",
    "x": "<b>nagaan</b> = controleren, uitzoeken: <i>check, find out</i>. ",
    "rule": "Gaan met een voorvoegsel"
+  },
+  {
+   "q": "Mijn voorkeur gaat ___ naar de trein, niet naar de auto.",
+   "o": [
+    "uit",
+    "om",
+    "door"
+   ],
+   "a": "uit",
+   "en": "My preference is for the train, not the car.",
+   "x": "<b>uitgaan naar</b> = gericht zijn op: <i>my preference is for</i>. Formeel. Het onderwerp is <b>voorkeur</b>. ",
+   "rule": "Gaan met een voorvoegsel"
   }
  ],
  "stellen": [
@@ -74641,6 +74653,59 @@
     }
    ],
    "note": "They overlap on warning signs: Let op, drempel and Pas op, drempel are both possible, but pas op sounds more urgent. For belongings both work: Wil jij op de spullen passen? Ja hoor, ik zal erop letten."
+  },
+  {
+   "words": [
+    {
+     "w": "uitgaan",
+     "pat": "no preposition: to go out (nightlife), or to switch off (light, device)",
+     "ex": [
+      [
+       "We gaan zaterdag uit.",
+       "We're going out on Saturday."
+      ],
+      [
+       "Het licht gaat uit.",
+       "The light goes off."
+      ]
+     ],
+     "m": [
+      "uitgaan"
+     ]
+    },
+    {
+     "w": "uitgaan van",
+     "pat": "+ something / ervan uitgaan dat: to assume",
+     "ex": [
+      [
+       "Ik ga ervan uit dat het hotel schoon is.",
+       "I assume the hotel is clean."
+      ]
+     ],
+     "m": [
+      "uitgaan van"
+     ]
+    },
+    {
+     "w": "uitgaan naar",
+     "pat": "subject is voorkeur, aandacht or gedachten: to be for, to be focused on (formal)",
+     "ex": [
+      [
+       "Mijn voorkeur gaat uit naar Hotel Parkzicht.",
+       "My preference is for Hotel Parkzicht."
+      ],
+      [
+       "Onze gedachten gaan uit naar de familie.",
+       "Our thoughts are with the family."
+      ]
+     ],
+     "m": [
+      "uitgaan naar",
+      "voorkeur gaat uit naar"
+     ]
+    }
+   ],
+   "note": "With naar the subject is never ik: say Mijn voorkeur gaat uit naar ..., not Ik ga uit naar ... (that sounds like going out to a place). Everyday alternative: Welk hotel heeft jouw voorkeur? or Welk hotel vind jij beter?"
   }
  ],
  "woordkeuze_h2": [
@@ -75746,6 +75811,128 @@
    ],
    "x": "<ul class=\"x-list\"><li><b>zijn</b> staat erbij (passief): <b>deelwoord</b>.</li><li>Ver- werkwoorden krijgen geen ge-, dus het deelwoord lijkt op de infinitief.</li><li>Rij: vervangen, verving, vervangen.</li></ul>",
    "en": "All our old lamps have been replaced by energy-saving ones."
+  }
+ ],
+ "uitgaan_naar_h4": [
+  {
+   "q": "Mijn voorkeur ___ naar Hotel Parkzicht.",
+   "o": [
+    "gaat uit",
+    "uitgaat",
+    "ga uit"
+   ],
+   "a": "gaat uit",
+   "en": "My preference is for Hotel Parkzicht.",
+   "x": "<ul class=\"x-list\"><li>Hoofdzin: <b>gaat</b> op plek 2, <b>uit</b> achteraan, hier vlak voor <i>naar</i>: Mijn voorkeur <b>gaat uit</b> naar ...</li><li>Het onderwerp is <b>voorkeur</b> (hij/zij), dus <b>gaat</b>, ook als het over jou gaat.</li></ul>",
+   "rule": "Uitgaan naar: mijn voorkeur gaat uit naar"
+  },
+  {
+   "q": "Naar welk hotel gaat jouw voorkeur ___?",
+   "o": [
+    "uit",
+    "uitgaat",
+    "naar"
+   ],
+   "a": "uit",
+   "en": "Which hotel do you prefer?",
+   "x": "<ul class=\"x-list\"><li>Vraag: <b>gaat</b> vooraan na het vraagwoord, <b>uit</b> helemaal achteraan.</li><li><b>Naar welk hotel</b> staat vooraan: het voorzetsel gaat mee naar voren, dus achteraan staat alleen nog <b>uit</b>.</li></ul>",
+   "rule": "Uitgaan naar: mijn voorkeur gaat uit naar"
+  },
+  {
+   "q": "Ik denk dat mijn voorkeur naar Hotel Parkzicht ___.",
+   "o": [
+    "uitgaat",
+    "gaat uit",
+    "uit gaat"
+   ],
+   "a": "uitgaat",
+   "en": "I think my preference is for Hotel Parkzicht.",
+   "x": "<ul class=\"x-list\"><li>Bijzin (na <i>dat</i>): het werkwoord staat aan het eind, en <b>uit + gaat</b> worden één woord: <b>uitgaat</b>.</li></ul>",
+   "rule": "Uitgaan naar: mijn voorkeur gaat uit naar"
+  },
+  {
+   "q": "Welke zin betekent 'I prefer Hotel Parkzicht'?",
+   "o": [
+    "Mijn voorkeur gaat uit naar Hotel Parkzicht.",
+    "Ik ga uit naar Hotel Parkzicht.",
+    "Ik ga uit van Hotel Parkzicht."
+   ],
+   "a": "Mijn voorkeur gaat uit naar Hotel Parkzicht.",
+   "en": "My preference is for Hotel Parkzicht.",
+   "x": "<ul class=\"x-list\"><li>Het onderwerp moet <b>voorkeur</b> zijn: <b>mijn voorkeur</b> gaat uit naar ...</li><li><s>Ik ga uit naar Hotel Parkzicht</s> klinkt als: I'm going out to Hotel Parkzicht (op stap).</li><li><s>Ik ga uit van</s> = I assume.</li></ul>",
+   "rule": "Uitgaan naar: mijn voorkeur gaat uit naar"
+  },
+  {
+   "q": "Onze gedachten ___ uit naar de familie van het slachtoffer.",
+   "o": [
+    "gaan",
+    "gaat",
+    "zijn"
+   ],
+   "a": "gaan",
+   "en": "Our thoughts are with the victim's family.",
+   "x": "<ul class=\"x-list\"><li>Hetzelfde patroon met <b>gedachten</b> en <b>aandacht</b>: <i>Onze gedachten gaan uit naar ..., Onze aandacht gaat uit naar ...</i></li><li><b>gedachten</b> is meervoud, dus <b>gaan</b>.</li></ul>",
+   "rule": "Uitgaan naar: mijn voorkeur gaat uit naar"
+  },
+  {
+   "q": "Onze aandacht ___ vooral uit naar de veiligheid.",
+   "o": [
+    "gaat",
+    "gaan",
+    "ligt"
+   ],
+   "a": "gaat",
+   "en": "Our attention is mainly focused on safety.",
+   "x": "<ul class=\"x-list\"><li><b>aandacht</b> is enkelvoud, dus <b>gaat</b>.</li><li>De aandacht gaat uit naar = is gericht op: <i>is focused on</i>.</li></ul>",
+   "rule": "Uitgaan naar: mijn voorkeur gaat uit naar"
+  },
+  {
+   "q": "Ik ga ___ dat het hotel schoon is.",
+   "o": [
+    "ervan uit",
+    "eruit naar",
+    "uit naar"
+   ],
+   "a": "ervan uit",
+   "en": "I assume the hotel is clean.",
+   "x": "<ul class=\"x-list\"><li><b>uitgaan van</b> = aannemen: <i>to assume</i>. Met een dat-zin: <b>ervan uitgaan dat</b>.</li><li>Niet verwarren met <b>uitgaan naar</b> (voorkeur, aandacht).</li></ul>",
+   "rule": "Uitgaan naar: mijn voorkeur gaat uit naar"
+  },
+  {
+   "q": "Zaterdag gaan we ___. We gaan dansen in de stad.",
+   "o": [
+    "uit",
+    "uit naar",
+    "ervan uit"
+   ],
+   "a": "uit",
+   "en": "On Saturday we're going out. We're going dancing in town.",
+   "x": "<ul class=\"x-list\"><li><b>uitgaan</b> zonder voorzetsel = 's avonds op stap gaan: <i>go out</i>.</li></ul>",
+   "rule": "Uitgaan naar: mijn voorkeur gaat uit naar"
+  },
+  {
+   "q": "Om elf uur gaat het licht automatisch ___.",
+   "o": [
+    "uit",
+    "weg",
+    "af"
+   ],
+   "a": "uit",
+   "en": "At eleven the light switches off automatically.",
+   "x": "<ul class=\"x-list\"><li><b>uitgaan</b> = stoppen met branden of werken: het licht, de computer gaat uit.</li></ul>",
+   "rule": "Uitgaan naar: mijn voorkeur gaat uit naar"
+  },
+  {
+   "q": "Welke vraag hoor je in gewone spreektaal het vaakst?",
+   "o": [
+    "Welk hotel heeft jouw voorkeur?",
+    "Naar welk hotel gaat jouw voorkeur uit?",
+    "Welk hotel gaat jouw voorkeur uit?"
+   ],
+   "a": "Welk hotel heeft jouw voorkeur?",
+   "en": "Which hotel do you prefer?",
+   "x": "<ul class=\"x-list\"><li><b>Mijn voorkeur gaat uit naar</b> is vrij formeel (brief, e-mail, examen).</li><li>In de spreektaal: <b>Welk hotel heeft jouw voorkeur?</b> of <b>Welk hotel vind jij beter?</b></li><li><s>Welk hotel gaat jouw voorkeur uit?</s> mist <i>naar</i>.</li></ul>",
+   "rule": "Uitgaan naar: mijn voorkeur gaat uit naar"
   }
  ]
 }
