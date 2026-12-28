@@ -1091,7 +1091,8 @@
     if (Feedback.go && !$('#stage').hidden && (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowRight') && !(e.target.closest && e.target.closest('[data-say]'))) { e.preventDefault(); Feedback.go(); return; }
     if (e.key === 'Escape' && !e.isComposing && e.target.tagName !== 'TEXTAREA' && (!$('#stage').hidden || !$('#party').hidden || !$('#story').hidden)) { location.hash = '#/'; return; }
     if (e.target.tagName === 'INPUT') return;
-    if (current && current.engine && !Feedback.go) current.engine.key(e);
+    // a number picks an option; it may open a text field (Typ het nu helemaal), so the number must not land in it
+    if (current && current.engine && !Feedback.go) { if (/^[0-9]$/.test(e.key)) e.preventDefault(); current.engine.key(e); }
   });
 
   function soundBtn() { const b = $('#soundBtn'); b.textContent = Sound.on ? 'Geluid aan' : 'Geluid uit'; b.setAttribute('aria-pressed', Sound.on); }
