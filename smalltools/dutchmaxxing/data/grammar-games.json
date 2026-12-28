@@ -75957,6 +75957,54 @@
    "en": "Which hotel do you prefer?",
    "x": "<ul class=\"x-list\"><li><b>Mijn voorkeur gaat uit naar</b> is vrij formeel (brief, e-mail, examen).</li><li>In de spreektaal: <b>Welk hotel heeft jouw voorkeur?</b> of <b>Welk hotel vind jij beter?</b></li><li><s>Welk hotel gaat jouw voorkeur uit?</s> mist <i>naar</i>.</li></ul>",
    "rule": "Uitgaan naar: mijn voorkeur gaat uit naar"
+  },
+  {
+   "q": "Het hotel zag er online prachtig uit, maar het ontbijt ___.",
+   "o": [
+    "viel tegen",
+    "viel mee",
+    "viel af"
+   ],
+   "a": "viel tegen",
+   "en": "The hotel looked beautiful online, but the breakfast was disappointing.",
+   "x": "<ul class=\"x-list\"><li><b>iets valt tegen</b> = het is minder goed dan je verwachtte: <i>it's disappointing</i>.</li><li>Het onderwerp is het ding: <b>het ontbijt</b> viel tegen, niet <s>ik viel tegen</s>.</li><li><s>viel mee</s> = was better than expected, het tegenovergestelde.</li></ul>",
+   "rule": "Uitgaan naar: mijn voorkeur gaat uit naar"
+  },
+  {
+   "q": "Ik geef de voorkeur ___ een kamer met uitzicht op zee.",
+   "o": [
+    "aan",
+    "naar",
+    "voor"
+   ],
+   "a": "aan",
+   "en": "I prefer a room with a sea view.",
+   "x": "<ul class=\"x-list\"><li><b>de voorkeur geven aan</b> = <i>to prefer</i>. Hier is <b>ik</b> het onderwerp.</li><li>Vergelijk: mijn voorkeur <b>gaat uit naar</b> (onderwerp voorkeur). Allebei formeel, allebei: I prefer.</li></ul>",
+   "rule": "Uitgaan naar: mijn voorkeur gaat uit naar"
+  },
+  {
+   "q": "Kies de formele zin voor een klachtenbrief:",
+   "o": [
+    "Wij betreuren het dat uw verblijf niet naar wens was.",
+    "Wij vinden het jammer dat uw verblijf niet naar wens was.",
+    "Wij balen ervan dat uw verblijf niet naar wens was."
+   ],
+   "a": "Wij betreuren het dat uw verblijf niet naar wens was.",
+   "en": "We regret that your stay was not to your satisfaction.",
+   "x": "<ul class=\"x-list\"><li><b>iets betreuren</b> = <i>to regret something</i>, formeler dan <b>jammer vinden</b>.</li><li>Met een dat-zin: <b>Wij betreuren het dat ...</b></li><li><s>balen van</s> is spreektaal (to be fed up with).</li></ul>",
+   "rule": "Uitgaan naar: mijn voorkeur gaat uit naar"
+  },
+  {
+   "q": "Ze heeft een leuke baan, een fijn huis en lieve vrienden. Ze heeft het goed voor ___.",
+   "o": [
+    "elkaar",
+    "mekaar",
+    "zichzelf"
+   ],
+   "a": "elkaar",
+   "en": "She has a nice job, a lovely house and kind friends. She has things well sorted.",
+   "x": "<ul class=\"x-list\"><li><b>iets goed voor elkaar hebben</b> = alles goed geregeld hebben: <i>to have things well arranged</i>.</li><li>Ook: <b>iets voor elkaar krijgen</b> = <i>to manage to do something</i>.</li></ul>",
+   "rule": "Uitgaan naar: mijn voorkeur gaat uit naar"
   }
  ]
 }

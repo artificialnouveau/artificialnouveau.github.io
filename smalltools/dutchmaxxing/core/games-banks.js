@@ -2552,7 +2552,7 @@
         { id: 'idioom-h2', label: 'Op Niveau H2: uitdrukkingen en receptieve woorden (opdracht 5, 17, 18 en 28)', build: d => chooseItems(L(d.gram.idioom_h2), 'id2') },
         { id: 'versterkingen-h2', label: 'Op Niveau H2: versterkingen (kerngezond, apetrots, doodmoe)', build: d => writeItems(L(d.gram.versterkingen_h2), 'vst2').map(it => Object.assign(it, { eng: 'typ' })) },
         { id: 'woordkeuze-h3', label: 'Op Niveau H3: welk woord past het best? (opdracht 27)', build: d => chooseItems(L(d.gram.woordkeuze_h3), 'wk3') },
-        { id: 'uitgaan-naar-h4', label: 'Op Niveau H4: mijn voorkeur gaat uit naar (uitgaan, uitgaan van, uitgaan naar)', build: d => chooseItems(L(d.gram.uitgaan_naar_h4), 'uin4') },
+        { id: 'uitgaan-naar-h4', label: 'Op Niveau H4: handige zinnen (mijn voorkeur gaat uit naar, de voorkeur geven aan, tegenvallen, betreuren, goed voor elkaar)', build: d => chooseItems(L(d.gram.uitgaan_naar_h4), 'uin4') },
         { id: 'woordkeuze-h4', label: 'Op Niveau H4: welk woord past het best? (opdracht 24)', build: d => chooseItems(L(d.gram.woordkeuze_h4), 'wk4') },
         { id: 'samengesteld-h4', label: 'Op Niveau H4: samengestelde woorden en de tussen-s (opdracht 8)', build: d => writeItems(L(d.gram.samengesteld_h4), 'sw4').map(it => Object.assign(it, { eng: 'typ' })) },
         { id: 'ter', label: 'Ter plaatse, ter sprake, ter beschikking: vaste combinaties met ter', zelf: d => zelfItems(d.gram.zelf_ter, 'zter'), build: d => chooseItems(L(d.gram.ter), 'ter') },
