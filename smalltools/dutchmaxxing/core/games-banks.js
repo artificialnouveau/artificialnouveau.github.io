@@ -736,7 +736,19 @@
     { id: 'cht', t: 'Gemengd', rule: 'Alles op <b>-cht</b>: andere klinker, imperfectum en deelwoord op -cht (brengen · bracht · gebracht).' },
   ];
   const STRONG_EX = { 'ij→ee→e': 'schrijven · schreef · geschreven', 'i→o→o': 'drinken · dronk · gedronken', 'ie→oo→o': 'kiezen · koos · gekozen', 'e→a→o': 'spreken · sprak · gesproken', 'e→a→e': 'geven · gaf · gegeven', 'a→oe→a': 'dragen · droeg · gedragen' };
+  // the rule line never uses the asked verb as its example (kiezen · koos · gekozen when you are asked kiezen): then another verb of the same pattern
+  const EX_ALT = { 'schrijven · schreef · geschreven': 'blijven · bleef · gebleven', 'drinken · dronk · gedronken': 'zingen · zong · gezongen', 'kiezen · koos · gekozen': 'vliegen · vloog · gevlogen',
+    'spreken · sprak · gesproken': 'breken · brak · gebroken', 'geven · gaf · gegeven': 'lezen · las · gelezen', 'dragen · droeg · gedragen': 'slaan · sloeg · geslagen',
+    'koken → kook → kookte': 'maken → maak → maakte', 'zetten → zet → zette': 'stoppen → stop → stopte', 'leven → leef → leefde': 'reizen → reis → reisde', 'betalen → betaald': 'vertellen → verteld',
+    'lachen · lachte · gelachen': 'bakken · bakte · gebakken', 'vragen · vroeg · gevraagd': 'jagen · joeg · gejaagd', 'brengen · bracht · gebracht': 'denken · dacht · gedacht' };
   function ruleOf(v) {
+    const r = ruleOf1(v);
+    if (!r || !new RegExp('(^|[^\\p{L}])' + v.inf + '([^\\p{L}]|$)', 'u').test(r.rule)) return r;
+    let rule = r.rule;
+    Object.entries(EX_ALT).forEach(([ex, alt]) => { if (rule.includes(ex) && ex.split(/ [·→] /)[0] === v.inf) rule = rule.replace(ex, alt); });
+    return Object.assign({}, r, { rule });
+  }
+  function ruleOf1(v) {
     const k = verbKind(v), weakImp = /(de|te)$/.test(v.imp_s);
     if (k === 'sterk') return STRONG_EX[v.pattern] ? { id: 'sterk:' + v.pattern, t: 'Sterk', rule: 'Sterk: <b>' + esc(v.pattern) + '</b> (' + STRONG_EX[v.pattern] + '). Geen -de / -te, deelwoord op -en.' } : null;
     if (k === 'gemengd') {
@@ -1304,9 +1316,18 @@
   // an example of several lines: the question shows only the line with the hidden word (the other lines would give it away)
   function hiddenIn(p, verbs) {
     const lines = String(p.example || '').split('\n');
-    if (lines.length < 2) return hiddenIn1(p, verbs) || hiddenFuzzy(p, verbs);
+    if (lines.length < 2) return giveAwayCut(hiddenIn1(p, verbs) || hiddenFuzzy(p, verbs));
     for (const l of lines) { const q = Object.assign({}, p, { example: l }), h = hiddenIn1(q, verbs) || hiddenFuzzy(q, verbs); if (h) return h; }
     return null;
+  }
+  // two sentences on one line where the other one holds the hidden word too (Heb je ___ geslapen? Ik haalde een voldoende.): keep only the sentence with the gap
+  function giveAwayCut(h) {
+    if (!h) return h;
+    const hid = [...h.matchAll(/data-w="([^"]*)"/g)].map(m => m[1].toLowerCase()).filter(w => w.length >= 3);
+    const rest = h.replace(/<span class="q-hide"[^>]*><\/span>/g, ' ').replace(/<[^>]+>/g, ' ').toLowerCase();
+    if (!hid.some(w => new RegExp('(^|[^\\p{L}])' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '([^\\p{L}]|$)', 'u').test(rest))) return h;
+    const parts = h.split(/(?<=[.!?])\s+(?=[A-Z\u00C0-\u017F<])/);
+    return parts.find(x => x.includes('q-hide')) || h;
   }
   // last try: find each main word of the phrase in the sentence, also conjugated or split (iets voordoen: deed ... voor),
   // and hide them all; only when every main word is found (else the question shows the English sentence)
@@ -1380,7 +1401,7 @@
       const scored = shuffle(alike).filter(o => ![...meaningWords(o.en)].some(w => mine.has(w)) && !(kind === 'phrase' && (within(p.nl, o.nl) || within(o.nl, p.nl))))
         .map(o => ({ o, s: looksAlike(p.nl, o.nl) })).filter(x => x.s > 0).sort((x, y) => y.s - x.s);
       const others = shuffle(scored.slice(0, 5).map(x => x.o));
-      const firstSentence = ex => { const parts = String(ex || '').split(/<br\s*\/?>|\n|\s+\/\s+/); return parts.find(x => gapped(x, w)) || parts[0]; };
+      const firstSentence = ex => { const parts = String(ex || '').split(/<br\s*\/?>|\n|\s+\/\s+|(?<=[.!?])\s+(?=[A-Z])/); return parts.find(x => gapped(x, w)) || parts[0]; }; // one sentence, so a second one cannot give the word away
       // A word is a calm choice in normal play (grad: no timer) and typed in Zwaar (it.typed: in its example sentence, or from the English)
       // the explanation in parts: what it means, then the note one point per line (forms, related words), then how you use it
       const x = '<ul class="x-list x-word"><li><b>' + esc(p.nl) + '</b> = ' + esc(p.en) + '</li>' + (p.use ? '' : noteBullets(p.note).map(t => '<li>' + esc(t) + '</li>').join('')) + '</ul>' + useHtml(p);
@@ -1678,6 +1699,8 @@
   const Art = a => a.charAt(0).toUpperCase() + a.slice(1);
   const aEn = w => (/^[aeiou]/i.test(w) && !/^(eu|uni|use)/i.test(w) ? 'an ' : 'a ') + w;
   const enLine = t => '<span class="q-verb-en">' + esc(t) + '</span>';
+  // the English, unless it holds the answer itself (warm → warmer, laat → late look the same in English): then the cue in brackets is enough
+  const enLineNot = (t, ans) => new RegExp('(^|[^\\p{L}])' + String(ans).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '([^\\p{L}]|$)', 'iu').test(t) ? '' : enLine(t);
 
   // nouns with an adjective that fits them (grammar-games.json drill_nouns), so every phrase makes sense
   const drillNouns = gram => (gram.drill_nouns || []).map(n => ({ art: n.art, w: n.w, en: n.en, cmp: n.cmp, mass: n.mass, a: [n.adj.b, n.adj.e, n.adj.c, n.adj.s, n.adj.en, n.adj.cen, n.adj.sen] }));
@@ -1718,7 +1741,7 @@
         ? '<ul class="x-list"><li>Het bijvoeglijk naamwoord staat <b>na het werkwoord</b> (is), niet vóór ' + esc(w) + ': dan <b>nooit -e</b>.</li><li><b>' + esc(full) + '</b> (maar: ' + esc(art + ' ' + a[1] + ' ' + w) + ')</li></ul>'
         : adjCheck(art, w, before, full, ans, het) + (note ? '<div class="x-note">' + note + '</div>' : '') + (sp ? '<div class="x-note">' + sp + '</div>' : '');
       return {
-        kind: 'typed', key: 'qe:' + w, q: esc(q) + ' <span class="q-hint">(' + esc(a[0]) + ')</span>' + enLine(qen) + '<span class="q-how"><br><span class="q-hint">typ het bijvoeglijk naamwoord, met of zonder -e</span></span>',
+        kind: 'typed', key: 'qe:' + w, q: esc(q) + ' <span class="q-hint">(' + esc(a[0]) + ')</span>' + enLineNot(qen, ans) + '<span class="q-how"><br><span class="q-hint">typ het bijvoeglijk naamwoord, met of zonder -e</span></span>',
         a: [ans], show: ans, x, rule: 'een groot huis, het grote huis, een grote tafel',
       };
     });
@@ -1845,7 +1868,7 @@
       ];
       const [q, ans, qen, why] = F[i % F.length], sp = ans !== a[0] ? adjSpellHint(a, ans) : '';
       return {
-        kind: 'typed', key: 'qc:' + w, q: (sp ? '<span class="q-rule">' + sp + '</span><br>' : '') + esc(q) + ' <span class="q-hint">(' + esc(a[0]) + ')</span>' + enLine(qen),
+        kind: 'typed', key: 'qc:' + w, q: (sp ? '<span class="q-rule">' + sp + '</span><br>' : '') + esc(q) + ' <span class="q-hint">(' + esc(a[0]) + ')</span>' + enLineNot(qen, ans),
         diagnose: g => {
           const t = norm(g);
           if (i % F.length === 2 && (t === norm(a[2]) || /e?r$/.test(t) && t !== norm(a[0]))) return 'Dat is de vergrotende trap (' + a[2] + ' dan). Bij even ... als zijn de twee gelijk: ' + a[0] + '.';
@@ -1858,7 +1881,7 @@
           '<li>Alle vormen: even ' + esc(a[0]) + ' als · ' + esc(a[2]) + ' dan · het ' + esc(a[3]) + ' · ' + art + ' ' + esc(a[3]) + 'e ' + esc(w) + '</li></ul>', rule: 'groter dan, het grootst, de grootste, even groot als',
       };
     });
-    const irr = CMP_IRR.map(([q, b, ans, en]) => ({ kind: 'typed', key: 'qci:' + q, q: '<span class="q-rule">Onregelmatig: goed, beter, best · veel, meer, meest · weinig, minder, minst · graag, liever, liefst</span><br>' + esc(q) + ' <span class="q-hint">(' + b + ')</span>' + enLine(en), a: [ans], show: ans, x: esc(b) + ' is onregelmatig: <b>' + ({ goed: 'goed, beter, best', veel: 'veel, meer, meest', weinig: 'weinig, minder, minst', graag: 'graag, liever, liefst' }[b] || '') + '</b>.' }));
+    const irr = CMP_IRR.map(([q, b, ans, en]) => ({ kind: 'typed', key: 'qci:' + q, q: '<span class="q-rule">Onregelmatig: deze vorm maak je niet met -er of -st. Je moet hem kennen.</span><br>' + esc(q) + ' <span class="q-hint">(' + b + ')</span>' + enLineNot(en, ans), a: [ans], show: ans, x: esc(b) + ' is onregelmatig: <b>' + ({ goed: 'goed, beter, best', veel: 'veel, meer, meest', weinig: 'weinig, minder, minst', graag: 'graag, liever, liefst' }[b] || '') + '</b>.<br>Alle vier: goed, beter, best · veel, meer, meest · weinig, minder, minst · graag, liever, liefst.' }));
     const out = [];
     ns.forEach((it, i) => { out.push(it); if (i % 4 === 3 && irr.length) out.push(irr.shift()); });
     return out.concat(irr);
@@ -1918,7 +1941,7 @@
     const fv = fvNote(from, ans);
     return {
       kind: 'typed', key: 'kl:' + key,
-      q: q + enLine(en) + '<span class="q-how"><br><span class="q-hint">' + KL_HOW_ALL + '</span></span>', noTimer: true,
+      q: q + enLineNot(en, ans) + '<span class="q-how"><br><span class="q-hint">' + KL_HOW_ALL + '</span></span>', noTimer: true,
       a: [ans], show: ans, rule: 'Eén of twee klinkers: open en gesloten lettergrepen',
       x: '<ul class="x-list">' + lines.map(l => '<li>' + l + '</li>').join('') + (fv ? '<li>' + fv + '</li>' : '') + '<li>Dus: <b>' + esc(from) + '</b> → <b>' + esc(ans) + '</b>' + (kind ? ' (' + kind + ')' : '') + '.</li></ul>',
     };
