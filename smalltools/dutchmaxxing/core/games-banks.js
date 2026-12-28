@@ -2253,6 +2253,7 @@
         { id: 'h3-zinnen', label: 'Op Niveau H3: vul in en vervoeg', build: d => vervoegItems(d.gram.zin_vervoegen_h3, 'vv3') },
         { id: 'h4-zinnen', label: 'Op Niveau H4: vul in en vervoeg', build: d => vervoegItems(d.gram.zin_vervoegen_h4, 'vv4') },
         { id: 'h4-voorzetsels', label: 'Op Niveau H4: het voorzetsel in een tekst (opdracht 45)', build: d => writeItems(L(d.gram.vz_tekst_h4), 'vzt4') },
+        { id: 'vorm', label: 'Imperfectum of participium? Vul de goede vorm in (las of gelezen)', build: d => writeItems(L(d.gram.vorm_kiezen), 'vmk').concat(writeItems(L(d.gram.vorm_h4), 'vm4')) },
         { id: 'h4-vorm', label: 'Op Niveau H4: verleden tijd of deelwoord? (opdracht 46)', build: d => writeItems(L(d.gram.vorm_h4), 'vm4') },
       ] },
     { id: 'examenopdracht', group: 'Examen', engine: 'opdracht', title: 'Examenopdracht', sub: 'A B2 writing or speaking task, typed: target words light up as you use them, word count, linking words, sentence starters and a model answer',

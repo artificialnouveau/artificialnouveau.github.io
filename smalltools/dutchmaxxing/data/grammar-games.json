@@ -64505,11 +64505,11 @@
    "q": "Je ___ nog een cursus Nederlands kunnen gaan doen.",
    "o": [
     "zou",
-    "zal",
-    "kan"
+    "kan",
+    "ga"
    ],
    "a": "zou",
-   "x": "Een mogelijkheid: <b>zou + kunnen + infinitief</b>. <i>Kunnen</i> staat al aan het eind, dus vooraan <b>zou</b>. <s>kan ... kunnen</s> heeft kunnen twee keer. <s>zal</s> is een belofte of de toekomst.",
+   "x": "Een mogelijkheid: <b>zou + kunnen + infinitief</b>. <s>kan ... kunnen</s> en <s>ga ... kunnen gaan</s> hebben twee keer een vervoegd werkwoord voor dezelfde handeling.",
    "en": "You could do another Dutch course.",
    "rule": "mogelijkheid: zou + kunnen + infinitief"
   },
@@ -64530,10 +64530,10 @@
    "o": [
     "zouden",
     "zou",
-    "zullen"
+    "kunnen"
    ],
    "a": "zouden",
-   "x": "Een mogelijkheid: <b>zou + kunnen + infinitief</b>. Het onderwerp is <b>we</b> (meervoud), dus <b>zouden</b>. <s>zullen</s> is een plan dat vastligt, geen mogelijkheid.",
+   "x": "Een mogelijkheid: <b>zou + kunnen + infinitief</b>. Het onderwerp is <b>we</b> (meervoud), dus <b>zouden</b>. <s>kunnen ... kunnen</s> heeft kunnen twee keer.",
    "en": "We could go to the museum tomorrow if it rains.",
    "rule": "mogelijkheid: zou + kunnen + infinitief"
   },
@@ -64541,11 +64541,11 @@
    "q": "Dat ___ best eens kunnen kloppen.",
    "o": [
     "zou",
-    "moet",
-    "zal"
+    "kan",
+    "is"
    ],
    "a": "zou",
-   "x": "<b>Zou ... kunnen</b> zegt: het is mogelijk, maar je weet het niet zeker. <s>moet</s> klinkt alsof het zeker is. <s>zal</s> past niet bij kunnen.",
+   "x": "Een mogelijkheid: <b>zou + kunnen + infinitief</b>. <s>kan ... kunnen</s> heeft kunnen twee keer. <s>is ... kunnen</s> bestaat niet.",
    "en": "That might well be right.",
    "rule": "mogelijkheid: zou + kunnen + infinitief"
   },
@@ -64565,11 +64565,11 @@
    "q": "De gemeente ___ meer fietspaden kunnen aanleggen.",
    "o": [
     "zou",
-    "zal",
+    "kan",
     "wordt"
    ],
    "a": "zou",
-   "x": "Een mogelijkheid: <b>zou + kunnen + infinitief</b>. Het is een idee, geen plan. <s>zal</s> zegt dat het zeker gebeurt. <s>wordt</s> hoort bij het passief.",
+   "x": "Een mogelijkheid: <b>zou + kunnen + infinitief</b>. <s>kan ... kunnen</s> heeft kunnen twee keer. <s>wordt</s> hoort bij het passief.",
    "en": "The municipality could build more cycle paths.",
    "rule": "mogelijkheid: zou + kunnen + infinitief"
   },
@@ -64578,10 +64578,10 @@
    "o": [
     "zouden",
     "zou",
-    "zullen"
+    "kunnen"
    ],
    "a": "zouden",
-   "x": "Bij <b>jullie</b> hoort <b>zouden</b> (meervoud). Zou + kunnen: je noemt een mogelijkheid.",
+   "x": "Een mogelijkheid: <b>zou + kunnen + infinitief</b>. <s>kunnen ... kunnen</s> heeft kunnen twee keer. Bij jullie hoort <b>zouden</b>, niet zou.",
    "en": "You could also go by train, that's cheaper.",
    "rule": "mogelijkheid: zou + kunnen + infinitief"
   },
@@ -64601,11 +64601,11 @@
    "q": "___ je me misschien even kunnen helpen?",
    "o": [
     "Zou",
-    "Zal",
-    "Kan"
+    "Kan",
+    "Ga"
    ],
    "a": "Zou",
-   "x": "Een beleefde vraag om een mogelijkheid: <b>Zou</b> je ... kunnen ...? <s>Kan</s> je ... kunnen heeft kunnen twee keer. <s>Zal</s> je is geen beleefde vraag.",
+   "x": "Een mogelijkheid: <b>zou + kunnen + infinitief</b>. <s>Kan</s> je ... kunnen heeft kunnen twee keer. <s>Ga</s> je ... kunnen kan niet.",
    "en": "Could you perhaps help me for a moment?",
    "rule": "mogelijkheid: zou + kunnen + infinitief"
   },
@@ -64613,11 +64613,11 @@
    "q": "Je zou je fiets ook in de stalling ___ zetten.",
    "o": [
     "kunnen",
-    "moeten",
-    "willen"
+    "kan",
+    "gekund"
    ],
    "a": "kunnen",
-   "x": "Het is een <b>mogelijkheid</b> (you could), geen advies. <b>Zou ... moeten</b> is een advies (you should), <b>zou ... willen</b> is een wens.",
+   "x": "Na <b>zou</b> komt de infinitief <b>kunnen</b>. <s>kan</s> is vervoegd, maar zou is al het vervoegde werkwoord. <s>gekund</s> is een participium. (Zou ... moeten zou een advies zijn: you should.)",
    "en": "You could also put your bike in the bike park.",
    "rule": "mogelijkheid: zou + kunnen + infinitief"
   }
@@ -65189,12 +65189,12 @@
    "en": "The factory used less water last year."
   },
   {
-   "q": "Het bedrag ___ hoger dan we hadden verwacht. (bedragen)",
+   "q": "De schade ___ ruim tienduizend euro. (bedragen)",
    "a": [
     "bedroeg"
    ],
-   "x": "Is dit het <b>enige werkwoord</b> bij het onderwerp? Dan de <b>verleden tijd</b>. Hadden verwacht hoort bij we, niet bij het bedrag. Rij: bedragen, bedroeg, bedragen.",
-   "en": "The amount was higher than we had expected."
+   "x": "Er is geen ander werkwoord bij dit onderwerp, dus de <b>verleden tijd</b>. Bedragen = come to (een bedrag). Rij: bedragen, bedroeg, bedragen.",
+   "en": "The damage came to over ten thousand euros."
   },
   {
    "q": "Mijn trui is in de was ___. (krimpen)",
@@ -65427,6 +65427,248 @@
    ],
    "model": "Ik probeer zo veel mogelijk te fietsen en ik eet bijna geen vlees meer. Ik vind het zonde om eten weg te gooien, dus ik koop minder. Gaandeweg ben ik ook tweedehands kleding gaan kopen. Wat ik moeilijk vind, is vliegen, want mijn familie woont ver weg. Dat heeft natuurlijk te maken met waar ik vandaan kom. In de toekomst zou ik graag zonnepanelen willen hebben. De huidige situatie baart me wel zorgen, dus ik wil me ook in mijn buurt inzetten voor het milieu.",
    "x": "Vertel over je eigen ervaring: wat je doet (presens), wat je deed (verleden tijd) en wat je zou willen (zou + willen)."
+  }
+ ],
+ "vorm_kiezen": [
+  {
+   "q": "Gisteren ___ ik een interessant artikel over klimaatverandering. (lezen)",
+   "a": [
+    "las"
+   ],
+   "x": "Er is geen ander werkwoord bij dit onderwerp, dus het <b>imperfectum</b>. Rij: lezen, las, gelezen.",
+   "en": "Yesterday I read an interesting article about climate change."
+  },
+  {
+   "q": "Heb jij dat artikel ook ___? (lezen)",
+   "a": [
+    "gelezen"
+   ],
+   "x": "Er staat een hulpwerkwoord bij (<b>heb</b>), dus het <b>participium</b>. Rij: lezen, las, gelezen.",
+   "en": "Have you read that article too?"
+  },
+  {
+   "q": "Toen we in Rome waren, ___ het elke dag. (regenen)",
+   "a": [
+    "regende"
+   ],
+   "x": "Er is geen ander werkwoord bij dit onderwerp, dus het <b>imperfectum</b>. Zwak: n zit niet in 't kofschip, dus -de. Rij: regenen, regende, geregend.",
+   "en": "When we were in Rome, it rained every day."
+  },
+  {
+   "q": "Het heeft de hele nacht ___. (regenen)",
+   "a": [
+    "geregend"
+   ],
+   "x": "Er staat een hulpwerkwoord bij (<b>heeft</b>), dus het <b>participium</b>. Zwak, dus op -d. Rij: regenen, regende, geregend.",
+   "en": "It rained all night."
+  },
+  {
+   "q": "De trein was al ___ toen we op het perron kwamen. (vertrekken)",
+   "a": [
+    "vertrokken"
+   ],
+   "x": "Er staat een hulpwerkwoord bij (<b>was</b>), dus het <b>participium</b>. Geen ge- door ver-. Rij: vertrekken, vertrok, vertrokken.",
+   "en": "The train had already left when we got to the platform."
+  },
+  {
+   "q": "De bus ___ precies om acht uur. (vertrekken)",
+   "a": [
+    "vertrok"
+   ],
+   "x": "Er is geen ander werkwoord bij dit onderwerp, dus het <b>imperfectum</b>. Rij: vertrekken, vertrok, vertrokken.",
+   "en": "The bus left at exactly eight o'clock."
+  },
+  {
+   "q": "Wie heeft de laatste koekjes ___? (opeten)",
+   "a": [
+    "opgegeten"
+   ],
+   "x": "Er staat een hulpwerkwoord bij (<b>heeft</b>), dus het <b>participium</b>. Scheidbaar: ge- tussen op en eten. Rij: opeten, at op, opgegeten.",
+   "en": "Who ate the last biscuits?"
+  },
+  {
+   "q": "De kinderen ___ alle koekjes op. (opeten)",
+   "a": [
+    "aten"
+   ],
+   "x": "Er is geen ander werkwoord bij dit onderwerp, dus het <b>imperfectum</b>. Scheidbaar: op staat los aan het eind. Meervoud: aten. Rij: opeten, at op, opgegeten.",
+   "en": "The children ate all the biscuits."
+  },
+  {
+   "q": "Het huis wordt volgend jaar ___. (verbouwen)",
+   "a": [
+    "verbouwd"
+   ],
+   "x": "Er staat een hulpwerkwoord bij (<b>wordt</b>), dus het <b>participium</b>. Passief. Geen ge- door ver-. Rij: verbouwen, verbouwde, verbouwd.",
+   "en": "The house will be renovated next year."
+  },
+  {
+   "q": "Mijn ouders ___ vorig jaar hun keuken. (verbouwen)",
+   "a": [
+    "verbouwden"
+   ],
+   "x": "Er is geen ander werkwoord bij dit onderwerp, dus het <b>imperfectum</b>. Meervoud: -den. Rij: verbouwen, verbouwde, verbouwd.",
+   "en": "My parents renovated their kitchen last year."
+  },
+  {
+   "q": "Ze ___ haar fiets tegen de muur en ging naar binnen. (zetten)",
+   "a": [
+    "zette"
+   ],
+   "x": "Er is geen ander werkwoord bij dit onderwerp, dus het <b>imperfectum</b>. Zwak: t zit in 't kofschip, dus -te. Eén t in de stam (zet). Rij: zetten, zette, gezet.",
+   "en": "She put her bike against the wall and went inside."
+  },
+  {
+   "q": "Wie heeft mijn fiets hier ___? (neerzetten)",
+   "a": [
+    "neergezet"
+   ],
+   "x": "Er staat een hulpwerkwoord bij (<b>heeft</b>), dus het <b>participium</b>. Rij: neerzetten, zette neer, neergezet.",
+   "en": "Who put my bike down here?"
+  },
+  {
+   "q": "Het ___ raam moet gerepareerd worden. (breken)",
+   "a": [
+    "gebroken"
+   ],
+   "x": "Het participium staat hier als bijvoeglijk naamwoord (voor of na het zelfstandig naamwoord). Rij: breken, brak, gebroken.",
+   "en": "The broken window needs to be repaired."
+  },
+  {
+   "q": "Tijdens de storm ___ er een raam. (breken)",
+   "a": [
+    "brak"
+   ],
+   "x": "Er is geen ander werkwoord bij dit onderwerp, dus het <b>imperfectum</b>. Rij: breken, brak, gebroken.",
+   "en": "A window broke during the storm."
+  },
+  {
+   "q": "Toen hij student was, ___ hij in een klein kamertje. (wonen)",
+   "a": [
+    "woonde"
+   ],
+   "x": "Er is geen ander werkwoord bij hij, dus het <b>imperfectum</b>. Zwak: n zit niet in 't kofschip, dus -de. Rij: wonen, woonde, gewoond.",
+   "en": "When he was a student, he lived in a tiny room."
+  },
+  {
+   "q": "Ik heb tien jaar in het buitenland ___. (wonen)",
+   "a": [
+    "gewoond"
+   ],
+   "x": "Er staat een hulpwerkwoord bij (<b>heb</b>), dus het <b>participium</b>. Rij: wonen, woonde, gewoond.",
+   "en": "I lived abroad for ten years."
+  },
+  {
+   "q": "De brief werd door de directeur ___. (ondertekenen)",
+   "a": [
+    "ondertekend"
+   ],
+   "x": "Er staat een hulpwerkwoord bij (<b>werd</b>), dus het <b>participium</b>. Passief. Onder- is hier onbeklemtoond: geen ge-. Rij: ondertekenen, ondertekende, ondertekend.",
+   "en": "The letter was signed by the director."
+  },
+  {
+   "q": "Ze ___ het contract zonder het te lezen. (ondertekenen)",
+   "a": [
+    "ondertekende"
+   ],
+   "x": "Er is geen ander werkwoord bij dit onderwerp, dus het <b>imperfectum</b>. Rij: ondertekenen, ondertekende, ondertekend.",
+   "en": "She signed the contract without reading it."
+  },
+  {
+   "q": "We ___ elkaar tijdens de studie kennen. (leren)",
+   "a": [
+    "leerden"
+   ],
+   "x": "Kennen staat al aan het eind, dus alleen <b>leren</b> wordt vervoegd: imperfectum meervoud <b>leerden</b>. Rij: leren, leerde, geleerd.",
+   "en": "We got to know each other during our studies."
+  },
+  {
+   "q": "Het probleem is nog steeds niet ___. (oplossen)",
+   "a": [
+    "opgelost"
+   ],
+   "x": "Er staat een hulpwerkwoord bij (<b>is</b>), dus het <b>participium</b>. Rij: oplossen, loste op, opgelost.",
+   "en": "The problem still hasn't been solved."
+  },
+  {
+   "q": "De monteur ___ het probleem binnen een uur op. (oplossen)",
+   "a": [
+    "loste"
+   ],
+   "x": "Er is geen ander werkwoord bij dit onderwerp, dus het <b>imperfectum</b>. Scheidbaar: op staat los. Zwak: s in 't kofschip, -te. Rij: oplossen, loste op, opgelost.",
+   "en": "The mechanic solved the problem within an hour."
+  },
+  {
+   "q": "De prijzen zijn het afgelopen jaar flink ___. (stijgen)",
+   "a": [
+    "gestegen"
+   ],
+   "x": "Er staat een hulpwerkwoord bij (<b>zijn</b>), dus het <b>participium</b>. Stijgen krijgt zijn. Rij: stijgen, steeg, gestegen.",
+   "en": "Prices have risen sharply over the past year."
+  },
+  {
+   "q": "In 2022 ___ de energieprijzen enorm. (stijgen)",
+   "a": [
+    "stegen"
+   ],
+   "x": "Er is geen ander werkwoord bij dit onderwerp, dus het <b>imperfectum</b>. Meervoud: stegen. Rij: stijgen, steeg, gestegen.",
+   "en": "In 2022 energy prices rose enormously."
+  },
+  {
+   "q": "Hij voelde zich ___ door de opmerking van zijn baas. (beledigen)",
+   "a": [
+    "beledigd"
+   ],
+   "x": "Het participium staat hier als bijvoeglijk naamwoord (voor of na het zelfstandig naamwoord). Geen ge- door be-. Rij: beledigen, beledigde, beledigd.",
+   "en": "He felt insulted by his boss's remark."
+  },
+  {
+   "q": "Wat ___ je in het weekend? (doen)",
+   "a": [
+    "deed"
+   ],
+   "x": "Er is geen ander werkwoord bij dit onderwerp, dus het <b>imperfectum</b>. Rij: doen, deed, gedaan.",
+   "en": "What did you do at the weekend?"
+  },
+  {
+   "q": "Wat heb je in het weekend ___? (doen)",
+   "a": [
+    "gedaan"
+   ],
+   "x": "Er staat een hulpwerkwoord bij (<b>heb</b>), dus het <b>participium</b>. Rij: doen, deed, gedaan.",
+   "en": "What did you do at the weekend?"
+  },
+  {
+   "q": "Ze ___ de deur dicht en liep weg. (doen)",
+   "a": [
+    "deed"
+   ],
+   "x": "Er is geen ander werkwoord bij dit onderwerp, dus het <b>imperfectum</b>. Past bij liep: ook imperfectum. Rij: doen, deed, gedaan.",
+   "en": "She closed the door and walked away."
+  },
+  {
+   "q": "Het museum wordt elk jaar door duizenden toeristen ___. (bezoeken)",
+   "a": [
+    "bezocht"
+   ],
+   "x": "Er staat een hulpwerkwoord bij (<b>wordt</b>), dus het <b>participium</b>. Passief. Rij: bezoeken, bezocht, bezocht.",
+   "en": "The museum is visited by thousands of tourists every year."
+  },
+  {
+   "q": "Vorige zomer ___ we mijn oma in Marokko. (bezoeken)",
+   "a": [
+    "bezochten"
+   ],
+   "x": "Er is geen ander werkwoord bij dit onderwerp, dus het <b>imperfectum</b>. Meervoud: bezochten. Rij: bezoeken, bezocht, bezocht.",
+   "en": "Last summer we visited my grandmother in Morocco."
+  },
+  {
+   "q": "De ___ fiets is nooit teruggevonden. (stelen)",
+   "a": [
+    "gestolen"
+   ],
+   "x": "Het participium staat hier als bijvoeglijk naamwoord (voor of na het zelfstandig naamwoord). Rij: stelen, stal, gestolen.",
+   "en": "The stolen bike was never found."
   }
  ]
 }
