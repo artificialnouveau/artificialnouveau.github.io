@@ -627,6 +627,9 @@
     // step 1 (when the set has a table of meanings): what does each word mean? Pick the word for every meaning, see the
     // meanings with an example, then step 2: the sentences. So you learn every word, not only the one you knew.
     let phase = 'sent', mRows = [], mPicks = [], mWords = [];
+    // the row the number keys fill (highlighted); arrow up / down moves it, after a pick it jumps to the next empty row
+    let cur = 0;
+    const nextEmpty = (list, from) => { for (let k = 1; k <= list.length; k++) { const r = (from + k) % list.length; if (list[r] == null) return r; } return from; };
     const plainTxt = h => String(h || '').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
     function setup() {
       const it = S.item();
@@ -634,7 +637,7 @@
         phase = 'meaning'; live = true;
         mWords = it.table.map(r => plainTxt(r[0]));
         mRows = shuffle(it.table.map((r, i) => ({ i, mean: r[1], ex: r[2] || '' })));
-        mPicks = mRows.map(() => null);
+        mPicks = mRows.map(() => null); cur = 0;
         prompt.innerHTML = '<div class="q">Wat betekent elk woord?' + (it.title ? ' <span class="ct-title">' + esc(it.title) + '</span>' : '') + '</div>' +
           '<div class="q-hint">Kies bij elke betekenis het woord. Daarna gebruik je de woorden in zinnen.</div>';
         renderMeaning();
@@ -644,8 +647,9 @@
     }
     function renderMeaning() {
       wrap.innerHTML = '<ol class="ct-list ct-means">' + mRows.map((m, r) =>
-        '<li class="ct-row"><div class="ct-q ct-mean">' + m.mean + '</div><div class="ct-opts">' + mWords.map((w, k) =>
-          '<button type="button" class="ct-opt' + (mPicks[r] === k ? ' on' : '') + '" data-mr="' + r + '" data-mk="' + k + '">' + esc(w) + '</button>').join('') + '</div></li>').join('') + '</ol>' +
+        '<li class="ct-row' + (r === cur ? ' ct-cur' : '') + '"><div class="ct-q ct-mean">' + m.mean + '</div><div class="ct-opts">' + mWords.map((w, k) =>
+          '<button type="button" class="ct-opt' + (mPicks[r] === k ? ' on' : '') + '" data-mr="' + r + '" data-mk="' + k + '">' + (k < 9 ? '<span class="kbd">' + (k + 1) + '</span>' : '') + esc(w) + '</button>').join('') + '</div></li>').join('') + '</ol>' +
+        '<p class="ct-keys">Toetsen: 1 tot ' + Math.min(9, mWords.length) + ' kiest voor de gemarkeerde regel, pijltje omhoog / omlaag wisselt van regel, Backspace wist, Enter checkt.</p>' +
         '<div class="ct-actions"><button class="btn btn-go" type="button" data-act="mcheck"' + (mPicks.every(x => x != null) ? '' : ' disabled') + '>Check <span class="kbd">Enter</span></button></div>';
     }
     function checkMeaning() {
@@ -664,7 +668,7 @@
     function setupSent() {
       const it = S.item();
       phase = 'sent';
-      opts = shuffle(it.o); picks = it.parts.map(() => null); live = true;
+      opts = shuffle(it.o); picks = it.parts.map(() => null); live = true; cur = 0;
       const many = it.parts.length > 1;
       prompt.innerHTML = '<div class="q">' + (many ? 'Welk woord hoort in welke zin?' : 'Welk woord hoort hier?') + (it.title ? ' <span class="ct-title">' + esc(it.title) + '</span>' : '') + '</div>' +
         '<div class="q-hint">' + (S.hard ? 'Zwaar: typ in elke zin het ontbrekende woord.' : many ? 'Kies per zin. Een woord mag vaker voorkomen. Let op het verschil in betekenis.' : 'Kies het goede woord.') + '</div>';
@@ -676,17 +680,19 @@
       const q = gapHtml(esc(pt.q), pick != null && pick !== '' ? label(pick) : null, pick != null && pick !== '' ? 'chosen' : '');
       const ctl = S.hard
         ? '<input class="ct-in" data-r="' + i + '" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40" placeholder="...">'
-        : '<div class="ct-opts">' + opts.map((o, k) => '<button type="button" class="ct-opt' + (pick === o ? ' on' : '') + '" data-r="' + i + '" data-k="' + k + '">' + esc(label(o)) + '</button>').join('') + '</div>';
-      return '<li class="ct-row" data-r="' + i + '"><div class="ct-q">' + q + '</div>' + ctl + '</li>';
+        : '<div class="ct-opts">' + opts.map((o, k) => '<button type="button" class="ct-opt' + (pick === o ? ' on' : '') + '" data-r="' + i + '" data-k="' + k + '">' + (k < 9 ? '<span class="kbd">' + (k + 1) + '</span>' : '') + esc(label(o)) + '</button>').join('') + '</div>';
+      return '<li class="ct-row' + (!S.hard && i === cur && it.parts.length > 1 ? ' ct-cur' : '') + '" data-r="' + i + '"><div class="ct-q">' + q + '</div>' + ctl + '</li>';
     }
     function render() {
       const it = S.item();
       wrap.innerHTML = '<ol class="ct-list">' + it.parts.map((pt, i) => rowHtml(it, pt, i)).join('') + '</ol>' +
+        (!S.hard ? '<p class="ct-keys">Toetsen: 1 tot ' + Math.min(9, opts.length) + ' kiest' + (it.parts.length > 1 ? ' voor de gemarkeerde zin, pijltje omhoog / omlaag wisselt van zin' : '') + ', Backspace wist, Enter checkt.</p>' : '') +
         '<div class="ct-actions"><button class="btn btn-go" type="button" data-act="check"' + (S.hard || ready() ? '' : ' disabled') + '>Check <span class="kbd">Enter</span></button></div>';
     }
     function choose(r, k) {
       if (!live || S.hard) return;
       picks[r] = opts[k];
+      cur = nextEmpty(picks, r);
       render();
     }
     function check() {
@@ -718,7 +724,7 @@
     }
     wrap.addEventListener('click', e => {
       const b = e.target.closest('button'); if (!b) return;
-      if (b.dataset.mk != null) { if (live && phase === 'meaning') { mPicks[+b.dataset.mr] = +b.dataset.mk; renderMeaning(); } }
+      if (b.dataset.mk != null) { if (live && phase === 'meaning') { mPicks[+b.dataset.mr] = +b.dataset.mk; cur = nextEmpty(mPicks, +b.dataset.mr); renderMeaning(); } }
       else if (b.dataset.act === 'mcheck') checkMeaning();
       else if (b.dataset.act === 'tosent') setupSent();
       else if (b.dataset.k != null) choose(+b.dataset.r, +b.dataset.k);
@@ -737,13 +743,16 @@
       key(e) {
         if (phase === 'meaning') {
           if (!live) { if (e.key === 'Enter' || e.key === 'ArrowRight') { setupSent(); e.preventDefault(); } return; }
-          if (/^[1-9]$/.test(e.key) && +e.key <= mWords.length) { const r = mPicks.findIndex(p => p == null); if (r >= 0) { mPicks[r] = +e.key - 1; renderMeaning(); } }
+          if (/^[1-9]$/.test(e.key) && +e.key <= mWords.length) { mPicks[cur] = +e.key - 1; cur = nextEmpty(mPicks, cur); renderMeaning(); }
+          else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { cur = (cur + (e.key === 'ArrowDown' ? 1 : mRows.length - 1)) % mRows.length; renderMeaning(); e.preventDefault(); }
+          else if (e.key === 'Backspace') { mPicks[cur] = null; renderMeaning(); e.preventDefault(); }
           else if (e.key === 'Enter') { checkMeaning(); e.preventDefault(); }
           return;
         }
         if (!live || S.hard) return;
-        if (/^[1-9]$/.test(e.key) && +e.key <= opts.length) { const r = picks.findIndex(p => p == null); if (r >= 0) choose(r, +e.key - 1); }
-        else if (e.key === 'Backspace') { for (let r = picks.length - 1; r >= 0; r--) if (picks[r] != null) { picks[r] = null; render(); break; } e.preventDefault(); }
+        if (/^[1-9]$/.test(e.key) && +e.key <= opts.length) choose(cur, +e.key - 1);
+        else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { const n = picks.length; cur = (cur + (e.key === 'ArrowDown' ? 1 : n - 1)) % n; render(); e.preventDefault(); }
+        else if (e.key === 'Backspace') { if (picks[cur] == null) { for (let r = picks.length - 1; r >= 0; r--) if (picks[r] != null) { cur = r; break; } } picks[cur] = null; render(); e.preventDefault(); }
         else if (e.key === 'Enter') { check(); e.preventDefault(); }
       },
       stop() {},

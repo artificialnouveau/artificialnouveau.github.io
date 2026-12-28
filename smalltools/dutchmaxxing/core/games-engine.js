@@ -561,8 +561,10 @@
     return '<li><label class="hf-sel"><input type="checkbox" data-sel="' + esc(e.ref) + '" aria-label="Selecteer ' + esc(e.row) + '"></label>' +
       (e.sc.pct == null ? '<span class="sk-pct none">nieuw</span>' : '<span class="sk-pct pg-' + e.sc.cls + '" title="' + e.sc.n + ' antwoorden">' + e.sc.pct + '%</span>') +
       zwaarBadge(skillLevel(e.r.parts, true)) +
-      '<span class="hf-lab"><b>' + esc(e.row) + '</b> ' + cefrBadge(e.row) + (sub ? '<span class="hc-game">' + sub + '</span>' : '') + '</span>' +
-      '<a class="btn btn-small" href="' + cardHref(e.r) + '">Speel</a><a class="btn btn-small btn-ghost" href="#/regels/' + e.r.parts[0] + '">Regel</a></li>';
+      // tap the name for what the exercise is (as on the other tabs)
+      '<span class="hf-lab"><button type="button" class="hf-name" aria-expanded="false" title="Wat is deze oefening?">' + esc(e.row) + '</button> ' + cefrBadge(e.row) + (sub ? '<span class="hc-game">' + sub + '</span>' : '') + '</span>' +
+      '<a class="btn btn-small" href="' + cardHref(e.r) + '">Speel</a><a class="btn btn-small btn-ghost" href="#/regels/' + e.r.parts[0] + '">Regel</a>' +
+      '<div class="hf-desc" hidden>' + whatHtml(e.r) + '<p>' + esc(e.r.sub || '') + '</p></div></li>';
   }
   // Per groep: a foldable section per group, inside it the topics under their card (De / het, Woorden per situatie ...).
   // Cards go A2, B1, B2; within a level they keep the sort order of their first topic (weakest first); folded groups are remembered.
@@ -635,6 +637,11 @@
         (bad.length > 40 ? '<p class="sk-cover">en nog ' + (bad.length - 40) + ' meer</p>' : '') + '</details>' : '') +
       '<p class="sk-cover tr-note">Steeds fout of steeds goed: in je laatste rondes met die vraag (maximaal 3, minstens 2) elke keer fout of elke keer goed. Alleen je eerste antwoord in een ronde telt, en goed met een hint telt niet mee.</p>';
   }
+  document.addEventListener('click', e => {
+    const b = e.target.closest && e.target.closest('.hf-name'); if (!b) return;
+    const d = b.closest('li').querySelector('.hf-desc'); if (!d) return;
+    d.hidden = !d.hidden; b.setAttribute('aria-expanded', String(!d.hidden));
+  });
   document.addEventListener('toggle', e => {
     const d = e.target;
     if (d.open && d.parentElement && d.parentElement.matches('.sk-row')) { const box = d.querySelector('.sk-track'); if (box) fillTrack(box); }

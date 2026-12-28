@@ -1119,3 +1119,12 @@ body.no-timer .timer, body.no-timer .bm-fuse { visibility: hidden; }
 .end-prog .ep-down { color: var(--mondrian-red); font-style: normal; font-size: .7em; }
 .end-prog .tr-bad .ep-up { color: var(--mondrian-red); }
 .end-prog .tr-bad .ep-down { color: #0a7d5a; }
+.hf-name { all: unset; font-weight: 700; cursor: pointer; text-decoration: underline dotted; text-underline-offset: 3px; }
+.hf-name:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.hf-weak li { flex-wrap: wrap; }
+.hf-desc { flex-basis: 100%; font-size: 13px; line-height: 1.45; margin: 4px 0 2px 30px; opacity: .9; }
+.hf-desc p { margin: 2px 0; }
+.ct-row.ct-cur { outline: 3px solid var(--mondrian-yellow, #f5c400); outline-offset: 3px; border-radius: 6px; }
+.ct-opt .kbd { margin-right: 6px; }
+.ct-keys { font-size: 12px; opacity: .65; margin: 6px 0 0; }
+@media (hover: none) { .ct-keys, .ct-opt .kbd { display: none; } }
