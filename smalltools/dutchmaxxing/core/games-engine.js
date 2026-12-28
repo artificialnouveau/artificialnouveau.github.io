@@ -31,6 +31,7 @@
     this.i = 0; this.streak = 0; this.bestStreak = 0;
     this.maxHearts = 3; this.hearts = this.maxHearts; this.correct = 0; this.log = [];
     this.rid = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    this.histDone = new Set(); // questions already counted in this round's history (only the first answer counts)
   }
   Session.prototype.item = function () { return this.items[this.i]; };
   // word list cards: which words you have had this cycle (games.cover = { slug: { keys: [...], total } })
@@ -47,6 +48,16 @@
     get(k) { return this.all()[k]; },
     mark(k, ok, helped) { const a = this.all(), n = a[k] || 0; a[k] = ok ? (helped ? n : Math.min(n + 1, 9)) : 0; store.set('games.wordlvl', a); },
   };
+  // per question, one result per round (games.itemhist = { key: '101' }, the last 3 rounds it came up in, oldest first):
+  // only the first answer in a round counts, and a right answer with a hint is not counted. For the card tracker.
+  const ItemHist = {
+    all() { return store.get('games.itemhist', {}); },
+    mark(S, k, ok) {
+      if (!k || S.histDone.has(k)) return;
+      S.histDone.add(k);
+      const a = this.all(); a[k] = ((a[k] || '') + (ok ? '1' : '0')).slice(-3); store.set('games.itemhist', a);
+    },
+  };
   // new words come in the book's frequency order: vet (top 2000) first, then cursief, then normaal
   const FREQ_LEGEND = '<p class="sk-cover fq-legend">Zoals in het boek: <b class="fq-w fq-vet">vet</b> = top 2000, <i class="fq-w fq-cursief">cursief</i> = 2000 tot 5000, <span class="fq-w fq-normaal">normaal</span> = minder vaak. Nieuwe woorden komen in die volgorde.</p>';
   const FREQ_ORDER = it => ({ vet: 0, cursief: 1, normaal: 2 })[(it.pair || {}).freq] ?? 1;
@@ -62,6 +73,7 @@
     this.streak++; this.bestStreak = Math.max(this.bestStreak, this.streak); this.correct++;
     if (this.cover) Cover.mark(this.cover, item.key);
     if (isWordItem(item)) WordLvl.mark(item.key, true, helped);
+    if (!helped) ItemHist.mark(this, item.key, true);
     this.log.push({ item, ok: true });
     const gid = item.gameId || this.game.id;
     if (!helped) { Misses.clear(gid, item.key); Patterns.improve(gid, item); }
@@ -74,6 +86,7 @@
     this.streak = 0; if (!keepHeart) this.hearts--;
     if (this.cover) Cover.mark(this.cover, item.key);
     if (isWordItem(item)) WordLvl.mark(item.key, false);
+    ItemHist.mark(this, item.key, false);
     const gid = item.gameId || this.game.id;
     const pattern = Patterns.record(GAMES.find(g => g.id === gid) || this.game, item, given);
     this.log.push({ item, ok: false, given, pattern });
@@ -388,7 +401,7 @@
       (row.diff ? '<a class="btn btn-small btn-ghost" href="#/spel/' + row.diff + '" title="Zinnen naast elkaar: wat is het verschil?">Verschil</a>' : '') +
       (many ? testBtn('kaart', row.title, 'Toets') : '') +
       '<a class="btn btn-small btn-ghost" href="#/regels/' + ruleRef + '">Regel</a></span></summary>' +
-      '<div class="sk-more"><p>' + esc(row.sub) + '</p>' + coverLine(row) + '</div></details></li>';
+      '<div class="sk-more"><p>' + esc(row.sub) + '</p>' + coverLine(row) + '<div class="sk-track" data-track="' + slugOf(row.title) + '"></div></div></details></li>';
   }
   // a word list card: how much of the list you have had this cycle
   function coverLine(row) {
@@ -487,8 +500,39 @@
         '</details>';
     }).join('');
   }
+  // the card tracker, filled when you open a card: how many of its questions you have had, and which ones
+  // went wrong (or right) every time in your last rounds (max 3, at least 2)
+  const trackLabel = it => {
+    const p = it.kind === 'pair' ? it : it.pair;
+    return p && p.nl ? '<b>' + esc(p.nl) + '</b> <i>' + esc(p.en || '') + '</i>' : answerHtml(it);
+  };
+  async function fillTrack(box) {
+    const row = ALL_ROWS().find(r => slugOf(r.title) === box.dataset.track);
+    if (!row) return;
+    let data;
+    try { data = await loadAll(); } catch (e) { return; }
+    const seen = new Set(), items = [];
+    row.parts.forEach(ref => {
+      const { g, t } = partOf(ref); if (!t) return;
+      itemsFor(g, data, t.id).forEach(it => { if (it.kind === 'opdracht' || seen.has(it.key)) return; seen.add(it.key); items.push(it); });
+    });
+    if (!items.length) { box.innerHTML = ''; return; }
+    const hist = ItemHist.all(), lv = WordLvl.all(), bad = [];
+    let had = 0, good = 0;
+    items.forEach(it => {
+      const h = hist[it.key];
+      if (h != null || lv[it.key] != null) had++;
+      if (h && h.length >= 2) { if (!h.includes('1')) bad.push(it); else if (!h.includes('0')) good++; }
+    });
+    box.innerHTML = '<p class="sk-cover sk-wl sk-tr"><span class="tr-s">Gezien <b>' + had + '</b> van <b>' + items.length + '</b></span>' +
+      '<span class="tr-bad">Steeds fout <b>' + bad.length + '</b></span><span class="tr-good">Steeds goed <b>' + good + '</b></span></p>' +
+      (bad.length ? '<details class="tr-list"><summary>Welke gaan steeds fout?</summary><ul>' + bad.slice(0, 40).map(it => '<li>' + trackLabel(it) + '</li>').join('') + '</ul>' +
+        (bad.length > 40 ? '<p class="sk-cover">en nog ' + (bad.length - 40) + ' meer</p>' : '') + '</details>' : '') +
+      '<p class="sk-cover tr-note">Steeds fout of steeds goed: in je laatste rondes met die vraag (maximaal 3, minstens 2) elke keer fout of elke keer goed. Alleen je eerste antwoord in een ronde telt, en goed met een hint telt niet mee.</p>';
+  }
   document.addEventListener('toggle', e => {
     const d = e.target;
+    if (d.open && d.parentElement && d.parentElement.matches('.sk-row')) { const box = d.querySelector('.sk-track'); if (box) fillTrack(box); }
     if (!d.matches || !d.matches('.hf-grp')) return;
     const closed = new Set(store.get('games.focusClosed', []));
     if (d.open) closed.delete(d.dataset.grp); else closed.add(d.dataset.grp);

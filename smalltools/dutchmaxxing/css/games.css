@@ -1056,6 +1056,9 @@ body.no-timer .timer, body.no-timer .bm-fuse { visibility: hidden; }
 .sk-wl { display: flex; gap: 8px; flex-wrap: wrap; }
 .sk-wl span { padding: 2px 8px; border-radius: 6px; font-size: 13px; }
 .wl-n { background: #eee; } .wl-b { background: #fbe9b7; } .wl-k { background: #c9ecd5; }
+.tr-s { background: #eee; } .tr-bad { background: #f6d0cc; } .tr-good { background: #c9ecd5; }
+.tr-list { margin-top: 6px; font-size: 14px; } .tr-list summary { cursor: pointer; } .tr-list ul { margin: 4px 0 0 18px; padding: 0; } .tr-list li { margin: 2px 0; }
+.tr-note { color: #666; font-size: 13px; }
 .ty-lvl { margin-top: 4px; font-style: italic; }
 
 /* Op Niveau word frequency, styled like the book's register: vet (blue, bold) = top 2000, cursief = 2000 to 5000, normaal = rarer */
