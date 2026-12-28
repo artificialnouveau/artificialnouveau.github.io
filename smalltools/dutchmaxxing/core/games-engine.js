@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   const { GAMES, QUICK_DRILLS, loadAll, esc, itemsFor, allItems } = window.SpeelhalBanks;
-  const { Timer, Sound, Misses, Patterns, answerHtml, dayKey, Stats, blob, Pause, Feedback, ruleTable, Speech } = window.SpeelhalKit;
+  const { Timer, Colors, Sound, Misses, Patterns, answerHtml, dayKey, Stats, blob, Pause, Feedback, ruleTable, Speech } = window.SpeelhalKit;
   const ENGINES = window.SpeelhalEngines;
   const hasHard = g => ENGINES[g.engine].hard && g.topics.some(t => !t.noHard);
   // Zwaar only for sentence topics: a topic of single words or forms has noHard (see NO_HARD in games-banks.js)
@@ -1079,6 +1079,9 @@
   function timerBtn() { const b = $('#timerBtn'); b.textContent = Timer.on ? 'Tijd aan' : 'Tijd uit'; b.setAttribute('aria-pressed', Timer.on); document.body.classList.toggle('no-timer', !Timer.on); }
   $('#timerBtn').onclick = () => { Timer.on = !Timer.on; store.set('games.timer', Timer.on); timerBtn(); };
   timerBtn();
+  function colorBtn() { const b = $('#colorBtn'); if (!b) return; b.textContent = Colors.on ? 'Kleuren aan' : 'Kleuren uit'; b.setAttribute('aria-pressed', Colors.on); }
+  if ($('#colorBtn')) $('#colorBtn').onclick = () => { Colors.on = !Colors.on; store.set('games.colors', Colors.on); colorBtn(); };
+  colorBtn();
   window.addEventListener('hashchange', route);
   // a link to the page you are already on (Oefen mijn fouten after a fouten round) still starts it
   document.addEventListener('click', e => {

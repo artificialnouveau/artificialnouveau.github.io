@@ -10,6 +10,7 @@
 
   // ---------- time limit: off means the gate, fuse and boss timer wait for your answer ----------
   const Timer = { on: store.get('games.timer', true) };
+  const Colors = { on: store.get('games.colors', false) }; // word order and grammar colours in answers: off unless switched on
   // ---------- sound ----------
   const Sound = {
     ctx: null, on: store.get('games.sound', true),
@@ -283,12 +284,14 @@
     ['n-de', 'de-woord'], ['n-het', 'het-woord'], ['vm-lk', 'vaste combinatie'], ['adj-e', 'bijvoeglijk naamwoord + e'], ['ks', 'stam + uitgang']];
   function markAnswer(html, item) {
     const B = global.SpeelhalBanks;
-    if (!B || !B.sentenceMarks || !html || /^(pair|read|dict|speak|opdracht)$/.test(item.kind || '')) return { html, used: new Set() };
+    if (!Colors.on || !B || !B.sentenceMarks || !html || /^(pair|read|dict|speak|opdracht|vervoeg)$/.test(item.kind || '')) return { html, used: new Set() };
     const box = document.createElement('div'); box.innerHTML = html;
     const nodes = [], walk = n => n.childNodes.forEach(c => { if (c.nodeType === 3) nodes.push(c); else if (c.nodeType === 1 && !c.matches('button, .say, .fb-en, .q-hint')) walk(c); });
     walk(box);
     const per = nodes.map(nd => nd.nodeValue.match(VM_TOK) || []), toks = per.flat();
     const words = toks.filter(t => /\p{L}/u.test(t)).length;
+    // a list of forms (investeerde, heb geïnvesteerd, had geïnvesteerd) is not a sentence: no colours
+    if (toks.includes(',') && !/[.!?]$/.test(toks[toks.length - 1] || '') && !/^\p{Lu}/u.test(toks[0] || '')) return { html, used: new Set() };
     const { roles, marks } = words >= 3 ? B.sentenceMarks(toks) : { roles: toks.map(() => ''), marks: toks.map(() => new Set()) };
     const used = new Set();
     let k = 0;
@@ -373,5 +376,5 @@
       '<tbody>' + tb.r.map(row => '<tr>' + row.map(c => '<td>' + c + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>';
   }
 
-  global.SpeelhalKit = { Timer, orderText, orderListHtml, el, RM, Sound, Misses, Patterns, answerHtml, dayKey, Stats, Speech, sayBtn, gapHtml, filledHtml, label, blob, floatText, shake, loop, later, Pause, Feedback, showFeedback, showRight, explainHtml, ruleTable };
+  global.SpeelhalKit = { Timer, Colors, orderText, orderListHtml, el, RM, Sound, Misses, Patterns, answerHtml, dayKey, Stats, Speech, sayBtn, gapHtml, filledHtml, label, blob, floatText, shake, loop, later, Pause, Feedback, showFeedback, showRight, explainHtml, ruleTable };
 })(window);
