@@ -124,6 +124,7 @@
     }
     if (art === 'het') {
       if (/(ment|um|ium)$/.test(n)) return 'Woorden op -ment en -um zijn meestal <b>het</b> (het document, het museum).';
+      if (/aat$/.test(n)) return 'Woorden op -aat zijn meestal <b>het</b> (het resultaat, het apparaat).';
       if (/sel$/.test(n)) return 'Woorden op -sel zijn meestal <b>het</b> (het voedsel, het raadsel).';
       if (/^(ge|be|ver|ont)[^aeiou]/.test(n) && (n.match(/ij|[aeiouy]+/g) || []).length > 1) return 'Zelfstandige naamwoorden die beginnen met ge-, be-, ver- of ont- zijn vaak <b>het</b> (het gesprek, het bezoek, het verhaal, het ontbijt).';
       if (/en$/.test(n) && VERB_BY_INF[n]) return 'Een werkwoord als zelfstandig naamwoord is altijd <b>het</b> (het eten, het leven). ' + esc(n) + ' is ook een werkwoord.';
@@ -264,6 +265,13 @@
     return 'Jij/u/hij = stam + t';
   }
   const norm = s => String(s || '').toLowerCase().trim().replace(/\s+/g, ' ');
+  // the core verbs (grammar-games.json verb_core): about 100 common verbs that show every rule, for the verb form card
+  const coreVerbs = d => { const c = new Set(d.gram.verb_core || []); return c.size ? d.verbs.filter(v => c.has(v.inf)) : d.verbs; };
+  const coreGram = d => {
+    const c = new Set(d.gram.verb_core || []); if (!c.size) return d.gram;
+    const keep = o => Object.fromEntries(Object.entries(o).filter(([k]) => c.has(k)));
+    return Object.assign({}, d.gram, { presens: Object.assign({}, d.gram.presens, { regular: keep(d.gram.presens.regular), irregular: keep(d.gram.presens.irregular) }) });
+  };
   function presensItems(gram) {
     const verbs = [...Object.keys(gram.presens.regular), ...Object.keys(gram.presens.irregular)];
     const out = [];
@@ -297,7 +305,8 @@
     li.push(esc(v.inf) + ': ' + esc(v.imp_s) + ', ' + esc(v.pp) + '.');
     return '<ul class="x-list">' + li.map(t => '<li>' + t + '</li>').join('') + '</ul>';
   }
-  function dtItems(gram, verbs) {
+  function dtItems(gram, verbs, opt) {
+    opt = opt || {};
     const out = [];
     // present: verbs whose stem ends in d or t
     Object.entries(gram.presens.regular).forEach(([inf, stem]) => {
@@ -316,7 +325,7 @@
       });
     });
     // past participles and past tense of regular verbs: 't kofschip
-    verbs.filter(v => v.pattern === 'regular' && /[dt]$/.test(v.pp) && !/\s/.test(v.imp_s)).forEach(v => {
+    verbs.filter(v => v.pattern === 'regular' && /[dt]$/.test(v.pp) && !/\s/.test(v.imp_s)).slice(0, opt.ppMax == null ? Infinity : opt.ppMax).forEach(v => {
       // you type the participle ('t kofschip: gewerkt or gewerkd?); Hint shows only real forms of the verb
       const pres = safePres(v.inf, gram).hij;
       const realPP = uniq([v.pp, v.imp_s, typeof pres === 'string' ? pres : null].filter(Boolean));
@@ -325,7 +334,7 @@
         o: shuffle(realPP), a: v.pp, rule: "'t Kofschip: deelwoord op -d of -t",
         x: kofWhy(v),
       });
-      if (/(de|te)$/.test(v.imp_s)) {
+      if (!opt.noImp && /(de|te)$/.test(v.imp_s)) {
         out.push({
           kind: 'choice', eng: 'typ', key: 'dtimp:' + v.inf, q: (verbZin(v.inf, 'imp', zinSub(v.inf, { s: 'hij', k: 'hij' })) || 'gisteren ___ hij') + ' ' + vHint(v.inf, ''),
           o: shuffle(uniq([v.imp_s, v.imp_p, typeof pres === 'string' ? pres : null].filter(Boolean))), a: v.imp_s, rule: "'t Kofschip: verleden tijd -de of -te",
@@ -956,6 +965,14 @@
   }
 
   function nounItems(vocab, gram) {
+    // the core list: about 100 common words, each with the rule it shows (-isme, -heid, ge- ...), so you learn the rules
+    if (gram.de_het_core && gram.de_het_core.length) {
+      const known = new Map(gram.de_het_core.map(e => [e.n, { art: e.a }]));
+      return gram.de_het_core.map(e => ({
+        kind: 'choice', key: 'dh:' + e.n, q: '___ ' + esc(e.n) + ' <span class="q-hint">' + esc(e.en) + '</span>',
+        o: ['de', 'het'], a: e.a, x: '<b>' + e.a + ' ' + esc(e.n) + '</b>. ' + deHetHint(e.n, e.a, known), rule: 'De / het: ' + e.r,
+      }));
+    }
     const seen = new Map();
     vocab.forEach(v => {
       const m = /^(de|het) ([a-zëïéè]+)$/.exec(v.nl);
@@ -2363,6 +2380,13 @@
       li('<b>Bijzin</b>: alles weer aan elkaar, achteraan: ..., omdat hij <b>' + esc(part + impBase) + '</b> / ..., omdat hij <b>' + esc(v.pp) + '</b> ' + esc(auxes[0]) + '.') +
       '</ul>';
   }
+  // the separable verb drill: 20 common verbs, each as a form row and in 4 sentences of different kinds (about 100)
+  function sepCore(d) {
+    const core = new Set(d.gram.scheidbaar_core || []);
+    if (!core.size) return shuffle(sepItems(d.verbs).concat(sepZinItems(d.gram.scheidbaar_zinnen)));
+    const per = {}, zin = d.gram.scheidbaar_zinnen.filter(z => core.has(z.inf)).filter(z => { const p = per[z.inf] = per[z.inf] || new Set(); if (p.size >= 4 || p.has(z.form)) return false; p.add(z.form); return true; });
+    return shuffle(sepItems(d.verbs.filter(v => core.has(v.inf))).concat(sepZinItems(zin)));
+  }
   function sepItems(verbs) {
     const ok = verbs.filter(v => /\s/.test(v.imp_s || '') && v.pp && v.pp !== '-' && /heeft|is/.test(v.aux) && v.inf.startsWith(v.imp_s.split(' ').pop()));
     return shuffle(ok).map(v => {
@@ -2435,8 +2459,10 @@
     }
     return out;
   }
-  function cmpItems(gram) {
-    const ns = shuffle(drillNouns(gram).filter(n => n.cmp && n.a[2] && n.a[3] && n.a[5] && n.a[6])).map(({ art, w, en, a }, i) => {
+  function cmpItems(gram, core) {
+    // core: the common adjectives only (one noun each), so the round is about the rules, not 200 words
+    const keepAdj = new Set(core || []), usedAdj = new Set();
+    const ns = shuffle(drillNouns(gram).filter(n => n.cmp && n.a[2] && n.a[3] && n.a[5] && n.a[6]).filter(n => !keepAdj.size || keepAdj.has(n.a[0]) && !usedAdj.has(n.a[0]) && usedAdj.add(n.a[0]))).map(({ art, w, en, a }, i) => {
       const het = art === 'het', th = het ? 'dit' : 'deze', that = het ? 'dat' : 'die';
       const F = [
         [Art(th) + ' ' + w + ' is ___ dan ' + that + ' ' + w + '.', a[2], 'This ' + en + ' is ' + a[5] + ' than that one.', 'vergrotende trap: + <b>er</b> (+ dan)'],
@@ -2558,8 +2584,8 @@
     { id: 'adjectief', short: 'Bijvoeglijk naamwoord: -e of niet', ex: 'een groot huis, het grote huis', build: d => adjEItems(d.gram) },
     { id: 'woordvolgorde', short: 'Woordvolgorde na een verbindingswoord', ex: 'maar ik werkte, daarom werkte ik, omdat ik werkte', build: d => woItems(d.gram) },
     // the forms (kwam aan, is aangekomen, om aan te komen) and the same verbs in real sentences, mixed
-    { id: 'scheidbaar', short: 'Scheidbare werkwoorden', ex: 'kwam aan, is aangekomen, om aan te komen. Gisteren bracht ze haar zus mee.', build: d => shuffle(sepItems(d.verbs).concat(sepZinItems(d.gram.scheidbaar_zinnen))) },
-    { id: 'vergelijken', short: 'Vergelijken', ex: 'groter dan, het grootst, de grootste', build: d => shuffle(vglTypedItems(L(d.gram.vergelijken)).concat(cmpItems(d.gram))) },
+    { id: 'scheidbaar', short: 'Scheidbare werkwoorden', ex: 'kwam aan, is aangekomen, om aan te komen. Gisteren bracht ze haar zus mee.', build: d => sepCore(d) },
+    { id: 'vergelijken', short: 'Vergelijken', ex: 'groter dan, het grootst, de grootste', build: d => shuffle(vglTypedItems(L(d.gram.vergelijken)).concat(cmpItems(d.gram, d.gram.vgl_core))) },
     { id: 'klinkers', short: 'Spelling: één of twee klinkers, dubbele medeklinker', ex: 'groot, grote; maken, ik maak; strak, strakke', build: d => klinkerItems(d.gram, d.verbs) },
   ];
   QUICK_RULES.forEach(q => { q.game = 'snelregels'; });
@@ -2569,7 +2595,7 @@
     // Werkwoorden
     { id: 'werkwoordbaas', group: 'Werkwoorden', engine: 'boss', title: 'Werkwoordbaas', sub: 'Type the verb form: present tense and dt, past tense of strong verbs, perfectum, plusquamperfectum',
       topics: [
-        { id: 'presens', label: 'Presens: typ de vorm', build: d => presensItems(d.gram) },
+        { id: 'presens', label: 'Presens: typ de vorm', build: d => presensItems(coreGram(d)) },
         mixedTopic('verleden', 'Verleden tijd typen: imperfectum, perfectum of allebei (werkte, heeft gewerkt; liep, is gelopen)', [
           { id: 'imperfectum', label: 'Imperfectum', use: 'Imperfectum', build: d => imperfectItems(d.verbs, true) },
           { id: 'perfectum', label: 'Perfectum', use: 'Perfectum', build: d => perfectItems(d.verbs) },
@@ -2586,9 +2612,9 @@
       ] },
     { id: 'werkwoordrenner', group: 'Werkwoorden', engine: 'runner', title: 'Werkwoordkeuze', sub: "Quick choices: d, t or dt ('t kofschip), hebben or zijn, had or was",
       topics: [
-        { id: 'dt', label: 'd, t of dt: kies of typ de goede vorm', build: d => dtItems(d.gram, d.verbs) },
-        { id: 'zwak-sterk', label: 'Typ de goede vorm: liep of loopte, werkte of werkde?', build: d => verbFormItems(d.verbs, d.gram) },
-        { id: 'hebben-zijn', label: 'Hebben of zijn: heb / ben en had / was', build: d => shuffle(hebbenZijnItems(d.verbs).concat(hadWasItems(d.verbs))) },
+        { id: 'dt', label: 'd, t of dt: kies of typ de goede vorm', build: d => dtItems(coreGram(d), coreVerbs(d), { ppMax: 10, noImp: true }) }, // the past forms are in zwak-sterk
+        { id: 'zwak-sterk', label: 'Typ de goede vorm: liep of loopte, werkte of werkde?', build: d => verbFormItems(coreVerbs(d), d.gram) },
+        { id: 'hebben-zijn', label: 'Hebben of zijn: heb / ben en had / was', build: d => shuffle(hebbenZijnItems(coreVerbs(d)).concat(hadWasItems(coreVerbs(d)))) },
         { id: 'welke-tijd', label: 'Welke tijd?', build: d => chooseItems(L(d.gram.tijd_kiezen), 'tk').map(tijdSteps).map(noRush) },
         { id: 'h4-tijden', label: 'Op Niveau H4: perfectum of imperfectum? (werkwoordstijden 1)', build: d => chooseItems(L(d.gram.tijden_h4), 'tj4').map(noRush) },
         // is, was or werd: a passive then (werd verkocht), the result now (is verkocht), earlier (was verkocht), became (werd boos)
