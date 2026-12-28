@@ -781,7 +781,7 @@
       prompt.innerHTML = '<div class="q">' + esc(it.q) + '</div><div class="q-hint">Vraag ' + it.qi + ' van ' + it.qn + ' bij deze tekst.</div>';
       if (shownText !== it.textKey) {
         shownText = it.textKey;
-        wrap.innerHTML = '<article class="rd-text"><h3>' + esc(it.title) + '</h3>' + it.text.split(/\n\s*\n/).map((p, i) => '<p><span class="rd-n">' + (i + 1) + '</span>' + esc(p) + '</p>').join('') + '</article><div class="rd-opts"></div>';
+        wrap.innerHTML = '<article class="rd-text"><h3>' + esc(it.title) + '</h3>' + it.text.split(/\n\s*\n/).map((p, i) => '<p><span class="rd-n">' + (i + 1) + '</span>' + esc(p.trim()).replace(/\n/g, '<br>') + '</p>').join('') + '</article><div class="rd-opts"></div>';
       }
       $('.rd-opts', wrap).innerHTML = opts.map((o, i) => '<button type="button" class="bm-opt rd-opt" data-i="' + i + '"><span class="kbd">' + (i + 1) + '</span>' + esc(o) + '</button>').join('');
     }

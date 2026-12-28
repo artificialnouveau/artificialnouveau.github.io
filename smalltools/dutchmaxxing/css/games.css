@@ -1131,3 +1131,22 @@ body.no-timer .timer, body.no-timer .bm-fuse { visibility: hidden; }
 .end-why { margin: 6px 0 0; font-size: 14px; opacity: .8; }
 .end-prog small { display: block; font-size: 10px; opacity: .7; }
 .hub-cefr .hc-q { margin-top: -2px; cursor: help; }
+/* phone: header buttons wrap instead of widening the page; the game bar wraps, the progress counter goes on its own line */
+@media (max-width: 600px) {
+  .sh-header { flex-wrap: wrap; row-gap: 6px; }
+  .sh-tools { flex-wrap: wrap; justify-content: flex-end; }
+  .sh-tools .btn { padding: 5px 9px; font-size: 12px; }
+  .hud { flex-wrap: wrap; row-gap: 4px; }
+  .hud-title { flex: 1 1 140px; }
+  .hud-track { order: 10; flex-basis: 100%; flex-direction: row; flex-wrap: wrap; justify-content: flex-end; gap: 2px 10px; white-space: normal; font-size: 10px; }
+  .hud-track .ht-total { display: inline; }
+  .hud-track .ht-help { display: none !important; }
+  .hud-track.open > span[title]::after { max-width: none; text-align: left; }
+  .hud-track.open { flex-direction: column; align-items: stretch; }
+  .hub-tabs, #hubGroups, #hubPanel { min-width: 0; max-width: 100%; }
+}
+@media (max-width: 600px) {
+  .sh-tools { gap: 4px; }
+  .sh-tools .btn.btn-small, .sh-tools .btn { padding: 4px 8px; font-size: 11px; min-height: 0; }
+  .hud-title { overflow-wrap: break-word; hyphens: auto; }
+}
