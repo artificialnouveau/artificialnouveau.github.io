@@ -34,6 +34,26 @@
     this.histDone = new Set(); // questions already counted in this round's history (only the first answer counts)
   }
   Session.prototype.item = function () { return this.items[this.i]; };
+  // Spaced review (games.srs = { 'game|topic|key': { b: box, due: day } }): a question you miss comes back the next day,
+  // and every time you then get it right (on or after its day, without a hint) the gap grows: 1, 3, 7, 14, 30, 60 days.
+  // After the last gap it is learned and leaves the list. A new mistake starts it over.
+  const SRS_GAPS = [1, 3, 7, 14, 30, 60], SRS_ROUND = 20;
+  const today = () => { const d = new Date(); return Math.round(new Date(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); };
+  const Review = {
+    all() { return store.get('games.srs', {}); },
+    id(gid, item) { return gid && item.topicId && item.key && !item.zelf && item.kind !== 'opdracht' ? gid + '|' + item.topicId + '|' + item.key : null; },
+    mark(gid, item, ok, helped, hard) {
+      const id = !hard && this.id(gid, item); if (!id) return;
+      const all = this.all(), e = all[id];
+      if (!ok) all[id] = { b: 0, due: today() + SRS_GAPS[0] };
+      else if (e && !helped && e.due <= today()) {
+        if (e.b + 1 >= SRS_GAPS.length) delete all[id]; else all[id] = { b: e.b + 1, due: today() + SRS_GAPS[e.b + 1] };
+      } else return;
+      store.set('games.srs', all);
+    },
+    due(day) { const all = this.all(), t = day == null ? today() : day; return Object.keys(all).filter(k => all[k].due <= t).sort((a, b) => all[a].due - all[b].due); },
+    drop(ids) { const all = this.all(); ids.forEach(k => delete all[k]); store.set('games.srs', all); },
+  };
   // word list cards: which words you have had this cycle (games.cover = { slug: { keys: [...], total } })
   const Cover = {
     get(slug) { return store.get('games.cover', {})[slug] || { keys: [], total: 0 }; },
@@ -77,6 +97,7 @@
     this.log.push({ item, ok: true });
     const gid = item.gameId || this.game.id;
     if (!helped) { Misses.clear(gid, item.key); Patterns.improve(gid, item); }
+    Review.mark(gid, item, true, helped, this.hard);
     Stats.note(gid, item, true, this.hard, this.rid);
     Sound.good(); hud();
     return this.streak >= 3 ? this.streak + ' op rij!' : 'Goed!';
@@ -90,6 +111,7 @@
     const gid = item.gameId || this.game.id;
     const pattern = Patterns.record(GAMES.find(g => g.id === gid) || this.game, item, given);
     this.log.push({ item, ok: false, given, pattern });
+    Review.mark(gid, item, false, false, this.hard);
     if (!item.zelf) Misses.add(gid, item.key); // Nu zelf items are not in the topic lists, so Oefen mijn fouten could not replay them
     Stats.note(gid, item, false, this.hard, this.rid);
     Sound.bad(); hud();
@@ -133,7 +155,6 @@
     const it = S.item(), eng = engineOf(S, it);
     const game = S.mixed ? (GAMES.find(g => g.id === it.gameId) || S.game) : S.game;
     const field = $('#field'), prompt = $('#prompt');
-    $('.timer') && $('.timer').remove();
     field.innerHTML = ''; field.className = 'field field-' + eng;
     $('#stage').className = 'stage stage-' + eng;
     // a game may explain itself (game.how) when it plays on its own engine; Zwaar keeps the typ explanation
@@ -301,7 +322,7 @@
     if (gs.length === 1 && !row.cover) return playHref(gs[0], row.parts.map(r => r.split('/')[1]).join('+'), hard);
     return '#/kaart/' + slugOf(row.title) + (hard ? '/zwaar' : '');
   }
-  const cardHasHard = row => rowGames(row).every(id => { const g = GAMES.find(x => x.id === id); return g && hasHard(g); }) && !row.parts.some(r => { const [gid, tid] = r.split('/'); const g = GAMES.find(x => x.id === gid); return g && modeNoHard(g, tid); });
+  const cardHasHard = row => row.parts.length > 0 && rowGames(row).every(id => { const g = GAMES.find(x => x.id === id); return g && hasHard(g); }) && !row.parts.some(r => { const [gid, tid] = r.split('/'); const g = GAMES.find(x => x.id === gid); return g && modeNoHard(g, tid); });
   // Toets: a test over a card (all its topics) or a whole group ("Toets: alles uit <group>", all its cards): questions spread evenly, it always runs
   // to the end (no hearts), and the end screen gives the score per topic. #/toets/kaart/<slug>, #/toets/groep/<slug>
   const TEST_N = { kaart: 20, groep: 30 };
@@ -320,6 +341,48 @@
     if (own.length) return shuffle(own).slice(0, 4);
     return shuffle(items.filter(it => it.grad && it.typed && !it.zelf)).slice(0, 3).map(it =>
       Object.assign({}, it.typed, { topic: it.topic, topicId: it.topicId, gameId: it.gameId, engine: 'typ', eng: 'typ', zelf: true, zelfWord: true }));
+  }
+  // the same kind of game together, so the screen does not change after every question; a typed item inside a
+  // choice game (eng) counts as its own kind. Exam tasks are left out here (a card adds one as the finale).
+  const byEngine = out => { const k = it => it.eng || it.engine; return [...new Set(out.map(k))].filter(e => e !== 'opdracht').flatMap(e => out.filter(it => k(it) === e)); };
+  // Herhaling van vandaag (#/herhaal): the questions whose day has come, oldest first, at most SRS_ROUND
+  async function startReview() {
+    stopCurrent();
+    let data;
+    const nav = navSeq;
+    try { data = await loadAll(); } catch (e) { showDataError(e); return; }
+    if (nav !== navSeq) return;
+    const ids = Review.due(), cache = {}, gone = [], out = [];
+    for (const id of ids) {
+      if (out.length >= SRS_ROUND) break;
+      const [gid, tid, ...rest] = id.split('|'), key = rest.join('|');
+      const g = GAMES.find(x => x.id === gid), t = g && g.topics.find(x => x.id === tid);
+      if (!t) { gone.push(id); continue; }
+      const list = cache[gid + '|' + tid] || (cache[gid + '|' + tid] = itemsFor(g, data, tid));
+      const it = list.find(x => x.key === key);
+      if (!it || it.kind === 'opdracht') { gone.push(id); continue; }
+      out.push(Object.assign(it, { gameId: g.id, topicId: tid, engine: it.kind === 'set' ? 'contrast' : g.engine }));
+    }
+    if (gone.length) Review.drop(gone);
+    if (!out.length) { alert('Voor vandaag staat er niets meer klaar. Morgen komt er weer iets terug.'); location.hash = '#/'; return; }
+    const items = byEngine(out);
+    if (!items.length) { location.hash = '#/'; return; }
+    const S = new Session({ id: 'kaart', title: 'Herhaling van vandaag', engine: null, topics: [], slug: 'herhaling' }, items, 'kaart');
+    S.mixed = true; S.pool = items; S.maxHearts = 0; S.hearts = Infinity; // a review always runs to the end
+    show('stage');
+    current = { S };
+    hud();
+    mountEngine(S);
+  }
+  // the review button at the top of the hub: how many questions are due today, and how many tomorrow
+  function reviewHtml() {
+    const n = Review.due().length, all = Review.all(), total = Object.keys(all).length;
+    if (!total) return '';
+    const tomorrow = Review.due(today() + 1).length - n;
+    return '<section class="hub-review"><div><b>Herhaling van vandaag</b><span>' +
+      (n ? n + ' vra' + (n === 1 ? 'ag' : 'gen') + ' die je eerder fout had, op het juiste moment terug' + (n > SRS_ROUND ? ' (' + SRS_ROUND + ' per ronde)' : '') : 'Klaar voor vandaag' + (tomorrow ? '. Morgen: ' + tomorrow : '')) +
+      '. Na elk goed antwoord komt een vraag later terug (1, 3, 7, 14, 30, 60 dagen). Dan zit hij erin.</span></div>' +
+      (n ? '<a class="btn btn-go" href="#/herhaal">Herhaal (' + Math.min(n, SRS_ROUND) + ')</a>' : '') + '</section>';
   }
   async function startCard(slug, hard, testKind) {
     const test = testKind ? testOf(testKind, slug) : null;
@@ -358,10 +421,7 @@
     } else out = takeTurns(lists, N);
     if (!hard && !test) out = out.map(promoteWord);
     if (!out.length) { alert('Hier staan nog geen oefeningen in.'); location.hash = '#/'; return; }
-    // the same kind of game together, so the screen does not change after every question
-    const engKey = it => it.eng || it.engine; // a typed item inside a choice game (eng) counts as its own kind
-    const order = [...new Set(out.map(engKey))].filter(e => e !== 'opdracht');
-    let items = order.flatMap(e => out.filter(it => engKey(it) === e));
+    let items = byEngine(out);
     // an exam task (Examenopdracht) is the finale: one, at the end
     const finale = out.find(it => it.engine === 'opdracht');
     if (finale) items.push(finale);
@@ -557,12 +617,8 @@
       : selAll ? focusList(focusEntries(), f).map(x => x.ref) : [...document.querySelectorAll('[data-sel]:checked')].map(x => x.dataset.sel);
     if (!refs.length) { alert('Vink eerst een of meer oefeningen aan.'); return; }
     if (!confirm(c.dataset.reset === 'all' ? 'De score van alle oefeningen wissen? Ze beginnen dan opnieuw (je bewaarde fouten blijven).' : refs.length + ' oefening(en) opnieuw laten beginnen? De score wordt gewist (je bewaarde fouten blijven).')) return;
-    const st = store.get('games.stats', {});
     // a selected line is a card: clear every part of it
-    const parts = refs.flatMap(slug => (ALL_ROWS().find(r => slugOf(r.title) === slug) || { parts: [] }).parts);
-    parts.forEach(r => { delete st[r.replace('/', '|')]; delete st[r.replace('/', '|') + '|zwaar']; });
-    store.set('games.stats', st);
-    renderHub();
+    clearScores(refs.flatMap(slug => (ALL_ROWS().find(r => slugOf(r.title) === slug) || { parts: [] }).parts));
   });
   // Hub: the level summary, a search box, tabs (Werk hieraan + the SKILLS groups) and one panel.
   // games.hubTab remembers the tab; typing in the search box shows matching cards from every group.
@@ -570,7 +626,7 @@
   function renderHub() {
     stopCurrent();
     const tab = currentTab();
-    $('#hubGroups').innerHTML = cefrSummaryHtml() +
+    $('#hubGroups').innerHTML = reviewHtml() + cefrSummaryHtml() +
       '<div class="hub-find"><input id="hubSearch" type="search" autocomplete="off" maxlength="40" placeholder="Zoek een onderwerp: zou, er, kleding, passief ..." aria-label="Zoek een onderwerp"></div>' +
       '<nav class="hub-tabs" role="tablist">' + TABS.map(t => '<button type="button" role="tab" class="hub-tab' + (t.id === tab ? ' on' : '') + '" aria-selected="' + (t.id === tab) + '" data-tab="' + esc(t.id) + '">' + esc(t.label) + '</button>').join('') + '</nav>' +
       '<div id="hubPanel"></div>';
@@ -588,12 +644,16 @@
     try { data = await loadAll(); } catch (e) { return false; }
     prunedOnce = true;
     const all = Misses.all(); let changed = false;
+    // once: the mistakes saved before the spaced review existed go into it, due today
+    const seed = !store.get('games.srsSeeded'), srs = seed ? Review.all() : null;
     GAMES.forEach(g => {
       if (!all[g.id] || !all[g.id].length) return;
-      const keys = new Set(allItems(g, data).map(it => it.key));
+      const items = allItems(g, data), keys = new Set(items.map(it => it.key));
+      if (seed) all[g.id].forEach(k => { const it = items.find(x => x.key === k), id = it && Review.id(g.id, it); if (id && !srs[id]) { srs[id] = { b: 0, due: today() }; changed = true; } });
       const kept = all[g.id].filter(k => keys.has(k));
       if (kept.length !== all[g.id].length) { all[g.id] = kept; changed = true; }
     });
+    if (seed) { store.set('games.srs', srs); store.set('games.srsSeeded', 1); }
     if (changed) store.set('games.misses', all);
     return changed;
   }
@@ -715,7 +775,7 @@
       }).join('') + '</ul>' : '') +
       (isCard ? '' : commonHtml(S.game.id, new Set(missed.map(l => l.pattern))));
 
-    $('#againBtn').onclick = () => (isCard ? startCard(S.game.slug, S.hard, testKind) : startGame(S.game.id, S.mode, S.hard));
+    $('#againBtn').onclick = () => (S.game.slug === 'herhaling' ? startReview() : isCard ? startCard(S.game.slug, S.hard, testKind) : startGame(S.game.id, S.mode, S.hard));
     current = null;
     show('end');
   }
@@ -796,11 +856,15 @@
     const refs = c.dataset.qreset === 'all' ? QUICK_DRILLS.map(q => q.game + '/' + q.id) : [c.dataset.qreset];
     const name = c.dataset.qreset === 'all' ? 'alle Quick drills' : (QUICK_DRILLS.find(q => q.game + '/' + q.id === c.dataset.qreset) || {}).short;
     if (!confirm('De score van ' + name + ' wissen? Je begint dan opnieuw (je bewaarde fouten blijven).')) return;
+    clearScores(refs);
+  });
+  // the scores of these topics ('game/topic') start again, normal and Zwaar
+  function clearScores(refs) {
     const st = store.get('games.stats', {});
-    refs.forEach(r => { delete st[r.replace('/', '|')]; delete st[r.replace('/', '|') + '|zwaar']; });
+    refs.forEach(r => { const k = r.replace('/', '|'); delete st[k]; delete st[k + '|zwaar']; });
     store.set('games.stats', st);
     renderHub();
-  });
+  }
 
   // #/voortgang: every topic with its recent score
   function renderProgress() {
@@ -967,6 +1031,7 @@
     const tt = /^#\/toets\/(kaart|groep)\/([\w-]+)$/.exec(location.hash);
     if (tt) { startCard(tt[2], false, tt[1]); return; }
     if (location.hash === '#/voortgang') { renderProgress(); return; }
+    if (location.hash === '#/herhaal') { startReview(); return; }
     const sp = /^#\/samen\/([\w-]+)$/.exec(location.hash);
     if (sp) { startParty(sp[1]); return; }
     const vh = /^#\/verhaal\/([\w-]+)(?:\/(nieuw))?$/.exec(location.hash);
@@ -985,7 +1050,7 @@
     if (!$('#ruleSheet').hidden) { if (e.key === 'Escape' || e.key === '?') { e.preventDefault(); closeRuleSheet(); } return; }
     if (e.key === '?' && current && !$('#stage').hidden && e.target.tagName !== 'INPUT' && e.target.tagName !== 'TEXTAREA') { e.preventDefault(); openRuleSheet(); return; }
     if (Feedback.go && !$('#stage').hidden && (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowRight') && !(e.target.closest && e.target.closest('[data-say]'))) { e.preventDefault(); Feedback.go(); return; }
-    if (e.key === 'Escape' && (!$('#stage').hidden || !$('#party').hidden || !$('#story').hidden)) { location.hash = '#/'; return; }
+    if (e.key === 'Escape' && !e.isComposing && e.target.tagName !== 'TEXTAREA' && (!$('#stage').hidden || !$('#party').hidden || !$('#story').hidden)) { location.hash = '#/'; return; }
     if (e.target.tagName === 'INPUT') return;
     if (current && current.engine && !Feedback.go) current.engine.key(e);
   });

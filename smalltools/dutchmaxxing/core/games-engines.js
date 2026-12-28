@@ -5,6 +5,10 @@
 (function (global) {
   'use strict';
   const { esc } = global.SpeelhalBanks;
+  // the English of a text, folded away: open it only to check what you did not understand
+  function enDetails(t, lab) {
+    return t ? '<details class="en-det"><summary>' + (lab || 'Vertaling (English)') + '</summary><div class="en-det-t">' + esc(t).replace(/\n/g, '<br>') + '</div></details>' : '';
+  }
   // a word with about a quarter of its letters hidden (at most three) (never the first letter of a word, words of 1 to 3 letters stay whole),
   // the same mask every time for the same word, so the options do not change when you look again
   // choose, then spell, for any choice with a real word as the answer (not op / er / het, not whole sentences):
@@ -502,8 +506,10 @@
         q = esc(it.en); hint = 'Typ het Nederlandse woord of de uitdrukking.';
         input.placeholder = 'Typ het Nederlands...';
       } else if (it.kind === 'write') {
-        q = it.html ? it.q : esc(it.q); hint = it.hint || 'Typ de hele zin.';
-        input.placeholder = it.placeholder || 'Typ de zin...';
+        // a gap (___): only the missing part; otherwise the whole sentence
+        const gap = /_{3}/.test(String(it.q));
+        q = it.html ? it.q : esc(it.q); hint = it.hint || (gap ? 'Typ wat er op de lege plek hoort.' : 'Typ de hele zin.');
+        input.placeholder = it.placeholder || (gap ? 'Typ wat er op de lege plek hoort...' : 'Typ de zin...');
       } else {
         q = gapHtml(it.q);
         const long = String(it.a).split(' ').length > 2;
@@ -909,8 +915,9 @@
         '<ul class="sp-stats"><li class="' + (n >= it.min ? 'ok' : 'no') + '"><b>' + n + '</b> woorden (doel: ' + it.min + ' of meer)</li>' +
         '<li class="' + (links.length >= 2 ? 'ok' : 'no') + '">Verbindingswoorden: ' + (links.length ? links.map(esc).join(', ') : 'geen') + '</li></ul>' +
         '<div class="sp-check"><span class="sp-lab">Check jezelf: zat dit erin?</span>' + (it.points || []).map((p, i) => '<label><input type="checkbox" data-pt="' + i + '"> ' + esc(p) + '</label>').join('') + '</div>' +
-        (it.zinnen && it.zinnen.length ? '<div class="sp-phr"><span class="sp-lab">Handige zinnen:</span> ' + it.zinnen.map(z => '<span class="chip' + (used.includes(z) ? ' on' : '') + '">' + esc(z) + '</span>').join('') + '</div>' : '') +
-        '<div class="sp-model"><span class="sp-lab">Voorbeeldantwoord:</span> ' + esc(it.voorbeeld || '') + ' ' + sayBtn(it.voorbeeld || '') + '</div>';
+        (it.zinnen && it.zinnen.length ? '<div class="sp-phr"><span class="sp-lab">Handige zinnen:</span> ' + it.zinnen.map((z, zi) => '<span class="chip' + (used.includes(z) ? ' on' : '') + '">' + esc(z) + ((it.zinnen_en || [])[zi] ? ' <small class="en-sm">' + esc(it.zinnen_en[zi]) + '</small>' : '') + '</span>').join('') + '</div>' : '') +
+        '<div class="sp-model"><span class="sp-lab">Voorbeeldantwoord:</span> ' + esc(it.voorbeeld || '') + ' ' + sayBtn(it.voorbeeld || '') + enDetails(it.voorbeeld_en) + '</div>' +
+        ((it.stelling_en || it.task_en) ? enDetails([it.stelling_en, it.task_en].filter(Boolean).join(' '), 'De opdracht in het Engels') : '');
       $('.ty-actions', wrap).innerHTML = '<button class="btn btn-go btn-small" type="button" data-act="good">Gelukt</button><button class="btn btn-ghost btn-small" type="button" data-act="again">Nog oefenen</button>';
     }
     function listen() {
@@ -999,13 +1006,17 @@
       live = false;
       const it = S.item(), btns = wrap.querySelectorAll('.rd-opt');
       btns[opts.indexOf(it.a)].classList.add('ok');
+      // after an answer: the translation of the text (once per text) and of this question
+      const art = $('.rd-text', wrap);
+      if (it.text_en && art && !$('.rd-en', art)) art.insertAdjacentHTML('beforeend', '<details class="en-det rd-en"><summary>Vertaling van de tekst (English)</summary>' + it.text_en.split(/\n\s*\n/).map((p, k) => '<p><span class="rd-n">' + (k + 1) + '</span>' + esc(p) + '</p>').join('') + '</details>');
+      const qEn = it.q_en ? '<div class="fb-en">' + esc(it.q_en) + (it.a_en ? ' <b>' + esc(it.a_en) + '</b>' : '') + '</div>' : '';
       if (opts[i] === it.a) {
         S.right(it);
-        later(S, () => showRight(it, esc(it.a), () => { if (S.advance()) setup(); }), RM ? 150 : 400);
+        later(S, () => showRight(it, esc(it.a) + qEn, () => { if (S.advance()) setup(); }), RM ? 150 : 400);
       } else {
         btns[i].classList.add('bad');
         S.wrong(it, opts[i]);
-        later(S, () => showFeedback('<div class="fb-answer">' + esc(it.a) + '</div><div class="fb-given">Jij: <s>' + esc(opts[i]) + '</s></div>' + (it.x ? '<div class="fb-x">' + it.x + '</div>' : ''), () => { if (S.advance()) setup(); }), 400);
+        later(S, () => showFeedback('<div class="fb-answer">' + esc(it.a) + '</div>' + qEn + '<div class="fb-given">Jij: <s>' + esc(opts[i]) + '</s></div>' + (it.x ? '<div class="fb-x">' + it.x + '</div>' : ''), () => { if (S.advance()) setup(); }), 400);
       }
     }
     wrap.addEventListener('click', e => { const b = e.target.closest('.rd-opt'); if (b) choose(+b.dataset.i); });
@@ -1035,10 +1046,11 @@
       live = true;
       const tag = it.type === 'spreken' ? 'Spreken: typ wat je zou zeggen' : 'Schrijven';
       prompt.innerHTML = '<div class="op-tag op-' + esc(it.type) + '">' + tag + '</div><div class="q op-title">' + esc(it.title) + '</div>' +
-        '<p class="op-q">' + esc(it.q) + '</p><ul class="op-points">' + it.points.map(p => '<li>' + esc(p) + '</li>').join('') + '</ul>';
+        '<p class="op-q">' + esc(it.q) + '</p><ul class="op-points">' + it.points.map(p => '<li>' + esc(p) + '</li>').join('') + '</ul>' +
+        (it.q_en ? enDetails(it.q_en + ((it.points_en || []).length ? '\n' + it.points_en.map(p => '- ' + p).join('\n') : ''), 'De opdracht in het Engels') : '');
       const prev = saved()[it.key];
       wrap.innerHTML =
-        '<div class="op-words"><span class="op-h">Gebruik er minstens 3:</span>' + it.words.map((w, i) => w.extra ? '' : '<span class="op-w" data-w="' + i + '">' + esc(w.w) + '</span>').join('') + '</div>' +
+        '<div class="op-words"><span class="op-h">Gebruik er minstens 3:</span>' + it.words.map((w, i) => w.extra ? '' : '<span class="op-w" data-w="' + i + '"' + (w.en ? ' title="' + esc(w.en) + '"' : '') + '>' + esc(w.w) + (w.en ? ' <small>' + esc(String(w.en).split(' / ')[0]) + '</small>' : '') + '</span>').join('') + '</div>' +
         (it.words.some(w => w.extra) ? '<div class="op-words"><span class="op-h">Bonuswoorden:</span>' + it.words.map((w, i) => w.extra ? '<span class="op-w op-w-x" data-w="' + i + '" title="' + esc(w.en) + '">' + esc(w.w) + ' <small>' + esc(String(w.en).split(' / ')[0]) + '</small></span>' : '').join('') + '</div>' : '') +
         '<textarea class="op-text" rows="9" spellcheck="false" autocapitalize="sentences" placeholder="' + (it.type === 'spreken' ? 'Typ wat je zou zeggen, in hele zinnen...' : 'Typ je tekst...') + '"></textarea>' +
         '<div class="op-meter"><span class="op-count">0 / ' + it.min + ' woorden</span><span class="op-link">0 signaalwoorden</span></div>' +
@@ -1062,7 +1074,7 @@
       box.hidden = false;
       box.innerHTML = kind === 'prev'
         ? '<b>Je vorige versie</b> (tik om hem in je tekst te zetten):<div class="op-prev" role="button" tabindex="0">' + esc(saved()[it.key]).replace(/\n/g, '<br>') + '</div>'
-        : '<b>Zinsbegin</b> (tik om toe te voegen):<div class="op-starts">' + it.starters.map((s, i) => '<button type="button" class="chip" data-s="' + i + '">' + esc(s) + '</button>').join('') + '</div>';
+        : '<b>Zinsbegin</b> (tik om toe te voegen):<div class="op-starts">' + it.starters.map((s, i) => '<button type="button" class="chip" data-s="' + i + '">' + esc(s) + ((it.starters_en || [])[i] ? ' <small class="en-sm">' + esc(it.starters_en[i]) + '</small>' : '') + '</button>').join('') + '</div>';
     }
     function addText(t) {
       const ta = $('.op-text', wrap);
@@ -1084,7 +1096,7 @@
         (it.words.length > core.length ? '<span class="' + (bonus.length ? 'ok' : '') + '">' + bonus.length + ' bonuswoord' + (bonus.length === 1 ? '' : 'en') + '</span>' : '') +
         '<span class="' + (ls.length >= 3 ? 'ok' : 'no') + '">' + ls.length + ' signaalwoorden</span></div>' +
         '<p class="op-h">Heb je alles gedaan? Vink af:</p><ul class="op-check">' + it.points.map((p, i) => '<li><label><input type="checkbox" data-c="' + i + '"> ' + esc(p) + '</label></li>').join('') + '</ul>' +
-        '<details class="op-model" open><summary>Voorbeeldantwoord ' + sayBtn(it.model, 'Luister') + '</summary><div class="op-model-t">' + esc(it.model).replace(/\n/g, '<br>') + '</div></details>' +
+        '<details class="op-model" open><summary>Voorbeeldantwoord ' + sayBtn(it.model, 'Luister') + '</summary><div class="op-model-t">' + esc(it.model).replace(/\n/g, '<br>') + '</div>' + enDetails(it.model_en) + '</details>' +
         (it.x ? '<div class="fb-x">' + it.x + '</div>' : '') +
         '<p class="op-h">Vergelijk je tekst met het voorbeeld. Hoe ging het?</p>' +
         '<div class="op-btns"><button type="button" class="btn btn-go" data-act="good">Goed gelukt <span class="kbd">1</span></button>' +

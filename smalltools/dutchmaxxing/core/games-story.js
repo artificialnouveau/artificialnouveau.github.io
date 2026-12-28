@@ -13,9 +13,8 @@
 (function (global) {
   'use strict';
   const { esc } = global.SpeelhalBanks;
-  const { Sound, Stats, Speech } = global.SpeelhalKit;
+  const { Sound, Stats, Speech, RM } = global.SpeelhalKit;
   const $ = (s, r) => (r || document).querySelector(s);
-  const RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   const KEY = 'games.verhaal', DONE = 'games.verhaalDone';
   const MAX_LV = 5, MOED = 3, STEP = 0.32; // seconds between lines appearing
 

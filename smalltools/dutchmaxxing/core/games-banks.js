@@ -1629,14 +1629,14 @@
       const kind = /^Vertel/.test(t.title) ? 'vertellen' : /^Vergelijk/.test(t.title) ? 'vergelijken' : /^Advies/.test(t.title) ? 'advies' : /^Reageren/.test(t.title) ? 'situatie' : 'mening';
       const base = SPEAK_EXAM[kind];
       return Object.assign({ kind: 'speak', mode: 'opinion', key: prefix + ':' + t.title }, base, {
-        level: t.level, stelling: String(t.q).replace(/\s*Typ (wat|hoe) je (het )?zou zeggen\.?/i, '').trim(), task: t.title, points: t.points || base.points, voorbeeld: t.model, zinnen: (t.starters || []).slice(0, 4),
+        level: t.level, stelling: String(t.q).replace(/\s*Typ (wat|hoe) je (het )?zou zeggen\.?/i, '').trim(), task: t.title, points: t.points || base.points, voorbeeld: t.model, zinnen: (t.starters || []).slice(0, 4), voorbeeld_en: t.model_en || '', zinnen_en: (t.starters_en || []).slice(0, 4), stelling_en: t.q_en || '',
         speak: t.level === 'B2' ? 120 : 75, prep: 45, min: Math.max(base.min, (t.min || 0)) });
     });
   }
   // reading: two texts per round, questions kept in order
   function readItems(list) {
     return shuffle(L(list)).flatMap(tx => tx.questions.map((q, i) => ({
-      kind: 'read', key: 'lz:' + tx.title + ':' + i, title: tx.title, text: tx.text, textKey: tx.title, q: q.q, o: q.o, a: q.a, x: q.x || '', qi: i + 1, qn: tx.questions.length, rule: q.rule || 'Lezen: ' + tx.title,
+      kind: 'read', key: 'lz:' + tx.title + ':' + i, title: tx.title, text: tx.text, textKey: tx.title, text_en: tx.text_en || '', q_en: ((tx.questions_en || [])[i] || {}).q || '', a_en: ((tx.questions_en || [])[i] || {}).a || '', q: q.q, o: q.o, a: q.a, x: q.x || '', qi: i + 1, qn: tx.questions.length, rule: q.rule || 'Lezen: ' + tx.title,
     })));
   }
   const WEAK_PREPS = ['denken aan', 'deelnemen aan', 'twijfelen aan', 'zich ergeren aan', 'gewend zijn aan', 'bijdragen aan', 'lijden aan', 'wennen aan',
