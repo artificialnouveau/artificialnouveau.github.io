@@ -1985,8 +1985,8 @@
   const QUICK_RULES = [
     { id: 'adjectief', short: 'Bijvoeglijk naamwoord: -e of niet', ex: 'een groot huis, het grote huis', build: d => adjEItems(d.gram) },
     { id: 'woordvolgorde', short: 'Woordvolgorde na een verbindingswoord', ex: 'maar ik werkte, daarom werkte ik, omdat ik werkte', build: d => woItems(d.gram) },
-    { id: 'scheidbaar', short: 'Scheidbare werkwoorden', ex: 'kwam aan, is aangekomen, om aan te komen', build: d => sepItems(d.verbs) },
-    { id: 'scheidbaar-zinnen', short: 'Scheidbare werkwoorden in zinnen', ex: 'Gisteren bracht ze haar zus mee. ..., omdat hij niets meebracht.', build: d => shuffle(sepZinItems(d.gram.scheidbaar_zinnen)) },
+    // the forms (kwam aan, is aangekomen, om aan te komen) and the same verbs in real sentences, mixed
+    { id: 'scheidbaar', short: 'Scheidbare werkwoorden', ex: 'kwam aan, is aangekomen, om aan te komen. Gisteren bracht ze haar zus mee.', build: d => shuffle(sepItems(d.verbs).concat(sepZinItems(d.gram.scheidbaar_zinnen))) },
     { id: 'vergelijken', short: 'Vergelijken', ex: 'groter dan, het grootst, de grootste', build: d => shuffle(vglTypedItems(L(d.gram.vergelijken)).concat(cmpItems(d.gram))) },
     { id: 'klinkers', short: 'Spelling: één of twee klinkers, dubbele medeklinker', ex: 'groot, grote; maken, ik maak; strak, strakke', build: d => klinkerItems(d.gram, d.verbs) },
   ];
