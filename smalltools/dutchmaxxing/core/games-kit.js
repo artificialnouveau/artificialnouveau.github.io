@@ -361,15 +361,27 @@
     const d = letterDiff(given, targets);
     return d ? '<div class="fb-given">Jij: <span class="ld">' + d + '</span></div>' : '<div class="fb-given">Jij: <span class="nee">' + esc(given) + '</span></div>';
   }
+  // the word you chose, in English next to the right one: lijkt = seems, blijkt = turns out
+  function whyChoice(item, given) {
+    const B = global.SpeelhalBanks; if (!given || !B || !B.glossOf || typeof given !== 'string') return '';
+    const right = String(item.show || (Array.isArray(item.a) ? item.a[0] : item.a) || '').replace(/<[^>]+>/g, '');
+    if (!right || given.trim().toLowerCase() === right.toLowerCase()) return '';
+    if (item.gloss && item.gloss.some(([nl]) => nl.toLowerCase() === given.trim().toLowerCase())) return ''; // the table shows it already
+    const g = B.glossOf(given.trim()), r = B.glossOf(right) || (item.pair && item.pair.en ? { nl: item.pair.nl, en: String(item.pair.en).split(' / ')[0] } : null);
+    if (!g || r && g.nl === r.nl) return '';
+    const line = (w, x) => '<b>' + esc(w) + '</b>' + (x.nl.toLowerCase() !== w.toLowerCase() ? ' (' + esc(x.nl) + ')' : '') + ' = ' + esc(x.en);
+    return '<div class="fb-why"><span class="fb-why-h">Het verschil:</span> ' + line(given.trim(), g) + (r ? '<br>' + line(right, r) : '') + '</div>';
+  }
   function explainHtml(item, correctHtml, given, extra) {
     const given0 = given ? givenHtml(item, correctHtml, given) : '';
     const cv = markAnswer(correctHtml, item); correctHtml = cv.html;
     // the English right under the Dutch answer; for word choices a table of every option with its English
     return '<div class="fb-answer">' + correctHtml + '</div>' + vmLegend(cv.used) + (item.en ? '<div class="fb-en fb-en-top">' + esc(item.en) + '</div>' : '') + sayBtn(sayText(item)) +
-      given0 + (extra || '') +
+      given0 + whyChoice(item, given) + (extra || '') +
       (item.x ? '<div class="fb-x">' + dedupeX(item.x, [correctHtml, item.en, item.q]) + '</div>' : '') +
       (item.gloss && item.gloss.length ? '<table class="rule-table fb-gloss"><thead><tr><th>Nederlands</th><th>Engels</th></tr></thead><tbody>' +
-        item.gloss.map(([nl, en]) => '<tr' + (nl === label(item.a) ? ' class="on"' : '') + '><td><b>' + esc(nl) + '</b></td><td>' + esc(en) + '</td></tr>').join('') + '</tbody></table>' : '');
+        item.gloss.map(([nl, en]) => { const mine = given && typeof given === 'string' && nl.toLowerCase() === given.trim().toLowerCase() && nl !== label(item.a);
+          return '<tr' + (nl === label(item.a) ? ' class="on"' : mine ? ' class="mine"' : '') + '><td><b>' + esc(nl) + '</b>' + (mine ? ' <span class="fb-mine">jouw keuze</span>' : '') + '</td><td>' + esc(en) + '</td></tr>'; }).join('') + '</tbody></table>' : '');
   }
 
 

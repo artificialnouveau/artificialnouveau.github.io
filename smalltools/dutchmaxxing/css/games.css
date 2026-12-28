@@ -1166,3 +1166,10 @@ body.no-timer .timer, body.no-timer .bm-fuse { visibility: hidden; }
 /* plain multiple choice: no bomb, no fuse, no clock */
 .bm-bomb, .timer, .bm-fuse { display: none !important; }
 .bm-stage { padding-top: 8px; }
+.q-again { display: inline-block; font: 700 11px 'Space Mono', monospace; text-transform: uppercase; letter-spacing: .04em; padding: 2px 6px; border-radius: 4px; vertical-align: middle; margin-right: 6px; }
+.qa-again { background: #ffe3a3; color: #6b4a00; }
+.qa-look { background: #dfe9ff; color: #1d3f8f; text-transform: none; }
+.fb-why { margin: 8px 0; padding: 8px 10px; background: #f3f6ff; border-left: 3px solid #1d3f8f; font-size: 14px; }
+.fb-why-h { font-weight: 700; }
+.fb-gloss tr.mine td { background: #ffe5e5; }
+.fb-mine { font: 700 10px 'Space Mono', monospace; color: var(--mondrian-red); text-transform: uppercase; }

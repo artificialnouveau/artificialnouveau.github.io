@@ -2904,5 +2904,15 @@
   // (vocabulary is the exception: a choice in normal play, typed in Zwaar)
   const NO_HARD = /^(snelrenner\/(de-het|adjectief)|werkwoordrenner\/(dt|zwak-sterk|hebben-zijn)|voorzetselrenner\/(werkwoorden|uitdrukkingen))$/;
   GAMES.forEach(g => g.topics.forEach(t => { if (NO_HARD.test(g.id + '/' + t.id)) t.noHard = true; }));
-  global.SpeelhalBanks = { verbRoles, sentenceMarks, kofSplit, subCommaAt, GAMES, QUICK_DRILLS: QUICK_DRILLS.concat(QUICK_RULES), loadAll, esc, itemsFor, allItems, ONREG_OP_NIVEAU, OP_NIVEAU, PREPS, chaptersOf, isPrepTag };
+  // a Dutch word (or a form of a verb: lijkt, gebleken) -> { nl: the dictionary form, en }, for the line under a wrong choice
+  function lemmaOf(w) {
+    const f = String(w || '').toLowerCase().replace(/<[^>]+>/g, '').trim();
+    if (!f) return null;
+    if (GLOSS[glossKey(f)]) return f;
+    const e = VLEX.fin.get(f); if (e) { const inf = [...e.infs].find(i => GLOSS[i]); if (inf) return inf; }
+    const pi = VLEX.ppInf.get(f); if (pi && GLOSS[[].concat(pi)[0]]) return [].concat(pi)[0];
+    return null;
+  }
+  function glossOf(w) { const l = lemmaOf(w); return l ? { nl: l, en: GLOSS[glossKey(l)] || GLOSS[l] } : null; }
+  global.SpeelhalBanks = { lemmaOf, glossOf, verbRoles, sentenceMarks, kofSplit, subCommaAt, GAMES, QUICK_DRILLS: QUICK_DRILLS.concat(QUICK_RULES), loadAll, esc, itemsFor, allItems, ONREG_OP_NIVEAU, OP_NIVEAU, PREPS, chaptersOf, isPrepTag };
 })(window);

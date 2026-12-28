@@ -3,7 +3,7 @@
 // Items come from core/games-banks.js, engines from core/games-engines.js, shared pieces from core/games-kit.js.
 (function () {
   'use strict';
-  const { GAMES, QUICK_DRILLS, loadAll, esc, itemsFor, allItems } = window.SpeelhalBanks;
+  const { GAMES, QUICK_DRILLS, loadAll, esc, itemsFor, allItems, lemmaOf } = window.SpeelhalBanks;
   const { Timer, Colors, Sound, Misses, Patterns, answerHtml, dayKey, Stats, blob, Pause, Feedback, ruleTable, Speech } = window.SpeelhalKit;
   const ENGINES = window.SpeelhalEngines;
   const hasHard = g => ENGINES[g.engine].hard && g.topics.some(t => !t.noHard);
@@ -92,6 +92,7 @@
   Session.prototype.right = function (item, helped) {
     this.streak++; this.bestStreak = Math.max(this.bestStreak, this.streak); this.correct++;
     if (this.cover) Cover.mark(this.cover, item.key);
+    if (item.again) helped = true; // right on the second try in this round: good, but the mistake stays saved
     if (isWordItem(item)) WordLvl.mark(item.key, true, helped);
     if (!helped) ItemHist.mark(this, item.key, true);
     this.log.push({ item, ok: true });
@@ -114,7 +115,40 @@
     Review.mark(gid, item, false, false, this.hard);
     if (!item.zelf) Misses.add(gid, item.key); // Nu zelf items are not in the topic lists, so Oefen mijn fouten could not replay them
     Stats.note(gid, item, false, this.hard, this.rid);
+    if (!this.game.testKind) { this.lookAlikeNext(item, given); this.again(item); }
     Sound.bad(); hud();
+  };
+  // A mistake comes back in the same round: about 3 questions later, and once more near the end (wrong again: once more
+  // 3 later, at most 3 times). Getting it right soon after a mistake is what makes it stick.
+  const NO_RETRY = new Set(['contrast', 'opdracht', 'lezen']);
+  const tagQ = (it, tag, cls) => (typeof it.q === 'string' ? Object.assign({}, it, { q: '<span class="q-again ' + cls + '">' + tag + '</span> ' + it.q }) : Object.assign({}, it));
+  Session.prototype.again = function (item) {
+    if (!item.key || item.kind === 'set' || NO_RETRY.has(engineOf(this, item))) return;
+    this.retries = this.retries || {};
+    const n = this.retries[item.key] || 0; if (n >= 3) return;
+    this.retries[item.key] = n + 1;
+    const base = item.againOf || item, copy = () => Object.assign(tagQ(base, 'Nog een keer', 'qa-again'), { again: true, againOf: base });
+    this.items.splice(Math.min(this.i + 4, this.items.length), 0, copy());
+    if (!n) this.items.push(copy());
+  };
+  // You chose a look-alike (lijkt for blijkt): that word is the next question, so you learn the difference right away
+  Session.prototype.lookAlikeNext = function (item, given) {
+    if (!given || typeof given !== 'string' || NO_RETRY.has(engineOf(this, item))) return;
+    const g = given.toLowerCase().trim(), lg = (lemmaOf && lemmaOf(g)) || g;
+    this.lookDone = this.lookDone || new Set(); if (this.lookDone.has(lg)) return;
+    const word = it => { const p = it.pair || (it.typed && it.typed.pair) || {}; return String(p.nl || '').toLowerCase().replace(/^(de|het|een|zich) /, '').replace(/\s*\(.*\)\s*$/, '').trim(); };
+    const ans = it => String(Array.isArray(it.a) ? it.a[0] : it.a || '').toLowerCase().trim();
+    const same = it => it.key !== item.key && it.kind !== 'set' && (word(it) && (word(it) === lg || word(it) === g) || ans(it) === g && word(it) !== word(item))
+      && (this.mixed || (it.gameId || this.game.id) === (item.gameId || this.game.id)) && engineOf(this, it) === engineOf(this, item);
+    const later = this.items.slice(this.i + 1).find(same);
+    const found = later || (this.pool || []).find(same) || (this.scope || []).find(same);
+    if (!found) return;
+    this.lookDone.add(lg);
+    if (later) this.items.splice(this.items.indexOf(later), 1); // not twice
+    const nx = tagQ(found, 'Let op het verschil', 'qa-look'); // not the word itself: that would give the answer away
+    if (!nx.gameId && item.gameId) nx.gameId = item.gameId;
+    if (!nx.topicId && item.topicId) nx.topicId = item.topicId;
+    this.items.splice(this.i + 1, 0, nx);
   };
   // engines schedule their next question with timers; a session that was left (stopCurrent) never moves on,
   // so a late timer cannot draw an old question over a new game
