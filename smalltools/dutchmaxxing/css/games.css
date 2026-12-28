@@ -1103,3 +1103,8 @@ body.no-timer .timer, body.no-timer .bm-fuse { visibility: hidden; }
 .ld ins.ld-miss { color: #0a7d5a; background: #d6f5e3; text-decoration: none; font-weight: 800; }
 .ty-note .acc, .acc { color: var(--mondrian-red); font-weight: 800; background: #ffe9a8; border-radius: 3px; padding: 0 1px; }
 .sk-what { margin: 0 0 6px; padding: 6px 10px; background: #fff8d6; border-left: 4px solid var(--mondrian-yellow); border-radius: 4px; }
+.hud-track { display: flex; flex-direction: column; align-items: flex-end; font: 600 11px 'Space Mono', monospace; line-height: 1.35; white-space: nowrap; }
+.hud-track b { font-weight: 800; }
+.hud-track .tr-good { color: #0a7d5a; }
+.hud-track .tr-bad { color: var(--mondrian-red); }
+@media (max-width: 600px) { .hud-track { font-size: 10px; } .hud-track .ht-total { display: none; } }

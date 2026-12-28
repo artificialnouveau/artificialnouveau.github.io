@@ -141,6 +141,7 @@
     $('#hudHearts').setAttribute('aria-label', S.maxHearts ? S.hearts + ' van ' + S.maxHearts + ' levens' : 'Toets: geen levens');
     $('#hudHearts').innerHTML = Array.from({ length: S.maxHearts }, (_, i) => i).map(i => '<span class="heart' + (i < S.hearts ? '' : ' lost') + '"></span>').join('');
     $('#hudProg').textContent = Math.min(S.i + 1, S.items.length) + '/' + S.items.length;
+    hudTrack(S);
   }
 
   function engineOf(S, it) {
@@ -431,6 +432,7 @@
     if (!hard && !test && !cover) items = items.concat(zelfTail(items, row.parts.map(partOf), data));
     const S = new Session({ id: 'kaart', title: (test ? (testKind === 'groep' ? 'Toets: alles uit ' : 'Toets: ') : '') + row.title, engine: null, topics: [], slug, testKind } /* each item names its engine */, items, 'kaart');
     S.mixed = true; S.hard = hard;
+    if (!test) S.scope = scopeOf(row.parts.map(partOf), data);
     if (test || cover) { S.maxHearts = 0; S.hearts = Infinity; } // a test (and a word list round) always runs to the end
     if (cover) S.cover = slug;
     // Zwaar: other words with the same meaning count too, from every game in this card (as in a single game)
@@ -583,6 +585,31 @@
     const p = it.kind === 'pair' ? it : it.pair;
     return p && p.nl ? '<b>' + esc(p.nl) + '</b> <i>' + esc(p.en || '') + '</i>' : answerHtml(it);
   };
+  // how far you are with a set of questions: seen, always right, always wrong (last 2 or 3 rounds with that question)
+  function trackCounts(items) {
+    const hist = ItemHist.all(), lv = WordLvl.all(), bad = [];
+    let had = 0, good = 0;
+    items.forEach(it => {
+      const h = hist[it.key];
+      if (h != null || lv[it.key] != null) had++;
+      if (h && h.length >= 2) { if (!h.includes('1')) bad.push(it); else if (!h.includes('0')) good++; }
+    });
+    return { total: items.length, had, good, bad };
+  }
+  // the questions a game or card covers (each once, no writing tasks)
+  function scopeOf(refs, data) {
+    const seen = new Set(), items = [];
+    refs.forEach(({ g, t }) => { if (!g || !t) return; itemsFor(g, data, t.id).forEach(it => { if (it.kind === 'opdracht' || seen.has(it.key)) return; seen.add(it.key); items.push(it); }); });
+    return items;
+  }
+  // top right of the game: new, always right, always wrong, out of all the questions of this game or card
+  function hudTrack(S) {
+    const box = $('#hudTrack'); if (!box) return;
+    if (!S.scope || !S.scope.length) { box.hidden = true; return; }
+    const c = trackCounts(S.scope);
+    box.hidden = false;
+    box.innerHTML = '<span class="ht-total"><b>' + c.total + '</b> vragen</span><span>nieuw <b>' + (c.total - c.had) + '</b></span><span class="tr-good">steeds goed <b>' + c.good + '</b></span><span class="tr-bad">steeds fout <b>' + c.bad.length + '</b></span>';
+  }
   async function fillTrack(box) {
     const row = ALL_ROWS().find(r => slugOf(r.title) === box.dataset.track);
     if (!row) return;
@@ -594,13 +621,7 @@
       itemsFor(g, data, t.id).forEach(it => { if (it.kind === 'opdracht' || seen.has(it.key)) return; seen.add(it.key); items.push(it); });
     });
     if (!items.length) { box.innerHTML = ''; return; }
-    const hist = ItemHist.all(), lv = WordLvl.all(), bad = [];
-    let had = 0, good = 0;
-    items.forEach(it => {
-      const h = hist[it.key];
-      if (h != null || lv[it.key] != null) had++;
-      if (h && h.length >= 2) { if (!h.includes('1')) bad.push(it); else if (!h.includes('0')) good++; }
-    });
+    const { had, good, bad } = trackCounts(items);
     box.innerHTML = '<p class="sk-cover sk-wl sk-tr"><span class="tr-s">Gezien <b>' + had + '</b> van <b>' + items.length + '</b></span>' +
       '<span class="tr-bad">Steeds fout <b>' + bad.length + '</b></span><span class="tr-good">Steeds goed <b>' + good + '</b></span></p>' +
       (bad.length ? '<details class="tr-list"><summary>Welke gaan steeds fout?</summary><ul>' + bad.slice(0, 40).map(it => '<li>' + trackLabel(it) + '</li>').join('') + '</ul>' +
@@ -748,6 +769,7 @@
     if (!hard && mode !== 'fouten') items = items.concat(zelfTail(items, (topic ? [topic] : multi || game.topics).map(t => ({ g: game, t })), data));
     const S = new Session(game, items, mode);
     S.hard = hard;
+    if (mode !== 'fouten') S.scope = scopeOf((topic ? [topic] : multi || game.topics).map(t => ({ g: game, t })), data);
     // for Zwaar: other words with the same meaning also count
     S.pool = hard ? allItems(game, data).filter(it => !modeNoHard(game, it.topicId)).map(it => it.typed || it.pair || it) : pool;
     // played from a card (exactly its exercises): the card's name, so the title matches the hub
