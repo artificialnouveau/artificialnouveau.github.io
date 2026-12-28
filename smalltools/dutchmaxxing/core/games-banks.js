@@ -1538,6 +1538,14 @@
     if (pres) Object.entries(pres).forEach(([k, f]) => [].concat(f).forEach(x => vmAdd(x, inf, k === 'ik' || k === 'jij_inv' ? 'stem' : k === 'wij' ? 'en' : 't')));
     else { const st = stemGuess(inf); if (st) { vmAdd(st, inf, 'stem'); vmAdd(/t$/.test(st) ? st : st + 't', inf, 't'); } }
     [s, p].forEach(x => x && x !== '-' && vmAdd(x, inf, 'past'));
+    // no past form given: the regular one ('t kofschip on the letter before -en: horen → hoorde, werken → werkte)
+    if ((!s || s === '-') && /[^aeiou]en$/.test(inf)) {
+      const ik = pres && [].concat(pres.ik || [])[0], st = ik || stemGuess(inf);
+      if (st && /^[a-z]+$/.test(st)) {
+        const end = /[tkfsp]en$|chen$/.test(inf) ? 'te' : 'de';
+        vmAdd(st + end, inf, 'past'); vmAdd(st + end + 'n', inf, 'past');
+      }
+    }
     if (pp && pp !== '-') { VLEX.pp.add(pp.toLowerCase()); VLEX.ppInf.set(pp.toLowerCase(), inf); }
   }
   function buildVerbLex(verbs, vocab, gram, preps) {
@@ -1612,7 +1620,7 @@
         // an infinitive at the end: only with a verb that takes one, or with te (not: na drie jaar intensief studeren)
         if (!isSub && VLEX.inf.has(x) && !isPp && w[i - 1] !== 'te' && !out.length && !pvTakesInf) break;
         const auxBefore = out.length && fin(x) && [...fin(x).infs].some(inf => /^(kunnen|moeten|mogen|willen|zullen|gaan|hebben|zijn|worden|blijven|laten)$/.test(inf)); // meer moeten investeren
-        if ((VLEX.inf.has(x) || isPp || (isSub && fin(x))) && (auxBefore || !(isPp ? VM_DET.has(w[i - 1]) || w[i - 1] === 'dat' : nounUse(i)))) { out.push(i); continue; }
+        if ((VLEX.inf.has(x) || isPp || (isSub && fin(x))) && (auxBefore || !(isPp ? VM_DET.has(w[i - 1]) && w[i - 1] !== 'zijn' && !(w[i - 1] === 'het' && i === n - 1) || w[i - 1] === 'dat' : nounUse(i)))) { out.push(i); continue; }
         break;
       }
       return out;
@@ -1639,7 +1647,7 @@
     for (let i = 0; i < n; i++) {
       const x = w[i], e = fin(x);
       if (x === 'zijn' && !(VM_SUBJ.has(w[i - 1]) || VM_SUBJ.has(w[i + 1]) || i === n - 1)) { i = vmSkipNp(w, i); continue; }
-      if (VM_DET.has(x) && x !== 'jullie') { i = vmSkipNp(w, i); continue; }
+      if (VM_DET.has(x) && x !== 'jullie' && !(x === 'zijn' && (VM_SUBJ.has(w[i - 1]) || VM_SUBJ.has(w[i + 1])))) { i = vmSkipNp(w, i); continue; }
       if (!e || VM_PART.includes(x) || VM_PREP.has(x) || VLEX.pp.has(x) && !e.kinds.has('t') && !e.kinds.has('past')) continue;
       const k = e.kinds;
       if (i === 1 && VM_PREP.has(w[0]) && (VLEX.inf.has(x) || /en$/.test(x) || !k.has('t') && !k.has('past'))) continue; // In wezen, Op tijd: a noun after a first preposition
