@@ -256,8 +256,14 @@
   }
   // a delayed step of a game: skipped once that round was stopped (you left, or another game started)
   function later(S, fn, ms) { return setTimeout(() => { if (!S.stopped) fn(); }, ms); }
+  // note: plain text, or { html } for a note with markup (the accent note)
   function showRight(item, correctHtml, onGo, note) {
-    showFeedback(explainHtml(item, correctHtml, null, note ? '<div class="ty-note">' + esc(note) + '</div>' : ''), onGo, true);
+    const n = note && note.html ? note.html : note ? esc(note) : '';
+    showFeedback(explainHtml(item, correctHtml, null, n ? '<div class="ty-note">' + n + '</div>' : ''), onGo, true);
+  }
+  // typed without accents (geinvesteerd, een): counts as right; the note shows the spelling with the accented letters marked
+  function accentHtml(text) {
+    return 'Goed! Met accent: ' + [...String(text || '')].map(c => c.normalize('NFD') !== c ? '<b class="acc">' + esc(c) + '</b>' : esc(c)).join('');
   }
   // an explanation line that only repeats what the card already shows (the answered question, the English, the rule line in
   // the question) or an earlier line is left out
@@ -376,5 +382,5 @@
       '<tbody>' + tb.r.map(row => '<tr>' + row.map(c => '<td>' + c + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>';
   }
 
-  global.SpeelhalKit = { Timer, Colors, orderText, orderListHtml, el, RM, Sound, Misses, Patterns, answerHtml, dayKey, Stats, Speech, sayBtn, gapHtml, filledHtml, label, blob, floatText, shake, loop, later, Pause, Feedback, showFeedback, showRight, explainHtml, ruleTable };
+  global.SpeelhalKit = { Timer, Colors, accentHtml, orderText, orderListHtml, el, RM, Sound, Misses, Patterns, answerHtml, dayKey, Stats, Speech, sayBtn, gapHtml, filledHtml, label, blob, floatText, shake, loop, later, Pause, Feedback, showFeedback, showRight, explainHtml, ruleTable };
 })(window);

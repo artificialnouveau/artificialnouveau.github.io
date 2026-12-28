@@ -443,7 +443,7 @@
   const current = () => (saves()[ep.id] || {}).node;
 
   // ---------- checks ----------
-  const norm = s => String(s || '').toLowerCase().replace(/[.,!?;:"'()]/g, ' ').replace(/\s+/g, ' ').trim();
+  const norm = s => String(s || '').toLowerCase().replace(/[.,!?;:"'()]/g, ' ').replace(/\s+/g, ' ').trim().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); // accents do not count (geinvesteerd = geïnvesteerd)
   function fills(c) {
     // the full sentences that count: c.full, and q with each accepted answer put in its gaps (one word per gap)
     const gaps = c.q.split('___').length - 1, out = [c.full];

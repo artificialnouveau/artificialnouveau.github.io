@@ -42,7 +42,9 @@
       return chars.join('');
     });
   }
-  const { Timer, orderText, orderListHtml, el, RM, Sound, Speech, sayBtn, gapHtml, filledHtml, label, blob, floatText, shake, loop, later, Pause, Feedback, showFeedback, showRight, explainHtml, ruleTable } = global.SpeelhalKit;
+  const { Timer, orderText, orderListHtml, el, RM, Sound, Speech, sayBtn, gapHtml, filledHtml, label, blob, floatText, shake, loop, later, Pause, Feedback, showFeedback, showRight, explainHtml, ruleTable, accentHtml } = global.SpeelhalKit;
+  // the accepted answer that the typed text matches once accents are ignored (to show its spelling)
+  const accentOf = (val, list, opts) => { const o = Object.assign({ punct: 'all' }, opts, { diacritics: true }), k = normalizeAnswer(val, o); return [].concat(list).map(String).find(a => normalizeAnswer(a, o) === k) || [].concat(list)[0]; };
   const $ = (s, r) => (r || document).querySelector(s);
 
   // ======================================================================
@@ -196,13 +198,13 @@
         const v = input.value.trim();
         if (!v) return;
         input.disabled = true;
-        const ok = grade(v, [want, label(it.a)], { punct: 'all' });
-        if (ok) {
+        const ok = grade(v, [want, label(it.a)], { punct: 'all' }), acc = !ok && grade(v, [want, label(it.a)], { punct: 'all', diacritics: true });
+        if (ok || acc) {
           bombEl.classList.add('safe');
           floatText(stage, S.right(it), 'good', 20, 10);
           const filled = gapHtml(it.q, label(it.a), 'filled');
           prompt.querySelector('.q').innerHTML = filled;
-          later(S, () => showRight(it, filled, () => { if (S.advance()) setup(); }), RM ? 150 : 450);
+          later(S, () => showRight(it, filled, () => { if (S.advance()) setup(); }, acc ? { html: accentHtml(accentOf(v, [want, label(it.a)])) } : ''), RM ? 150 : 450);
         } else {
           Sound.bonk();
           S.wrong(it, v);
@@ -292,7 +294,7 @@
       if (r !== 'no') {
         S.right(it);
         prompt.querySelector('.q').innerHTML = filledHtml(it);
-        later(S, () => showRight(it, filledHtml(it), () => { if (S.advance()) setup(); }, r === 'accent' ? 'Let op de accenten: ' + it.show : ''), RM ? 0 : 250);
+        later(S, () => showRight(it, filledHtml(it), () => { if (S.advance()) setup(); }, r === 'accent' ? { html: accentHtml(accentOf(val, it.a)) } : ''), RM ? 0 : 250);
       } else miss(val);
     });
     function miss(given) {
@@ -575,12 +577,13 @@
       if (r) {
         const cheer = S.right(it, hints > 0);
         floatText(wrap, cheer, 'good', wrap.clientWidth / 2 - 30, -10);
-        const note = [r === 'accent' ? 'Let op de accenten: ' + (it.kind === 'pair' ? it.nl : it.kind === 'order' ? sentenceOf(it) : it.kind === 'write' ? it.show : it.a) : r.note,
-          hints ? 'Met hint.' : ''].filter(Boolean).join(' ');
+        const accList = it.kind === 'pair' ? pairForms(it.nl) : it.kind === 'order' ? [sentenceOf(it)] : it.kind === 'write' ? it.a : [label(it.a)];
+        const note = { html: [r === 'accent' ? accentHtml(accentOf(val, accList)) : r.note ? esc(r.note) : '', hints ? 'Met hint.' : ''].filter(Boolean).join(' ') };
+        if (!note.html) note.html = '';
         if (it.kind === 'choice') prompt.querySelector('.q').innerHTML = gapHtml(it.q, label(it.a), 'filled');
-        else prompt.querySelector('.q-hint').innerHTML = answerShown(it) + (note ? '<div class="ty-note">' + esc(note) + '</div>' : '');
-        if (it.kind === 'choice' && note) prompt.querySelector('.q-hint').innerHTML = '<span class="ty-note">' + esc(note) + '</span>';
-        later(S, () => showRight(it, it.kind === 'choice' ? gapHtml(it.q, label(it.a), 'filled') : answerShown(it), () => { if (S.advance()) setup(); }, note), RM ? 150 : 450);
+        else prompt.querySelector('.q-hint').innerHTML = answerShown(it) + (note.html ? '<div class="ty-note">' + note.html + '</div>' : '');
+        if (it.kind === 'choice' && note.html) prompt.querySelector('.q-hint').innerHTML = '<span class="ty-note">' + note.html + '</span>';
+        later(S, () => showRight(it, it.kind === 'choice' ? gapHtml(it.q, label(it.a), 'filled') : answerShown(it), () => { if (S.advance()) setup(); }, note.html ? note : ''), RM ? 150 : 450);
       } else {
         shake(wrap);
         const given = val == null ? '(weet ik niet)' : val.trim() || '(niets)';
@@ -792,8 +795,8 @@
       if (ok || near) {
         const cheer = S.right(it);
         floatText(wrap, cheer, 'good', wrap.clientWidth / 2 - 30, -10);
-        prompt.querySelector('.q-hint').innerHTML = '<b>' + esc(it.text) + '</b>' + (near ? '<div class="ty-note">Let op de accenten.</div>' : '');
-        later(S, () => showRight(it, '<b>' + esc(it.text) + '</b>', () => { if (S.advance()) setup(); }, near ? 'Let op de accenten.' : ''), RM ? 150 : 450);
+        prompt.querySelector('.q-hint').innerHTML = '<b>' + esc(it.text) + '</b>' + (near ? '<div class="ty-note">' + accentHtml(it.text) + '</div>' : '');
+        later(S, () => showRight(it, '<b>' + esc(it.text) + '</b>', () => { if (S.advance()) setup(); }, near ? { html: accentHtml(it.text) } : ''), RM ? 150 : 450);
       } else {
         shake(wrap);
         const given = val == null ? '(niet getypt)' : val.trim();
