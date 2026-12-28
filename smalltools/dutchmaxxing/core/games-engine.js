@@ -292,6 +292,25 @@
         '<span class="hc-n hc-q" data-lv="' + k + '" title="Vragen (woorden, zinnen, opdrachten) van dit niveau die je minstens één keer hebt gehad, van alle vragen van dit niveau. Een vraag in twee oefeningen telt één keer.">vragen tellen ...</span></div>';
     }).join('') + '</div>';
   }
+  // Werk hieraan: per exercise how many of its questions you have had, and in total
+  const rowScope = new Map();
+  async function fillFocusSeen() {
+    let data; try { data = await loadAll(); } catch (e) { return; }
+    const scope = row => { const k = slugOf(row.title); if (!rowScope.has(k)) { let l = []; try { l = scopeOf(row.parts.map(partOf), data); } catch (e) {} rowScope.set(k, l); } return rowScope.get(k); };
+    const rows = ALL_ROWS().filter(r => !r.soon);
+    document.querySelectorAll('.hf-seen').forEach(b => {
+      const row = rows.find(r => slugOf(r.title) === b.dataset.seen); if (!row) return;
+      const c = trackCounts(scope(row)); if (c.total) b.innerHTML = '<b>' + c.had + '</b>/' + c.total + ' gezien';
+    });
+    const tot = $('#hfTotal');
+    if (tot) {
+      const seen = new Set(), all = [];
+      rows.forEach(r => scope(r).forEach(it => { if (!seen.has(it.key)) { seen.add(it.key); all.push(it); } }));
+      const c = trackCounts(all);
+      tot.innerHTML = 'Alle oefeningen samen: <b>' + c.had + '</b> van de <b>' + c.total + '</b> vragen gezien &middot; <span class="tr-good">steeds goed <b>' + c.good + '</b></span> &middot; <span class="tr-bad">steeds fout <b>' + c.bad.length + '</b></span>';
+      tot.title = 'Gezien = minstens één keer gehad. Steeds goed / steeds fout telt over meerdere rondes: de laatste 2 of 3 keer dat je een vraag kreeg elke keer goed of elke keer fout.';
+    }
+  }
   // per level: how many of all its questions you have had (filled once the lists are loaded)
   let lvScope = null;
   async function fillCefrSeen() {
@@ -488,7 +507,8 @@
     // the card: title, score, Speel (alles) and Zwaar; below it the subcards (one chip per topic, each with its score);
     // tap the title for the description
     return '<li class="sk-row"><details><summary>' +
-      '<span class="sk-head"><span class="sk-caret" aria-hidden="true"></span><h3>' + esc(row.title) + '</h3>' + cefrBadge(row.title) + scoreBadge(l, true) + zwaarBadge(skillLevel(row.parts, true)) + '</span>' +
+      '<span class="sk-head"><span class="sk-caret" aria-hidden="true"></span><h3>' + esc(row.title) + '</h3>' + cefrBadge(row.title) + scoreBadge(l, true) + zwaarBadge(skillLevel(row.parts, true)) +
+      '<span class="hf-seen" data-seen="' + esc(slugOf(row.title)) + '" title="Vragen van deze oefening die je minstens één keer hebt gehad, van alle vragen van deze oefening"></span></span>' +
       '<span class="sk-btns"><a class="btn btn-small" href="' + cardHref(row) + '"' + (many ? ' title="Alle onderdelen door elkaar"' : '') + '>Speel</a>' +
       (cardHasHard(row) ? '<a class="btn btn-small btn-ghost btn-hard" href="' + cardHref(row, true) + '" title="Bonus: geen keuzes of blokjes, je typt het Nederlands zelf">Zwaar</a>' : '') +
       (row.diff ? '<a class="btn btn-small btn-ghost" href="#/spel/' + row.diff + '" title="Zinnen naast elkaar: wat is het verschil?">Verschil</a>' : '') +
@@ -576,6 +596,7 @@
       (e.sc.pct == null ? '<span class="sk-pct none">nieuw</span>' : '<span class="sk-pct pg-' + e.sc.cls + '" title="' + e.sc.n + ' antwoorden">' + e.sc.pct + '%</span>') +
       zwaarBadge(skillLevel(e.r.parts, true)) +
       // tap the name for what the exercise is (as on the other tabs)
+      '<span class="hf-seen" data-seen="' + esc(slugOf(e.r.title)) + '" title="Vragen van deze oefening die je minstens één keer hebt gehad, van alle vragen van deze oefening"></span>' +
       '<span class="hf-lab"><button type="button" class="hf-name" aria-expanded="false" title="Wat is deze oefening?">' + esc(e.row) + '</button> ' + cefrBadge(e.row) + (sub ? '<span class="hc-game">' + sub + '</span>' : '') + '</span>' +
       '<a class="btn btn-small" href="' + cardHref(e.r) + '">Speel</a><a class="btn btn-small btn-ghost" href="#/regels/' + e.r.parts[0] + '">Regel</a>' +
       '<div class="hf-desc" hidden>' + whatHtml(e.r) + '<p>' + esc(e.r.sub || '') + '</p></div></li>';
@@ -904,16 +925,18 @@
     if (q) {
       const hits = SKILLS.flatMap(gr => gr.rows.filter(r => norm([r.title, r.sub, ...r.parts.map(ref => (partOf(ref).t || {}).label || '')].join(' ')).includes(q)));
       panel.innerHTML = hits.length ? '<ul class="sk-list">' + hits.map(skillRowHtml).join('') + '</ul>' : '<p class="hc-note">Niets gevonden voor "' + esc(q) + '".</p>';
+      fillFocusSeen();
       return;
     }
     const tab = currentTab();
-    if (tab === 'werk') { panel.innerHTML = quickDrillsHtml() + hubFocusHtml() + hubCommonHtml(); return; }
+    if (tab === 'werk') { panel.innerHTML = '<p class="hf-total" id="hfTotal">vragen tellen ...</p>' + quickDrillsHtml() + hubFocusHtml() + hubCommonHtml(); fillFocusSeen(); return; }
     if (tab === 'samen') { panel.innerHTML = window.SpeelhalParty.panelHtml(); return; }
     if (tab === 'verhaal') { panel.innerHTML = window.SpeelhalStory.panelHtml(); return; }
     const gr = SKILLS.find(g => g.group === tab);
     // easiest first: A2, then B1, then B2 (the order within a level stays as written)
     const byLevel = gr.rows.map((r, i) => [r, i]).sort((x, y) => cefrOf(x[0].title).localeCompare(cefrOf(y[0].title)) || x[1] - y[1]).map(x => x[0]);
     panel.innerHTML = groupTestHtml(gr) + '<ul class="sk-list">' + byLevel.map(skillRowHtml).join('') + '</ul>';
+    fillFocusSeen();
   }
   document.addEventListener('click', e => {
     const t = e.target.closest('[data-tab]');

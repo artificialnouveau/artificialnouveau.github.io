@@ -1150,3 +1150,7 @@ body.no-timer .timer, body.no-timer .bm-fuse { visibility: hidden; }
   .sh-tools .btn.btn-small, .sh-tools .btn { padding: 4px 8px; font-size: 11px; min-height: 0; }
   .hud-title { overflow-wrap: break-word; hyphens: auto; }
 }
+.hf-seen { font: 600 11px 'Space Mono', monospace; opacity: .75; white-space: nowrap; min-width: 74px; }
+.hf-seen b { font-weight: 800; }
+.hf-total { font-size: 14px; margin: 0 0 10px; cursor: help; }
+.hf-total .tr-good { color: #0a7d5a; } .hf-total .tr-bad { color: var(--mondrian-red); }
