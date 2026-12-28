@@ -2193,6 +2193,8 @@
       how: 'Typ alleen wat er op de lege plek hoort (het werkwoord, en wat er tussen staat) en druk Enter. Hoofdletters en leestekens tellen niet, spelling wel. Hint: eerst de eerste letters, dan de helft van elk woord. Weet ik niet: je ziet het antwoord (telt als fout).',
       topics: [
         { id: 'gebiedende-wijs', label: 'Gebiedende wijs: Doe het raam dicht. Wacht u hier maar.', build: d => writeItems(L(d.gram.gebiedende_wijs), 'gbw') },
+        // is / was, zijn / waren: a description or a deelwoord, an earlier past or not; the English decides
+        { id: 'is-was', label: 'Is of was, zijn of waren?', build: d => writeItems(L(d.gram.is_was), 'isw').map(it => Object.assign(it, { html: true, q: esc(it.q).replace('___', '<span class="q-gap">___</span>') + ' <span class="q-hint">' + esc(it.en) + '</span>' })) },
         { id: 'h3-zinnen', label: 'Op Niveau H3: vul in en vervoeg', build: d => vervoegItems(d.gram.zin_vervoegen_h3, 'vv3') },
         { id: 'h4-zinnen', label: 'Op Niveau H4: vul in en vervoeg', build: d => vervoegItems(d.gram.zin_vervoegen_h4, 'vv4') },
       ] },
