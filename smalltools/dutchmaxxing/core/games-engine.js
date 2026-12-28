@@ -289,7 +289,7 @@
       const cls = pct == null ? 'none' : pct >= 90 ? 'good' : pct >= 70 ? 'mid' : 'low';
       return '<div class="hc-lv"><span class="sk-cefr cefr-' + k.toLowerCase() + '">' + k + '</span><b class="sk-pct ' + (pct == null ? 'none' : 'pg-' + cls) + '">' + (pct == null ? 'nieuw' : pct + '%') + '</b>' +
         '<span class="hc-n" title="' + done.length + ' van de ' + xs.length + ' oefeningen van dit niveau geoefend">' + done.length + ' / ' + xs.length + ' oefeningen</span>' +
-        '<span class="hc-n hc-q" data-lv="' + k + '" title="Vragen (woorden, zinnen, opdrachten) van dit niveau die je minstens één keer hebt gehad, van alle vragen van dit niveau. Een vraag in twee oefeningen telt één keer."></span></div>';
+        '<span class="hc-n hc-q" data-lv="' + k + '" title="Vragen (woorden, zinnen, opdrachten) van dit niveau die je minstens één keer hebt gehad, van alle vragen van dit niveau. Een vraag in twee oefeningen telt één keer.">vragen tellen ...</span></div>';
     }).join('') + '</div>';
   }
   // per level: how many of all its questions you have had (filled once the lists are loaded)
@@ -300,9 +300,10 @@
       let data; try { data = await loadAll(); } catch (e) { return; }
       lvScope = { A2: [], B1: [], B2: [] };
       const seen = new Set();
-      ALL_ROWS().filter(r => !r.soon).forEach(row => scopeOf(row.parts.map(partOf), data).forEach(it => { if (!seen.has(it.key)) { seen.add(it.key); lvScope[cefrOf(row.title)].push(it); } }));
+      // one card that fails to build must not hide the counts of the others
+      ALL_ROWS().filter(r => !r.soon).forEach(row => { try { scopeOf(row.parts.map(partOf), data).forEach(it => { if (!seen.has(it.key)) { seen.add(it.key); lvScope[cefrOf(row.title)].push(it); } }); } catch (e) {} });
     }
-    boxes.forEach(b => { const c = trackCounts(lvScope[b.dataset.lv] || []); b.innerHTML = '<b>' + c.had + '</b> / ' + c.total + ' vragen gezien'; });
+    boxes.forEach(b => { try { const c = trackCounts(lvScope[b.dataset.lv] || []); b.innerHTML = '<b>' + c.had + '</b> / ' + c.total + ' vragen gezien'; } catch (e) { b.textContent = ''; } });
   }
   function skillLevel(parts, hard) {
     const xs = parts.map(r => Stats.get(...r.split('/'), hard)).filter(Boolean);
