@@ -250,11 +250,27 @@
   function showRight(item, correctHtml, onGo, note) {
     showFeedback(explainHtml(item, correctHtml, null, note ? '<div class="ty-note">' + esc(note) + '</div>' : ''), onGo, true);
   }
+  // an explanation line that only repeats what the card already shows (the answered question, the English, the rule line in
+  // the question) or an earlier line is left out
+  function dedupeX(x, shown) {
+    if (typeof document === 'undefined') return x;
+    const norm = s => String(s || '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+    const textOf = h => { const d = document.createElement('div'); d.innerHTML = String(h || ''); return d.textContent; };
+    const seen = shown.map(h => norm(textOf(h))).filter(Boolean), done = new Set();
+    const repeat = t => { const n = norm(t); if (!n) return false; if (done.has(n)) return true; done.add(n); return n.split(' ').length >= 4 && seen.some(s => s.includes(n)); };
+    const tpl = document.createElement('template'); tpl.innerHTML = x;
+    tpl.content.querySelectorAll('li').forEach(li => { if (repeat(li.textContent)) li.remove(); });
+    tpl.content.querySelectorAll('ul').forEach(ul => { if (!ul.children.length) ul.remove(); });
+    let html = tpl.innerHTML;
+    // lines split by <br> outside a list
+    if (!/<li/i.test(html) && /<br/i.test(html)) html = html.split(/<br\s*\/?>/i).filter(seg => !repeat(textOf(seg))).join('<br>');
+    return html;
+  }
   function explainHtml(item, correctHtml, given, extra) {
     // the English right under the Dutch answer; for word choices a table of every option with its English
     return '<div class="fb-answer">' + correctHtml + '</div>' + (item.en ? '<div class="fb-en fb-en-top">' + esc(item.en) + '</div>' : '') + sayBtn(sayText(item)) +
       (given ? '<div class="fb-given">Jij: <s>' + esc(given) + '</s></div>' : '') + (extra || '') +
-      (item.x ? '<div class="fb-x">' + item.x + '</div>' : '') +
+      (item.x ? '<div class="fb-x">' + dedupeX(item.x, [correctHtml, item.en, item.q]) + '</div>' : '') +
       (item.gloss && item.gloss.length ? '<table class="rule-table fb-gloss"><thead><tr><th>Nederlands</th><th>Engels</th></tr></thead><tbody>' +
         item.gloss.map(([nl, en]) => '<tr' + (nl === label(item.a) ? ' class="on"' : '') + '><td><b>' + esc(nl) + '</b></td><td>' + esc(en) + '</td></tr>').join('') + '</tbody></table>' : '');
   }
