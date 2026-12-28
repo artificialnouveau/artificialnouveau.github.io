@@ -42,17 +42,19 @@
   const Review = {
     all() { return store.get('games.srs', {}); },
     id(gid, item) { return gid && item.topicId && item.key && !item.zelf && item.kind !== 'opdracht' ? gid + '|' + item.topicId + '|' + item.key : null; },
-    mark(gid, item, ok, helped, hard) {
+    mark(gid, item, ok, helped, hard, given) {
       const id = !hard && this.id(gid, item); if (!id) return;
       const all = this.all(), e = all[id];
-      if (!ok) all[id] = { b: 0, due: today() + SRS_GAPS[0] };
+      // g: what you answered, d: the day, so the review can show "Vorige keer: ..."
+      if (!ok) all[id] = { b: 0, due: today() + SRS_GAPS[0], g: given == null ? '' : String(given).slice(0, 60), d: today() };
       else if (e && !helped && e.due <= today()) {
-        if (e.b + 1 >= SRS_GAPS.length) delete all[id]; else all[id] = { b: e.b + 1, due: today() + SRS_GAPS[e.b + 1] };
+        if (e.b + 1 >= SRS_GAPS.length) delete all[id]; else all[id] = Object.assign({}, e, { b: e.b + 1, due: today() + SRS_GAPS[e.b + 1] });
       } else return;
       store.set('games.srs', all);
     },
     due(day) { const all = this.all(), t = day == null ? today() : day; return Object.keys(all).filter(k => all[k].due <= t).sort((a, b) => all[a].due - all[b].due); },
     drop(ids) { const all = this.all(); ids.forEach(k => delete all[k]); store.set('games.srs', all); },
+    clear() { store.set('games.srs', {}); },
   };
   // word list cards: which words you have had this cycle (games.cover = { slug: { keys: [...], total } })
   const Cover = {
@@ -104,7 +106,9 @@
     return this.streak >= 3 ? this.streak + ' op rij!' : 'Goed!';
   };
   // keepHeart: a self-marked "not yet" (word cards) is saved as a mistake but costs no heart
-  Session.prototype.wrong = function (item, given, keepHeart) {
+  // opt.spell: the right choice, then a slip while typing it in full: it comes back in this round, but it is not saved as a mistake
+  Session.prototype.wrong = function (item, given, keepHeart, opt) {
+    opt = opt || {};
     this.streak = 0; if (!keepHeart) this.hearts--;
     if (this.cover) Cover.mark(this.cover, item.key);
     if (isWordItem(item)) WordLvl.mark(item.key, false);
@@ -112,8 +116,8 @@
     const gid = item.gameId || this.game.id;
     const pattern = Patterns.record(GAMES.find(g => g.id === gid) || this.game, item, given);
     this.log.push({ item, ok: false, given, pattern });
-    Review.mark(gid, item, false, false, this.hard);
-    if (!item.zelf) Misses.add(gid, item.key); // Nu zelf items are not in the topic lists, so Oefen mijn fouten could not replay them
+    if (!opt.spell && !keepHeart) Review.mark(gid, item, false, false, this.hard, given);
+    if (!item.zelf && !opt.spell) Misses.add(gid, item.key); // Nu zelf items are not in the topic lists, so Oefen mijn fouten could not replay them
     Stats.note(gid, item, false, this.hard, this.rid);
     if (!this.game.testKind) { this.lookAlikeNext(item, given); this.again(item); }
     Sound.bad(); hud();
@@ -279,22 +283,17 @@
     { group: 'Examen', rows: [
       { title: 'Lezen B1', sub: 'Praktische teksten zoals op het B1-examen: een brief van de gemeente, huisregels, een advertentie, een bijsluiter. Vragen zoals op het examen: wat moet u doen, wanneer en hoeveel, voor wie is de tekst, wat is het doel, waar of niet waar, en welke advertentie of cursus past bij wie.', parts: ['lezen/praktisch'] },
       { title: 'Lezen B2', sub: 'Artikelen en meningen zoals op het B2-examen. Vragen zoals op het examen: hoofdgedachte, waar dit naar verwijst, signaalwoorden, de bedoeling van de schrijver, feit of mening, welke samenvatting of titel past, wat een woord betekent en wat voor tekst het is.', parts: ['lezen/teksten'] },
+      { title: 'Schrijven B1', sub: 'Schrijfopdrachten zoals op het B1-examen: een formulier invullen, een korte e-mail (afspraak, vraag, klacht) en zinnen afmaken. Getypt, met woorden tellen en een modelantwoord.', parts: ['examenopdracht/schrijven-b1'] },
       { title: 'Schrijven B2', sub: 'Schrijfopdrachten zoals op het B2-examen: zinnen afmaken, een formele e-mail (klacht, verzoek, sollicitatie), reageren op een bericht, een grafiek beschrijven, een samenvatting en een betoog. Getypt, met woorden tellen en een modelantwoord.', parts: ['examenopdracht/schrijven-b2', 'examenopdracht/h1', 'examenopdracht/h2', 'examenopdracht/h3-h4', 'examenopdracht/h5-h6'] },
     ] },
     { group: 'Op Niveau', rows: [
       // one card per chapter of the book: its words, idioms and verbs with a preposition, and the grammar of the chapter
-      { title: 'H1 Positief', sub: 'Karakter en positief denken; conjuncties en adverbia (ook formeel: aangezien, mits, indien, ofschoon, opdat, naarmate), structuurwoorden, een wens met zou, onregelmatige werkwoorden', parts: ['opniveau/h1-woorden', 'woordtypen/h1', 'opniveau/h1-uitdrukkingen', 'opniveau/h1-voorzetsels', 'vervoegen/h1-voorzetsels', 'werkwoordbaas/h1-onregelmatig', 'vervoegen/h1-vorm', 'conjuncties/reden', 'vervoegen/h1-formeel', 'zinnenbouwer/conj-h1', 'zinnenbouwer/voegwoorden', 'schrijven/signaalwoorden', 'zou/alle'] },
-      // review of H1, ending with an exam task (like the H3 and H4 review)
-      { title: 'Herhaling H1 Positief', sub: 'Herhalingsopdracht: de woorden en uitdrukkingen van H1, werkwoorden met een vast voorzetsel (opdracht 31 tot 33), de onregelmatige werkwoorden (opdracht 34), formele conjuncties en de woordvolgorde. Je eindigt met een examenopdracht: je beste toekomst, vijf wensen of een advies, getypt. Toets geeft 20 vragen zonder game over.', parts: ['opniveau/h1-woorden', 'opniveau/h1-uitdrukkingen', 'opniveau/h1-voorzetsels', 'vervoegen/h1-voorzetsels', 'werkwoordbaas/h1-onregelmatig', 'vervoegen/h1-vorm', 'woordtypen/h1', 'vervoegen/h1-formeel', 'zinnenbouwer/conj-h1', 'examenopdracht/h1'] },
+      { title: 'H1 Positief', sub: 'Karakter en positief denken; conjuncties en adverbia (ook formeel: aangezien, mits, indien, ofschoon, opdat, naarmate), structuurwoorden, een wens met zou, onregelmatige werkwoorden', parts: ['opniveau/h1-woorden', 'woordtypen/h1', 'opniveau/h1-uitdrukkingen', 'opniveau/h1-voorzetsels', 'vervoegen/h1-voorzetsels', 'werkwoordbaas/h1-onregelmatig', 'vervoegen/h1-vorm', 'conjuncties/reden', 'vervoegen/h1-formeel', 'zinnenbouwer/conj-h1', 'zinnenbouwer/voegwoorden', 'schrijven/signaalwoorden', 'zou/alle', 'examenopdracht/h1'] },
       { title: 'H2 Sociaal', sub: 'Online, fietsetiquette, sociaal gedrag. Passief met modaal en passief naar actief, er, zou, zinnen met de woorden uit Fietsetiquette, versterkingen (kerngezond), uitdrukkingen, onregelmatige werkwoorden, schrijf- en spreekopdrachten', parts: ['opniveau/h2-woorden', 'woordtypen/h2', 'opniveau/h2-uitdrukkingen', 'opniveau/h2-voorzetsels', 'vervoegen/h2-zinnen', 'zou/alle', 'passief/modaal', 'passieftypen/actief', 'er/er-of-niet', 'er/er-vz', 'examenopdracht/h2', 'zinnen/woordkeuze-h2', 'vervoegen/reageer-h2', 'zinnen/idioom-h2', 'zinnen/versterkingen-h2', 'passieftypen/h2-modaal', 'vervoegen/h2-voorzetsels', 'vervoegen/h2-vorm'] },
       { title: 'H3 Progressief', sub: 'Er in alle vormen, passief, waar + voorzetsel, argumenteren', parts: ['opniveau/h3-woorden', 'woordtypen/h3', 'opniveau/h3-uitdrukkingen', 'opniveau/h3-voorzetsels', 'werkwoordbaas/h3-onregelmatig', 'vervoegen/h3-zinnen', 'vervoegen/het-er', 'zinnenbouwer/er-positie', 'vervoegen/reageer-h3', 'zinnenbouwer/h3-o6', 'zinnen/vz-of-niet', 'er/om-dat', 'zinnen/vaste-paren', 'zinnen/oude-naamval', 'zinnen/ter-ten', 'zinnen/woordkeuze-h3', 'betoog/meer-argumenten', 'er/er-vz', 'er/verwijzen', 'zinnenbouwer/het-er', 'zinnenbouwer/er-splitsen', 'er/daar-vz', 'er/er-dat', 'grammatica/die-dat', 'passief/tijden', 'betoog/opbouw'] },
-      { title: 'H4 Internationaal', sub: 'Imperfectum of perfectum (werkwoordstijden 1, opdracht 13), plusquamperfectum, zou (irrealis), grafieken beschrijven, welk woord past (opdracht 24), samengestelde woorden (opdracht 8)', parts: ['opniveau/h4-woorden', 'woordtypen/h4', 'opniveau/h4-uitdrukkingen', 'opniveau/h4-voorzetsels', 'werkwoordbaas/h4-onregelmatig', 'vervoegen/h4-zinnen', 'vervoegen/h4-voorzetsels', 'vervoegen/h4-vorm', 'werkwoordbaas/verleden', 'werkwoordbaas/plusquamperfectum', 'werkwoordrenner/welke-tijd', 'werkwoordrenner/h4-tijden', 'vervoegen/h4-imperfectum', 'zou/alle', 'situaties/grafieken-cijfers', 'combinaties/grafiek', 'vervoegen/h4-grafiek', 'zinnen/woordkeuze-h4', 'zinnen/samengesteld-h4'] },
-      // review of H3 and H4 for the Party & taal lesson: vocabulary, verb + preposition and irregular verbs, mixed
-      { title: 'Party & taal: herhaling H3 en H4', sub: 'Herhalingsopdracht: de woorden en uitdrukkingen van H3 en H4, werkwoorden met een vast voorzetsel en de onregelmatige werkwoorden (typ: koos, heeft gekozen). Daarna typ je zinnen af (vul in en vervoeg, met hint) en je eindigt met een examenopdracht: schrijven of spreken, getypt. Toets geeft 20 vragen zonder game over.', parts: ['opniveau/h3-woorden', 'opniveau/h4-woorden', 'opniveau/h3-uitdrukkingen', 'opniveau/h4-uitdrukkingen', 'opniveau/h3-voorzetsels', 'opniveau/h4-voorzetsels', 'werkwoordbaas/h3-onregelmatig', 'werkwoordbaas/h4-onregelmatig', 'vervoegen/h3-zinnen', 'vervoegen/h4-zinnen', 'woordtypen/h3', 'woordtypen/h4', 'examenopdracht/h3-h4'] },
-      { title: 'H5 Creatief', sub: 'Betrekkelijk voornaamwoord (die, dat, wat, waarmee, met wie, waar), zou bij onzekere informatie', parts: ['opniveau/h5-woorden', 'woordtypen/h5', 'opniveau/h5-uitdrukkingen', 'opniveau/h5-voorzetsels', 'grammatica/die-dat', 'zou/alle'] },
-      { title: 'H6 Duurzaam', sub: 'Er, daar en hier bij scheidbare en wederkerende werkwoorden (Ik ga daar niet op in, Hij legt zich er niet bij neer), zou bij een advies, chattaal', parts: ['opniveau/h6-woorden', 'woordtypen/h6', 'opniveau/h6-uitdrukkingen', 'opniveau/h6-voorzetsels', 'zinnenbouwer/er-scheidbaar', 'er/er-vz', 'er/daar-vz', 'zinnenbouwer/scheidbaar-zich', 'zou/alle', 'zinnen/chattaal'] },
-      // review of H5 and H6, ending with an exam task (like the H3 and H4 review)
-      { title: 'Herhaling H5 en H6', sub: 'Herhalingsopdracht: de woorden en uitdrukkingen van H5 en H6, werkwoorden met een vast voorzetsel, die / dat / wat / waar en er bij scheidbare werkwoorden. Je eindigt met een examenopdracht: schrijven of spreken, getypt. Toets geeft 20 vragen zonder game over.', parts: ['opniveau/h5-woorden', 'opniveau/h6-woorden', 'opniveau/h5-uitdrukkingen', 'opniveau/h6-uitdrukkingen', 'opniveau/h5-voorzetsels', 'opniveau/h6-voorzetsels', 'woordtypen/h5', 'woordtypen/h6', 'grammatica/die-dat', 'zinnenbouwer/er-scheidbaar', 'examenopdracht/h5-h6'] },
+      { title: 'H4 Internationaal', sub: 'Imperfectum of perfectum (werkwoordstijden 1, opdracht 13), plusquamperfectum, zou (irrealis), grafieken beschrijven, welk woord past (opdracht 24), samengestelde woorden (opdracht 8)', parts: ['opniveau/h4-woorden', 'woordtypen/h4', 'opniveau/h4-uitdrukkingen', 'opniveau/h4-voorzetsels', 'werkwoordbaas/h4-onregelmatig', 'vervoegen/h4-zinnen', 'vervoegen/h4-voorzetsels', 'vervoegen/h4-vorm', 'werkwoordbaas/verleden', 'werkwoordbaas/plusquamperfectum', 'werkwoordrenner/welke-tijd', 'werkwoordrenner/h4-tijden', 'vervoegen/h4-imperfectum', 'zou/alle', 'situaties/grafieken-cijfers', 'combinaties/grafiek', 'vervoegen/h4-grafiek', 'zinnen/woordkeuze-h4', 'zinnen/samengesteld-h4', 'examenopdracht/h3-h4'] },
+      { title: 'H5 Creatief', sub: 'Betrekkelijk voornaamwoord (die, dat, wat, waarmee, met wie, waar), zou bij onzekere informatie', parts: ['opniveau/h5-woorden', 'woordtypen/h5', 'opniveau/h5-uitdrukkingen', 'opniveau/h5-voorzetsels', 'grammatica/die-dat', 'zou/alle', 'examenopdracht/h5-h6'] },
+      { title: 'H6 Duurzaam', sub: 'Er, daar en hier bij scheidbare en wederkerende werkwoorden (Ik ga daar niet op in, Hij legt zich er niet bij neer), zou bij een advies, chattaal', parts: ['opniveau/h6-woorden', 'woordtypen/h6', 'opniveau/h6-uitdrukkingen', 'opniveau/h6-voorzetsels', 'zinnenbouwer/er-scheidbaar', 'er/er-vz', 'er/daar-vz', 'zinnenbouwer/scheidbaar-zich', 'zou/alle', 'zinnen/chattaal', 'examenopdracht/h5-h6'] },
     ] },
   ];
   const partOf = ref => { const [gid, tid] = ref.split('/'); const g = GAMES.find(x => x.id === gid); return { g, t: g && g.topics.find(x => x.id === tid) }; };
@@ -334,7 +333,9 @@
     const rows = ALL_ROWS().filter(r => !r.soon);
     document.querySelectorAll('.hf-seen').forEach(b => {
       const row = rows.find(r => slugOf(r.title) === b.dataset.seen); if (!row) return;
-      const c = trackCounts(scope(row)); if (c.total) b.innerHTML = '<b>' + c.had + '</b>/' + c.total + ' gezien';
+      const c = trackCounts(scope(row));
+      if (c.total) b.innerHTML = '<b>' + c.had + '</b>/' + c.total + ' gezien';
+      else { const tasks = cardTasks(row, data); if (tasks.length) { const h = ItemHist.all(); b.innerHTML = '<b>' + tasks.filter(t => h[t.key]).length + '</b>/' + tasks.length + ' opdrachten gedaan'; } }
     });
     const tot = $('#hfTotal');
     if (tot) {
@@ -422,7 +423,8 @@
       const list = cache[gid + '|' + tid] || (cache[gid + '|' + tid] = itemsFor(g, data, tid));
       const it = list.find(x => x.key === key);
       if (!it || it.kind === 'opdracht') { gone.push(id); continue; }
-      out.push(Object.assign(it, { gameId: g.id, topicId: tid, engine: it.kind === 'set' ? 'contrast' : g.engine }));
+      const e = Review.all()[id], prev = e && e.g ? 'Vorige keer: ' + esc(e.g) : 'Eerder fout';
+      out.push(Object.assign(tagQ(it, prev, 'qa-again'), { gameId: g.id, topicId: tid, engine: it.kind === 'set' ? 'contrast' : g.engine }));
     }
     if (gone.length) Review.drop(gone);
     if (!out.length) { alert('Voor vandaag staat er niets meer klaar. Morgen komt er weer iets terug.'); location.hash = '#/'; return; }
@@ -443,7 +445,8 @@
     return '<section class="hub-review"><div><b>Herhaling van vandaag</b><span>' +
       (n ? n + ' vra' + (n === 1 ? 'ag' : 'gen') + ' die je eerder fout had, op het juiste moment terug' + (n > SRS_ROUND ? ' (' + SRS_ROUND + ' per ronde)' : '') : 'Klaar voor vandaag' + (tomorrow ? '. Morgen: ' + tomorrow : '')) +
       '. Na elk goed antwoord komt een vraag later terug (1, 3, 7, 14, 30, 60 dagen). Dan zit hij erin.</span></div>' +
-      (n ? '<a class="btn btn-go" href="#/herhaal">Herhaal (' + Math.min(n, SRS_ROUND) + ')</a>' : '') + '</section>';
+      (n ? '<a class="btn btn-go" href="#/herhaal">Herhaal (' + Math.min(n, SRS_ROUND) + ')</a>' : '') +
+      '<button type="button" class="btn btn-small btn-ghost" data-srsclear="1" title="Haal alle vragen uit de herhaling (bijvoorbeeld als er vragen in staan die je niet fout had)">Leegmaken</button></section>';
   }
   // A card with more than 150 questions is also offered in parts (delen) of at most 100: per subtopic, a big subtopic by
   // its own groups (the rule: zwakke werkwoorden, stellen met een voorvoegsel, met op / aan) or by word type (werkwoorden,
@@ -557,17 +560,42 @@
     delenCache.set(slug, delen);
     return delen;
   }
+  // the exam tasks (opdrachten) of a card, each to play on its own (#/taak/<card>/<key>)
+  function cardTasks(row, data) {
+    const seen = new Set(), out = [];
+    row.parts.forEach(ref => { const { g, t } = partOf(ref); if (!t) return; let l = []; try { l = itemsFor(g, data, t.id); } catch (e) {}
+      l.filter(it => it.kind === 'opdracht' && !seen.has(it.key) && seen.add(it.key)).forEach(it => out.push(Object.assign(it, { gameId: g.id, topicId: t.id, engine: g.engine }))); });
+    return out;
+  }
+  function tasksHtml(row, data, slug) {
+    const tasks = cardTasks(row, data); if (!tasks.length) return '';
+    const hist = ItemHist.all(), done = tasks.filter(it => hist[it.key]).length;
+    return '<p class="sk-delen-h"><b>Examenopdrachten</b> (' + done + ' van ' + tasks.length + ' gedaan):</p><ol class="sk-delen-l">' + tasks.map(it =>
+      '<li><span class="sk-deel-lab">' + (hist[it.key] ? '<span class="tk-done" title="Gedaan">&#10003;</span> ' : '') + esc(it.title || it.key) + (it.level ? ' <span class="hf-seen">' + esc(it.level) + '</span>' : '') + '</span>' +
+      ' <a class="btn btn-small" href="#/taak/' + slug + '/' + encodeURIComponent(it.key) + '">Speel</a></li>').join('') + '</ol>';
+  }
+  async function startTask(slug, key) {
+    const row = ALL_ROWS().find(r => slugOf(r.title) === slug); if (!row) { location.hash = '#/'; return; }
+    stopCurrent();
+    let data; const nav = navSeq;
+    try { data = await loadAll(); } catch (e) { showDataError(e); return; }
+    if (nav !== navSeq) return;
+    const it = cardTasks(row, data).find(x => x.key === key); if (!it) { location.hash = '#/'; return; }
+    const S = new Session({ id: 'kaart', title: row.title, engine: null, topics: [], slug }, [it], 'kaart');
+    S.mixed = true; S.maxHearts = 0; S.hearts = Infinity;
+    show('stage'); current = { S }; hud(); mountEngine(S);
+  }
   async function fillDelen(box) {
     const row = ALL_ROWS().find(r => slugOf(r.title) === box.dataset.delen); if (!row) return;
     let data; try { data = await loadAll(); await themesReady(); } catch (e) { return; }
-    const delen = cardDelen(row, data);
+    const delen = cardDelen(row, data), tasks = tasksHtml(row, data, box.dataset.delen);
     const regel = ref => ref ? '<a class="btn btn-small btn-ghost" href="#/regels/' + ref + '">Regel</a>' : '';
     if (!delen.length) {
       // a small card with several parts: each part on its own line, to play alone
       const tps = delen.topics || [];
-      if (tps.length < 2) { box.innerHTML = ''; return; }
+      if (tps.length < 2) { box.innerHTML = tasks; return; }
       box.innerHTML = '<p class="sk-delen-h"><b>Onderdelen</b> (speel er één los):</p><ol class="sk-delen-l">' + tps.map(tp => { const c = trackCounts(tp.items);
-        return '<li><span class="sk-deel-lab">' + esc(tp.lab) + '</span> <span class="hf-seen"><b>' + c.had + '</b>/' + c.total + ' gezien</span> <a class="btn btn-small" href="#/spel/' + tp.ref + '">Speel</a> ' + regel(tp.ref) + '</li>'; }).join('') + '</ol>';
+        return '<li><span class="sk-deel-lab">' + esc(tp.lab) + '</span> <span class="hf-seen"><b>' + c.had + '</b>/' + c.total + ' gezien</span> <a class="btn btn-small" href="#/spel/' + tp.ref + '">Speel</a> ' + regel(tp.ref) + '</li>'; }).join('') + '</ol>' + tasks;
       return;
     }
     const line = (d, i) => { const c = trackCounts(d.items); return '<li><span class="sk-deel-lab"><b>Deel ' + (i + 1) + '</b> ' + esc(d.lab) + '</span> <span class="hf-seen"><b>' + c.had + '</b>/' + c.total + ' gezien</span> <a class="btn btn-small" href="#/kaart/' + box.dataset.delen + '/deel/' + (i + 1) + '">Speel</a> ' + regel(d.ref) + '</li>'; };
@@ -580,7 +608,7 @@
       const n = gr.list.reduce((a, [d]) => a + d.items.length, 0);
       const head = '<b>' + esc(gr.grp) + '</b> (' + gr.list.length + ' delen, ' + n + ' vragen)';
       return gr.list.length > 3 ? '<details class="sk-delen-g"><summary>' + head + '</summary><ol class="sk-delen-l">' + lis + '</ol></details>' : '<p class="sk-delen-gh">' + head + '</p><ol class="sk-delen-l">' + lis + '</ol>';
-    }).join('');
+    }).join('') + tasks;
   }
   async function startCard(slug, hard, testKind, deel) {
     const test = testKind ? testOf(testKind, slug) : null;
@@ -761,9 +789,6 @@
         '<button type="button" class="btn btn-small btn-ghost" data-ffsort="1" title="Sorteer op score">' + (f.desc ? 'Hoogste % eerst &darr;' : 'Laagste % eerst &uarr;') + '</button>' +
         '<span class="hf-sp"></span><button type="button" class="btn btn-small btn-ghost" data-reset="sel">Reset geselecteerde</button><button type="button" class="btn btn-small btn-ghost" data-reset="all">Reset alles</button></div>' : '') +
       (!list.length ? '<p class="hc-note">Niets te zien met deze filters.</p>' : focusGroupsHtml(list)) +
-      (withMiss.length ? '<div class="hf-miss"><span class="hf-ml">Bewaarde fouten oefenen:</span> ' + withMiss.map(g =>
-        '<span class="hf-mg"><a class="chip" href="#/spel/' + g.id + '/fouten">' + esc(g.title) + ' (' + misses[g.id].length + ')</a>' +
-        (hasHard(g) ? '<a class="chip chip-hard" href="#/spel/' + g.id + '/fouten/zwaar" title="Dezelfde fouten, maar typ het Nederlands zelf">zwaar</a>' : '') + '</span>').join('') + '</div>' : '') +
       '</div></section>';
   }
   // one topic line (its group and card are the headings above it)
@@ -850,6 +875,7 @@
       '<p class="sk-cover tr-note">Steeds fout of steeds goed: in je laatste rondes met die vraag (maximaal 3, minstens 2) elke keer fout of elke keer goed. Alleen je eerste antwoord in een ronde telt, en goed met een hint telt niet mee.</p>';
   }
   document.addEventListener('click', e => {
+    if (e.target.closest && e.target.closest('[data-srsclear]')) { if (confirm('Alle ' + Object.keys(Review.all()).length + ' vragen uit de herhaling halen? Nieuwe fouten komen er vanaf nu weer in.')) { Review.clear(); renderHub(); } return; }
     const b = e.target.closest && e.target.closest('.hf-name'); if (!b) return;
     const d = b.closest('li').querySelector('.hf-desc'); if (!d) return;
     d.hidden = !d.hidden; b.setAttribute('aria-expanded', String(!d.hidden));
@@ -893,7 +919,6 @@
     const tab = currentTab();
     $('#hubGroups').innerHTML = reviewHtml() + cefrSummaryHtml() +
       '<div class="hub-find"><input id="hubSearch" type="search" autocomplete="off" maxlength="40" placeholder="Zoek een onderwerp: zou, er, kleding, passief ..." aria-label="Zoek een onderwerp"></div>' +
-      '<nav class="hub-tabs" role="tablist">' + TABS.map(t => '<button type="button" role="tab" class="hub-tab' + (t.id === tab ? ' on' : '') + '" aria-selected="' + (t.id === tab) + '" data-tab="' + esc(t.id) + '">' + esc(t.label) + '</button>').join('') + '</nav>' +
       '<div id="hubPanel"></div>';
     renderPanel();
     show('hub');
@@ -1095,7 +1120,7 @@
     ).join('') + '</ul>';
   }
   // the hub tab to show (games.hubTab), Werk hieraan when it is unknown
-  function currentTab() { const t = store.get('games.hubTab', 'werk'); return TABS.some(x => x.id === t) ? t : 'werk'; }
+  function currentTab() { return 'werk'; } // one view: Werk hieraan has every card
   const norm = t => String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   function renderPanel() {
     const q = norm(($('#hubSearch') || {}).value || '').trim(), panel = $('#hubPanel');
@@ -1295,6 +1320,8 @@
   function route() {
     navSeq++;
     backLink();
+    const tk = /^#\/taak\/([\w-]+)\/(.+)$/.exec(location.hash);
+    if (tk) { startTask(tk[1], decodeURIComponent(tk[2])); return; }
     const k = /^#\/kaart\/([\w-]+)(?:\/deel\/(\d+))?(?:\/(zwaar))?$/.exec(location.hash);
     if (k) { startCard(k[1], !!k[3], null, k[2] ? +k[2] : null); return; }
     const tt = /^#\/toets\/(kaart|groep)\/([\w-]+)$/.exec(location.hash);

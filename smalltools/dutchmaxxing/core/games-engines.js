@@ -218,7 +218,7 @@
           later(S, () => showRight(it, filled, () => { if (S.advance()) setup(); }, acc ? { html: accentHtml(accentOf(v, alts)) } : ''), RM ? 150 : 450);
         } else {
           Sound.bonk();
-          S.wrong(it, v);
+          S.wrong(it, v, false, { spell: true });
           const filled = gapHtml(it.q, label(it.a), 'filled');
           prompt.querySelector('.q').innerHTML = filled;
           later(S, () => showFeedback(explainHtml(it, filled, v + ' (spelling: ' + want + ')'), () => { if (S.advance()) setup(); }), 400);
