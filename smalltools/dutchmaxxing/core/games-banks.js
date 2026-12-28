@@ -2183,7 +2183,7 @@
   function setItems(list, prefix) {
     return (list || []).map(st => ({
       kind: 'set', engine: 'contrast', key: prefix + ':' + st.parts.map(x => x.q).join('|'), title: st.verb || st.title || '',
-      parts: st.parts, o: st.o, table: st.table || [], th: st.th || null, x: st.x || '', rule: st.rule || ('Verschil: ' + (st.verb || st.title || '')),
+      parts: st.parts, o: st.o, table: st.table || [], th: st.th || null, noMeaning: !!st.noMeaning /* basic words: no Wat betekent elk woord? step */, x: st.x || '', rule: st.rule || ('Verschil: ' + (st.verb || st.title || '')),
     }));
   }
   const headOf = p => p.phrase.replace(new RegExp('\\s' + p.prep + '$'), '').replace(/^zich\s+/, '');

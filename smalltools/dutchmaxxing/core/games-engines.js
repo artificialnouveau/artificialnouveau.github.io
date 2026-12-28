@@ -633,7 +633,7 @@
     const plainTxt = h => String(h || '').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
     function setup() {
       const it = S.item();
-      if (!S.hard && it.table && it.table.length >= 2) {
+      if (!S.hard && !it.noMeaning && it.table && it.table.length >= 2) {
         phase = 'meaning'; live = true;
         mWords = it.table.map(r => plainTxt(r[0]));
         mRows = shuffle(it.table.map((r, i) => ({ i, mean: r[1], ex: r[2] || '' })));
