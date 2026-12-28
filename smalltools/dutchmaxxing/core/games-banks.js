@@ -2176,6 +2176,7 @@
         { id: 'tijden', label: 'Actief naar passief: alle tijden, met of zonder door', build: d => writeItems(L(d.gram.passief_omzetten), 'pot').map(pasSteps) },
         { id: 'modaal', label: 'Actief naar passief: met moet / kan / mag', build: d => writeItems(L(d.gram.passief_omzetten_modaal), 'pom').map(pasSteps) },
         { id: 'er', label: 'Actief naar passief: met er (Er is een fiets gestolen)', build: d => writeItems(L(d.gram.passief_omzetten_er), 'poe').map(pasSteps) },
+        { id: 'actief', label: 'Passief naar actief: maak de zin actief (Op Niveau H2, Fietsetiquette)', build: d => writeItems(L(d.gram.passief_naar_actief), 'pna') },
       ] },
     { id: 'combinaties', group: 'Woorden', engine: 'runner', title: 'Woordcombinaties', sub: 'Fixed verb + noun pairs (een besluit nemen) and word formation (be- / ver- / ont-, -ing, -heid)',
       topics: [
@@ -2268,6 +2269,7 @@
         { id: 'h1-voorzetsels', label: 'Op Niveau H1: het voorzetsel in een zin (opdracht 31, 32 en 33)', build: d => writeItems(L(d.gram.vz_tekst_h1), 'vzt1') },
         { id: 'h1-vorm', label: 'Op Niveau H1: verleden tijd of deelwoord? (opdracht 34)', build: d => writeItems(L(d.gram.vorm_h1), 'vm1') },
         { id: 'h1-formeel', label: 'Op Niveau H1: formele conjuncties (aangezien, mits, indien, ofschoon, opdat, naarmate)', build: d => writeItems(L(d.gram.conj_formeel), 'cjf') },
+        { id: 'h2-zinnen', label: 'Op Niveau H2: vul in en vervoeg (Fietsetiquette)', build: d => vervoegItems(d.gram.zin_vervoegen_h2, 'vv2') },
         { id: 'h3-zinnen', label: 'Op Niveau H3: vul in en vervoeg', build: d => vervoegItems(d.gram.zin_vervoegen_h3, 'vv3') },
         { id: 'h4-zinnen', label: 'Op Niveau H4: vul in en vervoeg', build: d => vervoegItems(d.gram.zin_vervoegen_h4, 'vv4') },
         { id: 'h4-voorzetsels', label: 'Op Niveau H4: het voorzetsel in een tekst (opdracht 45)', build: d => writeItems(L(d.gram.vz_tekst_h4), 'vzt4') },
