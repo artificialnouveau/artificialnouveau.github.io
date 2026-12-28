@@ -1042,7 +1042,7 @@
       ['terugschuiven', 'schoof terug', 'schoven terug', 'heeft/is', 'teruggeschoven', 'to push back', 'Hij schoof zijn stoel terug.'],
       ['toegeven (aan)', 'gaf toe', 'gaven toe', 'heeft', 'toegegeven', 'to admit / give in', 'Ik gaf toe dat ik fout zat.'],
       ['omgaan (met)', 'ging om', 'gingen om', 'is', 'omgegaan', 'to deal with', 'Hoe ging je om met de stress?'],
-      ['omspringen (met)', 'sprong om', 'sprongen om', 'is', 'omgesprongen', 'to handle', 'Hij sprong zorgvuldig om met zijn spullen.'],
+      ['omspringen (met)', 'sprong om', 'sprongen om', 'heeft', 'omgesprongen', 'to handle', 'Hij sprong zorgvuldig om met zijn spullen.'],
       ['in aanraking komen (met)', 'kwam in aanraking', 'kwamen in aanraking', 'is', 'in aanraking gekomen', 'to come into contact with', 'Op mijn werk kwam ik in aanraking met andere talen.'],
       // opdracht 46
       ['bedragen', 'bedroeg', 'bedroegen', 'heeft', 'bedragen', 'to amount to', 'De kosten bedroegen 525 euro.'],
