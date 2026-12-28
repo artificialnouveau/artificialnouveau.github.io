@@ -1336,10 +1336,52 @@
   // the example sentence with the word (every part of it: nam ... waar) hidden, as a clue when the word is asked from the English
   // an example of several lines: the question shows only the line with the hidden word (the other lines would give it away)
   function hiddenIn(p, verbs) {
+    // a phrase with alternatives (dat viel me op / mee / tegen) cannot be one gap: the English sentence instead
+    if (isMultiword(p.nl) && /\s\/\s|\w\/\w/.test(p.nl.replace(/\([^)]*\)/g, ''))) return null;
     const lines = String(p.example || '').split('\n');
-    if (lines.length < 2) return giveAwayCut(hiddenIn1(p, verbs) || hiddenFuzzy(p, verbs));
-    for (const l of lines) { const q = Object.assign({}, p, { example: l }), h = hiddenIn1(q, verbs) || hiddenFuzzy(q, verbs); if (h) return h; }
+    if (lines.length < 2) return giveAwayCut(wholePhrase(p, hiddenIn1(p, verbs) || hiddenFuzzy(p, verbs)));
+    for (const l of lines) { const q = Object.assign({}, p, { example: l }), h = wholePhrase(q, hiddenIn1(q, verbs) || hiddenFuzzy(q, verbs)); if (h) return h; }
     return null;
+  }
+  // A phrase is picked as a whole, so the sentence may not show any of its words next to the gaps (Het ___ dat: het and dat
+  // twice). Each word of the phrase must be hidden; a leftover next to a gap is hidden too, else no gap sentence.
+  // Words in brackets are optional, and iets / iemand / zich / je stand for other words.
+  const STAND_IN = new Set(['iets', 'iemand', 'zich', 'ergens', 'jezelf', 'zichzelf']);
+  function wholePhrase(p, h) {
+    const raw = String(p.nl || '').replace(/\([^)]*\)/g, ' ').trim();
+    if (!h || !/\s/.test(raw.replace(/^(de|het) (?=\S+$)/i, ''))) return h; // one word (also de kat): nothing to check
+    const need = raw.replace(/\.\.\.|…|[!?.,]|\+[^)]*/g, ' ').toLowerCase().split(/\s+/).filter(w => /\p{L}/u.test(w) && !STAND_IN.has(w));
+    const parts = h.split(/(<span class="q-hide"[^>]*><\/span>)/);
+    const seq = [];
+    parts.forEach((pt, pi) => {
+      if (/^<span class="q-hide"/.test(pt)) { seq.push({ hide: true, w: (/data-w="([^"]*)"/.exec(pt) || [])[1] || '', pi }); return; }
+      for (const m of pt.matchAll(/&[#\w]+;|[\p{L}'’-]+/gu)) if (!/^&/.test(m[0])) seq.push({ hide: false, w: m[0], pi, at: m.index });
+    });
+    const lex = typeof VLEX !== 'undefined' && VLEX.ready ? VLEX : null;
+    const sat = (req, x) => { x = x.toLowerCase(); if (x === req) return true; if (lex) { const f = lex.fin.get(x); if (f && f.infs.has(req) || lex.ppInf.get(x) === req) return true; }
+      return /en$/.test(req) && x.length >= 3 && (x.slice(0, 3) === req.slice(0, 3) || req.endsWith(x.replace(/(t|de|te|den|ten)$/, '')) && x.length >= 4); };
+    const used = new Set();
+    for (const req of need) {
+      const hit = seq.findIndex((t, k) => t.hide && !used.has(k) && sat(req, t.w));
+      if (hit >= 0) { used.add(hit); continue; }
+      // visible next to a gap (within 3 words): hide it as well
+      // (also a verb form: drukken / drukten); the closest one to a gap, so a second de elsewhere stays
+      const gaps = seq.map((t, k) => t.hide ? k : -1).filter(k => k >= 0);
+      let near = -1, best = 4;
+      seq.forEach((t, k) => { if (t.hide || !sat(req, t.w)) return; const dist = Math.min(...gaps.map(g => Math.abs(g - k))); if (dist < best) { best = dist; near = k; } });
+      if (near < 0) return null;
+      seq[near].hide = true; seq[near].fresh = true; used.add(near);
+    }
+    if (!seq.some(t => t.fresh)) return h;
+    // rebuild: the visible text with the newly hidden words turned into gaps
+    const fresh = new Map();
+    seq.filter(t => t.fresh).forEach(t => { (fresh.get(t.pi) || fresh.set(t.pi, []).get(t.pi)).push(t); });
+    return parts.map((pt, pi) => {
+      const f = fresh.get(pi); if (!f) return pt;
+      let out = '', i = 0;
+      f.sort((a, b) => a.at - b.at).forEach(t => { out += pt.slice(i, t.at) + hideSpan(t.w); i = t.at + t.w.length; });
+      return out + pt.slice(i);
+    }).join('');
   }
   // two sentences on one line where the other one holds the hidden word too (Heb je ___ geslapen? Ik haalde een voldoende.): keep only the sentence with the gap
   function giveAwayCut(h) {
@@ -1356,7 +1398,7 @@
   function hiddenFuzzy(p, verbs) {
     const ex = p.example;
     if (!ex || /<|___/.test(ex)) return null;
-    const words = bareWord(p.nl).replace(/[()]/g, ' ').split(/[\s/]+/).filter(w => w.length >= 3 && !SKIP_W.has(w.toLowerCase()) && !PREPS.includes(w.toLowerCase()));
+    const words = bareWord(p.nl).replace(/[()]|\.\.\.|…|[!?.,]/g, ' ').split(/[\s/]+/).filter(w => w.length >= 3 && !SKIP_W.has(w.toLowerCase()) && !PREPS.includes(w.toLowerCase()));
     if (!words.length) return null;
     const toks = [...ex.matchAll(/\p{L}+/gu)].map(m => ({ w: m[0], lw: m[0].toLowerCase(), at: m.index, used: false }));
     for (const w of words) {
@@ -1395,7 +1437,7 @@
       return esc(ex.slice(0, at) + '\u0001' + rest).replace(/\u0001/g, () => hideSpan(words[k++]));
     }
     // a phrase (zich iets voor de geest halen): each of its own words, in the order they come in the sentence
-    const own = bareWord(p.nl).split(/\s+/).filter(w => !/^(zich|iets|iemand|een|\.\.\.)$/i.test(w));
+    const own = bareWord(p.nl).replace(/\.\.\.|…|[!?.,]/g, ' ').trim().split(/\s+/).filter(w => w && !/^(zich|iets|iemand|een)$/i.test(w));
     if (own.length < 2) return null;
     let out = '', rest = ex, hid = 0;
     for (const w of own) {
@@ -1404,7 +1446,7 @@
       const at = m.index + m[1].length;
       out += esc(rest.slice(0, at)) + hideSpan(m[2]); rest = rest.slice(at + m[2].length); hid++;
     }
-    return hid >= Math.min(2, own.length) ? out + esc(rest) : null;
+    return hid === own.length ? out + esc(rest) : null; // every word of the phrase, or the sentence would show half of it
   }
   // a hidden word: a blank line in the question; the answer card shows the word in it (data-w, see games.css)
   const hideSpan = w => '<span class="q-hide" data-w="' + esc(w) + '" aria-label="leeg"></span>';
@@ -2565,7 +2607,6 @@
         { id: 'boek', label: 'B2-uitdrukkingen per thema', build: words(d => bankPairs(L(d.gram.zinnen_boek), 'zbk')) },
         { id: 'gesprek', label: 'Mening en gesprek', build: words(d => bankPairs(L(d.phrases).filter(p => ['opinion', 'argument', 'conversation', 'emotion'].includes(p.cat)), 'phg')) },
         { id: 'uitdrukkingen', label: 'Uitdrukkingen', build: words(d => bankPairs(L(d.phrases).filter(p => p.cat === 'idiom'), 'phi')) },
-        { id: 'reageren', label: 'Reageren in een gesprek: Nou zeg, Dat meen je niet, Hè hè', build: words(d => bankPairs(L(d.phrases).filter(p => p.cat === 'subtext'), 'phs')) },
         { id: 'tijd', label: 'Over vroeger en nu vertellen: In die tijd, Sindsdien, Tegenwoordig', build: words(d => bankPairs(L(d.phrases).filter(p => p.cat === 'time'), 'pht')) },
         { id: 'formeel', label: 'Formeel vragen en schrijven: Zou u mij kunnen vertellen, Naar aanleiding van', build: words(d => bankPairs(L(d.phrases).filter(p => p.cat === 'formal'), 'phf')) },
         { id: 'verbinden', label: 'Verbindingswoorden in een zin: zodra, terwijl, tenzij', build: words(d => bankPairs(L(d.phrases).filter(p => p.cat === 'connectors'), 'phc')) },

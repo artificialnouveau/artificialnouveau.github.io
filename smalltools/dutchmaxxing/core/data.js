@@ -15,7 +15,7 @@ const DATA_FILES = {
 const _dataPromises = {};
 
 function fetchJSON(file) {
-  return fetch(file).then(r => {
+  return fetch(file, { cache: 'no-cache' }).then(r => { // no-cache: always ask the server if the file changed (old lists stay out)
     if (!r.ok) { const e = new Error('HTTP ' + r.status + ' for ' + file); e.file = file; throw e; }
     return r.json();
   }).catch(err => { if (!err.file) err.file = file; throw err; });
