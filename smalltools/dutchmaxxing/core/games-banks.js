@@ -565,29 +565,18 @@
   function zelfItems(list, prefix, fx) {
     return writeItems(L(list || []), prefix).map(it => Object.assign(fx ? fx(it) : it, { eng: 'typ', zelf: true, hint: fx ? 'Nu zelf: typ de hele zin.' : ZELF_HINT }));
   }
-  // A2 Waar staat niet? The sentence without niet; choose the version with niet in the right place (one sentence per
-  // row, no timer). Wrong options: niet in two other places. Nu zelf: type the sentence with niet yourself.
+  // A2 Waar staat niet? The sentence without niet; type it with niet in the right place
   function nietSplit(it) {
     const end = (/[.!?]$/.exec(it.s) || [''])[0], toks = it.s.replace(/[.!?]$/, '').split(' '), at = toks.indexOf('niet');
     const base = toks.filter((_, i) => i !== at);
     return { end, base, at, put: p => base.slice(0, p).concat('niet', base.slice(p)).join(' ') + end };
   }
-  function nietItems(list) {
-    return L(list).map(it => {
-      const { end, base, at, put } = nietSplit(it);
-      let wrong = shuffle(Array.from({ length: base.length }, (_, i) => i + 1).filter(p => p !== at)).slice(0, 2);
-      // a known trap (hoeft niet te werken in a bijzin) is always one of the wrong options
-      const trapAt = it.trap ? nietSplit({ s: it.trap }).at : -1;
-      if (trapAt > 0 && trapAt !== at) wrong = [trapAt, ...wrong.filter(p => p !== trapAt)].slice(0, 2);
-      return { kind: 'choice', wide: true, eng: 'bomb', key: 'nia:' + it.s, q: esc(base.join(' ') + end) + ' <span class="q-hint">' + esc(it.en) + '</span><br>Met <b>niet</b>: ___',
-        o: shuffle([put(at), ...wrong.map(put)]), a: put(at), x: it.x, en: it.en, rule: it.rule };
-    });
-  }
-  function nietZelf(list) {
+  // typed: the sentence without niet, type it again with niet in the right place (no options to pick from)
+  function nietTyped(list) {
     return L(list).map(it => {
       const { end, base } = nietSplit(it);
-      return { kind: 'write', key: 'niz:' + it.s, q: base.join(' ') + end + ' (Maak de zin ontkennend met niet)', a: [it.s], show: it.s, x: it.x, en: it.en, rule: it.rule,
-        eng: 'typ', zelf: true, hint: 'Nu zelf: typ de hele zin, met niet op de goede plek.' };
+      return { kind: 'write', html: true, eng: 'typ', key: 'nia:' + it.s, q: esc(base.join(' ') + end) + '<br>Met <b>niet</b>: <span class="q-gap">___</span> <span class="q-hint">' + esc(it.en) + '</span>',
+        a: [it.s], show: it.s, x: it.x, en: it.en, rule: it.rule, hint: 'Typ de hele zin, met niet op de goede plek.' };
     });
   }
   // Passief typen: which helper verb? Copy the tense of the active sentence. A table with this sentence's row marked,
@@ -2047,7 +2036,7 @@
         { id: 'vz-plaats', label: 'Voorzetsels van plaats: op tafel, in de kast, aan de muur, naar huis', build: d => chooseItems(L(d.gram.vz_plaats), 'vzp') },
         { id: 'vraagwoorden', label: 'Vraagwoorden: wie, wat, waar, wanneer, hoe, welk / welke', build: d => chooseItems(L(d.gram.vraagwoorden), 'vrw') },
         { id: 'voornaamwoorden', label: 'Persoonlijke voornaamwoorden: ik / mij / me, hij / hem', build: d => chooseItems(L(d.gram.voornaamwoorden), 'pvn') },
-        { id: 'niet', label: 'Waar staat niet?', zelf: d => nietZelf(d.gram.niet_a2), build: d => nietItems(d.gram.niet_a2) },
+        { id: 'niet', label: 'Waar staat niet?', build: d => nietTyped(d.gram.niet_a2) },
       ] },
     // Woorden
     { id: 'snelrenner', group: 'Woorden', engine: 'runner', title: 'Snelrenner', sub: 'Two-way choices at speed: de or het, niet or geen, mooi or mooie, dan or als',
