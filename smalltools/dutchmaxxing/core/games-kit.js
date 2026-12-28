@@ -107,8 +107,6 @@
     if (it.kind === 'pair') return it.q;
     if (it.kind === 'set') return it.parts.map(pt => gapHtml(esc(pt.q), label(pt.a), 'filled')).join('<br>');
     if (it.kind === 'write') return esc(it.show);
-    if (it.kind === 'dict') return esc(it.text);
-    if (it.kind === 'speak') return esc(it.show || it.text || it.stelling || '');
     if (it.kind === 'read') return esc(it.q) + ' <b>' + esc(it.a) + '</b>';
     if (it.kind === 'opdracht') return esc(it.title || '');
     return it.kind === 'order' ? esc(orderText(it, it.t)) : it.kind === 'typed' ? filledHtml(it) : gapHtml(it.q, label(it.a), 'filled');

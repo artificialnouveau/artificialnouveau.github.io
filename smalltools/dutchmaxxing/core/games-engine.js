@@ -242,16 +242,9 @@
       { title: 'Vergelijken', sub: 'Stap 1: kies de vorm, dan of als. Stap 2: typ de vorm zelf (een groter huis, een duurdere fiets, het beste wat)', parts: ['grammatica/vergelijken', 'snelregels/vergelijken'], diff: 'grammatica/vergelijken-verschil' },
     ] },
     { group: 'Examen', rows: [
-      { title: 'Lezen B1', sub: 'Praktische teksten zoals op het B1-examen: een brief van de gemeente, huisregels, een advertentie, een bijsluiter. Vragen over wat er staat en wat je moet doen.', parts: ['lezen/praktisch'] },
-      { title: 'Lezen B2', sub: 'Artikelen en meningen zoals op het B2-examen: hoofdgedachte, waar dit naar verwijst, signaalwoorden, de bedoeling van de schrijver.', parts: ['lezen/teksten'] },
-      { title: 'Schrijven B1', sub: 'Schrijfopdrachten zoals op het B1-examen: een formulier invullen, een korte e-mail, zinnen afmaken. Getypt, met woorden tellen en een modelantwoord.', parts: ['examenopdracht/schrijven-b1'] },
-      { title: 'Schrijven B2', sub: 'Schrijfopdrachten zoals op het B2-examen: een formele e-mail, een samenvatting, een betoog. Getypt, met woorden tellen en een modelantwoord.', parts: ['examenopdracht/schrijven-b2', 'examenopdracht/h1', 'examenopdracht/h2', 'examenopdracht/h3-h4', 'examenopdracht/h5-h6'] },
-      { title: 'Spreken B1', sub: 'Zoals op het examen: je ziet een situatie, krijgt even bedenktijd en spreekt dan 30 seconden tot 1 minuut. Daarna een checklist en een voorbeeldantwoord.', parts: ['spreken/situatie', 'spreken/vertellen', 'spreken/advies', 'spreken/opdracht-b1'] },
-      { title: 'Spreken B2', sub: 'Zoals op het examen: vergelijken, je mening geven en een standpunt verdedigen, met bedenktijd en 1,5 tot 2 minuten spreektijd. Daarna een checklist en een voorbeeldantwoord.', parts: ['spreken/vergelijken', 'spreken/mening', 'spreken/betoog', 'spreken/opdracht-b2'] },
-      { title: 'Uitspraak', sub: 'Lastige klanken hardop lezen (ui, eu, ij / ei, sch, g) en een zin uit het Engels zelf zeggen: de browser luistert mee.', parts: ['spreken/voorlezen', 'spreken/vertalen'] },
-      { title: 'Dictee', sub: 'Luister en typ: luisteren en spelling tegelijk', parts: ['dictee/zinnen', 'dictee/boek'] },
-      { title: 'Een betoog opbouwen', sub: 'Ten eerste, ten tweede, ten slotte; bovendien, aan de andere kant, kortom: de signaalwoorden en de volgorde', parts: ['betoog/opbouw', 'betoog/meer-argumenten', 'zinnenbouwer/betoog', 'zinnenbouwer/betoog-structuur'], diff: 'betoog/verschil' },
-      { title: 'Schrijven: zinnen en brieven', sub: 'Oefenen voor het schrijfexamen: twee zinnen tot één zin maken (hoewel, doordat, zodat), nominaliseren (door de stijging van), een zin formeel maken, en vaste zinnen voor brieven en e-mails', parts: ['schrijven/formeel', 'schrijven/brief', 'woordkoppel/brief', 'combineren/combineren', 'combineren/nominaliseren', 'combineren/formeler'] },
+      { title: 'Lezen B1', sub: 'Praktische teksten zoals op het B1-examen: een brief van de gemeente, huisregels, een advertentie, een bijsluiter. Vragen zoals op het examen: wat moet u doen, wanneer en hoeveel, voor wie is de tekst, wat is het doel, waar of niet waar, en welke advertentie of cursus past bij wie.', parts: ['lezen/praktisch'] },
+      { title: 'Lezen B2', sub: 'Artikelen en meningen zoals op het B2-examen. Vragen zoals op het examen: hoofdgedachte, waar dit naar verwijst, signaalwoorden, de bedoeling van de schrijver, feit of mening, welke samenvatting of titel past, wat een woord betekent en wat voor tekst het is.', parts: ['lezen/teksten'] },
+      { title: 'Schrijven B2', sub: 'Schrijfopdrachten zoals op het B2-examen: zinnen afmaken, een formele e-mail (klacht, verzoek, sollicitatie), reageren op een bericht, een grafiek beschrijven, een samenvatting en een betoog. Getypt, met woorden tellen en een modelantwoord.', parts: ['examenopdracht/schrijven-b2', 'examenopdracht/h1', 'examenopdracht/h2', 'examenopdracht/h3-h4', 'examenopdracht/h5-h6'] },
     ] },
     { group: 'Op Niveau', rows: [
       // one card per chapter of the book: its words, idioms and verbs with a preposition, and the grammar of the chapter
@@ -274,14 +267,14 @@
   // CEFR level of each card, so you can see what to do first on the way to B2
   const CEFR = {
     'H1 Positief': 'B2', 'Herhaling H1 Positief': 'B2', 'H2 Sociaal': 'B2', 'H3 Progressief': 'B2', 'H4 Internationaal': 'B2', 'Party & taal: herhaling H3 en H4': 'B2', 'H5 Creatief': 'B2', 'H6 Duurzaam': 'B2', 'Herhaling H5 en H6': 'B2', 'Woorden H6 Duurzaam': 'B2', 'Werkwoord + voorzetsel H6 Duurzaam': 'B2',
-    'Woorden die op elkaar lijken': 'B1', 'Woorden per situatie': 'B1', 'Cijfers, grafieken en tabellen': 'B1', 'Spreken B1': 'B1', 'Spreken B2': 'B2', 'Uitspraak': 'A2',
-    'Woordcombinaties': 'B2', 'Uitdrukkingen en vaste zinnen': 'B1', 'Schrijven B1': 'B1', 'Schrijven B2': 'B2',
-    'De / het': 'A2', 'Meervoud': 'A2', 'Verkleinwoorden': 'A2', 'Woorden H1 Positief': 'B2', 'Scheidbare werkwoorden': 'B1', 'Is of was, zijn of waren?': 'A2', 'Imperfectum of participium?': 'B1', 'Werkwoord + voorzetsel H1 Positief': 'B2', 'Werkwoord + voorzetsel H2 Sociaal': 'B2', 'Werkwoord + voorzetsel H3 Progressief': 'B2', 'Werkwoord + voorzetsel H4 Internationaal': 'B2', 'Werkwoord + voorzetsel H5 Creatief': 'B2', 'Woorden H2 Sociaal': 'B2', 'Woorden H3 Progressief': 'B2', 'Woorden H4 Internationaal': 'B2', 'Woorden H5 Creatief': 'B2', 'Gebiedende wijs': 'A2', 'Voorzetsels van tijd en plaats': 'A2', 'Vraagwoorden en voornaamwoorden': 'A2', 'Waar staat niet?': 'A2', 'Werkwoordvormen maken': 'B1', 'Welke tijd gebruik je?': 'B1', 'Dictee': 'B1',
+    'Woorden die op elkaar lijken': 'B1', 'Woorden per situatie': 'B1', 'Cijfers, grafieken en tabellen': 'B1', 
+    'Woordcombinaties': 'B2', 'Uitdrukkingen en vaste zinnen': 'B1', 'Schrijven B2': 'B2',
+    'De / het': 'A2', 'Meervoud': 'A2', 'Verkleinwoorden': 'A2', 'Woorden H1 Positief': 'B2', 'Scheidbare werkwoorden': 'B1', 'Is of was, zijn of waren?': 'A2', 'Imperfectum of participium?': 'B1', 'Werkwoord + voorzetsel H1 Positief': 'B2', 'Werkwoord + voorzetsel H2 Sociaal': 'B2', 'Werkwoord + voorzetsel H3 Progressief': 'B2', 'Werkwoord + voorzetsel H4 Internationaal': 'B2', 'Werkwoord + voorzetsel H5 Creatief': 'B2', 'Woorden H2 Sociaal': 'B2', 'Woorden H3 Progressief': 'B2', 'Woorden H4 Internationaal': 'B2', 'Woorden H5 Creatief': 'B2', 'Gebiedende wijs': 'A2', 'Voorzetsels van tijd en plaats': 'A2', 'Vraagwoorden en voornaamwoorden': 'A2', 'Waar staat niet?': 'A2', 'Werkwoordvormen maken': 'B1', 'Welke tijd gebruik je?': 'B1',
     'Moet, hoeft of mag': 'B1', 'Wanneer zou?': 'B2', 'Zich (wederkerend)': 'B1',
     'Conjuncties': 'B1', 'Signaalwoorden': 'B2', 'Lezen B1': 'B1', 'Lezen B2': 'B2', 'Voorzetsels': 'B1', 'Er en het voorzetsel': 'B2',
     'Die, dat, wat, waar(over), met wie': 'B1', 'Vergelijken': 'A2', 'Zijn, haar, hun, hen': 'A2', 'Niet / geen, mooi / mooie': 'A2',
     'Woordvolgorde': 'B1', 'Passief': 'B1',
-    'Indirecte rede': 'B1', 'Vaste combinaties met ter': 'B2', 'Vaste uitdrukkingen met het en er': 'B2', 'Het hangt ervan af, ik ben het eens': 'B2', 'Daarom, daardoor, nadat, zodat': 'B1', 'Deelwoord als bijvoeglijk naamwoord': 'B2', 'Een betoog opbouwen': 'B2', 'Schrijven: zinnen en brieven': 'B2',
+    'Indirecte rede': 'B1', 'Vaste combinaties met ter': 'B2', 'Vaste uitdrukkingen met het en er': 'B2', 'Het hangt ervan af, ik ben het eens': 'B2', 'Daarom, daardoor, nadat, zodat': 'B1', 'Deelwoord als bijvoeglijk naamwoord': 'B2', 
   };
   const cefrOf = title => CEFR[title] || 'B1';
   const cefrBadge = title => '<span class="sk-cefr cefr-' + cefrOf(title).toLowerCase() + '" title="Niveau ' + cefrOf(title) + '">' + cefrOf(title) + '</span>';
@@ -455,6 +448,21 @@
   function groupTestHtml(gr) {
     return '<div class="hub-test"><span><b>Toets: alles uit ' + esc(gr.group) + '</b><br>' + TEST_N.groep + ' vragen uit alle kaarten hieronder door elkaar. Geen game over; aan het eind zie je je score per onderwerp.</span>' + testBtn('groep', gr.group, 'Start de toets') + '</div>';
   }
+  // what you do in a card, per kind of game (shown first when you tap the card's name)
+  const WHAT = {
+    runner: 'Een snel spel: kies het goede antwoord uit 2 of 3 poortjes voordat je erdoorheen rent.',
+    bomb: 'Kies het goede antwoord uit een paar mogelijkheden voordat de lont op is.',
+    boss: 'Typ het antwoord zelf, bijvoorbeeld een werkwoordsvorm. Fout? Dan zie je meteen de goede vorm en waarom.',
+    build: 'Zet de woordblokjes in de goede volgorde, zodat je een goede zin krijgt.',
+    contrast: 'Woorden die op elkaar lijken: eerst kies je bij elke betekenis het woord, dan per zin het goede woord.',
+    typ: 'Typ het Nederlands zelf. Vast? Met Hint krijg je eerst de keuzes, daarna de helft van elk woord.',
+    opdracht: 'Een opdracht zoals op het examen: je typt een tekst, ziet welke woorden je al gebruikt en vergelijkt daarna met een voorbeeldantwoord.',
+    lezen: 'Lees een korte tekst en beantwoord meerkeuzevragen, zoals op het examen. Geen tijdslimiet.',
+  };
+  function whatHtml(row) {
+    const kinds = [...new Set((row.parts || []).map(p => (GAMES.find(g => g.id === String(p).split('/')[0]) || {}).engine).filter(e => WHAT[e]))];
+    return kinds.length ? '<p class="sk-what"><b>Wat je doet:</b> ' + kinds.map(e => WHAT[e]).join(' ') + '</p>' : '';
+  }
   function skillRowHtml(row) {
     // a card that is not ready yet: shown grey, without buttons
     if (row.soon) return '<li class="sk-row sk-soon"><details><summary><span class="sk-head"><span class="sk-caret" aria-hidden="true"></span><h3>' + esc(row.title) + '</h3>' + cefrBadge(row.title) +
@@ -470,7 +478,7 @@
       (row.diff ? '<a class="btn btn-small btn-ghost" href="#/spel/' + row.diff + '" title="Zinnen naast elkaar: wat is het verschil?">Verschil</a>' : '') +
       (many ? testBtn('kaart', row.title, 'Toets') : '') +
       '<a class="btn btn-small btn-ghost" href="#/regels/' + ruleRef + '">Regel</a></span></summary>' +
-      '<div class="sk-more"><p>' + esc(row.sub) + '</p>' + coverLine(row) + '<div class="sk-track" data-track="' + slugOf(row.title) + '"></div></div></details></li>';
+      '<div class="sk-more">' + whatHtml(row) + '<p>' + esc(row.sub) + '</p>' + coverLine(row) + '<div class="sk-track" data-track="' + slugOf(row.title) + '"></div></div></details></li>';
   }
   // a word list card: how much of the list you have had this cycle
   function coverLine(row) {

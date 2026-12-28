@@ -957,8 +957,9 @@
       const plural = m && m[1] === 'de' && /^the \w+s\b/.test(v.en || '') && /(en|s)$/.test(m[2]);
       if (m && !plural && !seen.has(m[2])) seen.set(m[2], { art: m[1], en: v.en });
     });
-    gram.het_extra.forEach(n => { if (!seen.has(n)) seen.set(n, { art: 'het' }); });
-    gram.de_extra.forEach(n => { if (!seen.has(n)) seen.set(n, { art: 'de' }); });
+    const extraEn = gram.de_het_en || {}; // English for the extra words, so every de/het question has its translation
+    gram.het_extra.forEach(n => { if (!seen.has(n)) seen.set(n, { art: 'het', en: extraEn[n] }); });
+    gram.de_extra.forEach(n => { if (!seen.has(n)) seen.set(n, { art: 'de', en: extraEn[n] }); });
     return [...seen].map(([n, { art, en }]) => ({
       kind: 'choice', key: 'dh:' + n, q: '___ ' + esc(n) + (en ? ' <span class="q-hint">' + esc(en.split(' / ')[0]) + '</span>' : ''),
       o: ['de', 'het'], a: art, x: '<b>' + art + ' ' + esc(n) + '</b>. ' + deHetHint(n, art, seen),
@@ -1887,45 +1888,40 @@
   function writeItems(list, prefix) {
     return L(list).map(it => ({ kind: 'write', key: prefix + ':' + it.q, q: it.q, a: it.a, show: it.show || it.a[0], x: it.x || '', en: it.en || '', rule: it.rule || null, hint: it.hint || '' }));
   }
-  function dictItems(list, prefix) {
-    return L(list).map(it => ({ kind: 'dict', key: prefix + ':' + it.text, text: it.text, en: it.en || '', focus: it.focus || '', rule: it.rule || 'Dictee' + (it.focus ? ': ' + it.focus : '') }));
-  }
-  // example sentences of the Op Niveau words, as dictation
-  function vocabDict(vocab) {
-    const seen = new Set();
-    return vocab.filter(v => v.example && v.tags.includes('op-niveau') && v.example.split(' ').length >= 5 && v.example.length < 140 && !seen.has(v.example) && seen.add(v.example))
-      .map(v => ({ kind: 'dict', key: 'dcv:' + v.example, text: v.example, en: v.example_en || '', focus: 'het woord ' + v.nl, rule: 'Dictee: zinnen met B2-woorden' }));
-  }
-  function speakItems(list, mode, prefix, exam) {
-    return L(list).map(it => Object.assign({ kind: 'speak', mode, key: prefix + ':' + (it.text || it.en || it.stelling), rule: mode === 'read' ? 'Uitspraak' : mode === 'say' ? 'Zeg het in het Nederlands' : 'Mening geven' },
-      exam ? examSpeak(exam) : {}, it));
-  }
-  // Spreken as on the exam: a situation, preparation time, then a set speaking time; afterwards a checklist, the
-  // words you used and a model answer. Per kind of task: times (seconds), minimum words and what a good answer has.
+  // Spreken, typed: the speaking exam tasks as typed tasks in the Examenopdracht game (no microphone).
+  // Per kind of task: minimum words and what a good answer has (with English).
   const SPEAK_EXAM = {
-    situatie: { level: 'B1', prep: 20, speak: 30, min: 20, rule: 'Spreken: reageren op een situatie',
-      points: ['Je reageert direct op de situatie (beleefd)', 'Je geeft een reden of uitleg', 'Je doet een voorstel of stelt een vraag terug', '2 of 3 hele zinnen'] },
-    vertellen: { level: 'B1', prep: 30, speak: 60, min: 45, rule: 'Spreken: vertellen over een ervaring',
-      points: ['Wat, waar en wanneer', 'In de verleden tijd (ik ging, ik heb ... gedaan)', 'De volgorde: eerst, daarna, uiteindelijk', 'Hoe het afliep of wat je ervan vond'] },
-    advies: { level: 'B1', prep: 20, speak: 45, min: 30, rule: 'Spreken: een advies geven',
-      points: ['Een duidelijk advies (Je zou ... moeten / Ik raad je aan om ...)', 'Waarom: een reden', 'Een tweede tip of een alternatief'] },
-    vergelijken: { level: 'B2', prep: 30, speak: 90, min: 60, rule: 'Spreken: vergelijken en kiezen',
-      points: ['Je noemt beide mogelijkheden', 'Je vergelijkt ze (goedkoper dan, even ... als)', 'Je kiest er één', 'Je geeft twee redenen voor je keuze'] },
-    mening: { level: 'B2', prep: 30, speak: 90, min: 60, rule: 'Spreken: je mening geven',
-      points: ['Je mening duidelijk vooraan (Ik vind dat ... / Volgens mij ...)', 'Twee argumenten (ten eerste, bovendien)', 'Een voorbeeld uit je eigen leven', 'Een conclusie (kortom, daarom)'] },
-    betoog: { level: 'B2', prep: 45, speak: 120, min: 90, rule: 'Spreken: een standpunt verdedigen',
-      points: ['Je standpunt vooraan', 'Twee of drie argumenten, met signaalwoorden', 'Een tegenargument en waarom je het er toch niet mee eens bent (aan de andere kant ..., maar ...)', 'Een conclusie aan het eind'] },
+    situatie: { level: 'B1', min: 20, rule: 'Spreken: reageren op een situatie', label: 'Reageren', label_en: 'Respond',
+      points: ['Je reageert direct op de situatie (beleefd)', 'Je geeft een reden of uitleg', 'Je doet een voorstel of stelt een vraag terug', '2 of 3 hele zinnen'],
+      points_en: ['You respond directly to the situation (politely)', 'You give a reason or explanation', 'You make a suggestion or ask a question back', '2 or 3 full sentences'] },
+    vertellen: { level: 'B1', min: 45, rule: 'Spreken: vertellen over een ervaring', label: 'Vertel', label_en: 'Tell',
+      points: ['Wat, waar en wanneer', 'In de verleden tijd (ik ging, ik heb ... gedaan)', 'De volgorde: eerst, daarna, uiteindelijk', 'Hoe het afliep of wat je ervan vond'],
+      points_en: ['What, where and when', 'In the past tense (ik ging, ik heb ... gedaan)', 'The order: first, then, finally', 'How it ended or what you thought of it'] },
+    advies: { level: 'B1', min: 30, rule: 'Spreken: een advies geven', label: 'Advies', label_en: 'Advice',
+      points: ['Een duidelijk advies (Je zou ... moeten / Ik raad je aan om ...)', 'Waarom: een reden', 'Een tweede tip of een alternatief'],
+      points_en: ['Clear advice (Je zou ... moeten / Ik raad je aan om ...)', 'Why: a reason', 'A second tip or an alternative'] },
+    vergelijken: { level: 'B2', min: 60, rule: 'Spreken: vergelijken en kiezen', label: 'Vergelijk', label_en: 'Compare',
+      points: ['Je noemt beide mogelijkheden', 'Je vergelijkt ze (goedkoper dan, even ... als)', 'Je kiest er één', 'Je geeft twee redenen voor je keuze'],
+      points_en: ['You mention both options', 'You compare them (cheaper than, just as ... as)', 'You choose one', 'You give two reasons for your choice'] },
+    mening: { level: 'B2', min: 60, rule: 'Spreken: je mening geven', label: 'Mening', label_en: 'Opinion',
+      points: ['Je mening duidelijk vooraan (Ik vind dat ... / Volgens mij ...)', 'Twee argumenten (ten eerste, bovendien)', 'Een voorbeeld uit je eigen leven', 'Een conclusie (kortom, daarom)'],
+      points_en: ['Your opinion clearly at the start (Ik vind dat ... / Volgens mij ...)', 'Two arguments (ten eerste, bovendien)', 'An example from your own life', 'A conclusion (kortom, daarom)'] },
+    betoog: { level: 'B2', min: 90, rule: 'Spreken: een standpunt verdedigen', label: 'Standpunt', label_en: 'Position',
+      points: ['Je standpunt vooraan', 'Twee of drie argumenten, met signaalwoorden', 'Een tegenargument en waarom je het er toch niet mee eens bent (aan de andere kant ..., maar ...)', 'Een conclusie aan het eind'],
+      points_en: ['Your position at the start', 'Two or three arguments, with signal words', 'A counter-argument and why you still disagree (aan de andere kant ..., maar ...)', 'A conclusion at the end'] },
   };
-  const examSpeak = kind => Object.assign({ exam: kind }, SPEAK_EXAM[kind]);
-  // the speaking tasks of examen_opdracht (typed there before) as exam tasks
-  function speakOpdracht(list, prefix) {
-    return L(list).filter(t => t.type === 'spreken').map(t => {
-      const kind = /^Vertel/.test(t.title) ? 'vertellen' : /^Vergelijk/.test(t.title) ? 'vergelijken' : /^Advies/.test(t.title) ? 'advies' : /^Reageren/.test(t.title) ? 'situatie' : 'mening';
-      const base = SPEAK_EXAM[kind];
-      return Object.assign({ kind: 'speak', mode: 'opinion', key: prefix + ':' + t.title }, base, {
-        level: t.level, stelling: String(t.q).replace(/\s*Typ (wat|hoe) je (het )?zou zeggen\.?/i, '').trim(), task: t.title, points: t.points || base.points, voorbeeld: t.model, zinnen: (t.starters || []).slice(0, 4), voorbeeld_en: t.model_en || '', zinnen_en: (t.starters_en || []).slice(0, 4), stelling_en: t.q_en || '',
-        speak: t.level === 'B2' ? 120 : 75, prep: 45, min: Math.max(base.min, (t.min || 0)) });
-    });
+  const cut = (t, n) => { t = String(t || '').replace(/\s+/g, ' ').trim(); return t.length > n ? t.slice(0, n).replace(/\s+\S*$/, '') + ' ...' : t; };
+  function speakTyped(list, kind, prefix, d) {
+    const base = SPEAK_EXAM[kind];
+    return opdrachtItems(L(list).map(it => ({
+      type: 'spreken', level: base.level, min: base.min,
+      title: base.label + ': ' + cut(it.stelling, 60), title_en: base.label_en + ': ' + cut(it.stelling_en, 60),
+      q: it.stelling + (it.task ? '\n' + it.task : '') + '\nTyp wat je zou zeggen.',
+      q_en: (it.stelling_en || '') + (it.task_en ? '\n' + it.task_en : '') + '\nType what you would say.',
+      points: base.points, points_en: base.points_en, words: [],
+      starters: (it.zinnen || []).slice(0, 4), starters_en: (it.zinnen_en || []).slice(0, 4),
+      model: it.voorbeeld || '', model_en: it.voorbeeld_en || '',
+    })), prefix, d).map(t => Object.assign(t, { rule: base.rule }));
   }
   // reading: two texts per round, questions kept in order
   function readItems(list) {
@@ -2625,6 +2621,8 @@
       ] },
     { id: 'examenopdracht', group: 'Examen', engine: 'opdracht', title: 'Examenopdracht', sub: 'A B2 writing or speaking task, typed: target words light up as you use them, word count, linking words, sentence starters and a model answer',
       topics: [
+        { id: 'spreken-b1', label: 'Spreken B1 (getypt): reageren, vertellen, advies geven', build: d => speakTyped(d.gram.spreken_situatie, 'situatie', 'sps', d).concat(speakTyped(d.gram.spreken_vertellen, 'vertellen', 'spe', d), speakTyped(d.gram.spreken_advies, 'advies', 'spa', d), opdrachtItems(L(d.gram.examen_opdracht).filter(t => t.type === 'spreken' && t.level === 'B1'), 'exo', d)) },
+        { id: 'spreken-b2', label: 'Spreken B2 (getypt): vergelijken, mening, standpunt verdedigen', build: d => speakTyped(d.gram.spreken_vergelijken, 'vergelijken', 'spg', d).concat(speakTyped(d.gram.spreken_mening, 'mening', 'spm', d), speakTyped(d.gram.betoog_mening, 'betoog', 'spb', d), opdrachtItems(L(d.gram.examen_opdracht).filter(t => t.type === 'spreken' && t.level === 'B2'), 'exo', d)) },
         { id: 'h1', label: 'Op Niveau H1: schrijven en spreken (typen)', build: d => opdrachtItems(d.gram.examen_opdracht_h1, 'exo1', d) },
         { id: 'h2', label: 'Op Niveau H2: schrijven en spreken (typen)', build: d => opdrachtItems(d.gram.examen_opdracht_h2, 'exo2', d) },
         { id: 'h3-h4', label: 'Op Niveau H3 en H4: schrijven en spreken (typen)', build: d => opdrachtItems(d.gram.examen_opdracht_h34, 'exo', d) },
@@ -2637,24 +2635,6 @@
         { id: 'combineren', label: 'Twee zinnen, één zin', build: d => writeItems(d.gram.combineren, 'cmb') },
         { id: 'nominaliseren', label: 'Nominaliseren: omdat de prijzen stijgen → door de prijsstijging', build: d => writeItems(L(d.gram.nominaliseren), 'nom') },
         { id: 'formeler', label: 'Maak het formeel: je → u, krijgen → ontvangen', build: d => writeItems(L(d.gram.formeler), 'fml') },
-      ] },
-    { id: 'dictee', group: 'Examen', engine: 'dictee', title: 'Dictee', sub: 'Listen to a sentence and type it: listening and spelling at once',
-      topics: [
-        { id: 'zinnen', label: 'B1 tot B2', build: d => dictItems(d.gram.dictee, 'dc') },
-        { id: 'boek', label: 'Voorbeeldzinnen met B2-woorden', build: d => vocabDict(d.vocab) },
-      ] },
-    { id: 'spreken', group: 'Examen', engine: 'spreek', title: 'Spreken', sub: 'Speaking as on the exam: a situation, preparation time, then a set time to speak; afterwards a checklist and a model answer. Plus pronunciation practice.',
-      topics: [
-        { id: 'voorlezen', label: 'Uitspraak: ui, eu, ij / ei, sch, g (hardop lezen)', build: d => speakItems(d.gram.spreken_voorlezen, 'read', 'spv') },
-        { id: 'vertalen', label: 'Een zin maken en zeggen: woordvolgorde en tijden (vanuit het Engels)', build: d => speakItems(d.gram.spreken_vertalen, 'say', 'spt') },
-        { id: 'situatie', label: 'B1: reageren op een situatie (30 seconden)', build: d => speakItems(L(d.gram.spreken_situatie), 'opinion', 'sps', 'situatie') },
-        { id: 'vertellen', label: 'B1: vertellen over een ervaring (1 minuut)', build: d => speakItems(L(d.gram.spreken_vertellen), 'opinion', 'spe', 'vertellen') },
-        { id: 'advies', label: 'B1: een advies geven (45 seconden)', build: d => speakItems(L(d.gram.spreken_advies), 'opinion', 'spa', 'advies') },
-        { id: 'opdracht-b1', label: 'B1: examenopdrachten (vertellen, reageren, beschrijven)', build: d => speakOpdracht(L(d.gram.examen_opdracht).filter(t => t.level === 'B1'), 'exp') },
-        { id: 'vergelijken', label: 'B2: vergelijken en kiezen (1,5 minuut)', build: d => speakItems(L(d.gram.spreken_vergelijken), 'opinion', 'spg', 'vergelijken') },
-        { id: 'mening', label: 'B2: je mening geven met argumenten (1,5 minuut)', build: d => speakItems(d.gram.spreken_mening, 'opinion', 'spm', 'mening') },
-        { id: 'betoog', label: 'B2: een standpunt verdedigen (2 minuten)', build: d => speakItems(d.gram.betoog_mening, 'opinion', 'spb', 'betoog') },
-        { id: 'opdracht-b2', label: 'B2: examenopdrachten (vergelijken, uitleggen)', build: d => speakOpdracht(L(d.gram.examen_opdracht).filter(t => t.level === 'B2'), 'exp') },
       ] },
     { id: 'lezen', group: 'Examen', engine: 'lezen', title: 'Lezen', sub: 'Short texts with exam-style questions: main idea, what dit refers to, signal words',
       topics: [

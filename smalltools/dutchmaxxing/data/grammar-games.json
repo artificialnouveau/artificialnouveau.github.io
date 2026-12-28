@@ -16974,6 +16974,30 @@
      "a": "Afval",
      "x": "Een oude bank is <b>grofvuil</b>. Onder <b>Afval</b> staat: <i>Grofvuil, zoals oude meubels of een kapotte wasmachine, mag niet naast de containers worden gezet.</i> Onder Gemeenschappelijke ruimtes gaat het over spullen in de hal, niet over weggooien.",
      "rule": "Tekstopbouw"
+    },
+    {
+     "q": "Voor wie is deze tekst bedoeld?",
+     "o": [
+      "voor de bewoners van De Lindehof",
+      "voor mensen die een woning zoeken in Utrecht",
+      "voor de medewerkers van de gemeente",
+      "voor bezoekers van de bewoners"
+     ],
+     "a": "voor de bewoners van De Lindehof",
+     "x": "De tekst begint met <i>Welkom in De Lindehof</i> en spreekt de lezer aan met <b>u</b> en <b>uw buren</b>: het zijn regels voor de mensen die er wonen.",
+     "rule": "Voor wie / soort tekst"
+    },
+    {
+     "q": "Welke uitspraak is waar volgens de huisregels?",
+     "o": [
+      "U mag een kinderwagen niet in de hal laten staan.",
+      "U mag op zaterdagavond om 19.00 uur nog boren.",
+      "Grote honden zijn welkom in het complex.",
+      "De huismeester is elke ochtend aanwezig."
+     ],
+     "a": "U mag een kinderwagen niet in de hal laten staan.",
+     "x": "<ul class=\"x-list\"><li>Waar: <i>Zet hier geen fietsen, <b>kinderwagens</b> of vuilniszakken neer.</i></li><li>Niet waar: op zaterdag mag klussen tot 17.00 uur, alleen <b>katten en kleine honden</b> mogen, en de huismeester is er alleen op dinsdag en donderdag.</li><li>Tip: controleer elk antwoord apart in de tekst.</li></ul>",
+     "rule": "Waar of niet waar"
     }
    ],
    "title_en": "House rules for the De Lindehof residential complex",
@@ -17018,6 +17042,26 @@
       "Noise"
      ],
      "a": "Waste"
+    },
+    {
+     "q": "Who is this text intended for?",
+     "o": [
+      "for the residents of De Lindehof",
+      "for people looking for a home in Utrecht",
+      "for municipal staff",
+      "for residents' visitors"
+     ],
+     "a": "for the residents of De Lindehof"
+    },
+    {
+     "q": "Which statement is true according to the house rules?",
+     "o": [
+      "You may not leave a pram in the hall.",
+      "You may still drill at 7 pm on Saturday.",
+      "Large dogs are welcome in the complex.",
+      "The caretaker is there every morning."
+     ],
+     "a": "You may not leave a pram in the hall."
     }
    ]
   },
@@ -17073,6 +17117,18 @@
      "a": "na de eerste vier weken",
      "x": "Thuiswerken kan <i>na je inwerkperiode</i>, en die duurt <i>vier weken</i>. Het vaste contract heeft niets met thuiswerken te maken.",
      "rule": "Detail"
+    },
+    {
+     "q": "Welke uitspraak over de functie is NIET waar?",
+     "o": [
+      "Je moet al ervaring met fietsen hebben.",
+      "Je werkt soms op zaterdag.",
+      "Je krijgt eerst vier weken uitleg en begeleiding.",
+      "Je kunt later één dag per week thuiswerken."
+     ],
+     "a": "Je moet al ervaring met fietsen hebben.",
+     "x": "<ul class=\"x-list\"><li>In de tekst staat: <i>Ervaring met fietsen is <b>niet nodig</b>.</i></li><li>De andere drie staan er wel: <i>minstens één zaterdag per maand</i>, <i>een inwerkperiode van vier weken</i>, <i>één dag per week thuis werken</i>.</li><li>Let op het woord <b>NIET</b> in de vraag.</li></ul>",
+     "rule": "Waar of niet waar"
     }
    ],
    "title_en": "Job vacancy: customer service employee",
@@ -17117,6 +17173,16 @@
       "only on Saturdays"
      ],
      "a": "after the first four weeks"
+    },
+    {
+     "q": "Which statement about the job is NOT true?",
+     "o": [
+      "You must already have experience with bikes.",
+      "You sometimes work on Saturday.",
+      "You first get four weeks of training and support.",
+      "You can later work from home one day a week."
+     ],
+     "a": "You must already have experience with bikes."
     }
    ]
   },
@@ -17580,6 +17646,42 @@
      "a": "De schrijver geeft hun gelijk dat niemand gedwongen moet worden, maar wil verhuizen mogelijk maken voor wie dat wil.",
      "x": "<i>Daar ben ik het volledig mee eens. Niemand hoeft te verhuizen. Het gaat erom dat mensen die wíllen verhuizen, dat ook kunnen.</i> De schrijver is het dus eens met de critici en verduidelijkt het eigen standpunt.",
      "rule": "Bedoeling schrijver"
+    },
+    {
+     "q": "Welke zin uit de tekst is een mening en geen feit?",
+     "o": [
+      "Laten we eerst slimmer omgaan met wat er al staat.",
+      "Het kabinet wil tot 2030 ongeveer 100.000 woningen per jaar laten bouwen.",
+      "In steden als Amsterdam en Utrecht staan starters vaak meer dan tien jaar ingeschreven.",
+      "Het aantal opgeleverde woningen bleef de afgelopen jaren steeds achter bij de plannen."
+     ],
+     "a": "Laten we eerst slimmer omgaan met wat er al staat.",
+     "x": "<ul class=\"x-list\"><li>Een <b>mening</b> kun je niet controleren: <i>laten we, ik denk, moeten, beter, slimmer</i>.</li><li>Een <b>feit</b> kun je nazoeken: cijfers, plannen, wat er gebeurd is.</li><li><i>Laten we ...</i> is een oproep van de schrijver, dus een mening.</li></ul>",
+     "rule": "Feit of mening"
+    },
+    {
+     "q": "Welke samenvatting past het best bij de tekst?",
+     "o": [
+      "Nieuwbouw is nodig maar gaat traag. Als ouderen die kleiner willen wonen dat makkelijker kunnen doen, komen er sneller woningen vrij voor gezinnen en starters.",
+      "De overheid moet stoppen met bouwen en ouderen verplichten om kleiner te gaan wonen.",
+      "Huizen zijn duur doordat er te weinig vakmensen zijn. Daarom moeten er meer mensen in de bouw gaan werken.",
+      "Ouderen wonen graag in hun grote huis. De schrijver vindt dat de critici gelijk hebben en dat er niets hoeft te veranderen."
+     ],
+     "a": "Nieuwbouw is nodig maar gaat traag. Als ouderen die kleiner willen wonen dat makkelijker kunnen doen, komen er sneller woningen vrij voor gezinnen en starters.",
+     "x": "<ul class=\"x-list\"><li>Een goede samenvatting bevat de <b>hoofdgedachte</b> en de belangrijkste argumenten, niet één detail.</li><li><s>stoppen met bouwen</s>: de schrijver zegt <i>Bouwen blijft nodig</i>. <s>verplichten</s>: <i>Niemand hoeft te verhuizen</i>.</li><li>Het tekort aan vakmensen is maar één detail.</li></ul>",
+     "rule": "Samenvatting"
+    },
+    {
+     "q": "Wat voor soort tekst is dit?",
+     "o": [
+      "een opiniestuk: de schrijver geeft zijn mening en probeert de lezer te overtuigen",
+      "een nieuwsbericht: de schrijver vertelt neutraal wat er gebeurd is",
+      "een advertentie van een woningcorporatie",
+      "een handleiding: de schrijver legt stap voor stap uit hoe je een huis vindt"
+     ],
+     "a": "een opiniestuk: de schrijver geeft zijn mening en probeert de lezer te overtuigen",
+     "x": "<ul class=\"x-list\"><li>Signalen van een opiniestuk: <i>Toch denk ik</i>, <i>Daar ben ik het volledig mee eens</i>, <i>Laten we ...</i>.</li><li>Een nieuwsbericht is neutraal en zegt niet wat <b>ik</b> vind.</li></ul>",
+     "rule": "Voor wie / soort tekst"
     }
    ],
    "title_en": "Building alone will not solve the housing shortage",
@@ -17634,6 +17736,36 @@
       "The writer thinks older people should make room for younger people."
      ],
      "a": "The writer agrees that nobody should be forced, but wants to make moving possible for those who want to."
+    },
+    {
+     "q": "Which sentence from the text is an opinion and not a fact?",
+     "o": [
+      "Let's first make smarter use of what is already there.",
+      "The cabinet wants about 100,000 homes a year to be built until 2030.",
+      "In cities like Amsterdam and Utrecht, first-time renters are often registered for more than ten years.",
+      "The number of completed homes has kept falling short of the plans in recent years."
+     ],
+     "a": "Let's first make smarter use of what is already there."
+    },
+    {
+     "q": "Which summary fits the text best?",
+     "o": [
+      "New construction is needed but slow. If older people who want to downsize can do so more easily, homes become available sooner for families and first-time buyers.",
+      "The government should stop building and force older people to downsize.",
+      "Houses are expensive because there are too few skilled workers. So more people should work in construction.",
+      "Older people like living in their big house. The writer thinks the critics are right and nothing needs to change."
+     ],
+     "a": "New construction is needed but slow. If older people who want to downsize can do so more easily, homes become available sooner for families and first-time buyers."
+    },
+    {
+     "q": "What kind of text is this?",
+     "o": [
+      "an opinion piece: the writer gives their opinion and tries to persuade the reader",
+      "a news report: the writer neutrally reports what happened",
+      "an advertisement from a housing corporation",
+      "a manual: the writer explains step by step how to find a house"
+     ],
+     "a": "an opinion piece: the writer gives their opinion and tries to persuade the reader"
     }
    ]
   },
@@ -18306,6 +18438,42 @@
      "a": "Mensen met een kantoorbaan krijgen een extra vrije dag, terwijl mensen met zware, slecht betaalde banen dat voordeel missen.",
      "x": "<i>De consultant en de beleidsmedewerker krijgen er een vrije vrijdag bij, terwijl de schoonmaker, de zorgmedewerker en de vakkenvuller gewoon vijf dagen blijven werken.</i> Een tweedeling is een verdeling in twee groepen.",
      "rule": "Detail"
+    },
+    {
+     "q": "Welke zin uit de tekst is een feit en geen mening?",
+     "o": [
+      "In het Verenigd Koninkrijk deden in 2022 ruim zestig bedrijven mee aan een groot experiment.",
+      "Bedrijven die het kunnen, moeten het vooral proberen.",
+      "Laten we het niet presenteren als een oplossing voor iedereen.",
+      "Toch wil ik waarschuwen tegen het idee om de vierdaagse werkweek de nieuwe norm voor iedereen te maken."
+     ],
+     "a": "In het Verenigd Koninkrijk deden in 2022 ruim zestig bedrijven mee aan een groot experiment.",
+     "x": "<ul class=\"x-list\"><li>Een feit kun je nazoeken: een jaartal, een aantal, wat er gebeurde.</li><li>De andere zinnen bevatten <i>moeten</i>, <i>laten we</i> en <i>ik wil waarschuwen</i>: dat is wat de schrijver vindt.</li></ul>",
+     "rule": "Feit of mening"
+    },
+    {
+     "q": "Wat betekent 'een krappe arbeidsmarkt' in alinea 2?",
+     "o": [
+      "Er zijn weinig mensen beschikbaar voor de banen die er zijn.",
+      "Er zijn te weinig banen voor alle werkzoekenden.",
+      "De salarissen zijn erg laag.",
+      "Mensen werken in kleine kantoren."
+     ],
+     "a": "Er zijn weinig mensen beschikbaar voor de banen die er zijn.",
+     "x": "<ul class=\"x-list\"><li>De zin zegt: wie een vierdaagse werkweek aanbiedt, <i>vindt makkelijker personeel</i>. Personeel vinden is dus moeilijk.</li><li><b>krap</b> = er is weinig van: <i>tight</i>. Een krappe arbeidsmarkt = <i>a tight labour market</i>.</li><li>Tip: lees de zin ervoor en erna, dan raad je de betekenis.</li></ul>",
+     "rule": "Woordbetekenis"
+    },
+    {
+     "q": "Welke samenvatting past het best bij de tekst?",
+     "o": [
+      "Een vierdaagse werkweek kan werken in kantoorbanen, maar in zorg, onderwijs en vervoer zou het tekort groter worden en zouden mensen met zware banen achterblijven.",
+      "Uit een Brits experiment blijkt dat de vierdaagse werkweek voor alle bedrijven werkt.",
+      "De schrijver vindt dat niemand korter moet werken, omdat er al veel deeltijd is.",
+      "Werknemers op kantoor verspillen veel tijd, daarom moeten vergaderingen worden verboden."
+     ],
+     "a": "Een vierdaagse werkweek kan werken in kantoorbanen, maar in zorg, onderwijs en vervoer zou het tekort groter worden en zouden mensen met zware banen achterblijven.",
+     "x": "<ul class=\"x-list\"><li>De samenvatting moet het <b>standpunt</b> én de argumenten bevatten.</li><li><s>voor alle bedrijven</s> en <s>niemand korter</s> zijn juist níet de mening van de schrijver: <i>Bedrijven die het kunnen, moeten het vooral proberen.</i></li></ul>",
+     "rule": "Samenvatting"
     }
    ],
    "title_en": "The four-day working week is not a solution for everyone",
@@ -18360,6 +18528,36 @@
       "Part-time workers earn less than full-time workers."
      ],
      "a": "People with office jobs get an extra day off, while people with hard, poorly paid jobs miss out on that benefit."
+    },
+    {
+     "q": "Which sentence from the text is a fact and not an opinion?",
+     "o": [
+      "In the United Kingdom, more than sixty companies took part in a large experiment in 2022.",
+      "Companies that can do it should definitely try it.",
+      "Let's not present it as a solution for everyone.",
+      "Still, I want to warn against the idea of making the four-day week the new norm for everyone."
+     ],
+     "a": "In the United Kingdom, more than sixty companies took part in a large experiment in 2022."
+    },
+    {
+     "q": "What does 'een krappe arbeidsmarkt' mean in paragraph 2?",
+     "o": [
+      "There are few people available for the jobs there are.",
+      "There are too few jobs for all job seekers.",
+      "Salaries are very low.",
+      "People work in small offices."
+     ],
+     "a": "There are few people available for the jobs there are."
+    },
+    {
+     "q": "Which summary fits the text best?",
+     "o": [
+      "A four-day week can work in office jobs, but in care, education and transport the shortage would grow and people with hard jobs would be left behind.",
+      "A British experiment shows that the four-day week works for all companies.",
+      "The writer thinks nobody should work less, because there is already a lot of part-time work.",
+      "Office workers waste a lot of time, so meetings should be banned."
+     ],
+     "a": "A four-day week can work in office jobs, but in care, education and transport the shortage would grow and people with hard jobs would be left behind."
     }
    ]
   },
@@ -18602,6 +18800,105 @@
       "a condition"
      ],
      "a": "an addition"
+    }
+   ]
+  },
+  {
+   "level": "B1",
+   "title": "Cursussen in wijkcentrum De Brug",
+   "title_en": "Courses at community centre De Brug",
+   "text": "Cursusaanbod najaar - Wijkcentrum De Brug\n\nA. Nederlands praten aan tafel\nOefen Nederlands in een kleine groep onder leiding van een vrijwilliger. Elke woensdagavond van 19.30 tot 21.00 uur. Gratis. U hoeft zich niet aan te melden: kom gewoon langs.\n\nB. Computercursus voor beginners\nLeer e-mailen, internetbankieren en werken met DigiD. Vier lessen op maandagochtend van 10.00 tot 12.00 uur. Kosten: € 20, inclusief werkboek. Aanmelden bij de balie.\n\nC. Fietsles voor volwassenen\nNooit leren fietsen? Een fietsdocent helpt u in tien lessen op weg. Op zaterdagochtend op het plein achter het wijkcentrum. Fietsen en helmen zijn aanwezig. Kosten: € 35.\n\nD. Koken met kinderen\nOuders en kinderen van 6 tot 12 jaar koken samen een gezonde maaltijd en eten die daarna op. Woensdagmiddag van 14.00 tot 16.00 uur. € 5 per keer per gezin.\n\nE. Solliciteren: van cv tot gesprek\nU maakt een goed cv, schrijft een motivatiebrief en oefent een sollicitatiegesprek. Drie dinsdagavonden. Gratis voor mensen met een uitkering, anders € 15.\n\nMeer informatie? Kom naar de balie (maandag tot en met vrijdag, 9.00 tot 17.00 uur) of bel 010 - 266 31 90.",
+   "text_en": "Autumn courses - Community centre De Brug\n\nA. Speaking Dutch at the table\nPractise Dutch in a small group led by a volunteer. Every Wednesday evening from 7.30 to 9 pm. Free. You don't need to sign up: just drop in.\n\nB. Computer course for beginners\nLearn to e-mail, bank online and use DigiD. Four lessons on Monday mornings from 10 am to 12 pm. Cost: €20, including workbook. Sign up at the desk.\n\nC. Cycling lessons for adults\nNever learned to cycle? A cycling teacher helps you get started in ten lessons. On Saturday mornings on the square behind the community centre. Bikes and helmets are provided. Cost: €35.\n\nD. Cooking with children\nParents and children aged 6 to 12 cook a healthy meal together and then eat it. Wednesday afternoons from 2 to 4 pm. €5 per session per family.\n\nE. Applying for jobs: from CV to interview\nYou make a good CV, write a cover letter and practise a job interview. Three Tuesday evenings. Free for people on benefits, otherwise €15.\n\nMore information? Come to the desk (Monday to Friday, 9 am to 5 pm) or call 010 - 266 31 90.",
+   "questions": [
+    {
+     "q": "Amira werkt overdag en wil haar Nederlands verbeteren. Ze heeft weinig geld. Welke cursus past het best bij haar?",
+     "o": [
+      "A. Nederlands praten aan tafel",
+      "B. Computercursus voor beginners",
+      "D. Koken met kinderen",
+      "E. Solliciteren: van cv tot gesprek"
+     ],
+     "a": "A. Nederlands praten aan tafel",
+     "x": "<ul class=\"x-list\"><li>Amira werkt <b>overdag</b>: cursus A is 's avonds.</li><li>Ze wil <b>Nederlands</b> oefenen en heeft weinig geld: A is <b>gratis</b>.</li><li>Tip: zet de eisen van de persoon op een rij en streep af.</li></ul>",
+     "rule": "Welke tekst past bij wie"
+    },
+    {
+     "q": "Meneer Haddad heeft een uitkering en zoekt werk. Hij wil een goede brief leren schrijven. Wat kost de cursus die bij hem past?",
+     "o": [
+      "niets",
+      "€ 15",
+      "€ 20",
+      "€ 35"
+     ],
+     "a": "niets",
+     "x": "Cursus E (Solliciteren) gaat over het cv en de motivatiebrief. In de tekst staat: <i>Gratis voor mensen met een <b>uitkering</b></i>. Meneer Haddad heeft een uitkering, dus hij betaalt niets.",
+     "rule": "Welke tekst past bij wie"
+    },
+    {
+     "q": "Lisa wil met haar dochter van 8 iets leuks doen op woensdagmiddag. Welke cursus kiest ze?",
+     "o": [
+      "D. Koken met kinderen",
+      "A. Nederlands praten aan tafel",
+      "C. Fietsles voor volwassenen",
+      "B. Computercursus voor beginners"
+     ],
+     "a": "D. Koken met kinderen",
+     "x": "Cursus D is op <b>woensdagmiddag</b> en is voor ouders met kinderen van <b>6 tot 12 jaar</b>. Cursus A is woensdagavond en niet voor kinderen.",
+     "rule": "Welke tekst past bij wie"
+    },
+    {
+     "q": "Wat moet u doen als u de computercursus wilt volgen?",
+     "o": [
+      "u aanmelden bij de balie",
+      "gewoon op maandagochtend langskomen",
+      "een e-mail sturen naar het wijkcentrum",
+      "eerst een werkboek kopen in de winkel"
+     ],
+     "a": "u aanmelden bij de balie",
+     "x": "Bij cursus B staat: <i><b>Aanmelden bij de balie.</b></i> Gewoon langskomen kan alleen bij cursus A, en het werkboek zit al bij de prijs inbegrepen.",
+     "rule": "Wat moet u doen"
+    }
+   ],
+   "questions_en": [
+    {
+     "q": "Amira works during the day and wants to improve her Dutch. She has little money. Which course suits her best?",
+     "o": [
+      "A. Speaking Dutch at the table",
+      "B. Computer course for beginners",
+      "D. Cooking with children",
+      "E. Applying for jobs: from CV to interview"
+     ],
+     "a": "A. Speaking Dutch at the table"
+    },
+    {
+     "q": "Mr Haddad is on benefits and looking for work. He wants to learn to write a good letter. How much does the course that suits him cost?",
+     "o": [
+      "nothing",
+      "€15",
+      "€20",
+      "€35"
+     ],
+     "a": "nothing"
+    },
+    {
+     "q": "Lisa wants to do something fun with her 8-year-old daughter on Wednesday afternoon. Which course does she choose?",
+     "o": [
+      "D. Cooking with children",
+      "A. Speaking Dutch at the table",
+      "C. Cycling lessons for adults",
+      "B. Computer course for beginners"
+     ],
+     "a": "D. Cooking with children"
+    },
+    {
+     "q": "What do you have to do if you want to take the computer course?",
+     "o": [
+      "sign up at the desk",
+      "just come by on Monday morning",
+      "send an e-mail to the community centre",
+      "first buy a workbook in a shop"
+     ],
+     "a": "sign up at the desk"
     }
    ]
   }
@@ -48943,6 +49240,150 @@
    "model_en": "Every year around New Year hundreds of people are injured by fireworks, and this year the debate has started again. Should municipalities ban residents from setting off fireworks? I think so: a ban on consumer fireworks, with a professional fireworks display instead, is the best solution.\n\nFirstly, fireworks are dangerous. Every New Year, emergency departments treat people with burnt hands and damaged eyes. It is striking that many victims are bystanders, often children, who were not setting anything off themselves. Secondly, fireworks cause a lot of nuisance. Pets panic, older people do not dare go outside and in some neighbourhoods emergency workers are even pelted with fireworks. Moreover, cleaning up the damage costs municipalities millions of euros every year.\n\nOpponents think that fireworks are an old tradition, and that a small group who misbehave should not be allowed to spoil the celebration for everyone. I understand that argument, because for many families fireworks are part of New Year's Eve. Still, a ban need not mean the end of the tradition. A central fireworks display or a drone light show creates the same festive feeling, but safely and under supervision.\n\nIn short, the disadvantages of fireworks far outweigh the advantages. That is why I think all municipalities should ban consumer fireworks, so that everyone can start the new year safely."
   },
   {
+   "type": "schrijven",
+   "level": "B2",
+   "min": 60,
+   "title": "Zinnen afmaken B2: werk en studie",
+   "title_en": "Completing sentences B2: work and study",
+   "q": "Maak de zinnen af. Schrijf logische, hele zinnen.\n1. Aangezien de deadline morgen is, ...\n2. Ik kan je vrijdag helpen, tenzij ...\n3. Je mag een dag thuiswerken, mits ...\n4. Mijn collega werkt het liefst 's ochtends, terwijl ...\n5. Naarmate het examen dichterbij komt, ...\n6. De vergadering liep uit, waardoor ...",
+   "q_en": "Complete the sentences. Write logical, full sentences.\n1. Since the deadline is tomorrow, ...\n2. I can help you on Friday, unless ...\n3. You may work from home one day, provided that ...\n4. My colleague prefers to work in the morning, whereas ...\n5. The closer the exam gets, ...\n6. The meeting ran over, as a result of which ...",
+   "points": [
+    "Maak alle zes zinnen af",
+    "Het tweede deel moet logisch passen bij het verbindingswoord: aangezien = reden, tenzij = uitzondering, mits = voorwaarde, terwijl = tegenstelling",
+    "Na aangezien, tenzij, mits, terwijl, naarmate, zodra en waardoor staat het werkwoord achteraan",
+    "Begint de zin met een bijzin? Dan volgt eerst de persoonsvorm (Zodra ik meer weet, laat ik ...)"
+   ],
+   "points_en": [
+    "Complete all six sentences",
+    "The second part must fit the linking word logically: aangezien = reason, tenzij = exception, mits = condition, terwijl = contrast",
+    "After aangezien, tenzij, mits, terwijl, naarmate, zodra and waardoor the verb goes to the end",
+    "Does the sentence start with a subordinate clause? Then the finite verb comes first (Zodra ik meer weet, laat ik ...)"
+   ],
+   "words": [
+    {
+     "w": "aangezien",
+     "re": "\\baangezien\\b",
+     "en": "since, given that"
+    },
+    {
+     "w": "tenzij",
+     "re": "\\btenzij\\b",
+     "en": "unless"
+    },
+    {
+     "w": "mits",
+     "re": "\\bmits\\b",
+     "en": "provided that"
+    },
+    {
+     "w": "terwijl",
+     "re": "\\bterwijl\\b",
+     "en": "whereas, while"
+    },
+    {
+     "w": "naarmate",
+     "re": "\\bnaarmate\\b",
+     "en": "as, the more ..."
+    },
+    {
+     "w": "waardoor",
+     "re": "\\bwaardoor\\b",
+     "en": "as a result of which"
+    }
+   ],
+   "starters": [
+    "1. ... moeten we vandaag ...",
+    "2. ... tenzij mijn leidinggevende ...",
+    "3. ... mits je bereikbaar bent ...",
+    "4. ... terwijl ik ...",
+    "5. Naarmate het examen dichterbij komt, word ik ...",
+    "6. ... waardoor ik de trein ..."
+   ],
+   "starters_en": [
+    "1. ... we have to ... today",
+    "2. ... unless my manager ...",
+    "3. ... provided that you can be reached ...",
+    "4. ... whereas I ...",
+    "5. The closer the exam gets, the more I ...",
+    "6. ... as a result of which I ... the train"
+   ],
+   "model": "1. Aangezien de deadline morgen is, moeten we het verslag vandaag afmaken.\n2. Ik kan je vrijdag helpen, tenzij mijn leidinggevende me die dag nodig heeft.\n3. Je mag een dag thuiswerken, mits je tijdens werktijd telefonisch bereikbaar bent.\n4. Mijn collega werkt het liefst 's ochtends, terwijl ik 's middags veel beter kan nadenken.\n5. Naarmate het examen dichterbij komt, word ik zenuwachtiger.\n6. De vergadering liep uit, waardoor ik de trein van half zes miste.",
+   "model_en": "1. Since the deadline is tomorrow, we have to finish the report today.\n2. I can help you on Friday, unless my manager needs me that day.\n3. You may work from home one day, provided that you can be reached by phone during working hours.\n4. My colleague prefers to work in the morning, whereas I can think much better in the afternoon.\n5. The closer the exam gets, the more nervous I become.\n6. The meeting ran over, so I missed the half past five train.",
+   "x": "Op het B2-examen zijn de verbindingswoorden formeler dan op B1. Let op de betekenis (reden, voorwaarde, uitzondering, tegenstelling, gevolg) en op de woordvolgorde: in de bijzin staat het werkwoord achteraan."
+  },
+  {
+   "type": "schrijven",
+   "level": "B2",
+   "min": 60,
+   "title": "Zinnen afmaken B2: wonen en samenleving",
+   "title_en": "Completing sentences B2: housing and society",
+   "q": "Maak de zinnen af. Schrijf logische, hele zinnen.\n1. Zodra ik een vaste baan heb, ...\n2. Ondanks de hoge huurprijzen ...\n3. De gemeente heeft meer fietsenstallingen gebouwd, zodat ...\n4. Hoewel veel mensen het nieuwe plan steunen, ...\n5. Ik zou graag in de stad wonen, als ...\n6. Doordat steeds meer mensen thuiswerken, ...",
+   "q_en": "Complete the sentences. Write logical, full sentences.\n1. As soon as I have a permanent job, ...\n2. Despite the high rents ...\n3. The municipality has built more bicycle parking, so that ...\n4. Although many people support the new plan, ...\n5. I would like to live in the city, if ...\n6. Because more and more people work from home, ...",
+   "points": [
+    "Maak alle zes zinnen af",
+    "Het tweede deel moet logisch passen: zodra = tijd, ondanks = tegenstelling (+ zelfstandig naamwoord), zodat = doel of gevolg, hoewel = tegenstelling, als = voorwaarde, doordat = oorzaak",
+    "Na zodra, zodat, hoewel, als en doordat staat het werkwoord achteraan",
+    "Na ondanks komt geen bijzin maar een zelfstandig naamwoord, en dan de hoofdzin met inversie (Ondanks de hoge prijzen wil ik ...)"
+   ],
+   "points_en": [
+    "Complete all six sentences",
+    "The second part must fit logically: zodra = time, ondanks = contrast (+ noun), zodat = purpose or result, hoewel = contrast, als = condition, doordat = cause",
+    "After zodra, zodat, hoewel, als and doordat the verb goes to the end",
+    "After ondanks there is no subordinate clause but a noun, then the main clause with inversion (Ondanks de hoge prijzen wil ik ...)"
+   ],
+   "words": [
+    {
+     "w": "zodra",
+     "re": "\\bzodra\\b",
+     "en": "as soon as"
+    },
+    {
+     "w": "ondanks",
+     "re": "\\bondanks\\b",
+     "en": "despite"
+    },
+    {
+     "w": "zodat",
+     "re": "\\bzodat\\b",
+     "en": "so that"
+    },
+    {
+     "w": "hoewel",
+     "re": "\\bhoewel\\b",
+     "en": "although"
+    },
+    {
+     "w": "doordat",
+     "re": "\\bdoordat\\b",
+     "en": "because (cause)"
+    },
+    {
+     "w": "toch",
+     "re": "\\btoch\\b",
+     "en": "still, nevertheless"
+    }
+   ],
+   "starters": [
+    "1. Zodra ik een vaste baan heb, ga ik ...",
+    "2. Ondanks de hoge huurprijzen wil ik ...",
+    "3. ... zodat minder mensen ...",
+    "4. Hoewel ..., zijn er toch ...",
+    "5. ... als ik een betaalbare woning ...",
+    "6. Doordat steeds meer mensen thuiswerken, ..."
+   ],
+   "starters_en": [
+    "1. As soon as I have a permanent job, I will ...",
+    "2. Despite the high rents I want ...",
+    "3. ... so that fewer people ...",
+    "4. Although ..., there are still ...",
+    "5. ... if I ... an affordable home",
+    "6. Because more and more people work from home, ..."
+   ],
+   "model": "1. Zodra ik een vaste baan heb, ga ik op zoek naar een eigen huis.\n2. Ondanks de hoge huurprijzen wil ik toch graag in Amsterdam blijven wonen.\n3. De gemeente heeft meer fietsenstallingen gebouwd, zodat er minder fietsen op de stoep staan.\n4. Hoewel veel mensen het nieuwe plan steunen, zijn er toch ook bewoners die bezwaar maken.\n5. Ik zou graag in de stad wonen, als ik daar een betaalbare woning kon vinden.\n6. Doordat steeds meer mensen thuiswerken, is het 's ochtends minder druk op de weg.",
+   "model_en": "1. As soon as I have a permanent job, I will look for a home of my own.\n2. Despite the high rents, I still want to keep living in Amsterdam.\n3. The municipality has built more bicycle parking, so that fewer bikes are on the pavement.\n4. Although many people support the new plan, there are still residents who object.\n5. I would like to live in the city, if I could find an affordable home there.\n6. Because more and more people work from home, the roads are less busy in the morning.",
+   "x": "Op het B2-examen zijn de verbindingswoorden formeler dan op B1. Let op de betekenis (reden, voorwaarde, uitzondering, tegenstelling, gevolg) en op de woordvolgorde: in de bijzin staat het werkwoord achteraan."
+  },
+  {
    "type": "spreken",
    "title": "Vertel: je eerste week in Nederland",
    "level": "B1",
@@ -76006,5 +76447,107 @@
    "x": "<ul class=\"x-list\"><li><b>iets goed voor elkaar hebben</b> = alles goed geregeld hebben: <i>to have things well arranged</i>.</li><li>Ook: <b>iets voor elkaar krijgen</b> = <i>to manage to do something</i>.</li></ul>",
    "rule": "Uitgaan naar: mijn voorkeur gaat uit naar"
   }
- ]
+ ],
+ "de_het_en": {
+  "huis": "house",
+  "boek": "book",
+  "kind": "child",
+  "meisje": "girl",
+  "water": "water",
+  "weer": "weather",
+  "werk": "work",
+  "geld": "money",
+  "eten": "food",
+  "land": "country",
+  "jaar": "year",
+  "uur": "hour",
+  "woord": "word",
+  "bed": "bed",
+  "raam": "window",
+  "dak": "roof",
+  "bureau": "desk, office",
+  "station": "station",
+  "park": "park",
+  "plan": "plan",
+  "probleem": "problem",
+  "idee": "idea",
+  "examen": "exam",
+  "verhaal": "story",
+  "gesprek": "conversation",
+  "bedrijf": "company",
+  "onderzoek": "research",
+  "doel": "goal",
+  "resultaat": "result",
+  "gevolg": "consequence",
+  "besluit": "decision",
+  "beleid": "policy",
+  "gezin": "family (household)",
+  "gevoel": "feeling",
+  "risico": "risk",
+  "voordeel": "advantage",
+  "nadeel": "disadvantage",
+  "nieuws": "news",
+  "artikel": "article",
+  "verkeer": "traffic",
+  "ziekenhuis": "hospital",
+  "museum": "museum",
+  "centrum": "centre",
+  "systeem": "system",
+  "programma": "programme",
+  "product": "product",
+  "belang": "importance, interest",
+  "antwoord": "answer",
+  "milieu": "environment",
+  "onderwijs": "education",
+  "tafel": "table",
+  "stoel": "chair",
+  "auto": "car",
+  "fiets": "bicycle",
+  "man": "man",
+  "vrouw": "woman",
+  "stad": "city",
+  "straat": "street",
+  "winkel": "shop",
+  "school": "school",
+  "baan": "job",
+  "vraag": "question",
+  "oplossing": "solution",
+  "gezondheid": "health",
+  "maatschappij": "society",
+  "regering": "government",
+  "vakantie": "holiday",
+  "keuken": "kitchen",
+  "deur": "door",
+  "krant": "newspaper",
+  "mening": "opinion",
+  "ervaring": "experience",
+  "ontwikkeling": "development",
+  "toekomst": "future",
+  "gemeente": "municipality",
+  "buurt": "neighbourhood",
+  "kans": "chance",
+  "reden": "reason",
+  "taal": "language",
+  "les": "lesson",
+  "tijd": "time",
+  "week": "week",
+  "dag": "day",
+  "maand": "month",
+  "wereld": "world",
+  "natuur": "nature",
+  "computer": "computer",
+  "koffie": "coffee",
+  "melk": "milk",
+  "kamer": "room",
+  "trein": "train",
+  "bus": "bus",
+  "betekenis": "meaning",
+  "uitstoot": "emissions",
+  "maatregel": "measure",
+  "omgeving": "surroundings",
+  "samenleving": "society",
+  "gemeenschap": "community",
+  "verandering": "change",
+  "cultuur": "culture"
+ }
 }
