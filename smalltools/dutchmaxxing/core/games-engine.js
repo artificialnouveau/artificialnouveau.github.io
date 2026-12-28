@@ -424,8 +424,37 @@
   };
   // the word an item is about, for the a-z split (the key holds it: voc:aanraken, imp:eten)
   const sortText = it => String(it.key || '').replace(/^[^:]*:/, '').replace(/^(de|het|zich|een) /i, '').replace(/^[^a-zà-ÿ]+/i, '').toLowerCase();
-  const cutLabs = labs => (labs.length > 3 ? labs.slice(0, 3).join(', ') + ' en meer' : labs.join(', '));
-  function deelGroups(items, data) {
+  // themes by meaning (data/themes.json: word -> theme id), so a part is about one subject
+  let THEMES = null;
+  const themesReady = () => THEMES ? Promise.resolve(THEMES) : fetchJSON('data/themes.json').then(t => {
+    const words = new Map(); Object.entries(t.words || {}).forEach(([w, id]) => words.set(w.toLowerCase(), id));
+    return (THEMES = { names: t.names || {}, words });
+  }).catch(() => (THEMES = { names: {}, words: new Map() }));
+  const bare = w => String(w || '').replace(/<[^>]+>/g, '').replace(/_/g, ' ').replace(/\s*\(.*?\)\s*/g, ' ').replace(/[.,!?;:"']/g, '').trim().toLowerCase();
+  function themeOf(it) {
+    if (!THEMES || !THEMES.words.size) return null;
+    const W = THEMES.words, p = it.pair || (it.typed && it.typed.pair) || {};
+    const key = String(it.key || '').replace(/^[^:]*:/, '');
+    const hint = (/q-hint">\(([^,)<]+)/.exec(it.q || '') || [])[1], bold = (/<b>([^<]+)<\/b>/.exec(it.x || '') || [])[1];
+    for (const c of [p.nl, key, hint, bold, it.show, Array.isArray(it.a) ? it.a[0] : it.a]) {
+      const w = bare(c); if (!w || w.includes('___')) continue;
+      for (const v of [w, w.replace(/^(de|het|een|zich|iets|iemand) /, ''), w.replace(/^zich /, '')]) if (W.has(v)) return W.get(v);
+    }
+    return null;
+  }
+  // topics already grouped by meaning keep their own groups (verb families, signal words)
+  const RULE_FIRST = new Set(['combinaties', 'schrijven']);
+  const THEME_ORDER = ['4', '3', '2', '11', '1', '7', '5', '6', '8', '9', '10', '12'];
+  const cutLabs = labs => (labs.length > 4 ? labs.slice(0, 4).join(' · ') + ' · meer' : labs.join(' · '));
+  function deelGroups(items, data, gid) {
+    // first choice: themes by meaning, when nearly every item has one
+    if (!RULE_FIRST.has(gid)) {
+      const th = items.map(themeOf);
+      if (th.filter(x => x != null).length >= items.length * 0.75) {
+        const m = new Map(); items.forEach((it, i) => { const k = th[i] != null ? (THEMES.names[th[i]] || 'Overige') : 'Overige'; (m.get(k) || m.set(k, []).get(k)).push(it); });
+        return m;
+      }
+    }
     const rules = items.map(it => String(it.rule || '').replace(/<[^>]+>/g, '').trim());
     const nRules = new Set(rules).size;
     if (nRules >= 2 && nRules <= items.length / 4) {
@@ -455,7 +484,7 @@
       const { g, t } = partOf(ref); if (!t) return;
       let items = []; try { items = itemsFor(g, data, t.id); } catch (e) {}
       items = items.filter(it => it.kind !== 'opdracht' && !seen.has(it.key) && seen.add(it.key));
-      if (items.length) { total += items.length; topics.push({ lab: shortLab(t, g.id), items }); }
+      if (items.length) { total += items.length; topics.push({ lab: shortLab(t, g.id), gid: g.id, items }); }
     });
     const delen = [];
     if (total > DEEL_FROM) {
@@ -470,18 +499,21 @@
         flush();
         const items = tp.items.slice().sort((a, b) => (a.key < b.key ? -1 : a.key > b.key ? 1 : 0));
         const units = [];
-        [...deelGroups(items, data)].sort((a, b) => a[0].localeCompare(b[0], 'nl')).forEach(([glab, list]) => {
+        // related themes sit next to each other, so small ones that are put together still belong together
+        const rank = lab => { const i = THEME_ORDER.indexOf(Object.keys(THEMES ? THEMES.names : {}).find(k => THEMES.names[k] === lab)); return i < 0 ? (lab === 'Overige' ? 99 : 50) : i; };
+        [...deelGroups(items, data, tp.gid)].sort((a, b) => rank(a[0]) - rank(b[0]) || a[0].localeCompare(b[0], 'nl')).forEach(([glab, list]) => {
           list = list.slice().sort((a, b) => sortText(a).localeCompare(sortText(b), 'nl'));
           const n = Math.ceil(list.length / DEEL_MAX), size = Math.ceil(list.length / n);
           for (let k = 0; k < n; k++) {
             const part = list.slice(k * size, (k + 1) * size); if (!part.length) continue;
-            const az = n > 1 ? sortText(part[0]).charAt(0) + ' tot ' + sortText(part[part.length - 1]).charAt(0) : '';
-            units.push({ lab: [glab, az].filter(Boolean).join(', ') || tp.lab, items: part });
+            const nr = n > 1 ? (k + 1) + ' van ' + n : '';
+            units.push({ lab: (glab ? glab + (nr ? ' (' + nr + ')' : '') : nr) || tp.lab, items: part });
           }
         });
         // small neighbouring groups of one subtopic go together (Bijwoorden with Uitdrukkingen)
         const packed = [];
         units.forEach(u => { const last = packed[packed.length - 1]; if (last && last.items.length + u.items.length <= DEEL_MAX && (last.items.length < 40 || u.items.length < 40)) { last.labs.push(u.lab); last.items = last.items.concat(u.items); } else packed.push({ labs: [u.lab], items: u.items }); });
+        if (packed.length > 1 && packed[packed.length - 1].items.length < 20) { const t = packed.pop(), l = packed[packed.length - 1]; l.labs.push(...t.labs); l.items = l.items.concat(t.items); }
         packed.forEach(u => delen.push({ lab: cutLabs(u.labs), grp: tp.lab, items: u.items }));
       });
       flush();
@@ -492,7 +524,7 @@
   }
   async function fillDelen(box) {
     const row = ALL_ROWS().find(r => slugOf(r.title) === box.dataset.delen); if (!row) return;
-    let data; try { data = await loadAll(); } catch (e) { return; }
+    let data; try { data = await loadAll(); await themesReady(); } catch (e) { return; }
     const delen = cardDelen(row, data);
     if (!delen.length) { box.innerHTML = ''; return; }
     const line = (d, i) => { const c = trackCounts(d.items); return '<li><a class="btn btn-small btn-ghost" href="#/kaart/' + box.dataset.delen + '/deel/' + (i + 1) + '">Deel ' + (i + 1) + '</a> <span class="sk-deel-lab">' + esc(d.lab) + '</span> <span class="hf-seen"><b>' + c.had + '</b>/' + c.total + ' gezien</span></li>'; };
@@ -532,6 +564,7 @@
     const oneTask = l => (l[0] && l[0].engine === 'opdracht' ? l.slice(0, 1) : l); // one exam task, so the round keeps its length
     let lists = (test && testKind === 'groep' ? test.rows.map(r => takeTurns(r.parts.map(partList).map(oneTask).filter(l => l.length), 99)) : row.parts.map(partList).map(oneTask)).filter(l => l.length);
     // one part (deel) of a big card: only its questions
+    if (!test && deel) await themesReady();
     const dl = !test && deel ? cardDelen(row, data)[deel - 1] : null;
     if (deel && !dl) { location.hash = '#/'; return; }
     if (dl) lists = lists.map(l => l.filter(it => dl.keys.has(it.key))).filter(l => l.length);
