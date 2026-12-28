@@ -67527,6 +67527,116 @@
    ],
    "model": "Hoi, heb je even? Ik wil je iets vragen. Op zich vind ik het niet erg dat jullie de fietsen binnen zetten, maar de gang is nu zo vol dat ik er met mijn boodschappen bijna niet langs kan. Dat is best vervelend. Zou je de fietsen misschien in de fietsenstalling achter de flat willen zetten? Of zouden we er samen voor kunnen zorgen dat er in elk geval een pad vrij blijft? Ik zou het fijn vinden als we een beetje rekening met elkaar houden. Bedankt voor je begrip!",
    "x": "Bij een beleefd verzoek: begin vriendelijk, leg het probleem uit zonder te verwijten en gebruik zou(den) + willen / kunnen. Op zich vind ik het niet erg, maar ... maakt je kritiek zachter."
+  },
+  {
+   "type": "schrijven",
+   "title": "E-mail aan de auteurs: schelden en scheldwoorden in de les",
+   "q": "Opdracht 16. Schrijf een e-mail aan Berna en Ronald, de auteurs van Nederlands op niveau. Leg uit waarom je het wel of juist niet nodig vindt om in een taalboek aandacht te besteden aan schelden en scheldwoorden. Schrijf ongeveer 120 woorden.",
+   "points": [
+    "Een aanhef en de aanleiding: in jullie boek besteden jullie aandacht aan ...",
+    "Je mening: wel of niet nodig",
+    "Twee argumenten, met een voorbeeld",
+    "Een slotzin en een afsluiting"
+   ],
+   "min": 110,
+   "words": [
+    {
+     "w": "aandacht besteden aan",
+     "re": "\\baandacht\\b.{0,40}\\bbe?steed\\w*|\\bbeste(ed|edt|den|edde|edden)\\b.{0,40}\\baandacht\\b"
+    },
+    {
+     "w": "schelden / het scheldwoord",
+     "re": "\\b(ge)?scheld\\w*|\\bschold\\w*|\\bscheldwoord\\w*"
+    },
+    {
+     "w": "vloeken",
+     "re": "\\b(ge)?vloek\\w*"
+    },
+    {
+     "w": "zich ergeren aan",
+     "re": "\\berger\\w*"
+    },
+    {
+     "w": "ten eerste",
+     "re": "\\bten eerste\\b"
+    },
+    {
+     "w": "bovendien",
+     "re": "\\bbovendien\\b"
+    },
+    {
+     "w": "kortom",
+     "re": "\\bkortom\\b"
+    }
+   ],
+   "starters": [
+    "Beste Berna en Ronald,",
+    "In jullie boek Nederlands op niveau besteden jullie aandacht aan schelden en scheldwoorden.",
+    "Ik vind dat ...",
+    "Ten eerste ...",
+    "Bovendien ...",
+    "Kortom, ...",
+    "Met vriendelijke groet,"
+   ],
+   "model": "Beste Berna en Ronald,\n\nIn jullie boek Nederlands op niveau besteden jullie aandacht aan schelden en scheldwoorden. Ik vind dat een goed idee.\n\nTen eerste hoor je op straat, in de trein en op televisie regelmatig scheldwoorden. Als je niet weet wat ze betekenen, begrijp je niet hoe ernstig een situatie is. Vorige week schold een man in de bus tegen de chauffeur. Dankzij jullie hoofdstuk begreep ik meteen dat hij erg boos was. Bovendien leer je zo het verschil tussen schelden en vloeken, en welke woorden je beter nooit kunt gebruiken. Veel Nederlanders ergeren zich namelijk aan vloeken met ziektes.\n\nKortom, ik hoef de woorden niet zelf te gebruiken, maar ik wil ze wel begrijpen.\n\nMet vriendelijke groet,\n\nAmira Haddad",
+   "x": "Een e-mail met een mening: noem de aanleiding, geef je mening en twee argumenten met een voorbeeld, en sluit af met kortom. Aan auteurs die je niet kent schrijf je vriendelijk maar niet te formeel: Beste ... en jullie mag."
+  },
+  {
+   "type": "schrijven",
+   "title": "Is internet de nieuwe kerk?",
+   "q": "Vroeger gingen veel Nederlanders elke zondag naar de kerk. Nu zijn veel mensen altijd en overal online. Sommigen zeggen: internet is de nieuwe kerk. Schrijf een tekst van ongeveer 150 woorden. Vergelijk vroeger en nu op minstens drie punten (bijvoorbeeld gemeenschap, rituelen, leiders, steun) en geef je mening.",
+   "points": [
+    "Een inleiding met de stelling",
+    "Minstens drie vergelijkingen tussen vroeger (de kerk) en nu (internet)",
+    "Gebruik vroeger ..., nu ... en net als / zoals",
+    "Je eigen mening en een conclusie"
+   ],
+   "min": 130,
+   "words": [
+    {
+     "w": "vroeger ... nu",
+     "re": "\\bvroeger\\b"
+    },
+    {
+     "w": "net als / zoals",
+     "re": "\\b(net als|zoals)\\b"
+    },
+    {
+     "w": "de gemeenschap",
+     "re": "\\bgemeenschap\\w*"
+    },
+    {
+     "w": "het ritueel",
+     "re": "\\britue(el|elen|le)\\b"
+    },
+    {
+     "w": "telkens",
+     "re": "\\btelkens\\b"
+    },
+    {
+     "w": "verslaafd zijn aan",
+     "re": "\\bverslaa?f\\w*|\\bverslaving\\w*"
+    },
+    {
+     "w": "op zich",
+     "re": "\\bop zich\\b"
+    },
+    {
+     "w": "kortom",
+     "re": "\\bkortom\\b"
+    }
+   ],
+   "starters": [
+    "Vroeger gingen veel mensen naar de kerk, nu ...",
+    "Net als vroeger in de kerk ...",
+    "Een tweede overeenkomst is ...",
+    "Vroeger luisterden mensen naar ..., nu volgen ze ...",
+    "Toch is er ook een groot verschil: ...",
+    "Op zich ..., maar ...",
+    "Kortom, ..."
+   ],
+   "model": "Vroeger gingen veel Nederlanders elke zondag naar de kerk. Nu zijn veel mensen altijd en overal online. Is internet de nieuwe kerk?\n\nIn de kerk vonden mensen een gemeenschap en vrienden. Nu vinden ze die in online groepen. Ook rituelen bestaan nog steeds: vroeger bad men voor het eten, nu check ik elke ochtend en elke avond mijn telefoon. Het is een soort dagelijks ritueel geworden. Vroeger luisterden mensen naar een dominee of een priester, nu volgen veel mensen influencers die hun vertellen hoe ze moeten leven. En net als vroeger in de kerk delen mensen hun problemen en krijgen ze steun van anderen.\n\nToch is er ook een groot verschil. Een kerkdienst duurde een uur, maar op internet kijken we telkens weer, en sommige mensen raken er echt verslaafd aan.\n\nOp zich vind ik de vergelijking dus terecht, maar internet is wel veel minder rustig. Kortom, internet lijkt op een kerk, maar een kerk zonder sluitingstijd.",
+   "x": "Bij een vergelijking: noem steeds een punt, zeg hoe het vroeger was en hoe het nu is (vroeger ..., nu ...), en gebruik net als / zoals voor wat hetzelfde is. Eindig met je mening. Let op: men bad (bidden), mensen volgen influencers die hun (niet hen) vertellen hoe ze moeten leven."
   }
  ],
  "zin_vervoegen_h2": [
@@ -67921,6 +68031,45 @@
    "x": "<b>ik</b> wordt het lijdend voorwerp: <b>mij</b> of <b>me</b>. <b>ben aangesproken</b> wordt <b>heeft aangesproken</b>.",
    "en": "A police officer spoke to me on the pavement.",
    "rule": "Ik wordt mij / me"
+  },
+  {
+   "q": "Er moeten meer regels opgesteld worden. (maak er een actieve zin van, met men)",
+   "a": [
+    "Men moet meer regels opstellen.",
+    "We moeten meer regels opstellen."
+   ],
+   "show": "Men moet meer regels opstellen.",
+   "x": "Geen <b>door</b> in de passieve zin: in de actieve zin wordt het onderwerp <b>men</b> (of we, ze). De modaal blijft: moet + infinitief achteraan.",
+   "en": "People need to draw up more rules."
+  },
+  {
+   "q": "De fietsen kunnen bij het station snel ergens worden neergezet. (maak er een actieve zin van, met je)",
+   "a": [
+    "Je kunt de fietsen bij het station snel ergens neerzetten.",
+    "Je kunt bij het station de fietsen snel ergens neerzetten."
+   ],
+   "show": "Je kunt de fietsen bij het station snel ergens neerzetten.",
+   "x": "Geen <b>door</b>: kies een algemeen onderwerp (je, men). <b>kunnen worden neergezet</b> wordt <b>kunt ... neerzetten</b>.",
+   "en": "You can quickly park your bike somewhere at the station."
+  },
+  {
+   "q": "Er worden steeds meer vrijliggende fietspaden aangelegd. (maak er een actieve zin van, met de gemeente)",
+   "a": [
+    "De gemeente legt steeds meer vrijliggende fietspaden aan."
+   ],
+   "show": "De gemeente legt steeds meer vrijliggende fietspaden aan.",
+   "x": "<b>worden aangelegd</b> (presens passief) wordt <b>legt ... aan</b> (presens actief, scheidbaar).",
+   "en": "The council is building more and more separate cycle paths."
+  },
+  {
+   "q": "Sommige borden worden door fietsers genegeerd. (maak er een actieve zin van)",
+   "a": [
+    "Fietsers negeren sommige borden.",
+    "Sommige borden negeren fietsers."
+   ],
+   "show": "Fietsers negeren sommige borden.",
+   "x": "Na <b>door</b>: fietsers = het onderwerp. <b>worden genegeerd</b> wordt <b>negeren</b> (presens, meervoud).",
+   "en": "Cyclists ignore some signs."
   }
  ],
  "oude_naamval": [
@@ -70978,6 +71127,1772 @@
    "x": "<b>dat</b>: een feit, nu (het is zo koud). <s>om</s> kan niet: er staat een eigen onderwerp (het).",
    "en": "I hate that it's so cold today.",
    "rule": "Er + voorzetsel: om of dat?"
+  }
+ ],
+ "woord_verschil": [
+  {
+   "words": [
+    {
+     "w": "besteden aan",
+     "pat": "+ thing or activity",
+     "ex": [
+      [
+       "Ik besteed veel tijd aan mijn huiswerk.",
+       "I put a lot of time into my homework."
+      ],
+      [
+       "Ik besteed veel geld aan kleding.",
+       "I spend a lot of money on clothes."
+      ]
+     ],
+     "m": [
+      "besteden aan",
+      "besteden"
+     ]
+    },
+    {
+     "w": "doorbrengen",
+     "pat": "+ place, met + person, or met + activity",
+     "ex": [
+      [
+       "Ik breng de zomer in Spanje door.",
+       "I spend the summer in Spain."
+      ],
+      [
+       "Ik breng het weekend met mijn familie door.",
+       "I spend the weekend with my family."
+      ],
+      [
+       "Ik breng veel tijd door met lezen.",
+       "I spend a lot of time reading."
+      ]
+     ],
+     "m": [
+      "doorbrengen met",
+      "doorbrengen"
+     ]
+    },
+    {
+     "w": "uitgeven aan",
+     "pat": "+ money only",
+     "ex": [
+      [
+       "Ze geeft te veel geld uit aan kleren.",
+       "She spends too much money on clothes."
+      ]
+     ],
+     "m": [
+      "uitgeven",
+      "uitgeven aan"
+     ]
+    }
+   ]
+  },
+  {
+   "words": [
+    {
+     "w": "afleiden uit",
+     "pat": "+ a fact or behaviour: to conclude",
+     "ex": [
+      [
+       "Uit zijn gedrag kun je afleiden dat hij haast heeft.",
+       "From his behaviour you can tell he's in a hurry."
+      ]
+     ],
+     "m": [
+      "afleiden uit"
+     ]
+    },
+    {
+     "w": "afleiden",
+     "pat": "+ a person: to distract",
+     "ex": [
+      [
+       "Laat je niet afleiden door je telefoon.",
+       "Don't let your phone distract you."
+      ]
+     ],
+     "m": [
+      "afleiden"
+     ]
+    },
+    {
+     "w": "afgeleid zijn van",
+     "pat": "+ a word or language: to be derived from",
+     "ex": [
+      [
+       "Het woord 'televisie' is afgeleid van het Grieks.",
+       "The word 'television' is derived from Greek."
+      ]
+     ],
+     "m": [
+      "afleiden van"
+     ]
+    }
+   ]
+  },
+  {
+   "words": [
+    {
+     "w": "de overkant",
+     "pat": "+ van een straat, gracht of rivier: the opposite side",
+     "ex": [
+      [
+       "Hij woont aan de overkant van de gracht.",
+       "He lives on the other side of the canal."
+      ]
+     ],
+     "m": [
+      "de overkant"
+     ]
+    },
+    {
+     "w": "de andere kant",
+     "pat": "+ something with two sides",
+     "ex": [
+      [
+       "Draai het blad om, de andere kant is leeg.",
+       "Turn the sheet over, the other side is blank."
+      ]
+     ]
+    },
+    {
+     "w": "aan de andere kant",
+     "pat": "in an argument: on the other hand",
+     "ex": [
+      [
+       "Het is duur, maar aan de andere kant is het heel goed.",
+       "It's expensive, but on the other hand it's very good."
+      ]
+     ],
+     "m": [
+      "aan de andere kant"
+     ]
+    }
+   ]
+  },
+  {
+   "words": [
+    {
+     "w": "schelden",
+     "pat": "op / tegen + a person: to call names",
+     "ex": [
+      [
+       "Hij scheldt op iedereen die langzaam fietst.",
+       "He calls everyone who cycles slowly names."
+      ]
+     ],
+     "m": [
+      "schelden"
+     ]
+    },
+    {
+     "w": "uitschelden",
+     "pat": "iemand uitschelden voor + a name",
+     "ex": [
+      [
+       "Ze schold hem uit voor idioot.",
+       "She called him an idiot."
+      ]
+     ],
+     "m": [
+      "uitschelden"
+     ]
+    },
+    {
+     "w": "vloeken",
+     "pat": "no person: to swear (often with God or a disease)",
+     "ex": [
+      [
+       "Hij vloekte toen hij met de hamer op zijn duim sloeg.",
+       "He swore when he hit his thumb with the hammer."
+      ]
+     ],
+     "m": [
+      "vloeken"
+     ]
+    }
+   ]
+  },
+  {
+   "words": [
+    {
+     "w": "kijken naar",
+     "pat": "+ anything: to look at, to watch",
+     "ex": [
+      [
+       "We kijken naar het nieuws.",
+       "We're watching the news."
+      ]
+     ],
+     "m": [
+      "kijken naar"
+     ]
+    },
+    {
+     "w": "staren naar",
+     "pat": "+ something, long and without moving: to stare at",
+     "ex": [
+      [
+       "Hij staarde urenlang naar zijn scherm.",
+       "He stared at his screen for hours."
+      ]
+     ],
+     "m": [
+      "staren naar",
+      "staren"
+     ]
+    }
+   ]
+  },
+  {
+   "words": [
+    {
+     "w": "het verstand",
+     "pat": "the mind, reason",
+     "ex": [
+      [
+       "Gebruik je gezonde verstand.",
+       "Use your common sense."
+      ]
+     ],
+     "m": [
+      "het verstand"
+     ]
+    },
+    {
+     "w": "verstandig",
+     "pat": "adjective: sensible, wise",
+     "ex": [
+      [
+       "Het is verstandig om een jas mee te nemen.",
+       "It's sensible to take a coat."
+      ]
+     ],
+     "m": [
+      "(on)verstandig",
+      "verstandig"
+     ]
+    },
+    {
+     "w": "verstand hebben van",
+     "pat": "+ a subject: to know about",
+     "ex": [
+      [
+       "Ik heb geen verstand van auto's.",
+       "I don't know anything about cars."
+      ]
+     ],
+     "m": [
+      "verstand hebben van"
+     ]
+    }
+   ]
+  },
+  {
+   "words": [
+    {
+     "w": "haast hebben",
+     "pat": "de haast: to be in a hurry",
+     "ex": [
+      [
+       "Ik heb haast, mijn trein vertrekt zo.",
+       "I'm in a hurry, my train leaves soon."
+      ]
+     ],
+     "m": [
+      "de haast"
+     ]
+    },
+    {
+     "w": "zich haasten",
+     "pat": "reflexive verb: to hurry",
+     "ex": [
+      [
+       "Haast je, we zijn laat!",
+       "Hurry up, we're late!"
+      ]
+     ],
+     "m": [
+      "zich haasten"
+     ]
+    },
+    {
+     "w": "haastig",
+     "pat": "adjective or adverb: hasty, hurriedly",
+     "ex": [
+      [
+       "Hij at haastig zijn ontbijt op.",
+       "He ate his breakfast hurriedly."
+      ]
+     ],
+     "m": [
+      "haastig"
+     ]
+    },
+    {
+     "w": "haast",
+     "pat": "+ geen, niet, alles, een getal: almost (= bijna)",
+     "ex": [
+      [
+       "Ik heb haast geen contant geld meer.",
+       "I have almost no cash left."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "words": [
+    {
+     "w": "onthouden",
+     "pat": "+ information you keep in your head",
+     "ex": [
+      [
+       "Kun je mijn nummer onthouden?",
+       "Can you remember my number?"
+      ]
+     ],
+     "m": [
+      "onthouden"
+     ]
+    },
+    {
+     "w": "zich herinneren",
+     "pat": "+ something from the past",
+     "ex": [
+      [
+       "Ik herinner me mijn eerste schooldag nog goed.",
+       "I still remember my first day at school well."
+      ]
+     ],
+     "m": [
+      "zich herinneren"
+     ]
+    },
+    {
+     "w": "herinneren aan",
+     "pat": "iemand + aan iets: to remind",
+     "ex": [
+      [
+       "Herinner me eraan dat ik de dokter moet bellen.",
+       "Remind me that I have to call the doctor."
+      ]
+     ],
+     "m": [
+      "herinneren aan"
+     ]
+    }
+   ]
+  },
+  {
+   "words": [
+    {
+     "w": "boeien",
+     "pat": "+ a person: to fascinate, to grip",
+     "ex": [
+      [
+       "Die film boeide me niet.",
+       "That film didn't grip me."
+      ]
+     ],
+     "m": [
+      "boeien"
+     ]
+    },
+    {
+     "w": "boeiend",
+     "pat": "adjective: fascinating",
+     "ex": [
+      [
+       "Het was een boeiend gesprek.",
+       "It was a fascinating conversation."
+      ]
+     ],
+     "m": [
+      "boeiend"
+     ]
+    },
+    {
+     "w": "geboeid",
+     "pat": "listening or watching: fascinated. Also: in handcuffs",
+     "ex": [
+      [
+       "Ik luisterde geboeid naar haar verhaal.",
+       "I listened to her story, fascinated."
+      ],
+      [
+       "De inbreker werd geboeid.",
+       "The burglar was handcuffed."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "words": [
+    {
+     "w": "zich ergeren aan",
+     "pat": "ik + aan iets: to be annoyed by",
+     "ex": [
+      [
+       "Ik erger me aan harde muziek in de trein.",
+       "Loud music on the train annoys me."
+      ]
+     ],
+     "m": [
+      "zich ergeren aan"
+     ]
+    },
+    {
+     "w": "irriteren",
+     "pat": "iets + iemand: to irritate",
+     "ex": [
+      [
+       "Zijn gedrag irriteert me.",
+       "His behaviour irritates me."
+      ]
+     ],
+     "m": [
+      "irriteren"
+     ]
+    },
+    {
+     "w": "de ergernis",
+     "pat": "noun: the annoyance",
+     "ex": [
+      [
+       "Tot mijn ergernis was de bus weer te laat.",
+       "To my annoyance the bus was late again."
+      ]
+     ],
+     "m": [
+      "de ergernis"
+     ]
+    }
+   ]
+  },
+  {
+   "words": [
+    {
+     "w": "beslist",
+     "pat": "adverb: definitely",
+     "ex": [
+      [
+       "Ik kom beslist naar je feest.",
+       "I'll definitely come to your party."
+      ]
+     ],
+     "m": [
+      "beslist"
+     ]
+    },
+    {
+     "w": "besluiten",
+     "pat": "om ... te: to decide (after thinking)",
+     "ex": [
+      [
+       "Ik heb besloten om te verhuizen.",
+       "I've decided to move."
+      ]
+     ],
+     "m": [
+      "besluiten"
+     ]
+    },
+    {
+     "w": "beslissen",
+     "pat": "over + a question: to decide (who has the power)",
+     "ex": [
+      [
+       "De rechter beslist over de zaak.",
+       "The judge decides on the case."
+      ]
+     ],
+     "m": [
+      "beslissen"
+     ]
+    }
+   ]
+  },
+  {
+   "words": [
+    {
+     "w": "tekortkomen",
+     "pat": "iets tekortkomen (separable): to be short of",
+     "ex": [
+      [
+       "Ik kom tijd tekort.",
+       "I'm short of time."
+      ]
+     ],
+     "m": [
+      "tekortkomen"
+     ]
+    },
+    {
+     "w": "te kort",
+     "pat": "adjective: too short",
+     "ex": [
+      [
+       "Deze broek is te kort.",
+       "These trousers are too short."
+      ]
+     ]
+    },
+    {
+     "w": "een tekort aan",
+     "pat": "+ noun: a shortage of",
+     "ex": [
+      [
+       "Er is een tekort aan leraren.",
+       "There's a shortage of teachers."
+      ]
+     ],
+     "m": [
+      "het tekort",
+      "een tekort aan"
+     ]
+    }
+   ]
+  },
+  {
+   "words": [
+    {
+     "w": "zich iets voorstellen",
+     "pat": "to imagine",
+     "ex": [
+      [
+       "Ik kan me dat niet voorstellen.",
+       "I can't imagine that."
+      ]
+     ],
+     "m": [
+      "zich voorstellen"
+     ]
+    },
+    {
+     "w": "zich voorstellen aan",
+     "pat": "+ a person: to introduce yourself",
+     "ex": [
+      [
+       "Mag ik me even voorstellen? Ik ben Sara.",
+       "May I introduce myself? I'm Sara."
+      ]
+     ]
+    },
+    {
+     "w": "voorstellen",
+     "pat": "dat ... or + a plan: to suggest",
+     "ex": [
+      [
+       "Ik stel voor dat we morgen beginnen.",
+       "I suggest we start tomorrow."
+      ]
+     ],
+     "m": [
+      "voorstellen"
+     ]
+    },
+    {
+     "w": "onvoorstelbaar",
+     "pat": "adjective: unimaginable, unbelievably",
+     "ex": [
+      [
+       "Het was onvoorstelbaar druk op het station.",
+       "It was unbelievably busy at the station."
+      ]
+     ],
+     "m": [
+      "onvoorstelbaar"
+     ]
+    }
+   ]
+  },
+  {
+   "words": [
+    {
+     "w": "pas op!",
+     "pat": "warns of danger: watch out, be careful",
+     "ex": [
+      [
+       "Pas op, een auto!",
+       "Watch out, a car!"
+      ],
+      [
+       "Pas op, de soep is heet.",
+       "Careful, the soup is hot."
+      ]
+     ],
+     "m": [
+      "pas op",
+      "oppassen"
+     ]
+    },
+    {
+     "w": "let op!",
+     "pat": "asks for attention: pay attention, note",
+     "ex": [
+      [
+       "Let op: de winkel sluit vandaag om vijf uur.",
+       "Please note: the shop closes at five today."
+      ],
+      [
+       "Let goed op, want dit komt in de test.",
+       "Pay close attention, because this will be on the test."
+      ]
+     ],
+     "m": [
+      "let op",
+      "opletten"
+     ]
+    },
+    {
+     "w": "passen op",
+     "pat": "+ a person or thing: to look after, to babysit",
+     "ex": [
+      [
+       "Ik pas op de kinderen.",
+       "I'm babysitting the children."
+      ]
+     ],
+     "m": [
+      "passen op"
+     ]
+    },
+    {
+     "w": "oppassen voor",
+     "pat": "+ a danger: to beware of",
+     "ex": [
+      [
+       "Pas op voor de hond!",
+       "Beware of the dog!"
+      ]
+     ],
+     "m": [
+      "oppassen voor"
+     ]
+    },
+    {
+     "w": "letten op",
+     "pat": "+ something: to pay attention to, to keep an eye on",
+     "ex": [
+      [
+       "Let op je uitspraak.",
+       "Pay attention to your pronunciation."
+      ]
+     ],
+     "m": [
+      "letten op"
+     ]
+    }
+   ],
+   "note": "They overlap on warning signs: Let op, drempel and Pas op, drempel are both possible, but pas op sounds more urgent. For belongings both work: Wil jij op de spullen passen? Ja hoor, ik zal erop letten."
+  }
+ ],
+ "woordkeuze_h2": [
+  {
+   "q": "Het is ___ om in het donker zonder licht door de stad te fietsen.",
+   "o": [
+    "gevaarlijk",
+    "verstandig"
+   ],
+   "a": "gevaarlijk",
+   "x": "<b>gevaarlijk</b> = dangerous: zonder licht zien anderen je niet. <s>verstandig</s> = sensible, dat is het juist niet.",
+   "en": "It's dangerous to cycle through town in the dark without lights.",
+   "rule": "Welk woord past het best?"
+  },
+  {
+   "q": "Mijn buurman zet zijn radio altijd heel hard als er voetbal op is. Dat is een ___ voor de hele straat.",
+   "o": [
+    "ergernis",
+    "verwarring"
+   ],
+   "a": "ergernis",
+   "x": "<b>de ergernis</b> = annoyance: iets waar je je aan ergert. <s>de verwarring</s> = confusion, als je iets niet begrijpt.",
+   "en": "My neighbour always turns his radio up loud when football is on. It annoys the whole street.",
+   "rule": "Welk woord past het best?"
+  },
+  {
+   "q": "Agressief gedrag kan een ___ zijn van onmacht.",
+   "o": [
+    "uiting",
+    "afwijking"
+   ],
+   "a": "uiting",
+   "x": "<b>de uiting</b> = expression: gedrag laat zien wat je voelt (onmacht). <s>de afwijking</s> = deviation from what's normal.",
+   "en": "Aggressive behaviour can be an expression of powerlessness.",
+   "rule": "Welk woord past het best?"
+  },
+  {
+   "q": "Het is ___ hoe sterk mensen in bepaalde situaties kunnen zijn. Heel gewone mensen blijken dan soms echte helden te zijn.",
+   "o": [
+    "onvoorstelbaar",
+    "schandelijk"
+   ],
+   "a": "onvoorstelbaar",
+   "x": "<b>onvoorstelbaar</b> = unimaginable, hier positief verbaasd. <s>schandelijk</s> = shameful, dat past niet bij helden.",
+   "en": "It's unbelievable how strong people can be in certain situations.",
+   "rule": "Welk woord past het best?"
+  },
+  {
+   "q": "Wordt op een kruispunt de ___ niet geregeld door verkeerslichten of borden? Dan gaat de tram altijd voor.",
+   "o": [
+    "voorrang",
+    "afwijking"
+   ],
+   "a": "voorrang",
+   "x": "<b>de voorrang</b> = right of way: wie eerst mag. De tram gaat voor = de tram heeft voorrang.",
+   "en": "If the right of way at a junction isn't regulated by lights or signs, the tram always goes first.",
+   "rule": "Welk woord past het best?"
+  },
+  {
+   "q": "Hoe kon je zoveel geld uitgeven in het casino? Waar zat je ___?",
+   "o": [
+    "verstand",
+    "overkant"
+   ],
+   "a": "verstand",
+   "x": "<b>Waar zit je verstand?</b> = Where's your common sense? (verbaasd of boos). <s>de overkant</s> = the other side.",
+   "en": "How could you spend so much money at the casino? Where was your common sense?",
+   "rule": "Welk woord past het best?"
+  },
+  {
+   "q": "Je moet vooral geen troep uit de auto ___ als je op de snelweg rijdt.",
+   "o": [
+    "gooien",
+    "toeteren"
+   ],
+   "a": "gooien",
+   "x": "<b>gooien</b> = to throw: troep uit de auto gooien. <s>toeteren</s> = to honk, daar hoort geen troep bij.",
+   "en": "You really mustn't throw rubbish out of the car on the motorway.",
+   "rule": "Welk woord past het best?"
+  },
+  {
+   "q": "In een file zijn er altijd mensen die op hun claxon drukken. Alsof dat helpt! Ze ___ de hele tijd.",
+   "o": [
+    "toeteren",
+    "gooien"
+   ],
+   "a": "toeteren",
+   "x": "<b>toeteren</b> = op de claxon drukken, to honk.",
+   "en": "In a traffic jam there are always people pressing their horn. As if that helps! They honk the whole time.",
+   "rule": "Welk woord past het best?"
+  },
+  {
+   "q": "Een minister die iets steelt uit een supermarkt. Dat kan toch niet! Het is ___.",
+   "o": [
+    "schandelijk",
+    "verwarrend"
+   ],
+   "a": "schandelijk",
+   "x": "<b>schandelijk</b> = shameful, disgraceful (de schande). <s>verwarrend</s> = confusing.",
+   "en": "A minister stealing from a supermarket. That's not on! It's disgraceful.",
+   "rule": "Welk woord past het best?"
+  },
+  {
+   "q": "Er is iets niet goed met zijn hart. Dat had hij al bij de geboorte: een ___.",
+   "o": [
+    "afwijking",
+    "uiting"
+   ],
+   "a": "afwijking",
+   "x": "<b>de afwijking</b> = abnormality: iets wat anders is dan normaal (een hartafwijking).",
+   "en": "Something is wrong with his heart. He's had it since birth: an abnormality.",
+   "rule": "Welk woord past het best?"
+  },
+  {
+   "q": "Ik wil naar de andere kant van de straat, maar dat kan alleen via het zebrapad. Ik wil naar de ___.",
+   "o": [
+    "overkant",
+    "voorrang"
+   ],
+   "a": "overkant",
+   "x": "<b>de overkant</b> = the opposite side (van een straat, gracht, rivier).",
+   "en": "I want to get to the other side of the street, but I can only cross at the zebra crossing.",
+   "rule": "Welk woord past het best?"
+  },
+  {
+   "q": "Hier ligt veel rommel: lege koffiebekers, verpakking van kauwgom ... Wat een ___!",
+   "o": [
+    "troep",
+    "schande"
+   ],
+   "a": "troep",
+   "x": "<b>de troep</b> = mess, rubbish (informeel, = rommel).",
+   "en": "There's a lot of rubbish here: empty coffee cups, chewing gum wrappers ... What a mess!",
+   "rule": "Welk woord past het best?"
+  },
+  {
+   "q": "Hoe kan ik zeggen wat ik voel? Ik weet het niet. Het is moeilijk om me te ___.",
+   "o": [
+    "uiten",
+    "haasten"
+   ],
+   "a": "uiten",
+   "x": "<b>zich uiten</b> = to express yourself: zeggen of laten zien wat je voelt.",
+   "en": "How can I say what I feel? I don't know. It's hard to express myself.",
+   "rule": "Welk woord past het best?"
+  },
+  {
+   "q": "Ik moet snel zijn, want de winkel gaat over vijf minuten dicht. Ik moet me ___.",
+   "o": [
+    "haasten",
+    "ergeren"
+   ],
+   "a": "haasten",
+   "x": "<b>zich haasten</b> = to hurry. Ik heb haast.",
+   "en": "I have to be quick, the shop closes in five minutes. I have to hurry.",
+   "rule": "Welk woord past het best?"
+  },
+  {
+   "q": "Je kunt uit Berts gedrag ___ dat hij verliefd is op Sandra.",
+   "o": [
+    "afleiden",
+    "verwarren"
+   ],
+   "a": "afleiden",
+   "x": "<b>afleiden uit</b> = to conclude from: uit zijn gedrag zie je dat hij verliefd is.",
+   "en": "You can tell from Bert's behaviour that he's in love with Sandra.",
+   "rule": "Welk woord past het best?"
+  },
+  {
+   "q": "Soms mogen fietsers eerst, soms auto's. Dat is niet logisch en lastig om te onthouden. Het is ___.",
+   "o": [
+    "verwarrend",
+    "gevaarlijk"
+   ],
+   "a": "verwarrend",
+   "x": "<b>verwarrend</b> = confusing: je raakt ervan in de war.",
+   "en": "Sometimes cyclists go first, sometimes cars. That's confusing.",
+   "rule": "Welk woord past het best?"
+  },
+  {
+   "q": "Je bent zeven en je beste vriend verhuist. Twintig jaar later wordt hij ineens je nieuwe buurman. Dat is toch ___!",
+   "o": [
+    "onvoorstelbaar",
+    "verstandig"
+   ],
+   "a": "onvoorstelbaar",
+   "x": "<b>onvoorstelbaar</b> = unimaginable, unbelievable: je kunt het je bijna niet voorstellen.",
+   "en": "You're seven and your best friend moves away. Twenty years later he suddenly becomes your new neighbour. That's unbelievable!",
+   "rule": "Welk woord past het best?"
+  },
+  {
+   "q": "Ik wil niet te emotioneel reageren. Ik wil mijn ___ gebruiken.",
+   "o": [
+    "verstand",
+    "uiting"
+   ],
+   "a": "verstand",
+   "x": "<b>je verstand gebruiken</b> = to think logically, use your head.",
+   "en": "I don't want to react too emotionally. I want to use my head.",
+   "rule": "Welk woord past het best?"
+  }
+ ],
+ "reageer_h2": [
+  {
+   "q": "Zijn gedrag irriteert me enorm. = Ik ___ me enorm aan zijn gedrag. (to be annoyed by)",
+   "a": [
+    "erger"
+   ],
+   "x": "<b>zich ergeren aan</b>: ik erger <b>me</b> aan iets. Vergelijk: iets irriteert mij (het gedrag is het onderwerp) maar ik erger me aan iets (ik ben het onderwerp).",
+   "en": "His behaviour annoys me enormously.",
+   "show": "erger"
+  },
+  {
+   "q": "Ik weet niets van scheikunde. = Ik heb geen ___ van scheikunde. Kun jij me helpen?",
+   "a": [
+    "verstand"
+   ],
+   "x": "<b>verstand hebben van</b> = iets weten van een onderwerp. Geen verstand van = er niets van weten.",
+   "en": "I don't know anything about chemistry. Can you help me?",
+   "show": "verstand"
+  },
+  {
+   "q": "Die molen staat aan de andere kant van de rivier. = Die molen staat aan de ___.",
+   "a": [
+    "overkant"
+   ],
+   "x": "<b>de overkant</b> = de andere kant van een straat, rivier of gracht.",
+   "en": "That windmill is on the other side of the river.",
+   "show": "overkant"
+  },
+  {
+   "q": "Ik moet snel weg! Ik moet op tijd zijn voor het examen. = Ik heb ___!",
+   "a": [
+    "haast"
+   ],
+   "x": "<b>haast hebben</b> = in a hurry. Ook: ik moet me haasten.",
+   "en": "I'm in a hurry! I have to be on time for the exam.",
+   "show": "haast"
+  },
+  {
+   "q": "De kinderen gedragen zich heel slecht. Ze schelden en ze vloeken. = Hun gedrag is ___.",
+   "a": [
+    "schandelijk"
+   ],
+   "x": "<b>schandelijk</b> = shameful, disgraceful: zo gedraag je je niet.",
+   "en": "Their behaviour is disgraceful.",
+   "show": "schandelijk"
+  },
+  {
+   "q": "Ze spreken soms drie talen door elkaar. = Dan raak ik helemaal in de ___.",
+   "a": [
+    "war"
+   ],
+   "x": "<b>in de war raken</b> = confused raken. Het gesprek is <b>verwarrend</b>.",
+   "en": "Then I get completely confused.",
+   "show": "war"
+  },
+  {
+   "q": "Het is niet veilig om 50 kilometer per uur op de snelweg te rijden. = Dat is ___.",
+   "a": [
+    "gevaarlijk"
+   ],
+   "x": "<b>gevaarlijk</b> = dangerous, niet veilig.",
+   "en": "That's dangerous.",
+   "show": "gevaarlijk"
+  },
+  {
+   "q": "Sherlock Holmes weet altijd met behulp van details uit te vinden wie de misdaad heeft gepleegd. = Hij kan het uit details ___.",
+   "a": [
+    "afleiden"
+   ],
+   "x": "<b>afleiden uit</b> = concluderen uit: uit details afleiden wie het gedaan heeft.",
+   "en": "He can deduce it from details.",
+   "show": "afleiden"
+  },
+  {
+   "q": "Waarom ben je zo laat? Kon je de weg niet vinden? Nee, de straten waren zo ___ dat ik verkeerd ben gelopen. (confusing)",
+   "a": [
+    "verwarrend"
+   ],
+   "x": "<b>verwarrend</b> = confusing (bijvoeglijk naamwoord, na 'zo ... dat').",
+   "en": "No, the streets were so confusing that I went the wrong way.",
+   "show": "verwarrend"
+  },
+  {
+   "q": "Waarom stop je? Die auto van rechts ___ voorrang. (voorrang)",
+   "a": [
+    "heeft"
+   ],
+   "x": "<b>voorrang hebben</b> = mogen eerst. Ook: <b>voorrang geven</b> (jij laat een ander voorgaan) en <b>voorrang nemen</b> (je gaat eerst, ook als het niet mag).",
+   "en": "Why are you stopping? That car from the right has right of way.",
+   "show": "heeft"
+  },
+  {
+   "q": "Waarom schreeuwt hij de hele tijd zo hard? Dat is een ___ van frustratie. (an expression)",
+   "a": [
+    "uiting"
+   ],
+   "x": "<b>de uiting</b> = expression: schreeuwen laat zien wat hij voelt.",
+   "en": "That's an expression of frustration.",
+   "show": "uiting"
+  },
+  {
+   "q": "Hoe weet je dat hij getrouwd is? Dat leid ik ___ uit dat hij een ring draagt. (afleiden uit)",
+   "a": [
+    "eruit",
+    "er uit"
+   ],
+   "x": "<b>afleiden uit</b> + een dat-zin: <b>eruit</b> wijst vooruit naar de dat-zin. Ik leid het eruit af dat ... Of: dat leid ik af uit het feit dat hij een ring draagt.",
+   "en": "I can tell from the fact that he wears a ring.",
+   "show": "eruit"
+  },
+  {
+   "q": "Ik woon in een studentenhuis. Dan ligt er vast veel ___ in de keuken. (mess)",
+   "a": [
+    "troep"
+   ],
+   "x": "<b>de troep</b> = mess. In een studentenhuis ligt vaak veel troep.",
+   "en": "Then there must be a lot of mess in the kitchen.",
+   "show": "troep"
+  },
+  {
+   "q": "Wat vind je vervelend? Ik ___ me aan mensen die in de trein hard bellen. (to be annoyed by)",
+   "a": [
+    "erger"
+   ],
+   "x": "<b>zich ergeren aan</b>: ik erger me aan + wat je vervelend vindt.",
+   "en": "I get annoyed by people who make loud phone calls on the train.",
+   "show": "erger"
+  },
+  {
+   "q": "Ik heb de piramides bij Caïro bezocht. O, dat is vast ___ mooi! (unbelievably)",
+   "a": [
+    "onvoorstelbaar"
+   ],
+   "x": "<b>onvoorstelbaar</b> als versterker = unbelievably: onvoorstelbaar mooi, onvoorstelbaar druk.",
+   "en": "Oh, that must be unbelievably beautiful!",
+   "show": "onvoorstelbaar"
+  },
+  {
+   "q": "Ga je mee parachutespringen op Texel? Nee hoor, dat vind ik veel te ___. (dangerous)",
+   "a": [
+    "gevaarlijk"
+   ],
+   "x": "<b>gevaarlijk</b> = dangerous. Te + bijvoeglijk naamwoord: te gevaarlijk.",
+   "en": "No way, I think that's far too dangerous.",
+   "show": "gevaarlijk"
+  },
+  {
+   "q": "Wat weet jij van het azijnzuurmolecuul? Niets, daar heb ik geen ___ van. (to know about)",
+   "a": [
+    "verstand"
+   ],
+   "x": "<b>ergens geen verstand van hebben</b> = er niets van weten. Daar ... van: het voorzetsel splitst.",
+   "en": "Nothing, I don't know anything about that.",
+   "show": "verstand"
+  },
+  {
+   "q": "Waar kan ik deze vieze bekertjes en sinaasappelschillen laten? Die kun je in de prullenbak ___. (to throw)",
+   "a": [
+    "gooien"
+   ],
+   "x": "<b>gooien</b> = to throw: iets in de prullenbak gooien. Na <b>kun</b> de infinitief achteraan.",
+   "en": "You can throw them in the bin.",
+   "show": "gooien"
+  }
+ ],
+ "passief_modaal_h2": [
+  {
+   "q": "Moeten de studenten het boek kopen? Nee, het boek mag in de bibliotheek ___. (lenen)",
+   "a": [
+    "geleend worden",
+    "worden geleend"
+   ],
+   "x": "Passief met modaal: <b>mag</b> + deelwoord + <b>worden</b>. Allebei goed: geleend worden of worden geleend.",
+   "en": "No, the book can be borrowed from the library.",
+   "show": "geleend worden"
+  },
+  {
+   "q": "Wat is de deadline voor het essay? Het essay moet op 21 april ___. (inleveren)",
+   "a": [
+    "ingeleverd worden",
+    "worden ingeleverd"
+   ],
+   "x": "<b>moet</b> + deelwoord <b>ingeleverd</b> + <b>worden</b>. Inleveren is scheidbaar: in + ge + leverd.",
+   "en": "The essay has to be handed in on 21 April.",
+   "show": "ingeleverd worden"
+  },
+  {
+   "q": "Hoe konden de studenten weten wat ze moesten doen? Dat kon uit de opdracht ___. (afleiden)",
+   "a": [
+    "afgeleid worden",
+    "worden afgeleid"
+   ],
+   "x": "Verleden tijd van de modaal: <b>kon</b> + deelwoord <b>afgeleid</b> + <b>worden</b> (niet: werden).",
+   "en": "That could be deduced from the assignment.",
+   "show": "afgeleid worden"
+  },
+  {
+   "q": "Hoe komen we van het vliegveld bij ons hotel? Jullie zullen ___. (ophalen)",
+   "a": [
+    "opgehaald worden",
+    "worden opgehaald"
+   ],
+   "x": "<b>zullen</b> + deelwoord + <b>worden</b>: jullie zullen opgehaald worden. Wie ophaalt is niet belangrijk.",
+   "en": "You'll be picked up.",
+   "show": "opgehaald worden"
+  },
+  {
+   "q": "Waarom ga je naar de kapper? Mijn haar moet ___. (knippen)",
+   "a": [
+    "geknipt worden",
+    "worden geknipt"
+   ],
+   "x": "<b>moet</b> + <b>geknipt</b> + <b>worden</b>. Ook goed: ik wil geknipt worden. Natuurlijker: ik laat mijn haar knippen.",
+   "en": "My hair needs cutting.",
+   "show": "geknipt worden"
+  },
+  {
+   "q": "Wat gaan we vandaag doen? Al die troep moet ___. (opruimen)",
+   "a": [
+    "opgeruimd worden",
+    "worden opgeruimd"
+   ],
+   "x": "<b>moet</b> + deelwoord <b>opgeruimd</b> + <b>worden</b>.",
+   "en": "All that mess has to be cleared up.",
+   "show": "opgeruimd worden"
+  },
+  {
+   "q": "Wil je een sigaret? Nee, in het café mag niet ___. (roken)",
+   "a": [
+    "gerookt worden",
+    "worden gerookt"
+   ],
+   "x": "Passief zonder onderwerp: in het café mag (er) niet <b>gerookt worden</b>.",
+   "en": "No, smoking isn't allowed in the café.",
+   "show": "gerookt worden"
+  },
+  {
+   "q": "De telefoon moet nu ___. (uitzetten, presens)",
+   "a": [
+    "uitgezet worden",
+    "worden uitgezet"
+   ],
+   "x": "Presens: <b>moet</b> + uitgezet + <b>worden</b> (iemand moet hem nu uitzetten).",
+   "en": "The phone has to be switched off now.",
+   "show": "uitgezet worden"
+  },
+  {
+   "q": "De telefoon moest tijdens het examen ___. (uitzetten, imperfectum)",
+   "a": [
+    "uitgezet worden",
+    "worden uitgezet"
+   ],
+   "x": "Imperfectum: <b>moest</b> + uitgezet + <b>worden</b>.",
+   "en": "The phone had to be switched off during the exam.",
+   "show": "uitgezet worden"
+  },
+  {
+   "q": "De telefoon moet voor het begin van de les ___. (uitzetten, voltooid: klaar)",
+   "a": [
+    "uitgezet zijn",
+    "zijn uitgezet"
+   ],
+   "x": "Voltooid (het resultaat): <b>moet</b> + uitgezet + <b>zijn</b>. Met zijn: de telefoon is dan al uit.",
+   "en": "The phone must have been switched off before the lesson starts.",
+   "show": "uitgezet zijn"
+  },
+  {
+   "q": "De telefoon moest al voor negen uur ___. (uitzetten, voltooid verleden: klaar)",
+   "a": [
+    "uitgezet zijn",
+    "zijn uitgezet"
+   ],
+   "x": "Plusquamperfectum: <b>moest</b> + uitgezet + <b>zijn</b>.",
+   "en": "The phone had to have been switched off before nine.",
+   "show": "uitgezet zijn"
+  },
+  {
+   "q": "De complimenten mogen aan de hele groep ___. (doorgeven)",
+   "a": [
+    "doorgegeven worden",
+    "worden doorgegeven"
+   ],
+   "x": "<b>mogen</b> + deelwoord <b>doorgegeven</b> + <b>worden</b>. Je zegt dit als je een compliment voor iedereen bedoelt.",
+   "en": "The compliments may be passed on to the whole group.",
+   "show": "doorgegeven worden"
+  },
+  {
+   "q": "Het verschil is zo klein, het kan niet ___. (waarnemen)",
+   "a": [
+    "waargenomen worden",
+    "worden waargenomen"
+   ],
+   "x": "<b>kan</b> + <b>waargenomen</b> + <b>worden</b>. Waarnemen is scheidbaar: waar + ge + nomen.",
+   "en": "The difference is so small, it can't be perceived.",
+   "show": "waargenomen worden"
+  },
+  {
+   "q": "Ik moet me snel inschrijven, want ik wil voor volgend jaar ___. (registreren, voltooid)",
+   "a": [
+    "geregistreerd zijn",
+    "zijn geregistreerd"
+   ],
+   "x": "Voltooid met modaal: <b>wil</b> + geregistreerd + <b>zijn</b> (dan is het klaar).",
+   "en": "I have to sign up quickly, because I want to be registered for next year.",
+   "show": "geregistreerd zijn"
+  }
+ ],
+ "versterkingen_h2": [
+  {
+   "q": "De oude man was nog altijd ___. (heel gezond)",
+   "a": [
+    "kerngezond"
+   ],
+   "x": "<b>kern</b> + gezond = kerngezond: heel erg gezond.",
+   "en": "The old man was still as fit as a fiddle.",
+   "show": "kerngezond"
+  },
+  {
+   "q": "Daar was hij ___ op. (heel trots)",
+   "a": [
+    "apetrots"
+   ],
+   "x": "<b>ape</b> + trots = apetrots. Trots zijn <b>op</b>.",
+   "en": "He was immensely proud of that.",
+   "show": "apetrots"
+  },
+  {
+   "q": "Zijn kinderen waren er ___ mee. (heel blij)",
+   "a": [
+    "dolblij"
+   ],
+   "x": "<b>dol</b> + blij = dolblij. Blij zijn <b>met</b>: er ... mee.",
+   "en": "His children were over the moon about it.",
+   "show": "dolblij"
+  },
+  {
+   "q": "Hij was ___. Hij zou nooit iemand bedriegen. (heel eerlijk)",
+   "a": [
+    "goudeerlijk"
+   ],
+   "x": "<b>goud</b> + eerlijk = goudeerlijk. Bedriegen = to cheat.",
+   "en": "He was honest as the day is long. He would never cheat anyone.",
+   "show": "goudeerlijk"
+  },
+  {
+   "q": "Toch had zijn buurvrouw een ___ aan hem. (een grote hekel)",
+   "a": [
+    "bloedhekel"
+   ],
+   "x": "<b>bloed</b> + hekel = een bloedhekel hebben <b>aan</b> iemand.",
+   "en": "Yet his neighbour couldn't stand him.",
+   "show": "bloedhekel"
+  },
+  {
+   "q": "Die buurvrouw was zelf ___. (heel vervelend, informeel)",
+   "a": [
+    "strontvervelend"
+   ],
+   "x": "<b>stront</b> (= poep, grof) + vervelend = strontvervelend. Heel informeel, niet in een formele tekst.",
+   "en": "That neighbour was incredibly annoying herself.",
+   "show": "strontvervelend"
+  },
+  {
+   "q": "Zij had hem echter ___, omdat hij altijd boodschappen voor haar deed. (heel nodig)",
+   "a": [
+    "broodnodig"
+   ],
+   "x": "<b>brood</b> + nodig = broodnodig: echt nodig. Ook: broodnodige hulp.",
+   "en": "But she badly needed him, because he always did her shopping.",
+   "show": "broodnodig"
+  },
+  {
+   "q": "Volgens hem was zij zelf ___. (heel gek)",
+   "a": [
+    "knettergek"
+   ],
+   "x": "<b>knetter</b> + gek = knettergek: helemaal gek.",
+   "en": "According to him she was completely nuts herself.",
+   "show": "knettergek"
+  },
+  {
+   "q": "Zij was elke morgen om half zes al ___. (helemaal wakker)",
+   "a": [
+    "klaarwakker"
+   ],
+   "x": "<b>klaar</b> + wakker = klaarwakker: helemaal wakker.",
+   "en": "She was wide awake at half past five every morning.",
+   "show": "klaarwakker"
+  },
+  {
+   "q": "Na die wandeling van dertig kilometer was ik ___. (heel moe)",
+   "a": [
+    "doodmoe"
+   ],
+   "x": "<b>dood</b> + moe = doodmoe: heel erg moe. Ook: doodziek, doodeng.",
+   "en": "After that thirty-kilometre walk I was dead tired.",
+   "show": "doodmoe"
+  },
+  {
+   "q": "Het water in de zee was in mei nog ___. (heel koud)",
+   "a": [
+    "ijskoud"
+   ],
+   "x": "<b>ijs</b> + koud = ijskoud.",
+   "en": "The sea water was still ice cold in May.",
+   "show": "ijskoud"
+  },
+  {
+   "q": "Hij heeft net een ___ fiets gekocht. (helemaal nieuw)",
+   "a": [
+    "splinternieuwe"
+   ],
+   "x": "<b>splinter</b> + nieuw = splinternieuw. Voor een de-woord met een: een splinternieuw<b>e</b> fiets.",
+   "en": "He's just bought a brand-new bike.",
+   "show": "splinternieuwe"
+  },
+  {
+   "q": "Ik werd overvallen door de regen en kwam ___ thuis. (helemaal nat)",
+   "a": [
+    "kletsnat",
+    "doornat",
+    "drijfnat"
+   ],
+   "x": "<b>kletsnat</b> (ook: doornat, drijfnat) = soaking wet.",
+   "en": "I got caught in the rain and came home soaking wet.",
+   "show": "kletsnat"
+  },
+  {
+   "q": "Mijn oma is ___, ze wordt volgend jaar honderd. (heel oud)",
+   "a": [
+    "stokoud"
+   ],
+   "x": "<b>stok</b> + oud = stokoud: heel erg oud.",
+   "en": "My grandmother is ancient, she'll be a hundred next year.",
+   "show": "stokoud"
+  }
+ ],
+ "idioom_h2": [
+  {
+   "q": "<b>de handen uit de mouwen steken</b> betekent ...",
+   "o": [
+    "actief meedoen, hard werken",
+    "je jas uittrekken"
+   ],
+   "a": "actief meedoen, hard werken",
+   "x": "Letterlijk: je mouwen opstropen om te werken. Iedereen moet de handen uit de mouwen steken.",
+   "en": "to roll up your sleeves",
+   "rule": "Wat betekent het?"
+  },
+  {
+   "q": "<b>iets in de markt zetten</b> betekent ...",
+   "o": [
+    "een nieuw product of dienst gaan verkopen",
+    "iets op de markt kopen"
+   ],
+   "a": "een nieuw product of dienst gaan verkopen",
+   "x": "Marketingtaal: het bedrijf zet een nieuwe app in de markt.",
+   "en": "to launch something (a product)",
+   "rule": "Wat betekent het?"
+  },
+  {
+   "q": "<b>aan de slag gaan</b> betekent ...",
+   "o": [
+    "aan het werk gaan",
+    "ruzie krijgen"
+   ],
+   "a": "aan het werk gaan",
+   "x": "Kom, we gaan aan de slag! = Let's get to work.",
+   "en": "to get to work",
+   "rule": "Wat betekent het?"
+  },
+  {
+   "q": "<b>aan de grond raken</b> betekent ...",
+   "o": [
+    "geen geld meer hebben",
+    "vallen"
+   ],
+   "a": "geen geld meer hebben",
+   "x": "Na zijn faillissement raakte hij aan de grond. (Ook van een schip: vastlopen.)",
+   "en": "to go broke",
+   "rule": "Wat betekent het?"
+  },
+  {
+   "q": "<b>iets waar je u tegen zegt</b> betekent ...",
+   "o": [
+    "iets indrukwekkends, respect hebben voor iets",
+    "iets heel beleefds"
+   ],
+   "a": "iets indrukwekkends, respect hebben voor iets",
+   "x": "Dat was een maaltijd waar je u tegen zegt! = Dat was een heel indrukwekkende maaltijd.",
+   "en": "something really impressive",
+   "rule": "Wat betekent het?"
+  },
+  {
+   "q": "<b>iemand met de neus op de feiten drukken</b> betekent NIET ...",
+   "o": [
+    "iemand iets duidelijk maken op een vriendelijke manier",
+    "iemand ergens mee confronteren"
+   ],
+   "a": "iemand iets duidelijk maken op een vriendelijke manier",
+   "x": "Met de neus op de feiten drukken is confronterend: je laat iemand de harde waarheid zien. Ook: iemand iets goed laten ruiken.",
+   "en": "to confront someone with the facts",
+   "rule": "Wat betekent het?"
+  },
+  {
+   "q": "<b>er is iets niet in orde</b> betekent NIET ...",
+   "o": [
+    "iets is niet recht",
+    "er is iets mis"
+   ],
+   "a": "iets is niet recht",
+   "x": "Er is iets niet in orde = er klopt iets niet, het is niet goed. <s>Niet recht</s> gaat over een lijn of over eerlijkheid.",
+   "en": "something is wrong",
+   "rule": "Wat betekent het?"
+  },
+  {
+   "q": "<b>dan wordt het een ander verhaal</b> betekent NIET ...",
+   "o": [
+    "dat is verzonnen",
+    "dat is een andere situatie"
+   ],
+   "a": "dat is verzonnen",
+   "x": "Dan wordt het een ander verhaal = dan verandert de zaak, dan is het een andere situatie.",
+   "en": "that changes things",
+   "rule": "Wat betekent het?"
+  },
+  {
+   "q": "<b>zich verheven voelen</b> betekent NIET ...",
+   "o": [
+    "iets optillen",
+    "denken dat je beter bent"
+   ],
+   "a": "iets optillen",
+   "x": "Zich verheven voelen (boven anderen) = denken dat je beter bent. Verheffen kan ook optillen betekenen, maar niet in deze uitdrukking.",
+   "en": "to feel superior",
+   "rule": "Wat betekent het?"
+  },
+  {
+   "q": "Iemand die <b>coulant</b> is, is NIET ...",
+   "o": [
+    "streng",
+    "soepel"
+   ],
+   "a": "streng",
+   "x": "Coulant = soepel, makkelijk, mild: de winkel was coulant en gaf mijn geld terug.",
+   "en": "lenient",
+   "rule": "Wat betekent het?"
+  },
+  {
+   "q": "Een <b>vrijbuiter</b> is NIET ...",
+   "o": [
+    "iemand die graag in de natuur is",
+    "iemand die zich niet aan de regels houdt"
+   ],
+   "a": "iemand die graag in de natuur is",
+   "x": "Een vrijbuiter doet wat hij zelf wil en trekt zich weinig van regels aan.",
+   "en": "a free spirit, a maverick",
+   "rule": "Wat betekent het?"
+  },
+  {
+   "q": "<b>koste wat (het) kost</b> betekent ...",
+   "o": [
+    "hoe dan ook, wat het ook kost",
+    "het is te duur"
+   ],
+   "a": "hoe dan ook, wat het ook kost",
+   "x": "Hij wil koste wat het kost winnen = hij wil hoe dan ook winnen.",
+   "en": "at all costs",
+   "rule": "Wat betekent het?"
+  },
+  {
+   "q": "Een <b>keurslijf</b> is ...",
+   "o": [
+    "iets wat je beperkt, een benauwende toestand",
+    "iets wat stevigheid geeft"
+   ],
+   "a": "iets wat je beperkt, een benauwende toestand",
+   "x": "Regels kunnen een keurslijf worden als je ze te streng toepast.",
+   "en": "a straitjacket",
+   "rule": "Wat betekent het?"
+  },
+  {
+   "q": "Welk woord past NIET bij <b>fulmineren</b>?",
+   "o": [
+    "fluisteren",
+    "razen"
+   ],
+   "a": "fluisteren",
+   "x": "Fulmineren = heftig en boos uitvaren tegen iets (schreeuwen, razen). Fluisteren is het tegenovergestelde.",
+   "en": "to rail against",
+   "rule": "Wat betekent het?"
+  },
+  {
+   "q": "Welk woord past NIET bij <b>het weerwoord</b>?",
+   "o": [
+    "de motivatie",
+    "het tegenargument"
+   ],
+   "a": "de motivatie",
+   "x": "Een weerwoord = een reactie, antwoord of tegenargument op kritiek.",
+   "en": "a rebuttal, a response",
+   "rule": "Wat betekent het?"
+  },
+  {
+   "q": "Welk woord past NIET bij <b>schromelijk</b>?",
+   "o": [
+    "voorzichtig",
+    "verschrikkelijk"
+   ],
+   "a": "voorzichtig",
+   "x": "Schromelijk = heel erg, ernstig: hij overdrijft schromelijk.",
+   "en": "grossly",
+   "rule": "Wat betekent het?"
+  },
+  {
+   "q": "Welk woord past NIET bij <b>leuteren</b>?",
+   "o": [
+    "plukken",
+    "kletsen"
+   ],
+   "a": "plukken",
+   "x": "Leuteren = kletsen, zwammen, onzin praten.",
+   "en": "to drivel, to babble",
+   "rule": "Wat betekent het?"
+  },
+  {
+   "q": "Welk woord past NIET bij <b>excessief</b>?",
+   "o": [
+    "bijzonder",
+    "te veel"
+   ],
+   "a": "bijzonder",
+   "x": "Excessief = buitensporig, extreem, te veel. Bijzonder betekent special, niet te veel.",
+   "en": "excessive",
+   "rule": "Wat betekent het?"
+  }
+ ],
+ "vz_tekst_h2": [
+  {
+   "q": "Jongeren besteden veel tijd ___ sociale contacten. (besteden ...)",
+   "a": [
+    "aan"
+   ],
+   "x": "<b>besteden aan</b>. Leer de combinatie als één geheel.",
+   "en": "Young people spend a lot of time on social contacts."
+  },
+  {
+   "q": "Ik geef niet ___ luxe dingen. (geven ...)",
+   "a": [
+    "om"
+   ],
+   "x": "<b>geven om</b>. Leer de combinatie als één geheel.",
+   "en": "I don't care about luxury things."
+  },
+  {
+   "q": "Dat hoort ___ deze generatie. (horen ...)",
+   "a": [
+    "bij"
+   ],
+   "x": "<b>horen bij</b>. Leer de combinatie als één geheel.",
+   "en": "That's part of this generation."
+  },
+  {
+   "q": "Waar leer jij het meeste ___? (leren ...)",
+   "a": [
+    "van"
+   ],
+   "x": "<b>leren van</b>. Leer de combinatie als één geheel.",
+   "en": "What do you learn the most from?"
+  },
+  {
+   "q": "Ik let wel even ___ je bagage. (letten ...)",
+   "a": [
+    "op"
+   ],
+   "x": "<b>letten op</b>. Leer de combinatie als één geheel.",
+   "en": "I'll keep an eye on your luggage."
+  },
+  {
+   "q": "Hij staarde de hele tijd ___ mij. (staren ...)",
+   "a": [
+    "naar"
+   ],
+   "x": "<b>staren naar</b>. Leer de combinatie als één geheel.",
+   "en": "He stared at me the whole time."
+  },
+  {
+   "q": "Ik erger me ___ asociaal gedrag. (zich ergeren ...)",
+   "a": [
+    "aan"
+   ],
+   "x": "<b>zich ergeren aan</b>. Leer de combinatie als één geheel.",
+   "en": "Antisocial behaviour annoys me."
+  },
+  {
+   "q": "Als lifter ben je afhankelijk ___ automobilisten. (afhankelijk zijn ...)",
+   "a": [
+    "van"
+   ],
+   "x": "<b>afhankelijk zijn van</b>. Leer de combinatie als één geheel.",
+   "en": "As a hitchhiker you depend on drivers."
+  },
+  {
+   "q": "De vakantie is een periode om afstand te nemen ___ het werk. (afstand nemen ...)",
+   "a": [
+    "van"
+   ],
+   "x": "<b>afstand nemen van</b>. Leer de combinatie als één geheel.",
+   "en": "The holiday is a time to take a step back from work."
+  },
+  {
+   "q": "Heb jij ook een hekel ___ keiharde muziek? (een hekel hebben ...)",
+   "a": [
+    "aan"
+   ],
+   "x": "<b>een hekel hebben aan</b>. Leer de combinatie als één geheel.",
+   "en": "Do you also hate really loud music?"
+  },
+  {
+   "q": "Complimentjes hebben een positief effect ___ mensen. (een effect hebben ...)",
+   "a": [
+    "op"
+   ],
+   "x": "<b>een effect hebben op</b>. Leer de combinatie als één geheel.",
+   "en": "Compliments have a positive effect on people."
+  },
+  {
+   "q": "Ben jij enthousiast ___ fietsliftplaatsen? (enthousiast zijn ...)",
+   "a": [
+    "over"
+   ],
+   "x": "<b>enthousiast zijn over</b>. Leer de combinatie als één geheel.",
+   "en": "Are you enthusiastic about bike-lift spots?"
+  },
+  {
+   "q": "Jongeren zijn gericht ___ contact met andere jongeren. (gericht zijn ...)",
+   "a": [
+    "op"
+   ],
+   "x": "<b>gericht zijn op</b>. Leer de combinatie als één geheel.",
+   "en": "Young people are focused on contact with other young people."
+  },
+  {
+   "q": "In deze cursus leggen we de nadruk ___ communicatie. (de nadruk leggen ...)",
+   "a": [
+    "op"
+   ],
+   "x": "<b>de nadruk leggen op</b>. Leer de combinatie als één geheel.",
+   "en": "In this course we put the emphasis on communication."
+  },
+  {
+   "q": "Zij doet onderzoek ___ motivatie bij mensen die ontslagen zijn. (onderzoek doen ...)",
+   "a": [
+    "naar"
+   ],
+   "x": "<b>onderzoek doen naar</b>. Leer de combinatie als één geheel.",
+   "en": "She does research into motivation in people who have been made redundant."
+  },
+  {
+   "q": "Het is belangrijk dat automobilisten rekening houden ___ fietsers. (rekening houden ...)",
+   "a": [
+    "met"
+   ],
+   "x": "<b>rekening houden met</b>. Leer de combinatie als één geheel.",
+   "en": "It's important that drivers take cyclists into account."
+  },
+  {
+   "q": "Hij brengt veel tijd door ___ gamen. (doorbrengen ...)",
+   "a": [
+    "met"
+   ],
+   "x": "<b>doorbrengen met</b>. Leer de combinatie als één geheel.",
+   "en": "He spends a lot of time gaming."
+  },
+  {
+   "q": "Zijn jongeren verslaafd ___ hun mobiele telefoon? (verslaafd zijn ...)",
+   "a": [
+    "aan"
+   ],
+   "x": "<b>verslaafd zijn aan</b>. Leer de combinatie als één geheel.",
+   "en": "Are young people addicted to their mobile phone?"
+  },
+  {
+   "q": "Ik heb geen zin ___ felle discussies. (zin hebben ...)",
+   "a": [
+    "in"
+   ],
+   "x": "<b>zin hebben in</b>. Leer de combinatie als één geheel.",
+   "en": "I'm not in the mood for heated discussions."
+  },
+  {
+   "q": "Ik denk dat het bij topsport vooral ___ discipline aankomt. (aankomen ...)",
+   "a": [
+    "op"
+   ],
+   "x": "<b>aankomen op</b>. Leer de combinatie als één geheel.",
+   "en": "I think top sport is mainly about discipline."
+  },
+  {
+   "q": "Je kunt dat ___ zijn woorden afleiden. (afleiden ...)",
+   "a": [
+    "uit"
+   ],
+   "x": "<b>afleiden uit</b>. Leer de combinatie als één geheel.",
+   "en": "You can deduce that from his words."
+  },
+  {
+   "q": "Wil je ook ___ het project meedoen? (meedoen ...)",
+   "a": [
+    "aan"
+   ],
+   "x": "<b>meedoen aan</b>. Leer de combinatie als één geheel.",
+   "en": "Do you want to take part in the project too?"
+  },
+  {
+   "q": "Ik wil even nadenken ___ jouw vraag. (nadenken ...)",
+   "a": [
+    "over"
+   ],
+   "x": "<b>nadenken over</b>. Leer de combinatie als één geheel.",
+   "en": "I want to think about your question for a moment."
+  },
+  {
+   "q": "Ik heb erg opgekeken ___ haar beslissing. Dat had ik niet verwacht. (opkijken ...)",
+   "a": [
+    "van"
+   ],
+   "x": "<b>opkijken van</b>. Leer de combinatie als één geheel.",
+   "en": "I was very surprised by her decision. I hadn't expected that."
+  },
+  {
+   "q": "Heb je nog iets toe te voegen ___ mijn opmerkingen? (toevoegen ...)",
+   "a": [
+    "aan"
+   ],
+   "x": "<b>toevoegen aan</b>. Leer de combinatie als één geheel.",
+   "en": "Do you have anything to add to my comments?"
+  }
+ ],
+ "vorm_h2": [
+  {
+   "q": "De resultaten ___ van de verwachte waarden en waren daardoor niet echt geloofwaardig. (afwijken)",
+   "a": [
+    "weken af"
+   ],
+   "x": "Geen hulpwerkwoord bij <b>de resultaten</b>: <b>verleden tijd</b>, meervoud. Scheidbaar: weken ... af, hier samen voor <b>van</b>. Rij: afwijken, week af, is afgeweken.",
+   "en": "The results deviated from the expected values and so weren't really credible."
+  },
+  {
+   "q": "Is hij ___ of is hij vrijwillig met zijn baan gestopt? (ontslaan)",
+   "a": [
+    "ontslagen"
+   ],
+   "x": "<b>is</b> staat erbij (passief): <b>deelwoord</b>. Rij: ontslaan, ontsloeg, ontslagen. Geen ge- (ont- is onbeklemtoond).",
+   "en": "Was he dismissed or did he leave his job voluntarily?"
+  },
+  {
+   "q": "De jongeren ___ zich slecht. Ze beledigden voorbijgangers en gooiden met afval. (zich gedragen)",
+   "a": [
+    "gedroegen"
+   ],
+   "x": "Geen hulpwerkwoord: <b>verleden tijd</b>, meervoud (net als beledigden en gooiden). Rij: gedragen, gedroeg, gedragen.",
+   "en": "The young people behaved badly. They insulted passers-by and threw rubbish around."
+  },
+  {
+   "q": "De ouders ___ niet toe dat de directeur het gedrag van hun kinderen ter sprake bracht. (toestaan)",
+   "a": [
+    "stonden"
+   ],
+   "x": "Verleden tijd, meervoud: <b>stonden</b> ... <b>toe</b>. Toestaan is scheidbaar. Rij: toestaan, stond toe, toegestaan.",
+   "en": "The parents didn't allow the head teacher to raise their children's behaviour."
+  },
+  {
+   "q": "Ik ben vergeten waar ik mijn sleutels heb ___ en nu kan ik het huis niet in. (opbergen)",
+   "a": [
+    "opgeborgen"
+   ],
+   "x": "<b>heb</b> staat erbij: <b>deelwoord</b>. Scheidbaar: op + ge + borgen. Rij: opbergen, borg op, opgeborgen.",
+   "en": "I've forgotten where I put my keys and now I can't get into the house."
+  },
+  {
+   "q": "Ik heb ___ dat ik de sleutels ergens in een lade heb gestopt. (onthouden)",
+   "a": [
+    "onthouden"
+   ],
+   "x": "<b>heb</b> staat erbij: <b>deelwoord</b>. Onthouden heeft geen extra ge-: onthouden, onthield, onthouden.",
+   "en": "I remember putting the keys in a drawer somewhere."
+  },
+  {
+   "q": "De man ___ gestolen fietsen omdat hij verslaafd was aan heroïne. (verkopen)",
+   "a": [
+    "verkocht"
+   ],
+   "x": "Geen hulpwerkwoord: <b>verleden tijd</b> (was). Rij: verkopen, verkocht, verkocht.",
+   "en": "The man sold stolen bikes because he was addicted to heroin."
+  },
+  {
+   "q": "Al onze oude lampen zijn ___ door energiezuinige lampen. (vervangen)",
+   "a": [
+    "vervangen"
+   ],
+   "x": "<b>zijn</b> staat erbij (passief): <b>deelwoord</b>. Rij: vervangen, verving, vervangen.",
+   "en": "All our old lamps have been replaced by energy-saving ones."
   }
  ]
 }

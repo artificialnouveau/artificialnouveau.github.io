@@ -1410,7 +1410,28 @@
   const FREQ = { vet: 'top 2000', cursief: '2000 tot 5000', normaal: 'boven 5000' };
   const freqWord = p => '<b class="fq-w fq-' + (p.freq || 'none') + '">' + esc(p.nl) + '</b>';
   const freqTag = p => p.receptief ? ' <span class="fq-tag fq-rec">receptief: alleen herkennen</span>' : p.freq ? ' <span class="fq-tag fq-' + p.freq + '">' + FREQ[p.freq] + '</span>' : '';
-  function wordQuestions(pairs, use, verbs) {
+  // Het verschil: the look-alike words of a question side by side, each with how you use it and an example (NL, then the English).
+  // A hand-written set (woord_verschil in grammar-games.json: pattern + examples) wins; else each word's first example sentence.
+  const ENT = { eacute: 'é', euml: 'ë', iuml: 'ï', ouml: 'ö', egrave: 'è', ecirc: 'ê', aacute: 'á', amp: '&', middot: '·', ldquo: '“', rdquo: '”', lsquo: '‘', rsquo: '’', nbsp: ' ' };
+  const plainText = t => String(t || '').replace(/<br\s*\/?>/g, '\n').replace(/<[^>]+>/g, '').replace(/&(\w+);/g, (m, n) => ENT[n] || m).trim();
+  const splitEx = t => plainText(t).split(/\n|\s+\/\s+/).map(x => x.trim()).filter(Boolean);
+  function vsHtml(words, vsSets) {
+    const low = t => String(t || '').toLowerCase();
+    const hits = (x, nl) => (x.m || [x.w]).some(m => low(m) === low(nl));
+    const sets = vsSets || [], p = words[0];
+    // the answer is in a hand-written set: that set. Else each word on screen, with its hand-written line when it has one
+    const set = sets.find(st => st.words.some(x => hits(x, p.nl)));
+    const handRow = w => { for (const st of sets) { const x = st.words.find(y => hits(y, w.nl)); if (x) return x; } return null; };
+    const rows = set ? set.words.map(x => ({ w: x.w, pat: x.pat, ex: x.ex || [] })) : words.map(w => {
+      const h = handRow(w); if (h) return { w: h.w, pat: h.pat, ex: h.ex || [] };
+      const nl = splitEx(w.example), en = splitEx(w.exampleEn);
+      return nl.length ? { w: w.nl, pat: '= ' + (w.enShort || w.en), ex: [[nl[0], nl.length === en.length ? en[0] : '']] } : null;
+    }).filter(Boolean);
+    if (rows.length < 2) return '';
+    return '<div class="x-use x-vs"><span class="x-use-h">Het verschil:</span>' + rows.map(r => '<div class="vs-row"><b>' + esc(r.w) + '</b> ' + esc(r.pat || '') +
+      r.ex.map(e => '<br>' + esc(e[0]) + (e[1] ? ' <i>(' + esc(e[1]) + ')</i>' : '')).join('') + '</div>').join('') + (set && set.note ? '<div class="vs-row vs-note">' + esc(set.note) + '</div>' : '') + '</div>';
+  }
+  function wordQuestions(pairs, use, verbs, vsSets) {
     return pairs.map(p => {
       const u = use && use[p.nl];
       if (u) { p.use = typeof u === 'string' ? u : u.use; p.lit = u.lit; }
@@ -1435,7 +1456,7 @@
       const typed = g ? {
         kind: 'write', html: true, eng: 'typ', key: p.key, pair: p, rule: p.rule, order: KIND_ORDER.indexOf(kind),
         q: g.q.replace('___', '<span class="q-gap">___</span>') + ' <span class="q-br">(' + esc(p.enShort || p.en) + ')</span>',
-        a: [g.surface], show: g.surface, x, en: p.exampleEn || '',
+        a: [g.surface], show: g.surface, x: x + ((vsSets || []).some(st => st.words.some(z => (z.m || [z.w]).some(m => m.toLowerCase() === p.nl.toLowerCase()))) ? vsHtml([p], vsSets) : ''), en: p.exampleEn || '',
         hint: 'Welk Nederlands woord hoort op de lege plek? De betekenis staat tussen haakjes.', placeholder: 'Typ wat er op de lege plek hoort...',
       } : Object.assign({}, p, { eng: 'typ', pair: p, x: x + exLine, order: KIND_ORDER.indexOf(kind) });
       // the wrong options: look-alikes first (the hardest), else other words of the same kind from the same list
@@ -1463,14 +1484,17 @@
       // spell: the options show with letters missing; after the right pick you type the word in full (up to four words)
       // receptief: a word you only need to recognise, so no spelling step and it never turns into a typed question
       const target = inSentence ? a : bareWord(a), spell = !p.receptief && /\p{L}{4}/u.test(target) && target.split(/\s+/).length <= 4 ? target : null;
+      // the look-alikes on screen (the wrong options that are words from this list), or the hand-written set this word is in
+      const shown = [p, ...wrong.map(t => pool.find(z => z.nl.toLowerCase() === t.toLowerCase() || bareWord(z.nl).toLowerCase() === t.toLowerCase())).filter(Boolean)];
+      const vs = vsHtml(shown, vsSets);
       return {
         kind: 'choice', grad: true, typed, spell, noPromote: p.receptief, key: p.key, q, o: shuffle(o), a, pair: p, rule: p.rule, order: KIND_ORDER.indexOf(kind),
         // the sentence is in the question (with the word hidden): the answer card fills it in and gives the English, no second copy
-        x: inSentence || ctx ? x : x + exLine, en: inSentence || ctx ? p.exampleEn || '' : '', gloss,
+        x: (inSentence || ctx ? x : x + exLine) + vs, en: inSentence || ctx ? p.exampleEn || '' : '', gloss,
       };
     });
   }
-  const words = build => d => wordQuestions(build(d), d.gram.phrase_use, d.verbs);
+  const words = build => d => wordQuestions(build(d), d.gram.phrase_use, d.verbs, d.gram.woord_verschil);
   // the memory hook: Letterlijk (the literal picture) or Onthoud het zo (word parts, a false friend, a link to English)
   const useHtml = p => (p.lit ? '<div class="x-use x-lit"><span class="x-use-h">' + (/^\s*Letterlijk:/i.test(p.lit) ? 'Letterlijk:' : 'Onthoud het zo:') + '</span> ' + p.lit.replace(/^\s*Letterlijk:\s*/i, '') + '</div>' : '') +
     (p.use ? '<div class="x-use"><span class="x-use-h">Zo gebruik je het:</span> ' + p.use + '</div>' : '');
@@ -2180,6 +2204,7 @@
         { id: 'tijden', label: 'Actief naar passief: alle tijden, met of zonder door', build: d => writeItems(L(d.gram.passief_omzetten), 'pot').map(pasSteps) },
         { id: 'modaal', label: 'Actief naar passief: met moet / kan / mag', build: d => writeItems(L(d.gram.passief_omzetten_modaal), 'pom').map(pasSteps) },
         { id: 'er', label: 'Actief naar passief: met er (Er is een fiets gestolen)', build: d => writeItems(L(d.gram.passief_omzetten_er), 'poe').map(pasSteps) },
+        { id: 'h2-modaal', label: 'Op Niveau H2: passief met een modaal (opdracht 24 en 25: mag geleend worden)', build: d => writeItems(L(d.gram.passief_modaal_h2), 'pm2') },
         { id: 'actief', label: 'Passief naar actief: maak de zin actief (Op Niveau H2, Fietsetiquette)', build: d => writeItems(L(d.gram.passief_naar_actief), 'pna') },
       ] },
     { id: 'combinaties', group: 'Woorden', engine: 'runner', title: 'Woordcombinaties', sub: 'Fixed verb + noun pairs (een besluit nemen) and word formation (be- / ver- / ont-, -ing, -heid)',
@@ -2229,6 +2254,9 @@
         { id: 'vaste-paren', label: 'Vaste paren: wikken en wegen, voor dag en dauw (H3, opdracht 30)', build: d => chooseItems(L(d.gram.vaste_paren_h3), 'vp3') },
         { id: 'ter-ten', label: 'Ter of ten? Ter vergelijking, ten gevolge van, ten noorden van', build: d => chooseItems(L(d.gram.ter_ten), 'ttn') },
         { id: 'oude-naamval', label: 'Oude naamvalsvormen: ten einde raad, uit den boze, op den duur (H3, opdracht 31)', build: d => chooseItems(L(d.gram.oude_naamval), 'onv') },
+        { id: 'woordkeuze-h2', label: 'Op Niveau H2: welk woord past het best? (opdracht 7 en 9)', build: d => chooseItems(L(d.gram.woordkeuze_h2), 'wk2') },
+        { id: 'idioom-h2', label: 'Op Niveau H2: uitdrukkingen en receptieve woorden (opdracht 5, 17, 18 en 28)', build: d => chooseItems(L(d.gram.idioom_h2), 'id2') },
+        { id: 'versterkingen-h2', label: 'Op Niveau H2: versterkingen (kerngezond, apetrots, doodmoe)', build: d => writeItems(L(d.gram.versterkingen_h2), 'vst2').map(it => Object.assign(it, { eng: 'typ' })) },
         { id: 'woordkeuze-h3', label: 'Op Niveau H3: welk woord past het best? (opdracht 27)', build: d => chooseItems(L(d.gram.woordkeuze_h3), 'wk3') },
         { id: 'woordkeuze-h4', label: 'Op Niveau H4: welk woord past het best? (opdracht 24)', build: d => chooseItems(L(d.gram.woordkeuze_h4), 'wk4') },
         { id: 'samengesteld-h4', label: 'Op Niveau H4: samengestelde woorden en de tussen-s (opdracht 8)', build: d => writeItems(L(d.gram.samengesteld_h4), 'sw4').map(it => Object.assign(it, { eng: 'typ' })) },
@@ -2255,7 +2283,12 @@
           { id: 'h' + n + '-voorzetsels', label: 'H' + n + ' ' + name + ': werkwoord + voorzetsel', build: d => d.vocab.filter(v => inCh(v) && v.tags.some(isPrepTag)).map(v => {
             const ws = v.nl.replace(/[()]/g, '').split(/\s+/), last = ws.filter(w => PREPS.includes(w)).pop();
             const phrase = v.nl.replace(/[()]/g, '').replace(/\s+/g, ' ');
-            return last && v.example ? prepItem(phrase, last, v.example, v.en, v.example_en || '', 'onvz:' + v.nl, v.diff) : null;
+            if (!last || !v.example) return null;
+            const it = prepItem(phrase, last, v.example, v.en, v.example_en || '', 'onvz:' + v.nl, v.diff);
+            // a verb in a hand-written comparison (letten op / passen op, besteden aan / doorbrengen): the comparison under the answer
+            const vs = it && vsHtml([{ nl: v.nl, en: v.en, example: v.example, exampleEn: v.example_en }], d.gram.woord_verschil);
+            if (vs && it && /x-vs/.test(vs) && (d.gram.woord_verschil || []).some(st => st.words.some(z => (z.m || [z.w]).some(m => m.toLowerCase() === v.nl.toLowerCase())))) it.x = (it.x || '') + vs;
+            return it;
           }).filter(Boolean) },
         ];
       }) },
@@ -2278,10 +2311,13 @@
         { id: 'gebiedende-wijs', label: 'Gebiedende wijs: Doe het raam dicht. Wacht u hier maar.', build: d => writeItems(L(d.gram.gebiedende_wijs), 'gbw') },
         // is / was, zijn / waren: a description or a deelwoord, an earlier past or not; the English decides
         { id: 'is-was', label: 'Is of was, zijn of waren?', build: d => writeItems(L(d.gram.is_was), 'isw').map(it => Object.assign(it, { html: true, q: esc(it.q).replace('___', '<span class="q-gap">___</span>') + ' <span class="q-hint">' + esc(it.en) + '</span>' })) },
+        { id: 'reageer-h2', label: 'Op Niveau H2: herschrijf en reageer met het woord (opdracht 8 en 10)', build: d => writeItems(L(d.gram.reageer_h2), 'rg2') },
         { id: 'reageer-h3', label: 'Op Niveau H3: reageer met het woord (opdracht 5)', build: d => writeItems(L(d.gram.reageer_h3), 'rg3') },
         { id: 'het-er', label: 'Het of er, dat of daar: Ik probeer het, Ik wacht erop, Daar wacht ik op (H3, opdracht 11 en 14)', build: d => writeItems(L(d.gram.het_er_dat_daar), 'hed') },
         { id: 'h1-voorzetsels', label: 'Op Niveau H1: het voorzetsel in een zin (opdracht 31, 32 en 33)', build: d => writeItems(L(d.gram.vz_tekst_h1), 'vzt1') },
         { id: 'h1-vorm', label: 'Op Niveau H1: verleden tijd of deelwoord? (opdracht 34)', build: d => writeItems(L(d.gram.vorm_h1), 'vm1') },
+        { id: 'h2-voorzetsels', label: 'Op Niveau H2: het voorzetsel in een zin (opdracht 40)', build: d => writeItems(L(d.gram.vz_tekst_h2), 'vzt2') },
+        { id: 'h2-vorm', label: 'Op Niveau H2: onregelmatige werkwoorden, verleden tijd of deelwoord? (opdracht 41)', build: d => writeItems(L(d.gram.vorm_h2), 'vm2') },
         { id: 'h1-formeel', label: 'Op Niveau H1: formele conjuncties (aangezien, mits, indien, ofschoon, opdat, naarmate)', build: d => writeItems(L(d.gram.conj_formeel), 'cjf') },
         { id: 'h2-zinnen', label: 'Op Niveau H2: vul in en vervoeg (Fietsetiquette)', build: d => vervoegItems(d.gram.zin_vervoegen_h2, 'vv2') },
         { id: 'h3-zinnen', label: 'Op Niveau H3: vul in en vervoeg', build: d => vervoegItems(d.gram.zin_vervoegen_h3, 'vv3') },
@@ -2289,7 +2325,7 @@
         { id: 'h4-imperfectum', label: 'Op Niveau H4: kon, moest, wist, vond (opdracht 13)', build: d => vervoegItems(d.gram.imperfectum_h4, 'ip4') },
         { id: 'h4-grafiek', label: 'Op Niveau H4: een grafiek beschrijven, stijgen en dalen vervoegen', build: d => vervoegItems(d.gram.grafiek_vervoegen_h4, 'gv4') },
         { id: 'h4-voorzetsels', label: 'Op Niveau H4: het voorzetsel in een tekst (opdracht 45)', build: d => writeItems(L(d.gram.vz_tekst_h4), 'vzt4') },
-        { id: 'vorm', label: 'Imperfectum of participium? Vul de goede vorm in (las of gelezen)', build: d => writeItems(L(d.gram.vorm_kiezen), 'vmk').concat(writeItems(L(d.gram.vorm_h4), 'vm4'), writeItems(L(d.gram.vorm_h1), 'vm1')) },
+        { id: 'vorm', label: 'Imperfectum of participium? Vul de goede vorm in (las of gelezen)', build: d => writeItems(L(d.gram.vorm_kiezen), 'vmk').concat(writeItems(L(d.gram.vorm_h4), 'vm4'), writeItems(L(d.gram.vorm_h1), 'vm1'), writeItems(L(d.gram.vorm_h2), 'vm2')) },
         { id: 'h4-vorm', label: 'Op Niveau H4: verleden tijd of deelwoord? (opdracht 46)', build: d => writeItems(L(d.gram.vorm_h4), 'vm4') },
       ] },
     { id: 'examenopdracht', group: 'Examen', engine: 'opdracht', title: 'Examenopdracht', sub: 'A B2 writing or speaking task, typed: target words light up as you use them, word count, linking words, sentence starters and a model answer',

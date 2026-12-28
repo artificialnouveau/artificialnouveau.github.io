@@ -1070,3 +1070,6 @@ body.no-timer .timer, body.no-timer .bm-fuse { visibility: hidden; }
 .fq-tag.fq-cursief { font-style: italic; }
 .fq-legend { font-size: .85em; color: #555; }
 .fq-legend .fq-w { margin-right: .2em; }
+.x-vs .vs-row { margin-top: 4px; white-space: normal; }
+.x-vs .vs-row + .vs-row { border-top: 1px dashed #c9d9ee; padding-top: 4px; }
+.x-vs .vs-note { font-style: italic; color: #444; }
