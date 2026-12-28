@@ -1798,6 +1798,19 @@
     });
   }
 
+  // what does zou add? The sentence without zou (with its English) and with zou: choose what the zou sentence means
+  function zouMeaningItems(list, uses) {
+    return L(list).map(it => {
+      const [name, why] = (uses || {})[it.use] || ['', ''];
+      return {
+        kind: 'choice', wide: true, key: 'zb:' + it.met,
+        q: '<span class="q-rule">Zonder zou:</span> ' + esc(it.zonder) + ' <span class="q-hint">' + esc(it.zonder_en) + '</span><br><span class="q-rule">Met zou:</span> <b>' + esc(it.met) + '</b><br>Wat betekent de zin met zou?',
+        o: shuffle([it.a, ...it.wrong]), a: it.a, en: '', rule: 'Wat doet zou? ' + name,
+        x: '<ul class="x-list"><li><b>' + esc(name) + '</b>. ' + why + '</li></ul>',
+      };
+    });
+  }
+
   // comparing: groter dan, het grootst, de grootste, even groot als
   const CMP_IRR = [['Dit boek is ___ dan dat boek.', 'goed', 'beter', 'This book is better than that book.'], ['Ik drink ___ koffie dan thee.', 'veel', 'meer', 'I drink more coffee than tea.'],
     ['Ik eet ___ vlees dan vroeger.', 'weinig', 'minder', 'I eat less meat than before.'], ['Ik drink ___ thee dan koffie.', 'graag', 'liever', 'I prefer tea to coffee.'],
@@ -1976,6 +1989,8 @@
         { id: 'zwak-sterk', label: 'Kies de goede vorm: liep of loopte, werkte of werkde?', build: d => verbFormItems(d.verbs) },
         { id: 'hebben-zijn', label: 'Hebben of zijn: heb / ben en had / was', build: d => shuffle(hebbenZijnItems(d.verbs).concat(hadWasItems(d.verbs))) },
         { id: 'welke-tijd', label: 'Welke tijd?', build: d => chooseItems(L(d.gram.tijd_kiezen), 'tk').map(tijdSteps).map(noRush) },
+        // is, was or werd: a passive then (werd verkocht), the result now (is verkocht), earlier (was verkocht), became (werd boos)
+        { id: 'is-was-werd', label: 'Is, was of werd?', build: d => writeItems(L(d.gram.is_was_werd), 'iww').map(it => Object.assign(it, { eng: 'typ', html: true, q: esc(it.q).replace('___', '<span class="q-gap">___</span>') + ' <span class="q-hint">' + esc(it.en) + '</span>' })) },
         { id: 'toekomst', label: 'Toekomst: zal, gaat of zou + infinitief', build: d => chooseItems(L(d.gram.futurum), 'fut').map(toekomstSteps).map(noRush) },
         { id: 'voltooid-toekomend', label: 'Voltooid toekomende tijd: zal ... hebben gedaan', build: d => chooseItems(L(d.gram.vtt), 'vtt').map(noRush) },
         { id: 'tijden-verschil', label: 'Verschil: tijden', round: 6, build: d => setItems(d.gram.tijden_contrast, 'tc') },
@@ -2083,6 +2098,7 @@
       ] },
     { id: 'zou', group: 'Werkwoorden', engine: 'bomb', title: 'Zou(den)', sub: 'Every use of zou: a wish, the unreal (als ik ... had), unconfirmed news, advice, polite requests',
       topics: [
+        { id: 'betekenis', label: 'Wat doet zou? Met en zonder zou', build: d => zouMeaningItems(d.gram.zou_betekenis, d.gram.zou_betekenis_uses) },
         mixedTopic('alle', 'Wanneer zou? Wens, irrealis, onzeker nieuws, advies en zou of zal door elkaar', [
           { id: 'wens', label: 'Een wens', use: 'Gebruik: een wens', build: d => chooseItems(L(d.gram.zou_wens), 'zw') },
           { id: 'irrealis', label: 'Als ik ... had (irrealis)', use: 'Gebruik: niet echt (als ik ... had)', build: d => chooseItems(L(d.gram.zou_irrealis), 'zir') },
