@@ -2223,6 +2223,7 @@
         { id: 'chattaal', label: 'Chattaal: ff, idd, mss, sws, m\'n (en hoe je het netjes zegt)', build: d => chooseItems(L(d.gram.chattaal), 'cht') },
         { id: 'afhangen-eens', label: 'Het hangt ervan af, ik ben het ermee eens, akkoord gaan, afspreken', zelf: d => zelfItems(d.gram.zelf_afh_eens, 'zafh'), build: d => chooseItems(L(d.gram.afh_eens), 'afh') },
         { id: 'het-er-uitdr', label: 'Het redden, het opgeven, er goed uitzien: vaste uitdrukkingen met het en er', zelf: d => zelfItems(d.gram.zelf_het_er, 'zher'), build: d => chooseItems(L(d.gram.het_er_uitdr), 'her') },
+        { id: 'ter-ten', label: 'Ter of ten? Ter vergelijking, ten gevolge van, ten noorden van', build: d => chooseItems(L(d.gram.ter_ten), 'ttn') },
         { id: 'oude-naamval', label: 'Oude naamvalsvormen: ten einde raad, uit den boze, op den duur (H3, opdracht 31)', build: d => chooseItems(L(d.gram.oude_naamval), 'onv') },
         { id: 'woordkeuze-h3', label: 'Op Niveau H3: welk woord past het best? (opdracht 27)', build: d => chooseItems(L(d.gram.woordkeuze_h3), 'wk3') },
         { id: 'woordkeuze-h4', label: 'Op Niveau H4: welk woord past het best? (opdracht 24)', build: d => chooseItems(L(d.gram.woordkeuze_h4), 'wk4') },
