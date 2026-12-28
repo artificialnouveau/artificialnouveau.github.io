@@ -12647,8 +12647,8 @@
   {
    "nl": "Dat valt tegen",
    "en": "That's disappointing",
-   "example": "De nieuwe film valt tegen.",
-   "example_en": "The new film is disappointing.",
+   "example": "Ik had veel van de nieuwe film verwacht, maar dat valt tegen.",
+   "example_en": "I expected a lot from the new film, but that's disappointing.",
    "cat": "mening"
   },
   {
@@ -12857,8 +12857,8 @@
   {
    "nl": "Kan ik dit ruilen?",
    "en": "Can I exchange this?",
-   "example": "Deze trui is te klein. Kan ik hem ruilen?",
-   "example_en": "This jumper is too small. Can I exchange it?",
+   "example": "Deze trui is te klein. Kan ik dit ruilen?",
+   "example_en": "This jumper is too small. Can I exchange this?",
    "cat": "winkel en geld"
   },
   {
@@ -13009,6 +13009,20 @@
    "cat": "gevoel"
   },
   {
+   "nl": "Ik kan er niet over uit",
+   "en": "I can't get over it (I'm amazed)",
+   "example": "Hij heeft de loterij gewonnen. Ik kan er niet over uit!",
+   "example_en": "He won the lottery. I can't get over it!",
+   "cat": "gevoel"
+  },
+  {
+   "nl": "Ik kan er niets aan doen",
+   "en": "I can't help it / it's not my fault",
+   "example": "Sorry dat ik zo laat ben, ik kan er niets aan doen: de trein had vertraging.",
+   "example_en": "Sorry I'm so late, I can't help it: the train was delayed.",
+   "cat": "gevoel"
+  },
+  {
    "nl": "Ik bel je terug",
    "en": "I'll call you back",
    "example": "Ik zit in de trein, ik bel je zo terug.",
@@ -13130,8 +13144,8 @@
   {
    "nl": "Dat slaat nergens op",
    "en": "That makes no sense",
-   "example": "Die nieuwe regel slaat nergens op.",
-   "example_en": "That new rule makes no sense.",
+   "example": "Die nieuwe regel? Dat slaat nergens op.",
+   "example_en": "That new rule? That makes no sense at all.",
    "cat": "uitdrukking"
   },
   {
@@ -13458,8 +13472,8 @@
   {
    "nl": "zakken voor een examen",
    "en": "to fail an exam",
-   "example": "Ze moest herkansen omdat ze voor haar tentamen gezakt was.",
-   "example_en": "She had to resit because she had failed her exam.",
+   "example": "Ze moest herkansen omdat ze voor een examen gezakt was.",
+   "example_en": "She had to resit because she had failed an exam.",
    "cat": "uitdrukking",
    "ch": 4
   },
@@ -21211,8 +21225,8 @@
   {
    "nl": "de kookplaat",
    "en": "hob",
-   "example": "In onze nieuwe keuken hebben we een inductiekookplaat.",
-   "example_en": "In our new kitchen we have an induction hob.",
+   "example": "De kookplaat in onze nieuwe keuken werkt op inductie.",
+   "example_en": "The hob in our new kitchen is an induction one.",
    "cat": "keuken"
   },
   {
@@ -23072,8 +23086,8 @@
   {
    "nl": "de vereniging",
    "en": "club, association",
-   "example": "Ik ben lid van een hockeyvereniging.",
-   "example_en": "I am a member of a hockey club.",
+   "example": "Ik ben al tien jaar lid van deze vereniging.",
+   "example_en": "I have been a member of this club for ten years.",
    "cat": "vrije-tijd-sport"
   },
   {
@@ -28481,7 +28495,7 @@
    "lit": "<b>op</b> (up) + <b>vatten</b> (to grasp): iets op een manier oppakken. Dus: to interpret. <b>De opvatting</b> = view."
   },
   "voordat": {
-   "lit": "Let op: <b>voordat</b> (before) + bijzin: voordat ik ga. <b>Voor</b> + zelfstandig naamwoord: voor het eten."
+   "use": "<b>voordat</b> + bijzin <i>(werkwoord achteraan)</i> → <b>Voordat</b> je <b>weggaat</b>, moet je opruimen. &middot; Met alleen een tijd of een ding: <b>voor</b> → <b>voor</b> het eten, <b>voor</b> maandag."
   },
   "aanvankelijk": {
    "lit": "<b>aanvang</b> (begin, start) + -elijk: bij het begin. Dus: initially, at first."
@@ -28490,7 +28504,7 @@
    "lit": "Let op: <b>eerder</b> = earlier, maar ook rather. Hij is eerder moe dan ziek."
   },
   "nadat": {
-   "lit": "<b>na</b> (after) + <b>dat</b> (that). Let op: na + zelfstandig naamwoord (na de les), nadat + bijzin (nadat ik gegeten had)."
+   "use": "<b>nadat</b> + bijzin, meestal voltooide tijd <i>(werkwoorden achteraan)</i> → <b>Nadat</b> we <b>hadden gegeten</b>, gingen we wandelen. &middot; Met alleen een tijd of een ding: <b>na</b> → <b>na</b> het eten."
   },
   "wanneer": {
    "lit": "Let op: <b>wanneer</b> = when, whenever. Voor één moment in het verleden gebruik je toen."
@@ -28523,7 +28537,7 @@
    "lit": "Let op: <b>toch</b> = still, nevertheless. In een vraag: Je komt toch? (You are coming, aren't you?)"
   },
   "desondanks": {
-   "lit": "<b>des</b> (daarvan) + <b>ondanks</b> (despite): ondanks dat. Dus: nevertheless, in spite of that."
+   "use": "<b>desondanks</b> + werkwoord + onderwerp <i>(inversie)</i> → Het was moeilijk. <b>Desondanks zijn we</b> doorgegaan. &middot; <b>desalniettemin</b> betekent hetzelfde maar is formeler (schrijftaal). Met een ding erachter: <b>ondanks</b> → <b>ondanks</b> de regen."
   },
   "enerzijds": {
    "lit": "<b>ener</b> (één) + <b>zijde</b> (side): aan de ene zijde. Dus: on the one hand."
@@ -28836,6 +28850,36 @@
   },
   "het duurde een tijdje": {
    "lit": "<b>duren</b> (to last, ~ Engels duration) + <b>tijdje</b> (a little time). Dus: it took a while."
+  },
+  "totdat": {
+   "use": "<b>totdat</b> + bijzin <i>(werkwoord achteraan)</i> → Wacht hier <b>totdat</b> ik <b>terugkom</b>. &middot; Met alleen een tijd of een ding: <b>tot</b> → <b>tot</b> zes uur, <b>tot</b> morgen."
+  },
+  "tot": {
+   "use": "<b>tot</b> + tijd of zelfstandig naamwoord <i>(geen werkwoord erachter)</i> → open <b>tot zes uur</b>, <b>tot</b> morgen, <b>tot</b> het einde. &middot; Komt er een hele zin (onderwerp + werkwoord) achter: <b>totdat</b> → <b>totdat</b> ik terugkom."
+  },
+  "voor": {
+   "use": "<b>voor</b> + tijd of zelfstandig naamwoord → <b>voor het eten</b>, <b>voor</b> maandag, <b>voor</b> tienen. &middot; Komt er een hele zin achter: <b>voordat</b> → <b>voordat</b> je weggaat."
+  },
+  "na": {
+   "use": "<b>na</b> + tijd of zelfstandig naamwoord → <b>Na het eten</b> gingen we wandelen. &middot; Komt er een hele zin achter: <b>nadat</b> → <b>nadat</b> we hadden gegeten."
+  },
+  "hoewel": {
+   "use": "<b>hoewel</b> + bijzin <i>(werkwoord achteraan)</i> → <b>Hoewel</b> het <b>regende</b>, gingen we toch wandelen. &middot; <b>alhoewel</b> betekent precies hetzelfde en werkt hetzelfde, het is alleen wat ouderwetser. Gebruik zelf gewoon <b>hoewel</b>."
+  },
+  "Voorafgaand aan...": {
+   "use": "<b>voorafgaand aan</b> + zelfstandig naamwoord <i>(formeel)</i> → <b>Voorafgaand aan de vergadering</b> krijgt iedereen de agenda. &middot; Met een hele zin: <b>voordat</b> → <b>voordat</b> de vergadering begint."
+  },
+  "Pas toen...": {
+   "use": "<b>Pas toen</b> + bijzin, dan inversie in de hoofdzin → <b>Pas toen</b> ik in Nederland <b>woonde</b>, <b>begreep ik</b> het. &middot; <b>toen</b> = één keer in het verleden."
+  },
+  "Pas nadat...": {
+   "use": "<b>Pas nadat</b> + bijzin in de voltooide tijd, dan inversie → <b>Pas nadat</b> hij een week ziek <b>was geweest</b>, <b>ging hij</b> naar de dokter."
+  },
+  "Ik kan er niet over uit": {
+   "use": "<b>Ik kan er niet over uit</b> = ik ben heel verbaasd. &middot; Met wat: Ik kan <b>niet uit over</b> zijn brutaliteit. &middot; Anders dan <b>Ik kan er niet tegen</b> (= ik vind het vreselijk)."
+  },
+  "Ik kan er niets aan doen": {
+   "use": "<b>Ik kan er niets aan doen</b> = het is niet mijn schuld, ik kan het niet veranderen. &middot; Met wat: Ik kan <b>niets doen aan</b> het weer."
   }
  },
  "coll_plegen": [
@@ -75171,6 +75215,201 @@
     }
    ],
    "note": "With naar the subject is never ik: say Mijn voorkeur gaat uit naar ..., not Ik ga uit naar ... (that sounds like going out to a place). Everyday alternative: Welk hotel heeft jouw voorkeur? or Welk hotel vind jij beter?"
+  },
+  {
+   "words": [
+    {
+     "w": "tot",
+     "pat": "+ tijd of ding (geen werkwoord erachter)",
+     "ex": [
+      [
+       "De winkel is open tot zes uur.",
+       "The shop is open until six o'clock."
+      ],
+      [
+       "Tot morgen!",
+       "See you tomorrow!"
+      ]
+     ],
+     "m": [
+      "tot"
+     ]
+    },
+    {
+     "w": "totdat",
+     "pat": "+ hele zin, werkwoord achteraan",
+     "ex": [
+      [
+       "Wacht hier totdat ik terugkom.",
+       "Wait here until I come back."
+      ]
+     ],
+     "m": [
+      "totdat"
+     ]
+    }
+   ]
+  },
+  {
+   "words": [
+    {
+     "w": "voor",
+     "pat": "+ tijd of ding",
+     "ex": [
+      [
+       "Ik ben voor het eten naar de winkel gegaan.",
+       "I went to the shop before dinner."
+      ]
+     ],
+     "m": [
+      "voor"
+     ]
+    },
+    {
+     "w": "voordat",
+     "pat": "+ hele zin, werkwoord achteraan",
+     "ex": [
+      [
+       "Voordat je weggaat, moet je opruimen.",
+       "Before you leave, you have to tidy up."
+      ]
+     ],
+     "m": [
+      "voordat"
+     ]
+    }
+   ]
+  },
+  {
+   "words": [
+    {
+     "w": "na",
+     "pat": "+ tijd of ding",
+     "ex": [
+      [
+       "Na het eten gingen we wandelen.",
+       "After dinner we went for a walk."
+      ]
+     ],
+     "m": [
+      "na"
+     ]
+    },
+    {
+     "w": "nadat",
+     "pat": "+ hele zin, werkwoord achteraan (vaak voltooide tijd)",
+     "ex": [
+      [
+       "Nadat we hadden gegeten, gingen we wandelen.",
+       "After we had eaten, we went for a walk."
+      ]
+     ],
+     "m": [
+      "nadat"
+     ]
+    }
+   ]
+  },
+  {
+   "words": [
+    {
+     "w": "hoewel",
+     "pat": "+ hele zin, werkwoord achteraan (gewoon, gebruik dit zelf)",
+     "ex": [
+      [
+       "Hoewel het regende, gingen we wandelen.",
+       "Although it was raining, we went for a walk."
+      ]
+     ],
+     "m": [
+      "hoewel",
+      "alhoewel"
+     ]
+    },
+    {
+     "w": "ondanks",
+     "pat": "+ ding (geen werkwoord erachter)",
+     "ex": [
+      [
+       "Ondanks de regen gingen we wandelen.",
+       "Despite the rain, we went for a walk."
+      ]
+     ],
+     "m": [
+      "ondanks"
+     ]
+    },
+    {
+     "w": "desondanks",
+     "pat": "begint een nieuwe zin, dan inversie (desalniettemin = hetzelfde, formeler)",
+     "ex": [
+      [
+       "Het regende. Desondanks gingen we wandelen.",
+       "It was raining. Nevertheless we went for a walk."
+      ]
+     ],
+     "m": [
+      "desondanks",
+      "desalniettemin"
+     ]
+    }
+   ]
+  },
+  {
+   "words": [
+    {
+     "w": "Ik kan er niet tegen",
+     "pat": "= ik vind het vreselijk (tegen iets kunnen = het verdragen)",
+     "ex": [
+      [
+       "Ik kan er niet tegen als mensen voordringen.",
+       "I can't stand it when people jump the queue."
+      ]
+     ],
+     "m": [
+      "Ik kan er niet tegen"
+     ]
+    },
+    {
+     "w": "Ik kan er niet over uit",
+     "pat": "= ik ben heel verbaasd",
+     "ex": [
+      [
+       "Hij heeft de loterij gewonnen. Ik kan er niet over uit!",
+       "He won the lottery. I can't get over it!"
+      ]
+     ],
+     "m": [
+      "Ik kan er niet over uit"
+     ]
+    },
+    {
+     "w": "Ik kan er niets aan doen",
+     "pat": "= het is niet mijn schuld",
+     "ex": [
+      [
+       "Ik kan er niets aan doen, de trein had vertraging.",
+       "I can't help it, the train was delayed."
+      ]
+     ],
+     "m": [
+      "Ik kan er niets aan doen"
+     ]
+    },
+    {
+     "w": "Daar ga ik niet over",
+     "pat": "= dat beslis ik niet",
+     "ex": [
+      [
+       "Sorry, daar ga ik niet over, vraag het aan mijn manager.",
+       "Sorry, that's not up to me, ask my manager."
+      ]
+     ],
+     "m": [
+      "Daar ga ik niet over"
+     ]
+    }
+   ]
   }
  ],
  "woordkeuze_h2": [

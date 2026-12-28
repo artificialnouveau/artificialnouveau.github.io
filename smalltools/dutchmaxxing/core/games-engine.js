@@ -1,5 +1,5 @@
 // Dutchmaxxing Speelhal: sessions, the hub (topic list and Werk hieraan), the router, card rounds and tests (#/kaart, #/toets),
-// the rules pages (#/regels) and the progress page (#/voortgang).
+// the rules pages (#/regels).
 // Items come from core/games-banks.js, engines from core/games-engines.js, shared pieces from core/games-kit.js.
 (function () {
   'use strict';
@@ -289,7 +289,7 @@
       const cls = pct == null ? 'none' : pct >= 90 ? 'good' : pct >= 70 ? 'mid' : 'low';
       return '<div class="hc-lv"><span class="sk-cefr cefr-' + k.toLowerCase() + '">' + k + '</span><b class="sk-pct ' + (pct == null ? 'none' : 'pg-' + cls) + '">' + (pct == null ? 'nieuw' : pct + '%') + '</b>' +
         '<span class="hc-n" title="' + done.length + ' van de ' + xs.length + ' oefeningen van dit niveau geoefend">' + done.length + ' / ' + xs.length + ' geoefend</span></div>';
-    }).join('') + '<a class="btn btn-small btn-ghost hc-prog" href="#/voortgang">Voortgang</a></div>';
+    }).join('') + '</div>';
   }
   function skillLevel(parts, hard) {
     const xs = parts.map(r => Stats.get(...r.split('/'), hard)).filter(Boolean);
@@ -587,14 +587,14 @@
   };
   // how far you are with a set of questions: seen, always right, always wrong (last 2 or 3 rounds with that question)
   function trackCounts(items) {
-    const hist = ItemHist.all(), lv = WordLvl.all(), bad = [];
+    const hist = ItemHist.all(), lv = WordLvl.all(), bad = [], goodSet = new Set();
     let had = 0, good = 0;
     items.forEach(it => {
       const h = hist[it.key];
       if (h != null || lv[it.key] != null) had++;
-      if (h && h.length >= 2) { if (!h.includes('1')) bad.push(it); else if (!h.includes('0')) good++; }
+      if (h && h.length >= 2) { if (!h.includes('1')) bad.push(it); else if (!h.includes('0')) { good++; goodSet.add(it.key); } }
     });
-    return { total: items.length, had, good, bad };
+    return { total: items.length, had, good, bad, goodSet };
   }
   // the questions a game or card covers (each once, no writing tasks)
   function scopeOf(refs, data) {
@@ -607,8 +607,15 @@
     const box = $('#hudTrack'); if (!box) return;
     if (!S.scope || !S.scope.length) { box.hidden = true; return; }
     const c = trackCounts(S.scope);
+    if (!S.trackStart) S.trackStart = c; // where you stood when the round began, for the end screen
     box.hidden = false;
-    box.innerHTML = '<span class="ht-total"><b>' + c.total + '</b> vragen</span><span>nieuw <b>' + (c.total - c.had) + '</b></span><span class="tr-good">steeds goed <b>' + c.good + '</b></span><span class="tr-bad">steeds fout <b>' + c.bad.length + '</b></span>';
+    const tip = (cls, txt, n, t) => '<span class="' + cls + '" title="' + t + '" tabindex="0">' + txt + ' <b>' + n + '</b></span>';
+    box.innerHTML = tip('ht-total', 'vragen', c.total, 'Zoveel verschillende vragen heeft dit spel of deze kaart in totaal.').replace(/vragen <b>(\d+)<\/b>/, '<b>$1</b> vragen') +
+      tip('', 'nieuw', c.total - c.had, 'Vragen die je nog nooit hebt gehad.') +
+      tip('tr-good', 'steeds goed', c.good, 'Vragen die je de laatste 2 of 3 keer dat je ze kreeg elke keer meteen goed had. Die zitten er goed in.') +
+      tip('tr-bad', 'steeds fout', c.bad.length, 'Vragen die je de laatste 2 of 3 keer dat je ze kreeg elke keer fout had. Die komen vaker terug.') +
+      '<span class="ht-help" aria-hidden="true">tik voor uitleg</span>';
+    box.onclick = () => box.classList.toggle('open');
   }
   async function fillTrack(box) {
     const row = ALL_ROWS().find(r => slugOf(r.title) === box.dataset.track);
@@ -782,6 +789,21 @@
     mountEngine(S);
   }
 
+  // the end screen: what this round changed in the whole game or card (new questions, steeds goed, steeds fout)
+  function progressHtml(S) {
+    if (!S.scope || !S.trackStart || !S.log.length) return '';
+    const a = S.trackStart, b = trackCounts(S.scope);
+    const d = n => n > 0 ? ' <i class="ep-up">+' + n + '</i>' : n < 0 ? ' <i class="ep-down">' + n + '</i>' : '';
+    const learned = S.scope.filter(it => b.goodSet.has(it.key) && !a.goodSet.has(it.key));
+    const box = (n, lab, t, cls) => '<div class="' + (cls || '') + '" title="' + t + '"><b>' + n + '</b><span>' + lab + '</span></div>';
+    return '<h3>Je voortgang in dit spel</h3><p class="sk-cover">Van alle ' + b.total + ' vragen, na deze ronde. Tussen haakjes wat deze ronde veranderde.</p>' +
+      '<div class="end-stats end-prog">' +
+      box((b.had - a.had), 'nieuwe vragen gehad', 'Vragen die je deze ronde voor het eerst kreeg.') +
+      box((b.total - b.had), 'nog nieuw', 'Vragen die je nog nooit hebt gehad.') +
+      box(b.good + d(b.good - a.good), 'steeds goed', 'De laatste 2 of 3 keer dat je deze vraag kreeg elke keer meteen goed.', 'tr-good') +
+      box(b.bad.length + d(b.bad.length - a.bad.length), 'steeds fout', 'De laatste 2 of 3 keer dat je deze vraag kreeg elke keer fout. Die komen vaker terug.', 'tr-bad') + '</div>' +
+      (learned.length ? '<details class="tr-list" open><summary>Nu steeds goed (' + learned.length + ')</summary><ul>' + learned.slice(0, 30).map(it => '<li>' + trackLabel(it) + '</li>').join('') + '</ul></details>' : '');
+  }
   function endGame() {
     if (!current) return;
     const S = current.S;
@@ -802,9 +824,9 @@
       (isCard && !testKind && cardHasHard(ALL_ROWS().find(r => slugOf(r.title) === S.game.slug) || { parts: [] }) ? '<a class="btn btn-ghost' + (S.hard ? '' : ' btn-hard') + '" href="#/kaart/' + S.game.slug + (S.hard ? '' : '/zwaar') + '">' + (S.hard ? 'Normaal spelen' : 'Probeer zwaar') + '</a>' : '') +
       (!isCard && hasHard(S.game) && !modeNoHard(S.game, S.mode) ? '<a class="btn btn-ghost' + (S.hard ? '' : ' btn-hard') + '" href="' + playHref(S.game.id, S.mode === 'normal' ? null : S.mode, !S.hard) + '">' + (S.hard ? 'Normaal spelen' : 'Probeer zwaar') + '</a>' : '') +
       (!isCard && Misses.list(S.game.id).length ? '<a class="btn btn-ghost" href="' + playHref(S.game.id, 'fouten', S.hard) + '">Oefen mijn fouten' + (S.hard ? ' (zwaar)' : '') + '</a>' : '') +
-      (isCard ? '<a class="btn btn-ghost" href="#/voortgang">Voortgang</a>' : '<a class="btn btn-ghost" href="#/regels/' + S.game.id + '">Regels van dit spel</a>') +
+      (isCard ? '' : '<a class="btn btn-ghost" href="#/regels/' + S.game.id + '">Regels van dit spel</a>') +
       '<a class="btn btn-ghost" href="#/">Naar de speelhal</a></div>' +
-      (testKind ? testTableHtml(S) : '') +
+      (testKind ? testTableHtml(S) : '') + progressHtml(S) +
       (missed.length ? '<h3>Fouten van deze ronde</h3><ul class="end-miss">' + missed.map(l => {
         const it = l.item;
         return '<li><div class="m-top"><span class="m-tag">' + esc(l.pattern) + '</span></div>' +
@@ -905,25 +927,6 @@
     renderHub();
   }
 
-  // #/voortgang: every topic with its recent score
-  function renderProgress() {
-    stopCurrent();
-    const days = store.get('games.days', {});
-    const total = Object.values(days).reduce((a, n) => a + n, 0), nDays = Object.keys(days).length;
-    $('#rulesBox').innerHTML =
-      '<div class="rules-head"><a class="btn btn-small btn-ghost" href="#/">&larr; Speelhal</a><h1>Voortgang</h1></div>' +
-      '<section class="rule-card pg-top"><div class="ht-streak"><b>' + Stats.streak() + '</b><span>dagen op rij</span></div>' +
-      '<div class="pg-cal">' + calendarHtml(12) + '<p class="hc-note">' + nDays + (nDays === 1 ? ' dag' : ' dagen') + ' gespeeld, ' + total + ' antwoorden.</p></div></section>' +
-      '<p class="hc-note pg-note">Per onderwerp: je score over je laatste 3 rondes (een ronde zonder antwoorden telt niet). <b>Zit erin</b> = 90% of meer over minstens 10 antwoorden.</p>' +
-      GAMES.map(g => '<section class="rule-card"><h2>' + esc(g.title) + '</h2><ul class="pg-list">' + g.topics.map(t => {
-        const x = Stats.get(g.id, t.id), l = Stats.level(x);
-        return '<li class="pg-' + l.cls + '"><a class="pg-name" href="#/spel/' + g.id + '/' + t.id + '">' + esc(t.label) + '</a>' +
-          '<span class="pg-bar"><i style="width:' + (l.pct || 0) + '%"></i></span>' +
-          '<span class="pg-pct">' + (l.pct == null ? '' : l.pct + '%') + '</span><span class="pg-lab">' + l.lab + '</span>' +
-          '<a class="rule-link" href="#/regels/' + g.id + '/' + t.id + '">Regel</a></li>';
-      }).join('') + '</ul></section>').join('');
-    show('rules');
-  }
 
   // overview across all games (hub)
   function hubCommonHtml() {
@@ -1069,7 +1072,7 @@
     if (k) { startCard(k[1], !!k[2]); return; }
     const tt = /^#\/toets\/(kaart|groep)\/([\w-]+)$/.exec(location.hash);
     if (tt) { startCard(tt[2], false, tt[1]); return; }
-    if (location.hash === '#/voortgang') { renderProgress(); return; }
+    if (location.hash === '#/voortgang') { location.replace('#/'); return; } // the progress page is gone
     if (location.hash === '#/herhaal') { startReview(); return; }
     const sp = /^#\/samen\/([\w-]+)$/.exec(location.hash);
     if (sp) { startParty(sp[1]); return; }

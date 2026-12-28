@@ -1336,11 +1336,96 @@
   // the example sentence with the word (every part of it: nam ... waar) hidden, as a clue when the word is asked from the English
   // an example of several lines: the question shows only the line with the hidden word (the other lines would give it away)
   function hiddenIn(p, verbs) {
-    // a phrase with alternatives (dat viel me op / mee / tegen) cannot be one gap: the English sentence instead
-    if (isMultiword(p.nl) && /\s\/\s|\w\/\w/.test(p.nl.replace(/\([^)]*\)/g, ''))) return null;
     const lines = String(p.example || '').split('\n');
-    if (lines.length < 2) return giveAwayCut(wholePhrase(p, hiddenIn1(p, verbs) || hiddenFuzzy(p, verbs)));
-    for (const l of lines) { const q = Object.assign({}, p, { example: l }), h = wholePhrase(q, hiddenIn1(q, verbs) || hiddenFuzzy(q, verbs)); if (h) return h; }
+    // a phrase: each of its words found in the sentence (also conjugated, split or as ervan), so the sentence is Dutch with gaps
+    if (/\s|\//.test(String(p.nl || '').replace(/\([^)]*\)/g, '').replace(/^(de|het|zich) /i, '').trim())) {
+      for (const l of lines) { const h = phraseGap(p.nl, l, verbs); if (h) return lines.length < 2 ? giveAwayCut(h) : h; }
+      return null;
+    }
+    // one word: also split (stelt ... tentoon) or another form (grove, gehalveerd)
+    if (lines.length < 2) return giveAwayCut(wholePhrase(p, hiddenIn1(p, verbs) || hiddenFuzzy(p, verbs)) || phraseGap(p.nl, lines[0], verbs));
+    for (const l of lines) { const q = Object.assign({}, p, { example: l }), h = wholePhrase(q, hiddenIn1(q, verbs) || hiddenFuzzy(q, verbs)) || phraseGap(p.nl, l, verbs); if (h) return h; }
+    return null;
+  }
+  // the phrase as you could find it in a sentence: with a slash, each choice (in de war raken / zijn: in de war zijn too)
+  function phraseVariants(nl) {
+    let base = String(nl || '').replace(/\([^)]*\)/g, ' ');
+    if (/^\s*[\p{L}-]+\s*,\s*[\p{L}-]+\s*$/u.test(base)) base = base.replace(',', ' / '); // niettemin, desalniettemin: two choices
+    base = base.replace(/\.\.\.|…|[!?.,:;]/g, ' ').replace(/\s+/g, ' ').trim();
+    const segs = base.split(/\s*\/\s*/).map(x => x.split(' ').filter(Boolean)).filter(x => x.length);
+    if (segs.length < 2) return segs;
+    const out = [], first = segs[0], last = segs[segs.length - 1];
+    for (let k = 1; k <= Math.min(3, first.length); k++) {
+      const head = first.slice(0, first.length - k), tail = last.slice(k);
+      out.push([...first, ...tail]);
+      segs.slice(1).forEach(sg => out.push([...head, ...sg.slice(0, k), ...tail]));
+    }
+    if (first.length <= 2) segs.forEach(sg => out.push(sg)); // weleens / wel eens: each whole choice as well (not mee alone from dat viel me op / mee)
+    return out;
+  }
+  // words that stand for any person or thing, and articles: hidden when they stand next to the phrase, else not needed
+  const PG_OPT = new Set(['de', 'het', 'een', 'iets', 'iemand', 'ergens', 'zich', 'je', 'jezelf', 'zichzelf', 'ze', 'er', 'mijn', 'me', 'jouw', 'a', 'b']);
+  const noAcc = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  function phraseGap(nl, ex, verbs) {
+    if (!ex || /<|___|\s\/\s/.test(ex)) return null;
+    const toks = [...ex.matchAll(/[\p{L}'’]+/gu)].map(m => ({ w: m[0], lw: noAcc(m[0].toLowerCase()), at: m.index }));
+    const lex = typeof VLEX !== 'undefined' && VLEX.ready ? VLEX : null;
+    const infsOf = x => { const out = new Set(); if (lex) { const f = lex.fin.get(x); if (f) f.infs.forEach(v => out.add(v)); const pi = lex.ppInf.get(x); if (pi) out.add(pi); } return out; };
+    const formCache = new Map();
+    const formsOf = inf => formCache.get(inf) || formCache.set(inf, new Set([inf, ...verbForms(inf, verbs || [])].filter(Boolean).map(f => String(f).toLowerCase()))).get(inf);
+    // x is a form of the verb inf (also as an adjective: aangeleerde), or x and w are forms of one verb (is / zijn / was)
+    const verbHit = (inf, x) => { if (x === inf) return true; const y = x.replace(/e$/, '');
+      if (infsOf(x).has(inf) || infsOf(y).has(inf)) return true; if (/n$/.test(inf) && (formsOf(inf).has(x) || formsOf(inf).has(y))) return true;
+      const a = infsOf(inf); if (a.size) { const b = infsOf(x); for (const v of a) if (b.has(v)) return true; } return false; };
+    const adjHit = (w, x) => [w + 'e', w + w.slice(-1) + 'e', w.replace(/([aeiou])\1([^aeiou])$/, '$1$2') + 'e', w.replace(/f$/, 'v') + 'e', w.replace(/s$/, 'z') + 'e'].includes(x);
+    for (const words0 of phraseVariants(nl)) {
+      const words = words0.map(w => noAcc(w.toLowerCase()));
+      const used = new Set(); let ok = true;
+      const take = i => used.add(i);
+      const isV = w => /n$/.test(w) && lex && lex.inf.has(w);
+      // the words that are not verbs first; then each word the hit nearest to what is already found (Ga iets doen wat geen beroep doet op)
+      const req = words.filter((w, k) => !PG_OPT.has(w) && !(w === 'zijn' && k + 1 < words.length && !isV(words[k + 1]) && words.length > 2 && k === 0)).sort((a, b) => !toks.some(t => t.lw === a) - !toks.some(t => t.lw === b) || isV(a) - isV(b)); // words that stand in the sentence as they are first
+      if (!req.length) continue;
+      const near = f => { const hits = toks.map((t, k) => !used.has(k) && f(t, k) ? k : -1).filter(k => k >= 0); if (!hits.length) return -1; if (!used.size) return hits[0];
+        const dist = k => Math.min(...[...used].map(u => Math.abs(u - k))); return hits.sort((a, b) => dist(a) - dist(b))[0]; };
+      for (const w of req) {
+        let i = near(t => t.lw === w); if (i >= 0) { take(i); continue; }
+        i = near(t => (/n$/.test(w) || lex && lex.fin.has(w)) && verbHit(w, t.lw) || adjHit(w, t.lw));
+        if (i >= 0) { take(i); continue; }
+        if (w === 'mee') { i = near(t => t.lw === 'met'); if (i >= 0) { take(i); continue; } }
+        if (PREPS.includes(w)) { i = near(t => /^(er|daar|waar|hier)/.test(t.lw) && t.lw.replace(/^(er|daar|waar|hier)/, '') === (w === 'met' ? 'mee' : w)); if (i >= 0) { take(i); continue; } }
+        // erover, ervan: er ... over
+        const ep = /^(er|daar)(\p{L}+)$/u.exec(w);
+        if (ep && PREPS.includes(ep[2])) { i = near(t => t.lw === ep[2]); if (i >= 0) { take(i); const q = near(t => t.lw === ep[1]); if (q >= 0) take(q); continue; } }
+        if (/n$/.test(w)) {
+          // a split verb, any first part: stelt ... tentoon, op te slaan, veiliggesteld, ingediend, onderbroken
+          let done = false;
+          for (let cut = 2; cut <= w.length - 4 && !done; cut++) {
+            const pre = w.slice(0, cut), rest = w.slice(cut);
+            if (!/[aeiou][^aeiou]*n$/.test(rest) || rest.length < 4) continue;
+            i = near(t => t.lw.startsWith(pre) && t.lw.length > pre.length && (verbHit(rest, t.lw.slice(pre.length)) || verbHit(rest, t.lw.slice(pre.length).replace(/^ge/, '')) || verbHit(rest, 'ge' + t.lw.slice(pre.length))));
+            if (i >= 0) { take(i); done = true; break; }
+            i = near(t => verbHit(rest, t.lw));
+            const q = i >= 0 ? toks.findIndex((t, k) => !used.has(k) && k !== i && t.lw === pre) : -1;
+            if (i >= 0 && q >= 0) { take(i); take(q); done = true; }
+          }
+          if (done) continue;
+          // last try: the same start (4 letters or more), also with ge- or a double vowel (beoog, gehalveerd)
+          const nd = x => x.replace(/([aeiou])\1/g, '$1'), stem = nd(w.slice(0, Math.max(4, w.length - 3)));
+          i = near(t => t.lw.length >= 4 && (nd(t.lw).startsWith(stem) || nd(t.lw.replace(/^ge/, '')).startsWith(stem))); if (i >= 0) { take(i); continue; }
+        }
+        ok = false; break;
+      }
+      if (!ok) continue;
+      // articles and stand-ins of the phrase right next to a hidden word are part of it (de, er, zich)
+      words.filter(w => PG_OPT.has(w) && !/^[ab]$/.test(w)).forEach(w => {
+        const i = toks.findIndex((t, k) => !used.has(k) && t.lw === w && [...used].some(u => Math.abs(u - k) <= 1));
+        if (i >= 0) used.add(i);
+      });
+      let out = '', at = 0;
+      [...used].sort((a, b) => a - b).forEach(k => { const t = toks[k]; out += esc(ex.slice(at, t.at)) + hideSpan(t.w); at = t.at + t.w.length; });
+      return out + esc(ex.slice(at));
+    }
     return null;
   }
   // A phrase is picked as a whole, so the sentence may not show any of its words next to the gaps (Het ___ dat: het and dat
@@ -1489,10 +1574,53 @@
     return 'other';
   };
   const chapterTag = o => (o.tags || []).find(t => /^op-niveau-h\d+$/.test(t)) || '';
-  function closeness(p, o, kind) {
+  // Linking words by what they do: the hardest wrong options do the same job (vandaar dat: daardoor, dus, zodat), never
+  // hoe ... hoe. Its class says the word order after it: sub = bijzin (verb at the end), adv = inversie, co = normal order.
+  const CONN = {};
+  [['reden', 'sub', 'omdat doordat aangezien daar nu'], ['reden', 'co', 'want'], ['reden', 'adv', 'immers namelijk'], ['reden', 'prep', 'vanwege dankzij door wegens'],
+   ['gevolg', 'adv', 'daarom daardoor dus zodoende derhalve vandaar dientengevolge'], ['gevolg', 'sub', 'zodat waardoor vandaar-dat'],
+   ['tegenstelling', 'co', 'maar'], ['tegenstelling', 'adv', 'echter toch desondanks desalniettemin daarentegen niettemin integendeel nochtans'],
+   ['tegenstelling', 'sub', 'hoewel alhoewel ofschoon terwijl'], ['tegenstelling', 'prep', 'ondanks'],
+   ['tijd', 'sub', 'zodra nadat voordat totdat toen sinds sinds-dat wanneer zolang terwijl'], ['tijd', 'prep', 'tot voor na tijdens'], ['tijd', 'adv', 'daarna vervolgens ondertussen intussen eerst toen daarvoor inmiddels uiteindelijk'],
+   ['voorwaarde', 'sub', 'als indien tenzij mits zolang ingeval stel-dat'], ['voorwaarde', 'adv', 'anders'],
+   ['toevoeging', 'adv', 'bovendien daarnaast verder ook eveneens tevens evenmin'], ['toevoeging', 'pair', 'niet-alleen zowel'],
+   ['keuze', 'pair', 'ofwel noch hetzij'], ['vergelijking', 'sub', 'naarmate zoals alsof'], ['vergelijking', 'pair', 'hoe'],
+   ['uitleg', 'adv', 'bijvoorbeeld namelijk oftewel met-andere-woorden dat-wil-zeggen'], ['samenvatting', 'adv', 'kortom concluderend samenvattend al-met-al tot-slot ten-slotte'],
+   ['terzijde', 'adv', 'overigens trouwens']].forEach(([g, c, ws]) => ws.split(' ').forEach(w => { const k = w.replace(/-/g, ' '); if (!CONN[k]) CONN[k] = { g, c }; }));
+  const CONN_NEAR = { reden: 'gevolg', gevolg: 'reden', tegenstelling: 'voorwaarde', voorwaarde: 'tijd', tijd: 'voorwaarde', toevoeging: 'uitleg', uitleg: 'samenvatting', samenvatting: 'gevolg', keuze: 'toevoeging', vergelijking: 'tijd' };
+  const connOf = nl => { const t = bareWord(nl).toLowerCase().replace(/\.\.\.|…|[(),]/g, ' ').split(/\s*\/\s*/)[0].replace(/\s+/g, ' ').trim();
+    const w = t.split(/[ ,]+/);
+    // hoe ... hoe, zowel ... als, vandaar dat: the first word; a different word after it (wel eens, anders gezegd) is not this linking word
+    return CONN[t] || CONN[w.slice(0, 3).join(' ')] || CONN[w.slice(0, 2).join(' ')] || (w.length === 1 || w[1] === w[0] || /^(dat|als|maar)$/.test(w[1]) || CONN[w[1]] ? CONN[w[0]] : null) || null; };
+  // tags that say what a word is about (gevoel, geld, verkeer), not its chapter or word type; a verb family (stellen-familie) counts most
+  const TOPIC_SKIP = /^(op-niveau.*|werkwoord|bijvoeglijk|zelfstandig|formeel|informeel|scheidbaar|uitdrukking|dagelijks|voorzetsel|connector|signaalwoord|bijwoord|de-woord|het-woord|onregelmatig|receptief|idioom|schrijftaal|beeldspraak|wakker-in-paraguay|B1|B2|C1)$/;
+  const topicTags = o => (o.tags || []).filter(t => !TOPIC_SKIP.test(t));
+  const vsMates = (vsSets, nl) => { const l = String(nl).toLowerCase(), st = (vsSets || []).find(x => x.words.some(y => (y.m || [y.w]).some(m => m.toLowerCase() === l)));
+    return st ? new Set(st.words.flatMap(y => (y.m || [y.w]).map(m => m.toLowerCase()))) : null; };
+  // the wider bank the wrong options may also come from (real words only): linking words, verb families and the Het verschil sets
+  let OPT_BANK = null;
+  const optNorm = nl => bareWord(nl).toLowerCase().replace(/\.\.\.|…/g, '').replace(/\s+/g, ' ').trim(); // vandaar dat... = vandaar dat
+  function optBank(d) {
+    if (OPT_BANK || !d || !d.vocab) return OPT_BANK || [];
+    const mates = new Set(((d.gram || {}).woord_verschil || []).flatMap(st => st.words.flatMap(y => (y.m || [y.w]).map(m => m.toLowerCase()))));
+    OPT_BANK = [...pairItems(d.vocab, v => v.en && (connOf(v.nl) || mates.has(v.nl.toLowerCase()) || (v.tags || []).some(t => /-familie$/.test(t)))),
+      ...bankPairs(L(d.phrases).filter(x => x.cat === 'connectors'), 'phc')];
+    return OPT_BANK;
+  }
+  function closeness(p, o, kind, mates) {
     let sc = looksAlike(p.nl, o.nl) * 2;
     const ch = chapterTag(p); if (ch && ch === chapterTag(o)) sc += 2;
+    // close in meaning beats close in form: the same Het verschil set, the same job as a linking word, the same verb family or topic
+    if (mates && mates.has(bareWord(o.nl).toLowerCase())) sc += 15;
+    const cp = connOf(p.nl), co = connOf(o.nl);
+    if (cp && co) sc += cp.g === co.g ? 20 : CONN_NEAR[cp.g] === co.g || CONN_NEAR[co.g] === cp.g ? 8 : 0;
+    else if (cp) sc -= 20; // a linking word with a word that is not one: too easy
+    const tp = topicTags(p), to = new Set(topicTags(o));
+    tp.forEach(t => { if (to.has(t)) sc += /-familie$/.test(t) ? 10 : 2; });
+    if (cp && co) return sc; // a linking word: its shape (one word or more) does not matter
     if (kind === 'phrase') {
+      // a question among statements (or the other way round) gives itself away: Weet je wat ik bedoel? for Ik sta er anders tegenover
+      if (/\?\s*$/.test(p.nl) !== /\?\s*$/.test(o.nl)) sc -= 30;
       const a = bareWord(p.nl).toLowerCase().split(/\s+/), b = bareWord(o.nl).toLowerCase().split(/\s+/);
       if (phraseShape(p.nl) === phraseShape(o.nl)) sc += 6;
       sc -= 2 * Math.abs(a.length - b.length);
@@ -1510,15 +1638,35 @@
       const u = use && use[p.nl];
       if (u) { p.use = typeof u === 'string' ? u : u.use; p.lit = u.lit; }
       const kind = wordKind(p), w = bareWord(p.nl);
-      const alike = pairs.filter(o => o !== p && wordKind(o) === kind && bareWord(o.nl).toLowerCase() !== w.toLowerCase());
+      // a linking word may get linking words of any shape (vandaar dat ...: daardoor); the wider bank adds real words of the same
+      // job, set or family that this list lacks
+      const conn = connOf(p.nl), mates = vsMates(vsSets, p.nl) || vsMates(vsSets, w);
+      const fam = topicTags(p).filter(t => /-familie$/.test(t));
+      const extra = (OPT_BANK || []).filter(o => conn ? connOf(o.nl) : mates && mates.has(bareWord(o.nl).toLowerCase()) || fam.some(t => (o.tags || []).includes(t)));
+      const seenNl = new Set();
+      const alike = [...pairs, ...extra].filter(o => o !== p && (wordKind(o) === kind || conn && connOf(o.nl)) && bareWord(o.nl).toLowerCase() !== w.toLowerCase()
+        && !seenNl.has(optNorm(o.nl)) && seenNl.add(optNorm(o.nl)) && optNorm(o.nl) !== optNorm(p.nl));
       // the wrong options are look-alikes (a few of the most similar, in random order) when there are two; else words of the same kind
       const mine = meaningWords(p.en);
+      // Same meaning (daarom and vandaar dat are both that's why) is never a wrong option, unless the Dutch sentence is on screen
+      // and the word order after it differs: Ik had haast, ___ ik niet heb gebeld fits vandaar dat, not daarom (daarom heb ik)
+      const gs = kind !== 'phrase' && gapped(String(p.example || '').split(/\n|(?<=[.!?])\s+(?=[A-Z])/)[0], w), inGap = gs && gs.surface.toLowerCase() === w.toLowerCase();
+      const nlShown = inGap || conn && !!hiddenIn(p, verbs);
+      const SHORT_EN = /\b(why|so|but|yet|if|thus|hence|therefore|also|too|after|before|until|while|unless)\b/g;
+      const SAME_EN = { why: 'therefore', thus: 'therefore', hence: 'therefore' }; // that's why = hence = therefore
+      const shortOf = en => new Set((String(en || '').toLowerCase().replace(/'s\b/g, ' is').match(SHORT_EN) || []).map(x => SAME_EN[x] || x));
+      const myShort = shortOf(p.en);
+      const sameMeaning = o => [...meaningWords(o.en)].some(x => mine.has(x)) || conn && connOf(o.nl) && [...shortOf(o.en)].some(x => myShort.has(x));
+      // reden and gevolg words are near synonyms among themselves (dus, daardoor, daarom): one of the same group only with another word order
+      const nearSyn = o => { const c = conn && connOf(o.nl); return c && c.g === conn.g && /^(reden|gevolg)$/.test(c.g); };
+      const okMeaning = o => { if (!sameMeaning(o) && !nearSyn(o)) return true; const c = conn && connOf(o.nl); return !!(nlShown && c && c.c !== conn.c && conn.c !== 'pair' && c.c !== 'pair'); };
+      const sameSlot = () => false;
       // a phrase inside another (dat valt mee / daar valt het mee) is the same expression, not a look-alike
       const neg = t => content(t, true).some(w => /^(niet|geen)$/.test(w));
       const within = (a, b) => { if (neg(a) !== neg(b)) return false; const B = new Set(content(b, true)); const A = content(a, true); return A.length > 0 && A.every(w => B.has(w)); };
       // every candidate ranked by closeness; the wrong options come from the closest few (in random order, so it varies)
-      const scored = shuffle(alike).filter(o => ![...meaningWords(o.en)].some(w => mine.has(w)) && !(kind === 'phrase' && (within(p.nl, o.nl) || within(o.nl, p.nl))))
-        .map(o => ({ o, s: closeness(p, o, kind) })).sort((x, y) => y.s - x.s);
+      const scored = shuffle(alike).filter(o => okMeaning(o) && !(kind === 'phrase' && (within(p.nl, o.nl) || within(o.nl, p.nl))))
+        .filter(o => !sameSlot(o)).map(o => ({ o, s: closeness(p, o, kind, mates) })).sort((x, y) => y.s - x.s);
       const bar = scored.length > 1 ? scored[1].s - 2 : -Infinity; // only options about as close as the second best
       const others = shuffle(scored.filter(x => x.s >= bar).slice(0, 4).map(x => x.o));
       const firstSentence = ex => { const parts = String(ex || '').split(/<br\s*\/?>|\n|\s+\/\s+|(?<=[.!?])\s+(?=[A-Z])/); return parts.find(x => gapped(x, w)) || parts[0]; }; // one sentence, so a second one cannot give the word away
@@ -1537,9 +1685,11 @@
       } : Object.assign({}, p, { eng: 'typ', pair: p, x: x + exLine, order: KIND_ORDER.indexOf(kind) });
       // the wrong options: look-alikes first (the hardest), else other words of the same kind from the same list
       let pool = others;
-      if (pool.length < 2) pool = shuffle(alike).filter(o => ![...meaningWords(o.en)].some(w => mine.has(w)) && !(kind === 'phrase' && (within(p.nl, o.nl) || within(o.nl, p.nl))));
+      if (pool.length < 2) pool = shuffle(alike).filter(o => !sameSlot(o) && okMeaning(o) && !(kind === 'phrase' && (within(p.nl, o.nl) || within(o.nl, p.nl))));
       // in the sentence when the word stands there as it is (de gesp); a verb in another form (draagt) is asked from the English
       const inSentence = g && g.surface.toLowerCase() === w.toLowerCase();
+      // two wrong options that mean the same (desondanks, desalniettemin): one is enough
+      pool = pool.filter((o, k) => !pool.slice(0, k).some(q => { const A = meaningWords(q.en); return [...meaningWords(o.en)].some(x => A.has(x)); }));
       const pick2 = f => uniq(pool.map(f)).filter(t => t.toLowerCase() !== f(p).toLowerCase()).slice(0, 2);
       const wrong = inSentence ? pick2(o => bareWord(o.nl)) : pick2(o => o.nl);
       if (wrong.length < 2) return typed; // nothing to choose from: typing it is
@@ -1570,7 +1720,7 @@
       };
     });
   }
-  const words = build => d => wordQuestions(build(d), d.gram.phrase_use, d.verbs, d.gram.woord_verschil);
+  const words = build => d => { optBank(d); return wordQuestions(build(d), d.gram.phrase_use, d.verbs, d.gram.woord_verschil); };
   // the memory hook: Letterlijk (the literal picture) or Onthoud het zo (word parts, a false friend, a link to English)
   const useHtml = p => (p.lit ? '<div class="x-use x-lit"><span class="x-use-h">' + (/^\s*Letterlijk:/i.test(p.lit) ? 'Letterlijk:' : 'Onthoud het zo:') + '</span> ' + p.lit.replace(/^\s*Letterlijk:\s*/i, '') + '</div>' : '') +
     (p.use ? '<div class="x-use"><span class="x-use-h">Zo gebruik je het:</span> ' + p.use + '</div>' : '');

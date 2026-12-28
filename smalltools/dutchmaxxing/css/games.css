@@ -1108,3 +1108,14 @@ body.no-timer .timer, body.no-timer .bm-fuse { visibility: hidden; }
 .hud-track .tr-good { color: #0a7d5a; }
 .hud-track .tr-bad { color: var(--mondrian-red); }
 @media (max-width: 600px) { .hud-track { font-size: 10px; } .hud-track .ht-total { display: none; } }
+.hud-track { cursor: help; }
+.hud-track > span[title] { text-decoration: underline dotted; text-underline-offset: 2px; }
+.hud-track .ht-help { display: none; }
+@media (hover: none) { .hud-track .ht-help { display: block; opacity: .6; font-size: 9px; } }
+.hud-track.open > span[title]::after { content: attr(title); display: block; white-space: normal; max-width: 220px; font-weight: 400; text-align: right; opacity: .8; margin-bottom: 4px; }
+.hud-track.open .ht-help { display: none; }
+.end-prog > div[title] { cursor: help; }
+.end-prog .ep-up { color: #0a7d5a; font-style: normal; font-size: .7em; }
+.end-prog .ep-down { color: var(--mondrian-red); font-style: normal; font-size: .7em; }
+.end-prog .tr-bad .ep-up { color: var(--mondrian-red); }
+.end-prog .tr-bad .ep-down { color: #0a7d5a; }

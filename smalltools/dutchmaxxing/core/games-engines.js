@@ -198,13 +198,15 @@
         const v = input.value.trim();
         if (!v) return;
         input.disabled = true;
-        const ok = grade(v, [want, label(it.a)], { punct: 'all' }), acc = !ok && grade(v, [want, label(it.a)], { punct: 'all', diacritics: true });
+        // a word with a choice (wel eens / weleens): each choice counts
+        const alts = [want, label(it.a)].flatMap(t => [t, ...String(t).split(/\s+\/\s+/).map(x => x.replace(/\.\.\.|…/g, '').trim())]).filter(Boolean);
+        const ok = grade(v, alts, { punct: 'all' }), acc = !ok && grade(v, alts, { punct: 'all', diacritics: true });
         if (ok || acc) {
           bombEl.classList.add('safe');
           floatText(stage, S.right(it), 'good', 20, 10);
           const filled = gapHtml(it.q, label(it.a), 'filled');
           prompt.querySelector('.q').innerHTML = filled;
-          later(S, () => showRight(it, filled, () => { if (S.advance()) setup(); }, acc ? { html: accentHtml(accentOf(v, [want, label(it.a)])) } : ''), RM ? 150 : 450);
+          later(S, () => showRight(it, filled, () => { if (S.advance()) setup(); }, acc ? { html: accentHtml(accentOf(v, alts)) } : ''), RM ? 150 : 450);
         } else {
           Sound.bonk();
           S.wrong(it, v);
