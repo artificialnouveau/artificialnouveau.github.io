@@ -219,6 +219,7 @@
     const t = stem.endsWith('t') ? stem : stem + 't';
     return { ik: stem, jij: t, jij_inv: stem, u: t, hij: t, wij: inf };
   }
+  const safePres = (inf, gram) => { try { return presentForms(inf, gram) || {}; } catch (e) { return {}; } };
   const arr = v => Array.isArray(v) ? v : [v];
   // how the stem is made, when it is more than "infinitive minus -en": v/z become f/s, a double consonant
   // becomes single, a vowel is doubled to keep its sound
@@ -304,8 +305,9 @@
       const cases = [{ s: 'hij', k: 'hij' }, { s: 'jij', k: 'jij' }, { s: 'jij', k: 'jij_inv', inv: true }, { s: 'ik', k: 'ik' }];
       const c = zinSub(inf, pick(cases));
       const f = presentForms(inf, gram)[c.k];
-      const base = stem.replace(/[dt]$/, '');
-      const opts = uniq([f, stem, stem + 't', base + 't', base + 'dt']).filter(o => o !== stem + 'tt');
+      // only real forms of this verb (ik antwoord, hij antwoordt, wij antwoorden, hij antwoordde): the person decides
+      const pf = presentForms(inf, gram), vb = VERB_BY_INF[inf];
+      const opts = uniq([pf.ik, pf.hij, pf.jij, inf, vb && vb.imp_s].flat().filter(x => typeof x === 'string' && x && !/\s/.test(x)));
       const three = shuffle([f, ...shuffle(opts.filter(o => o !== f)).slice(0, 2)]);
       out.push({
         kind: 'choice', key: 'dt:' + inf,
@@ -315,17 +317,18 @@
     });
     // past participles and past tense of regular verbs: 't kofschip
     verbs.filter(v => v.pattern === 'regular' && /[dt]$/.test(v.pp) && !/\s/.test(v.imp_s)).forEach(v => {
-      const wrong = v.pp.slice(0, -1) + (v.pp.endsWith('d') ? 't' : 'd');
+      // you type the participle ('t kofschip: gewerkt or gewerkd?); Hint shows only real forms of the verb
+      const pres = safePres(v.inf, gram).hij;
+      const realPP = uniq([v.pp, v.imp_s, typeof pres === 'string' ? pres : null].filter(Boolean));
       out.push({
-        kind: 'choice', key: 'dtpp:' + v.inf, q: (verbZin(v.inf, 'pp', zinSub(v.inf, { s: 'hij', k: 'hij' }), { aux: auxPick(v) }) || (auxPick(v) === 'is' ? 'hij is ___' : 'hij heeft ___')) + ' ' + vHint(v.inf, ''),
-        o: shuffle([v.pp, wrong]), a: v.pp, rule: "'t Kofschip: deelwoord op -d of -t",
+        kind: 'choice', eng: 'typ', key: 'dtpp:' + v.inf, q: (verbZin(v.inf, 'pp', zinSub(v.inf, { s: 'hij', k: 'hij' }), { aux: auxPick(v) }) || (auxPick(v) === 'is' ? 'hij is ___' : 'hij heeft ___')) + ' ' + vHint(v.inf, ''),
+        o: shuffle(realPP), a: v.pp, rule: "'t Kofschip: deelwoord op -d of -t",
         x: kofWhy(v),
       });
       if (/(de|te)$/.test(v.imp_s)) {
-        const w2 = v.imp_s.slice(0, -2) + (v.imp_s.endsWith('de') ? 'te' : 'de');
         out.push({
-          kind: 'choice', key: 'dtimp:' + v.inf, q: (verbZin(v.inf, 'imp', zinSub(v.inf, { s: 'hij', k: 'hij' })) || 'gisteren ___ hij') + ' ' + vHint(v.inf, ''),
-          o: shuffle([v.imp_s, w2]), a: v.imp_s, rule: "'t Kofschip: verleden tijd -de of -te",
+          kind: 'choice', eng: 'typ', key: 'dtimp:' + v.inf, q: (verbZin(v.inf, 'imp', zinSub(v.inf, { s: 'hij', k: 'hij' })) || 'gisteren ___ hij') + ' ' + vHint(v.inf, ''),
+          o: shuffle(uniq([v.imp_s, v.imp_p, typeof pres === 'string' ? pres : null].filter(Boolean))), a: v.imp_s, rule: "'t Kofschip: verleden tijd -de of -te",
           x: kofWhy(v),
         });
       }
@@ -648,7 +651,7 @@
     return Object.assign({}, it, { x: (it.x || '') + eng + '<div class="tijd-steps"><b>Zo kies je de vorm voor later</b>:<ol>' +
       TOEKOMST_STEPS.map(([k, t]) => '<li' + (k === here ? ' class="on"' : '') + '>' + t + (k === here ? ' <span class="ts-here">deze zin</span>' : '') + '</li>').join('') + '</ol></div>' });
   }
-  function verbFormItems(verbs) {
+  function verbFormItems(verbs, gram) {
     return rowVerbs(verbs).map(v => {
       // a weak verb's real stem comes from its past tense (luisteren → luister, not luisteer)
       const k = verbKind(v), weakImp = /(de|te)$/.test(v.imp_s), pp = Math.random() < 0.5;
@@ -673,9 +676,9 @@
         const aux = AUXT[isZijn ? 'is' : 'heeft'][f];
         // the wrong helper: hebben for zijn (and back); for a verb that takes both, the helper of the other tense
         const auxWrong = both ? OTHER[isZijn ? 'is' : 'heeft'][f] : AUXT[isZijn ? 'heeft' : 'is'][f];
-        const ppWrong = shuffle([...new Set(wrong)].filter(w => w && w !== v.pp))[0];
-        const ans = aux + ' ... ' + v.pp;
-        const o = shuffle([ans, auxWrong + ' ... ' + v.pp].concat(ppWrong ? [aux + ' ... ' + ppWrong] : []));
+        // only real forms: the helper verb is the choice (heb or ben, had or was), the participle is always the real one
+        const ans = aux + ' ... ' + v.pp, auxThird = (pq ? AUXT : OTHER)[isZijn ? 'heeft' : 'is'][f];
+        const o = shuffle(uniq([ans, auxWrong + ' ... ' + v.pp, auxThird + ' ... ' + v.pp]));
         const z = verbZin(v.inf, pq ? 'pq' : 'perf', zs);
         return {
           kind: 'choice', key: 'vf:' + v.inf, wide: true, eng: 'bomb', // long options: one per row, no timer
@@ -686,9 +689,11 @@
           rule: pq ? 'Plusquamperfectum: had / was + deelwoord' : 'Perfectum: heb / ben + deelwoord',
         };
       }
-      const o = shuffle([a].concat(shuffle([...new Set(wrong)].filter(w => w && w !== a)).slice(0, 2)));
+      // you type the past form (liep, not loopte); Hint shows only real forms of the verb (liep, liepen, loopt)
+      const pres = gram ? safePres(v.inf, gram).hij : null;
+      const o = shuffle(uniq([a, v.imp_p, typeof pres === 'string' ? pres : null].filter(x => x && x !== '-' && !/\s/.test(x))));
       return {
-        kind: 'choice', key: 'vf:' + v.inf,
+        kind: 'choice', eng: 'typ', key: 'vf:' + v.inf,
         q: (verbZin(v.inf, 'imp', zs) || 'gisteren &middot; <b>ik</b> ___') + ' ' + vHint(v.inf, ', verleden tijd'),
         o, a, x: kindWhy(v),
         rule: k === 'zwak' ? "Zwak: stam + -de / -te ('t kofschip)" : k === 'gemengd' ? 'Gemengd: half zwak, half sterk' : 'Sterk: klinker verandert, leer de rij',
@@ -2581,8 +2586,8 @@
       ] },
     { id: 'werkwoordrenner', group: 'Werkwoorden', engine: 'runner', title: 'Werkwoordkeuze', sub: "Quick choices: d, t or dt ('t kofschip), hebben or zijn, had or was",
       topics: [
-        { id: 'dt', label: 'd, t of dt: kies de spelling', build: d => dtItems(d.gram, d.verbs) },
-        { id: 'zwak-sterk', label: 'Kies de goede vorm: liep of loopte, werkte of werkde?', build: d => verbFormItems(d.verbs) },
+        { id: 'dt', label: 'd, t of dt: kies of typ de goede vorm', build: d => dtItems(d.gram, d.verbs) },
+        { id: 'zwak-sterk', label: 'Typ de goede vorm: liep of loopte, werkte of werkde?', build: d => verbFormItems(d.verbs, d.gram) },
         { id: 'hebben-zijn', label: 'Hebben of zijn: heb / ben en had / was', build: d => shuffle(hebbenZijnItems(d.verbs).concat(hadWasItems(d.verbs))) },
         { id: 'welke-tijd', label: 'Welke tijd?', build: d => chooseItems(L(d.gram.tijd_kiezen), 'tk').map(tijdSteps).map(noRush) },
         { id: 'h4-tijden', label: 'Op Niveau H4: perfectum of imperfectum? (werkwoordstijden 1)', build: d => chooseItems(L(d.gram.tijden_h4), 'tj4').map(noRush) },
