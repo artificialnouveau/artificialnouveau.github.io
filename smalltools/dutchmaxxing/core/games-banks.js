@@ -1770,6 +1770,7 @@
         (/^ge/.test(v.pp.slice(part.length)) ? ': <b>ge-</b> staat tussen het deeltje en het werkwoord, niet ervoor (niet <s>ge' + esc(v.pp) + '</s>).' : '.') +
         ' Hulpwerkwoord <b>' + esc(auxes.join(' / ')) + '</b>' + (auxes.includes('is') ? ': het gaat om een beweging of verandering (van plaats of toestand).' : ': gewone handeling, dus hebben.')) +
       li('<b>Om ... te</b>: om <b>' + esc(te) + '</b>. Ook <b>te</b> staat in het midden, tussen ' + esc(part) + ' en ' + esc(base) + ' (niet <s>te ' + esc(v.inf) + '</s>).') +
+      li('<b>Om ... te heeft geen eigen onderwerp</b>: de vorm blijft hetzelfde, wie het ook doet. Wie het doet, staat in de hoofdzin: <b>Hij</b> is van plan om ' + esc(te) + '. <b>Wij</b> zijn van plan om ' + esc(te) + '. Alleen het werkwoord van de hoofdzin (is / zijn) verandert.') +
       li('<b>Bijzin</b>: alles weer aan elkaar, achteraan: ..., omdat hij <b>' + esc(part + impBase) + '</b> / ..., omdat hij <b>' + esc(v.pp) + '</b> ' + esc(auxes[0]) + '.') +
       '</ul>';
   }
@@ -1782,12 +1783,28 @@
       return {
         kind: 'typed', noTimer: true, rowInputs: true, key: 'qs:' + v.inf,
         q: '<span class="q-rule">Hoofdzin: het deeltje achteraan (kwam ... aan). Deelwoord en te: in het midden (aangekomen, aan te komen).</span><br><b class="qd-inf">' + esc(v.inf) + '</b>' + (v.en ? ' <span class="q-hint">' + esc(v.en) + '</span>' : '') +
-          '<span class="qd-rows"><span class="qd-row"><span class="qd-t">imperfectum</span><span class="qd-f">hij ___</span></span><span class="qd-row"><span class="qd-t">perfectum</span><span class="qd-f">hij ___</span></span><span class="qd-row"><span class="qd-t">om ... te</span><span class="qd-f">om ___</span></span></span>' +
+          '<span class="qd-rows"><span class="qd-row"><span class="qd-t">imperfectum</span><span class="qd-f">hij ___</span></span><span class="qd-row"><span class="qd-t">perfectum</span><span class="qd-f">hij ___</span></span><span class="qd-row"><span class="qd-t">om ... te <i>(geen onderwerp: voor ik, hij en wij gelijk)</i></span><span class="qd-f">om ___</span></span></span>' +
           '<span class="q-how"><span class="q-hint">typ elke vorm in zijn eigen vak; Enter gaat naar het volgende vak (bv. kwam aan, is aangekomen, aan te komen)</span></span>',
         feedback: g => rowsFeedback([['imperfectum', [v.imp_s], v.imp_s], ['perfectum', auxes.map(a => a + ' ' + v.pp), auxes[0] + ' ' + v.pp], ['om ... te', [te, 'om ' + te], te]], String(g || '').replace(/(^|,\s*)hij\s+/g, '$1')),
         a: ans, show: v.imp_s + ', ' + auxes[0] + ' ' + v.pp + ', ' + te,
         x: sepWhy(v, part, base, auxes, te),
         rule: 'kwam aan, is aangekomen, om aan te komen',
+      };
+    });
+  }
+
+  // separable verbs in real sentences: where does the particle go in this situation? gaps + (verb · situation)
+  function sepZinItems(list) {
+    return L(list).map(it => {
+      const n = (it.q.match(/___/g) || []).length, w = String(it.a[0]).split(' ');
+      const parts = n > 1 ? [w[0], w.slice(1).join(' ')] : [it.a[0]];
+      let i = 0;
+      const filled = esc(it.q).replace(/___/g, () => '<b>' + esc(parts[i++] || '') + '</b>');
+      return {
+        kind: 'write', html: true, eng: 'typ', key: 'qsz:' + it.q,
+        q: esc(it.q).replace(/___/g, '<span class="q-gap">___</span>') + ' <span class="q-br">(' + esc(it.inf) + ' &middot; ' + esc(it.form) + ')</span>',
+        a: withSplit(it.a), show: n > 1 ? parts.join(' ... ') : it.a[0], hint: 'Typ wat er op de ___ hoort, in volgorde (bv. bracht mee).',
+        x: '<ul class="x-list"><li>' + filled + '</li><li>' + it.why + '</li></ul>', en: it.en || '', rule: 'Scheidbare werkwoorden in zinnen',
       };
     });
   }
@@ -1891,13 +1908,15 @@
     return shown + '.';
   }
   const fvNote = (a, b) => /f$/.test(a) && /v/.test(b) ? 'En f wordt <b>v</b> voor een klinker (' + a + ' → ' + b + ').' : /s$/.test(a) && /z/.test(b) ? 'En s wordt <b>z</b> voor een klinker (' + a + ' → ' + b + ').' : '';
-  const KL_HOW = 'Open lettergreep (eindigt op een klinker): één klinker voor een lange klank (bo-men). Gesloten (eindigt op een medeklinker): twee (boom). Korte klank + -e / -en: medeklinker dubbel (pot, pot-ten).';
+  // the hint under a klinker question: one general rule, split by long and short sound
+  const KL_HOW_ALL = '<b>Lange klank</b> (aa, ee, oo, uu): komt er een klinker achter? Dan één letter (bo-men, gro-te). Komt er een medeklinker achter of niets? Dan twee (boom, groot).' +
+    '<br><b>Korte klank</b> (a, e, i, o, u): die moet kort blijven. Komt er een klinker achter (-e, -en, -er)? Dan de medeklinker dubbel (pot → pot-ten, dik → dik-ke).';
   function klItem(key, q, ans, from, en, kind, fromEnd, ansEnd) {
     const lines = [sylLine(from, fromEnd), sylLine(ans, ansEnd !== false)];
     const fv = fvNote(from, ans);
     return {
       kind: 'typed', key: 'kl:' + key,
-      q: q + enLine(en) + '<span class="q-how"><br><span class="q-hint">' + KL_HOW + '</span></span>',
+      q: q + enLine(en) + '<span class="q-how"><br><span class="q-hint">' + KL_HOW_ALL + '</span></span>', noTimer: true,
       a: [ans], show: ans, rule: 'Eén of twee klinkers: open en gesloten lettergrepen',
       x: '<ul class="x-list">' + lines.map(l => '<li>' + l + '</li>').join('') + (fv ? '<li>' + fv + '</li>' : '') + '<li>Dus: <b>' + esc(from) + '</b> → <b>' + esc(ans) + '</b>' + (kind ? ' (' + kind + ')' : '') + '.</li></ul>',
     };
@@ -1967,6 +1986,7 @@
     { id: 'adjectief', short: 'Bijvoeglijk naamwoord: -e of niet', ex: 'een groot huis, het grote huis', build: d => adjEItems(d.gram) },
     { id: 'woordvolgorde', short: 'Woordvolgorde na een verbindingswoord', ex: 'maar ik werkte, daarom werkte ik, omdat ik werkte', build: d => woItems(d.gram) },
     { id: 'scheidbaar', short: 'Scheidbare werkwoorden', ex: 'kwam aan, is aangekomen, om aan te komen', build: d => sepItems(d.verbs) },
+    { id: 'scheidbaar-zinnen', short: 'Scheidbare werkwoorden in zinnen', ex: 'Gisteren bracht ze haar zus mee. ..., omdat hij niets meebracht.', build: d => shuffle(sepZinItems(d.gram.scheidbaar_zinnen)) },
     { id: 'vergelijken', short: 'Vergelijken', ex: 'groter dan, het grootst, de grootste', build: d => shuffle(vglTypedItems(L(d.gram.vergelijken)).concat(cmpItems(d.gram))) },
     { id: 'klinkers', short: 'Spelling: één of twee klinkers, dubbele medeklinker', ex: 'groot, grote; maken, ik maak; strak, strakke', build: d => klinkerItems(d.gram, d.verbs) },
   ];

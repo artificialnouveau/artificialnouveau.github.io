@@ -198,6 +198,8 @@
   // one gap: the whole answer; several gaps (werkte ___, ik heb ___): each gap gets its part of "werkte, gewerkt"
   function gapHtml(q, fill, cls) {
     const gap = f => '<span class="gap ' + (cls || '') + '">' + (f != null ? esc(f) : '&nbsp;?&nbsp;') + '</span>';
+    // a blank drawn as a line (q-gap, its text transparent): filled in, the answer replaces the whole line, else it stays invisible
+    if (fill != null) q = q.replace(/<span class="q-gap">___<\/span>/g, '___');
     const n = q.split('___').length - 1;
     if (!n) return fill != null && cls === 'filled' ? q + ' ' + gap(fill) : q; // a question without a gap (Wat betekent ff?): the answer after it
     const parts = fill != null ? String(fill).split(/\s*,\s*|\s+\.\.\.\s+/) : []; // 'heb ... gedronken' fills two gaps
