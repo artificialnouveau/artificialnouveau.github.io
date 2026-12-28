@@ -1607,6 +1607,13 @@
       ...bankPairs(L(d.phrases).filter(x => x.cat === 'connectors'), 'phc')];
     return OPT_BANK;
   }
+  // twins: a word and its look-alike with the other word order, the easiest to mix up (daarna / nadat, daarvoor / voordat)
+  const TWIN_PAIRS = [['daarna', 'nadat'], ['daarvoor', 'voordat'], ['daardoor', 'doordat'], ['daarom', 'omdat'],
+    ['nadat', 'na'], ['voordat', 'voor'], ['doordat', 'door'], ['totdat', 'tot'], ['ondertussen', 'terwijl'], ['intussen', 'terwijl'],
+    ['desondanks', 'hoewel'], ['ondanks', 'hoewel'], ['zodat', 'daardoor'], ['waardoor', 'doordat'], ['toen', 'dan'], ['toen', 'wanneer'], ['dus', 'want']];
+  const TWINS = {};
+  TWIN_PAIRS.forEach(([a, b]) => { (TWINS[a] = TWINS[a] || []).push(b); (TWINS[b] = TWINS[b] || []).push(a); });
+  const twinOf = (a, b) => (TWINS[bareWord(a).toLowerCase()] || []).includes(bareWord(b).toLowerCase());
   function closeness(p, o, kind, mates) {
     let sc = looksAlike(p.nl, o.nl) * 2;
     const ch = chapterTag(p); if (ch && ch === chapterTag(o)) sc += 2;
@@ -1652,8 +1659,8 @@
       // and the word order after it differs: Ik had haast, ___ ik niet heb gebeld fits vandaar dat, not daarom (daarom heb ik)
       const gs = kind !== 'phrase' && gapped(String(p.example || '').split(/\n|(?<=[.!?])\s+(?=[A-Z])/)[0], w), inGap = gs && gs.surface.toLowerCase() === w.toLowerCase();
       const nlShown = inGap || conn && !!hiddenIn(p, verbs);
-      const SHORT_EN = /\b(why|so|but|yet|if|thus|hence|therefore|also|too|after|before|until|while|unless)\b/g;
-      const SAME_EN = { why: 'therefore', thus: 'therefore', hence: 'therefore' }; // that's why = hence = therefore
+      const SHORT_EN = /\b(why|so|but|yet|if|thus|hence|therefore|also|too|after|before|until|while|unless|then|subsequently)\b/g;
+      const SAME_EN = { why: 'therefore', thus: 'therefore', hence: 'therefore', subsequently: 'then' }; // that's why = hence = therefore
       const shortOf = en => new Set((String(en || '').toLowerCase().replace(/'s\b/g, ' is').match(SHORT_EN) || []).map(x => SAME_EN[x] || x));
       const myShort = shortOf(p.en);
       const sameMeaning = o => [...meaningWords(o.en)].some(x => mine.has(x)) || conn && connOf(o.nl) && [...shortOf(o.en)].some(x => myShort.has(x));
@@ -1685,6 +1692,9 @@
       } : Object.assign({}, p, { eng: 'typ', pair: p, x: x + exLine, order: KIND_ORDER.indexOf(kind) });
       // the wrong options: look-alikes first (the hardest), else other words of the same kind from the same list
       let pool = others;
+      // its twin (daarna for nadat, voordat for daarvoor) is always one of the wrong options
+      const twin = (TWINS[w.toLowerCase()] || []).map(t => alike.find(o => bareWord(o.nl).toLowerCase() === t && okMeaning(o))).find(Boolean); // the first twin listed first (daarna: nadat)
+      if (twin) pool = [twin, ...pool.filter(o => o !== twin)];
       if (pool.length < 2) pool = shuffle(alike).filter(o => !sameSlot(o) && okMeaning(o) && !(kind === 'phrase' && (within(p.nl, o.nl) || within(o.nl, p.nl))));
       // in the sentence when the word stands there as it is (de gesp); a verb in another form (draagt) is asked from the English
       const inSentence = g && g.surface.toLowerCase() === w.toLowerCase();
