@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   const { GAMES, QUICK_DRILLS, loadAll, esc, itemsFor, allItems, lemmaOf } = window.SpeelhalBanks;
-  const { Timer, Colors, Sound, Misses, Patterns, answerHtml, dayKey, Stats, blob, Pause, Feedback, ruleTable, Speech } = window.SpeelhalKit;
+  const { Colors, Sound, Misses, Patterns, answerHtml, dayKey, Stats, blob, Pause, Feedback, ruleTable, Speech } = window.SpeelhalKit;
   const ENGINES = window.SpeelhalEngines;
   const hasHard = g => ENGINES[g.engine].hard && g.topics.some(t => !t.noHard);
   // Zwaar only for sentence topics: a topic of single words or forms has noHard (see NO_HARD in games-banks.js)
@@ -125,13 +125,15 @@
   // A mistake comes back in the same round: about 3 questions later, and once more near the end (wrong again: once more
   // 3 later, at most 3 times). Getting it right soon after a mistake is what makes it stick.
   const NO_RETRY = new Set(['contrast', 'opdracht', 'lezen']);
-  const tagQ = (it, tag, cls) => (typeof it.q === 'string' ? Object.assign({}, it, { q: '<span class="q-again ' + cls + '">' + tag + '</span> ' + it.q }) : Object.assign({}, it));
+  // a label above the question (Nog een keer, Let op het verschil, Vorige keer: ...): its own field, so q stays the question
+  // (read aloud, escaped by typ) and hud() draws it
+  const withTag = (it, tag, cls) => Object.assign({}, it, { tag, tagCls: cls });
   Session.prototype.again = function (item) {
     if (!item.key || item.kind === 'set' || NO_RETRY.has(engineOf(this, item))) return;
     this.retries = this.retries || {};
     const n = this.retries[item.key] || 0; if (n >= 3) return;
     this.retries[item.key] = n + 1;
-    const base = item.againOf || item, copy = () => Object.assign(tagQ(base, 'Nog een keer', 'qa-again'), { again: true, againOf: base });
+    const base = item.againOf || item, copy = () => Object.assign(withTag(base, 'Nog een keer', 'qa-again'), { again: true, againOf: base });
     this.items.splice(Math.min(this.i + 4, this.items.length), 0, copy());
     if (!n) this.items.push(copy());
   };
@@ -149,7 +151,7 @@
     if (!found) return;
     this.lookDone.add(lg);
     if (later) this.items.splice(this.items.indexOf(later), 1); // not twice
-    const nx = tagQ(found, 'Let op het verschil', 'qa-look'); // not the word itself: that would give the answer away
+    const nx = withTag(found, 'Let op het verschil', 'qa-look'); // not the word itself: that would give the answer away
     if (!nx.gameId && item.gameId) nx.gameId = item.gameId;
     if (!nx.topicId && item.topicId) nx.topicId = item.topicId;
     this.items.splice(this.i + 1, 0, nx);
@@ -179,6 +181,8 @@
     $('#hudHearts').setAttribute('aria-label', S.maxHearts ? S.hearts + ' van ' + S.maxHearts + ' levens' : 'Toets: geen levens');
     $('#hudHearts').innerHTML = Array.from({ length: S.maxHearts }, (_, i) => i).map(i => '<span class="heart' + (i < S.hearts ? '' : ' lost') + '"></span>').join('');
     $('#hudProg').textContent = Math.min(S.i + 1, S.items.length) + '/' + S.items.length;
+    const it = S.item() || {}, tag = $('#qTag');
+    tag.hidden = !it.tag; tag.textContent = it.tag || ''; tag.className = 'q-again ' + (it.tagCls || '');
     hudTrack(S);
   }
 
@@ -423,8 +427,8 @@
       const list = cache[gid + '|' + tid] || (cache[gid + '|' + tid] = itemsFor(g, data, tid));
       const it = list.find(x => x.key === key);
       if (!it || it.kind === 'opdracht') { gone.push(id); continue; }
-      const e = Review.all()[id], prev = e && e.g ? 'Vorige keer: ' + esc(e.g) : 'Eerder fout';
-      out.push(Object.assign(tagQ(it, prev, 'qa-again'), { gameId: g.id, topicId: tid, engine: it.kind === 'set' ? 'contrast' : g.engine }));
+      const e = Review.all()[id], prev = e && e.g ? 'Vorige keer: ' + e.g : 'Eerder fout';
+      out.push(Object.assign(withTag(it, prev, 'qa-again'), { gameId: g.id, topicId: tid, engine: it.kind === 'set' ? 'contrast' : g.engine }));
     }
     if (gone.length) Review.drop(gone);
     if (!out.length) { alert('Voor vandaag staat er niets meer klaar. Morgen komt er weer iets terug.'); location.hash = '#/'; return; }
@@ -1364,7 +1368,6 @@
     sync();
     if (Speech.ok && speechSynthesis.addEventListener) speechSynthesis.addEventListener('voiceschanged', () => setTimeout(sync, 0));
   })();
-  document.body.classList.add('no-timer');
   function colorBtn() { const b = $('#colorBtn'); if (!b) return; b.textContent = Colors.on ? 'Kleuren aan' : 'Kleuren uit'; b.setAttribute('aria-pressed', Colors.on); }
   if ($('#colorBtn')) $('#colorBtn').onclick = () => { Colors.on = !Colors.on; store.set('games.colors', Colors.on); colorBtn(); };
   colorBtn();

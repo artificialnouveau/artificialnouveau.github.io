@@ -1,6 +1,6 @@
 // Dutchmaxxing Speelhal: the game engines. Each one gets a session S (S.item(), S.right(), S.wrong(),
 // S.advance()), the play field and the prompt box, and returns { key(e), stop() }.
-// runner, bomb, boss, build: the arcade games; contrast: sentences side by side;
+// runner and bomb (both plain multiple choice), boss (typing), build: the arcade games; contrast: sentences side by side;
 // typ: Zwaar mode (type everything); dictee, spreek, lezen: the B2 skills.
 (function (global) {
   'use strict';
@@ -50,112 +50,21 @@
     if (hidden < 2) r = r.replace(/(?<![\p{L}_])(\p{L})(?:_\p{L}|\p{L}_)(?![\p{L}_])/u, (m, a) => (hidden++, a + '__')); // still one: the other letter of that 3-letter word
     return r;
   }
-  const { Timer, orderText, orderListHtml, el, RM, Sound, Speech, sayBtn, gapHtml, filledHtml, label, blob, floatText, shake, loop, later, Pause, Feedback, showFeedback, showRight, explainHtml, ruleTable, accentHtml } = global.SpeelhalKit;
+  const { orderText, orderListHtml, el, RM, Sound, Speech, sayBtn, gapHtml, filledHtml, label, blob, floatText, shake, later, Pause, Feedback, showFeedback, showRight, explainHtml, ruleTable, accentHtml } = global.SpeelhalKit;
   // the accepted answer that the typed text matches once accents are ignored (to show its spelling)
   const accentOf = (val, list, opts) => { const o = Object.assign({ punct: 'all' }, opts, { diacritics: true }), k = normalizeAnswer(val, o); return [].concat(list).map(String).find(a => normalizeAnswer(a, o) === k) || [].concat(list)[0]; };
   const $ = (s, r) => (r || document).querySelector(s);
 
   // ======================================================================
-  // RUNNER: 2-3 lanes, a gate of options rushes in, stand in the right lane
+  // CHOICE: plain multiple choice, no time limit (registry ids bomb and runner)
   // ======================================================================
-  function runner(S, field, prompt) {
-    const world = el('div', 'rn-world');
-    field.appendChild(world);
-    world.innerHTML = '<div class="rn-bg"></div><div class="rn-lanes"></div><div class="rn-player">' + blob('yellow', 'runner-blob') + '<div class="rn-legs"><i></i><i></i></div></div><div class="rn-gate"></div>';
-    const lanesEl = $('.rn-lanes', world), player = $('.rn-player', world), gate = $('.rn-gate', world);
-    let lane = 0, n = 2, prog = 0, travel = 5000, live = false, opts = [];
-
-    function setLane(l) { lane = Math.max(0, Math.min(n - 1, l)); player.style.top = ((lane + 0.5) / n * 100) + '%'; }
-    function setup() {
-      const it = S.item();
-      opts = shuffle(it.o);
-      n = opts.length;
-      prompt.innerHTML = '<div class="q">' + gapHtml(it.q) + '</div>';
-      lanesEl.innerHTML = opts.map((o, i) => '<div class="rn-lane" data-l="' + i + '"><span class="kbd">' + (i + 1) + '</span></div>').join('');
-      lanesEl.style.gridTemplateRows = 'repeat(' + n + ',1fr)';
-      gate.innerHTML = opts.map((o, i) => '<div class="rn-door" role="button" tabindex="0" data-l="' + i + '" aria-label="Antwoord ' + (i + 1) + ': ' + esc(label(o)) + '"><span>' + esc(label(o)) + '</span></div>').join('');
-      gate.style.gridTemplateRows = 'repeat(' + n + ',1fr)';
-      gate.className = 'rn-gate';
-      setLane(Math.min(lane, n - 1));
-      const len = (it.q || '').replace(/<[^>]+>/g, '').length;
-      travel = Math.min(9000, 3600 + len * 45) * Math.max(0.55, 1 - S.streak * 0.035);
-      prog = 0; live = true; place();
-    }
-    function place() {
-      const W = world.clientWidth, px = player.offsetLeft + player.offsetWidth / 2;
-      const x = W + 20 - (W + 20 - px) * prog;
-      gate.style.transform = 'translateX(' + x + 'px)';
-    }
-    function resolve() {
-      live = false;
-      const it = S.item(), chosen = opts[lane];
-      const doors = gate.querySelectorAll('.rn-door');
-      if (chosen === it.a) {
-        doors[lane].classList.add('ok');
-        const cheer = S.right(it);
-        floatText(world, cheer, 'good', player.offsetLeft + 40, player.offsetTop - 30);
-        player.classList.remove('hop'); void player.offsetWidth; player.classList.add('hop');
-        prompt.querySelector('.q').innerHTML = gapHtml(it.q, label(it.a), 'filled');
-        later(S, () => showRight(it, gapHtml(it.q, label(it.a), 'filled'), () => { if (S.advance()) setup(); }), RM ? 150 : 450);
-      } else {
-        doors[lane].classList.add('bad');
-        doors[opts.indexOf(it.a)].classList.add('ok');
-        shake(world); player.classList.add('ouch');
-        S.wrong(it, label(chosen));
-        prompt.querySelector('.q').innerHTML = gapHtml(it.q, label(it.a), 'filled');
-        later(S, () => {
-          player.classList.remove('ouch');
-          // last heart too: show the explanation first, game over comes after Verder
-          showFeedback(explainHtml(it, gapHtml(it.q, label(it.a), 'filled'), label(chosen)), () => { if (S.advance()) setup(); });
-        }, 450);
-      }
-    }
-    const stopLoop = loop(dt => {
-      if (!live) return;
-      prog += dt / travel;
-      if (!Timer.on && prog > 0.8) { prog = 0.8; place(); return; }
-      if (prog >= 1) { prog = 1; place(); resolve(); return; }
-      place();
-    });
-    // tapping a lane or a gate door answers right away
-    function go() { if (!live) return; prog = Math.min(prog, 1); place(); resolve(); }
-    world.addEventListener('pointerdown', e => {
-      const l = e.target.closest('.rn-lane, .rn-door');
-      if (l && live) { e.preventDefault(); setLane(+l.dataset.l); go(); }
-    });
-    // a door that has keyboard focus answers with Enter or Space
-    gate.addEventListener('keydown', e => {
-      const d = e.target.closest('.rn-door');
-      if (d && live && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); e.stopPropagation(); setLane(+d.dataset.l); go(); }
-    });
-    setup();
-    return {
-      key(e) {
-        if (!live) return;
-        if (e.key === 'ArrowUp' || e.key === 'w') { setLane(lane - 1); e.preventDefault(); }
-        else if (e.key === 'ArrowDown' || e.key === 's') { setLane(lane + 1); e.preventDefault(); }
-        else if (/^[1-3]$/.test(e.key) && +e.key <= n) { setLane(+e.key - 1); go(); }
-        else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'Enter' || e.key === ' ') { go(); e.preventDefault(); }
-        // left: step back from the gate for more thinking time
-        else if (e.key === 'ArrowLeft' || e.key === 'a') { prog = Math.max(0, prog - 0.25); place(); e.preventDefault(); }
-      },
-      stop() { stopLoop(); },
-    };
-  }
-
-  // ======================================================================
-  // BOMB: all options stay on screen; answer before the fuse burns down
-  // ======================================================================
-  function bomb(S, field, prompt) {
-    const stage = el('div', 'bm-stage',
-      '<div class="bm-bomb"><div class="bm-fuse"><i></i><span class="bm-spark"></span></div>' +
-      '<div class="bm-body"><span class="eye l"><i></i></span><span class="eye r"><i></i></span><span class="bm-shine"></span></div></div>' +
-      '<div class="bm-opts"></div>');
+  function choice(S, field, prompt) {
+    const stage = el('div', 'bm-stage', '<div class="bm-opts"></div>');
     field.appendChild(stage);
-    let wide = false, calm = false, auto = null;
-    const howEl = document.getElementById('stageHow'), howText = howEl ? howEl.textContent : '';
-    const optsEl = $('.bm-opts', stage), fuse = $('.bm-fuse i', stage), spark = $('.bm-spark', stage), bombEl = $('.bm-bomb', stage);
-    let opts = [], t = 0, T = 15000, live = false;
+    let wide = false, auto = null;
+    const howEl = document.getElementById('stageHow');
+    const optsEl = $('.bm-opts', stage);
+    let opts = [], live = false;
 
     function setup() {
       const it = S.item();
@@ -164,17 +73,10 @@
       // long options (sentences, phrases of 3+ words) stand one per row, so they are easy to read
       wide = it.wide || opts.some(o => String(label(o)).trim().split(/\s+/).length >= 3 || String(label(o)).length > 18);
       optsEl.className = 'bm-opts n' + opts.length + (wide ? ' rows' : '');
-      // learning (a word you have not got right yet, it.grad) or reading long options: no fuse and no timer
-      calm = true; // no fuse, no time limit: plain multiple choice
       auto = it.spell ? null : autoSpell(it, opts);
       const show = o => it.spell || (auto && auto.maskOpts) ? maskWord(label(o)) : label(o);
       optsEl.innerHTML = opts.map((o, i) => '<button type="button" class="bm-opt" data-i="' + i + '"><span class="kbd">' + (i + 1) + '</span>' + esc(show(o)) + '</button>').join('');
-      bombEl.classList.remove('boom', 'safe', 'hurry');
-      t = 0; live = true;
-      T = Math.max(8000, 16000 - S.streak * 450) + Math.min(6000, it.q.replace(/<[^>]+>/g, '').length * 45);
-      // reading three long options takes time: about twice as long, and it does not shrink with a streak
-      if (calm) T = 26000 + Math.min(12000, opts.join(' ').length * 60);
-      stage.classList.toggle('calm', calm);
+      live = true;
       if (howEl) howEl.textContent = 'Kies het goede antwoord: tik, klik of druk 1 tot ' + opts.length + '. Er is geen tijdslimiet.';
     }
     function choose(i) {
@@ -184,12 +86,12 @@
       // spell it only when the options showed the words with letters missing: a word you just saw in full is no spelling test
       if (chosen === it.a && (it.spell || auto && auto.maskOpts)) { spellStep(it, btns[i]); return; }
       if (chosen === it.a) {
-        btns[i].classList.add('ok'); bombEl.classList.add('safe');
+        btns[i].classList.add('ok');
         const cheer = S.right(it);
         floatText(stage, cheer, 'good', 20, 10);
         prompt.querySelector('.q').innerHTML = gapHtml(it.q, label(it.a), 'filled');
         later(S, () => showRight(it, gapHtml(it.q, label(it.a), 'filled'), () => { if (S.advance()) setup(); }), RM ? 150 : 450);
-      } else explode(label(chosen), btns[i]);
+      } else miss(label(chosen), btns[i]);
     }
     // the right word is picked; now spell it: the masked word stays as the clue, you type it in full
     function spellStep(it, btn) {
@@ -211,7 +113,6 @@
         const alts = [want, label(it.a)].flatMap(t => [t, ...String(t).split(/\s+\/\s+/).map(x => x.replace(/\.\.\.|…/g, '').trim())]).filter(Boolean);
         const ok = grade(v, alts, { punct: 'all' }), acc = !ok && grade(v, alts, { punct: 'all', diacritics: true });
         if (ok || acc) {
-          bombEl.classList.add('safe');
           floatText(stage, S.right(it), 'good', 20, 10);
           const filled = gapHtml(it.q, label(it.a), 'filled');
           prompt.querySelector('.q').innerHTML = filled;
@@ -225,34 +126,24 @@
         }
       });
     }
-    function explode(given, btn) {
+    function miss(given, btn) {
       live = false;
       const it = S.item(), btns = optsEl.querySelectorAll('.bm-opt');
-      if (btn) btn.classList.add('bad');
+      btn.classList.add('bad');
       btns[opts.indexOf(it.a)].classList.add('ok');
-      if (!calm) { bombEl.classList.add('boom'); shake(stage); }
       Sound.bonk();
       S.wrong(it, given);
       prompt.querySelector('.q').innerHTML = gapHtml(it.q, label(it.a), 'filled');
       later(S, () => {
         // last heart too: show the explanation first, game over comes after Verder
-        showFeedback(explainHtml(it, gapHtml(it.q, label(it.a), 'filled'), given || '(te laat)'), () => { if (S.advance()) setup(); });
+        showFeedback(explainHtml(it, gapHtml(it.q, label(it.a), 'filled'), given), () => { if (S.advance()) setup(); });
       }, 600);
     }
     optsEl.addEventListener('click', e => { const b = e.target.closest('.bm-opt'); if (b) choose(+b.dataset.i); });
-    const stopLoop = loop(dt => {
-      if (!live || !Timer.on || calm) return;
-      t += dt;
-      const left = Math.max(0, 1 - t / T);
-      fuse.style.width = (left * 100) + '%';
-      spark.style.left = (left * 100) + '%';
-      bombEl.classList.toggle('hurry', left < 0.3);
-      if (t >= T) explode(null);
-    });
     setup();
     return {
       key(e) { if (/^[1-9]$/.test(e.key)) choose(+e.key - 1); },
-      stop() { stopLoop(); },
+      stop() {},
     };
   }
 
@@ -262,10 +153,8 @@
   function boss(S, field, prompt, game) {
     const form = el('form', 'bs-form', '<input id="bsInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="60" placeholder="Typ je antwoord..."><button class="btn" type="submit">Check <span class="kbd">Enter</span></button>');
     field.appendChild(form);
-    const timer = el('div', 'timer', '<i></i>');
-    prompt.after(timer);
     const input = $('input', form);
-    let t = 0, T = 25000, live = false;
+    let live = false;
     // questions with several gaps in rows (werkte / heeft gewerkt / had gewerkt): one box per gap, in its row
     const rowInputs = () => [...prompt.querySelectorAll('.qd-in')];
     function setup() {
@@ -285,7 +174,7 @@
         prompt.innerHTML = '<div class="q">' + gapHtml(it.q) + '</div>';
         input.hidden = false; input.value = ''; input.disabled = false; input.focus({ preventScroll: true });
       }
-      t = 0; T = Math.max(12000, 25000 - S.streak * 600); live = true;
+      live = true;
     }
     function check(val) {
       const it = S.item();
@@ -315,20 +204,11 @@
       prompt.querySelector('.q').innerHTML = gapHtml(it.q, it.show, 'filled');
       later(S, () => {
         // last heart too: show the explanation first, game over comes after Verder
-        showFeedback(explainHtml(it, '<b>' + esc(it.show) + '</b>', given || '(te laat)', it.feedback ? it.feedback(given) : ''), () => { if (S.advance()) setup(); });
+        showFeedback(explainHtml(it, '<b>' + esc(it.show) + '</b>', given, it.feedback ? it.feedback(given) : ''), () => { if (S.advance()) setup(); });
       }, 300);
     }
-    const stopLoop = loop(dt => {
-      if (!live || !Timer.on) return;
-      // the three-form typing drills (werkte, heeft gewerkt, had gewerkt): no clock
-      const cur = S.item(); timer.style.visibility = cur && cur.noTimer ? 'hidden' : '';
-      if (cur && cur.noTimer) return;
-      t += dt;
-      $('i', timer).style.width = Math.max(0, 100 - t / T * 100) + '%';
-      if (t >= T) miss(valueNow() || null);
-    });
     setup();
-    return { key() {}, stop() { stopLoop(); timer.remove(); } };
+    return { key() {}, stop() {} };
   }
 
   // ======================================================================
@@ -917,8 +797,8 @@
   // how (the help line under the game), round (questions per round), hard (offers the Zwaar mode, which plays with typ)
   global.SpeelhalEngines = {
     // the running game is now plain multiple choice too (no gates, no clock)
-    runner: { mount: bomb, round: 15, hard: true, how: 'Kies het goede antwoord. Tik, klik of druk 1 tot 5. Er is geen tijdslimiet.' },
-    bomb: { mount: bomb, round: 12, hard: true, how: 'Kies het goede antwoord. Tik, klik of druk 1 tot 5. Er is geen tijdslimiet.' },
+    runner: { mount: choice, round: 15, hard: true, how: 'Kies het goede antwoord. Tik, klik of druk 1 tot 5. Er is geen tijdslimiet.' },
+    bomb: { mount: choice, round: 12, hard: true, how: 'Kies het goede antwoord. Tik, klik of druk 1 tot 5. Er is geen tijdslimiet.' },
     boss: { mount: boss, round: 15, hard: false, how: 'Typ het antwoord en druk Enter. Een fout? Dan zie je meteen de goede vorm en waarom.' },
     build: { mount: build, round: 8, hard: true, how: 'Klik de blokjes in de goede volgorde (of druk 1 tot 9). Backspace = terug.' },
     contrast: { mount: contrast, round: 6, hard: true, how: 'Eerst de betekenissen: kies bij elke betekenis het woord. Dan de zinnen: kies voor elke zin het goede woord (tik, of druk 1 tot 3 voor de eerste lege zin) en druk op Check. Daarna zie je de zinnen naast elkaar met het verschil in een tabel.' },

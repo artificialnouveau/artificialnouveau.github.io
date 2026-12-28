@@ -8,8 +8,6 @@
   function el(tag, cls, html) { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
   const RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // ---------- time limit: off means the gate, fuse and boss timer wait for your answer ----------
-  const Timer = { on: false }; // no time limits anywhere: the game is for learning
   const Colors = { on: store.get('games.colors', false) }; // word order and grammar colours in answers: off unless switched on
   // ---------- sound ----------
   const Sound = {
@@ -392,5 +390,5 @@
       '<tbody>' + tb.r.map(row => '<tr>' + row.map(c => '<td>' + c + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>';
   }
 
-  global.SpeelhalKit = { Timer, Colors, accentHtml, orderText, orderListHtml, el, RM, Sound, Misses, Patterns, answerHtml, dayKey, Stats, Speech, sayBtn, gapHtml, filledHtml, label, blob, floatText, shake, loop, later, Pause, Feedback, showFeedback, showRight, explainHtml, ruleTable };
+  global.SpeelhalKit = { Colors, accentHtml, orderText, orderListHtml, el, RM, Sound, Misses, Patterns, answerHtml, dayKey, Stats, Speech, sayBtn, gapHtml, filledHtml, label, blob, floatText, shake, loop, later, Pause, Feedback, showFeedback, showRight, explainHtml, ruleTable };
 })(window);

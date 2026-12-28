@@ -266,9 +266,9 @@
   }
   const norm = s => String(s || '').toLowerCase().trim().replace(/\s+/g, ' ');
   // the core verbs (grammar-games.json verb_core): about 100 common verbs that show every rule, for the verb form card
-  const coreVerbs = d => { const c = new Set(d.gram.verb_core || []); return c.size ? d.verbs.filter(v => c.has(v.inf)) : d.verbs; };
+  const coreVerbs = d => { const c = new Set(d.gram.verb_core); return d.verbs.filter(v => c.has(v.inf)); };
   const coreGram = d => {
-    const c = new Set(d.gram.verb_core || []); if (!c.size) return d.gram;
+    const c = new Set(d.gram.verb_core);
     const keep = o => Object.fromEntries(Object.entries(o).filter(([k]) => c.has(k)));
     return Object.assign({}, d.gram, { presens: Object.assign({}, d.gram.presens, { regular: keep(d.gram.presens.regular), irregular: keep(d.gram.presens.irregular) }) });
   };
@@ -305,8 +305,7 @@
     li.push(esc(v.inf) + ': ' + esc(v.imp_s) + ', ' + esc(v.pp) + '.');
     return '<ul class="x-list">' + li.map(t => '<li>' + t + '</li>').join('') + '</ul>';
   }
-  function dtItems(gram, verbs, opt) {
-    opt = opt || {};
+  function dtItems(gram, verbs) {
     const out = [];
     // present: verbs whose stem ends in d or t
     Object.entries(gram.presens.regular).forEach(([inf, stem]) => {
@@ -324,8 +323,8 @@
         o: three, a: f, x: dtExplain(inf, c.k, f, gram), rule: dtRule(inf, c.k, gram),
       });
     });
-    // past participles and past tense of regular verbs: 't kofschip
-    verbs.filter(v => v.pattern === 'regular' && /[dt]$/.test(v.pp) && !/\s/.test(v.imp_s)).slice(0, opt.ppMax == null ? Infinity : opt.ppMax).forEach(v => {
+    // a few past participles of regular verbs ('t kofschip); the past tense itself is in zwak-sterk
+    verbs.filter(v => v.pattern === 'regular' && /[dt]$/.test(v.pp) && !/\s/.test(v.imp_s)).slice(0, 10).forEach(v => {
       // you type the participle ('t kofschip: gewerkt or gewerkd?); Hint shows only real forms of the verb
       const pres = safePres(v.inf, gram).hij;
       const realPP = uniq([v.pp, v.imp_s, typeof pres === 'string' ? pres : null].filter(Boolean));
@@ -334,13 +333,6 @@
         o: shuffle(realPP), a: v.pp, rule: "'t Kofschip: deelwoord op -d of -t",
         x: kofWhy(v),
       });
-      if (!opt.noImp && /(de|te)$/.test(v.imp_s)) {
-        out.push({
-          kind: 'choice', eng: 'typ', key: 'dtimp:' + v.inf, q: (verbZin(v.inf, 'imp', zinSub(v.inf, { s: 'hij', k: 'hij' })) || 'gisteren ___ hij') + ' ' + vHint(v.inf, ''),
-          o: shuffle(uniq([v.imp_s, v.imp_p, typeof pres === 'string' ? pres : null].filter(Boolean))), a: v.imp_s, rule: "'t Kofschip: verleden tijd -de of -te",
-          x: kofWhy(v),
-        });
-      }
     });
     return out;
   }
@@ -636,8 +628,8 @@
     ['plusquamperfectum', '<b>Eerder dan een ander moment in het verleden</b>: er staat al een verleden tijd in de zin, en dit gebeurde daarvóór (toen ... al, voordat, nadat, de dag ervoor). <b>Plusquamperfectum</b>: hij had gewerkt.'],
     ['toekomst', '<b>Later</b> dan nu (<b>zal</b>, gaat) of later dan een moment in het verleden (<b>zou</b>).'],
   ];
-  // questions that need thinking: the calm bomb (no timer, the chart), not the runner
-  const noRush = it => Object.assign({}, it, { eng: 'bomb', calm: true });
+  // questions that need thinking: plain choice with the chart (bomb), not the quick runner round
+  const noRush = it => Object.assign({}, it, { eng: 'bomb' });
   function tijdSteps(it) {
     const r = String(it.rule || '').toLowerCase();
     const here = /^plusq/.test(r) ? 'plusquamperfectum' : /^perfectum/.test(r) ? 'perfectum' : /^imperfectum/.test(r) ? 'imperfectum' : /^presens/.test(r) ? 'presens' : /^(zou|zullen)/.test(r) ? 'toekomst' : '';
@@ -811,7 +803,7 @@
       }));
       const ruleTxt = r ? r.rule : '';
       return [{
-        kind: 'typed', noTimer: true, rowInputs: true, key: 'qdf:' + v.inf,
+        kind: 'typed', rowInputs: true, key: 'qdf:' + v.inf,
         q: (ruleTxt && !['te', 'de'].includes(r.id) ? '<span class="q-rule">' + ruleTxt + '</span><br>' : '') + head +
           '<span class="qd-rows"><span class="qd-row"><span class="qd-t">imperfectum</span><span class="qd-f">' + esc(su.s) + ' ___</span></span><span class="qd-row"><span class="qd-t">perfectum</span><span class="qd-f">' + esc(su.s) + ' ___</span></span><span class="qd-row"><span class="qd-t">plusquamperfectum</span><span class="qd-f">' + esc(su.s) + ' ___</span></span></span>' +
           '<span class="q-how"><span class="q-hint">typ elke vorm in zijn eigen vak; Enter gaat naar het volgende vak (bv. ' + esc(su.s) + ' ' + (pl ? 'werkten, ' : 'werkte, ') + su.h + ' gewerkt, ' + (pl ? 'hadden' : 'had') + ' gewerkt)</span></span>',
@@ -964,27 +956,12 @@
     return list.map(it => ({ kind: 'order', key: prefix + ':' + it.t.join(' '), t: it.t, alt: it.alt || [], en: it.en || '', x: it.x || '', rule: it.rule || null, sentences: !!sentences }));
   }
 
-  function nounItems(vocab, gram) {
-    // the core list: about 100 common words, each with the rule it shows (-isme, -heid, ge- ...), so you learn the rules
-    if (gram.de_het_core && gram.de_het_core.length) {
-      const known = new Map(gram.de_het_core.map(e => [e.n, { art: e.a }]));
-      return gram.de_het_core.map(e => ({
-        kind: 'choice', key: 'dh:' + e.n, q: '___ ' + esc(e.n) + ' <span class="q-hint">' + esc(e.en) + '</span>',
-        o: ['de', 'het'], a: e.a, x: '<b>' + e.a + ' ' + esc(e.n) + '</b>. ' + deHetHint(e.n, e.a, known), rule: 'De / het: ' + e.r,
-      }));
-    }
-    const seen = new Map();
-    vocab.forEach(v => {
-      const m = /^(de|het) ([a-zëïéè]+)$/.exec(v.nl);
-      const plural = m && m[1] === 'de' && /^the \w+s\b/.test(v.en || '') && /(en|s)$/.test(m[2]);
-      if (m && !plural && !seen.has(m[2])) seen.set(m[2], { art: m[1], en: v.en });
-    });
-    const extraEn = gram.de_het_en || {}; // English for the extra words, so every de/het question has its translation
-    gram.het_extra.forEach(n => { if (!seen.has(n)) seen.set(n, { art: 'het', en: extraEn[n] }); });
-    gram.de_extra.forEach(n => { if (!seen.has(n)) seen.set(n, { art: 'de', en: extraEn[n] }); });
-    return [...seen].map(([n, { art, en }]) => ({
-      kind: 'choice', key: 'dh:' + n, q: '___ ' + esc(n) + (en ? ' <span class="q-hint">' + esc(en.split(' / ')[0]) + '</span>' : ''),
-      o: ['de', 'het'], a: art, x: '<b>' + art + ' ' + esc(n) + '</b>. ' + deHetHint(n, art, seen),
+  // de / het: about 100 common words, each with the rule it shows (-isme, -heid, ge- ...), so you learn the rules
+  function nounItems(gram) {
+    const known = new Map(gram.de_het_core.map(e => [e.n, { art: e.a }]));
+    return gram.de_het_core.map(e => ({
+      kind: 'choice', key: 'dh:' + e.n, q: '___ ' + esc(e.n) + ' <span class="q-hint">' + esc(e.en) + '</span>',
+      o: ['de', 'het'], a: e.a, x: '<b>' + e.a + ' ' + esc(e.n) + '</b>. ' + deHetHint(e.n, e.a, known), rule: 'De / het: ' + e.r,
     }));
   }
   // NL <-> EN pairs (wordQuestions turns them into sentence or English -> Dutch questions)
@@ -2382,8 +2359,7 @@
   }
   // the separable verb drill: 20 common verbs, each as a form row and in 4 sentences of different kinds (about 100)
   function sepCore(d) {
-    const core = new Set(d.gram.scheidbaar_core || []);
-    if (!core.size) return shuffle(sepItems(d.verbs).concat(sepZinItems(d.gram.scheidbaar_zinnen)));
+    const core = new Set(d.gram.scheidbaar_core);
     const per = {}, zin = d.gram.scheidbaar_zinnen.filter(z => core.has(z.inf)).filter(z => { const p = per[z.inf] = per[z.inf] || new Set(); if (p.size >= 4 || p.has(z.form)) return false; p.add(z.form); return true; });
     return shuffle(sepItems(d.verbs.filter(v => core.has(v.inf))).concat(sepZinItems(zin)));
   }
@@ -2394,7 +2370,7 @@
       const ans = [];
       auxes.forEach(a => [', ', ',', ' / ', '/', '; '].forEach(sep => { ans.push([v.imp_s, a + ' ' + v.pp, te].join(sep)); ans.push([v.imp_s, a + ' ' + v.pp, 'om ' + te].join(sep)); }));
       return {
-        kind: 'typed', noTimer: true, rowInputs: true, key: 'qs:' + v.inf,
+        kind: 'typed', rowInputs: true, key: 'qs:' + v.inf,
         q: '<span class="q-rule">Hoofdzin: het deeltje achteraan (kwam ... aan). Deelwoord en te: in het midden (aangekomen, aan te komen).</span><br><b class="qd-inf">' + esc(v.inf) + '</b>' + (v.en ? ' <span class="q-hint">' + esc(v.en) + '</span>' : '') +
           '<span class="qd-rows"><span class="qd-row"><span class="qd-t">imperfectum</span><span class="qd-f">hij ___</span></span><span class="qd-row"><span class="qd-t">perfectum</span><span class="qd-f">hij ___</span></span><span class="qd-row"><span class="qd-t">om ... te <i>(geen onderwerp: voor ik, hij en wij gelijk)</i></span><span class="qd-f">om ___</span></span></span>' +
           '<span class="q-how"><span class="q-hint">typ elke vorm in zijn eigen vak; Enter gaat naar het volgende vak (bv. kwam aan, is aangekomen, aan te komen)</span></span>',
@@ -2461,8 +2437,8 @@
   }
   function cmpItems(gram, core) {
     // core: the common adjectives only (one noun each), so the round is about the rules, not 200 words
-    const keepAdj = new Set(core || []), usedAdj = new Set();
-    const ns = shuffle(drillNouns(gram).filter(n => n.cmp && n.a[2] && n.a[3] && n.a[5] && n.a[6]).filter(n => !keepAdj.size || keepAdj.has(n.a[0]) && !usedAdj.has(n.a[0]) && usedAdj.add(n.a[0]))).map(({ art, w, en, a }, i) => {
+    const keepAdj = new Set(core), usedAdj = new Set();
+    const ns = shuffle(drillNouns(gram).filter(n => n.cmp && n.a[2] && n.a[3] && n.a[5] && n.a[6]).filter(n => keepAdj.has(n.a[0]) && !usedAdj.has(n.a[0]) && usedAdj.add(n.a[0]))).map(({ art, w, en, a }, i) => {
       const het = art === 'het', th = het ? 'dit' : 'deze', that = het ? 'dat' : 'die';
       const F = [
         [Art(th) + ' ' + w + ' is ___ dan ' + that + ' ' + w + '.', a[2], 'This ' + en + ' is ' + a[5] + ' than that one.', 'vergrotende trap: + <b>er</b> (+ dan)'],
@@ -2544,7 +2520,7 @@
     const fv = fvNote(from, ans);
     return {
       kind: 'typed', key: 'kl:' + key,
-      q: q + enLineNot(en, ans) + '<span class="q-how"><br><span class="q-hint">' + KL_HOW_ALL + '</span></span>', noTimer: true,
+      q: q + enLineNot(en, ans) + '<span class="q-how"><br><span class="q-hint">' + KL_HOW_ALL + '</span></span>',
       a: [ans], show: ans, rule: 'Eén of twee klinkers: open en gesloten lettergrepen',
       x: '<ul class="x-list">' + lines.map(l => '<li>' + l + '</li>').join('') + (fv ? '<li>' + fv + '</li>' : '') + '<li>Dus: <b>' + esc(from) + '</b> → <b>' + esc(ans) + '</b>' + (kind ? ' (' + kind + ')' : '') + '.</li></ul>',
     };
@@ -2612,7 +2588,7 @@
       ] },
     { id: 'werkwoordrenner', group: 'Werkwoorden', engine: 'runner', title: 'Werkwoordkeuze', sub: "Quick choices: d, t or dt ('t kofschip), hebben or zijn, had or was",
       topics: [
-        { id: 'dt', label: 'd, t of dt: kies of typ de goede vorm', build: d => dtItems(coreGram(d), coreVerbs(d), { ppMax: 10, noImp: true }) }, // the past forms are in zwak-sterk
+        { id: 'dt', label: 'd, t of dt: kies of typ de goede vorm', build: d => dtItems(coreGram(d), coreVerbs(d)) }, // the past forms are in zwak-sterk
         { id: 'zwak-sterk', label: 'Typ de goede vorm: liep of loopte, werkte of werkde?', build: d => verbFormItems(coreVerbs(d), d.gram) },
         { id: 'hebben-zijn', label: 'Hebben of zijn: heb / ben en had / was', build: d => shuffle(hebbenZijnItems(coreVerbs(d)).concat(hadWasItems(coreVerbs(d)))) },
         { id: 'welke-tijd', label: 'Welke tijd?', build: d => chooseItems(L(d.gram.tijd_kiezen), 'tk').map(tijdSteps).map(noRush) },
@@ -2690,7 +2666,7 @@
     // Woorden
     { id: 'snelrenner', group: 'Woorden', engine: 'runner', title: 'Snelle keuze', sub: 'Two-way choices: de or het, niet or geen, mooi or mooie, dan or als',
       topics: [
-        { id: 'de-het', label: 'De / het', noHard: true, build: d => nounItems(d.vocab, d.gram) },
+        { id: 'de-het', label: 'De / het', noHard: true, build: d => nounItems(d.gram) },
         { id: 'niet-geen', label: 'Niet / geen', build: d => chooseItems(d.gram.niet_geen, 'ng', ['niet', 'geen']) },
         { id: 'adjectief', label: 'Mooi / mooie', build: d => chooseItems(d.gram.adjectief_e, 'adj') },
         { id: 'verschil', label: 'Verschil: zet naast elkaar', round: 6, build: d => setItems(d.gram.snel_contrast, 'sc') },
