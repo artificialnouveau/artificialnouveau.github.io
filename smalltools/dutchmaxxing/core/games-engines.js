@@ -579,7 +579,7 @@
       if (want.length <= 2) return ''; // one word (de dekens): the rule below says more than a word diff
       return '<div class="fb-x fb-where">' +
         (missing.length ? 'Ontbreekt of anders gespeld: <b>' + missing.map(esc).join(', ') + '</b>. ' : '') +
-        (extra.length ? 'Hoort er niet in: <s>' + extra.map(esc).join(', ') + '</s>.' : '') + '</div>';
+        (extra.length ? 'Hoort er niet in: <span class="nee">' + extra.map(esc).join(', ') + '</span>.' : '') + '</div>';
     }
     function submit(val) {
       if (!live) return;
@@ -667,7 +667,7 @@
       const ok = mRows.map((m, r) => mPicks[r] === m.i), n = ok.filter(Boolean).length;
       wrap.innerHTML = '<ol class="ct-list ct-means done">' + mRows.map((m, r) =>
         '<li class="ct-row ' + (ok[r] ? 'ok' : 'bad') + '"><div class="ct-q"><b>' + esc(mWords[m.i]) + '</b> = ' + m.mean +
-        (!ok[r] ? ' <span class="ct-was">jij: <s>' + esc(mWords[mPicks[r]]) + '</s></span>' : '') + '</div>' +
+        (!ok[r] ? ' <span class="ct-was">jij: <span class="nee">' + esc(mWords[mPicks[r]]) + '</span></span>' : '') + '</div>' +
         (m.ex ? '<div class="ct-en">' + m.ex + '</div>' : '') + '</li>').join('') + '</ol>' +
         '<div class="ct-actions"><span class="ct-score ' + (n === ok.length ? 'good' : 'bad') + '">' + (n === ok.length ? 'Alle betekenissen goed!' : n + ' van ' + ok.length + ' goed') + '</span>' +
         '<button class="btn btn-go" type="button" data-act="tosent">Nu in zinnen <span class="kbd">&rarr;</span></button></div>';
@@ -719,7 +719,7 @@
       // the sentences stay, each with its right answer; then the comparison
       wrap.innerHTML = '<ol class="ct-list done">' + it.parts.map((pt, i) =>
         '<li class="ct-row ' + (ok[i] ? 'ok' : 'bad') + '"><div class="ct-q">' + gapHtml(esc(pt.q), label(pt.a), 'filled') +
-        (!ok[i] ? ' <span class="ct-was">jij: <s>' + esc(picks[i] ? label(picks[i]) : '(leeg)') + '</s></span>' : '') + ' ' + sayBtn(pt.q.replace('___', pt.a === '-' ? '' : pt.a).replace(/\s+/g, ' ')) + '</div>' +
+        (!ok[i] ? ' <span class="ct-was">jij: <span class="nee">' + esc(picks[i] ? label(picks[i]) : '(leeg)') + '</span></span>' : '') + ' ' + sayBtn(pt.q.replace('___', pt.a === '-' ? '' : pt.a).replace(/\s+/g, ' ')) + '</div>' +
         (pt.en ? '<div class="ct-en">' + esc(pt.en) + '</div>' : '') + '</li>').join('') + '</ol>' +
         (it.table && it.table.length ? ruleTable({ t: 'Het verschil', h: it.th, r: it.table }) : '') +
         (it.x ? '<div class="fb-x">' + it.x + '</div>' : '') +
@@ -800,7 +800,7 @@
       } else {
         btns[i].classList.add('bad');
         S.wrong(it, opts[i]);
-        later(S, () => showFeedback('<div class="fb-answer">' + esc(it.a) + '</div>' + qEn + '<div class="fb-given">Jij: <s>' + esc(opts[i]) + '</s></div>' + (it.x ? '<div class="fb-x">' + it.x + '</div>' : ''), () => { if (S.advance()) setup(); }), 400);
+        later(S, () => showFeedback('<div class="fb-answer">' + esc(it.a) + '</div>' + qEn + '<div class="fb-given">Jij: <span class="nee">' + esc(opts[i]) + '</span></div>' + (it.x ? '<div class="fb-x">' + it.x + '</div>' : ''), () => { if (S.advance()) setup(); }), 400);
       }
     }
     wrap.addEventListener('click', e => { const b = e.target.closest('.rd-opt'); if (b) choose(+b.dataset.i); });

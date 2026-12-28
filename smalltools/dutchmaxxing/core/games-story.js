@@ -506,7 +506,7 @@
       if (used < 2 && st.sk[k] < MAX_LV) { st.sk[k]++; lines.push(sysHtml(SKILLS[k].name + ' gaat omhoog naar ' + lv(k) + '.', 'up lvl')); later(() => Sound.win(), 300); }
     } else {
       lines.push('<p class="vl vl-sk sk-' + k + ' vl-fail"><span class="vw">' + SKILLS[k].name + '</span><span class="vl-chk">[' + (c.red ? 'Rode check' : 'Witte check') + ': mislukt]</span><span class="vl-nl">' +
-        (given ? 'Jij zei: <s>' + esc(given) + '</s>. ' : '') + 'Het moest zijn: <b>' + esc(c.a[0]) + '</b>. ' + esc(c.why) + '</span></p>');
+        (given ? 'Jij zei: <span class="nee">' + esc(given) + '</span>. ' : '') + 'Het moest zijn: <b>' + esc(c.a[0]) + '</b>. ' + esc(c.why) + '</span></p>');
     }
     let d = push(lines);
     d = push(apply(ok ? c.okFx : c.failFx), d);

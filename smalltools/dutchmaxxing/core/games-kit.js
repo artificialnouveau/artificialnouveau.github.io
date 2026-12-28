@@ -359,7 +359,7 @@
     if (item.show) targets.push(plain(item.show));
     targets.push(plain(correctHtml));
     const d = letterDiff(given, targets);
-    return d ? '<div class="fb-given">Jij: <span class="ld">' + d + '</span></div>' : '<div class="fb-given">Jij: <s>' + esc(given) + '</s></div>';
+    return d ? '<div class="fb-given">Jij: <span class="ld">' + d + '</span></div>' : '<div class="fb-given">Jij: <span class="nee">' + esc(given) + '</span></div>';
   }
   function explainHtml(item, correctHtml, given, extra) {
     const given0 = given ? givenHtml(item, correctHtml, given) : '';

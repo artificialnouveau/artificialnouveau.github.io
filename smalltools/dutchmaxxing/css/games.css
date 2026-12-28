@@ -1160,3 +1160,6 @@ body.no-timer .timer, body.no-timer .bm-fuse { visibility: hidden; }
 .sk-deel-lab { flex: 1 1 200px; }
 .sk-delen-g { margin: 4px 0; } .sk-delen-g > summary { cursor: pointer; font-size: 13px; margin-bottom: 4px; }
 .sk-delen-gh { font-size: 13px; margin: 6px 0 4px; }
+/* a wrong form or your own wrong answer: red, never struck through, so you can read it back */
+.nee { color: var(--mondrian-red); }
+.ld del.ld-bad { text-decoration: none; }

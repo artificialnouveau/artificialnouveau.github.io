@@ -979,7 +979,7 @@
         const it = l.item;
         return '<li><div class="m-top"><span class="m-tag">' + esc(l.pattern) + '</span></div>' +
           '<div class="m-row"><span class="m-lab">Goed</span><span class="m-ans">' + answerHtml(it) + '</span></div>' +
-          '<div class="m-row"><span class="m-lab">Jij</span><span class="m-given">' + (l.given ? '<s>' + esc(l.given) + '</s>' : '(niets)') + '</span></div>' +
+          '<div class="m-row"><span class="m-lab">Jij</span><span class="m-given">' + (l.given ? '<span class="nee">' + esc(l.given) + '</span>' : '(niets)') + '</span></div>' +
           (it.x ? '<details class="m-why"><summary>Waarom?</summary><div class="m-x">' + it.x + '</div></details>' : '') + '</li>';
       }).join('') + '</ul>' : '') +
       (isCard ? '' : commonHtml(S.game.id, new Set(missed.map(l => l.pattern))));
@@ -1013,7 +1013,7 @@
     }
     return '<h3>Je vaakst gemaakte fouten <span class="h-sub">(alle rondes van dit spel)</span></h3><ul class="end-common">' + top.map(([lab, p]) =>
       '<li><div class="c-head"><span class="c-n" title="Zo vaak fout bij deze regel">' + p.n + 'x fout</span><b>' + esc(lab) + '</b>' + (thisRound.has(lab) ? '<span class="c-now">ook deze ronde</span>' : '') + ruleLink(gameId, p.topic) + '</div>' +
-      '<div class="c-ex">' + p.ex.map(e => '<div class="m-row"><span class="m-ans">' + e.ans + '</span>' + (e.given ? '<span class="m-given">jij: <s>' + esc(e.given) + '</s></span>' : '') + '</div>').join('') + '</div>' +
+      '<div class="c-ex">' + p.ex.map(e => '<div class="m-row"><span class="m-ans">' + e.ans + '</span>' + (e.given ? '<span class="m-given">jij: <span class="nee">' + esc(e.given) + '</span></span>' : '') + '</div>').join('') + '</div>' +
       (p.x ? '<details class="m-why"><summary>Waarom?</summary><div class="m-x">' + p.x + '</div></details>' : '') + '</li>'
     ).join('') + '</ul>';
   }

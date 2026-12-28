@@ -603,7 +603,7 @@
     const table = '<div class="pas-table"><b>Wordt, werd, is of was? Houd de tijd van de actieve zin.</b>' +
       '<table class="rule-table"><thead><tr><th>Tijd</th><th>Actief</th><th>Passief</th><th>Engels</th></tr></thead><tbody>' +
       rows.map(r => '<tr' + (r[4] ? ' class="on"' : '') + '><td>' + r[0] + (r[4] ? ' <span class="ts-here">deze zin</span>' : '') + '</td><td>' + r[1] + '</td><td>' + r[2] + '</td><td><i>' + r[3] + '</i></td></tr>').join('') +
-      '</tbody></table><p class="ts-eng">Let op: <b>heeft</b> in de actieve zin wordt <b>is</b>, niet wordt. Nooit <s>heeft</s> en nooit <s>geworden</s> in het passief perfectum.</p></div>';
+      '</tbody></table><p class="ts-eng">Let op: <b>heeft</b> in de actieve zin wordt <b>is</b>, niet wordt. Nooit <span class="nee">heeft</span> en nooit <span class="nee">geworden</span> in het passief perfectum.</p></div>';
     // the bullet that says the tense rule in words is replaced by the table
     const x = String(it.x || '').replace(/<li>(Presens|Imperfectum|Perfectum|Plusquamperfectum|Futurum|Met een modaal|Met zal)[^]*?<\/li>/g, '');
     const out = Object.assign({}, it, { x: x + table });
@@ -775,7 +775,7 @@
     const parts = norm(g || '').split(/\s*[,;/]\s*/);
     return '<ul class="x-list qd-check">' + rows.map(([lab, ok, show], i) => {
       const good = ok.some(x => norm(x) === (parts[i] || ''));
-      return '<li class="' + (good ? 'ok' : 'no') + '">' + lab + ': ' + (good ? '<b>' + esc(show) + '</b> goed' : (parts[i] ? '<s>' + esc(parts[i]) + '</s> ' : '') + '<b>' + esc(show) + '</b>') + '</li>';
+      return '<li class="' + (good ? 'ok' : 'no') + '">' + lab + ': ' + (good ? '<b>' + esc(show) + '</b> goed' : (parts[i] ? '<span class="nee">' + esc(parts[i]) + '</span> ' : '') + '<b>' + esc(show) + '</b>') + '</li>';
     }).join('') + '</ul>';
   }
   const DRILL_SUBJ = [{ s: 'ik', p: 's', h: 'heb', z: 'ben' }, { s: 'jij', p: 's', h: 'hebt', z: 'bent' }, { s: 'hij', p: 's', h: 'heeft', z: 'is' }, { s: 'mijn zus', p: 's', h: 'heeft', z: 'is' },
@@ -819,7 +819,7 @@
           };
           return '<ul class="x-list qd-check">' + rows.map(([lab, ok, show], i) => {
             const good = ok.some(x => norm(x) === (parts[i] || ''));
-            return '<li class="' + (good ? 'ok' : 'no') + '">' + lab + ': ' + (good ? '<b>' + esc(show) + '</b> goed' : (parts[i] ? '<s>' + esc(parts[i]) + '</s> ' : '') + '<b>' + esc(show) + '</b>' + other(parts[i])) + '</li>';
+            return '<li class="' + (good ? 'ok' : 'no') + '">' + lab + ': ' + (good ? '<b>' + esc(show) + '</b> goed' : (parts[i] ? '<span class="nee">' + esc(parts[i]) + '</span> ' : '') + '<b>' + esc(show) + '</b>' + other(parts[i])) + '</li>';
           }).join('') + tip + '</ul>';
         },
         diagnose: g => {
@@ -2341,9 +2341,9 @@
       li('<b>Het werkwoord zelf</b>: ' + esc(base) + (b ? ' → ' + esc(b.imp_s) + ', ' + esc(b.pp) : '') + ' (' + kindTxt + '). Een scheidbaar werkwoord gaat precies zo, met het deeltje erbij.') +
       li('<b>Imperfectum</b>: hij <b>' + esc(impBase) + '</b> ... <b>' + esc(part) + '</b>. In een hoofdzin staat het vervoegde werkwoord op plek 2 en gaat het deeltje naar het <b>eind</b> van de zin (alles wat erbij komt, staat ertussen).') +
       li('<b>Perfectum</b>: hij <b>' + esc(auxes[0]) + '</b> ' + esc(v.pp) + '. Het deelwoord is één woord: <b>' + esc(part) + '</b> + <b>' + esc(v.pp.slice(part.length)) + '</b>' +
-        (/^ge/.test(v.pp.slice(part.length)) ? ': <b>ge-</b> staat tussen het deeltje en het werkwoord, niet ervoor (niet <s>ge' + esc(v.pp) + '</s>).' : '.') +
+        (/^ge/.test(v.pp.slice(part.length)) ? ': <b>ge-</b> staat tussen het deeltje en het werkwoord, niet ervoor (niet <span class="nee">ge' + esc(v.pp) + '</span>).' : '.') +
         ' Hulpwerkwoord <b>' + esc(auxes.join(' / ')) + '</b>' + (auxes.includes('is') ? ': het gaat om een beweging of verandering (van plaats of toestand).' : ': gewone handeling, dus hebben.')) +
-      li('<b>Om ... te</b>: om <b>' + esc(te) + '</b>. Ook <b>te</b> staat in het midden, tussen ' + esc(part) + ' en ' + esc(base) + ' (niet <s>te ' + esc(v.inf) + '</s>).') +
+      li('<b>Om ... te</b>: om <b>' + esc(te) + '</b>. Ook <b>te</b> staat in het midden, tussen ' + esc(part) + ' en ' + esc(base) + ' (niet <span class="nee">te ' + esc(v.inf) + '</span>).') +
       li('<b>Om ... te heeft geen eigen onderwerp</b>: de vorm blijft hetzelfde, wie het ook doet. Wie het doet, staat in de hoofdzin: <b>Hij</b> is van plan om ' + esc(te) + '. <b>Wij</b> zijn van plan om ' + esc(te) + '. Alleen het werkwoord van de hoofdzin (is / zijn) verandert.') +
       li('<b>Bijzin</b>: alles weer aan elkaar, achteraan: ..., omdat hij <b>' + esc(part + impBase) + '</b> / ..., omdat hij <b>' + esc(v.pp) + '</b> ' + esc(auxes[0]) + '.') +
       '</ul>';
