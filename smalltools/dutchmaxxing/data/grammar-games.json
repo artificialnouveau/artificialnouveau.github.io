@@ -10986,6 +10986,78 @@
    "x": "Het onderwerp is <b>jij</b> (enkelvoud), dus <b>zou</b>. Met <b>weleens ... willen</b> praat je over een wens. <s>zouden</s> is meervoud, en <s>zal</s> past niet bij een wens.",
    "en": "Surely you would also like to do nothing for a day sometimes?",
    "rule": "zou of zouden: kijk naar het onderwerp"
+  },
+  {
+   "q": "Ik ___ best eens een marathon willen lopen.",
+   "o": [
+    "zou",
+    "zal",
+    "wil"
+   ],
+   "a": "zou",
+   "x": "<b>zou + best eens + willen</b> is een wens: ik heb er zin in, een keer. <s>wil</s> kan niet, want willen staat al aan het eind. <s>zal</s> is een belofte.",
+   "en": "I'd quite like to run a marathon some time.",
+   "rule": "zou ... best eens willen: een wens"
+  },
+  {
+   "q": "Mijn vriendin ___ best eens een jaar willen reizen.",
+   "o": [
+    "zou",
+    "zouden",
+    "zal"
+   ],
+   "a": "zou",
+   "x": "Het onderwerp is <b>mijn vriendin</b> (enkelvoud): <b>zou</b>. Met <b>best eens ... willen</b> is het een wens.",
+   "en": "My girlfriend would quite like to travel for a year.",
+   "rule": "zou ... best eens willen: een wens"
+  },
+  {
+   "q": "Wij zouden best eens in een ander land ___.",
+   "o": [
+    "willen wonen",
+    "wil wonen",
+    "wilden wonen"
+   ],
+   "a": "willen wonen",
+   "x": "Na <b>zouden</b> komen de andere werkwoorden als <b>infinitief</b> aan het eind: <b>willen wonen</b>. <s>wil</s> en <s>wilden</s> zijn vervoegd, en er mag maar één vervoegd werkwoord zijn.",
+   "en": "We'd quite like to live in another country some time.",
+   "rule": "zou + ... + willen + infinitief"
+  },
+  {
+   "q": "Ik zou het wel eens ___ proberen.",
+   "o": [
+    "willen",
+    "wil",
+    "gewild"
+   ],
+   "a": "willen",
+   "x": "<b>zou ... wel eens willen</b>: willen blijft een infinitief. Wel eens of weleens: allebei goed geschreven.",
+   "en": "I'd like to try it some time.",
+   "rule": "zou + ... + willen + infinitief"
+  },
+  {
+   "q": "Zou(den) + willen + infinitief + graag / best eens / wel eens geeft aan dat er sprake is van ...",
+   "o": [
+    "een wens",
+    "een vriendelijke vraag",
+    "een voorstel in het verleden"
+   ],
+   "a": "een wens",
+   "x": "Met <b>graag, best eens</b> of <b>wel eens</b> praat je over iets wat je zelf wilt: <b>een wens</b>. Een vriendelijke vraag is: <i>Zou je het raam dicht willen doen?</i> (zonder graag).",
+   "en": "Would + like + infinitive + gladly / quite / some time shows a wish.",
+   "rule": "zou ... graag / best eens / wel eens willen: een wens"
+  },
+  {
+   "q": "Wat betekent: 'Ik zou weleens willen weten wie dat gedaan heeft.'?",
+   "o": [
+    "Ik ben benieuwd wie het was.",
+    "Ik weet wie het was.",
+    "Ik beloof dat ik het uitzoek."
+   ],
+   "a": "Ik ben benieuwd wie het was.",
+   "x": "<b>zou weleens willen weten</b> = I'd like to know: een wens, je bent nieuwsgierig. Het is geen belofte en je weet het (nog) niet.",
+   "en": "I'd like to know who did that.",
+   "rule": "zou ... weleens willen: een wens"
   }
  ],
  "zou_irrealis": [
@@ -65669,6 +65741,1321 @@
    ],
    "x": "Het participium staat hier als bijvoeglijk naamwoord (voor of na het zelfstandig naamwoord). Rij: stelen, stal, gestolen.",
    "en": "The stolen bike was never found."
+  }
+ ],
+ "vz_tekst_h1": [
+  {
+   "q": "Ga lekker ___ buiten, het is prachtig weer. (gaan ...)",
+   "a": [
+    "naar"
+   ],
+   "x": "<b>gaan naar</b>. Leer de combinatie als één geheel.",
+   "en": "Go outside, the weather is lovely."
+  },
+  {
+   "q": "Zoiets moet je ___ je docent zeggen! (zeggen ...)",
+   "a": [
+    "tegen"
+   ],
+   "x": "<b>zeggen tegen</b>. Leer de combinatie als één geheel. Iets zeggen <b>tegen</b> iemand (niet <s>naar</s>).",
+   "en": "You should say something like that to your teacher!"
+  },
+  {
+   "q": "Als ik zonnebloemen zie, moet ik altijd denken ___ de zomer. (denken ...)",
+   "a": [
+    "aan"
+   ],
+   "x": "<b>denken aan</b>. Leer de combinatie als één geheel.",
+   "en": "When I see sunflowers, I always think of summer."
+  },
+  {
+   "q": "Wil je dit ___ je buurman geven? (geven ...)",
+   "a": [
+    "aan"
+   ],
+   "x": "<b>geven aan</b>. Leer de combinatie als één geheel.",
+   "en": "Will you give this to your neighbour?"
+  },
+  {
+   "q": "Zal ik je even ___ het station brengen? (brengen ...)",
+   "a": [
+    "naar"
+   ],
+   "x": "<b>brengen naar</b>. Leer de combinatie als één geheel.",
+   "en": "Shall I take you to the station?"
+  },
+  {
+   "q": "Ik hou ___ inventieve oplossingen. (houden ...)",
+   "a": [
+    "van"
+   ],
+   "x": "<b>houden van</b>. Leer de combinatie als één geheel.",
+   "en": "I love inventive solutions."
+  },
+  {
+   "q": "Wanneer ben je ___ deze cursus begonnen? (beginnen ...)",
+   "a": [
+    "met",
+    "aan"
+   ],
+   "x": "<b>beginnen met / aan</b>. Leer de combinatie als één geheel. Allebei goed: beginnen <b>met</b> of <b>aan</b> een cursus.",
+   "en": "When did you start this course?"
+  },
+  {
+   "q": "Dat weet ik niet. Dat moet je ___ iemand anders vragen. (vragen ...)",
+   "a": [
+    "aan"
+   ],
+   "x": "<b>vragen aan</b>. Leer de combinatie als één geheel.",
+   "en": "I don't know. You'll have to ask someone else."
+  },
+  {
+   "q": "Heb jij met haar gesproken ___ jouw plannen? (spreken ...)",
+   "a": [
+    "over"
+   ],
+   "x": "<b>spreken over iets met iemand</b>. Leer de combinatie als één geheel.",
+   "en": "Have you talked to her about your plans?"
+  },
+  {
+   "q": "Lijk jij ___ een van je ouders? (lijken ...)",
+   "a": [
+    "op"
+   ],
+   "x": "<b>lijken op</b>. Leer de combinatie als één geheel. Let op: niet <s>lijken over</s>. Lijken op = to look like / resemble.",
+   "en": "Do you look like one of your parents?"
+  },
+  {
+   "q": "___ wie hebben jullie dat allemaal verteld? (vertellen ...)",
+   "a": [
+    "aan"
+   ],
+   "x": "<b>vertellen aan</b>. Leer de combinatie als één geheel. Vraag je naar de persoon? Dan <b>aan wie</b>: aan wie heb je het verteld? Niet <s>met wie</s>: met wie gebruik je bij praten of spreken.",
+   "en": "Who did you tell all that to?"
+  },
+  {
+   "q": "We wachten ___ de resultaten van de test. (wachten ...)",
+   "a": [
+    "op"
+   ],
+   "x": "<b>wachten op</b>. Leer de combinatie als één geheel.",
+   "en": "We are waiting for the results of the test."
+  },
+  {
+   "q": "Geloof jij ___ het effect van complimenten geven? (geloven ...)",
+   "a": [
+    "in"
+   ],
+   "x": "<b>geloven in</b>. Leer de combinatie als één geheel.",
+   "en": "Do you believe in the effect of giving compliments?"
+  },
+  {
+   "q": "Ze moest erg lachen ___ die grap. (lachen ...)",
+   "a": [
+    "om"
+   ],
+   "x": "<b>lachen om</b>. Leer de combinatie als één geheel.",
+   "en": "She laughed a lot at that joke."
+  },
+  {
+   "q": "Wil je me ___ mijn Nederlands helpen? (helpen ...)",
+   "a": [
+    "met"
+   ],
+   "x": "<b>helpen met</b>. Leer de combinatie als één geheel.",
+   "en": "Will you help me with my Dutch?"
+  },
+  {
+   "q": "Misschien kun je beter een klachtenbrief schrijven ___ de directeur. (schrijven ...)",
+   "a": [
+    "aan",
+    "naar"
+   ],
+   "x": "<b>schrijven aan / naar</b>. Leer de combinatie als één geheel. Allebei goed: schrijven <b>aan</b> of <b>naar</b> iemand.",
+   "en": "Maybe you'd better write a letter of complaint to the director."
+  },
+  {
+   "q": "Ik luister bijna nooit ___ de radio. (luisteren ...)",
+   "a": [
+    "naar"
+   ],
+   "x": "<b>luisteren naar</b>. Leer de combinatie als één geheel.",
+   "en": "I hardly ever listen to the radio."
+  },
+  {
+   "q": "Ik kijk meestal tv, maar ik kijk nooit ___ thrillers. (kijken ...)",
+   "a": [
+    "naar"
+   ],
+   "x": "<b>kijken naar</b>. Leer de combinatie als één geheel.",
+   "en": "I usually watch TV, but I never watch thrillers."
+  },
+  {
+   "q": "Die foto herinnert me ___ mijn jeugd. (herinneren ...)",
+   "a": [
+    "aan"
+   ],
+   "x": "<b>herinneren aan</b>. Leer de combinatie als één geheel.",
+   "en": "That photo reminds me of my childhood."
+  },
+  {
+   "q": "Heb je je schrijfopdracht gecontroleerd ___ fouten? (controleren ...)",
+   "a": [
+    "op"
+   ],
+   "x": "<b>controleren op</b>. Leer de combinatie als één geheel.",
+   "en": "Have you checked your writing assignment for mistakes?"
+  },
+  {
+   "q": "Pas ___ het afstapje! (passen ...)",
+   "a": [
+    "op"
+   ],
+   "x": "<b>passen op</b>. Leer de combinatie als één geheel.",
+   "en": "Mind the step!"
+  },
+  {
+   "q": "We hopen ___ een zomer met veel zon. (hopen ...)",
+   "a": [
+    "op"
+   ],
+   "x": "<b>hopen op</b>. Leer de combinatie als één geheel.",
+   "en": "We are hoping for a summer with lots of sun."
+  },
+  {
+   "q": "Heeft hij zich al ___ jullie voorgesteld? (voorstellen ...)",
+   "a": [
+    "aan"
+   ],
+   "x": "<b>zich voorstellen aan</b>. Leer de combinatie als één geheel.",
+   "en": "Has he introduced himself to you yet?"
+  },
+  {
+   "q": "Zullen we stoppen ___ deze zinloze discussie? (stoppen ...)",
+   "a": [
+    "met"
+   ],
+   "x": "<b>stoppen met</b>. Leer de combinatie als één geheel.",
+   "en": "Shall we stop this pointless discussion?"
+  },
+  {
+   "q": "Wilt u vóór 1 maart ___ deze mail reageren? (reageren ...)",
+   "a": [
+    "op"
+   ],
+   "x": "<b>reageren op</b>. Leer de combinatie als één geheel.",
+   "en": "Would you reply to this email before 1 March?"
+  },
+  {
+   "q": "Ik ben me rot geschrokken ___ dat lawaai. (schrikken ...)",
+   "a": [
+    "van"
+   ],
+   "x": "<b>schrikken van</b>. Leer de combinatie als één geheel.",
+   "en": "That noise gave me a terrible fright."
+  },
+  {
+   "q": "De directie heeft nog niet beslist ___ de reorganisatie. (beslissen ...)",
+   "a": [
+    "over"
+   ],
+   "x": "<b>beslissen over</b>. Leer de combinatie als één geheel.",
+   "en": "The management has not yet decided on the reorganisation."
+  },
+  {
+   "q": "Ik ben me aan het voorbereiden ___ het Staatsexamen NT2 II. (voorbereiden ...)",
+   "a": [
+    "op"
+   ],
+   "x": "<b>zich voorbereiden op</b>. Leer de combinatie als één geheel.",
+   "en": "I am preparing for the Staatsexamen NT2 II."
+  },
+  {
+   "q": "___ de tekst blijkt dat je kunt oefenen met positief denken. (blijken ...)",
+   "a": [
+    "uit"
+   ],
+   "x": "<b>blijken uit</b>. Leer de combinatie als één geheel.",
+   "en": "The text shows that you can practise positive thinking."
+  },
+  {
+   "q": "Uit de tekst blijkt dat je kunt oefenen ___ positief denken. (oefenen ...)",
+   "a": [
+    "met"
+   ],
+   "x": "<b>oefenen met</b>. Leer de combinatie als één geheel.",
+   "en": "The text shows that you can practise positive thinking."
+  },
+  {
+   "q": "We hebben lang gezocht ___ het lokaal, want we konden het niet vinden. (zoeken ...)",
+   "a": [
+    "naar"
+   ],
+   "x": "<b>zoeken naar</b>. Leer de combinatie als één geheel.",
+   "en": "We searched for the classroom for a long time because we couldn't find it."
+  },
+  {
+   "q": "Deze methode bestaat ___ een boek en een website. (bestaan ...)",
+   "a": [
+    "uit"
+   ],
+   "x": "<b>bestaan uit</b>. Leer de combinatie als één geheel.",
+   "en": "This method consists of a book and a website."
+  },
+  {
+   "q": "Als je hem wilt spreken, moet je hem even ___ zijn jasje trekken. (trekken ...)",
+   "a": [
+    "aan"
+   ],
+   "x": "<b>trekken aan</b>. Leer de combinatie als één geheel.",
+   "en": "If you want to talk to him, just tug at his jacket."
+  },
+  {
+   "q": "Waar wijs je ___? Ik snap niet wat je bedoelt. (wijzen ...)",
+   "a": [
+    "naar"
+   ],
+   "x": "<b>wijzen naar</b>. Leer de combinatie als één geheel.",
+   "en": "What are you pointing at? I don't get what you mean."
+  },
+  {
+   "q": "Wij genieten ___ het mooie weer. (genieten ...)",
+   "a": [
+    "van"
+   ],
+   "x": "<b>genieten van</b>. Leer de combinatie als één geheel.",
+   "en": "We are enjoying the lovely weather."
+  },
+  {
+   "q": "Je kunt geen appels ___ peren vergelijken. (vergelijken ...)",
+   "a": [
+    "met"
+   ],
+   "x": "<b>vergelijken met</b>. Leer de combinatie als één geheel.",
+   "en": "You can't compare apples with pears."
+  },
+  {
+   "q": "Wil je je ervaringen ___ ons delen? (delen ...)",
+   "a": [
+    "met"
+   ],
+   "x": "<b>delen met</b>. Leer de combinatie als één geheel.",
+   "en": "Would you share your experiences with us?"
+  },
+  {
+   "q": "Kun jij je meestal herinneren waar je 's nachts ___ hebt gedroomd? (dromen ...)",
+   "a": [
+    "over",
+    "van"
+   ],
+   "x": "<b>dromen over / van</b>. Leer de combinatie als één geheel. Allebei goed. Waar droom je over? Ik droomde <b>van</b> een vakantie.",
+   "en": "Can you usually remember what you dreamed about at night?"
+  },
+  {
+   "q": "Fijn dat je bent doorgegaan ___ deze nieuwe cursus. (doorgaan ...)",
+   "a": [
+    "met"
+   ],
+   "x": "<b>doorgaan met</b>. Leer de combinatie als één geheel.",
+   "en": "Good that you carried on with this new course."
+  },
+  {
+   "q": "Wil je alsjeblieft ophouden ___ dat gefluit! (ophouden ...)",
+   "a": [
+    "met"
+   ],
+   "x": "<b>ophouden met</b>. Leer de combinatie als één geheel.",
+   "en": "Will you please stop that whistling!"
+  },
+  {
+   "q": "Ik moest erg wennen ___ al die fietsen in Nederland. (wennen ...)",
+   "a": [
+    "aan"
+   ],
+   "x": "<b>wennen aan</b>. Leer de combinatie als één geheel.",
+   "en": "I really had to get used to all those bikes in the Netherlands."
+  },
+  {
+   "q": "Deze discussie leidt ___ niets. (leiden ...)",
+   "a": [
+    "tot"
+   ],
+   "x": "<b>leiden tot</b>. Leer de combinatie als één geheel.",
+   "en": "This discussion is leading nowhere."
+  },
+  {
+   "q": "___ welk genre behoort deze film? (behoren ...)",
+   "a": [
+    "tot"
+   ],
+   "x": "<b>behoren tot</b>. Leer de combinatie als één geheel.",
+   "en": "Which genre does this film belong to?"
+  },
+  {
+   "q": "De fabrikant levert alleen ___ winkels. (leveren ...)",
+   "a": [
+    "aan"
+   ],
+   "x": "<b>leveren aan</b>. Leer de combinatie als één geheel.",
+   "en": "The manufacturer only supplies shops."
+  },
+  {
+   "q": "Mijn broer is ___ mijn beste vriendin getrouwd. (trouwen ...)",
+   "a": [
+    "met"
+   ],
+   "x": "<b>trouwen met</b>. Leer de combinatie als één geheel.",
+   "en": "My brother married my best friend."
+  },
+  {
+   "q": "U bent van harte uitgenodigd. We rekenen ___ uw komst. (rekenen ...)",
+   "a": [
+    "op"
+   ],
+   "x": "<b>rekenen op</b>. Leer de combinatie als één geheel.",
+   "en": "You are warmly invited. We are counting on you coming."
+  },
+  {
+   "q": "Zullen we ons beperken ___ het onderwerp en niet over allerlei andere zaken praten? (beperken ...)",
+   "a": [
+    "tot"
+   ],
+   "x": "<b>zich beperken tot</b>. Leer de combinatie als één geheel.",
+   "en": "Shall we keep to the subject and not talk about all sorts of other things?"
+  },
+  {
+   "q": "Je weet vaak niet ___ welke politieke partij iemand stemt. (stemmen ...)",
+   "a": [
+    "op"
+   ],
+   "x": "<b>stemmen op</b>. Leer de combinatie als één geheel.",
+   "en": "You often don't know which political party someone votes for."
+  },
+  {
+   "q": "De directeur wilde niet ingaan ___ deze kwestie. Hij wilde er niet op reageren. (ingaan ...)",
+   "a": [
+    "op"
+   ],
+   "x": "<b>ingaan op</b>. Leer de combinatie als één geheel.",
+   "en": "The director did not want to go into this issue. He didn't want to respond to it."
+  },
+  {
+   "q": "Ik heb uiteindelijk toegegeven ___ hun eisen. Ik had geen keus. (toegeven ...)",
+   "a": [
+    "aan"
+   ],
+   "x": "<b>toegeven aan</b>. Leer de combinatie als één geheel.",
+   "en": "In the end I gave in to their demands. I had no choice."
+  }
+ ],
+ "vorm_h1": [
+  {
+   "q": "Toen ik gisteren mijn overhemden ___, bleek dat er twee knopen ontbraken. (strijken)",
+   "a": [
+    "streek"
+   ],
+   "x": "Geen hulpwerkwoord bij <b>ik</b>: alleen het werkwoord, dus de <b>verleden tijd</b> (toen ... gisteren). Rij: strijken, streek, gestreken.",
+   "en": "When I ironed my shirts yesterday, it turned out two buttons were missing."
+  },
+  {
+   "q": "Toen ik gisteren mijn overhemden streek, bleek dat er twee knopen ___. (ontbreken)",
+   "a": [
+    "ontbraken"
+   ],
+   "x": "Geen hulpwerkwoord, en het onderwerp is <b>twee knopen</b> (meervoud): <b>verleden tijd meervoud</b>. Rij: ontbreken, ontbrak / ontbraken, ontbroken (geen ge-: ont- is onbeklemtoond).",
+   "en": "When I ironed my shirts yesterday, it turned out two buttons were missing."
+  },
+  {
+   "q": "Kun je toelichten hoe je die vaardigheden hebt ___? (verwerven)",
+   "a": [
+    "verworven"
+   ],
+   "x": "<b>hebt</b> staat erbij: <b>deelwoord</b>. Rij: verwerven, verwierf, verworven (geen ge-: ver- is onbeklemtoond).",
+   "en": "Can you explain how you acquired those skills?"
+  },
+  {
+   "q": "Groente en fruit worden bij de kassa ___. (wegen)",
+   "a": [
+    "gewogen"
+   ],
+   "x": "<b>worden</b> staat erbij (passief): <b>deelwoord</b>. Rij: wegen, woog, gewogen.",
+   "en": "Fruit and vegetables are weighed at the checkout."
+  },
+  {
+   "q": "Als de uitslag van een dopingcontrole positief is, betekent het juist dat er een verboden middel is ___. (waarnemen)",
+   "a": [
+    "waargenomen"
+   ],
+   "x": "<b>is</b> staat erbij (passief, voltooid): <b>deelwoord</b>. Waarnemen is scheidbaar: nam waar, waargenomen.",
+   "en": "If the result of a doping test is positive, it actually means a banned substance has been detected."
+  },
+  {
+   "q": "Hij heeft verschillende pogingen ___ om met haar in contact te komen. (ondernemen)",
+   "a": [
+    "ondernomen"
+   ],
+   "x": "<b>heeft</b> staat erbij: <b>deelwoord</b>. Rij: ondernemen, ondernam, ondernomen (geen ge-: onder- is hier onbeklemtoond).",
+   "en": "He made several attempts to get in touch with her."
+  },
+  {
+   "q": "Hij heeft verschillende pogingen ondernomen om met haar in contact te komen, maar zij ___ elk contact met hem. (vermijden)",
+   "a": [
+    "vermeed"
+   ],
+   "x": "Geen hulpwerkwoord bij <b>zij</b>: <b>verleden tijd</b> (enkelvoud). Rij: vermijden, vermeed, vermeden.",
+   "en": "He made several attempts to get in touch with her, but she avoided all contact with him."
+  },
+  {
+   "q": "Wordt er in jouw land op straat naar vrouwen ___? (fluiten)",
+   "a": [
+    "gefloten"
+   ],
+   "x": "<b>wordt</b> staat erbij (passief): <b>deelwoord</b>. Rij: fluiten, floot, gefloten.",
+   "en": "Do men whistle at women in the street in your country?"
+  },
+  {
+   "q": "Ik heb nog niet ___. Kan ik hier ergens een broodje kopen? (ontbijten)",
+   "a": [
+    "ontbeten"
+   ],
+   "x": "<b>heb</b> staat erbij: <b>deelwoord</b>. Rij: ontbijten, ontbeet, ontbeten (geen ge-: ont- is onbeklemtoond).",
+   "en": "I haven't had breakfast yet. Can I buy a roll somewhere here?"
+  },
+  {
+   "q": "Hij ___ zijn stem, anders kon hij niet boven het lawaai uit komen. (verheffen)",
+   "a": [
+    "verhief"
+   ],
+   "x": "Geen hulpwerkwoord bij <b>hij</b>: <b>verleden tijd</b>. Rij: verheffen, verhief, verheven.",
+   "en": "He raised his voice, otherwise he couldn't make himself heard above the noise."
+  }
+ ],
+ "conj_formeel": [
+  {
+   "q": "___ u geen identiteitsbewijs hebt, mag u niet naar binnen. (formeel voor omdat)",
+   "a": [
+    "Aangezien"
+   ],
+   "x": "<b>aangezien</b> = omdat (formeel). Een bijzin: het werkwoord aan het eind (<b>hebt</b>). Daarna komt eerst het werkwoord van de hoofdzin: <b>mag u</b>.",
+   "en": "Since you have no ID, you may not enter."
+  },
+  {
+   "q": "U kunt alleen naar binnen, ___ u een identiteitsbewijs kunt laten zien. (op voorwaarde dat)",
+   "a": [
+    "mits"
+   ],
+   "x": "<b>mits</b> = op voorwaarde dat (provided that). Een bijzin: de werkwoorden aan het eind (<b>kunt laten zien</b>).",
+   "en": "You can only enter provided you can show ID."
+  },
+  {
+   "q": "___ u nog vragen hebt, kunt u ons bellen. (formeel voor als)",
+   "a": [
+    "Indien"
+   ],
+   "x": "<b>indien</b> = als (formeel, in brieven en regels). Bijzin eerst, dan <b>kunt u</b>.",
+   "en": "If you have any questions, you can call us."
+  },
+  {
+   "q": "___ ik van nature optimistisch ben, verwacht ik nu een negatief resultaat. (formeel voor hoewel)",
+   "a": [
+    "Ofschoon"
+   ],
+   "x": "<b>ofschoon</b> = hoewel (formeel): een tegenstelling. Bijzin eerst (ben aan het eind), dan <b>verwacht ik</b>.",
+   "en": "Although I am optimistic by nature, I now expect a negative result."
+  },
+  {
+   "q": "Het is belangrijk om dit te noteren, ___ u het niet vergeet. (formeel voor zodat)",
+   "a": [
+    "opdat"
+   ],
+   "x": "<b>opdat</b> = zodat (formeel): een doel. Je kunt het ook met om ... te zeggen: noteer het om het niet te vergeten.",
+   "en": "It is important to write this down so that you don't forget it."
+  },
+  {
+   "q": "Men wordt wijzer, ___ men ouder wordt. (hoe ouder, hoe wijzer)",
+   "a": [
+    "naarmate"
+   ],
+   "x": "<b>naarmate</b> = hoe ... hoe ...: hoe ouder men wordt, hoe wijzer men wordt. Een bijzin: <b>wordt</b> aan het eind.",
+   "en": "People become wiser as they grow older."
+  },
+  {
+   "q": "___ de vergadering is afgelast, kunnen we eerder naar huis. (formeel voor omdat)",
+   "a": [
+    "Aangezien"
+   ],
+   "x": "<b>aangezien</b> = omdat (formeel). Bijzin eerst, dan <b>kunnen we</b>.",
+   "en": "Since the meeting has been cancelled, we can go home earlier."
+  },
+  {
+   "q": "Wij betalen uw reiskosten terug, ___ u de kaartjes bewaart. (op voorwaarde dat)",
+   "a": [
+    "mits"
+   ],
+   "x": "<b>mits</b> = op voorwaarde dat: alleen dan betalen we terug.",
+   "en": "We will refund your travel costs provided you keep the tickets."
+  },
+  {
+   "q": "___ het pakket beschadigd is, kunt u het binnen veertien dagen terugsturen. (formeel voor als)",
+   "a": [
+    "Indien"
+   ],
+   "x": "<b>indien</b> = als (formeel). Veel in voorwaarden en brieven.",
+   "en": "If the parcel is damaged, you can return it within fourteen days."
+  },
+  {
+   "q": "Hij heeft de baan gekregen, ___ hij weinig ervaring had. (formeel voor hoewel)",
+   "a": [
+    "ofschoon"
+   ],
+   "x": "<b>ofschoon</b> = hoewel: je verwacht het niet, toch gebeurde het.",
+   "en": "He got the job, although he had little experience."
+  },
+  {
+   "q": "De gemeente plaatst extra lantaarns, ___ fietsers 's avonds veiliger thuiskomen. (formeel voor zodat)",
+   "a": [
+    "opdat"
+   ],
+   "x": "<b>opdat</b> = zodat (formeel): het doel van de lantaarns.",
+   "en": "The council is putting up extra street lights so that cyclists get home more safely at night."
+  },
+  {
+   "q": "___ het examen dichterbij komt, word ik zenuwachtiger. (hoe dichterbij, hoe zenuwachtiger)",
+   "a": [
+    "Naarmate"
+   ],
+   "x": "<b>naarmate</b> = hoe ... hoe ...: hoe dichterbij het examen komt, hoe zenuwachtiger ik word.",
+   "en": "The closer the exam gets, the more nervous I become."
+  },
+  {
+   "q": "___ ik in Nederland ben, woon ik zelfstandig. (vanaf het moment dat)",
+   "a": [
+    "Sinds"
+   ],
+   "x": "<b>sinds</b> = vanaf het moment dat (since). Bijzin eerst (ben aan het eind), dan <b>woon ik</b>.",
+   "en": "Since I have been in the Netherlands, I have lived independently."
+  },
+  {
+   "q": "Ik ga vanavond niet zo laat naar huis, ___ het heel gezellig is. (behalve als)",
+   "a": [
+    "tenzij"
+   ],
+   "x": "<b>tenzij</b> = behalve als (unless). Een bijzin: <b>is</b> aan het eind.",
+   "en": "I'm not going home very late tonight, unless it's really fun."
+  },
+  {
+   "q": "___ er voldoende geld is, kunnen we met dit project doorgaan. (zo lang als)",
+   "a": [
+    "Zolang"
+   ],
+   "x": "<b>zolang</b> = zo lang als (as long as). Bijzin eerst, dan <b>kunnen we</b>.",
+   "en": "As long as there is enough money, we can continue with this project."
+  },
+  {
+   "q": "___ mensen sympathiek zijn, krijgen ze meer complimenten. (elke keer dat)",
+   "a": [
+    "Wanneer",
+    "Als"
+   ],
+   "x": "<b>wanneer</b> (of als) = elke keer dat. Bijzin eerst, dan <b>krijgen ze</b>.",
+   "en": "When people are likeable, they get more compliments."
+  }
+ ],
+ "conj_volgorde_h1": [
+  {
+   "t": [
+    "Ik",
+    "weet",
+    "niet",
+    "hoe laat",
+    "hij",
+    "morgen",
+    "komt"
+   ],
+   "en": "I don't know what time he is coming tomorrow.",
+   "x": "Een indirecte vraag (hoe laat ...) is een bijzin: het werkwoord <b>komt</b> gaat naar het eind.",
+   "rule": "Indirecte vraag: werkwoord achteraan"
+  },
+  {
+   "t": [
+    "Daarom",
+    "is",
+    "het",
+    "een effectieve maatregel"
+   ],
+   "en": "That is why it is an effective measure.",
+   "x": "<b>daarom</b> is een adverbium: staat het vooraan, dan komt het werkwoord direct erna (inversie): <b>Daarom is het</b>.",
+   "rule": "Adverbium vooraan: inversie",
+   "alt": [
+    [
+     "Het",
+     "is",
+     "daarom",
+     "een effectieve maatregel"
+    ]
+   ]
+  },
+  {
+   "t": [
+    "Het is een aantrekkelijke baan",
+    "maar",
+    "je",
+    "moet",
+    "wel",
+    "flexibel",
+    "zijn"
+   ],
+   "en": "It is an attractive job, but you do have to be flexible.",
+   "x": "<b>maar</b> is een nevenschikkende conjunctie (zoals en, want, of): daarna de gewone volgorde, <b>je moet</b>.",
+   "rule": "En, maar, want, of: gewone volgorde"
+  },
+  {
+   "t": [
+    "Je",
+    "moet",
+    "hard",
+    "werken",
+    "als",
+    "je",
+    "succesvol",
+    "wilt",
+    "zijn"
+   ],
+   "en": "You have to work hard if you want to be successful.",
+   "x": "<b>als</b> begint een bijzin: de werkwoorden <b>wilt zijn</b> gaan naar het eind.",
+   "rule": "Bijzin: werkwoord achteraan"
+  },
+  {
+   "t": [
+    "Als",
+    "je",
+    "succesvol",
+    "wilt",
+    "zijn",
+    "moet",
+    "je",
+    "hard",
+    "werken"
+   ],
+   "en": "If you want to be successful, you have to work hard.",
+   "x": "De bijzin staat vooraan en telt als plaats 1. Dan komt het werkwoord van de hoofdzin: <b>moet je</b>.",
+   "rule": "Bijzin vooraan: daarna werkwoord, onderwerp"
+  },
+  {
+   "t": [
+    "Aangezien",
+    "u",
+    "geen identiteitsbewijs",
+    "hebt",
+    "mag",
+    "u",
+    "niet",
+    "naar binnen"
+   ],
+   "en": "Since you have no ID, you may not enter.",
+   "x": "<b>aangezien</b> (formeel: omdat) begint een bijzin: <b>hebt</b> aan het eind. Daarna inversie: <b>mag u</b>.",
+   "rule": "Bijzin vooraan: daarna werkwoord, onderwerp"
+  },
+  {
+   "t": [
+    "Naarmate",
+    "men",
+    "ouder",
+    "wordt",
+    "wordt",
+    "men",
+    "wijzer"
+   ],
+   "en": "As people grow older, they become wiser.",
+   "x": "<b>naarmate</b> begint een bijzin (wordt aan het eind). Dan de hoofdzin met inversie: <b>wordt men</b> wijzer.",
+   "rule": "Naarmate = hoe ... hoe ..."
+  },
+  {
+   "t": [
+    "Hoe ouder",
+    "men",
+    "wordt",
+    "hoe wijzer",
+    "men",
+    "wordt"
+   ],
+   "en": "The older people get, the wiser they become.",
+   "x": "Bij <b>hoe ... hoe ...</b> staat het werkwoord twee keer aan het eind: hoe ouder men <b>wordt</b>, hoe wijzer men <b>wordt</b>.",
+   "rule": "Hoe ... hoe ...: werkwoord achteraan"
+  },
+  {
+   "t": [
+    "Ofschoon",
+    "ik",
+    "van nature",
+    "optimistisch",
+    "ben",
+    "verwacht",
+    "ik",
+    "nu",
+    "een negatief resultaat"
+   ],
+   "en": "Although I am optimistic by nature, I now expect a negative result.",
+   "x": "<b>ofschoon</b> (formeel: hoewel) begint een bijzin: <b>ben</b> aan het eind. Daarna <b>verwacht ik</b>.",
+   "rule": "Bijzin vooraan: daarna werkwoord, onderwerp"
+  },
+  {
+   "t": [
+    "Zolang",
+    "er",
+    "voldoende",
+    "geld",
+    "is",
+    "kunnen",
+    "we",
+    "met dit project",
+    "doorgaan"
+   ],
+   "en": "As long as there is enough money, we can continue with this project.",
+   "x": "<b>zolang</b> begint een bijzin: <b>is</b> aan het eind. Daarna <b>kunnen we</b>, en de infinitief doorgaan achteraan.",
+   "rule": "Bijzin vooraan: daarna werkwoord, onderwerp",
+   "alt": [
+    [
+     "Zolang",
+     "er",
+     "voldoende",
+     "geld",
+     "is",
+     "kunnen",
+     "we",
+     "doorgaan",
+     "met dit project"
+    ]
+   ]
+  },
+  {
+   "t": [
+    "Ik",
+    "ga",
+    "niet",
+    "zo laat",
+    "naar huis",
+    "tenzij",
+    "het",
+    "heel",
+    "gezellig",
+    "is"
+   ],
+   "en": "I'm not going home very late, unless it's really fun.",
+   "x": "<b>tenzij</b> begint een bijzin: <b>is</b> aan het eind.",
+   "rule": "Bijzin: werkwoord achteraan"
+  },
+  {
+   "t": [
+    "Het",
+    "is",
+    "belangrijk",
+    "om",
+    "dit",
+    "te",
+    "noteren",
+    "opdat",
+    "u",
+    "het",
+    "niet",
+    "vergeet"
+   ],
+   "en": "It is important to write this down so that you don't forget it.",
+   "x": "<b>opdat</b> (formeel: zodat) begint een bijzin: <b>vergeet</b> aan het eind, niet ervoor.",
+   "rule": "Bijzin: werkwoord achteraan"
+  }
+ ],
+ "structuurwoorden": [
+  {
+   "q": "Hij verhuisde naar Spanje. Nadien heb ik nooit meer iets van hem gehoord. Welk verband geeft 'nadien' aan?",
+   "o": [
+    "tijd",
+    "opsomming",
+    "voorwaarde"
+   ],
+   "a": "tijd",
+   "x": "<b>nadien</b> = tijd: wanneer iets gebeurt of in welke volgorde. <s>opsomming</s> zou betekenen: er komt nog een punt bij.",
+   "en": "He moved to Spain. I never heard from him afterwards.",
+   "rule": "Structuurwoorden: tijd"
+  },
+  {
+   "q": "Gedurende de vergadering mag u niet bellen. Welk verband geeft 'gedurende' aan?",
+   "o": [
+    "tijd",
+    "opsomming",
+    "voorwaarde"
+   ],
+   "a": "tijd",
+   "x": "<b>gedurende</b> = tijd: wanneer iets gebeurt of in welke volgorde. <s>opsomming</s> zou betekenen: er komt nog een punt bij.",
+   "en": "You may not make calls during the meeting.",
+   "rule": "Structuurwoorden: tijd"
+  },
+  {
+   "q": "Ze kookt en tegelijkertijd belt ze met haar moeder. Welk verband geeft 'tegelijkertijd' aan?",
+   "o": [
+    "tijd",
+    "opsomming",
+    "voorwaarde"
+   ],
+   "a": "tijd",
+   "x": "<b>tegelijkertijd</b> = tijd: wanneer iets gebeurt of in welke volgorde. <s>opsomming</s> zou betekenen: er komt nog een punt bij.",
+   "en": "She is cooking and at the same time phoning her mother.",
+   "rule": "Structuurwoorden: tijd"
+  },
+  {
+   "q": "Eerst lees je de tekst. Vervolgens beantwoord je de vragen. Welk verband geeft 'vervolgens' aan?",
+   "o": [
+    "tijd",
+    "opsomming",
+    "voorwaarde"
+   ],
+   "a": "tijd",
+   "x": "<b>vervolgens</b> = tijd: wanneer iets gebeurt of in welke volgorde. <s>opsomming</s> zou betekenen: er komt nog een punt bij.",
+   "en": "First you read the text. Then you answer the questions.",
+   "rule": "Structuurwoorden: tijd"
+  },
+  {
+   "q": "Nadat hij had gegeten, ging hij wandelen. Welk verband geeft 'nadat' aan?",
+   "o": [
+    "tijd",
+    "opsomming",
+    "voorwaarde"
+   ],
+   "a": "tijd",
+   "x": "<b>nadat</b> = tijd: wanneer iets gebeurt of in welke volgorde. <s>opsomming</s> zou betekenen: er komt nog een punt bij.",
+   "en": "After he had eaten, he went for a walk.",
+   "rule": "Structuurwoorden: tijd"
+  },
+  {
+   "q": "Ze werkt in een ziekenhuis. Daarnaast studeert ze psychologie. Welk verband geeft 'daarnaast' aan?",
+   "o": [
+    "opsomming",
+    "tijd",
+    "conclusie"
+   ],
+   "a": "opsomming",
+   "x": "<b>daarnaast</b> = opsomming: er komt nog een punt bij. <s>tijd</s> zou betekenen: wanneer iets gebeurt of in welke volgorde.",
+   "en": "She works in a hospital. Besides that, she studies psychology.",
+   "rule": "Structuurwoorden: opsomming"
+  },
+  {
+   "q": "De fiets is goedkoop. Bovendien is hij gezond. Welk verband geeft 'bovendien' aan?",
+   "o": [
+    "opsomming",
+    "tijd",
+    "conclusie"
+   ],
+   "a": "opsomming",
+   "x": "<b>bovendien</b> = opsomming: er komt nog een punt bij. <s>tijd</s> zou betekenen: wanneer iets gebeurt of in welke volgorde.",
+   "en": "The bike is cheap. Moreover, it is healthy.",
+   "rule": "Structuurwoorden: opsomming"
+  },
+  {
+   "q": "In de eerste plaats is thuiswerken goed voor het milieu. Welk verband geeft 'in de eerste plaats' aan?",
+   "o": [
+    "opsomming",
+    "tijd",
+    "conclusie"
+   ],
+   "a": "opsomming",
+   "x": "<b>in de eerste plaats</b> = opsomming: er komt nog een punt bij. <s>tijd</s> zou betekenen: wanneer iets gebeurt of in welke volgorde.",
+   "en": "In the first place, working from home is good for the environment.",
+   "rule": "Structuurwoorden: opsomming"
+  },
+  {
+   "q": "Ten tweede bespaart het veel reistijd. Welk verband geeft 'ten tweede' aan?",
+   "o": [
+    "opsomming",
+    "tijd",
+    "conclusie"
+   ],
+   "a": "opsomming",
+   "x": "<b>ten tweede</b> = opsomming: er komt nog een punt bij. <s>tijd</s> zou betekenen: wanneer iets gebeurt of in welke volgorde.",
+   "en": "Secondly, it saves a lot of travel time.",
+   "rule": "Structuurwoorden: opsomming"
+  },
+  {
+   "q": "We moeten zuinig zijn op de aarde. We hebben er immers maar één. Welk verband geeft 'immers' aan?",
+   "o": [
+    "reden en oorzaak",
+    "conclusie",
+    "toelichting"
+   ],
+   "a": "reden en oorzaak",
+   "x": "<b>immers</b> = reden en oorzaak: waarom iets zo is. <s>conclusie</s> zou betekenen: wat volgt uit het voorgaande.",
+   "en": "We must take care of the earth. After all, we only have one.",
+   "rule": "Structuurwoorden: reden en oorzaak"
+  },
+  {
+   "q": "De wedstrijd is afgelast vanwege het slechte weer. Welk verband geeft 'vanwege' aan?",
+   "o": [
+    "reden en oorzaak",
+    "conclusie",
+    "toelichting"
+   ],
+   "a": "reden en oorzaak",
+   "x": "<b>vanwege</b> = reden en oorzaak: waarom iets zo is. <s>conclusie</s> zou betekenen: wat volgt uit het voorgaande.",
+   "en": "The match was cancelled because of the bad weather.",
+   "rule": "Structuurwoorden: reden en oorzaak"
+  },
+  {
+   "q": "Aangezien de trein uitviel, kwam ik te laat. Welk verband geeft 'aangezien' aan?",
+   "o": [
+    "reden en oorzaak",
+    "conclusie",
+    "toelichting"
+   ],
+   "a": "reden en oorzaak",
+   "x": "<b>aangezien</b> = reden en oorzaak: waarom iets zo is. <s>conclusie</s> zou betekenen: wat volgt uit het voorgaande.",
+   "en": "Since the train was cancelled, I arrived late.",
+   "rule": "Structuurwoorden: reden en oorzaak"
+  },
+  {
+   "q": "Ik kom niet. Ik moet namelijk werken. Welk verband geeft 'namelijk' aan?",
+   "o": [
+    "reden en oorzaak",
+    "conclusie",
+    "toelichting"
+   ],
+   "a": "reden en oorzaak",
+   "x": "<b>namelijk</b> = reden en oorzaak: waarom iets zo is. <s>conclusie</s> zou betekenen: wat volgt uit het voorgaande.",
+   "en": "I'm not coming. I have to work, you see.",
+   "rule": "Structuurwoorden: reden en oorzaak"
+  },
+  {
+   "q": "Enerzijds wil ik verhuizen, anderzijds woon ik hier heel fijn. Welk verband geeft 'enerzijds ... anderzijds' aan?",
+   "o": [
+    "tegenstelling",
+    "opsomming",
+    "reden en oorzaak"
+   ],
+   "a": "tegenstelling",
+   "x": "<b>enerzijds ... anderzijds</b> = tegenstelling: het tweede deel gaat tegen het eerste in. <s>opsomming</s> zou betekenen: er komt nog een punt bij.",
+   "en": "On the one hand I want to move, on the other hand I live very happily here.",
+   "rule": "Structuurwoorden: tegenstelling"
+  },
+  {
+   "q": "Het regende hard. Desondanks gingen we wandelen. Welk verband geeft 'desondanks' aan?",
+   "o": [
+    "tegenstelling",
+    "opsomming",
+    "reden en oorzaak"
+   ],
+   "a": "tegenstelling",
+   "x": "<b>desondanks</b> = tegenstelling: het tweede deel gaat tegen het eerste in. <s>opsomming</s> zou betekenen: er komt nog een punt bij.",
+   "en": "It was raining hard. Nevertheless, we went for a walk.",
+   "rule": "Structuurwoorden: tegenstelling"
+  },
+  {
+   "q": "Mijn broer is druk. Mijn zus daarentegen is heel rustig. Welk verband geeft 'daarentegen' aan?",
+   "o": [
+    "tegenstelling",
+    "opsomming",
+    "reden en oorzaak"
+   ],
+   "a": "tegenstelling",
+   "x": "<b>daarentegen</b> = tegenstelling: het tweede deel gaat tegen het eerste in. <s>opsomming</s> zou betekenen: er komt nog een punt bij.",
+   "en": "My brother is lively. My sister, by contrast, is very calm.",
+   "rule": "Structuurwoorden: tegenstelling"
+  },
+  {
+   "q": "Het was niet saai, integendeel: ik vond het erg leuk. Welk verband geeft 'integendeel' aan?",
+   "o": [
+    "tegenstelling",
+    "opsomming",
+    "reden en oorzaak"
+   ],
+   "a": "tegenstelling",
+   "x": "<b>integendeel</b> = tegenstelling: het tweede deel gaat tegen het eerste in. <s>opsomming</s> zou betekenen: er komt nog een punt bij.",
+   "en": "It wasn't boring, on the contrary: I really enjoyed it.",
+   "rule": "Structuurwoorden: tegenstelling"
+  },
+  {
+   "q": "Ondanks het feit dat hij ziek was, ging hij naar zijn werk. Welk verband geeft 'ondanks het feit dat' aan?",
+   "o": [
+    "tegenstelling",
+    "opsomming",
+    "reden en oorzaak"
+   ],
+   "a": "tegenstelling",
+   "x": "<b>ondanks het feit dat</b> = tegenstelling: het tweede deel gaat tegen het eerste in. <s>opsomming</s> zou betekenen: er komt nog een punt bij.",
+   "en": "Despite the fact that he was ill, he went to work.",
+   "rule": "Structuurwoorden: tegenstelling"
+  },
+  {
+   "q": "Je kunt energie besparen, bijvoorbeeld door korter te douchen. Welk verband geeft 'bijvoorbeeld' aan?",
+   "o": [
+    "toelichting",
+    "conclusie",
+    "opsomming"
+   ],
+   "a": "toelichting",
+   "x": "<b>bijvoorbeeld</b> = toelichting: een voorbeeld of uitleg. <s>conclusie</s> zou betekenen: wat volgt uit het voorgaande.",
+   "en": "You can save energy, for example by taking shorter showers.",
+   "rule": "Structuurwoorden: toelichting"
+  },
+  {
+   "q": "Je mag mee, mits je op tijd bent. Welk verband geeft 'mits' aan?",
+   "o": [
+    "voorwaarde",
+    "tijd",
+    "tegenstelling"
+   ],
+   "a": "voorwaarde",
+   "x": "<b>mits</b> = voorwaarde: alleen als iets anders klopt. <s>tijd</s> zou betekenen: wanneer iets gebeurt of in welke volgorde.",
+   "en": "You can come along, provided you are on time.",
+   "rule": "Structuurwoorden: voorwaarde"
+  },
+  {
+   "q": "We gaan morgen naar het strand, tenzij het regent. Welk verband geeft 'tenzij' aan?",
+   "o": [
+    "voorwaarde",
+    "tijd",
+    "tegenstelling"
+   ],
+   "a": "voorwaarde",
+   "x": "<b>tenzij</b> = voorwaarde: alleen als iets anders klopt. <s>tijd</s> zou betekenen: wanneer iets gebeurt of in welke volgorde.",
+   "en": "We are going to the beach tomorrow, unless it rains.",
+   "rule": "Structuurwoorden: voorwaarde"
+  },
+  {
+   "q": "Indien u verhinderd bent, kunt u ons bellen. Welk verband geeft 'indien' aan?",
+   "o": [
+    "voorwaarde",
+    "tijd",
+    "tegenstelling"
+   ],
+   "a": "voorwaarde",
+   "x": "<b>indien</b> = voorwaarde: alleen als iets anders klopt. <s>tijd</s> zou betekenen: wanneer iets gebeurt of in welke volgorde.",
+   "en": "If you are unable to attend, you can call us.",
+   "rule": "Structuurwoorden: voorwaarde"
+  },
+  {
+   "q": "De resultaten zijn goed. We gaan dan ook door met het project. Welk verband geeft 'dan ook' aan?",
+   "o": [
+    "conclusie",
+    "reden en oorzaak",
+    "toelichting"
+   ],
+   "a": "conclusie",
+   "x": "<b>dan ook</b> = conclusie: wat volgt uit het voorgaande. <s>reden en oorzaak</s> zou betekenen: waarom iets zo is.",
+   "en": "The results are good. We are therefore continuing with the project.",
+   "rule": "Structuurwoorden: conclusie"
+  }
+ ],
+ "examen_opdracht_h1": [
+  {
+   "type": "schrijven",
+   "title": "Mijn best mogelijke toekomst",
+   "q": "Ga op een rustige plek zitten en denk na over wat je van het leven verwacht over één, vijf en tien jaar. Schrijf een tekst van ongeveer 150 woorden over je wensen. Gebruik zou(den) en minstens vijf structuurwoorden (opdracht 30).",
+   "points": [
+    "Een korte inleiding: waarom je deze tekst schrijft",
+    "Je wensen voor over één jaar",
+    "Je wensen voor over vijf en tien jaar",
+    "Gebruik zou(den) + willen + graag / best eens / wel eens",
+    "Minstens vijf structuurwoorden (ten eerste, daarnaast, bovendien, aangezien, mits, dan ook ...)",
+    "Een slotzin"
+   ],
+   "words": [
+    {
+     "w": "zou ... graag willen",
+     "re": "\\bzou(den)?\\b.{0,30}\\bgraag\\b|\\bgraag\\b.{0,30}\\bwillen\\b"
+    },
+    {
+     "w": "best eens / wel eens",
+     "re": "\\b(best eens|wel ?eens)\\b"
+    },
+    {
+     "w": "ten eerste",
+     "re": "\\b(ten eerste|in de eerste plaats)\\b"
+    },
+    {
+     "w": "daarnaast / bovendien",
+     "re": "\\b(daarnaast|bovendien|verder)\\b"
+    },
+    {
+     "w": "aangezien",
+     "re": "\\baangezien\\b"
+    },
+    {
+     "w": "mits / tenzij",
+     "re": "\\b(mits|tenzij|indien)\\b"
+    },
+    {
+     "w": "van nature",
+     "re": "\\bvan nature\\b"
+    },
+    {
+     "w": "dan ook",
+     "re": "\\bdan ook\\b"
+    }
+   ],
+   "min": 130,
+   "starters": [
+    "Als ik aan mijn toekomst denk, ...",
+    "Ten eerste zou ik over een jaar graag ...",
+    "Daarnaast zou ik best eens ... willen ...",
+    "Over vijf jaar ...",
+    "Aangezien ik van nature ... ben, ...",
+    "Dat lukt alleen, mits ...",
+    "Bovendien ...",
+    "Ik kijk dan ook ... naar de toekomst."
+   ],
+   "model": "Als ik aan mijn toekomst denk, word ik eigenlijk heel vrolijk. Ten eerste zou ik over een jaar graag het Staatsexamen NT2 gehaald hebben. Daarna zou ik een baan willen vinden waarin ik veel Nederlands spreek. Over vijf jaar zou ik best eens een eigen bedrijf willen beginnen. Aangezien ik van nature creatief ben, past dat goed bij mij. Daarnaast zou ik graag een huis met een tuin hebben, zodat ik zelf groente kan kweken. Dat lukt alleen, mits ik genoeg spaar. Over tien jaar zou ik wel eens een jaar door Zuid-Amerika willen reizen. Bovendien hoop ik dat mijn familie en vrienden dan gezond en gelukkig zijn. Natuurlijk weet ik niet of alles uitkomt. Ik kijk dan ook vooral met nieuwsgierigheid naar de toekomst.",
+   "x": "Een wens maak je met <b>zou(den) + graag / best eens / wel eens + willen</b>. Structuurwoorden laten de lezer de opbouw zien: ten eerste, daarnaast, bovendien (opsomming), aangezien (reden), mits (voorwaarde), dan ook (conclusie)."
+  },
+  {
+   "type": "spreken",
+   "title": "Vijf wensen: de toverlantaarn",
+   "q": "Het onmogelijke gebeurt. Je komt in het bezit van de toverlantaarn van Aladdin. Je mag van de geest vijf wensen doen. Wat wens je voor jezelf? Typ wat je zou zeggen (opdracht 29).",
+   "points": [
+    "Noem vijf wensen",
+    "Gebruik zou(den) graag / best eens / wel eens ... willen",
+    "Leg bij minstens twee wensen uit waarom",
+    "Gebruik ten eerste, daarnaast, ten slotte"
+   ],
+   "words": [
+    {
+     "w": "zou ... graag willen",
+     "re": "\\bzou(den)?\\b.{0,30}\\bgraag\\b"
+    },
+    {
+     "w": "best eens",
+     "re": "\\bbest eens\\b"
+    },
+    {
+     "w": "wel eens",
+     "re": "\\bwel ?eens\\b"
+    },
+    {
+     "w": "ten eerste",
+     "re": "\\bten eerste\\b"
+    },
+    {
+     "w": "ten slotte",
+     "re": "\\bten slotte\\b"
+    },
+    {
+     "w": "omdat / aangezien",
+     "re": "\\b(omdat|aangezien)\\b"
+    }
+   ],
+   "min": 70,
+   "starters": [
+    "Ten eerste zou ik graag ...",
+    "Daarnaast zou ik best eens ... willen ...",
+    "Mijn derde wens is ...",
+    "Ik zou ook wel eens ... willen ...",
+    "Ten slotte zou ik ...",
+    "... omdat ..."
+   ],
+   "model": "Ten eerste zou ik graag willen dat mijn familie altijd gezond blijft. Dat vind ik het belangrijkste. Daarnaast zou ik best eens een paar maanden in Japan willen wonen, omdat ik de cultuur heel interessant vind. Mijn derde wens is dat ik zonder moeite alle talen kan spreken. Ik zou ook wel eens willen weten hoe het voelt om te vliegen als een vogel. Ten slotte zou ik graag een klein huis aan zee hebben, aangezien ik daar helemaal tot rust kom.",
+   "x": "Wensen: <b>zou graag ... willen</b>, <b>zou best eens ... willen</b>, <b>zou wel eens ... willen</b>. Zou op plek 2, willen en het andere werkwoord aan het eind."
+  },
+  {
+   "type": "spreken",
+   "title": "Positieve eigenschappen van een partner",
+   "q": "Welke vijf eigenschappen vind jij belangrijk voor een partner? En welke eigenschappen passen bij jou? Kies uit de woordwolk van opdracht 1 (bijvoorbeeld betrouwbaar, geduldig, ruimdenkend, vrijgevig, humoristisch) en leg uit waarom. Typ wat je zou zeggen.",
+   "points": [
+    "Noem vijf eigenschappen voor een partner",
+    "Leg bij twee eigenschappen uit waarom",
+    "Noem twee eigenschappen die bij jou passen",
+    "Gebruik omdat, aangezien of daarom"
+   ],
+   "words": [
+    {
+     "w": "betrouwbaar",
+     "re": "\\bbetrouwbaar\\w*"
+    },
+    {
+     "w": "geduldig",
+     "re": "\\b(on)?geduldig\\w*"
+    },
+    {
+     "w": "ruimdenkend",
+     "re": "\\bruimdenkend\\w*"
+    },
+    {
+     "w": "vrijgevig",
+     "re": "\\bvrijgevig\\w*"
+    },
+    {
+     "w": "van nature",
+     "re": "\\bvan nature\\b"
+    },
+    {
+     "w": "aangezien / omdat",
+     "re": "\\b(aangezien|omdat)\\b"
+    },
+    {
+     "w": "daarom",
+     "re": "\\bdaarom\\b"
+    }
+   ],
+   "min": 70,
+   "starters": [
+    "Voor mij is het belangrijkste dat een partner ... is.",
+    "Daarnaast vind ik ... belangrijk, omdat ...",
+    "Ik ben zelf van nature ...",
+    "Daarom ...",
+    "Mijn vrienden zeggen dat ik ... ben."
+   ],
+   "model": "Voor mij is het belangrijkste dat een partner betrouwbaar is, omdat je zonder vertrouwen geen goede relatie kunt hebben. Daarnaast vind ik geduldig, humoristisch, ruimdenkend en zorgzaam belangrijk. Humor is fijn, aangezien je dan samen ook moeilijke momenten aankunt. Ik ben zelf van nature optimistisch en nieuwsgierig. Mijn vrienden zeggen ook dat ik behulpzaam ben. Daarom denk ik dat ik het beste pas bij iemand die rustig en geduldig is.",
+   "x": "Gebruik bijvoeglijke naamwoorden na <b>zijn</b> zonder -e (hij is betrouwbaar), en mét -e voor een zelfstandig naamwoord (een betrouwbare partner)."
+  },
+  {
+   "type": "schrijven",
+   "title": "Advies: positief denken voor het examen",
+   "q": "Een vriendin is erg gespannen voor haar examen. Je hebt het artikel 'Zonnig de herfst in' gelezen. Schrijf haar een e-mail van ongeveer 120 woorden met drie tips uit het artikel om positiever te denken.",
+   "points": [
+    "Reageer op haar situatie",
+    "Geef drie tips uit het artikel (ademhaling, schoonheid, nagenieten, dagdromen)",
+    "Leg bij een tip uit waarom die werkt",
+    "Wens haar succes"
+   ],
+   "words": [
+    {
+     "w": "gespannen",
+     "re": "\\bgespannen\\b"
+    },
+    {
+     "w": "inademen / uitademen",
+     "re": "\\b(in|uit)(ge)?adem\\w*|\\bademhaling\\w*"
+    },
+    {
+     "w": "nagenieten van",
+     "re": "\\bna(ge)?geniet\\w*|\\bgeniet\\w*\\b.{0,40}\\bna\\b"
+    },
+    {
+     "w": "terugdenken aan",
+     "re": "\\bterug(ge)?denk\\w*|\\bterug(ge)?dacht\\w*|\\bdenk\\w*\\b.{0,30}\\bterug\\b"
+    },
+    {
+     "w": "aandacht besteden aan",
+     "re": "\\baandacht\\b.{0,40}\\bbe?steed\\w*|\\bbesteed\\w*\\b.{0,40}\\baandacht\\b|\\bbesteden\\b"
+    },
+    {
+     "w": "gebeurtenis",
+     "re": "\\bgebeurtenis(sen)?\\b"
+    },
+    {
+     "w": "bovendien",
+     "re": "\\bbovendien\\b"
+    }
+   ],
+   "min": 100,
+   "starters": [
+    "Lieve ...,",
+    "Wat vervelend dat je zo gespannen bent voor ...",
+    "Ik las laatst een artikel over positief denken.",
+    "Ten eerste kun je ...",
+    "Daarnaast helpt het om ...",
+    "Bovendien ...",
+    "Ik duim voor je!",
+    "Liefs,"
+   ],
+   "model": "Lieve Sanne,\n\nWat vervelend dat je zo gespannen bent voor je examen. Ik las laatst een artikel over positief denken, met een paar handige tips.\n\nTen eerste kun je elke dag even een ademhalingsoefening doen. Adem drie tellen in en zes tellen uit. Je hart gaat dan langzamer slaan en je lichaam komt tot rust. Daarnaast helpt het om elke avond drie dingen op te schrijven die je die dag prettig vond. Zo kun je er nog eens van nagenieten. Bovendien raadt het artikel aan om terug te denken aan plezierige gebeurtenissen, bijvoorbeeld een examen dat goed ging. Daar word je vanzelf rustiger van.\n\nBesteed dus ook aandacht aan ontspanning, niet alleen aan leren. Ik duim voor je!\n\nLiefs,\nMarloes",
+   "x": "Een informele e-mail: Lieve ..., je-vorm, en Liefs aan het eind. Structuurwoorden (ten eerste, daarnaast, bovendien) maken de drie tips duidelijk."
   }
  ]
 }

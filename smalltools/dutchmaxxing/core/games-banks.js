@@ -1002,6 +1002,18 @@
   // Op Niveau irregular verbs per chapter: the lists Onregelmatige werkwoorden (H3 p.133, H4) plus the irregular
   // verbs inside the chapter's preposition list. [infinitief, imperfectum ev, mv, hulpwerkwoord, deelwoord, English, voorbeeld]
   const ONREG_OP_NIVEAU = {
+    1: [
+      ['fluiten', 'floot', 'floten', 'heeft', 'gefloten', 'to whistle', 'De scheidsrechter floot voor een penalty.'],
+      ['ondernemen', 'ondernam', 'ondernamen', 'heeft', 'ondernomen', 'to undertake', 'We ondernamen een lange fietstocht langs de kust.'],
+      ['ontbijten', 'ontbeet', 'ontbeten', 'heeft', 'ontbeten', 'to have breakfast', 'Op vakantie ontbeten we elke ochtend op het terras.'],
+      ['ontbreken', 'ontbrak', 'ontbraken', 'heeft', 'ontbroken', 'to be missing', 'Er ontbrak een bladzijde in het boek.'],
+      ['strijken', 'streek', 'streken', 'heeft', 'gestreken', 'to iron', 'Zij streek haar blouse voor het sollicitatiegesprek.'],
+      ['verheffen', 'verhief', 'verhieven', 'heeft', 'verheven', 'to raise (your voice)', 'De docent verhief zijn stem toen het te druk werd.'],
+      ['vermijden', 'vermeed', 'vermeden', 'heeft', 'vermeden', 'to avoid', 'Hij vermeed elk oogcontact.'],
+      ['verwerven', 'verwierf', 'verwierven', 'heeft', 'verworven', 'to acquire', 'Zij verwierf veel ervaring in het buitenland.'],
+      ['waarnemen', 'nam waar', 'namen waar', 'heeft', 'waargenomen', 'to perceive / to observe', 'Klimatologen namen een stijging van de temperatuur waar.'],
+      ['wegen', 'woog', 'wogen', 'heeft', 'gewogen', 'to weigh', 'De verpleegkundige woog de baby.'],
+    ],
     3: [
       ['verstaan', 'verstond', 'verstonden', 'heeft', 'verstaan', 'to understand (hear)', 'Sorry, ik kon je niet verstaan.'],
       ['bewegen', 'bewoog', 'bewogen', 'heeft', 'bewogen', 'to move', 'Hij bewoog zich langzaam door de kamer.'],
@@ -2015,6 +2027,7 @@
         { id: 'plusquamperfectum', label: 'Plusquamperfectum', build: d => plusquamItems(d.verbs) },
         // Quick drills (the red block at the top of the hub): one rule of the recipe at a time, 10 questions, rule shown
         ...QUICK_DRILLS.map(q => ({ id: q.id, label: q.label, quick: true, keepOrder: true, round: 10, build: d => quickDrillItems(d.verbs).map(it => Object.assign(it, { ruleId: 'regel-toepassen' })) })),
+        { id: 'h1-onregelmatig', label: 'Op Niveau H1: verleden tijd van de onregelmatige werkwoorden (floot, heeft gefloten)', build: () => onregOpNiveauItems(1) },
         { id: 'h3-onregelmatig', label: 'Op Niveau H3: verleden tijd van de onregelmatige werkwoorden (koos, heeft gekozen)', build: () => onregOpNiveauItems(3) },
         { id: 'h4-onregelmatig', label: 'Op Niveau H4: verleden tijd van de onregelmatige werkwoorden (koos, heeft gekozen)', build: () => onregOpNiveauItems(4) },
       ] },
@@ -2063,6 +2076,7 @@
         { id: 'afhangen-eens', label: 'Zinnen bouwen: afhangen van, het eens zijn', build: d => orderItems(L(d.gram.afh_eens_bouw), 'afhb') },
         { id: 'het-er-uitdr', label: 'Zinnen bouwen met vaste uitdrukkingen: het en er', build: d => orderItems(L(d.gram.het_er_bouw), 'hebw') },
         // Op Niveau H6: er / daar with separable and reflexive verbs (Ik ga daar niet op in, Hij legt zich er niet bij neer)
+        { id: 'conj-h1', label: 'Conjuncties en adverbia: de woordvolgorde (aangezien, naarmate, hoe ... hoe, indirecte vraag)', build: d => orderItems(L(d.gram.conj_volgorde_h1), 'cjv1') },
         { id: 'er-scheidbaar', label: 'Er en daar bij scheidbare en wederkerende werkwoorden: daar niet op in, zich er niet bij neer (H6)', build: d => orderItems(L(d.gram.er_scheidbaar), 'ers') },
         { id: 'twee-objecten', label: 'Twee objecten: ik geef het hem, ik geef hem het boek', build: d => orderItems(L(d.gram.twee_objecten), 'two') },
       ] },
@@ -2121,6 +2135,7 @@
           { id: 'verbinders', label: 'Welk signaalwoord past? (betekenis)', use: 'Betekenis', build: d => chooseItems(d.gram.verbinders, 'vb') },
           { id: 'in-de-zin', label: 'Woordvolgorde na het signaalwoord', use: 'Woordvolgorde', build: d => chooseItems(d.gram.verbinder_zin, 'vbz') },
           { id: 'b2', label: 'B2-signaalwoorden: niettemin, immers, vandaar dat', use: 'Betekenis', build: d => chooseItems(L(d.gram.signaal_extra), 'sgx') },
+          { id: 'structuur', label: 'Structuurwoorden (Op Niveau H1): welk verband? tijd, opsomming, reden, tegenstelling ...', use: 'Betekenis', build: d => chooseItems(L(d.gram.structuurwoorden), 'stw') },
         ], { zelf: d => zelfItems(d.gram.zelf_signaal.concat(d.gram.combineren), 'zsg') }),
         { id: 'brief', label: 'Formele brief', build: d => chooseItems(d.gram.brief_zinnen, 'brf') },
         { id: 'formeel', label: 'Formeler schrijven', build: d => chooseItems(L(d.gram.formeel), 'frm') },
@@ -2250,14 +2265,18 @@
         { id: 'gebiedende-wijs', label: 'Gebiedende wijs: Doe het raam dicht. Wacht u hier maar.', build: d => writeItems(L(d.gram.gebiedende_wijs), 'gbw') },
         // is / was, zijn / waren: a description or a deelwoord, an earlier past or not; the English decides
         { id: 'is-was', label: 'Is of was, zijn of waren?', build: d => writeItems(L(d.gram.is_was), 'isw').map(it => Object.assign(it, { html: true, q: esc(it.q).replace('___', '<span class="q-gap">___</span>') + ' <span class="q-hint">' + esc(it.en) + '</span>' })) },
+        { id: 'h1-voorzetsels', label: 'Op Niveau H1: het voorzetsel in een zin (opdracht 31, 32 en 33)', build: d => writeItems(L(d.gram.vz_tekst_h1), 'vzt1') },
+        { id: 'h1-vorm', label: 'Op Niveau H1: verleden tijd of deelwoord? (opdracht 34)', build: d => writeItems(L(d.gram.vorm_h1), 'vm1') },
+        { id: 'h1-formeel', label: 'Op Niveau H1: formele conjuncties (aangezien, mits, indien, ofschoon, opdat, naarmate)', build: d => writeItems(L(d.gram.conj_formeel), 'cjf') },
         { id: 'h3-zinnen', label: 'Op Niveau H3: vul in en vervoeg', build: d => vervoegItems(d.gram.zin_vervoegen_h3, 'vv3') },
         { id: 'h4-zinnen', label: 'Op Niveau H4: vul in en vervoeg', build: d => vervoegItems(d.gram.zin_vervoegen_h4, 'vv4') },
         { id: 'h4-voorzetsels', label: 'Op Niveau H4: het voorzetsel in een tekst (opdracht 45)', build: d => writeItems(L(d.gram.vz_tekst_h4), 'vzt4') },
-        { id: 'vorm', label: 'Imperfectum of participium? Vul de goede vorm in (las of gelezen)', build: d => writeItems(L(d.gram.vorm_kiezen), 'vmk').concat(writeItems(L(d.gram.vorm_h4), 'vm4')) },
+        { id: 'vorm', label: 'Imperfectum of participium? Vul de goede vorm in (las of gelezen)', build: d => writeItems(L(d.gram.vorm_kiezen), 'vmk').concat(writeItems(L(d.gram.vorm_h4), 'vm4'), writeItems(L(d.gram.vorm_h1), 'vm1')) },
         { id: 'h4-vorm', label: 'Op Niveau H4: verleden tijd of deelwoord? (opdracht 46)', build: d => writeItems(L(d.gram.vorm_h4), 'vm4') },
       ] },
     { id: 'examenopdracht', group: 'Examen', engine: 'opdracht', title: 'Examenopdracht', sub: 'A B2 writing or speaking task, typed: target words light up as you use them, word count, linking words, sentence starters and a model answer',
       topics: [
+        { id: 'h1', label: 'Op Niveau H1: schrijven en spreken (typen)', build: d => opdrachtItems(d.gram.examen_opdracht_h1, 'exo1', d) },
         { id: 'h3-h4', label: 'Op Niveau H3 en H4: schrijven en spreken (typen)', build: d => opdrachtItems(d.gram.examen_opdracht_h34, 'exo', d) },
         { id: 'h5-h6', label: 'Op Niveau H5 en H6: schrijven en spreken (typen)', build: d => opdrachtItems(d.gram.examen_opdracht_h56, 'exo56', d) },
         { id: 'schrijven-b1', label: 'Schrijven B1: formulier, e-mail, zinnen afmaken', build: d => opdrachtItems(L(d.gram.examen_opdracht).filter(t => t.type === 'schrijven' && t.level === 'B1'), 'exs', d) },
