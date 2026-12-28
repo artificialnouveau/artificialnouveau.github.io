@@ -288,8 +288,21 @@
       const done = xs.filter(x => x != null), pct = done.length ? Math.round(done.reduce((a, b) => a + b, 0) / done.length) : null;
       const cls = pct == null ? 'none' : pct >= 90 ? 'good' : pct >= 70 ? 'mid' : 'low';
       return '<div class="hc-lv"><span class="sk-cefr cefr-' + k.toLowerCase() + '">' + k + '</span><b class="sk-pct ' + (pct == null ? 'none' : 'pg-' + cls) + '">' + (pct == null ? 'nieuw' : pct + '%') + '</b>' +
-        '<span class="hc-n" title="' + done.length + ' van de ' + xs.length + ' oefeningen van dit niveau geoefend">' + done.length + ' / ' + xs.length + ' geoefend</span></div>';
+        '<span class="hc-n" title="' + done.length + ' van de ' + xs.length + ' oefeningen van dit niveau geoefend">' + done.length + ' / ' + xs.length + ' oefeningen</span>' +
+        '<span class="hc-n hc-q" data-lv="' + k + '" title="Vragen (woorden, zinnen, opdrachten) van dit niveau die je minstens één keer hebt gehad, van alle vragen van dit niveau. Een vraag in twee oefeningen telt één keer."></span></div>';
     }).join('') + '</div>';
+  }
+  // per level: how many of all its questions you have had (filled once the lists are loaded)
+  let lvScope = null;
+  async function fillCefrSeen() {
+    const boxes = [...document.querySelectorAll('.hc-q')]; if (!boxes.length) return;
+    if (!lvScope) {
+      let data; try { data = await loadAll(); } catch (e) { return; }
+      lvScope = { A2: [], B1: [], B2: [] };
+      const seen = new Set();
+      ALL_ROWS().filter(r => !r.soon).forEach(row => scopeOf(row.parts.map(partOf), data).forEach(it => { if (!seen.has(it.key)) { seen.add(it.key); lvScope[cefrOf(row.title)].push(it); } }));
+    }
+    boxes.forEach(b => { const c = trackCounts(lvScope[b.dataset.lv] || []); b.innerHTML = '<b>' + c.had + '</b> / ' + c.total + ' vragen gezien'; });
   }
   function skillLevel(parts, hard) {
     const xs = parts.map(r => Stats.get(...r.split('/'), hard)).filter(Boolean);
@@ -684,6 +697,7 @@
       '<div id="hubPanel"></div>';
     renderPanel();
     show('hub');
+    fillCefrSeen();
     pruneMisses().then(changed => { if (changed && !$('#hub').hidden) renderHub(); });
   }
 
