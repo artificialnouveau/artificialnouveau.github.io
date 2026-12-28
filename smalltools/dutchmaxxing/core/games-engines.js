@@ -181,7 +181,8 @@
       if (!live || i >= opts.length) return;
       live = false;
       const it = S.item(), btns = optsEl.querySelectorAll('.bm-opt'), chosen = opts[i];
-      if (chosen === it.a && (it.spell || auto)) { spellStep(it, btns[i]); return; }
+      // spell it only when the options showed the words with letters missing: a word you just saw in full is no spelling test
+      if (chosen === it.a && (it.spell || auto && auto.maskOpts)) { spellStep(it, btns[i]); return; }
       if (chosen === it.a) {
         btns[i].classList.add('ok'); bombEl.classList.add('safe');
         const cheer = S.right(it);
