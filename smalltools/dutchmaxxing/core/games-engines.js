@@ -33,14 +33,22 @@
     for (let i = 1; i <= a.length; i++) { const cur = [i]; for (let k = 1; k <= b.length; k++) cur[k] = Math.min(prev[k] + 1, cur[k - 1] + 1, prev[k - 1] + (a[i - 1] === b[k - 1] ? 0 : 1)); prev = cur; }
     return prev[b.length];
   }
+  // the word with letters left out (never the first): at least 2 in every word of 4 letters or more, up to 3 in long words;
+  // and at least 2 in the whole answer (a short phrase like dat is: from its 3-letter words)
   function maskWord(t) {
     let h = 0; for (const c of t) h = (h * 31 + c.charCodeAt(0)) >>> 0;
-    return t.replace(/\p{L}+/gu, w => {
+    const rnd = n => { h = (h * 1103515245 + 12345) >>> 0; return h % n; };
+    let hidden = 0;
+    const out = t.replace(/\p{L}+/gu, w => {
       if (w.length < 4) return w;
-      const chars = [...w], n = Math.min(3, Math.max(1, Math.round(chars.length / 4))), idx = chars.map((_, i) => i).slice(1);
-      for (let k = 0; k < n && idx.length; k++) { h = (h * 1103515245 + 12345) >>> 0; const at = idx.splice(h % idx.length, 1)[0]; chars[at] = '_'; }
+      const chars = [...w], n = Math.min(chars.length - 2, Math.max(2, Math.min(3, Math.round(chars.length / 4)))), idx = chars.map((_, i) => i).slice(1);
+      for (let k = 0; k < n && idx.length; k++) { const at = idx.splice(rnd(idx.length), 1)[0]; chars[at] = '_'; hidden++; }
       return chars.join('');
     });
+    if (hidden >= 2) return out;
+    let r = out.replace(/\p{L}{3}/gu, w => { if (hidden >= 2) return w; hidden++; const at = 1 + rnd(2); return w.slice(0, at) + '_' + w.slice(at + 1); });
+    if (hidden < 2) r = r.replace(/(?<![\p{L}_])(\p{L})(?:_\p{L}|\p{L}_)(?![\p{L}_])/u, (m, a) => (hidden++, a + '__')); // still one: the other letter of that 3-letter word
+    return r;
   }
   const { Timer, orderText, orderListHtml, el, RM, Sound, Speech, sayBtn, gapHtml, filledHtml, label, blob, floatText, shake, loop, later, Pause, Feedback, showFeedback, showRight, explainHtml, ruleTable, accentHtml } = global.SpeelhalKit;
   // the accepted answer that the typed text matches once accents are ignored (to show its spelling)
