@@ -1294,6 +1294,83 @@
    "a": "met wie",
    "x": "Het woord ervoor is <b>de docent</b>, een persoon, en je bespreekt iets <b>met</b> iemand. Persoon + voorzetsel = <b>met wie</b>. (Waarmee is voor dingen.)",
    "en": "The teacher I discussed the exam with was strict."
+  },
+  {
+   "q": "De groep ___ zij behoort, is een internationale jongerenbeweging.",
+   "o": [
+    "waartoe",
+    "waartot",
+    "die"
+   ],
+   "a": "waartoe",
+   "x": "Behoren <b>tot</b> + een ding: waar + tot. Maar <b>tot wordt toe</b> achter waar: <b>waartoe</b>. Net zo: met wordt mee (waarmee). <s>die</s> kan niet, want er hoort een voorzetsel bij.",
+   "en": "The group she belongs to is an international youth movement."
+  },
+  {
+   "q": "Het apparaat ___ ik een kurk uit een fles haal, heet een kurkentrekker.",
+   "o": [
+    "waarmee",
+    "waarmet",
+    "dat"
+   ],
+   "a": "waarmee",
+   "x": "Iets halen <b>met</b> een apparaat (een ding), dus waar + met. <b>Met wordt mee</b>: <b>waarmee</b>. <s>waarmet</s> bestaat niet.",
+   "en": "The device you use to pull a cork out of a bottle is called a corkscrew."
+  },
+  {
+   "q": "___ je daardoor leert, is ongelooflijk!",
+   "o": [
+    "Wat",
+    "Dat",
+    "Die"
+   ],
+   "a": "Wat",
+   "x": "Er staat <b>geen woord vóór</b>: je zegt niet over welk ding het gaat. Dan gebruik je <b>wat</b> (what). <s>Dat</s> en <s>die</s> hebben een woord ervoor nodig.",
+   "en": "What you learn from it is incredible!"
+  },
+  {
+   "q": "Hij heeft de verhuizing zelf geregeld, ___ veel werk was.",
+   "o": [
+    "wat",
+    "dat",
+    "wie"
+   ],
+   "a": "wat",
+   "x": "<b>wat</b> verwijst naar de <b>hele zin</b> ervoor: dat hij alles zelf regelde, was veel werk. <s>dat</s> heeft een het-woord ervoor nodig. <s>wie</s> gebruik je alleen voor personen na een voorzetsel.",
+   "en": "He arranged the move himself, which was a lot of work."
+  },
+  {
+   "q": "De vijf kinderen, van ___ de jongste twee in het buitenland zijn geboren, studeren nu in Nederland.",
+   "o": [
+    "wie",
+    "die",
+    "wat"
+   ],
+   "a": "wie",
+   "x": "Voorzetsel (<b>van</b>) + <b>personen</b> (de kinderen): <b>van wie</b>. Na een voorzetsel nooit <s>die</s>. Waarvan zeg je bij dingen.",
+   "en": "The five children, the youngest two of whom were born abroad, are now all studying in the Netherlands."
+  },
+  {
+   "q": "Het land ___ ze nu wonen, is Rusland.",
+   "o": [
+    "waar",
+    "wat",
+    "dat"
+   ],
+   "a": "waar",
+   "x": "Voor een <b>plaats</b> gebruik je <b>waar</b> zonder voorzetsel. <s>dat</s> kan niet: je woont <i>in</i> een land, dus dan mist het voorzetsel. <s>wat</s> staat niet na een gewoon zelfstandig naamwoord.",
+   "en": "The country where they live now is Russia."
+  },
+  {
+   "q": "Ik geniet van alles ___ we met elkaar meemaken.",
+   "o": [
+    "wat",
+    "dat",
+    "die"
+   ],
+   "a": "wat",
+   "x": "Na een <b>onbepaald voornaamwoord</b> (alles, iets, niets, veel) staat <b>wat</b>.",
+   "en": "I enjoy everything we experience together."
   }
  ],
  "passief": [
@@ -64422,5 +64499,934 @@
    "Twijfel of een gok",
    "Zou drukt twijfel uit: misschien, ik weet het niet zeker."
   ]
- }
+ },
+ "zou_mogelijkheid": [
+  {
+   "q": "Je ___ nog een cursus Nederlands kunnen gaan doen.",
+   "o": [
+    "zou",
+    "zal",
+    "kan"
+   ],
+   "a": "zou",
+   "x": "Een mogelijkheid: <b>zou + kunnen + infinitief</b>. <i>Kunnen</i> staat al aan het eind, dus vooraan <b>zou</b>. <s>kan ... kunnen</s> heeft kunnen twee keer. <s>zal</s> is een belofte of de toekomst.",
+   "en": "You could do another Dutch course.",
+   "rule": "mogelijkheid: zou + kunnen + infinitief"
+  },
+  {
+   "q": "Of je zou een vrijwilligersbaantje ___ nemen.",
+   "o": [
+    "kunnen",
+    "kan",
+    "gekund"
+   ],
+   "a": "kunnen",
+   "x": "Na <b>zou</b> komt de <b>infinitief</b> kunnen, en daarna het hoofdwerkwoord nemen. <s>kan</s> is vervoegd, maar zou is al het vervoegde werkwoord. <s>gekund</s> is een deelwoord.",
+   "en": "Or you could take a volunteer job.",
+   "rule": "mogelijkheid: zou + kunnen + infinitief"
+  },
+  {
+   "q": "We ___ morgen naar het museum kunnen gaan, als het regent.",
+   "o": [
+    "zouden",
+    "zou",
+    "zullen"
+   ],
+   "a": "zouden",
+   "x": "Een mogelijkheid: <b>zou + kunnen + infinitief</b>. Het onderwerp is <b>we</b> (meervoud), dus <b>zouden</b>. <s>zullen</s> is een plan dat vastligt, geen mogelijkheid.",
+   "en": "We could go to the museum tomorrow if it rains.",
+   "rule": "mogelijkheid: zou + kunnen + infinitief"
+  },
+  {
+   "q": "Dat ___ best eens kunnen kloppen.",
+   "o": [
+    "zou",
+    "moet",
+    "zal"
+   ],
+   "a": "zou",
+   "x": "<b>Zou ... kunnen</b> zegt: het is mogelijk, maar je weet het niet zeker. <s>moet</s> klinkt alsof het zeker is. <s>zal</s> past niet bij kunnen.",
+   "en": "That might well be right.",
+   "rule": "mogelijkheid: zou + kunnen + infinitief"
+  },
+  {
+   "q": "Wat zou ik mijn moeder voor haar verjaardag ___ geven?",
+   "o": [
+    "kunnen",
+    "kan",
+    "zullen"
+   ],
+   "a": "kunnen",
+   "x": "Je vraagt naar <b>mogelijkheden</b>: zou ... <b>kunnen</b> geven. Na zou staat een infinitief, dus niet <s>kan</s>.",
+   "en": "What could I give my mother for her birthday?",
+   "rule": "mogelijkheid: zou + kunnen + infinitief"
+  },
+  {
+   "q": "De gemeente ___ meer fietspaden kunnen aanleggen.",
+   "o": [
+    "zou",
+    "zal",
+    "wordt"
+   ],
+   "a": "zou",
+   "x": "Een mogelijkheid: <b>zou + kunnen + infinitief</b>. Het is een idee, geen plan. <s>zal</s> zegt dat het zeker gebeurt. <s>wordt</s> hoort bij het passief.",
+   "en": "The municipality could build more cycle paths.",
+   "rule": "mogelijkheid: zou + kunnen + infinitief"
+  },
+  {
+   "q": "Jullie ___ ook met de trein kunnen gaan, dat is goedkoper.",
+   "o": [
+    "zouden",
+    "zou",
+    "zullen"
+   ],
+   "a": "zouden",
+   "x": "Bij <b>jullie</b> hoort <b>zouden</b> (meervoud). Zou + kunnen: je noemt een mogelijkheid.",
+   "en": "You could also go by train, that's cheaper.",
+   "rule": "mogelijkheid: zou + kunnen + infinitief"
+  },
+  {
+   "q": "Hij zou het werk morgen kunnen ___.",
+   "o": [
+    "afmaken",
+    "afgemaakt",
+    "maakt af"
+   ],
+   "a": "afmaken",
+   "x": "Aan het eind staan twee infinitieven: <b>kunnen afmaken</b>. Een scheidbaar werkwoord blijft hier aan elkaar. <s>afgemaakt</s> is een deelwoord.",
+   "en": "He could finish the work tomorrow.",
+   "rule": "mogelijkheid: zou + kunnen + infinitief"
+  },
+  {
+   "q": "___ je me misschien even kunnen helpen?",
+   "o": [
+    "Zou",
+    "Zal",
+    "Kan"
+   ],
+   "a": "Zou",
+   "x": "Een beleefde vraag om een mogelijkheid: <b>Zou</b> je ... kunnen ...? <s>Kan</s> je ... kunnen heeft kunnen twee keer. <s>Zal</s> je is geen beleefde vraag.",
+   "en": "Could you perhaps help me for a moment?",
+   "rule": "mogelijkheid: zou + kunnen + infinitief"
+  },
+  {
+   "q": "Je zou je fiets ook in de stalling ___ zetten.",
+   "o": [
+    "kunnen",
+    "moeten",
+    "willen"
+   ],
+   "a": "kunnen",
+   "x": "Het is een <b>mogelijkheid</b> (you could), geen advies. <b>Zou ... moeten</b> is een advies (you should), <b>zou ... willen</b> is een wens.",
+   "en": "You could also put your bike in the bike park.",
+   "rule": "mogelijkheid: zou + kunnen + infinitief"
+  }
+ ],
+ "er_scheidbaar": [
+  {
+   "t": [
+    "Ik",
+    "ga",
+    "daar",
+    "tijdens deze les",
+    "niet",
+    "op",
+    "in"
+   ],
+   "en": "I won't go into that during this lesson.",
+   "x": "<ul class=\"x-list\"><li>Ingaan op is scheidbaar: <b>ga</b> staat op plaats 2, het voorvoegsel <b>in</b> helemaal aan het eind.</li><li>Het voorzetsel <b>op</b> komt vlak vóór het voorvoegsel: <b>op in</b>.</li><li><b>daar</b> staat waar er zou staan: na de persoonsvorm, ver van op.</li></ul>",
+   "rule": "scheidbaar + voorzetsel: daar ... op in",
+   "alt": [
+    [
+     "Ik",
+     "ga",
+     "daar",
+     "niet",
+     "tijdens deze les",
+     "op",
+     "in"
+    ]
+   ]
+  },
+  {
+   "t": [
+    "Ik",
+    "ging",
+    "daar",
+    "voor het gemak",
+    "niet",
+    "van",
+    "uit"
+   ],
+   "en": "For convenience I didn't assume that.",
+   "x": "<ul class=\"x-list\"><li>Uitgaan van: in het imperfectum staat <b>ging</b> op plaats 2 en <b>uit</b> aan het eind.</li><li>Het voorzetsel <b>van</b> staat vlak vóór het voorvoegsel: <b>van uit</b>.</li></ul>",
+   "rule": "scheidbaar + voorzetsel: daar ... van uit",
+   "alt": [
+    [
+     "Ik",
+     "ging",
+     "daar",
+     "niet",
+     "voor het gemak",
+     "van",
+     "uit"
+    ]
+   ]
+  },
+  {
+   "t": [
+    "We",
+    "gaan",
+    "er",
+    "morgen",
+    "verder",
+    "op",
+    "in"
+   ],
+   "en": "We'll go into it further tomorrow.",
+   "x": "<ul class=\"x-list\"><li><b>er</b> komt zo ver mogelijk naar voren: direct na de persoonsvorm.</li><li>Daarna tijd (morgen), dan verder, dan <b>op in</b> aan het eind.</li></ul>",
+   "rule": "scheidbaar + voorzetsel: er ... op in"
+  },
+  {
+   "t": [
+    "Hij",
+    "gaat",
+    "er",
+    "altijd",
+    "van",
+    "uit",
+    "dat",
+    "alles",
+    "goed",
+    "komt"
+   ],
+   "en": "He always assumes everything will be fine.",
+   "x": "<ul class=\"x-list\"><li><b>er ... van uit</b> wijst vooruit naar de dat-zin.</li><li>Van en uit staan samen vóór de dat-zin; in de dat-zin staan de werkwoorden aan het eind (goed komt).</li></ul>",
+   "rule": "er wijst vooruit: er ... van uit dat"
+  },
+  {
+   "t": [
+    "Ik",
+    "ben",
+    "er",
+    "verantwoordelijk",
+    "voor"
+   ],
+   "en": "I am responsible for it.",
+   "x": "<ul class=\"x-list\"><li>Verantwoordelijk zijn <b>voor</b> de tekst wordt <b>er ... voor</b>.</li><li><b>er</b> direct na de persoonsvorm, het voorzetsel <b>voor</b> aan het eind.</li></ul>",
+   "rule": "er + voorzetsel gesplitst"
+  },
+  {
+   "t": [
+    "Daarvoor",
+    "ben",
+    "ik",
+    "verantwoordelijk"
+   ],
+   "en": "I am responsible for that.",
+   "x": "<ul class=\"x-list\"><li>Met <b>daar</b> of <b>hier</b> mag je het hele woord vooraan zetten: <b>Daarvoor</b> ben ik verantwoordelijk.</li><li>Dan inversie: <b>ben ik</b>. Met er kan dat niet.</li></ul>",
+   "rule": "daar + voorzetsel vooraan, met inversie"
+  },
+  {
+   "t": [
+    "Hier",
+    "ben",
+    "ik",
+    "niet",
+    "verantwoordelijk",
+    "voor"
+   ],
+   "en": "I'm not responsible for this.",
+   "x": "<ul class=\"x-list\"><li><b>Hier</b> vooraan voor extra nadruk; dan inversie, <b>ben ik</b>.</li><li>Het voorzetsel <b>voor</b> mag los aan het eind blijven.</li></ul>",
+   "rule": "hier vooraan, voorzetsel achteraan"
+  },
+  {
+   "t": [
+    "Ik",
+    "schaam",
+    "me",
+    "er",
+    "ontzettend",
+    "voor"
+   ],
+   "en": "I'm terribly ashamed of it.",
+   "x": "<ul class=\"x-list\"><li>Wederkerend werkwoord met voorzetsel (zich schamen voor): na de persoonsvorm <b>eerst me</b>, <b>daarna er</b>.</li><li>Het voorzetsel <b>voor</b> aan het eind.</li></ul>",
+   "rule": "zich + er: eerst me, dan er"
+  },
+  {
+   "t": [
+    "Ik",
+    "heb",
+    "me",
+    "er",
+    "ontzettend",
+    "voor",
+    "geschaamd"
+   ],
+   "en": "I was terribly ashamed of it.",
+   "x": "<ul class=\"x-list\"><li>Perfectum: <b>heb</b> op plaats 2, dan <b>me er</b>.</li><li>Het voorzetsel <b>voor</b> vlak vóór het deelwoord <b>geschaamd</b>.</li></ul>",
+   "rule": "zich + er in het perfectum"
+  },
+  {
+   "t": [
+    "Ik",
+    "weet",
+    "wel",
+    "dat",
+    "ik",
+    "me",
+    "er",
+    "ontzettend",
+    "voor",
+    "schaam"
+   ],
+   "en": "I do know that I'm terribly ashamed of it.",
+   "x": "<ul class=\"x-list\"><li>In de dat-zin: onderwerp, dan <b>me er</b>, en de persoonsvorm <b>schaam</b> aan het eind.</li><li>Het voorzetsel <b>voor</b> vlak vóór het werkwoord.</li></ul>",
+   "rule": "zich + er in een bijzin"
+  },
+  {
+   "t": [
+    "Hij",
+    "legt",
+    "zich",
+    "er",
+    "niet",
+    "gemakkelijk",
+    "bij",
+    "neer"
+   ],
+   "en": "He doesn't easily accept it.",
+   "x": "<ul class=\"x-list\"><li>Zich neerleggen bij is scheidbaar en wederkerend: <b>legt</b> op plaats 2, dan <b>zich er</b>.</li><li>Het voorzetsel <b>bij</b> komt vlak vóór het voorvoegsel <b>neer</b>: <b>bij neer</b>.</li></ul>",
+   "rule": "scheidbaar + zich + er: bij neer"
+  },
+  {
+   "t": [
+    "Hij",
+    "heeft",
+    "zich",
+    "er",
+    "niet",
+    "gemakkelijk",
+    "bij",
+    "neergelegd"
+   ],
+   "en": "He didn't easily accept it.",
+   "x": "<ul class=\"x-list\"><li>Perfectum: <b>heeft</b> op plaats 2, <b>zich er</b> erna.</li><li><b>bij</b> vlak vóór het deelwoord <b>neergelegd</b> (voorvoegsel en werkwoord weer aan elkaar).</li></ul>",
+   "rule": "scheidbaar + zich + er in het perfectum"
+  },
+  {
+   "t": [
+    "Hij",
+    "zegt",
+    "dat",
+    "hij",
+    "zich",
+    "er",
+    "niet",
+    "gemakkelijk",
+    "bij",
+    "neerlegt"
+   ],
+   "en": "He says that he doesn't easily accept it.",
+   "x": "<ul class=\"x-list\"><li>Bijzin: de persoonsvorm <b>neerlegt</b> aan het eind, aan elkaar geschreven.</li><li><b>zich er</b> direct na hij, <b>bij</b> vlak vóór neerlegt.</li></ul>",
+   "rule": "scheidbaar + zich + er in een bijzin"
+  },
+  {
+   "t": [
+    "Ze",
+    "bereidt",
+    "zich",
+    "er",
+    "goed",
+    "op",
+    "voor"
+   ],
+   "en": "She is preparing well for it.",
+   "x": "<ul class=\"x-list\"><li>Zich voorbereiden op: <b>bereidt</b> op plaats 2, dan <b>zich er</b>.</li><li><b>op</b> vlak vóór het voorvoegsel <b>voor</b>: op voor.</li></ul>",
+   "rule": "scheidbaar + zich + er: op voor"
+  },
+  {
+   "t": [
+    "Ik",
+    "heb",
+    "er",
+    "niets",
+    "over",
+    "gelezen"
+   ],
+   "en": "I haven't read anything about it.",
+   "x": "<ul class=\"x-list\"><li><b>er</b> direct na de persoonsvorm, <b>over</b> vlak vóór het deelwoord.</li><li>Niets staat tussen er en over in.</li></ul>",
+   "rule": "er ... over gesplitst"
+  },
+  {
+   "t": [
+    "Daar",
+    "heb",
+    "ik",
+    "niets",
+    "over",
+    "gelezen"
+   ],
+   "en": "I haven't read anything about that.",
+   "x": "<ul class=\"x-list\"><li><b>Daar</b> vooraan geeft extra nadruk. Dan inversie: <b>heb ik</b>.</li><li>Het voorzetsel <b>over</b> staat vóór het deelwoord.</li></ul>",
+   "rule": "daar vooraan met inversie"
+  },
+  {
+   "t": [
+    "Ik",
+    "heb",
+    "hem",
+    "er",
+    "niet",
+    "over",
+    "gesproken"
+   ],
+   "en": "I haven't spoken to him about it.",
+   "x": "<ul class=\"x-list\"><li><b>er</b> staat na de persoonsvorm, maar <b>na een persoonlijk voornaamwoord</b> (hem).</li><li>Dus: heb <b>hem er</b> niet over gesproken.</li></ul>",
+   "rule": "er na hem / haar / het"
+  },
+  {
+   "t": [
+    "Hij",
+    "stemt",
+    "er",
+    "niet",
+    "mee",
+    "in"
+   ],
+   "en": "He doesn't agree to it.",
+   "x": "<ul class=\"x-list\"><li>Instemmen met: <b>stemt</b> op plaats 2, <b>in</b> aan het eind.</li><li>Met wordt <b>mee</b> bij er: er ... <b>mee in</b>.</li></ul>",
+   "rule": "met wordt mee: er ... mee in"
+  },
+  {
+   "t": [
+    "Daar",
+    "wil",
+    "ik",
+    "me",
+    "de komende jaren",
+    "graag",
+    "aan",
+    "wijden"
+   ],
+   "en": "I would like to devote myself to that in the coming years.",
+   "x": "<ul class=\"x-list\"><li>Zich wijden aan: <b>Daar</b> vooraan, dan inversie <b>wil ik</b> en direct <b>me</b>.</li><li>Het voorzetsel <b>aan</b> staat los, vlak vóór de infinitief <b>wijden</b> aan het eind.</li></ul>",
+   "rule": "daar vooraan, voorzetsel vóór het werkwoord",
+   "alt": [
+    [
+     "Daar",
+     "wil",
+     "ik",
+     "me",
+     "graag",
+     "de komende jaren",
+     "aan",
+     "wijden"
+    ]
+   ]
+  },
+  {
+   "t": [
+    "Ik",
+    "lijd",
+    "daar",
+    "echter",
+    "niet",
+    "onder"
+   ],
+   "en": "However, I don't suffer from it.",
+   "x": "<ul class=\"x-list\"><li>Lijden onder: <b>daar</b> direct na de persoonsvorm <b>lijd</b>.</li><li>Echter en niet in het midden, het voorzetsel <b>onder</b> helemaal aan het eind (daar ... onder, net als waar ... over).</li></ul>",
+   "rule": "daar ... onder gesplitst"
+  },
+  {
+   "t": [
+    "Op mijn werk",
+    "kom",
+    "ik",
+    "er",
+    "dagelijks",
+    "mee",
+    "in aanraking"
+   ],
+   "en": "At work I come into contact with it every day.",
+   "x": "<ul class=\"x-list\"><li>In aanraking komen met: met wordt <b>mee</b> bij er.</li><li><b>er</b> na <b>kom ik</b> (inversie), <b>mee</b> vlak vóór in aanraking.</li></ul>",
+   "rule": "met wordt mee: er ... mee"
+  }
+ ],
+ "vz_tekst_h4": [
+  {
+   "q": "Als je omgaat ___ mensen uit andere culturen, moeten beide partijen zich soms aanpassen. (omgaan ...)",
+   "a": [
+    "met"
+   ],
+   "x": "<b>omgaan met = to interact with / to deal with</b>. Leer de combinatie als één geheel.",
+   "en": "If you deal with people from other cultures, both sides sometimes have to adapt."
+  },
+  {
+   "q": "Veel collega's zijn afkomstig ___ andere culturen. (afkomstig zijn ...)",
+   "a": [
+    "uit"
+   ],
+   "x": "<b>afkomstig zijn uit = to come from</b>. Leer de combinatie als één geheel.",
+   "en": "Many colleagues come from other cultures."
+  },
+  {
+   "q": "Beide partijen zullen zich soms moeten aanpassen ___ elkaar. (zich aanpassen ...)",
+   "a": [
+    "aan"
+   ],
+   "x": "<b>zich aanpassen aan = to adapt to</b>. Leer de combinatie als één geheel.",
+   "en": "Both sides will sometimes have to adapt to each other."
+  },
+  {
+   "q": "Steeds meer universiteiten kiezen ___ internationalisering. (kiezen ...)",
+   "a": [
+    "voor"
+   ],
+   "x": "<b>kiezen voor = to choose</b>. Leer de combinatie als één geheel.",
+   "en": "More and more universities are choosing internationalisation."
+  },
+  {
+   "q": "Dat betekent dat ze overschakelen ___ het Engels als voertaal. (overschakelen ...)",
+   "a": [
+    "op"
+   ],
+   "x": "<b>overschakelen op = to switch to</b>. Leer de combinatie als één geheel. Overschakelen naar hoor je ook, maar het boek gebruikt op.",
+   "en": "That means they are switching to English as the language of instruction."
+  },
+  {
+   "q": "Sommige Nederlanders verzetten zich daar___. (zich verzetten ...)",
+   "a": [
+    "tegen"
+   ],
+   "x": "<b>zich verzetten tegen = to resist / to oppose</b>. Leer de combinatie als één geheel. Daar + tegen = daartegen.",
+   "en": "Some Dutch people oppose it."
+  },
+  {
+   "q": "Ze vinden het niet goed en klagen er___. (klagen ...)",
+   "a": [
+    "over"
+   ],
+   "x": "<b>klagen over = to complain about</b>. Leer de combinatie als één geheel. Er + over = erover.",
+   "en": "They don't like it and complain about it."
+  },
+  {
+   "q": "De leden zetten zich in ___ internationalisering. (zich inzetten ...)",
+   "a": [
+    "voor"
+   ],
+   "x": "<b>zich inzetten voor = to work for / to be committed to</b>. Leer de combinatie als één geheel.",
+   "en": "The members are committed to internationalisation."
+  },
+  {
+   "q": "Ze willen inspelen ___ de behoefte van buitenlanders. (inspelen ...)",
+   "a": [
+    "op"
+   ],
+   "x": "<b>inspelen op = to respond to / to anticipate</b>. Leer de combinatie als één geheel.",
+   "en": "They want to respond to the needs of foreigners."
+  },
+  {
+   "q": "Ze geven hulp ___ studenten. (hulp geven ...)",
+   "a": [
+    "aan"
+   ],
+   "x": "<b>hulp geven aan = to give help to</b>. Leer de combinatie als één geheel.",
+   "en": "They help students."
+  },
+  {
+   "q": "Ik wil graag doorstromen ___ een hogere functie. (doorstromen ...)",
+   "a": [
+    "naar"
+   ],
+   "x": "<b>doorstromen naar = to move up to</b>. Leer de combinatie als één geheel.",
+   "en": "I'd like to move up to a higher position."
+  },
+  {
+   "q": "In die functie kom ik meer in aanraking ___ internationale bedrijven. (in aanraking komen ...)",
+   "a": [
+    "met"
+   ],
+   "x": "<b>in aanraking komen met = to come into contact with</b>. Leer de combinatie als één geheel.",
+   "en": "In that job I come into contact with international companies more."
+  },
+  {
+   "q": "In die functie ben ik verantwoordelijk ___ de export. (verantwoordelijk zijn ...)",
+   "a": [
+    "voor"
+   ],
+   "x": "<b>verantwoordelijk zijn voor = to be responsible for</b>. Leer de combinatie als één geheel.",
+   "en": "In that job I am responsible for exports."
+  },
+  {
+   "q": "Daar wil ik me de komende jaren graag ___ wijden. (zich wijden ...)",
+   "a": [
+    "aan"
+   ],
+   "x": "<b>zich wijden aan = to devote oneself to</b>. Leer de combinatie als één geheel. Daar ... aan is gesplitst: het voorzetsel staat vlak vóór het werkwoord aan het eind.",
+   "en": "I'd like to devote myself to that in the coming years."
+  },
+  {
+   "q": "Ik heb geen recht ___ geld van de overheid. (recht hebben ...)",
+   "a": [
+    "op"
+   ],
+   "x": "<b>recht hebben op = to be entitled to</b>. Leer de combinatie als één geheel.",
+   "en": "I'm not entitled to money from the government."
+  },
+  {
+   "q": "Nederlandse studenten kunnen ___ een leenstelsel profiteren. (profiteren ...)",
+   "a": [
+    "van"
+   ],
+   "x": "<b>profiteren van = to benefit from</b>. Leer de combinatie als één geheel.",
+   "en": "Dutch students can benefit from a loan system."
+  },
+  {
+   "q": "Ik moet dus voorzichtig ___ mijn geld omspringen. (omspringen ...)",
+   "a": [
+    "met"
+   ],
+   "x": "<b>omspringen met = to handle</b>. Leer de combinatie als één geheel.",
+   "en": "So I have to be careful with my money."
+  },
+  {
+   "q": "Ik lijd daar echter niet ___. (lijden ...)",
+   "a": [
+    "onder"
+   ],
+   "x": "<b>lijden onder = to suffer from</b>. Leer de combinatie als één geheel. Daar ... onder is gesplitst, net als waar ... over.",
+   "en": "However, I don't suffer from it."
+  },
+  {
+   "q": "Ik ben trots ___ mezelf. (trots zijn ...)",
+   "a": [
+    "op"
+   ],
+   "x": "<b>trots zijn op = to be proud of</b>. Leer de combinatie als één geheel.",
+   "en": "I'm proud of myself."
+  }
+ ],
+ "vorm_h4": [
+  {
+   "q": "Zijn aandeel in het bedrijf is de laatste jaren flink ___. (krimpen)",
+   "a": [
+    "gekrompen"
+   ],
+   "x": "Staat er <b>is, was, wordt, werd</b> of <b>worden</b> bij het werkwoord? Dan het <b>deelwoord</b>. Hier: <b>is</b> ... gekrompen. Rij: krimpen, kromp, gekrompen.",
+   "en": "His share in the company has shrunk considerably in recent years."
+  },
+  {
+   "q": "Het beton wordt eerst in een vorm ___. (gieten)",
+   "a": [
+    "gegoten"
+   ],
+   "x": "Staat er <b>is, was, wordt, werd</b> of <b>worden</b> bij het werkwoord? Dan het <b>deelwoord</b>. Hier: <b>wordt</b> ... gegoten (passief). Rij: gieten, goot, gegoten.",
+   "en": "The concrete is first poured into a mould."
+  },
+  {
+   "q": "Ik ___ hem vriendelijk om wat zachter te praten. (verzoeken)",
+   "a": [
+    "verzocht"
+   ],
+   "x": "Is dit het <b>enige werkwoord</b> bij het onderwerp? Dan de <b>verleden tijd</b>. Verzoeken krijgt geen ge-, want ver- is een onbeklemtoond voorvoegsel. Rij: verzoeken, verzocht, verzocht.",
+   "en": "I politely asked him to talk a bit more quietly."
+  },
+  {
+   "q": "Ons aandeel in de kosten ___ vorig jaar 525 euro. (bedragen)",
+   "a": [
+    "bedroeg"
+   ],
+   "x": "Is dit het <b>enige werkwoord</b> bij het onderwerp? Dan de <b>verleden tijd</b>. Bedragen = come to (een bedrag). Rij: bedragen, bedroeg, bedragen.",
+   "en": "Our share of the costs came to 525 euros last year."
+  },
+  {
+   "q": "De dief ___ 's nachts stilletjes het huis uit. (sluipen)",
+   "a": [
+    "sloop"
+   ],
+   "x": "Is dit het <b>enige werkwoord</b> bij het onderwerp? Dan de <b>verleden tijd</b>. Sluipen is sterk: ui wordt oo. Rij: sluipen, sloop, geslopen.",
+   "en": "The thief sneaked out of the house quietly at night."
+  },
+  {
+   "q": "In dit bedrijf wordt met twee maten ___. (meten)",
+   "a": [
+    "gemeten"
+   ],
+   "x": "Staat er <b>is, was, wordt, werd</b> of <b>worden</b> bij het werkwoord? Dan het <b>deelwoord</b>. Met twee maten meten = use a double standard. Rij: meten, mat, gemeten.",
+   "en": "In this company they use a double standard."
+  },
+  {
+   "q": "De kinderen waren erg ___ voor het feest. (opwinden)",
+   "a": [
+    "opgewonden"
+   ],
+   "x": "Na <b>waren</b> staat hier een deelwoord als bijvoeglijk naamwoord: opgewonden = excited. Rij: opwinden, wond op, opgewonden.",
+   "en": "The children were very excited about the party."
+  },
+  {
+   "q": "De verpleegster pakte de naald en ___ het medicijn in zijn arm. (spuiten)",
+   "a": [
+    "spoot"
+   ],
+   "x": "Is dit het <b>enige werkwoord</b> bij het onderwerp? Dan de <b>verleden tijd</b>. Het past bij pakte: ook verleden tijd. Ui wordt oo. Rij: spuiten, spoot, gespoten.",
+   "en": "The nurse took the needle and injected the medicine into his arm."
+  },
+  {
+   "q": "De tuin was al jaren niet ___. (onderhouden)",
+   "a": [
+    "onderhouden"
+   ],
+   "x": "Staat er <b>is, was, wordt, werd</b> of <b>worden</b> bij het werkwoord? Dan het <b>deelwoord</b>. Hier: <b>was</b> ... onderhouden. Geen ge-, want onder- is hier onbeklemtoond (onderHOUden). Rij: onderhouden, onderhield, onderhouden.",
+   "en": "The garden hadn't been maintained for years."
+  },
+  {
+   "q": "De fabriek heeft vorig jaar minder water ___. (verbruiken)",
+   "a": [
+    "verbruikt"
+   ],
+   "x": "Na <b>heeft</b> het deelwoord. Zwak werkwoord ('t kofschip: k), geen ge- door ver-. Rij: verbruiken, verbruikte, verbruikt.",
+   "en": "The factory used less water last year."
+  },
+  {
+   "q": "Het bedrag ___ hoger dan we hadden verwacht. (bedragen)",
+   "a": [
+    "bedroeg"
+   ],
+   "x": "Is dit het <b>enige werkwoord</b> bij het onderwerp? Dan de <b>verleden tijd</b>. Hadden verwacht hoort bij we, niet bij het bedrag. Rij: bedragen, bedroeg, bedragen.",
+   "en": "The amount was higher than we had expected."
+  },
+  {
+   "q": "Mijn trui is in de was ___. (krimpen)",
+   "a": [
+    "gekrompen"
+   ],
+   "x": "Staat er <b>is, was, wordt, werd</b> of <b>worden</b> bij het werkwoord? Dan het <b>deelwoord</b>. Krimpen krijgt <b>zijn</b>: is gekrompen. Rij: krimpen, kromp, gekrompen.",
+   "en": "My jumper shrank in the wash."
+  }
+ ],
+ "examen_opdracht_h56": [
+  {
+   "type": "schrijven",
+   "title": "Reageren op een omstreden plan: windmolens",
+   "q": "De gemeente wil drie grote windmolens bouwen vlak bij jouw dorp. Op de website van de gemeente kunnen inwoners reageren. Schrijf een reactie van ongeveer 120 woorden: wat vind je van het plan en waarom?",
+   "points": [
+    "Zeg waar je reageert en wie je bent",
+    "Geef je mening over het plan",
+    "Noem een voordeel en een nadeel",
+    "Doe een voorstel of stel een vraag",
+    "Sluit formeel af"
+   ],
+   "words": [
+    {
+     "w": "omstreden",
+     "re": "\\bomstreden\\b"
+    },
+    {
+     "w": "zorgen baren",
+     "re": "\\bbaa?r(t|en|de|den)\\b.{0,40}\\bzorgen\\b|\\bzorgen\\b.{0,30}\\bbaren\\b"
+    },
+    {
+     "w": "overwegen",
+     "re": "\\b(overweeg|overweegt|overwegen|overwoog|overwogen)\\b"
+    },
+    {
+     "w": "blootstellen aan",
+     "re": "\\bbloot(ge)?(stel|stelt|stellen|steld|stelde)\\b|\\bstel(t|len|de)?\\b.{0,30}\\bbloot\\b"
+    },
+    {
+     "w": "tot stand komen",
+     "re": "\\btot stand\\b"
+    },
+    {
+     "w": "voldoen aan",
+     "re": "\\bvoldo(et|en|ed|ening)\\b|\\bvoldaan\\b"
+    },
+    {
+     "w": "bovendien",
+     "re": "\\bbovendien\\b"
+    },
+    {
+     "w": "daarom",
+     "re": "\\bdaarom\\b"
+    }
+   ],
+   "min": 100,
+   "starters": [
+    "Geachte heer, mevrouw,",
+    "Als inwoner van ... wil ik graag reageren op het plan om ...",
+    "Het plan is nogal omstreden in ons dorp.",
+    "Aan de ene kant ... Aan de andere kant ...",
+    "Wat mij zorgen baart, is ...",
+    "Bovendien ...",
+    "Daarom stel ik voor dat de gemeente ... overweegt.",
+    "Met vriendelijke groet,"
+   ],
+   "model": "Geachte heer, mevrouw,\n\nAls inwoner van Oosterwijk wil ik graag reageren op het plan om drie windmolens te bouwen. Het plan is nogal omstreden in ons dorp.\n\nAan de ene kant vind ik het goed dat de gemeente duurzame energie wil opwekken. Aan de andere kant baart de afstand tot de huizen mij zorgen. Bewoners worden zo blootgesteld aan geluid en schaduw. Bovendien weet ik niet of het plan voldoet aan de regels voor geluid.\n\nDaarom stel ik voor dat de gemeente een andere plek overweegt, verder van de huizen. Ik hoop dat er samen met de inwoners een goed plan tot stand komt.\n\nMet vriendelijke groet,\nSamira Jansen",
+   "x": "Een reactie op een plan: noem je mening, een voordeel en een nadeel, en eindig met een voorstel. Woorden uit H6 (omstreden, zorgen baren, overwegen) maken je tekst B2."
+  },
+  {
+   "type": "schrijven",
+   "title": "Een creatief project voorstellen",
+   "q": "Je wilt met je buurt een grote muurschildering maken op een lege muur van de bibliotheek. Schrijf een e-mail aan de bibliotheek waarin je het project voorstelt en om toestemming vraagt.",
+   "points": [
+    "Stel jezelf en de buurtgroep voor",
+    "Beschrijf het project en wat het beoogde resultaat is",
+    "Leg uit waarom het project bijzonder is",
+    "Vraag om toestemming en een gesprek",
+    "Sluit beleefd af"
+   ],
+   "words": [
+    {
+     "w": "beoogd",
+     "re": "\\bbeoogd(e)?\\b"
+    },
+    {
+     "w": "zich onderscheiden door",
+     "re": "\\bonderscheid(t|en)?\\b.{0,40}\\bdoor\\b"
+    },
+    {
+     "w": "de invalshoek",
+     "re": "\\binvalshoek\\b"
+    },
+    {
+     "w": "tot stand komen",
+     "re": "\\btot stand\\b"
+    },
+    {
+     "w": "grotendeels",
+     "re": "\\bgrotendeels\\b"
+    },
+    {
+     "w": "de oproep",
+     "re": "\\boproep\\b"
+    },
+    {
+     "w": "hetgeen",
+     "re": "\\bhetgeen\\b"
+    },
+    {
+     "w": "zou ... kunnen",
+     "re": "\\bzou(den)?\\b.{0,40}\\bkunnen\\b"
+    }
+   ],
+   "min": 100,
+   "starters": [
+    "Geachte heer, mevrouw,",
+    "Ik schrijf u namens ...",
+    "Wij willen graag ...",
+    "Het beoogde resultaat is ...",
+    "Ons project onderscheidt zich door ...",
+    "Zou het mogelijk zijn om ...?",
+    "Ik hoop spoedig van u te horen.",
+    "Met vriendelijke groet,"
+   ],
+   "model": "Geachte heer, mevrouw,\n\nIk schrijf u namens de buurtgroep Kleurrijk Noord. Wij willen graag een muurschildering maken op de lege zijmuur van de bibliotheek.\n\nHet beoogde resultaat is een vrolijke muur die laat zien wie er in onze buurt wonen. Ons project onderscheidt zich door een bijzondere invalshoek: kinderen en ouderen maken de tekening samen. Na onze oproep in de buurtkrant hebben zich al twintig mensen aangemeld. De verf wordt grotendeels betaald door de buurtvereniging, hetgeen betekent dat er voor u weinig kosten zijn.\n\nZou het mogelijk zijn om binnenkort een gesprek te plannen? Dan kan het project samen met u tot stand komen.\n\nMet vriendelijke groet,\nSamira Jansen",
+   "x": "Een voorstel in een formele e-mail: wat wil je, waarom is het goed, en wat vraag je. Zou ... kunnen maakt je vraag beleefd."
+  },
+  {
+   "type": "spreken",
+   "title": "Advies geven: een tweedehands auto?",
+   "q": "Een vriend wil een auto aanschaffen, maar weet niet of hij een nieuwe of een tweedehands auto moet nemen. Geef hem advies. Typ wat je zou zeggen.",
+   "points": [
+    "Reageer op zijn vraag",
+    "Geef een advies met zou ... moeten",
+    "Noem een andere mogelijkheid met zou ... kunnen",
+    "Leg uit waarom"
+   ],
+   "words": [
+    {
+     "w": "aanschaffen",
+     "re": "\\baan(ge)?schaf(t|fen|te|ten)?\\b|\\bschaf(t|fen|te)?\\b.{0,30}\\baan\\b"
+    },
+    {
+     "w": "je zou ... moeten",
+     "re": "\\bzou\\b.{0,40}\\bmoeten\\b"
+    },
+    {
+     "w": "je zou ... kunnen",
+     "re": "\\bzou\\b.{0,40}\\bkunnen\\b"
+    },
+    {
+     "w": "overwegen",
+     "re": "\\b(overweeg|overweegt|overwegen|overwoog|overwogen)\\b"
+    },
+    {
+     "w": "per se",
+     "re": "\\bper se\\b"
+    },
+    {
+     "w": "verstandig",
+     "re": "\\b(on)?verstandig\\b"
+    },
+    {
+     "w": "omdat",
+     "re": "\\bomdat\\b"
+    }
+   ],
+   "min": 60,
+   "starters": [
+    "Goede vraag! Als ik jou was, ...",
+    "Je zou eerst moeten ...",
+    "Je zou ook ... kunnen ...",
+    "Een nieuwe auto is niet per se ...",
+    "Het lijkt me verstandig om ...",
+    "Heb je weleens overwogen om ...?"
+   ],
+   "model": "Goede vraag! Een nieuwe auto is niet per se beter, en hij is veel duurder. Je zou eerst moeten bedenken hoeveel je wilt uitgeven. Als je een tweedehands auto aanschaft, zou je hem door een garage kunnen laten controleren. Dat lijkt me verstandig, omdat je dan weet of er iets mis is. Heb je trouwens weleens overwogen om een deelauto te gebruiken? Dat is vaak goedkoper.",
+   "x": "Bij advies geven: zou ... moeten (advies) en zou ... kunnen (mogelijkheid). Geef altijd een reden met omdat of want."
+  },
+  {
+   "type": "spreken",
+   "title": "Vertel: wat doe jij voor het milieu?",
+   "q": "Een collega vraagt wat jij doet om duurzamer te leven. Vertel wat je doet en wat je in de toekomst nog zou willen doen. Typ wat je zou zeggen.",
+   "points": [
+    "Wat je nu al doet",
+    "Iets wat je moeilijk vindt",
+    "Wat je nog zou willen doen",
+    "Je mening over de huidige situatie"
+   ],
+   "words": [
+    {
+     "w": "zich inzetten voor",
+     "re": "\\bzet(ten)?\\b.{0,25}\\bin voor\\b|\\binzet(ten)?\\b.{0,25}\\bvoor\\b"
+    },
+    {
+     "w": "zonde",
+     "re": "\\bzonde\\b"
+    },
+    {
+     "w": "gaandeweg",
+     "re": "\\bgaandeweg\\b"
+    },
+    {
+     "w": "huidig",
+     "re": "\\bhuidige?\\b"
+    },
+    {
+     "w": "te maken hebben met",
+     "re": "\\bte maken\\b"
+    },
+    {
+     "w": "ik zou graag ... willen",
+     "re": "\\bzou\\b.{0,40}\\bwillen\\b"
+    },
+    {
+     "w": "zorgen baren",
+     "re": "\\bzorgen\\b"
+    }
+   ],
+   "min": 60,
+   "starters": [
+    "Ik probeer ...",
+    "Ik vind het zonde om ...",
+    "Gaandeweg ben ik ...",
+    "Wat ik moeilijk vind, is ...",
+    "Ik zou graag ... willen ...",
+    "De huidige situatie ..."
+   ],
+   "model": "Ik probeer zo veel mogelijk te fietsen en ik eet bijna geen vlees meer. Ik vind het zonde om eten weg te gooien, dus ik koop minder. Gaandeweg ben ik ook tweedehands kleding gaan kopen. Wat ik moeilijk vind, is vliegen, want mijn familie woont ver weg. Dat heeft natuurlijk te maken met waar ik vandaan kom. In de toekomst zou ik graag zonnepanelen willen hebben. De huidige situatie baart me wel zorgen, dus ik wil me ook in mijn buurt inzetten voor het milieu.",
+   "x": "Vertel over je eigen ervaring: wat je doet (presens), wat je deed (verleden tijd) en wat je zou willen (zou + willen)."
+  }
+ ]
 }

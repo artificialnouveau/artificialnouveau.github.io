@@ -1057,3 +1057,13 @@ body.no-timer .timer, body.no-timer .bm-fuse { visibility: hidden; }
 .sk-wl span { padding: 2px 8px; border-radius: 6px; font-size: 13px; }
 .wl-n { background: #eee; } .wl-b { background: #fbe9b7; } .wl-k { background: #c9ecd5; }
 .ty-lvl { margin-top: 4px; font-style: italic; }
+
+/* Op Niveau word frequency, styled like the book's register: vet (blue, bold) = top 2000, cursief = 2000 to 5000, normaal = rarer */
+.fq-w.fq-vet { color: #1f6f78; font-weight: 700; font-style: normal; }
+.fq-w.fq-cursief { font-weight: 400; font-style: italic; }
+.fq-w.fq-normaal { font-weight: 400; font-style: normal; }
+.fq-tag { display: inline-block; margin-left: .4em; padding: 0 .4em; border: 1px solid #ccc; border-radius: 3px; font-size: .75em; color: #555; white-space: nowrap; vertical-align: .1em; }
+.fq-tag.fq-vet { border-color: #1f6f78; color: #1f6f78; font-weight: 700; }
+.fq-tag.fq-cursief { font-style: italic; }
+.fq-legend { font-size: .85em; color: #555; }
+.fq-legend .fq-w { margin-right: .2em; }

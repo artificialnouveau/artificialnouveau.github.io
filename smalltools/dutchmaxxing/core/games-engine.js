@@ -47,10 +47,13 @@
     get(k) { return this.all()[k]; },
     mark(k, ok, helped) { const a = this.all(), n = a[k] || 0; a[k] = ok ? (helped ? n : Math.min(n + 1, 9)) : 0; store.set('games.wordlvl', a); },
   };
+  // new words come in the book's frequency order: vet (top 2000) first, then cursief, then normaal
+  const FREQ_LEGEND = '<p class="sk-cover fq-legend">Zoals in het boek: <b class="fq-w fq-vet">vet</b> = top 2000, <i class="fq-w fq-cursief">cursief</i> = 2000 tot 5000, <span class="fq-w fq-normaal">normaal</span> = minder vaak. Nieuwe woorden komen in die volgorde.</p>';
+  const FREQ_ORDER = it => ({ vet: 0, cursief: 1, normaal: 2 })[(it.pair || {}).freq] ?? 1;
   const isWordItem = it => !!(it.grad || it.zelfWord || it.kind === 'pair' || (it.kind === 'write' && it.pair));
   // a word you picked right twice comes as a typed question from now on (same question, you type the answer)
   function promoteWord(it) {
-    if (!it.grad || !it.pair || (WordLvl.get(it.key) || 0) < WORD_TYPE) return it;
+    if (!it.grad || !it.pair || it.noPromote || (WordLvl.get(it.key) || 0) < WORD_TYPE) return it;
     return Object.assign({}, it, { eng: 'typ', promoted: true, noHint: WordLvl.get(it.key) >= WORD_KNOWN });
   }
   // returns the cheer to float over the game: Goed! or a streak
@@ -166,12 +169,14 @@
       { title: 'Woorden H2 Sociaal', cover: true, sub: 'De woordenschat van Op Niveau H2 (online, fietsetiquette, sociaal gedrag): alleen de woorden en uitdrukkingen. Werkwoord + voorzetsel staat op een eigen kaart', parts: ['opniveau/h2-woorden', 'opniveau/h2-uitdrukkingen'] },
       { title: 'Woorden H3 Progressief', cover: true, sub: 'De woordenschat van Op Niveau H3: alleen de woorden en uitdrukkingen. Werkwoord + voorzetsel staat op een eigen kaart', parts: ['opniveau/h3-woorden', 'opniveau/h3-uitdrukkingen'] },
       { title: 'Woorden H4 Internationaal', cover: true, sub: 'De woordenschat van Op Niveau H4: alleen de woorden en uitdrukkingen. Werkwoord + voorzetsel staat op een eigen kaart', parts: ['opniveau/h4-woorden', 'opniveau/h4-uitdrukkingen'] },
-      { title: 'Woorden H5 Creatief', cover: true, soon: true, sub: 'De woordenschat van Op Niveau H5: alleen de woorden en uitdrukkingen. Werkwoord + voorzetsel staat op een eigen kaart', parts: ['opniveau/h5-woorden', 'opniveau/h5-uitdrukkingen'] },
+      { title: 'Woorden H5 Creatief', cover: true, sub: 'De woordenschat van Op Niveau H5: alleen de woorden en uitdrukkingen. Werkwoord + voorzetsel staat op een eigen kaart', parts: ['opniveau/h5-woorden', 'opniveau/h5-uitdrukkingen'] },
+      { title: 'Woorden H6 Duurzaam', cover: true, sub: 'De woordenschat van Op Niveau H6: alleen de woorden en uitdrukkingen. Werkwoord + voorzetsel staat op een eigen kaart', parts: ['opniveau/h6-woorden', 'opniveau/h6-uitdrukkingen'] },
       { title: 'Werkwoord + voorzetsel H1 Positief', sub: 'De werkwoorden met een vast voorzetsel uit Op Niveau H1: typ het voorzetsel', parts: ['opniveau/h1-voorzetsels'] },
       { title: 'Werkwoord + voorzetsel H2 Sociaal', sub: 'De werkwoorden met een vast voorzetsel uit Op Niveau H2: typ het voorzetsel', parts: ['opniveau/h2-voorzetsels'] },
       { title: 'Werkwoord + voorzetsel H3 Progressief', sub: 'De werkwoorden met een vast voorzetsel uit Op Niveau H3: typ het voorzetsel', parts: ['opniveau/h3-voorzetsels'] },
-      { title: 'Werkwoord + voorzetsel H4 Internationaal', sub: 'De werkwoorden met een vast voorzetsel uit Op Niveau H4: typ het voorzetsel', parts: ['opniveau/h4-voorzetsels'] },
-      { title: 'Werkwoord + voorzetsel H5 Creatief', soon: true, sub: 'De werkwoorden met een vast voorzetsel uit Op Niveau H5: typ het voorzetsel', parts: ['opniveau/h5-voorzetsels'] },
+      { title: 'Werkwoord + voorzetsel H4 Internationaal', sub: 'De werkwoorden met een vast voorzetsel uit Op Niveau H4: typ het voorzetsel, los en in de tekst van opdracht 45', parts: ['opniveau/h4-voorzetsels', 'vervoegen/h4-voorzetsels'] },
+      { title: 'Werkwoord + voorzetsel H5 Creatief', sub: 'De werkwoorden met een vast voorzetsel uit Op Niveau H5: typ het voorzetsel', parts: ['opniveau/h5-voorzetsels'] },
+      { title: 'Werkwoord + voorzetsel H6 Duurzaam', sub: 'De werkwoorden met een vast voorzetsel uit Op Niveau H6: typ het voorzetsel', parts: ['opniveau/h6-voorzetsels'] },
     ] },
     { group: 'Werkwoorden', rows: [
       { title: 'Scheidbare werkwoorden', sub: 'De vormen (kwam aan, is aangekomen, om aan te komen) en dezelfde werkwoorden in echte zinnen door elkaar, zodat je ziet waar het deeltje staat: hoofdzin, vraag, bijzin, met een modaal werkwoord, om ... te', parts: ['snelregels/scheidbaar'] },
@@ -205,7 +210,7 @@
       { title: 'Lezen B1', sub: 'Praktische teksten zoals op het B1-examen: een brief van de gemeente, huisregels, een advertentie, een bijsluiter. Vragen over wat er staat en wat je moet doen.', parts: ['lezen/praktisch'] },
       { title: 'Lezen B2', sub: 'Artikelen en meningen zoals op het B2-examen: hoofdgedachte, waar dit naar verwijst, signaalwoorden, de bedoeling van de schrijver.', parts: ['lezen/teksten'] },
       { title: 'Schrijven B1', sub: 'Schrijfopdrachten zoals op het B1-examen: een formulier invullen, een korte e-mail, zinnen afmaken. Getypt, met woorden tellen en een modelantwoord.', parts: ['examenopdracht/schrijven-b1'] },
-      { title: 'Schrijven B2', sub: 'Schrijfopdrachten zoals op het B2-examen: een formele e-mail, een samenvatting, een betoog. Getypt, met woorden tellen en een modelantwoord.', parts: ['examenopdracht/schrijven-b2', 'examenopdracht/h3-h4'] },
+      { title: 'Schrijven B2', sub: 'Schrijfopdrachten zoals op het B2-examen: een formele e-mail, een samenvatting, een betoog. Getypt, met woorden tellen en een modelantwoord.', parts: ['examenopdracht/schrijven-b2', 'examenopdracht/h3-h4', 'examenopdracht/h5-h6'] },
       { title: 'Spreken B1', sub: 'Zoals op het examen: je ziet een situatie, krijgt even bedenktijd en spreekt dan 30 seconden tot 1 minuut. Daarna een checklist en een voorbeeldantwoord.', parts: ['spreken/situatie', 'spreken/vertellen', 'spreken/advies', 'spreken/opdracht-b1'] },
       { title: 'Spreken B2', sub: 'Zoals op het examen: vergelijken, je mening geven en een standpunt verdedigen, met bedenktijd en 1,5 tot 2 minuten spreektijd. Daarna een checklist en een voorbeeldantwoord.', parts: ['spreken/vergelijken', 'spreken/mening', 'spreken/betoog', 'spreken/opdracht-b2'] },
       { title: 'Uitspraak', sub: 'Lastige klanken hardop lezen (ui, eu, ij / ei, sch, g) en een zin uit het Engels zelf zeggen: de browser luistert mee.', parts: ['spreken/voorlezen', 'spreken/vertalen'] },
@@ -214,22 +219,24 @@
       { title: 'Schrijven: zinnen en brieven', sub: 'Oefenen voor het schrijfexamen: twee zinnen tot één zin maken (hoewel, doordat, zodat), nominaliseren (door de stijging van), een zin formeel maken, en vaste zinnen voor brieven en e-mails', parts: ['schrijven/formeel', 'schrijven/brief', 'woordkoppel/brief', 'combineren/combineren', 'combineren/nominaliseren', 'combineren/formeler'] },
     ] },
     { group: 'Op Niveau', rows: [
-      // one card per chapter of the book: its words, idioms and verbs with a preposition, and the grammar of the chapter (H6 to come)
+      // one card per chapter of the book: its words, idioms and verbs with a preposition, and the grammar of the chapter
       { title: 'H1 Positief', sub: 'Karakter en positief denken; omdat / daarom, structuurwoorden, een wens met zou', parts: ['opniveau/h1-woorden', 'woordtypen/h1', 'opniveau/h1-uitdrukkingen', 'opniveau/h1-voorzetsels', 'conjuncties/reden', 'zinnenbouwer/voegwoorden', 'schrijven/signaalwoorden', 'zou/alle'] },
       { title: 'H2 Sociaal', sub: 'Online, fietsetiquette, sociaal gedrag; passief met modaal, er, zou', parts: ['opniveau/h2-woorden', 'woordtypen/h2', 'opniveau/h2-uitdrukkingen', 'opniveau/h2-voorzetsels', 'zou/alle', 'passief/modaal', 'er/er-of-niet', 'er/er-vz'] },
       { title: 'H3 Progressief', sub: 'Er in alle vormen, passief, waar + voorzetsel, argumenteren', parts: ['opniveau/h3-woorden', 'woordtypen/h3', 'opniveau/h3-uitdrukkingen', 'opniveau/h3-voorzetsels', 'werkwoordbaas/h3-onregelmatig', 'vervoegen/h3-zinnen', 'er/er-vz', 'er/verwijzen', 'zinnenbouwer/het-er', 'zinnenbouwer/er-splitsen', 'er/daar-vz', 'er/er-dat', 'grammatica/die-dat', 'passief/tijden', 'betoog/opbouw'] },
-      { title: 'H4 Internationaal', sub: 'Imperfectum, perfectum, plusquamperfectum, zou (irrealis), grafieken beschrijven', parts: ['opniveau/h4-woorden', 'woordtypen/h4', 'opniveau/h4-uitdrukkingen', 'opniveau/h4-voorzetsels', 'werkwoordbaas/h4-onregelmatig', 'vervoegen/h4-zinnen', 'werkwoordbaas/verleden', 'werkwoordbaas/plusquamperfectum', 'werkwoordrenner/welke-tijd', 'zou/alle', 'situaties/grafieken-cijfers', 'combinaties/grafiek'] },
+      { title: 'H4 Internationaal', sub: 'Imperfectum, perfectum, plusquamperfectum, zou (irrealis), grafieken beschrijven', parts: ['opniveau/h4-woorden', 'woordtypen/h4', 'opniveau/h4-uitdrukkingen', 'opniveau/h4-voorzetsels', 'werkwoordbaas/h4-onregelmatig', 'vervoegen/h4-zinnen', 'vervoegen/h4-voorzetsels', 'vervoegen/h4-vorm', 'werkwoordbaas/verleden', 'werkwoordbaas/plusquamperfectum', 'werkwoordrenner/welke-tijd', 'zou/alle', 'situaties/grafieken-cijfers', 'combinaties/grafiek'] },
       // review of H3 and H4 for the Party & taal lesson: vocabulary, verb + preposition and irregular verbs, mixed
       { title: 'Party & taal: herhaling H3 en H4', sub: 'Herhalingsopdracht: de woorden en uitdrukkingen van H3 en H4, werkwoorden met een vast voorzetsel en de onregelmatige werkwoorden (typ: koos, heeft gekozen). Daarna typ je zinnen af (vul in en vervoeg, met hint) en je eindigt met een examenopdracht: schrijven of spreken, getypt. Toets geeft 20 vragen zonder game over.', parts: ['opniveau/h3-woorden', 'opniveau/h4-woorden', 'opniveau/h3-uitdrukkingen', 'opniveau/h4-uitdrukkingen', 'opniveau/h3-voorzetsels', 'opniveau/h4-voorzetsels', 'werkwoordbaas/h3-onregelmatig', 'werkwoordbaas/h4-onregelmatig', 'vervoegen/h3-zinnen', 'vervoegen/h4-zinnen', 'woordtypen/h3', 'woordtypen/h4', 'examenopdracht/h3-h4'] },
-      { title: 'H5 Creatief', soon: true, sub: 'Als ik jou was, die / dat / waar, zou bij onzekere informatie', parts: ['opniveau/h5-woorden', 'woordtypen/h5', 'opniveau/h5-uitdrukkingen', 'opniveau/h5-voorzetsels', 'zou/alle', 'grammatica/die-dat'] },
-      { title: 'H6 Duurzaam', soon: true, sub: 'Voornaamwoordelijk bijwoord (erop, daarmee, waarover), chattaal, zou bij een advies, scheidbaar + zich + er. De woorden van H6 komen nog.', parts: ['er/er-vz', 'er/daar-vz', 'zinnen/chattaal', 'zou/alle', 'zinnenbouwer/scheidbaar-zich'] },
+      { title: 'H5 Creatief', sub: 'Betrekkelijk voornaamwoord (die, dat, wat, waarmee, met wie, waar), zou bij onzekere informatie', parts: ['opniveau/h5-woorden', 'woordtypen/h5', 'opniveau/h5-uitdrukkingen', 'opniveau/h5-voorzetsels', 'grammatica/die-dat', 'zou/alle'] },
+      { title: 'H6 Duurzaam', sub: 'Er, daar en hier bij scheidbare en wederkerende werkwoorden (Ik ga daar niet op in, Hij legt zich er niet bij neer), zou bij een advies, chattaal', parts: ['opniveau/h6-woorden', 'woordtypen/h6', 'opniveau/h6-uitdrukkingen', 'opniveau/h6-voorzetsels', 'zinnenbouwer/er-scheidbaar', 'er/er-vz', 'er/daar-vz', 'zinnenbouwer/scheidbaar-zich', 'zou/alle', 'zinnen/chattaal'] },
+      // review of H5 and H6, ending with an exam task (like the H3 and H4 review)
+      { title: 'Herhaling H5 en H6', sub: 'Herhalingsopdracht: de woorden en uitdrukkingen van H5 en H6, werkwoorden met een vast voorzetsel, die / dat / wat / waar en er bij scheidbare werkwoorden. Je eindigt met een examenopdracht: schrijven of spreken, getypt. Toets geeft 20 vragen zonder game over.', parts: ['opniveau/h5-woorden', 'opniveau/h6-woorden', 'opniveau/h5-uitdrukkingen', 'opniveau/h6-uitdrukkingen', 'opniveau/h5-voorzetsels', 'opniveau/h6-voorzetsels', 'woordtypen/h5', 'woordtypen/h6', 'grammatica/die-dat', 'zinnenbouwer/er-scheidbaar', 'examenopdracht/h5-h6'] },
     ] },
   ];
   const partOf = ref => { const [gid, tid] = ref.split('/'); const g = GAMES.find(x => x.id === gid); return { g, t: g && g.topics.find(x => x.id === tid) }; };
   // one score for several topics: all their recent answers together
   // CEFR level of each card, so you can see what to do first on the way to B2
   const CEFR = {
-    'H1 Positief': 'B2', 'H2 Sociaal': 'B2', 'H3 Progressief': 'B2', 'H4 Internationaal': 'B2', 'Party & taal: herhaling H3 en H4': 'B2', 'H5 Creatief': 'B2', 'H6 Duurzaam': 'B2',
+    'H1 Positief': 'B2', 'H2 Sociaal': 'B2', 'H3 Progressief': 'B2', 'H4 Internationaal': 'B2', 'Party & taal: herhaling H3 en H4': 'B2', 'H5 Creatief': 'B2', 'H6 Duurzaam': 'B2', 'Herhaling H5 en H6': 'B2', 'Woorden H6 Duurzaam': 'B2', 'Werkwoord + voorzetsel H6 Duurzaam': 'B2',
     'Woorden die op elkaar lijken': 'B1', 'Woorden per situatie': 'B1', 'Cijfers, grafieken en tabellen': 'B1', 'Spreken B1': 'B1', 'Spreken B2': 'B2', 'Uitspraak': 'A2',
     'Woordcombinaties': 'B2', 'Uitdrukkingen en vaste zinnen': 'B1', 'Schrijven B1': 'B1', 'Schrijven B2': 'B2',
     'De / het': 'A2', 'Meervoud': 'A2', 'Verkleinwoorden': 'A2', 'Woorden H1 Positief': 'B2', 'Scheidbare werkwoorden': 'B1', 'Is of was, zijn of waren?': 'A2', 'Werkwoord + voorzetsel H1 Positief': 'B2', 'Werkwoord + voorzetsel H2 Sociaal': 'B2', 'Werkwoord + voorzetsel H3 Progressief': 'B2', 'Werkwoord + voorzetsel H4 Internationaal': 'B2', 'Werkwoord + voorzetsel H5 Creatief': 'B2', 'Woorden H2 Sociaal': 'B2', 'Woorden H3 Progressief': 'B2', 'Woorden H4 Internationaal': 'B2', 'Woorden H5 Creatief': 'B2', 'Gebiedende wijs': 'A2', 'Voorzetsels van tijd en plaats': 'A2', 'Vraagwoorden en voornaamwoorden': 'A2', 'Waar staat niet?': 'A2', 'Werkwoordvormen maken': 'B1', 'Welke tijd gebruik je?': 'B1', 'Dictee': 'B1',
@@ -330,7 +337,7 @@
       const have = new Set(Cover.get(slug).keys.filter(k => all.some(it => it.key === k)));
       if (have.size >= total) have.clear(); // the whole list done: a new cycle
       Cover.set(slug, { keys: [...have], total, all: all.map(it => it.key) });
-      const lv = WordLvl.all(), fresh = shuffle(all.filter(it => !have.has(it.key))), old = shuffle(all.filter(it => have.has(it.key))).sort((x, y) => (lv[x.key] || 0) - (lv[y.key] || 0)); // then the weakest words
+      const lv = WordLvl.all(), fresh = shuffle(all.filter(it => !have.has(it.key))).sort((x, y) => FREQ_ORDER(x) - FREQ_ORDER(y)), old = shuffle(all.filter(it => have.has(it.key))).sort((x, y) => (lv[x.key] || 0) - (lv[y.key] || 0)); // then the weakest words
       out = fresh.concat(old).slice(0, per);
     } else out = takeTurns(lists, N);
     if (!hard && !test) out = out.map(promoteWord);
@@ -389,7 +396,7 @@
       const lv = WordLvl.all(); let nw = 0, busy = 0, known = 0;
       c.all.forEach(k => { const n = lv[k]; if (n == null) nw++; else if (n >= WORD_KNOWN) known++; else busy++; });
       return '<p class="sk-cover sk-wl"><span class="wl-n">Nieuw <b>' + nw + '</b></span><span class="wl-b">Bezig <b>' + busy + '</b></span><span class="wl-k">Zit erin <b>' + known + '</b></span></p>' +
-        '<p class="sk-cover">Elke ronde heeft ' + COVER_ROUND + ' woorden, eerst de woorden die je nog niet had. Twee keer goed gekozen? Dan typ je het woord voortaan zelf. Zit erin = vier keer goed, zonder hint.</p>';
+        '<p class="sk-cover">Elke ronde heeft ' + COVER_ROUND + ' woorden, eerst de woorden die je nog niet had. Twee keer goed gekozen? Dan typ je het woord voortaan zelf. Zit erin = vier keer goed, zonder hint.</p>' + FREQ_LEGEND;
     }
     return '<p class="sk-cover">' + (c.total ? 'Gezien: <b>' + Math.min(c.keys.length, c.total) + ' van ' + c.total + '</b> woorden. Elke ronde heeft ' + COVER_ROUND + ' woorden, eerst de woorden die je nog niet had.' : 'Elke ronde heeft ' + COVER_ROUND + ' woorden, eerst de woorden die je nog niet had.') + '</p>';
   }

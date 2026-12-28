@@ -980,6 +980,7 @@
       if (enShort.length > 42) enShort = enPlain.split(' / ')[0];
       return {
         kind: 'pair', key: 'voc:' + keyOf(v), nl: v.nl, en: v.en, enShort, example: v.example || '', exampleEn: v.example_en || '', pos: posOf(v.tags), tags: v.tags, note: v.note || '',
+        freq: v.freq || '', receptief: v.tags.includes('receptief'),
         q: '<b>' + esc(v.nl) + '</b> = ' + esc(v.en), x: (v.note ? esc(v.note) : '') + (v.example ? '<br><i>' + esc(v.example) + '</i>' : ''),
         rule: 'Woord: ' + v.nl,
       };
@@ -996,8 +997,8 @@
   }
 
   // Woorden per situatie: concrete words for describing a picture or understanding an exam text (data: thema_<id>)
-  // Op Niveau chapters (H6 comes when its words are in vocabulary.json)
-  const OP_NIVEAU = [[1, 'Positief'], [2, 'Sociaal'], [3, 'Progressief'], [4, 'Internationaal'], [5, 'Creatief']];
+  // Op Niveau chapters
+  const OP_NIVEAU = [[1, 'Positief'], [2, 'Sociaal'], [3, 'Progressief'], [4, 'Internationaal'], [5, 'Creatief'], [6, 'Duurzaam']];
   // Op Niveau irregular verbs per chapter: the lists Onregelmatige werkwoorden (H3 p.133, H4) plus the irregular
   // verbs inside the chapter's preposition list. [infinitief, imperfectum ev, mv, hulpwerkwoord, deelwoord, English, voorbeeld]
   const ONREG_OP_NIVEAU = {
@@ -1043,6 +1044,11 @@
       ['omgaan (met)', 'ging om', 'gingen om', 'is', 'omgegaan', 'to deal with', 'Hoe ging je om met de stress?'],
       ['omspringen (met)', 'sprong om', 'sprongen om', 'is', 'omgesprongen', 'to handle', 'Hij sprong zorgvuldig om met zijn spullen.'],
       ['in aanraking komen (met)', 'kwam in aanraking', 'kwamen in aanraking', 'is', 'in aanraking gekomen', 'to come into contact with', 'Op mijn werk kwam ik in aanraking met andere talen.'],
+      // opdracht 46
+      ['bedragen', 'bedroeg', 'bedroegen', 'heeft', 'bedragen', 'to amount to', 'De kosten bedroegen 525 euro.'],
+      ['onderhouden', 'onderhield', 'onderhielden', 'heeft', 'onderhouden', 'to maintain', 'Hij onderhield de tuin zelf.'],
+      ['opwinden', 'wond op', 'wonden op', 'heeft', 'opgewonden', 'to excite / to wind up', 'De kinderen waren erg opgewonden.'],
+      ['verzoeken', 'verzocht', 'verzochten', 'heeft', 'verzocht', 'to request', 'Ik verzocht hem om zachter te praten.'],
     ],
   };
   // ---------- the whole vocabulary list as typing practice ----------
@@ -1155,6 +1161,7 @@
   function wordTypeItems(vocab, verbs, filter, prefix) {
     const seen = new Set(), keyOf = seenKey(vocab);
     return vocab.filter(filter).map(v => {
+      if (v.tags.includes('receptief')) return null; // receptief words are only recognised, never typed
       if (!v.example || !v.nl || seen.has(v.nl + '|' + v.example) || /\.\.\./.test(v.nl) || /<|___/.test(v.example)) return null;
       const ex = v.example;
       for (const c of typeForms(v, verbs)) {
@@ -1387,6 +1394,10 @@
   }
   // a hidden word: a blank line in the question; the answer card shows the word in it (data-w, see games.css)
   const hideSpan = w => '<span class="q-hide" data-w="' + esc(w) + '" aria-label="leeg"></span>';
+  // Op Niveau marks each word: vet = among the 2000 most frequent words, cursief = 2000 to 5000, normaal = rarer
+  const FREQ = { vet: 'top 2000', cursief: '2000 tot 5000', normaal: 'boven 5000' };
+  const freqWord = p => '<b class="fq-w fq-' + (p.freq || 'none') + '">' + esc(p.nl) + '</b>';
+  const freqTag = p => p.receptief ? ' <span class="fq-tag fq-rec">receptief: alleen herkennen</span>' : p.freq ? ' <span class="fq-tag fq-' + p.freq + '">' + FREQ[p.freq] + '</span>' : '';
   function wordQuestions(pairs, use, verbs) {
     return pairs.map(p => {
       const u = use && use[p.nl];
@@ -1404,7 +1415,7 @@
       const firstSentence = ex => { const parts = String(ex || '').split(/<br\s*\/?>|\n|\s+\/\s+|(?<=[.!?])\s+(?=[A-Z])/); return parts.find(x => gapped(x, w)) || parts[0]; }; // one sentence, so a second one cannot give the word away
       // A word is a calm choice in normal play (grad: no timer) and typed in Zwaar (it.typed: in its example sentence, or from the English)
       // the explanation in parts: what it means, then the note one point per line (forms, related words), then how you use it
-      const x = '<ul class="x-list x-word"><li><b>' + esc(p.nl) + '</b> = ' + esc(p.en) + '</li>' + (p.use ? '' : noteBullets(p.note).map(t => '<li>' + esc(t) + '</li>').join('')) + '</ul>' + useHtml(p);
+      const x = '<ul class="x-list x-word"><li>' + freqWord(p) + ' = ' + esc(p.en) + freqTag(p) + '</li>' + (p.use ? '' : noteBullets(p.note).map(t => '<li>' + esc(t) + '</li>').join('')) + '</ul>' + useHtml(p);
       const g = kind !== 'phrase' && gapped(firstSentence(p.example), w);
       // asked from the English, the example sentence (and its English) goes under the answer, so you see the word in use
       const flat = t => String(t || '').replace(/<br\s*\/?>/g, '\n').replace(/<[^>]+>/g, '').trim();
@@ -1438,9 +1449,10 @@
       const enOf = t => { const l = t.toLowerCase(), m = [p, ...pool].find(z => z.nl.toLowerCase() === l || bareWord(z.nl).toLowerCase() === l); return m ? m.enShort || m.en : ''; };
       const gloss = o.map(t => [t, enOf(t) || GLOSS[glossKey(t)] || '']);
       // spell: the options show with letters missing; after the right pick you type the word in full (up to four words)
-      const target = inSentence ? a : bareWord(a), spell = /\p{L}{4}/u.test(target) && target.split(/\s+/).length <= 4 ? target : null;
+      // receptief: a word you only need to recognise, so no spelling step and it never turns into a typed question
+      const target = inSentence ? a : bareWord(a), spell = !p.receptief && /\p{L}{4}/u.test(target) && target.split(/\s+/).length <= 4 ? target : null;
       return {
-        kind: 'choice', grad: true, typed, spell, key: p.key, q, o: shuffle(o), a, pair: p, rule: p.rule, order: KIND_ORDER.indexOf(kind),
+        kind: 'choice', grad: true, typed, spell, noPromote: p.receptief, key: p.key, q, o: shuffle(o), a, pair: p, rule: p.rule, order: KIND_ORDER.indexOf(kind),
         // the sentence is in the question (with the word hidden): the answer card fills it in and gives the English, no second copy
         x: inSentence || ctx ? x : x + exLine, en: inSentence || ctx ? p.exampleEn || '' : '', gloss,
       };
@@ -2050,6 +2062,8 @@
         { id: 'bijzin-werkwoorden', label: 'Werkwoorden achteraan (B2)', build: d => orderItems(L(d.gram.bijzin_werkwoorden), 'bzw') },
         { id: 'afhangen-eens', label: 'Zinnen bouwen: afhangen van, het eens zijn', build: d => orderItems(L(d.gram.afh_eens_bouw), 'afhb') },
         { id: 'het-er-uitdr', label: 'Zinnen bouwen met vaste uitdrukkingen: het en er', build: d => orderItems(L(d.gram.het_er_bouw), 'hebw') },
+        // Op Niveau H6: er / daar with separable and reflexive verbs (Ik ga daar niet op in, Hij legt zich er niet bij neer)
+        { id: 'er-scheidbaar', label: 'Er en daar bij scheidbare en wederkerende werkwoorden: daar niet op in, zich er niet bij neer (H6)', build: d => orderItems(L(d.gram.er_scheidbaar), 'ers') },
         { id: 'twee-objecten', label: 'Twee objecten: ik geef het hem, ik geef hem het boek', build: d => orderItems(L(d.gram.twee_objecten), 'two') },
       ] },
     { id: 'grammatica', group: 'Zinnen', engine: 'bomb', title: 'Grammaticabom', sub: 'Relative pronouns, waar + preposition, possessives, hun/hen, zich, comparing, reported speech',
@@ -2127,6 +2141,7 @@
           { id: 'irrealis', label: 'Als ik ... had (irrealis)', use: 'Gebruik: niet echt (als ik ... had)', build: d => chooseItems(L(d.gram.zou_irrealis), 'zir') },
           { id: 'onzeker', label: 'Onzekere informatie', use: 'Gebruik: onzeker nieuws', build: d => chooseItems(L(d.gram.zou_onzeker), 'zon') },
           { id: 'advies', label: 'Een advies', use: 'Gebruik: een advies', build: d => chooseItems(L(d.gram.zou_advies), 'zad') },
+          { id: 'mogelijkheid', label: 'Een mogelijkheid (zou kunnen)', use: 'Gebruik: een mogelijkheid', build: d => chooseItems(L(d.gram.zou_mogelijkheid), 'zmo') },
           { id: 'zal', label: 'Zou of zal', use: 'Zou of zal?', build: d => chooseItems(L(d.gram.zou), 'zou') },
           { id: 'voorstel', label: 'Een voorstel of een afspraak die niet doorging', use: 'Gebruik: een voorstel of een afspraak', build: d => chooseItems(L(d.gram.zou_voorstel), 'zvs') },
         ], { zelf: d => zelfItems(d.gram.zelf_zou, 'zzou') }),
@@ -2210,8 +2225,9 @@
           { id: 'h' + n + '-woorden', label: 'H' + n + ' ' + name + ': woorden', build: words(d => pairItems(d.vocab, v => inCh(v) && !isIdiom(v) && !v.tags.some(isPrepTag))) },
           { id: 'h' + n + '-uitdrukkingen', label: 'H' + n + ' ' + name + ': uitdrukkingen', build: words(d => pairItems(d.vocab, v => inCh(v) && isIdiom(v) && !v.tags.some(isPrepTag))) },
           { id: 'h' + n + '-voorzetsels', label: 'H' + n + ' ' + name + ': werkwoord + voorzetsel', build: d => d.vocab.filter(v => inCh(v) && v.tags.some(isPrepTag)).map(v => {
-            const last = v.nl.split(' ').pop();
-            return PREPS.includes(last) && v.example ? prepItem(v.nl, last, v.example, v.en, v.example_en || '', 'onvz:' + v.nl, v.diff) : null;
+            const ws = v.nl.replace(/[()]/g, '').split(/\s+/), last = ws.filter(w => PREPS.includes(w)).pop();
+            const phrase = v.nl.replace(/[()]/g, '').replace(/\s+/g, ' ');
+            return last && v.example ? prepItem(phrase, last, v.example, v.en, v.example_en || '', 'onvz:' + v.nl, v.diff) : null;
           }).filter(Boolean) },
         ];
       }) },
@@ -2236,10 +2252,13 @@
         { id: 'is-was', label: 'Is of was, zijn of waren?', build: d => writeItems(L(d.gram.is_was), 'isw').map(it => Object.assign(it, { html: true, q: esc(it.q).replace('___', '<span class="q-gap">___</span>') + ' <span class="q-hint">' + esc(it.en) + '</span>' })) },
         { id: 'h3-zinnen', label: 'Op Niveau H3: vul in en vervoeg', build: d => vervoegItems(d.gram.zin_vervoegen_h3, 'vv3') },
         { id: 'h4-zinnen', label: 'Op Niveau H4: vul in en vervoeg', build: d => vervoegItems(d.gram.zin_vervoegen_h4, 'vv4') },
+        { id: 'h4-voorzetsels', label: 'Op Niveau H4: het voorzetsel in een tekst (opdracht 45)', build: d => writeItems(L(d.gram.vz_tekst_h4), 'vzt4') },
+        { id: 'h4-vorm', label: 'Op Niveau H4: verleden tijd of deelwoord? (opdracht 46)', build: d => writeItems(L(d.gram.vorm_h4), 'vm4') },
       ] },
     { id: 'examenopdracht', group: 'Examen', engine: 'opdracht', title: 'Examenopdracht', sub: 'A B2 writing or speaking task, typed: target words light up as you use them, word count, linking words, sentence starters and a model answer',
       topics: [
         { id: 'h3-h4', label: 'Op Niveau H3 en H4: schrijven en spreken (typen)', build: d => opdrachtItems(d.gram.examen_opdracht_h34, 'exo', d) },
+        { id: 'h5-h6', label: 'Op Niveau H5 en H6: schrijven en spreken (typen)', build: d => opdrachtItems(d.gram.examen_opdracht_h56, 'exo56', d) },
         { id: 'schrijven-b1', label: 'Schrijven B1: formulier, e-mail, zinnen afmaken', build: d => opdrachtItems(L(d.gram.examen_opdracht).filter(t => t.type === 'schrijven' && t.level === 'B1'), 'exs', d) },
         { id: 'schrijven-b2', label: 'Schrijven B2: formele e-mail, samenvatting, betoog', build: d => opdrachtItems(L(d.gram.examen_opdracht).filter(t => t.type === 'schrijven' && t.level === 'B2'), 'exs', d) },
       ] },
