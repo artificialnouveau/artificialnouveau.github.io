@@ -3646,7 +3646,9 @@
       "op-niveau-h2",
       "op-niveau-h2-general",
       "op-niveau-h3",
-      "op-niveau-h3-general"
+      "op-niveau-h3-general",
+      "online",
+      "op-niveau-h2-online"
     ],
     "level": "B2",
     "freq": "normaal"
@@ -4991,20 +4993,6 @@
       "houden-familie",
       "communicatie",
       "dagelijks"
-    ],
-    "level": "B2"
-  },
-  {
-    "nl": "onthouden",
-    "en": "to remember / to abstain from",
-    "note": "Ont- + houden. 'Onthoud dit!' = Remember this! Also: zich onthouden van = to abstain from",
-    "example": "Ik kan die naam maar niet onthouden.",
-    "example_en": "I just can't remember that name.",
-    "tags": [
-      "werkwoord",
-      "houden-familie",
-      "dagelijks",
-      "communicatie"
     ],
     "level": "B2"
   },
@@ -7616,25 +7604,6 @@
       "op-niveau-h1-personality"
     ],
     "level": "B2"
-  },
-  {
-    "nl": "verstandig",
-    "en": "sensible / wise",
-    "note": "",
-    "example": "Het is verstandig om een paraplu mee te nemen.",
-    "example_en": "It is sensible to take an umbrella.",
-    "tags": [
-      "bijvoeglijk",
-      "karakter",
-      "op-niveau",
-      "dagelijks",
-      "op-niveau-h1",
-      "op-niveau-h1-personality",
-      "op-niveau-h2",
-      "op-niveau-h2-general"
-    ],
-    "level": "B2",
-    "freq": "vet"
   },
   {
     "nl": "vitaal",
@@ -12098,8 +12067,8 @@
     "nl": "roepen",
     "en": "to call / to shout",
     "note": "Op Niveau H1. Riep, geroepen. Iemand roepen = to call someone. Herinneringen oproepen = to evoke memories",
-    "example": "De geur van vers brood roept herinneringen op aan mijn jeugd.",
-    "example_en": "The smell of fresh bread brings back memories of my childhood.",
+    "example": "Hij riep zijn hond, maar die kwam niet.",
+    "example_en": "He called his dog, but it didn't come.",
     "tags": [
       "werkwoord",
       "communicatie",
@@ -12173,7 +12142,7 @@
   {
     "nl": "afkopen",
     "en": "to buy off / to pay off",
-    "note": "Op Niveau H2 (receptief). Scheidbaar: kocht af, afgekocht. Iemand afkopen = to buy someone off. Schuld afkopen = to pay off a debt.",
+    "note": "Op Niveau H2 (receptief). Scheidbaar: kocht af, afgekocht. Iemand afkopen = to buy someone off. Een verzekering afkopen = to buy out with a lump sum. Een schuld aflossen = to pay off a debt.",
     "example": "Hij probeerde de getuige af te kopen.",
     "example_en": "He tried to buy off the witness.",
     "tags": [
@@ -12250,8 +12219,8 @@
     "nl": "buitengewoon",
     "en": "extraordinary / exceptionally",
     "note": "Op Niveau H2. Letterlijk 'buiten het gewone'. Positief of versterkend: buitengewoon mooi = exceptionally beautiful. Formeler dan 'heel'.",
-    "example": "Ze leverde buitengewoon werk af.",
-    "example_en": "She delivered exceptional work.",
+    "example": "Ze leverde buitengewoon goed werk af.",
+    "example_en": "She delivered exceptionally good work.",
     "tags": [
       "bijvoeglijk",
       "formeel",
@@ -12310,9 +12279,9 @@
   {
     "nl": "razen",
     "en": "to rage / to rant (also: to speed along)",
-    "note": "Op Niveau H2. Regelmatig: raasde, geraasd. Van woede razen = to rage with anger. Ook van beweging: de trein raast voorbij = the train speeds past.",
-    "example": "De directeur raasde door de telefoon.",
-    "example_en": "The director was ranting down the phone.",
+    "note": "Op Niveau H2. Regelmatig: raasde, geraasd. Razen en tieren = to rant and rave. Razend (van woede) = furious. Ook van beweging: de trein raast voorbij = the train speeds past.",
+    "example": "Hij raasde en tierde toen hij het nieuws hoorde.",
+    "example_en": "He ranted and raved when he heard the news.",
     "tags": [
       "werkwoord",
       "communicatie",
@@ -12359,7 +12328,7 @@
   {
     "nl": "kletsen",
     "en": "to chat / to chatter (also: to talk nonsense)",
-    "note": "Op Niveau H2. Informeel: gezellig praten, of onzin praten. Uit de school kletsen = to spill secrets. Neutraler dan leuteren.",
+    "note": "Op Niveau H2. Informeel: gezellig praten, of onzin praten. Neutraler dan leuteren. Let op: geheimen verklappen = uit de school klappen.",
     "example": "We hebben de hele avond zitten kletsen.",
     "example_en": "We sat chatting all evening.",
     "tags": [
@@ -12525,8 +12494,8 @@
   {
     "nl": "doorheen",
     "en": "through",
-    "note": "Op Niveau H2. Bijwoord, vaak gesplitst: ergens doorheen gaan = to go through something. Er doorheen zitten = to be exhausted / at the end of one's rope.",
-    "example": "Het was zwaar, maar we zijn er doorheen gekomen.",
+    "note": "Op Niveau H2. Bijwoord, vaak gesplitst: ergens doorheen gaan = to go through something. Erdoorheen zitten = to be exhausted / at the end of one's rope.",
+    "example": "Het was zwaar, maar we zijn erdoorheen gekomen.",
     "example_en": "It was tough, but we got through it.",
     "tags": [
       "bijwoord",
@@ -12598,7 +12567,7 @@
   {
     "nl": "raken",
     "en": "to hit / to touch / to become",
-    "note": "Op Niveau H2. Regelmatig: raakte, geraakt. Iemand raken = to touch/move someone emotionally. Ook hulpwerkwoord van verandering: zoekraken, kwijtraken = to get lost.",
+    "note": "Op Niveau H2. Regelmatig: raakte, heeft geraakt (hit), is geraakt (become). Iemand raken = to touch/move someone emotionally. Ook koppelwerkwoord van verandering (met zijn): gewond raken, in de war raken. Kwijtraken = to lose, zoekraken = to get lost.",
     "example": "De bal raakte de lat.",
     "example_en": "The ball hit the crossbar.",
     "tags": [
@@ -12608,22 +12577,6 @@
       "op-niveau-h2-general"
     ],
     "level": "B1"
-  },
-  {
-    "nl": "doordringen",
-    "en": "to penetrate / to sink in",
-    "note": "Op Niveau H2. Onregelmatig en scheidbaar: drong door, doorgedrongen. Tot iemand doordringen = to dawn on someone. Het drong pas later tot me door.",
-    "example": "Het nieuws drong langzaam tot haar door.",
-    "example_en": "The news slowly sank in for her.",
-    "tags": [
-      "werkwoord",
-      "scheidbaar",
-      "onregelmatig",
-      "op-niveau",
-      "op-niveau-h2",
-      "op-niveau-h2-general"
-    ],
-    "level": "B2"
   },
   {
     "nl": "wennen",
@@ -12665,24 +12618,11 @@
       "reflexief",
       "op-niveau",
       "op-niveau-h2",
-      "op-niveau-h2-general"
+      "op-niveau-h2-general",
+      "op-niveau-h2-online"
     ],
     "level": "B2",
     "freq": "vet"
-  },
-  {
-    "nl": "verslaafd",
-    "en": "addicted",
-    "note": "Op Niveau H2. Verslaafd zijn aan iets = to be addicted to something. Een verslaafde = an addict.",
-    "example": "Hij is verslaafd aan zijn telefoon.",
-    "example_en": "He is addicted to his phone.",
-    "tags": [
-      "bijvoeglijk",
-      "op-niveau",
-      "op-niveau-h2",
-      "op-niveau-h2-general"
-    ],
-    "level": "B2"
   },
   {
     "nl": "vertrouwen",
@@ -12783,7 +12723,8 @@
       "op-niveau-h2",
       "op-niveau-h2-idioom",
       "op-niveau-h4",
-      "op-niveau-h4-idioom"
+      "op-niveau-h4-idioom",
+      "op-niveau-h2-online"
     ],
     "level": "B1",
     "freq": "cursief"
@@ -12800,7 +12741,8 @@
       "formeel",
       "op-niveau",
       "op-niveau-h2",
-      "op-niveau-h2-idioom"
+      "op-niveau-h2-idioom",
+      "op-niveau-h2-online"
     ],
     "level": "B1",
     "freq": "normaal"
@@ -12808,7 +12750,7 @@
   {
     "nl": "om er even helemaal uit te zijn",
     "en": "to get away from it all",
-    "note": "Op Niveau H2 (idiomatisch). Ergens uit zijn = to be away from one's routine. Vaak over vakantie of een uitje. Eruit zijn = to have a break from daily life.",
+    "note": "Op Niveau H2 (idiomatisch). Er (even) uit zijn, eruit gaan = to get away for a bit, a break from daily life. Vaak over vakantie of een uitje. Let op: we zijn eruit = we have reached a decision.",
     "example": "De vakantie was er toch om er even helemaal uit te zijn?",
     "example_en": "Wasn't the holiday supposed to be about getting away from it all?",
     "tags": [
@@ -12817,20 +12759,6 @@
       "op-niveau",
       "op-niveau-h2",
       "op-niveau-h2-idioom"
-    ],
-    "level": "B1"
-  },
-  {
-    "nl": "wel eens",
-    "en": "sometimes / (have) ever",
-    "note": "Op Niveau H2. Vaste combinatie. In een vraag: heb je wel eens...? = have you ever...? In een bewering: ik doe dat wel eens = I do that sometimes / now and then.",
-    "example": "Heb je wel eens in Maastricht gewoond?",
-    "example_en": "Have you ever lived in Maastricht?",
-    "tags": [
-      "uitdrukking",
-      "op-niveau",
-      "op-niveau-h2",
-      "op-niveau-h2-general"
     ],
     "level": "B1"
   },
@@ -12978,8 +12906,8 @@
   {
     "nl": "waarden en normen",
     "en": "values and norms",
-    "note": "Op Niveau H2 (receptief). Vaste uitdrukking. Waarden = onderliggende principes (vrijheid, gelijkheid). Normen = concrete gedragsregels. Vaak in maatschappelijk debat.",
-    "example": "De discussie ging over de waarden en normen in de samenleving.",
+    "note": "Op Niveau H2 (receptief). Vaste uitdrukking, meestal in de volgorde normen en waarden. Waarden = onderliggende principes (vrijheid, gelijkheid). Normen = concrete gedragsregels. Vaak in maatschappelijk debat.",
+    "example": "De discussie ging over normen en waarden in de samenleving.",
     "example_en": "The discussion was about values and norms in society.",
     "tags": [
       "uitdrukking",
@@ -13279,9 +13207,9 @@
   {
     "nl": "iets waar je u tegen zegt",
     "en": "something seriously impressive / a force to be reckoned with",
-    "note": "Op Niveau H2 (idiomatisch). Letterlijk: iets dat zo indrukwekkend is dat je het beleefd aanspreekt met 'u'. Vaak met humor gebruikt voor een groot probleem of indrukwekkend iets.",
-    "example": "Die storm gisteren, dat was iets waar je u tegen zegt.",
-    "example_en": "That storm yesterday was something seriously impressive.",
+    "note": "Op Niveau H2 (idiomatisch). Letterlijk: iets wat zo indrukwekkend is dat je het beleefd aanspreekt met 'u'. Vaak met humor gebruikt voor een groot probleem of indrukwekkend iets.",
+    "example": "Dat was gisteren een storm waar je u tegen zegt.",
+    "example_en": "That was quite a storm yesterday.",
     "tags": [
       "uitdrukking",
       "idioom",
@@ -13310,7 +13238,7 @@
   },
   {
     "nl": "(on)verstandig",
-    "en": "(un)wise / (un)sensible",
+    "en": "(un)wise / (not) sensible",
     "note": "Op Niveau H2. Verstandig = wise. Onverstandig = unwise. Het is onverstandig om... = it's unwise to...",
     "example": "Het is <strong>verstandig</strong> om een paraplu mee te nemen.<br>Het is <strong>onverstandig</strong> om zonder licht te fietsen.<br>Een verstandig advies.<br>Het was verstandiger geweest om eerst te bellen.",
     "example_en": "It's <strong>wise</strong> to take an umbrella.<br>It's <strong>unwise</strong> to cycle without lights.<br>Sensible advice.<br>It would have been wiser to call first.",
@@ -13320,7 +13248,11 @@
       "op-niveau-h2",
       "op-niveau-h2-fietsetiquette",
       "op-niveau-h2-general",
-      "op-niveau-h2-kern"
+      "op-niveau-h2-kern",
+      "karakter",
+      "dagelijks",
+      "op-niveau-h1",
+      "op-niveau-h1-personality"
     ],
     "level": "B1",
     "freq": "cursief"
@@ -13330,7 +13262,7 @@
     "en": "to infer from / to deduce from",
     "note": "Op Niveau H2 (preposities). Scheidbaar: leidde af, afgeleid. Iets uit iets afleiden = to infer X from Y. Verschilt van 'afleiden' (= to distract).<br><br><strong>Structuur-checklist:</strong> [<em>af</em>] + [<em>leiden</em>] + [<em>uit</em>]. Prefix &rarr; einde. Werkwoord &rarr; positie 2. Voorzetsel blijft bij zijn naamwoord in het midden.<br>&bull; <strong>Pres:</strong> Ik <strong>LEID</strong> dat uit zijn woorden <strong>AF</strong>.<br>&bull; <strong>Perf (hebben):</strong> Ik <strong>HEB</strong> dat uit zijn woorden <strong>AFGELEID</strong>.<br>&bull; <strong>Modaal:</strong> Ik <strong>KAN</strong> dat uit zijn woorden <strong>AFLEIDEN</strong>.<br>&bull; <strong>Bijzin:</strong> ...dat ik dat uit zijn woorden <strong>AFLEID</strong>.",
     "example": "Uit zijn gedrag kun je afleiden dat hij gehaast is.<br><strong>Uit het feit dat</strong> ze niet kwam, kun je afleiden dat ze geen interesse heeft.<br>Uit deze cijfers leiden we af dat de economie groeit.",
-    "example_en": "From his behaviour you can infer that he is in a hurry.<br>You can certainly <strong>infer from the fact that</strong> she didn't come that she isn't interested.<br>From these figures we deduce that the economy is growing.",
+    "example_en": "From his behaviour you can infer that he is in a hurry.<br><strong>From the fact that</strong> she didn't come, you can infer that she isn't interested.<br>From these figures we deduce that the economy is growing.",
     "tags": [
       "werkwoord",
       "scheidbaar",
@@ -13371,8 +13303,8 @@
     "nl": "de afwijking",
     "en": "the deviation / abnormality",
     "note": "Op Niveau H2. Van afwijken. Een afwijking van de norm = a deviation from the norm.",
-    "example": "Er was een kleine afwijking in zijn rijgedrag.<br>Een afwijking van de norm.<br>Kleine afwijkingen zijn normaal.<br>Idiom: <strong>De afwijkingen horen erbij</strong> = deviations are part of it.",
-    "example_en": "There was a slight deviation in his driving behaviour.<br>A deviation from the norm.<br>Small deviations are normal.<br>Idiom: <strong>De afwijkingen horen erbij</strong> = deviations are part of it.",
+    "example": "Er was een kleine afwijking in zijn rijgedrag.<br>Een afwijking van de norm.<br>Kleine afwijkingen zijn normaal.",
+    "example_en": "There was a slight deviation in his driving behaviour.<br>A deviation from the norm.<br>Small deviations are normal.",
     "tags": [
       "zelfstandig",
       "de-woord",
@@ -13589,9 +13521,9 @@
   {
     "nl": "de troep",
     "en": "the mess / clutter",
-    "note": "Op Niveau H2. Informeel. Wat een troep! = what a mess! Ook: een troep dieren = a herd/pack (formal use).",
-    "example": "Wat een troep!<br>Ruim die troep op, we krijgen visite.<br>De troep op straat is schandelijk.<br>Formeel: <em>een troep dieren</em> = a herd/pack of animals.",
-    "example_en": "What a mess!<br>Clear up that mess. We've got visitors coming.<br>The mess on the street is disgraceful.<br>Formal: <em>een troep dieren</em> = a herd/pack of animals.",
+    "note": "Op Niveau H2. Informeel. Wat een troep! = what a mess! Andere betekenis: een troep dieren = a herd/pack.",
+    "example": "Wat een troep!<br>Ruim die troep op, we krijgen visite.<br>De troep op straat is schandelijk.<br>Andere betekenis: <em>een troep dieren</em> = a herd/pack of animals.",
+    "example_en": "What a mess!<br>Clear up that mess. We've got visitors coming.<br>The mess on the street is disgraceful.<br>Other meaning: <em>een troep dieren</em> = a herd/pack of animals.",
     "tags": [
       "zelfstandig",
       "de-woord",
@@ -13648,7 +13580,7 @@
     "nl": "verwarren",
     "en": "to confuse",
     "note": "Op Niveau H2. Regelmatig: verwarde, verward. X met Y verwarren = to confuse X with Y. Het verwarrende verkeerssignaal = the confusing traffic signal.",
-    "example": "De gebarentaal van de fietser verwarde me.",
+    "example": "De handgebaren van de fietser verwarden me.",
     "example_en": "The cyclist's hand signals confused me.",
     "tags": [
       "werkwoord",
@@ -13737,39 +13669,6 @@
     "freq": "cursief"
   },
   {
-    "nl": "(zich) beheersen",
-    "en": "to control / master (oneself or something)",
-    "note": "Op Niveau H2 (online). Regelmatig: beheerste, beheerst. Reflexief: zich beheersen = to control oneself. Een taal beheersen = to master a language.",
-    "example": "Je moet je beheersen op sociale media.",
-    "example_en": "You have to control yourself on social media.",
-    "tags": [
-      "werkwoord",
-      "reflexief",
-      "op-niveau",
-      "op-niveau-h2",
-      "op-niveau-h2-online"
-    ],
-    "level": "B2",
-    "freq": "vet"
-  },
-  {
-    "nl": "aanmaken",
-    "en": "to create (account) / to light (fire) / to make (sauce)",
-    "note": "Op Niveau H2 (online). Scheidbaar: maakte aan, aangemaakt. Een account aanmaken = to create an account. Een profiel aanmaken = to set up a profile.",
-    "example": "Je moet eerst een account aanmaken om in te loggen.",
-    "example_en": "You first have to create an account to log in.",
-    "tags": [
-      "werkwoord",
-      "scheidbaar",
-      "online",
-      "op-niveau",
-      "op-niveau-h2",
-      "op-niveau-h2-online"
-    ],
-    "level": "B2",
-    "freq": "normaal"
-  },
-  {
     "nl": "de beheersing",
     "en": "the control / mastery",
     "note": "Op Niveau H2 (online). Van beheersen. Zelfbeheersing = self-control. De beheersing verliezen = to lose control.",
@@ -13837,17 +13736,19 @@
   },
   {
     "nl": "doordringen tot",
-    "en": "to penetrate / to sink in (with someone)",
-    "note": "Op Niveau H2 (online). Scheidbaar: drong door, doorgedrongen. Tot iemand doordringen = to get through to someone. Het drong tot me door = it dawned on me.",
+    "en": "to sink in / to get through to someone",
+    "note": "Op Niveau H2. Onregelmatig en scheidbaar: drong door, is doorgedrongen. Tot iemand doordringen = to get through to someone. Het drong tot me door = it dawned on me.",
     "example": "Het drong eindelijk tot hem door dat hij verslaafd was aan zijn telefoon.",
-    "example_en": "It finally sank in that he was addicted to his phone.",
+    "example_en": "It finally dawned on him that he was addicted to his phone.",
     "tags": [
       "werkwoord",
       "scheidbaar",
       "voorzetsel",
       "op-niveau",
       "op-niveau-h2",
-      "op-niveau-h2-online"
+      "op-niveau-h2-online",
+      "onregelmatig",
+      "op-niveau-h2-general"
     ],
     "level": "B2",
     "freq": "vet"
@@ -13936,7 +13837,7 @@
   {
     "nl": "stapelen",
     "en": "to stack / to pile up",
-    "note": "Op Niveau H2 (online). Regelmatig: stapelde, gestapeld. Notificaties stapelen zich op = notifications pile up. Op elkaar stapelen = to stack on top of each other.",
+    "note": "Op Niveau H2 (online). Regelmatig: stapelde, gestapeld. Op elkaar stapelen = to stack on top of each other. Zich opstapelen (scheidbaar) = to pile up: notificaties stapelen zich op.",
     "example": "De berichten stapelden zich op in haar inbox.",
     "example_en": "The messages piled up in her inbox.",
     "tags": [
@@ -13947,21 +13848,6 @@
     ],
     "level": "B2",
     "freq": "normaal"
-  },
-  {
-    "nl": "staren",
-    "en": "to stare",
-    "note": "Op Niveau H2 (online). Regelmatig: staarde, gestaard. Naar een scherm staren = to stare at a screen. In het niets staren = to stare into space.",
-    "example": "Hij staarde urenlang naar zijn telefoon.",
-    "example_en": "He stared at his phone for hours.",
-    "tags": [
-      "werkwoord",
-      "op-niveau",
-      "op-niveau-h2",
-      "op-niveau-h2-online"
-    ],
-    "level": "B2",
-    "freq": "cursief"
   },
   {
     "nl": "tekortkomen",
@@ -13997,24 +13883,9 @@
     "freq": "vet"
   },
   {
-    "nl": "ter sprake komen / sprake (zijn) van",
-    "en": "to come up (in conversation) / to be a question of",
-    "note": "Op Niveau H2 (online). Vaste uitdrukkingen. Ter sprake komen = to come up in discussion. Er is sprake van = there is talk of / it concerns.",
-    "example": "Tijdens het debat kwam ook online verslaving ter sprake.",
-    "example_en": "Online addiction also came up during the debate.",
-    "tags": [
-      "uitdrukking",
-      "formeel",
-      "op-niveau",
-      "op-niveau-h2",
-      "op-niveau-h2-online"
-    ],
-    "level": "B1"
-  },
-  {
     "nl": "verslaafd zijn (aan)",
     "en": "to be addicted (to)",
-    "note": "Op Niveau H2 (online / preposities). Vast voorzetsel: aan. Verslaafd aan je telefoon zijn = to be addicted to your phone.",
+    "note": "Op Niveau H2 (online / preposities). Vast voorzetsel: aan. Verslaafd aan je telefoon zijn = to be addicted to your phone. Een verslaafde = an addict.",
     "example": "Steeds meer jongeren zijn verslaafd aan TikTok.",
     "example_en": "More and more young people are addicted to TikTok.",
     "tags": [
@@ -14025,7 +13896,9 @@
       "op-niveau-h2-online",
       "op-niveau-h2-preposities",
       "op-niveau-h3",
-      "op-niveau-h3-prep"
+      "op-niveau-h3-prep",
+      "bijvoeglijk",
+      "op-niveau-h2-general"
     ],
     "level": "B2",
     "freq": "normaal"
@@ -14220,8 +14093,8 @@
     "nl": "horen bij",
     "en": "to belong to / to be part of",
     "note": "Op Niveau H2 (preposities). Vast voorzetsel: bij. Bij iets horen = to belong to / fit with. Hij hoort bij ons = he belongs with us.",
-    "example": "Een goede telefoonhygiëne hoort bij gezond leven.",
-    "example_en": "Good phone hygiene is part of a healthy life.",
+    "example": "Een goede telefoonhygiëne hoort bij een gezonde leefstijl.",
+    "example_en": "Good phone hygiene is part of a healthy lifestyle.",
     "tags": [
       "werkwoord",
       "voorzetsel",
@@ -14384,7 +14257,7 @@
   {
     "nl": "staren naar",
     "en": "to stare at",
-    "note": "Op Niveau H2 (preposities). Vast voorzetsel: naar. Staarde, gestaard. Naar een scherm staren = to stare at a screen.",
+    "note": "Op Niveau H2 (preposities). Vast voorzetsel: naar. Staarde, gestaard. Naar een scherm staren = to stare at a screen. In het niets staren = to stare into space.",
     "example": "Hij staart de hele dag naar zijn telefoon.",
     "example_en": "He stares at his phone all day.",
     "tags": [
@@ -14392,7 +14265,8 @@
       "voorzetsel",
       "op-niveau",
       "op-niveau-h2",
-      "op-niveau-h2-preposities"
+      "op-niveau-h2-preposities",
+      "op-niveau-h2-online"
     ],
     "level": "B2",
     "freq": "normaal"
@@ -14454,7 +14328,7 @@
   {
     "nl": "aanmoedigen",
     "en": "to encourage / to cheer on",
-    "note": "Op Niveau H2. Scheidbaar: moedigde aan, aangemoedigd. Iemand aanmoedigen om iets te doen = to encourage someone to do something. Pairs with de aanmoediging (the encouragement).",
+    "note": "Op Niveau H2. Scheidbaar: moedigde aan, aangemoedigd. Iemand aanmoedigen om iets te doen = to encourage someone to do something. Hoort bij de aanmoediging (the encouragement).",
     "example": "Mijn ouders hebben mij altijd aangemoedigd om te studeren.",
     "example_en": "My parents have always encouraged me to study.",
     "tags": [
@@ -14484,7 +14358,7 @@
   {
     "nl": "allerlei",
     "en": "all kinds of / various",
-    "note": "Op Niveau H2. Onveranderlijk bijvoeglijk naamwoord; staat altijd voor zelfstandig naamwoord (geen verbuiging). Allerlei mensen / allerlei dingen. Synoniem: allerhande.",
+    "note": "Op Niveau H2. Onveranderlijk bijvoeglijk naamwoord. Het staat altijd voor een zelfstandig naamwoord (geen verbuiging). Allerlei mensen / allerlei dingen. Synoniem: allerhande.",
     "example": "Op de markt zijn er allerlei soorten kaas te koop.",
     "example_en": "There are all kinds of cheese for sale at the market.",
     "tags": [
@@ -14498,7 +14372,7 @@
   {
     "nl": "bemoedigend / bemoedigende",
     "en": "encouraging / comforting / heartening",
-    "note": "Op Niveau H2. Tegenwoordig deelwoord van bemoedigen (to comfort / to give heart), gebruikt als bijvoeglijk naamwoord. Verbogen vorm: bemoedigende (voor de-woorden, het-woorden met lidwoord, en meervoud). Bemoedigende woorden = encouraging words. Synoniemen: hoopgevend, geruststellend.",
+    "note": "Op Niveau H2. Tegenwoordig deelwoord van bemoedigen (to comfort / to give heart), gebruikt als bijvoeglijk naamwoord. Verbogen vorm: bemoedigende (bij de-woorden, in het meervoud en bij het-woorden na de, het, dit, dat, mijn enz.: het bemoedigende woord, maar een bemoedigend woord). Bemoedigende woorden = encouraging words. Synoniemen: hoopgevend, geruststellend.",
     "example": "Ze sprak bemoedigende woorden tegen het ontmoedigde team.",
     "example_en": "She spoke encouraging words to the discouraged team.",
     "tags": [
@@ -14513,8 +14387,8 @@
   },
   {
     "nl": "het betoog",
-    "en": "the argument / discourse / treatise",
-    "note": "Op Niveau H2. Het-woord, meervoud: betogen. Een uitgebreid pleidooi waarin iets verdedigd wordt. Een betoog houden = to give a speech / argument. Betogen (ww.) = to argue / to demonstrate. Komt van betogen = to argue.",
+    "en": "the argument / argumentative piece",
+    "note": "Op Niveau H2. Het-woord, meervoud: betogen. Een uitgebreid pleidooi waarin iets verdedigd wordt. Een betoog houden = to give a speech / argument. Betogen (ww.) = to argue, ook: to demonstrate (protest).",
     "example": "Zijn betoog over duurzaamheid was overtuigend.",
     "example_en": "His argument about sustainability was convincing.",
     "tags": [
@@ -14593,7 +14467,7 @@
   {
     "nl": "maf / maffe",
     "en": "crazy / weird / loopy",
-    "note": "Op Niveau H2. Informeel bijvoeglijk naamwoord. Verbogen vorm: maffe (voor de-woorden of meervoud). Een maffe vent = a weird guy. Synoniemen: gek, raar, idioot. Lichter en vriendelijker dan 'gek'.",
+    "note": "Op Niveau H2. Informeel bijvoeglijk naamwoord. Verbogen vorm: maffe (bij de-woorden, in het meervoud en bij het-woorden na het, dit, dat enz.). Een maffe vent = a weird guy. Synoniemen: gek, raar, idioot. Lichter en vriendelijker dan 'gek'.",
     "example": "Wat een maffe situatie! / Hij heeft maffe ideeën.",
     "example_en": "What a crazy situation! / He has weird ideas.",
     "tags": [
@@ -14652,7 +14526,7 @@
   {
     "nl": "navertellen",
     "en": "to retell / to recount",
-    "note": "Op Niveau H2. Scheidbaar: vertelde na, naverteld. Een verhaal navertellen = to retell a story. Vaak in onderwijscontext: leerlingen vertellen wat ze gehoord hebben na.",
+    "note": "Op Niveau H2. Scheidbaar: vertelde na, naverteld. Een verhaal navertellen = to retell a story. Vaak in onderwijscontext: leerlingen vertellen na wat ze gehoord hebben.",
     "example": "Kun je in eigen woorden navertellen wat er in de tekst stond?",
     "example_en": "Can you retell in your own words what the text said?",
     "tags": [
@@ -14666,8 +14540,8 @@
   },
   {
     "nl": "onthouden",
-    "en": "to remember (onthield, onthouden)",
-    "note": "Op Niveau H2 (onregelmatig). Onregelmatig: onthield, onthouden. Niet scheidbaar (onthoud, onthield, geen 'gehouden'). Iets uit het hoofd onthouden = to memorise something.",
+    "en": "to remember / to abstain from",
+    "note": "Op Niveau H2 (onregelmatig). Onregelmatig: onthield, heeft onthouden. Niet scheidbaar, geen extra ge- in het deelwoord. Onthoud dit! = Remember this! Zich onthouden van = to abstain from. Iets uit het hoofd leren = to memorise something.",
     "example": "Onthoud goed: rechts gaat voor.",
     "example_en": "Remember this well: traffic from the right has priority.",
     "tags": [
@@ -14675,7 +14549,10 @@
       "onregelmatig",
       "op-niveau",
       "op-niveau-h2",
-      "op-niveau-h2-onreg"
+      "op-niveau-h2-onreg",
+      "houden-familie",
+      "dagelijks",
+      "communicatie"
     ],
     "level": "B2"
   },
@@ -14791,7 +14668,7 @@
   {
     "nl": "verslagen",
     "en": "defeated / dejected (adj.) / reports (pl. n.)",
-    "note": "Op Niveau H2. Twee betekenissen: (1) bijvoeglijk: verslagen voelen = to feel defeated / crushed. (2) meervoud van het verslag = the reports. Voltooid deelwoord van verslaan (versloeg, verslagen) = to defeat.",
+    "note": "Op Niveau H2. Twee betekenissen: (1) bijvoeglijk: zich verslagen voelen = to feel defeated / crushed. (2) meervoud van het verslag = the reports. Voltooid deelwoord van verslaan (versloeg, verslagen) = to defeat.",
     "example": "Na het slechte nieuws keek hij verslagen. / De verslagen worden volgende week gepubliceerd.",
     "example_en": "After the bad news he looked dejected. / The reports will be published next week.",
     "tags": [
@@ -14839,7 +14716,7 @@
   {
     "nl": "aan de andere kant",
     "en": "on the other hand",
-    "note": "Op Niveau H2 (algemeen). Discoursemarkeerder voor contrast. Synoniem: <em>daarentegen</em> (formeler). Vaak gecombineerd met <em>enerzijds ... anderzijds</em> in geschreven taal. Letterlijk ook ruimtelijk: aan de andere kant van de straat.",
+    "note": "Op Niveau H2 (algemeen). Discoursemarkeerder voor contrast. Synoniem: <em>daarentegen</em> (formeler). Formeler alternatief: <em>enerzijds ... anderzijds</em> (= aan de ene kant ... aan de andere kant). Letterlijk ook ruimtelijk: aan de andere kant van de straat.",
     "example": "Het is duur, maar <strong>aan de andere kant</strong> is de kwaliteit uitstekend.<br>Aan de ene kant wil ik gaan, aan de andere kant ben ik moe.<br>Hij woont aan de andere kant van de stad.",
     "example_en": "It's expensive, but <strong>on the other hand</strong> the quality is excellent.<br>On the one hand I want to go, on the other hand I'm tired.<br>He lives on the other side of town.",
     "tags": [
@@ -14920,8 +14797,8 @@
     "nl": "deftig",
     "en": "refined / posh / dignified",
     "note": "Op Niveau H2 (algemeen). Bijvoeglijk. Verbogen: deftige. Comp.: deftiger. Een deftige buurt = a posh neighborhood. Deftig taalgebruik = formal/refined language.",
-    "example": "Hij heeft een deftiger toon dan zijn collega's.",
-    "example_en": "He has a posher tone than his colleagues.",
+    "example": "Ze wonen in een deftige buurt.",
+    "example_en": "They live in a posh neighbourhood.",
     "tags": [
       "bijvoeglijk",
       "karakter",
@@ -15110,7 +14987,7 @@
   {
     "nl": "ik moet snel weg",
     "en": "I have to leave quickly / I have to run",
-    "note": "Op Niveau H2 (algemeen). Spreektaal. <em>Weg</em> functioneert hier als richtingsbijwoord; het hoofdwerkwoord (gaan/lopen) wordt weggelaten, wat typisch is voor modale werkwoorden + richting in het Nederlands. Vergelijk: ik moet naar huis, ik moet ervandoor.",
+    "note": "Op Niveau H2 (algemeen). Spreektaal. <em>Weg</em> functioneert hier als richtingsbijwoord. Het hoofdwerkwoord (gaan, lopen) wordt weggelaten. Dat is typisch is voor modale werkwoorden + richting in het Nederlands. Vergelijk: ik moet naar huis, ik moet ervandoor.",
     "example": "Sorry, <strong>ik moet snel weg</strong>, ik heb een afspraak.<br>Hij moest snel weg na de vergadering.<br>We moeten zo weg, anders missen we de trein.",
     "example_en": "Sorry, <strong>I have to run</strong>, I have an appointment.<br>He had to leave quickly after the meeting.<br>We have to leave soon, or we'll miss the train.",
     "tags": [
@@ -15174,8 +15051,8 @@
     "nl": "de medeweggebruiker",
     "en": "fellow road user",
     "note": "Op Niveau H2 (algemeen). De-woord, mv. medeweggebruikers. Mede- (fellow) + weg + gebruiker. Iedereen die de weg deelt: fietsers, automobilisten, voetgangers.",
-    "example": "Houd rekening met andere medeweggebruikers.",
-    "example_en": "Be considerate of other road users.",
+    "example": "Houd rekening met je medeweggebruikers.",
+    "example_en": "Be considerate of your fellow road users.",
     "tags": [
       "zelfstandig",
       "de-woord",
@@ -15190,7 +15067,7 @@
   {
     "nl": "met behulp van",
     "en": "with the help of / by means of",
-    "note": "Op Niveau H2 (algemeen). Vaste voorzetseluitdrukking, iets formeel. Synoniem: <em>door middel van</em>. Wordt vaak gevolgd door een zelfstandig naamwoord + een <strong>om ... te</strong> of <strong>uit te</strong>-constructie die het doel uitdrukt. Niet te verwarren met <em>behulpzaam</em> (= helpful).",
+    "note": "Op Niveau H2 (algemeen). Vaste voorzetseluitdrukking, iets formeel, gevolgd door een zelfstandig naamwoord: met behulp van een woordenboek. Synoniem: <em>door middel van</em>. Niet te verwarren met <em>behulpzaam</em> (= helpful).",
     "example": "Ik probeer <strong>met behulp van details uit te vinden</strong> wat er gebeurd is.<br>Met behulp van een woordenboek begrijp ik de tekst beter.<br>De politie heeft de dader met behulp van camerabeelden geïdentificeerd.",
     "example_en": "I'm trying <strong>to work out with the help of details</strong> what happened.<br>With the help of a dictionary I understand the text better.<br>The police identified the perpetrator by means of camera footage.",
     "tags": [
@@ -15493,7 +15370,7 @@
   {
     "nl": "de tochten",
     "en": "the journeys / trips / outings",
-    "note": "Op Niveau H2 (algemeen). Meervoud van de tocht. Een tocht = a journey/trip, vaak te voet, op de fiets, of per boot. Lang en avontuurlijker dan 'reis'. Elfstedentocht = the famous 11-cities skating tour.",
+    "note": "Op Niveau H2 (algemeen). Meervoud van de tocht. Een tocht = a journey/trip, vaak te voet, op de fiets, of per boot. Vaak korter en actiever dan een reis. Elfstedentocht = the famous 11-cities skating tour.",
     "example": "We hebben mooie tochten gemaakt langs de Vecht.",
     "example_en": "We went on lovely trips along the Vecht.",
     "tags": [
@@ -15612,7 +15489,7 @@
   {
     "nl": "het vervoermiddel",
     "en": "the means of transport / vehicle",
-    "note": "Op Niveau H2 (algemeen). Het-woord, mv. vervoermiddelen. Vervoer (transport) + middel (means). Openbaar vervoermiddel = public transport. De fiets is een populair vervoermiddel in Nederland.",
+    "note": "Op Niveau H2 (algemeen). Het-woord, mv. vervoermiddelen. Vervoer (transport) + middel (means). Openbaar vervoer = public transport. De fiets is een populair vervoermiddel in Nederland.",
     "example": "Welk vervoermiddel gebruik je het meest?",
     "example_en": "Which means of transport do you use most?",
     "tags": [
@@ -15702,7 +15579,8 @@
       "frequentie",
       "op-niveau",
       "op-niveau-h2",
-      "op-niveau-h2-general"
+      "op-niveau-h2-general",
+      "uitdrukking"
     ],
     "level": "B1"
   },
@@ -15757,7 +15635,7 @@
   {
     "nl": "zich uiten",
     "en": "to express oneself / to show",
-    "note": "Op Niveau H2 (algemeen). Reflexief, regelmatig: uitte zich, heeft zich geuit. Zich uiten over iets = to express oneself about something. Pairs with de uiting (expression).",
+    "note": "Op Niveau H2 (algemeen). Reflexief, regelmatig: uitte zich, heeft zich geuit. Zich uiten over iets = to express oneself about something. Hoort bij de uiting (expression).",
     "example": "Hij uit zich vaak negatief over fietsers.<br>Ze uitte haar dankbaarheid in een lange brief.<br>Zich uiten over een onderwerp.<br>Past: hij uitte zich &middot; perfectum: hij heeft zich geuit.",
     "example_en": "He often speaks negatively about cyclists.<br>She expressed her gratitude in a long letter.<br>To express oneself on a subject.<br>Past: hij uitte zich, perfect: hij heeft zich geuit.",
     "tags": [
@@ -15805,8 +15683,8 @@
     "nl": "benaderen",
     "en": "to approach / to contact",
     "note": "Op Niveau H2. Iemand persoonlijk benaderen = to approach someone personally. Ook: een probleem benaderen = to approach a problem. Regular verb: benaderde, benaderd. Op Niveau H4: benaderd worden door = to be approached by.",
-    "example": "Je moet ieder lid persoonlijk benaderen om hen te motiveren.",
-    "example_en": "You have to approach each member personally to motivate them.",
+    "example": "Je moet alle leden persoonlijk benaderen om hen te motiveren.",
+    "example_en": "You have to approach all members personally to motivate them.",
     "tags": [
       "werkwoord",
       "op-niveau",

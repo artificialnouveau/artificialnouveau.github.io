@@ -67211,6 +67211,324 @@
    "x": "Een informele e-mail: Lieve ..., je-vorm, en Liefs aan het eind. Structuurwoorden (ten eerste, daarnaast, bovendien) maken de drie tips duidelijk."
   }
  ],
+ "examen_opdracht_h2": [
+  {
+   "type": "schrijven",
+   "title": "Reageren op een buurtforum: fietsers op de stoep",
+   "q": "Op het forum van je buurt schrijft iemand: 'Fietsers in onze straat houden zich nergens aan. Ze rijden over de stoep en door rood. Er moet veel strenger opgetreden worden!' Schrijf een reactie van ongeveer 100 woorden. Geef je mening, een voorbeeld uit je eigen ervaring en een oplossing.",
+   "points": [
+    "Reageer op het bericht: ben je het eens of oneens?",
+    "Een voorbeeld uit je eigen ervaring",
+    "Een oplossing, met een passieve zin met een modaal werkwoord (moet ... worden, kan ... worden)",
+    "Een slotzin"
+   ],
+   "min": 90,
+   "words": [
+    {
+     "w": "zich ergeren aan",
+     "re": "\\berger\\w*"
+    },
+    {
+     "w": "gevaarlijk",
+     "re": "\\b(levens)?gevaarlijk\\w*"
+    },
+    {
+     "w": "de voorrang",
+     "re": "\\bvoorrang\\b"
+    },
+    {
+     "w": "passief met modaal (moet ... worden)",
+     "re": "\\b(moet|moeten|kan|kunnen|mag|mogen|zou|zouden)\\b.{0,50}\\bworden\\b"
+    },
+    {
+     "w": "rekening houden met",
+     "re": "\\brekening\\b.{0,30}\\b(met|mee)\\b"
+    },
+    {
+     "w": "je gezonde verstand gebruiken",
+     "re": "\\bgezonde? verstand\\b"
+    },
+    {
+     "w": "op zich",
+     "re": "\\bop zich\\b"
+    }
+   ],
+   "starters": [
+    "Ik begrijp je ergernis, want ...",
+    "Op zich ben ik het met je eens, maar ...",
+    "Vorige week heb ik zelf meegemaakt dat ...",
+    "Volgens mij moet er vooral ... worden.",
+    "Als iedereen rekening houdt met ...",
+    "Kortom, ..."
+   ],
+   "model": "Ik begrijp je ergernis heel goed. Ik erger me er zelf ook aan als fietsers met hoge snelheid over de stoep rijden. Vorige week moest ik met mijn dochter opzij springen, omdat er een fietser vlak langs ons scheurde. Dat is gewoon levensgevaarlijk. Op zich ben ik het dus met je eens. Toch denk ik dat boetes alleen niet genoeg zijn. Volgens mij moet het fietspad in onze straat breder gemaakt worden, want het is nu veel te smal. Bovendien zou er een bord geplaatst kunnen worden. Maar het belangrijkste is dat iedereen zijn gezonde verstand gebruikt en rekening houdt met anderen, ook voetgangers die gewoon voorrang hebben op de stoep.",
+   "x": "Bij een reactie op een bericht noem je eerst wat de ander zegt, dan je mening met een voorbeeld en een oplossing. Een passieve zin met een modaal werkwoord (moet gemaakt worden) is typisch voor H2."
+  },
+  {
+   "type": "schrijven",
+   "title": "E-mail aan de gemeente: de fietsenstalling is altijd vol",
+   "q": "De fietsenstalling bij jouw station is elke ochtend vol. Fietsen staan overal op de stoep en je bent al een paar keer te laat op je werk gekomen. Schrijf een e-mail aan de gemeente van ongeveer 100 woorden. Beschrijf het probleem en doe een beleefd voorstel.",
+   "points": [
+    "Een formele aanhef en inleiding: wie ben je, waarom schrijf je",
+    "Beschrijf het probleem en de gevolgen",
+    "Doe een beleefd voorstel met zou(den) + kunnen / willen",
+    "Vraag om een reactie en sluit formeel af"
+   ],
+   "min": 90,
+   "words": [
+    {
+     "w": "de fietsenstalling",
+     "re": "\\bfietsenstalling\\w*"
+    },
+    {
+     "w": "zou ... kunnen / willen",
+     "re": "\\bzou(den)?\\b.{0,60}\\b(kunnen|willen)\\b"
+    },
+    {
+     "w": "passief met modaal (moet ... worden)",
+     "re": "\\b(moet|moeten|kan|kunnen|mag|mogen|zou|zouden)\\b.{0,50}\\bworden\\b"
+    },
+    {
+     "w": "de ergernis",
+     "re": "\\bergernis\\w*|\\berger\\w*"
+    },
+    {
+     "w": "er is sprake van",
+     "re": "\\bsprake\\b"
+    },
+    {
+     "w": "het voorstel",
+     "re": "\\bvoorst(el|ellen|ellen)\\b|\\bvoorstellen\\b"
+    },
+    {
+     "w": "daardoor",
+     "re": "\\bdaardoor\\b"
+    }
+   ],
+   "starters": [
+    "Geachte heer, mevrouw,",
+    "Ik schrijf u omdat ...",
+    "Elke ochtend is er sprake van ...",
+    "Daardoor ...",
+    "Zou de gemeente ... kunnen ...?",
+    "Ik zou het erg op prijs stellen als ...",
+    "Met vriendelijke groet,"
+   ],
+   "model": "Geachte heer, mevrouw,\n\nIk woon in Utrecht-Noord en ga elke dag met de fiets naar het station. Ik schrijf u omdat de fietsenstalling daar elke ochtend vol is.\n\nElke ochtend is er sprake van een groot tekort aan plekken: al om half acht is alles vol. Daardoor zetten veel mensen hun fiets op de stoep, wat tot ergernis en gevaarlijke situaties leidt. Zelf heb ik al drie keer mijn trein gemist, omdat ik lang naar een plek moest zoeken.\n\nIk heb daarom een voorstel. Zou de gemeente bij het station een tijdelijke stalling kunnen plaatsen? Daarnaast zouden fietsen die al weken niet gebruikt worden, verwijderd kunnen worden.\n\nIk zou het erg op prijs stellen als u op mijn e-mail reageert.\n\nMet vriendelijke groet,\n\nLeila Bakker",
+   "x": "Een formele e-mail: aanhef met Geachte, u in plaats van je, een duidelijk probleem en een beleefd voorstel met zou(den). Met een passieve zin (kunnen verwijderd worden) hoef je niet te zeggen wie het moet doen."
+  },
+  {
+   "type": "spreken",
+   "title": "Vertel: je schrok je kapot in het verkeer",
+   "q": "Een vriend vraagt: 'Heb jij weleens iets engs meegemaakt in het verkeer?' Vertel wat er gebeurde, hoe je je voelde en wat je ervan geleerd hebt. Gebruik de verleden tijd. Typ wat je zou zeggen.",
+   "points": [
+    "Waar en wanneer het gebeurde",
+    "Wat er precies gebeurde",
+    "Hoe je je voelde",
+    "Wat je ervan geleerd hebt"
+   ],
+   "min": 60,
+   "words": [
+    {
+     "w": "meemaken",
+     "re": "\\bmee(ge)?maak\\w*|\\bmeegemaakt\\b|\\b(maakte|maakten)\\b.{0,30}\\bmee\\b"
+    },
+    {
+     "w": "je kapot schrikken",
+     "re": "\\bkapot\\w*\\b.{0,15}\\bge?schr\\w*|\\bschr(ok|okken|ik|ikt)\\b.{0,20}\\bkapot\\b|\\bkapotgeschrokken\\b"
+    },
+    {
+     "w": "rechtsaf / linksaf slaan",
+     "re": "\\b(rechts|links)af\\b"
+    },
+    {
+     "w": "toeteren",
+     "re": "\\b(ge)?toeter\\w*"
+    },
+    {
+     "w": "in de war",
+     "re": "\\bin de war\\b"
+    },
+    {
+     "w": "haastige spoed is zelden goed",
+     "re": "\\bhaastige spoed\\b"
+    },
+    {
+     "w": "sindsdien",
+     "re": "\\bsindsdien\\b"
+    }
+   ],
+   "starters": [
+    "Ja, vorig jaar heb ik iets engs meegemaakt.",
+    "Ik fietste ... toen ...",
+    "Ineens ...",
+    "Ik heb me kapot geschrokken.",
+    "Ik was helemaal in de war.",
+    "Sindsdien ...",
+    "Haastige spoed is zelden goed."
+   ],
+   "model": "Ja, vorig jaar heb ik iets heel engs meegemaakt. Ik fietste 's ochtends naar mijn werk en ik had haast. Bij een kruispunt sloeg een vrachtwagen ineens rechtsaf. De chauffeur zag me niet en ik kon nog net op tijd remmen. Iemand achter me begon hard te toeteren. Ik heb me echt kapot geschrokken en ik was daarna nog een uur helemaal in de war. Sindsdien let ik veel beter op bij kruispunten en ga ik nooit naast een vrachtwagen staan. Haastige spoed is zelden goed.",
+   "x": "Bij het vertellen van een ervaring: de verleden tijd (fietste, sloeg, zag), tijdwoorden (ineens, daarna, sindsdien) en een paar vaste uitdrukkingen uit H2 (je kapot schrikken, haastige spoed is zelden goed)."
+  },
+  {
+   "type": "spreken",
+   "title": "Je mening: zijn we verslaafd aan onze telefoon?",
+   "q": "De examinator vraagt: 'Veel mensen kijken telkens op hun telefoon, ook tijdens een gesprek. Vindt u dat we verslaafd zijn aan onze telefoon? Geef uw mening en een voorbeeld.' Typ wat je zou zeggen.",
+   "points": [
+    "Je mening",
+    "Een argument",
+    "Een voorbeeld uit je eigen leven",
+    "Een conclusie"
+   ],
+   "min": 60,
+   "words": [
+    {
+     "w": "verslaafd zijn aan",
+     "re": "\\bverslaa?f\\w*|\\bverslaving\\w*"
+    },
+    {
+     "w": "telkens",
+     "re": "\\btelkens\\b"
+    },
+    {
+     "w": "overdrijven",
+     "re": "\\boverdr(ijf|ijft|ijven|eef|even)\\b|\\boverdreven\\b"
+    },
+    {
+     "w": "zich beheersen",
+     "re": "\\bbeheers\\w*|\\bbeheersing\\b"
+    },
+    {
+     "w": "afhankelijk zijn van",
+     "re": "\\bafhankelijk\\b"
+    },
+    {
+     "w": "tijd besteden aan",
+     "re": "\\bbeste(ed|edt|den|edde|edden)\\b"
+    },
+    {
+     "w": "staren naar",
+     "re": "\\bst(aar|aart|aren|aarde|aarden|eerde)\\b|\\bgestaard\\b"
+    }
+   ],
+   "starters": [
+    "Ik vind dat we ... (niet) ...",
+    "Ik wil niet overdrijven, maar ...",
+    "Bijvoorbeeld: ...",
+    "Zelf merk ik dat ...",
+    "Het is moeilijk om je te beheersen, omdat ...",
+    "Kortom, ..."
+   ],
+   "model": "Ik wil niet overdrijven, maar ik denk dat veel mensen inderdaad een beetje verslaafd zijn aan hun telefoon. In de trein zie je bijna iedereen naar een scherm staren. Zelf merk ik ook dat ik telkens even mijn berichten check, zelfs als ik met vrienden aan tafel zit. Het is moeilijk om je te beheersen, omdat je bang bent dat je iets mist. Bovendien zijn we voor ons werk en onze bankzaken steeds meer afhankelijk van de telefoon. Toch kun je er iets aan doen. Ik leg mijn telefoon nu 's avonds in een andere kamer, zodat ik meer tijd besteed aan mijn gezin. Kortom, de telefoon is handig, maar we moeten er bewust mee omgaan.",
+   "x": "Bij een mening geven: je mening, een argument, een voorbeeld en een conclusie. Met ik wil niet overdrijven, maar ... maak je je mening wat voorzichtiger."
+  },
+  {
+   "type": "schrijven",
+   "title": "Betoog: moeten telefoons in de klas verboden worden?",
+   "q": "Sinds kort zijn mobiele telefoons in veel Nederlandse klaslokalen verboden. Een krant vraagt lezers om hun mening. Schrijf een kort betoog van ongeveer 130 woorden: is een telefoonverbod op school een goed idee?",
+   "points": [
+    "Een inleiding met je standpunt",
+    "Twee argumenten, met structuurwoorden (ten eerste, bovendien)",
+    "Een tegenargument en je reactie daarop",
+    "Een conclusie met kortom",
+    "Gebruik minstens één passieve zin met een modaal werkwoord"
+   ],
+   "min": 120,
+   "words": [
+    {
+     "w": "passief met modaal (moet ... worden)",
+     "re": "\\b(moet|moeten|kan|kunnen|mag|mogen|zou|zouden)\\b.{0,50}\\bworden\\b"
+    },
+    {
+     "w": "afgeleid worden / afleiden",
+     "re": "\\baf(ge)?leid\\w*|\\bleid\\w*\\b.{0,20}\\baf\\b"
+    },
+    {
+     "w": "er is sprake van",
+     "re": "\\bsprake\\b"
+    },
+    {
+     "w": "verslaafd zijn aan",
+     "re": "\\bverslaa?f\\w*|\\bverslaving\\w*"
+    },
+    {
+     "w": "ten eerste",
+     "re": "\\bten eerste\\b"
+    },
+    {
+     "w": "bovendien",
+     "re": "\\bbovendien\\b"
+    },
+    {
+     "w": "de nadruk leggen op",
+     "re": "\\bnadruk\\b"
+    },
+    {
+     "w": "kortom",
+     "re": "\\bkortom\\b"
+    }
+   ],
+   "starters": [
+    "Ik ben ervan overtuigd dat ...",
+    "Ten eerste ...",
+    "Bovendien ...",
+    "Sommige mensen vinden dat ..., maar ...",
+    "Er moet ... worden.",
+    "Kortom, ..."
+   ],
+   "model": "Sinds kort mogen leerlingen hun telefoon in veel klaslokalen niet meer gebruiken. Ik vind dat een goed idee.\n\nTen eerste worden leerlingen veel minder afgeleid. Als je telefoon op tafel ligt, kijk je telkens even of er een bericht is, en dan ben je je concentratie kwijt. Bovendien is er bij veel jongeren sprake van een echte verslaving. Op school kunnen ze even een paar uur zonder.\n\nSommige mensen vinden dat de telefoon in de les ook nuttig kan zijn, bijvoorbeeld om iets op te zoeken. Dat klopt, maar daarvoor kan ook een laptop van school gebruikt worden. Bij een verbod ligt de nadruk weer op het leren en op elkaar.\n\nKortom, een telefoonverbod moet niet gezien worden als straf, maar als hulp om je beter te kunnen concentreren.",
+   "x": "Een betoog: standpunt, argumenten met structuurwoorden, een tegenargument met je reactie (dat klopt, maar ...) en een conclusie. Een passieve zin met een modaal (kan gebruikt worden) klinkt zakelijk."
+  },
+  {
+   "type": "spreken",
+   "title": "Een beleefd verzoek: de buren en hun fietsen in de gang",
+   "q": "Je buren zetten hun fietsen altijd in de gemeenschappelijke gang van jullie flat. Je kunt er bijna niet langs met je boodschappen. Je ziet de buurman op de trap. Vraag hem beleefd of het anders kan. Typ wat je zou zeggen.",
+   "points": [
+    "Begin vriendelijk",
+    "Leg het probleem uit",
+    "Doe een beleefd verzoek met zou(den)",
+    "Stel een oplossing voor"
+   ],
+   "min": 50,
+   "words": [
+    {
+     "w": "zou je ... willen / kunnen",
+     "re": "\\bzou(den)?\\b.{0,40}\\b(willen|kunnen)\\b"
+    },
+    {
+     "w": "ik zou het fijn vinden als",
+     "re": "\\bzou het\\b.{0,20}\\bvinden\\b"
+    },
+    {
+     "w": "de fietsenstalling",
+     "re": "\\bfietsenstalling\\w*"
+    },
+    {
+     "w": "rekening houden met",
+     "re": "\\brekening\\b.{0,30}\\b(met|mee)\\b"
+    },
+    {
+     "w": "op zich",
+     "re": "\\bop zich\\b"
+    },
+    {
+     "w": "vervelend",
+     "re": "\\bvervelend\\w*"
+    }
+   ],
+   "starters": [
+    "Hoi, heb je even?",
+    "Ik wil je iets vragen.",
+    "Op zich vind ik het niet erg, maar ...",
+    "Zou je ... willen ...?",
+    "Ik zou het fijn vinden als ...",
+    "Misschien kunnen we ...",
+    "Bedankt voor je begrip!"
+   ],
+   "model": "Hoi, heb je even? Ik wil je iets vragen. Op zich vind ik het niet erg dat jullie de fietsen binnen zetten, maar de gang is nu zo vol dat ik er met mijn boodschappen bijna niet langs kan. Dat is best vervelend. Zou je de fietsen misschien in de fietsenstalling achter de flat willen zetten? Of zouden we er samen voor kunnen zorgen dat er in elk geval een pad vrij blijft? Ik zou het fijn vinden als we een beetje rekening met elkaar houden. Bedankt voor je begrip!",
+   "x": "Bij een beleefd verzoek: begin vriendelijk, leg het probleem uit zonder te verwijten en gebruik zou(den) + willen / kunnen. Op zich vind ik het niet erg, maar ... maakt je kritiek zachter."
+  }
+ ],
  "zin_vervoegen_h2": [
   {
    "q": "Uit zijn antwoord ___ dat hij geen zin had.",
@@ -67267,7 +67585,7 @@
     "haast je je"
    ],
    "show": "haast jij je",
-   "x": "<b>zich haasten</b>: stam <b>haast</b>. In een vraag eerst het werkwoord, dan <b>jij</b>, dan <b>je</b>: haast jij je. De stam eindigt al op -t, er komt geen extra -t bij.",
+   "x": "<b>zich haasten</b>: stam <b>haast</b>. In een vraag eerst het werkwoord, dan <b>jij</b>, dan <b>je</b>: haast jij je. Na inversie met jij komt er nooit een -t bij (de stam eindigt hier toevallig al op -t).",
    "en": "Why are you rushing like that? We have plenty of time.",
    "rule": "Vraag: inversie + wederkerend werkwoord"
   },
@@ -67300,7 +67618,7 @@
     "gooiden"
    ],
    "show": "gooiden",
-   "x": "<b>gooien naar</b> is regelmatig: gooide, gooiden (meervoud), heeft gegooid. 't kofschip: ooi is geen kofschip-letter, dus -de.",
+   "x": "<b>gooien naar</b> is regelmatig: gooide, gooiden (meervoud), heeft gegooid. 't kofschip: de stam gooi eindigt op i, geen kofschip-letter, dus -de.",
    "en": "The demonstrators threw stones at the police.",
    "rule": "Zwak werkwoord: -de / -den"
   },
@@ -67328,7 +67646,7 @@
    "rule": "Imperfectum regelmatig: -de"
   },
   {
-   "q": "De winkelierster legde uit dat het verbod niet voor eigen klanten ___.",
+   "q": "De winkelierster legde uit dat het verbod niet voor haar eigen klanten ___.",
    "br": "gelden · imperfectum",
    "a": [
     "gold"
@@ -67346,10 +67664,13 @@
     "heb mij kapot geschrokken",
     "heb me kapotgeschrokken",
     "ben me kapot geschrokken",
-    "ben mij kapot geschrokken"
+    "ben mij kapot geschrokken",
+    "heb mij kapotgeschrokken",
+    "ben me kapotgeschrokken",
+    "ben mij kapotgeschrokken"
    ],
    "show": "heb me kapot geschrokken",
-   "x": "<b>schrikken</b> gaat met zijn (ik ben geschrokken), maar wederkerend <b>zich kapot schrikken</b> gaat meestal met <b>hebben</b>: ik heb me kapot geschrokken. Me staat direct na het hulpwerkwoord.",
+   "x": "<b>schrikken</b> gaat met zijn (ik ben geschrokken). Wederkerend <b>zich kapot schrikken</b> kan met <b>hebben</b> of <b>zijn</b>, hebben hoor je het meest: ik heb me kapot geschrokken. Me staat direct na het hulpwerkwoord.",
    "en": "I got the fright of my life when that car suddenly turned right.",
    "rule": "Zich kapot schrikken: hebben + geschrokken"
   },
@@ -67380,7 +67701,9 @@
    "br": "jij · dat ook weleens meemaken · perfectum",
    "a": [
     "Heb jij dat ook weleens meegemaakt",
-    "Heb je dat ook weleens meegemaakt"
+    "Heb je dat ook weleens meegemaakt",
+    "Heb jij dat ook wel eens meegemaakt",
+    "Heb je dat ook wel eens meegemaakt"
    ],
    "show": "Heb jij dat ook weleens meegemaakt",
    "x": "<b>meemaken</b> = to experience. Deelwoord: mee + ge + maakt = <b>meegemaakt</b>. Vraag: <b>Heb jij</b> ... meegemaakt?",

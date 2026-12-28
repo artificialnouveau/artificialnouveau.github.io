@@ -2295,6 +2295,7 @@
     { id: 'examenopdracht', group: 'Examen', engine: 'opdracht', title: 'Examenopdracht', sub: 'A B2 writing or speaking task, typed: target words light up as you use them, word count, linking words, sentence starters and a model answer',
       topics: [
         { id: 'h1', label: 'Op Niveau H1: schrijven en spreken (typen)', build: d => opdrachtItems(d.gram.examen_opdracht_h1, 'exo1', d) },
+        { id: 'h2', label: 'Op Niveau H2: schrijven en spreken (typen)', build: d => opdrachtItems(d.gram.examen_opdracht_h2, 'exo2', d) },
         { id: 'h3-h4', label: 'Op Niveau H3 en H4: schrijven en spreken (typen)', build: d => opdrachtItems(d.gram.examen_opdracht_h34, 'exo', d) },
         { id: 'h5-h6', label: 'Op Niveau H5 en H6: schrijven en spreken (typen)', build: d => opdrachtItems(d.gram.examen_opdracht_h56, 'exo56', d) },
         { id: 'schrijven-b1', label: 'Schrijven B1: formulier, e-mail, zinnen afmaken', build: d => opdrachtItems(L(d.gram.examen_opdracht).filter(t => t.type === 'schrijven' && t.level === 'B1'), 'exs', d) },
