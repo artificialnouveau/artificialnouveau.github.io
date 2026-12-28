@@ -479,7 +479,7 @@
   // topics already grouped by meaning keep their own groups (verb families, signal words)
   const RULE_FIRST = new Set(['combinaties', 'schrijven']);
   const THEME_ORDER = ['4', '3', '2', '11', '1', '7', '5', '6', '8', '9', '10', '12'];
-  const cutLabs = labs => (labs.length > 4 ? labs.slice(0, 4).join(' · ') + ' · meer' : labs.join(' · '));
+  const cutLabs = labs => labs.join(' · ');
   function deelGroups(items, data, gid) {
     // first choice: themes by meaning, when nearly every item has one
     if (!RULE_FIRST.has(gid)) {
@@ -518,16 +518,16 @@
       const { g, t } = partOf(ref); if (!t) return;
       let items = []; try { items = itemsFor(g, data, t.id); } catch (e) {}
       items = items.filter(it => it.kind !== 'opdracht' && !seen.has(it.key) && seen.add(it.key));
-      if (items.length) { total += items.length; topics.push({ lab: shortLab(t, g.id), gid: g.id, items }); }
+      if (items.length) { total += items.length; topics.push({ lab: shortLab(t, g.id), gid: g.id, ref: g.id + '/' + t.id, items }); }
     });
     const delen = [];
     if (total > DEEL_FROM) {
       let pack = null;
-      const flush = () => { if (pack) { delen.push({ lab: cutLabs(pack.labs), grp: '', items: pack.items }); pack = null; } };
+      const flush = () => { if (pack) { delen.push({ lab: cutLabs(pack.labs), grp: '', ref: pack.ref, items: pack.items }); pack = null; } };
       topics.forEach(tp => {
         if (tp.items.length <= DEEL_MAX) {
           if (pack && pack.items.length + tp.items.length > DEEL_MAX) flush();
-          pack = pack || { labs: [], items: [] }; pack.labs.push(tp.lab); pack.items = pack.items.concat(tp.items);
+          pack = pack || { labs: [], items: [], ref: tp.ref }; pack.labs.push(tp.lab); pack.items = pack.items.concat(tp.items);
           return;
         }
         flush();
@@ -548,11 +548,12 @@
         const packed = [];
         units.forEach(u => { const last = packed[packed.length - 1]; if (last && last.items.length + u.items.length <= DEEL_MAX && (last.items.length < 40 || u.items.length < 40)) { last.labs.push(u.lab); last.items = last.items.concat(u.items); } else packed.push({ labs: [u.lab], items: u.items }); });
         if (packed.length > 1 && packed[packed.length - 1].items.length < 20) { const t = packed.pop(), l = packed[packed.length - 1]; l.labs.push(...t.labs); l.items = l.items.concat(t.items); }
-        packed.forEach(u => delen.push({ lab: cutLabs(u.labs), grp: tp.lab, items: u.items }));
+        packed.forEach(u => delen.push({ lab: cutLabs(u.labs), grp: tp.lab, ref: tp.ref, items: u.items }));
       });
       flush();
     }
     delen.forEach(d => { d.keys = new Set(d.items.map(it => it.key)); });
+    delen.topics = topics;
     delenCache.set(slug, delen);
     return delen;
   }
@@ -560,14 +561,22 @@
     const row = ALL_ROWS().find(r => slugOf(r.title) === box.dataset.delen); if (!row) return;
     let data; try { data = await loadAll(); await themesReady(); } catch (e) { return; }
     const delen = cardDelen(row, data);
-    if (!delen.length) { box.innerHTML = ''; return; }
-    const line = (d, i) => { const c = trackCounts(d.items); return '<li><a class="btn btn-small btn-ghost" href="#/kaart/' + box.dataset.delen + '/deel/' + (i + 1) + '">Deel ' + (i + 1) + '</a> <span class="sk-deel-lab">' + esc(d.lab) + '</span> <span class="hf-seen"><b>' + c.had + '</b>/' + c.total + ' gezien</span></li>'; };
+    const regel = ref => ref ? '<a class="btn btn-small btn-ghost" href="#/regels/' + ref + '">Regel</a>' : '';
+    if (!delen.length) {
+      // a small card with several parts: each part on its own line, to play alone
+      const tps = delen.topics || [];
+      if (tps.length < 2) { box.innerHTML = ''; return; }
+      box.innerHTML = '<p class="sk-delen-h"><b>Onderdelen</b> (speel er één los):</p><ol class="sk-delen-l">' + tps.map(tp => { const c = trackCounts(tp.items);
+        return '<li><span class="sk-deel-lab">' + esc(tp.lab) + '</span> <span class="hf-seen"><b>' + c.had + '</b>/' + c.total + ' gezien</span> <a class="btn btn-small" href="#/spel/' + tp.ref + '">Speel</a> ' + regel(tp.ref) + '</li>'; }).join('') + '</ol>';
+      return;
+    }
+    const line = (d, i) => { const c = trackCounts(d.items); return '<li><span class="sk-deel-lab"><b>Deel ' + (i + 1) + '</b> ' + esc(d.lab) + '</span> <span class="hf-seen"><b>' + c.had + '</b>/' + c.total + ' gezien</span> <a class="btn btn-small" href="#/kaart/' + box.dataset.delen + '/deel/' + (i + 1) + '">Speel</a> ' + regel(d.ref) + '</li>'; };
     // consecutive delen of one subtopic form a group; a group of more than 3 is folded
     const groups = [];
     delen.forEach((d, i) => { const last = groups[groups.length - 1]; if (last && d.grp && last.grp === d.grp) last.list.push([d, i]); else groups.push({ grp: d.grp, list: [[d, i]] }); });
-    box.innerHTML = '<p class="sk-delen-h"><b>Of oefen in delen</b> (hooguit ' + DEEL_MAX + ' vragen per deel):</p>' + groups.map(gr => {
+    box.innerHTML = '<p class="sk-delen-h"><b>Onderdelen</b> (hooguit ' + DEEL_MAX + ' vragen per deel, speel er één los):</p>' + groups.map(gr => {
       const lis = gr.list.map(([d, i]) => line(d, i)).join('');
-      if (!gr.grp || gr.list.length === 1) return '<ol class="sk-delen-l">' + (gr.grp && gr.list.length === 1 ? lis.replace('<span class="sk-deel-lab">', '<span class="sk-deel-lab">' + esc(gr.grp) + ': ') : lis) + '</ol>';
+      if (!gr.grp || gr.list.length === 1) return '<ol class="sk-delen-l">' + (gr.grp && gr.list.length === 1 ? lis.replace('</b> ', '</b> ' + esc(gr.grp) + ': ') : lis) + '</ol>';
       const n = gr.list.reduce((a, [d]) => a + d.items.length, 0);
       const head = '<b>' + esc(gr.grp) + '</b> (' + gr.list.length + ' delen, ' + n + ' vragen)';
       return gr.list.length > 3 ? '<details class="sk-delen-g"><summary>' + head + '</summary><ol class="sk-delen-l">' + lis + '</ol></details>' : '<p class="sk-delen-gh">' + head + '</p><ol class="sk-delen-l">' + lis + '</ol>';
@@ -767,7 +776,7 @@
       '<span class="hf-seen" data-seen="' + esc(slugOf(e.r.title)) + '" title="Vragen van deze oefening die je minstens één keer hebt gehad, van alle vragen van deze oefening"></span>' +
       '<span class="hf-lab"><button type="button" class="hf-name" aria-expanded="false" title="Wat is deze oefening?">' + esc(e.row) + '</button> ' + cefrBadge(e.row) + (sub ? '<span class="hc-game">' + sub + '</span>' : '') + '</span>' +
       '<a class="btn btn-small" href="' + cardHref(e.r) + '">Speel</a><a class="btn btn-small btn-ghost" href="#/regels/' + e.r.parts[0] + '">Regel</a>' +
-      '<div class="hf-desc" hidden>' + whatHtml(e.r) + '<p>' + esc(e.r.sub || '') + '</p></div></li>';
+      '<div class="hf-desc" hidden>' + whatHtml(e.r) + '<p>' + esc(e.r.sub || '') + '</p><div class="sk-delen" data-delen="' + esc(slugOf(e.r.title)) + '"></div></div></li>';
   }
   // Per groep: a foldable section per group, inside it the topics under their card (De / het, Woorden per situatie ...).
   // Cards go A2, B1, B2; within a level they keep the sort order of their first topic (weakest first); folded groups are remembered.
@@ -844,6 +853,7 @@
     const b = e.target.closest && e.target.closest('.hf-name'); if (!b) return;
     const d = b.closest('li').querySelector('.hf-desc'); if (!d) return;
     d.hidden = !d.hidden; b.setAttribute('aria-expanded', String(!d.hidden));
+    const dbox = d.querySelector('.sk-delen'); if (!d.hidden && dbox) fillDelen(dbox);
   });
   document.addEventListener('toggle', e => {
     const d = e.target;
