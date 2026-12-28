@@ -1433,6 +1433,36 @@
     return '<div class="x-use x-vs"><span class="x-use-h">Het verschil:</span>' + rows.map(r => '<div class="vs-row"><b>' + esc(r.w) + '</b> ' + esc(r.pat || '') +
       r.ex.map(e => '<br>' + esc(e[0]) + (e[1] ? ' <i>(' + esc(e[1]) + ')</i>' : '')).join('') + '</div>').join('') + (set && set.note ? '<div class="vs-row vs-note">' + esc(set.note) + '</div>' : '') + '</div>';
   }
+  // How close another entry is as a wrong option: look-alike first, then the same shape and size, so the options
+  // look like real competitors (anders kom je niet vooruit vs daar kom je ver mee, not vs op zich). Only entries from the list.
+  const FUNC_W = new Set(['je', 'jij', 'ik', 'het', 'er', 'niet', 'geen', 'zich', 'iets', 'iemand', 'wel', 'maar', 'dan', 'dat', 'zo', 'nog', 'al', 'op', 'aan', 'in', 'uit', 'van', 'met', 'voor', 'over', 'te']);
+  const phraseShape = t => {
+    const w = bareWord(t).toLowerCase().split(/\s+/), lex = typeof VLEX !== 'undefined' && VLEX.ready ? VLEX : null;
+    // a verb expression: an infinitive at the end, or before a last preposition (de voorkeur geven aan)
+    const last = w[w.length - 1], verbAt = lex && (lex.inf.has(last) || PREPS.includes(last) && w.length >= 2 && lex.inf.has(w[w.length - 2]));
+    if (verbAt && !w.some(x => /^(ik|je|jij|hij|ze|we|u)$/.test(x))) return 'inf';
+    if (/^(de|het|een)$/.test(w[0])) return 'np';
+    if (w.some(x => /^(ik|je|jij|hij|zij|ze|we|wij|u|het|dat|dit)$/.test(x)) && lex && w.some(x => { const f = lex.fin.get(x); return f && [...f.kinds].some(k => k !== 'en'); })) return 'clause';
+    if (PREPS.includes(w[0])) return 'pp';
+    return 'other';
+  };
+  const chapterTag = o => (o.tags || []).find(t => /^op-niveau-h\d+$/.test(t)) || '';
+  function closeness(p, o, kind) {
+    let sc = looksAlike(p.nl, o.nl) * 2;
+    const ch = chapterTag(p); if (ch && ch === chapterTag(o)) sc += 2;
+    if (kind === 'phrase') {
+      const a = bareWord(p.nl).toLowerCase().split(/\s+/), b = bareWord(o.nl).toLowerCase().split(/\s+/);
+      if (phraseShape(p.nl) === phraseShape(o.nl)) sc += 6;
+      sc -= 2 * Math.abs(a.length - b.length);
+      const B = new Set(b); sc += 2 * a.filter(x => FUNC_W.has(x) && B.has(x)).length;
+      const idi = x => (x.tags || []).some(t => /idioom|uitdrukking/.test(t)); if (idi(p) === idi(o)) sc += 1;
+    } else {
+      if (p.pos && p.pos === o.pos) sc += 3;
+      if (kind === 'noun' && /^(de|het) /i.test(p.nl) && p.nl.split(' ')[0].toLowerCase() === o.nl.split(' ')[0].toLowerCase()) sc += 1;
+      sc -= Math.abs(bareWord(p.nl).length - bareWord(o.nl).length) / 3;
+    }
+    return sc;
+  }
   function wordQuestions(pairs, use, verbs, vsSets) {
     return pairs.map(p => {
       const u = use && use[p.nl];
@@ -1444,9 +1474,11 @@
       // a phrase inside another (dat valt mee / daar valt het mee) is the same expression, not a look-alike
       const neg = t => content(t, true).some(w => /^(niet|geen)$/.test(w));
       const within = (a, b) => { if (neg(a) !== neg(b)) return false; const B = new Set(content(b, true)); const A = content(a, true); return A.length > 0 && A.every(w => B.has(w)); };
+      // every candidate ranked by closeness; the wrong options come from the closest few (in random order, so it varies)
       const scored = shuffle(alike).filter(o => ![...meaningWords(o.en)].some(w => mine.has(w)) && !(kind === 'phrase' && (within(p.nl, o.nl) || within(o.nl, p.nl))))
-        .map(o => ({ o, s: looksAlike(p.nl, o.nl) })).filter(x => x.s > 0).sort((x, y) => y.s - x.s);
-      const others = shuffle(scored.slice(0, 5).map(x => x.o));
+        .map(o => ({ o, s: closeness(p, o, kind) })).sort((x, y) => y.s - x.s);
+      const bar = scored.length > 1 ? scored[1].s - 2 : -Infinity; // only options about as close as the second best
+      const others = shuffle(scored.filter(x => x.s >= bar).slice(0, 4).map(x => x.o));
       const firstSentence = ex => { const parts = String(ex || '').split(/<br\s*\/?>|\n|\s+\/\s+|(?<=[.!?])\s+(?=[A-Z])/); return parts.find(x => gapped(x, w)) || parts[0]; }; // one sentence, so a second one cannot give the word away
       // A word is a calm choice in normal play (grad: no timer) and typed in Zwaar (it.typed: in its example sentence, or from the English)
       // the explanation in parts: what it means, then the note one point per line (forms, related words), then how you use it
