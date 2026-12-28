@@ -1154,3 +1154,9 @@ body.no-timer .timer, body.no-timer .bm-fuse { visibility: hidden; }
 .hf-seen b { font-weight: 800; }
 .hf-total { font-size: 14px; margin: 0 0 10px; cursor: help; }
 .hf-total .tr-good { color: #0a7d5a; } .hf-total .tr-bad { color: var(--mondrian-red); }
+.sk-delen-h { margin: 8px 0 4px; font-size: 14px; }
+.sk-delen-l { list-style: none; padding: 0; margin: 0 0 8px; display: grid; gap: 4px; }
+.sk-delen-l li { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 13px; }
+.sk-deel-lab { flex: 1 1 200px; }
+.sk-delen-g { margin: 4px 0; } .sk-delen-g > summary { cursor: pointer; font-size: 13px; margin-bottom: 4px; }
+.sk-delen-gh { font-size: 13px; margin: 6px 0 4px; }

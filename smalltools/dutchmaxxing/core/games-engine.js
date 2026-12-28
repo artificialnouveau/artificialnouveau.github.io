@@ -411,7 +411,103 @@
       '. Na elk goed antwoord komt een vraag later terug (1, 3, 7, 14, 30, 60 dagen). Dan zit hij erin.</span></div>' +
       (n ? '<a class="btn btn-go" href="#/herhaal">Herhaal (' + Math.min(n, SRS_ROUND) + ')</a>' : '') + '</section>';
   }
-  async function startCard(slug, hard, testKind) {
+  // A card with more than 150 questions is also offered in parts (delen) of at most 100: per subtopic, a big subtopic by
+  // its own groups (the rule: zwakke werkwoorden, stellen met een voorvoegsel, met op / aan) or by word type (werkwoorden,
+  // bijvoeglijke naamwoorden ...), a group still over 100 alphabetically. Small neighbours are packed together.
+  const DEEL_MAX = 100, DEEL_FROM = 150, delenCache = new Map();
+  const POS_LAB = { verb: 'Werkwoorden', adj: 'Bijvoeglijke naamwoorden', noun: 'Zelfstandige naamwoorden', adv: 'Bijwoorden en verbindingswoorden', phrase: 'Uitdrukkingen' };
+  // a short name for a subtopic: 'H4 Internationaal: woorden' gives 'woorden', 'Signaalwoorden: welk woord ...' gives 'Signaalwoorden'
+  const shortLab = (t, gid) => {
+    if (gid === 'woordtypen') return 'woorden typen in de zin';
+    const l = String(t.label || '').replace(/^Op Niveau /, '').trim(), m = /^(H\d[^:]*):\s*(.+)$/.exec(l);
+    return (m ? m[2] : l.split(':')[0]).replace(/\s*\(.*$/, '').trim();
+  };
+  // the word an item is about, for the a-z split (the key holds it: voc:aanraken, imp:eten)
+  const sortText = it => String(it.key || '').replace(/^[^:]*:/, '').replace(/^(de|het|zich|een) /i, '').replace(/^[^a-zà-ÿ]+/i, '').toLowerCase();
+  const cutLabs = labs => (labs.length > 3 ? labs.slice(0, 3).join(', ') + ' en meer' : labs.join(', '));
+  function deelGroups(items, data) {
+    const rules = items.map(it => String(it.rule || '').replace(/<[^>]+>/g, '').trim());
+    const nRules = new Set(rules).size;
+    if (nRules >= 2 && nRules <= items.length / 4) {
+      const m = new Map(); items.forEach((it, i) => { const k = rules[i] || 'overige'; (m.get(k) || m.set(k, []).get(k)).push(it); }); return m;
+    }
+    // word lists: by word type (from the word itself or from the vocabulary)
+    const vpos = new Map(); (data.vocab || []).forEach(v => { if (v.nl && !vpos.has(v.nl.toLowerCase())) vpos.set(v.nl.toLowerCase(), v.tags || []); });
+    const posOf = it => {
+      const p = it.pair || (it.typed && it.typed.pair) || it;
+      if (p.pos && POS_LAB[p.pos]) return p.pos;
+      const w = String(p.nl || String(it.key || '').replace(/^\w+:/, '')).toLowerCase(), tags = vpos.get(w) || p.tags || [];
+      if (/\s/.test(w.replace(/^(de|het|zich) /, ''))) return 'phrase';
+      if (tags.includes('werkwoord')) return 'verb'; if (tags.includes('bijvoeglijk')) return 'adj'; if (tags.includes('zelfstandig') || /^(de|het) /.test(w)) return 'noun';
+      if (tags.some(t => /bijwoord|connector|signaalwoord/.test(t))) return 'adv';
+      return /en$/.test(w) ? 'verb' : 'adv';
+    };
+    const m = new Map(); items.forEach(it => { const k = POS_LAB[posOf(it)]; (m.get(k) || m.set(k, []).get(k)).push(it); });
+    // one word type that has nearly everything (a verb drill): no split by word type
+    return m.size > 1 && Math.max(...[...m.values()].map(l => l.length)) < items.length * 0.9 ? m : new Map([['', items]]);
+  }
+  // delen: [{ lab, grp, items, keys }]; a big subtopic gives its own group of delen, small subtopics are packed together
+  function cardDelen(row, data) {
+    const slug = slugOf(row.title); if (delenCache.has(slug)) return delenCache.get(slug);
+    const seen = new Set(), topics = [];
+    let total = 0;
+    row.parts.forEach(ref => {
+      const { g, t } = partOf(ref); if (!t) return;
+      let items = []; try { items = itemsFor(g, data, t.id); } catch (e) {}
+      items = items.filter(it => it.kind !== 'opdracht' && !seen.has(it.key) && seen.add(it.key));
+      if (items.length) { total += items.length; topics.push({ lab: shortLab(t, g.id), items }); }
+    });
+    const delen = [];
+    if (total > DEEL_FROM) {
+      let pack = null;
+      const flush = () => { if (pack) { delen.push({ lab: cutLabs(pack.labs), grp: '', items: pack.items }); pack = null; } };
+      topics.forEach(tp => {
+        if (tp.items.length <= DEEL_MAX) {
+          if (pack && pack.items.length + tp.items.length > DEEL_MAX) flush();
+          pack = pack || { labs: [], items: [] }; pack.labs.push(tp.lab); pack.items = pack.items.concat(tp.items);
+          return;
+        }
+        flush();
+        const items = tp.items.slice().sort((a, b) => (a.key < b.key ? -1 : a.key > b.key ? 1 : 0));
+        const units = [];
+        [...deelGroups(items, data)].sort((a, b) => a[0].localeCompare(b[0], 'nl')).forEach(([glab, list]) => {
+          list = list.slice().sort((a, b) => sortText(a).localeCompare(sortText(b), 'nl'));
+          const n = Math.ceil(list.length / DEEL_MAX), size = Math.ceil(list.length / n);
+          for (let k = 0; k < n; k++) {
+            const part = list.slice(k * size, (k + 1) * size); if (!part.length) continue;
+            const az = n > 1 ? sortText(part[0]).charAt(0) + ' tot ' + sortText(part[part.length - 1]).charAt(0) : '';
+            units.push({ lab: [glab, az].filter(Boolean).join(', ') || tp.lab, items: part });
+          }
+        });
+        // small neighbouring groups of one subtopic go together (Bijwoorden with Uitdrukkingen)
+        const packed = [];
+        units.forEach(u => { const last = packed[packed.length - 1]; if (last && last.items.length + u.items.length <= DEEL_MAX && (last.items.length < 40 || u.items.length < 40)) { last.labs.push(u.lab); last.items = last.items.concat(u.items); } else packed.push({ labs: [u.lab], items: u.items }); });
+        packed.forEach(u => delen.push({ lab: cutLabs(u.labs), grp: tp.lab, items: u.items }));
+      });
+      flush();
+    }
+    delen.forEach(d => { d.keys = new Set(d.items.map(it => it.key)); });
+    delenCache.set(slug, delen);
+    return delen;
+  }
+  async function fillDelen(box) {
+    const row = ALL_ROWS().find(r => slugOf(r.title) === box.dataset.delen); if (!row) return;
+    let data; try { data = await loadAll(); } catch (e) { return; }
+    const delen = cardDelen(row, data);
+    if (!delen.length) { box.innerHTML = ''; return; }
+    const line = (d, i) => { const c = trackCounts(d.items); return '<li><a class="btn btn-small btn-ghost" href="#/kaart/' + box.dataset.delen + '/deel/' + (i + 1) + '">Deel ' + (i + 1) + '</a> <span class="sk-deel-lab">' + esc(d.lab) + '</span> <span class="hf-seen"><b>' + c.had + '</b>/' + c.total + ' gezien</span></li>'; };
+    // consecutive delen of one subtopic form a group; a group of more than 3 is folded
+    const groups = [];
+    delen.forEach((d, i) => { const last = groups[groups.length - 1]; if (last && d.grp && last.grp === d.grp) last.list.push([d, i]); else groups.push({ grp: d.grp, list: [[d, i]] }); });
+    box.innerHTML = '<p class="sk-delen-h"><b>Of oefen in delen</b> (hooguit ' + DEEL_MAX + ' vragen per deel):</p>' + groups.map(gr => {
+      const lis = gr.list.map(([d, i]) => line(d, i)).join('');
+      if (!gr.grp || gr.list.length === 1) return '<ol class="sk-delen-l">' + (gr.grp && gr.list.length === 1 ? lis.replace('<span class="sk-deel-lab">', '<span class="sk-deel-lab">' + esc(gr.grp) + ': ') : lis) + '</ol>';
+      const n = gr.list.reduce((a, [d]) => a + d.items.length, 0);
+      const head = '<b>' + esc(gr.grp) + '</b> (' + gr.list.length + ' delen, ' + n + ' vragen)';
+      return gr.list.length > 3 ? '<details class="sk-delen-g"><summary>' + head + '</summary><ol class="sk-delen-l">' + lis + '</ol></details>' : '<p class="sk-delen-gh">' + head + '</p><ol class="sk-delen-l">' + lis + '</ol>';
+    }).join('');
+  }
+  async function startCard(slug, hard, testKind, deel) {
     const test = testKind ? testOf(testKind, slug) : null;
     const row = test ? { title: test.title, parts: [...new Set(test.rows.flatMap(r => r.parts))] } : ALL_ROWS().find(r => slugOf(r.title) === slug && !r.soon);
     if (!row) { location.hash = '#/'; return; }
@@ -434,15 +530,20 @@
     // a group test spreads over the cards first (a card with 15 topics does not take over), then over each card's topics
     const N = test ? TEST_N[testKind] : 15;
     const oneTask = l => (l[0] && l[0].engine === 'opdracht' ? l.slice(0, 1) : l); // one exam task, so the round keeps its length
-    const lists = (test && testKind === 'groep' ? test.rows.map(r => takeTurns(r.parts.map(partList).map(oneTask).filter(l => l.length), 99)) : row.parts.map(partList).map(oneTask)).filter(l => l.length);
+    let lists = (test && testKind === 'groep' ? test.rows.map(r => takeTurns(r.parts.map(partList).map(oneTask).filter(l => l.length), 99)) : row.parts.map(partList).map(oneTask)).filter(l => l.length);
+    // one part (deel) of a big card: only its questions
+    const dl = !test && deel ? cardDelen(row, data)[deel - 1] : null;
+    if (deel && !dl) { location.hash = '#/'; return; }
+    if (dl) lists = lists.map(l => l.filter(it => dl.keys.has(it.key))).filter(l => l.length);
     // a word list card: 15 words per round, words you have not had yet first
     const cover = !test && row.cover;
     let out;
     if (cover) {
       const all = lists.flat(), total = all.length, per = Math.min(COVER_ROUND, total);
-      const have = new Set(Cover.get(slug).keys.filter(k => all.some(it => it.key === k)));
+      const ck = dl ? slug + '/deel/' + deel : slug;
+      const have = new Set(Cover.get(ck).keys.filter(k => all.some(it => it.key === k)));
       if (have.size >= total) have.clear(); // the whole list done: a new cycle
-      Cover.set(slug, { keys: [...have], total, all: all.map(it => it.key) });
+      Cover.set(ck, { keys: [...have], total, all: all.map(it => it.key) });
       const lv = WordLvl.all(), fresh = shuffle(all.filter(it => !have.has(it.key))).sort((x, y) => FREQ_ORDER(x) - FREQ_ORDER(y)), old = shuffle(all.filter(it => have.has(it.key))).sort((x, y) => (lv[x.key] || 0) - (lv[y.key] || 0)); // then the weakest words
       out = fresh.concat(old).slice(0, per);
     } else out = takeTurns(lists, N);
@@ -463,11 +564,11 @@
     }
     if (hard) items = items.map(it => it.typed || it.pair ? Object.assign({}, it.typed || it.pair, { topic: it.topic, topicId: it.topicId, gameId: it.gameId, engine: it.engine }) : it);
     if (!hard && !test && !cover) items = items.concat(zelfTail(items, row.parts.map(partOf), data));
-    const S = new Session({ id: 'kaart', title: (test ? (testKind === 'groep' ? 'Toets: alles uit ' : 'Toets: ') : '') + row.title, engine: null, topics: [], slug, testKind } /* each item names its engine */, items, 'kaart');
+    const S = new Session({ id: 'kaart', title: (test ? (testKind === 'groep' ? 'Toets: alles uit ' : 'Toets: ') : '') + row.title + (dl ? ' · deel ' + deel : ''), engine: null, topics: [], slug, testKind, deel: dl ? deel : null } /* each item names its engine */, items, 'kaart');
     S.mixed = true; S.hard = hard;
-    if (!test) S.scope = scopeOf(row.parts.map(partOf), data);
+    if (!test) S.scope = dl ? dl.items : scopeOf(row.parts.map(partOf), data);
     if (test || cover) { S.maxHearts = 0; S.hearts = Infinity; } // a test (and a word list round) always runs to the end
-    if (cover) S.cover = slug;
+    if (cover) S.cover = dl ? slug + '/deel/' + deel : slug;
     // Zwaar: other words with the same meaning count too, from every game in this card (as in a single game)
     S.pool = hard ? rowGames(row).flatMap(id => allItems(GAMES.find(g => g.id === id), data).map(it => it.pair || it)) : items;
     show('stage');
@@ -514,7 +615,7 @@
       (row.diff ? '<a class="btn btn-small btn-ghost" href="#/spel/' + row.diff + '" title="Zinnen naast elkaar: wat is het verschil?">Verschil</a>' : '') +
       (many ? testBtn('kaart', row.title, 'Toets') : '') +
       '<a class="btn btn-small btn-ghost" href="#/regels/' + ruleRef + '">Regel</a></span></summary>' +
-      '<div class="sk-more">' + whatHtml(row) + '<p>' + esc(row.sub) + '</p>' + coverLine(row) + '<div class="sk-track" data-track="' + slugOf(row.title) + '"></div></div></details></li>';
+      '<div class="sk-more">' + whatHtml(row) + '<p>' + esc(row.sub) + '</p>' + coverLine(row) + '<div class="sk-delen" data-delen="' + slugOf(row.title) + '"></div><div class="sk-track" data-track="' + slugOf(row.title) + '"></div></div></details></li>';
   }
   // a word list card: how much of the list you have had this cycle
   function coverLine(row) {
@@ -679,7 +780,7 @@
   });
   document.addEventListener('toggle', e => {
     const d = e.target;
-    if (d.open && d.parentElement && d.parentElement.matches('.sk-row')) { const box = d.querySelector('.sk-track'); if (box) fillTrack(box); }
+    if (d.open && d.parentElement && d.parentElement.matches('.sk-row')) { const box = d.querySelector('.sk-track'); if (box) fillTrack(box); const dbox = d.querySelector('.sk-delen'); if (dbox) fillDelen(dbox); }
     if (!d.matches || !d.matches('.hf-grp')) return;
     const closed = new Set(store.get('games.focusClosed', []));
     if (d.open) closed.delete(d.dataset.grp); else closed.add(d.dataset.grp);
@@ -883,7 +984,7 @@
       }).join('') + '</ul>' : '') +
       (isCard ? '' : commonHtml(S.game.id, new Set(missed.map(l => l.pattern))));
 
-    $('#againBtn').onclick = () => (S.game.slug === 'herhaling' ? startReview() : isCard ? startCard(S.game.slug, S.hard, testKind) : startGame(S.game.id, S.mode, S.hard));
+    $('#againBtn').onclick = () => (S.game.slug === 'herhaling' ? startReview() : isCard ? startCard(S.game.slug, S.hard, testKind, S.game.deel) : startGame(S.game.id, S.mode, S.hard));
     current = null;
     show('end');
   }
@@ -1117,8 +1218,8 @@
   function route() {
     navSeq++;
     backLink();
-    const k = /^#\/kaart\/([\w-]+)(?:\/(zwaar))?$/.exec(location.hash);
-    if (k) { startCard(k[1], !!k[2]); return; }
+    const k = /^#\/kaart\/([\w-]+)(?:\/deel\/(\d+))?(?:\/(zwaar))?$/.exec(location.hash);
+    if (k) { startCard(k[1], !!k[3], null, k[2] ? +k[2] : null); return; }
     const tt = /^#\/toets\/(kaart|groep)\/([\w-]+)$/.exec(location.hash);
     if (tt) { startCard(tt[2], false, tt[1]); return; }
     if (location.hash === '#/voortgang') { location.replace('#/'); return; } // the progress page is gone
