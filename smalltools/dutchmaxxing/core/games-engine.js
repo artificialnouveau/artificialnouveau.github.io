@@ -824,7 +824,10 @@
     $('#endBox').innerHTML =
       '<div class="end-head">' + blob(S.hearts > 0 ? 'yellow' : 'blue', S.hearts > 0 ? 'happy' : 'sad') +
       '<div><h2>' + (!total ? 'Gestopt' : S.hearts <= 0 ? 'Game over' : stars === 3 ? 'Perfect!' : 'Goed gedaan!') + '</h2>' +
-      '<div class="stars">' + [0, 1, 2].map(i => '<span class="star' + (i < stars ? ' on' : '') + '"></span>').join('') + '</div></div></div>' +
+      '<div class="stars">' + [0, 1, 2].map(i => '<span class="star' + (i < stars ? ' on' : '') + '"></span>').join('') + '</div>' +
+      // the round stopped early: say why, so 8/18 at the top makes sense
+      (S.hearts <= 0 && total && S.i < S.items.length - 1 ? '<p class="end-why">Je levens waren op na vraag ' + Math.min(S.i + 1, S.items.length) + ' van de ' + S.items.length + '. De vragen die je niet kreeg, komen in een volgende ronde.</p>' : '') +
+      '</div></div>' +
       '<div class="end-stats"><div><b>' + (total ? Math.round(pct * 100) + '%' : '&ndash;') + '</b><span>' + (total ? 'goed' : 'geen antwoorden, telt niet mee') + '</span></div>' +
       '<div><b>' + S.correct + ' van ' + total + '</b><span>vragen goed</span></div><div><b>' + S.bestStreak + '</b><span>langste reeks</span></div></div>' +
       '<div class="end-btns"><button class="btn" id="againBtn">Nog een keer</button>' +
