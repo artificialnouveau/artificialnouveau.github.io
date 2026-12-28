@@ -9,7 +9,7 @@
   const RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // ---------- time limit: off means the gate, fuse and boss timer wait for your answer ----------
-  const Timer = { on: store.get('games.timer', true) };
+  const Timer = { on: false }; // no time limits anywhere: the game is for learning
   const Colors = { on: store.get('games.colors', false) }; // word order and grammar colours in answers: off unless switched on
   // ---------- sound ----------
   const Sound = {

@@ -619,8 +619,8 @@
   }
   // what you do in a card, per kind of game (shown first when you tap the card's name)
   const WHAT = {
-    runner: 'Een snel spel: kies het goede antwoord uit 2 of 3 poortjes voordat je erdoorheen rent.',
-    bomb: 'Kies het goede antwoord uit een paar mogelijkheden voordat de lont op is.',
+    runner: 'Kies het goede antwoord uit een paar mogelijkheden. Geen tijdslimiet. Moest je letters invullen? Dan typ je het woord daarna helemaal.',
+    bomb: 'Kies het goede antwoord uit een paar mogelijkheden. Geen tijdslimiet. Moest je letters invullen? Dan typ je het woord daarna helemaal.',
     boss: 'Typ het antwoord zelf, bijvoorbeeld een werkwoordsvorm. Fout? Dan zie je meteen de goede vorm en waarom.',
     build: 'Zet de woordblokjes in de goede volgorde, zodat je een goede zin krijgt.',
     contrast: 'Woorden die op elkaar lijken: eerst kies je bij elke betekenis het woord, dan per zin het goede woord.',
@@ -1293,9 +1293,7 @@
     sync();
     if (Speech.ok && speechSynthesis.addEventListener) speechSynthesis.addEventListener('voiceschanged', () => setTimeout(sync, 0));
   })();
-  function timerBtn() { const b = $('#timerBtn'); b.textContent = Timer.on ? 'Tijd aan' : 'Tijd uit'; b.setAttribute('aria-pressed', Timer.on); document.body.classList.toggle('no-timer', !Timer.on); }
-  $('#timerBtn').onclick = () => { Timer.on = !Timer.on; store.set('games.timer', Timer.on); timerBtn(); };
-  timerBtn();
+  document.body.classList.add('no-timer');
   function colorBtn() { const b = $('#colorBtn'); if (!b) return; b.textContent = Colors.on ? 'Kleuren aan' : 'Kleuren uit'; b.setAttribute('aria-pressed', Colors.on); }
   if ($('#colorBtn')) $('#colorBtn').onclick = () => { Colors.on = !Colors.on; store.set('games.colors', Colors.on); colorBtn(); };
   colorBtn();

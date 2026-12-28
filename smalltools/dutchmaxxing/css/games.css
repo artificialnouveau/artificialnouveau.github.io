@@ -1163,3 +1163,6 @@ body.no-timer .timer, body.no-timer .bm-fuse { visibility: hidden; }
 /* a wrong form or your own wrong answer: red, never struck through, so you can read it back */
 .nee { color: var(--mondrian-red); }
 .ld del.ld-bad { text-decoration: none; }
+/* plain multiple choice: no bomb, no fuse, no clock */
+.bm-bomb, .timer, .bm-fuse { display: none !important; }
+.bm-stage { padding-top: 8px; }

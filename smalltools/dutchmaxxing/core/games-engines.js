@@ -165,7 +165,7 @@
       wide = it.wide || opts.some(o => String(label(o)).trim().split(/\s+/).length >= 3 || String(label(o)).length > 18);
       optsEl.className = 'bm-opts n' + opts.length + (wide ? ' rows' : '');
       // learning (a word you have not got right yet, it.grad) or reading long options: no fuse and no timer
-      calm = wide || !!it.grad || !!it.calm;
+      calm = true; // no fuse, no time limit: plain multiple choice
       auto = it.spell ? null : autoSpell(it, opts);
       const show = o => it.spell || (auto && auto.maskOpts) ? maskWord(label(o)) : label(o);
       optsEl.innerHTML = opts.map((o, i) => '<button type="button" class="bm-opt" data-i="' + i + '"><span class="kbd">' + (i + 1) + '</span>' + esc(show(o)) + '</button>').join('');
@@ -175,7 +175,7 @@
       // reading three long options takes time: about twice as long, and it does not shrink with a streak
       if (calm) T = 26000 + Math.min(12000, opts.join(' ').length * 60);
       stage.classList.toggle('calm', calm);
-      if (howEl) howEl.textContent = calm ? 'Rustig aan, er is geen tijdslimiet. Kies de goede (tik, klik of druk 1 tot ' + opts.length + ').' : howText;
+      if (howEl) howEl.textContent = 'Kies het goede antwoord: tik, klik of druk 1 tot ' + opts.length + '. Er is geen tijdslimiet.';
     }
     function choose(i) {
       if (!live || i >= opts.length) return;
@@ -916,8 +916,9 @@
   // Every engine with what the rest of the Speelhal needs to know about it:
   // how (the help line under the game), round (questions per round), hard (offers the Zwaar mode, which plays with typ)
   global.SpeelhalEngines = {
-    runner: { mount: runner, round: 15, hard: true, how: 'Tik op het goede poortje of druk 1, 2 of 3: je kiest meteen. Toetsenbord: pijltje omhoog/omlaag wisselt van baan, rechts rent meteen door het poortje, links stapt terug voor meer bedenktijd.' },
-    bomb: { mount: bomb, round: 12, hard: true, how: 'Kies het goede antwoord voordat de lont op is. Tik, klik of druk 1 tot 5.' },
+    // the running game is now plain multiple choice too (no gates, no clock)
+    runner: { mount: bomb, round: 15, hard: true, how: 'Kies het goede antwoord. Tik, klik of druk 1 tot 5. Er is geen tijdslimiet.' },
+    bomb: { mount: bomb, round: 12, hard: true, how: 'Kies het goede antwoord. Tik, klik of druk 1 tot 5. Er is geen tijdslimiet.' },
     boss: { mount: boss, round: 15, hard: false, how: 'Typ het antwoord en druk Enter. Een fout? Dan zie je meteen de goede vorm en waarom.' },
     build: { mount: build, round: 8, hard: true, how: 'Klik de blokjes in de goede volgorde (of druk 1 tot 9). Backspace = terug.' },
     contrast: { mount: contrast, round: 6, hard: true, how: 'Eerst de betekenissen: kies bij elke betekenis het woord. Dan de zinnen: kies voor elke zin het goede woord (tik, of druk 1 tot 3 voor de eerste lege zin) en druk op Check. Daarna zie je de zinnen naast elkaar met het verschil in een tabel.' },

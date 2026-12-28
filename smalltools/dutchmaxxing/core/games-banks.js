@@ -2569,7 +2569,7 @@
         { id: 'h3-onregelmatig', label: 'Op Niveau H3: verleden tijd van de onregelmatige werkwoorden (koos, heeft gekozen)', build: () => onregOpNiveauItems(3) },
         { id: 'h4-onregelmatig', label: 'Op Niveau H4: verleden tijd van de onregelmatige werkwoorden (koos, heeft gekozen)', build: () => onregOpNiveauItems(4) },
       ] },
-    { id: 'werkwoordrenner', group: 'Werkwoorden', engine: 'runner', title: 'Werkwoordrenner', sub: "Quick choices: d, t or dt ('t kofschip), hebben or zijn, had or was",
+    { id: 'werkwoordrenner', group: 'Werkwoorden', engine: 'runner', title: 'Werkwoordkeuze', sub: "Quick choices: d, t or dt ('t kofschip), hebben or zijn, had or was",
       topics: [
         { id: 'dt', label: 'd, t of dt: kies de spelling', build: d => dtItems(d.gram, d.verbs) },
         { id: 'zwak-sterk', label: 'Kies de goede vorm: liep of loopte, werkte of werkde?', build: d => verbFormItems(d.verbs) },
@@ -2590,7 +2590,7 @@
       ] },
 
     // Zinnen
-    { id: 'er', group: 'Zinnen', engine: 'bomb', title: 'Er-bom', sub: 'Use er: there is, erop / eraan / ermee, ik heb er twee, ik ben er geweest, and when to say hem / het / ze or op hem instead',
+    { id: 'er', group: 'Zinnen', engine: 'bomb', title: 'Er-keuze', sub: 'Use er: there is, erop / eraan / ermee, ik heb er twee, ik ben er geweest, and when to say hem / het / ze or op hem instead',
       topics: [
         { id: 'er-of-niet', label: 'Er of niets', build: d => chooseItems(d.gram.er_of_niet, 'ern', ['er', '-']) },
         { id: 'er-vz', label: 'Er + voorzetsel', zelf: d => zelfItems(d.gram.zelf_er, 'zer'), build: d => chooseItems(d.gram.er_vz, 'ervz') },
@@ -2622,7 +2622,7 @@
         { id: 'er-scheidbaar', label: 'Er en daar bij scheidbare en wederkerende werkwoorden: daar niet op in, zich er niet bij neer (H6)', build: d => orderItems(L(d.gram.er_scheidbaar), 'ers') },
         { id: 'twee-objecten', label: 'Twee objecten: ik geef het hem, ik geef hem het boek', build: d => orderItems(L(d.gram.twee_objecten), 'two') },
       ] },
-    { id: 'grammatica', group: 'Zinnen', engine: 'bomb', title: 'Grammaticabom', sub: 'Relative pronouns, waar + preposition, possessives, hun/hen, zich, comparing, reported speech',
+    { id: 'grammatica', group: 'Zinnen', engine: 'bomb', title: 'Grammaticakeuze', sub: 'Relative pronouns, waar + preposition, possessives, hun/hen, zich, comparing, reported speech',
       topics: [
         // die / dat / wat / waar, waar + voorzetsel and met wie in one topic; each bank keeps its own key prefix, so saved mistakes stay
         { id: 'die-dat', label: 'Die, dat, wat, waar(over), met wie', zelf: d => zelfItems(d.gram.zelf_rel, 'zrel'), build: d => uniqQ([...chooseItems(d.gram.die_dat_wat, 'ddw'), ...chooseItems(d.gram.waar_vz, 'wvz'), ...chooseItems(L(d.gram.rel_wie), 'rw')]) },
@@ -2647,18 +2647,18 @@
         { id: 'niet', label: 'Waar staat niet?', build: d => nietTyped(d.gram.niet_a2) },
       ] },
     // Woorden
-    { id: 'snelrenner', group: 'Woorden', engine: 'runner', title: 'Snelrenner', sub: 'Two-way choices at speed: de or het, niet or geen, mooi or mooie, dan or als',
+    { id: 'snelrenner', group: 'Woorden', engine: 'runner', title: 'Snelle keuze', sub: 'Two-way choices: de or het, niet or geen, mooi or mooie, dan or als',
       topics: [
         { id: 'de-het', label: 'De / het', noHard: true, build: d => nounItems(d.vocab, d.gram) },
         { id: 'niet-geen', label: 'Niet / geen', build: d => chooseItems(d.gram.niet_geen, 'ng', ['niet', 'geen']) },
         { id: 'adjectief', label: 'Mooi / mooie', build: d => chooseItems(d.gram.adjectief_e, 'adj') },
         { id: 'verschil', label: 'Verschil: zet naast elkaar', round: 6, build: d => setItems(d.gram.snel_contrast, 'sc') },
       ] },
-    { id: 'voorzetsels', group: 'Woorden', engine: 'bomb', title: 'Voorzetselbom', sub: 'Fixed prepositions',
+    { id: 'voorzetsels', group: 'Woorden', engine: 'bomb', title: 'Voorzetselkeuze', sub: 'Fixed prepositions',
       topics: [
         { id: 'valkuilen', label: 'Mijn valkuilen', build: d => prepsAll(d).filter((it, i) => WEAK_PREPS.includes(d.preps[i].phrase)) },
       ] },
-    { id: 'voorzetselrenner', group: 'Woorden', engine: 'runner', title: 'Voorzetselrenner', sub: 'Which preposition goes with which verb or phrase, in a whole sentence with the verb underlined.',
+    { id: 'voorzetselrenner', group: 'Woorden', engine: 'runner', title: 'Voorzetsels bij werkwoorden', sub: 'Which preposition goes with which verb or phrase, in a whole sentence with the verb underlined.',
       topics: [
         { id: 'werkwoorden', label: 'Werkwoord + voorzetsel: typ het voorzetsel', build: d => prepRunItems(d, p => !isPhrase(p)) },
         { id: 'uitdrukkingen', label: 'Zijn / hebben + voorzetsel: typ het voorzetsel', build: d => prepRunItems(d, isPhrase) },
@@ -2671,7 +2671,7 @@
       ] },
 
     // Examen
-    { id: 'schrijven', group: 'Examen', engine: 'bomb', title: 'Schrijfbom', sub: 'For the writing exam: linking words (bovendien, echter, daardoor), the word order after them, and fixed phrases for formal letters',
+    { id: 'schrijven', group: 'Examen', engine: 'bomb', title: 'Schrijfkeuze', sub: 'For the writing exam: linking words (bovendien, echter, daardoor), the word order after them, and fixed phrases for formal letters',
       topics: [
         mixedTopic('signaalwoorden', 'Signaalwoorden: welk woord past, en de woordvolgorde erna', [
           { id: 'verbinders', label: 'Welk signaalwoord past? (betekenis)', use: 'Betekenis', build: d => chooseItems(d.gram.verbinders, 'vb') },
