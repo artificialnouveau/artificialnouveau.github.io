@@ -10,9 +10,12 @@
   // choose, then spell, for any choice with a real word as the answer (not op / er / het, not whole sentences):
   // { word, maskOpts } or null. Look-alike options (werkte / werkde) stay whole on the buttons, since the gaps
   // could hide the very letter that differs; the gaps then show only in the typing step
+  const HELPER = /^(zou|zouden|zal|zult|zullen|wordt|worden|werd|werden|word|waren|hebben|hadden|heeft|kunnen|konden|kon|moeten|moesten|moest|mochten|mogen|willen|wilden|wilde|hoeven|hoefden|hoefde|gaan|gingen|ging|laten|liet|lieten)$/i;
   function autoSpell(it, opts) {
     if (it.kind !== 'choice' || it.wide || it.noSpell) return null;
     const a = String(label(it.a)).trim(), ws = s => String(label(s)).trim().split(/\s+/);
+    // forms of a helper verb (zou / zouden / zal, worden / werden, kunnen / konden): you know how to spell them, the choice is the lesson
+    if (opts.some(o => ws(o).some(w => HELPER.test(w)))) return null;
     if (it.a === '-' || opts.includes('-') || a.length > 30 || ws(a).length > 3 || !ws(a).some(w => [...w].filter(c => /\p{L}/u.test(c)).length >= 5)) return null;
     if (opts.some(o => ws(o).length > 3)) return null;
     const lab = opts.map(o => String(label(o)).toLowerCase());
