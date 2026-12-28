@@ -1085,3 +1085,9 @@ body.no-timer .timer, body.no-timer .bm-fuse { visibility: hidden; }
 .hub-review b { display: block; font-size: 17px; }
 .hub-review span { font-size: 14px; color: #444; }
 @media (max-width: 640px) { .hub-review { flex-direction: column; align-items: stretch; } }
+
+/* word order colours in the answer: persoonsvorm and the verbs at the end */
+.vm-pv { color: var(--mondrian-red); font-weight: 800; border-bottom: 3px solid var(--mondrian-red); }
+.vm-end { color: var(--mondrian-blue); font-weight: 800; border-bottom: 3px dashed var(--mondrian-blue); }
+.vm-legend { display: flex; gap: 14px; font-size: 12px; margin: 2px 0 6px; }
+.vm-legend span { padding-bottom: 1px; }

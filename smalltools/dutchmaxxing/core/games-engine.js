@@ -325,7 +325,7 @@
   const cardHasHard = row => row.parts.length > 0 && rowGames(row).every(id => { const g = GAMES.find(x => x.id === id); return g && hasHard(g); }) && !row.parts.some(r => { const [gid, tid] = r.split('/'); const g = GAMES.find(x => x.id === gid); return g && modeNoHard(g, tid); });
   // Toets: a test over a card (all its topics) or a whole group ("Toets: alles uit <group>", all its cards): questions spread evenly, it always runs
   // to the end (no hearts), and the end screen gives the score per topic. #/toets/kaart/<slug>, #/toets/groep/<slug>
-  const TEST_N = { kaart: 20, groep: 30 };
+  const TEST_N = { kaart: 20, groep: 30 }, TEST_MIN = 5; // a test always has at least TEST_MIN questions
   function testOf(kind, slug) {
     if (kind === 'groep') { const gr = SKILLS.find(g => slugOf(g.group) === slug); return gr && { title: gr.group, rows: gr.rows.filter(r => !r.soon) }; }
     const row = ALL_ROWS().find(r => slugOf(r.title) === slug && !r.soon); return row && { title: row.title, rows: [row] };
@@ -425,6 +425,15 @@
     // an exam task (Examenopdracht) is the finale: one, at the end
     const finale = out.find(it => it.engine === 'opdracht');
     if (finale) items.push(finale);
+    // a test of a card with few questions (Schrijven B2: only exam tasks): top up from everything in the card, more exam
+    // tasks included (at the end), until there are TEST_MIN questions or nothing is left
+    if (test && items.length < TEST_MIN) {
+      const have = new Set(items.map(it => it.key));
+      const more = shuffle(row.parts.flatMap(partList).filter(it => !have.has(it.key) && have.add(it.key)));
+      const extra = more.slice(0, TEST_MIN - items.length);
+      items = byEngine(items.filter(it => it.engine !== 'opdracht').concat(extra.filter(it => it.engine !== 'opdracht')))
+        .concat(items.filter(it => it.engine === 'opdracht'), extra.filter(it => it.engine === 'opdracht'));
+    }
     if (hard) items = items.map(it => it.typed || it.pair ? Object.assign({}, it.typed || it.pair, { topic: it.topic, topicId: it.topicId, gameId: it.gameId, engine: it.engine }) : it);
     if (!hard && !test && !cover) items = items.concat(zelfTail(items, row.parts.map(partOf), data));
     const S = new Session({ id: 'kaart', title: (test ? (testKind === 'groep' ? 'Toets: alles uit ' : 'Toets: ') : '') + row.title, engine: null, topics: [], slug, testKind } /* each item names its engine */, items, 'kaart');

@@ -95,7 +95,9 @@
     if (toks.length < 2 || /[,:]$/.test(toks[0])) return toks;
     return LEAD_I.test(toks[0]) || (LEAD_A.test(toks[0]) && SUBJ.test(toks[1])) ? [toks[0] + ',', ...toks.slice(1)] : toks;
   }
-  function orderText(it, toks) { const end = (/[?!]$/.exec(String(it.en || '').trim()) || ['.'])[0]; if (!it.sentences) toks = leadComma(toks); return it.sentences ? toks.map(s => /[.!?:]$/.test(s) ? s : s + '.').join(' ') : toks.join(' ') + end; }
+  // the comma after a leading bijzin (Hoewel het koud was, gingen we zwemmen), worked out in games-banks.js
+  function subComma(toks) { const B = global.SpeelhalBanks, j = B && B.subCommaAt ? B.subCommaAt(toks) : -1; return j < 0 ? toks : toks.map((w, i) => i === j ? w + ',' : w); }
+  function orderText(it, toks) { const end = (/[?!]$/.exec(String(it.en || '').trim()) || ['.'])[0]; if (!it.sentences) toks = subComma(leadComma(toks)); return it.sentences ? toks.map(s => /[.!?:]$/.test(s) ? s : s + '.').join(' ') : toks.join(' ') + end; }
   // sentence blocks in the correct order, the ones that were in another place marked
   function orderListHtml(it, got) {
     return '<ol class="ord-sent">' + it.t.map((s, i) => '<li' + (got && got[i] !== s ? ' class="bad"' : '') + '>' + esc(s) + '</li>').join('') + '</ol>';
@@ -272,9 +274,36 @@
     if (!/<li/i.test(html) && /<br/i.test(html)) html = html.split(/<br\s*\/?>/i).filter(seg => !repeat(textOf(seg))).join('<br>');
     return html;
   }
+  // word order colours in an answer sentence: the persoonsvorm and the verbs at the end of each clause
+  // (roles from SpeelhalBanks.verbRoles; nothing is coloured when a clause is unclear). Whole sentences only.
+  const VM_TOK = /[\p{L}\d'’-]+|[.,;:!?]/gu;
+  function colorVerbs(html, item) {
+    const B = global.SpeelhalBanks;
+    if (!B || !B.verbRoles || !html || /^(pair|read|dict|speak|opdracht|set)$/.test(item.kind || '')) return { html, hit: false };
+    const box = document.createElement('div'); box.innerHTML = html;
+    const nodes = [], walk = n => n.childNodes.forEach(c => { if (c.nodeType === 3) nodes.push(c); else if (c.nodeType === 1 && !c.matches('button, .say, .fb-en')) walk(c); });
+    walk(box);
+    const per = nodes.map(nd => nd.nodeValue.match(VM_TOK) || []), toks = per.flat();
+    if (toks.filter(t => /\p{L}/u.test(t)).length < 3) return { html, hit: false };
+    const roles = B.verbRoles(toks);
+    if (!roles.some(Boolean)) return { html, hit: false };
+    let k = 0;
+    nodes.forEach((nd, ni) => {
+      const mine = per[ni].map(() => roles[k++]);
+      if (!mine.some(Boolean)) return;
+      let q = 0;
+      const out = nd.nodeValue.replace(VM_TOK, m => { const r = mine[q++]; return r ? '\u0000' + r + '\u0001' + m + '\u0002' : m; });
+      const span = document.createElement('span');
+      span.innerHTML = esc(out).replace(/\u0000(pv|end)\u0001([^\u0002]*)\u0002/g, (_, r, w) => '<span class="vm-' + r + '">' + w + '</span>');
+      nd.replaceWith(...span.childNodes);
+    });
+    return { html: box.innerHTML, hit: true };
+  }
+  const VM_LEGEND = '<div class="vm-legend"><span class="vm-pv">persoonsvorm</span><span class="vm-end">werkwoorden achteraan</span></div>';
   function explainHtml(item, correctHtml, given, extra) {
+    const cv = colorVerbs(correctHtml, item); correctHtml = cv.html;
     // the English right under the Dutch answer; for word choices a table of every option with its English
-    return '<div class="fb-answer">' + correctHtml + '</div>' + (item.en ? '<div class="fb-en fb-en-top">' + esc(item.en) + '</div>' : '') + sayBtn(sayText(item)) +
+    return '<div class="fb-answer">' + correctHtml + '</div>' + (cv.hit ? VM_LEGEND : '') + (item.en ? '<div class="fb-en fb-en-top">' + esc(item.en) + '</div>' : '') + sayBtn(sayText(item)) +
       (given ? '<div class="fb-given">Jij: <s>' + esc(given) + '</s></div>' : '') + (extra || '') +
       (item.x ? '<div class="fb-x">' + dedupeX(item.x, [correctHtml, item.en, item.q]) + '</div>' : '') +
       (item.gloss && item.gloss.length ? '<table class="rule-table fb-gloss"><thead><tr><th>Nederlands</th><th>Engels</th></tr></thead><tbody>' +
