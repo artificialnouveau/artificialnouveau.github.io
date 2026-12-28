@@ -1182,7 +1182,7 @@
     "waarmee"
    ],
    "a": "met wie",
-   "x": "Het woord ervoor is <b>de collega</b>, een persoon, en het werkwoord is samenwerken <b>met</b>. Persoon + voorzetsel = <b>voorzetsel + wie</b>: met wie. (Waarmee is voor dingen; met die kan niet.)",
+   "x": "Het woord ervoor is <b>de collega</b>, een persoon, en het werkwoord is samenwerken <b>met</b>. Persoon + voorzetsel = <b>voorzetsel + wie</b>: met wie. (Waarmee is voor dingen. Met die kan niet.)",
    "en": "The colleague I work with is ill."
   },
   {
@@ -6835,7 +6835,7 @@
     "er"
    ],
    "a": "haar",
-   "x": "Een persoon als object: <b>haar</b> (hier een vrouw; bij een man: hem). <s>het</s> en <s>er</s> gebruik je niet voor een persoon.",
+   "x": "Een persoon als object: <b>haar</b> (hier een vrouw, bij een man: hem). <s>het</s> en <s>er</s> gebruik je niet voor een persoon.",
    "en": "Have you met Fatima, the new colleague? Yes, I spoke to her yesterday.",
    "rule": "Persoon: hij / hem, zij / haar"
   },
@@ -11044,7 +11044,7 @@
    ],
    "a": "een wens",
    "x": "Met <b>graag, best eens</b> of <b>wel eens</b> praat je over iets wat je zelf wilt: <b>een wens</b>. Een vriendelijke vraag is: <i>Zou je het raam dicht willen doen?</i> (zonder graag).",
-   "en": "Would + like + infinitive + gladly / quite / some time shows a wish.",
+   "en": "Would like to + infinitive with graag, best eens or wel eens expresses ...",
    "rule": "zou ... graag / best eens / wel eens willen: een wens"
   },
   {
@@ -30279,7 +30279,7 @@
    ],
    "a": "in",
    "en": "Suddenly it occurred to me where I had left my keys.",
-   "x": "<b>Het valt me in</b> = ik bedenk het ineens: <i>it occurs to me</i>. De <i>inval</i> = een idee; ook: een militaire <i>inval</i> (invasion).",
+   "x": "<b>Het valt me in</b> = ik bedenk het ineens: <i>it occurs to me</i>. De <i>inval</i> = een idee. Ook: een militaire <i>inval</i> (invasion).",
    "rule": "Vallen met een voorvoegsel"
   },
   {
@@ -30547,7 +30547,7 @@
    ],
    "a": "ondervangen",
    "en": "With clear instructions we want to anticipate most questions in advance.",
-   "x": "<b>ondervangen</b> = een probleem van tevoren oplossen of opvangen: <i>overcome, deal with, offset</i>. Formeel; niet scheidbaar: <i>ondervangt, ondervangen</i>.",
+   "x": "<b>ondervangen</b> = een probleem van tevoren oplossen of opvangen: <i>overcome, deal with, offset</i>. Formeel, niet scheidbaar: <i>ondervangt, ondervangen</i>.",
    "rule": "Vangen met een voorvoegsel"
   },
   {
@@ -30875,7 +30875,7 @@
    ],
    "a": "doorgeslagen",
    "en": "Because of the storm the fuses have blown. We're sitting in the dark.",
-   "x": "<b>doorslaan</b> = kapotgaan (stoppen), te ver gaan: <i>De discussie sloeg door</i> = werd overdreven; een verdachte <i>slaat door</i> = vertelt alles.",
+   "x": "<b>doorslaan</b> = kapotgaan (stoppen), te ver gaan: <i>De discussie sloeg door</i> = werd overdreven. Een verdachte <i>slaat door</i> = vertelt alles.",
    "rule": "Slaan met een voorvoegsel"
   },
   {
@@ -33814,7 +33814,7 @@
     "Je standpunt in de eerste zin",
     "Minstens drie argumenten (ten eerste, daarnaast, daarbij komt ...)",
     "Een tegenargument en je reactie daarop (zelfs als ..., dan nog ...)",
-    "Een conclusie (reden temeer om ...)"
+    "Een conclusie (reden te meer om ...)"
    ],
    "words": [
     {
@@ -33842,8 +33842,8 @@
      "re": "\\bzelfs als\\b"
     },
     {
-     "w": "reden temeer",
-     "re": "\\breden temeer\\b"
+     "w": "reden te meer",
+     "re": "\\breden te ?meer\\b"
     },
     {
      "w": "met name",
@@ -33858,10 +33858,10 @@
     "Wat nog belangrijker is, is ...",
     "Sommige mensen zeggen dat ...",
     "Zelfs als dat zo is, dan nog ...",
-    "Reden temeer om ..."
+    "Reden te meer om ..."
    ],
-   "model": "Ik vind dat ouders de zorgtaken voor hun kinderen zo veel mogelijk fiftyfifty moeten verdelen. Ten eerste zijn mannen en vrouwen gelijkwaardig. Het is dus niet eerlijk als met name de moeder het eten kookt, de was vouwt en de kinderen naar de opvang brengt. Daarbij komt dat kinderen er veel van leren als ze zien dat hun ouders samen de klusjes doen. Wat nog belangrijker is, is dat vrouwen dan meer kansen krijgen om te werken. Sommige mensen zeggen dat een eerlijke verdeling in de praktijk moeizaam is, omdat de man vaak meer verdient. Zelfs als dat zo is, dan nog kan een vader best een papadag nemen of 's avonds de kinderen in bad doen. Het komt je niet aanwaaien, je moet er echt werk van maken. Reden temeer om er vandaag al mee te beginnen.",
-   "x": "Een betoog: standpunt, argumenten met ten eerste / daarbij komt / wat nog belangrijker is, een tegenargument met zelfs als ..., dan nog, en een conclusie met reden temeer om."
+   "model": "Ik vind dat ouders de zorgtaken voor hun kinderen zo veel mogelijk fiftyfifty moeten verdelen. Ten eerste zijn mannen en vrouwen gelijkwaardig. Het is dus niet eerlijk als met name de moeder het eten kookt, de was vouwt en de kinderen naar de opvang brengt. Daarbij komt dat kinderen er veel van leren als ze zien dat hun ouders samen de klusjes doen. Wat nog belangrijker is, is dat vrouwen dan meer kansen krijgen om te werken. Sommige mensen zeggen dat een eerlijke verdeling in de praktijk moeizaam is, omdat de man vaak meer verdient. Zelfs als dat zo is, dan nog kan een vader best een papadag nemen of 's avonds de kinderen in bad doen. Het komt je niet aanwaaien, je moet er echt werk van maken. Reden te meer om er vandaag al mee te beginnen.",
+   "x": "Een betoog: standpunt, argumenten met ten eerste / daarbij komt / wat nog belangrijker is, een tegenargument met zelfs als ..., dan nog, en een conclusie met reden te meer om."
   },
   {
    "type": "spreken",
@@ -33876,7 +33876,7 @@
    "words": [
     {
      "w": "zich inzetten voor",
-     "re": "\\b(ingezet|inzet\\w*)\\b"
+     "re": "\\b(ingezet|inzet\\w*|zet(te|ten)?\\s+(zich|me|mij|je|ons)\\b)"
     },
     {
      "w": "bevorderen",
@@ -33884,7 +33884,7 @@
     },
     {
      "w": "afdwingen",
-     "re": "\\b(afdw\\w+|dwingt\\w*|dwong\\w*)\\b"
+     "re": "\\b(afdw\\w+|afgedwongen|dwing\\w*|dwong\\w*)\\b"
     },
     {
      "w": "de taalachterstand",
@@ -33948,12 +33948,12 @@
    ],
    "min": 70,
    "starters": [
-    "In deze tekst beschrijft ... dat ...",
+    "In deze tekst beschrijft ... hoe ...",
     "Volgens de schrijver ...",
     "De criticus ... voorspelt dat ...",
     "De schrijver vindt ..."
    ],
-   "model": "In deze tekst beschrijft Wilma Kieskamp dat het Engels in Nederland steeds belangrijker wordt, van de kleuterklas tot de universiteit en het bedrijfsleven. Volgens haar willen vooral kinderen en ouders dit zelf, en zijn jongeren niet bang dat hun Nederlands daardoor slechter wordt. Onderwijssocioloog Jaap Dronkers is kritisch. Hij voorspelt dat vooral hoogopgeleiden Engels gaan gebruiken en dat er zo een nieuwe sociale scheidslijn ontstaat. De schrijver vraagt zich af of Engels echt de toekomst is.",
+   "model": "In deze tekst beschrijft Wilma Kieskamp hoe het Engels in Nederland steeds belangrijker wordt, van de kleuterklas tot de universiteit en het bedrijfsleven. Volgens haar willen vooral kinderen en ouders dit zelf, en zijn jongeren niet bang dat hun Nederlands daardoor slechter wordt. Onderwijssocioloog Jaap Dronkers is kritisch. Hij voorspelt dat vooral hoogopgeleiden Engels gaan gebruiken en dat er zo een nieuwe sociale scheidslijn ontstaat. De schrijver vraagt zich af of Engels echt de toekomst is.",
    "x": "Een samenvatting: alleen de inhoud van de tekst, kort en in je eigen woorden."
   }
  ],
@@ -64923,7 +64923,7 @@
     "komt"
    ],
    "en": "He always assumes everything will be fine.",
-   "x": "<ul class=\"x-list\"><li><b>er ... van uit</b> wijst vooruit naar de dat-zin.</li><li>Van en uit staan samen vóór de dat-zin; in de dat-zin staan de werkwoorden aan het eind (goed komt).</li></ul>",
+   "x": "<ul class=\"x-list\"><li><b>er ... van uit</b> wijst vooruit naar de dat-zin.</li><li>Van en uit staan samen vóór de dat-zin. In de dat-zin staan de werkwoorden aan het eind (goed komt).</li></ul>",
    "rule": "er wijst vooruit: er ... van uit dat"
   },
   {
@@ -64959,7 +64959,7 @@
     "voor"
    ],
    "en": "I'm not responsible for this.",
-   "x": "<ul class=\"x-list\"><li><b>Hier</b> vooraan voor extra nadruk; dan inversie, <b>ben ik</b>.</li><li>Het voorzetsel <b>voor</b> mag los aan het eind blijven.</li></ul>",
+   "x": "<ul class=\"x-list\"><li><b>Hier</b> vooraan voor extra nadruk, dan inversie, <b>ben ik</b>.</li><li>Het voorzetsel <b>voor</b> mag los aan het eind blijven.</li></ul>",
    "rule": "hier vooraan, voorzetsel achteraan"
   },
   {
@@ -66057,12 +66057,12 @@
    "en": "Have you checked your writing assignment for mistakes?"
   },
   {
-   "q": "Pas ___ het afstapje! (passen ...)",
+   "q": "Wil jij vanavond ___ de kinderen passen? (passen ...)",
    "a": [
     "op"
    ],
-   "x": "<b>passen op</b>. Leer de combinatie als één geheel.",
-   "en": "Mind the step!"
+   "x": "<b>passen op</b> = to look after. Let op: bij gevaar zeg je <b>oppassen voor</b>: pas op voor het afstapje!",
+   "en": "Will you look after the children tonight?"
   },
   {
    "q": "We hopen ___ een zomer met veel zon. (hopen ...)",
@@ -66137,12 +66137,12 @@
    "en": "The text shows that you can practise positive thinking."
   },
   {
-   "q": "We hebben lang gezocht ___ het lokaal, want we konden het niet vinden. (zoeken ...)",
+   "q": "We hebben lang gezocht ___ het lokaal, want er stond geen nummer op de deur. (zoeken ...)",
    "a": [
     "naar"
    ],
    "x": "<b>zoeken naar</b>. Leer de combinatie als één geheel.",
-   "en": "We searched for the classroom for a long time because we couldn't find it."
+   "en": "We searched for the classroom for a long time because there was no number on the door."
   },
   {
    "q": "Deze methode bestaat ___ een boek en een website. (bestaan ...)",
@@ -66153,12 +66153,12 @@
    "en": "This method consists of a book and a website."
   },
   {
-   "q": "Als je hem wilt spreken, moet je hem even ___ zijn jasje trekken. (trekken ...)",
+   "q": "Je moet niet zo hard ___ het touw trekken, anders breekt het. (trekken ...)",
    "a": [
     "aan"
    ],
    "x": "<b>trekken aan</b>. Leer de combinatie als één geheel.",
-   "en": "If you want to talk to him, just tug at his jacket."
+   "en": "You shouldn't pull so hard on the rope, or it will break."
   },
   {
    "q": "Waar wijs je ___? Ik snap niet wat je bedoelt. (wijzen ...)",
@@ -66203,12 +66203,12 @@
    "en": "Can you usually remember what you dreamed about at night?"
   },
   {
-   "q": "Fijn dat je bent doorgegaan ___ deze nieuwe cursus. (doorgaan ...)",
+   "q": "Fijn dat je bent doorgegaan ___ de cursus, ook al was het soms moeilijk. (doorgaan ...)",
    "a": [
     "met"
    ],
    "x": "<b>doorgaan met</b>. Leer de combinatie als één geheel.",
-   "en": "Good that you carried on with this new course."
+   "en": "Good that you carried on with the course, even though it was sometimes hard."
   },
   {
    "q": "Wil je alsjeblieft ophouden ___ dat gefluit! (ophouden ...)",
@@ -66333,12 +66333,12 @@
    "en": "Fruit and vegetables are weighed at the checkout."
   },
   {
-   "q": "Als de uitslag van een dopingcontrole positief is, betekent het juist dat er een verboden middel is ___. (waarnemen)",
+   "q": "Als de uitslag van een dopingcontrole positief is, betekent dat dat er een verboden middel is ___. (waarnemen)",
    "a": [
     "waargenomen"
    ],
    "x": "<b>is</b> staat erbij (passief, voltooid): <b>deelwoord</b>. Waarnemen is scheidbaar: nam waar, waargenomen.",
-   "en": "If the result of a doping test is positive, it actually means a banned substance has been detected."
+   "en": "If the result of a doping test is positive, it means a banned substance has been detected."
   },
   {
    "q": "Hij heeft verschillende pogingen ___ om met haar in contact te komen. (ondernemen)",
@@ -66373,12 +66373,12 @@
    "en": "I haven't had breakfast yet. Can I buy a roll somewhere here?"
   },
   {
-   "q": "Hij ___ zijn stem, anders kon hij niet boven het lawaai uitkomen. (verheffen)",
+   "q": "Hij ___ zijn stem, want anders hoorde niemand hem boven het lawaai uit. (verheffen)",
    "a": [
     "verhief"
    ],
    "x": "Geen hulpwerkwoord bij <b>hij</b>: <b>verleden tijd</b>. Rij: verheffen, verhief, verheven.",
-   "en": "He raised his voice, otherwise he couldn't make himself heard above the noise."
+   "en": "He raised his voice, because otherwise nobody could hear him above the noise."
   }
  ],
  "conj_formeel": [
@@ -66392,12 +66392,12 @@
    "en": "Since you have no ID, you may not enter."
   },
   {
-   "q": "U kunt alleen naar binnen, ___ u een identiteitsbewijs kunt laten zien. (op voorwaarde dat)",
+   "q": "U kunt naar binnen, ___ u een identiteitsbewijs kunt laten zien. (op voorwaarde dat)",
    "a": [
     "mits"
    ],
    "x": "<b>mits</b> = op voorwaarde dat (provided that). Een bijzin: de werkwoorden aan het eind (<b>kunt laten zien</b>).",
-   "en": "You can only enter provided you can show ID."
+   "en": "You can enter provided you can show ID."
   },
   {
    "q": "___ u nog vragen hebt, kunt u ons bellen. (formeel voor als)",
@@ -66490,15 +66490,15 @@
    "en": "Since I have been in the Netherlands, I have lived independently."
   },
   {
-   "q": "Ik ga vanavond niet zo laat naar huis, ___ het heel gezellig is. (behalve als)",
+   "q": "Ik ga vanavond vroeg naar huis, ___ het heel gezellig is. (behalve als)",
    "a": [
     "tenzij"
    ],
    "x": "<b>tenzij</b> = behalve als (unless). Een bijzin: <b>is</b> aan het eind.",
-   "en": "I'm not going home very late tonight, unless it's really fun."
+   "en": "I'm going home early tonight, unless it's really fun."
   },
   {
-   "q": "___ er voldoende geld is, kunnen we met dit project doorgaan. (as long as)",
+   "q": "___ er voldoende geld is, kunnen we met dit project doorgaan. (de hele tijd dat)",
    "a": [
     "Zolang"
    ],
@@ -66685,17 +66685,16 @@
   {
    "t": [
     "Ik",
-    "ga",
+    "blijf",
     "niet",
-    "zo laat",
-    "naar huis",
+    "lang",
     "tenzij",
     "het",
     "heel",
     "gezellig",
     "is"
    ],
-   "en": "I'm not going home very late, unless it's really fun.",
+   "en": "I won't stay long, unless it's really fun.",
    "x": "<b>tenzij</b> begint een bijzin: <b>is</b> aan het eind.",
    "rule": "Bijzin: werkwoord achteraan"
   },
@@ -66793,7 +66792,7 @@
    "rule": "Structuurwoorden: opsomming"
   },
   {
-   "q": "De fiets is goedkoop. Bovendien is hij gezond. Welk verband geeft 'bovendien' aan?",
+   "q": "Fietsen is goedkoop. Bovendien is het gezond. Welk verband geeft 'bovendien' aan?",
    "o": [
     "opsomming",
     "tijd",
@@ -66801,7 +66800,7 @@
    ],
    "a": "opsomming",
    "x": "<b>bovendien</b> = opsomming: er komt nog een punt bij. <s>tijd</s> zou betekenen: wanneer iets gebeurt of in welke volgorde.",
-   "en": "The bike is cheap. Moreover, it is healthy.",
+   "en": "Cycling is cheap. Moreover, it is healthy.",
    "rule": "Structuurwoorden: opsomming"
   },
   {
@@ -67051,17 +67050,17 @@
     "Daarnaast zou ik best eens ... willen ...",
     "Over vijf jaar ...",
     "Aangezien ik van nature ... ben, ...",
-    "Dat lukt alleen, mits ...",
+    "Dat lukt, mits ...",
     "Bovendien ...",
     "Ik kijk dan ook ... naar de toekomst."
    ],
-   "model": "Als ik aan mijn toekomst denk, word ik eigenlijk heel vrolijk. Ten eerste zou ik over een jaar graag het Staatsexamen NT2 gehaald hebben. Daarna zou ik een baan willen vinden waarin ik veel Nederlands spreek. Over vijf jaar zou ik best eens een eigen bedrijf willen beginnen. Aangezien ik van nature creatief ben, past dat goed bij mij. Daarnaast zou ik graag een huis met een tuin hebben, zodat ik zelf groente kan kweken. Dat lukt alleen, mits ik genoeg spaar. Over tien jaar zou ik wel eens een jaar door Zuid-Amerika willen reizen. Bovendien hoop ik dat mijn familie en vrienden dan gezond en gelukkig zijn. Natuurlijk weet ik niet of alles uitkomt. Ik kijk dan ook vooral met nieuwsgierigheid naar de toekomst.",
+   "model": "Als ik aan mijn toekomst denk, word ik eigenlijk heel vrolijk. Ten eerste zou ik over een jaar graag het Staatsexamen NT2 gehaald hebben. Daarna zou ik een baan willen vinden waarin ik veel Nederlands spreek. Over vijf jaar zou ik best eens een eigen bedrijf willen beginnen. Aangezien ik van nature creatief ben, past dat goed bij mij. Daarnaast zou ik graag een huis met een tuin hebben, zodat ik zelf groente kan kweken. Dat lukt natuurlijk alleen als ik genoeg spaar. Mits ik zuinig leef, kan ik over een paar jaar een kleine lening afsluiten. Over tien jaar zou ik wel eens een jaar door Zuid-Amerika willen reizen. Bovendien hoop ik dat mijn familie en vrienden dan gezond en gelukkig zijn. Natuurlijk weet ik niet of alles uitkomt. Ik kijk dan ook vooral met nieuwsgierigheid naar de toekomst.",
    "x": "Een wens maak je met <b>zou(den) + graag / best eens / wel eens + willen</b>. Structuurwoorden laten de lezer de opbouw zien: ten eerste, daarnaast, bovendien (opsomming), aangezien (reden), mits (voorwaarde), dan ook (conclusie)."
   },
   {
    "type": "spreken",
-   "title": "Vijf wensen: de toverlantaarn",
-   "q": "Het onmogelijke gebeurt. Je komt in het bezit van de toverlantaarn van Aladdin. Je mag van de geest vijf wensen doen. Wat wens je voor jezelf? Typ wat je zou zeggen (opdracht 29).",
+   "title": "Vijf wensen: de wonderlamp",
+   "q": "Het onmogelijke gebeurt. Je komt in het bezit van de wonderlamp van Aladdin. Je mag van de geest vijf wensen doen. Wat wens je voor jezelf? Typ wat je zou zeggen (opdracht 29).",
    "points": [
     "Noem vijf wensen",
     "Gebruik zou(den) graag / best eens / wel eens ... willen",
@@ -67154,7 +67153,7 @@
     "Daarom ...",
     "Mijn vrienden zeggen dat ik ... ben."
    ],
-   "model": "Voor mij is het belangrijkste dat een partner betrouwbaar is, omdat je zonder vertrouwen geen goede relatie kunt hebben. Daarnaast vind ik geduldig, humoristisch, ruimdenkend en zorgzaam belangrijk. Humor is fijn, aangezien je dan samen ook moeilijke momenten aankunt. Ik ben zelf van nature optimistisch en nieuwsgierig. Mijn vrienden zeggen ook dat ik behulpzaam ben. Daarom denk ik dat ik het beste pas bij iemand die rustig en geduldig is.",
+   "model": "Voor mij is het belangrijkste dat een partner betrouwbaar is, omdat je zonder vertrouwen geen goede relatie kunt hebben. Daarnaast vind ik het belangrijk dat iemand geduldig, humoristisch, ruimdenkend en vrijgevig is. Humor is fijn, aangezien je dan samen ook moeilijke momenten aankunt. Ik ben zelf van nature optimistisch en nieuwsgierig. Mijn vrienden zeggen ook dat ik behulpzaam ben. Wel ben ik soms wat ongeduldig. Daarom past iemand die rustig en geduldig is het beste bij mij.",
    "x": "Gebruik bijvoeglijke naamwoorden na <b>zijn</b> zonder -e (hij is betrouwbaar), en mét -e voor een zelfstandig naamwoord (een betrouwbare partner)."
   },
   {
@@ -67182,7 +67181,7 @@
     },
     {
      "w": "terugdenken aan",
-     "re": "\\bterug(ge)?denk\\w*|\\bterug(ge)?dacht\\w*|\\bdenk\\w*\\b.{0,30}\\bterug\\b"
+     "re": "\\bterug(ge)?denk\\w*|\\bterug te denken\\b|\\bterug(ge)?dacht\\w*|\\bdenk\\w*\\b.{0,30}\\bterug\\b"
     },
     {
      "w": "aandacht besteden aan",
@@ -67343,13 +67342,16 @@
    "q": "Ik ___ toen die auto ineens rechtsaf sloeg.",
    "br": "zich kapot schrikken · perfectum",
    "a": [
+    "heb me kapot geschrokken",
+    "heb mij kapot geschrokken",
+    "heb me kapotgeschrokken",
     "ben me kapot geschrokken",
     "ben mij kapot geschrokken"
    ],
-   "show": "ben me kapot geschrokken",
-   "x": "<b>schrikken</b> is onregelmatig en gaat met <b>zijn</b>: schrok, is geschrokken. Me staat direct na het hulpwerkwoord.",
+   "show": "heb me kapot geschrokken",
+   "x": "<b>schrikken</b> gaat met zijn (ik ben geschrokken), maar wederkerend <b>zich kapot schrikken</b> gaat meestal met <b>hebben</b>: ik heb me kapot geschrokken. Me staat direct na het hulpwerkwoord.",
    "en": "I got the fright of my life when that car suddenly turned right.",
-   "rule": "Schrikken: zijn + geschrokken"
+   "rule": "Zich kapot schrikken: hebben + geschrokken"
   },
   {
    "q": "Automobilisten ___ wat ze doen.",
@@ -67485,7 +67487,9 @@
     "Op de stoep mag men in principe niet fietsen.",
     "Je mag op de stoep in principe niet fietsen.",
     "In principe mag je niet op de stoep fietsen.",
-    "Men mag op de stoep in principe niet fietsen."
+    "Men mag op de stoep in principe niet fietsen.",
+    "In principe mag je op de stoep niet fietsen.",
+    "In principe mag men niet op de stoep fietsen."
    ],
    "show": "Je mag in principe niet op de stoep fietsen.",
    "x": "Er staat geen <b>door</b>: kies dan een algemeen onderwerp, <b>je</b> of <b>men</b>. <b>mag worden gefietst</b> wordt <b>mag ... fietsen</b>.",
@@ -67495,7 +67499,8 @@
   {
    "q": "De fietsers worden door de automobilisten vaak niet gezien. (maak er een actieve zin van)",
    "a": [
-    "De automobilisten zien de fietsers vaak niet."
+    "De automobilisten zien de fietsers vaak niet.",
+    "Vaak zien de automobilisten de fietsers niet."
    ],
    "show": "De automobilisten zien de fietsers vaak niet.",
    "x": "Na <b>door</b>: de automobilisten = het onderwerp. Het onderwerp van de passieve zin (de fietsers) wordt het lijdend voorwerp. Niet staat aan het eind.",
@@ -67503,13 +67508,13 @@
    "rule": "Passief presens naar actief presens"
   },
   {
-   "q": "De fietser is door een automobilist van de brug geduwd. (maak er een actieve zin van)",
+   "q": "De fietser is door een automobilist van zijn fiets geduwd. (maak er een actieve zin van)",
    "a": [
-    "Een automobilist heeft de fietser van de brug geduwd."
+    "Een automobilist heeft de fietser van zijn fiets geduwd."
    ],
-   "show": "Een automobilist heeft de fietser van de brug geduwd.",
+   "show": "Een automobilist heeft de fietser van zijn fiets geduwd.",
    "x": "<b>is geduwd</b> (passief perfectum) wordt <b>heeft geduwd</b>: in het actief altijd <b>hebben</b> bij duwen.",
-   "en": "A driver pushed the cyclist off the bridge.",
+   "en": "A driver pushed the cyclist off his bike.",
    "rule": "Passief perfectum naar actief perfectum"
   },
   {
@@ -67621,7 +67626,7 @@
    "rule": "Oude naamvalsvormen: ten, ter, den, des"
   },
   {
-   "q": "De felicitatie moet verstuurd worden ___ Menno van Straten.",
+   "q": "Stuur de factuur naar het hoofdkantoor, ___ de afdeling financiën.",
    "o": [
     "ter attentie van",
     "ten gevolge van",
@@ -67629,11 +67634,11 @@
    ],
    "a": "ter attentie van",
    "x": "<b>ter attentie van</b> = for the attention of (op een brief of envelop). Een oude naamvalsvorm: ten = te den, ter = te der, des = van de. <s>ten gevolge van</s> = door, als gevolg van.",
-   "en": "The congratulations card must be sent for the attention of Menno van Straten.",
+   "en": "Send the invoice to head office, for the attention of the finance department.",
    "rule": "Oude naamvalsvormen: ten, ter, den, des"
   },
   {
-   "q": "Als je nog verdergaat, verandert ___ het landschap van helemaal vlak naar heuvelachtig.",
+   "q": "Als je elke dag blijft oefenen, gaat het ___ vanzelf.",
    "o": [
     "op den duur",
     "ten noorden van",
@@ -67641,11 +67646,11 @@
    ],
    "a": "op den duur",
    "x": "<b>op den duur</b> = na een tijd, uiteindelijk. Een oude naamvalsvorm: ten = te den, ter = te der, des = van de. <s>ten noorden van</s> = noordelijk van, boven (buiten het gebied, north of).",
-   "en": "If you go further, the landscape eventually changes from completely flat to hilly.",
+   "en": "If you keep practising every day, it will eventually come naturally.",
    "rule": "Oude naamvalsvormen: ten, ter, den, des"
   },
   {
-   "q": "___ is het zo dat je je docent mag tutoyeren.",
+   "q": "___ mag je je docent vaak gewoon tutoyeren.",
    "o": [
     "Heden ten dage",
     "Te allen tijde",
@@ -67653,7 +67658,7 @@
    ],
    "a": "Heden ten dage",
    "x": "<b>heden ten dage</b> = tegenwoordig, nu. Een oude naamvalsvorm: ten = te den, ter = te der, des = van de. <s>Te allen tijde</s> = altijd, op elk moment.",
-   "en": "Nowadays it is normal that you can address your teacher informally.",
+   "en": "Nowadays you're often allowed to address your teacher informally.",
    "rule": "Oude naamvalsvormen: ten, ter, den, des"
   },
   {
@@ -67767,7 +67772,7 @@
  ],
  "het_er_dat_daar": [
   {
-   "q": "Ik probeer de nieuwe oefening. Kort: Ik probeer ___.",
+   "q": "Ik probeer het nieuwe recept. Kort: Ik probeer ___.",
    "a": [
     "het"
    ],
@@ -67783,7 +67788,7 @@
    "hint": "Heeft het werkwoord een vast voorzetsel?"
   },
   {
-   "q": "Ik gebruik die app elke dag. Kort: Ik gebruik ___ elke dag.",
+   "q": "Ik gebruik dat programma elke dag. Kort: Ik gebruik ___ elke dag.",
    "a": [
     "het"
    ],
@@ -67799,7 +67804,7 @@
    "hint": "Heeft het werkwoord een vast voorzetsel?"
   },
   {
-   "q": "Ik heb die woordenlijst nodig. Kort: Ik heb ___ nodig.",
+   "q": "Ik heb dat woordenboek nodig. Kort: Ik heb ___ nodig.",
    "a": [
     "het"
    ],
@@ -67831,7 +67836,7 @@
    "hint": "Heeft het werkwoord een vast voorzetsel?"
   },
   {
-   "q": "Ik begin morgen met de cursus. Kort: Ik begin morgen ___.",
+   "q": "Ik begin morgen met de cursus. Kort: Morgen begin ik ___.",
    "a": [
     "ermee"
    ],
@@ -67848,7 +67853,7 @@
    "hint": "Heeft het werkwoord een vast voorzetsel?"
   },
   {
-   "q": "Ik probeer die oefening. Met nadruk: ___ probeer ik.",
+   "q": "Ik probeer dat recept. Met nadruk: ___ probeer ik.",
    "a": [
     "Dat"
    ],
@@ -67872,7 +67877,7 @@
    "hint": "Heeft het werkwoord een vast voorzetsel?"
   },
   {
-   "q": "Ik durf dat niet. Met nadruk: ___ durf ik niet.",
+   "q": "Ik durf niet te bungeejumpen. Met nadruk: ___ durf ik niet.",
    "a": [
     "Dat"
    ],
@@ -67940,7 +67945,8 @@
   {
    "q": "Vind je dat eerlijk? Nee, ik vind ___ niet eerlijk.",
    "a": [
-    "het"
+    "het",
+    "dat"
    ],
    "x": "<b>Vinden</b> + het + bijvoeglijk naamwoord: ik vind het niet eerlijk. Het staat na het werkwoord.",
    "en": "No, I don't think it's fair.",
@@ -67976,25 +67982,27 @@
   {
    "q": "Lukt het je om elke dag te sporten? Ja, maar ___ lukt me niet altijd.",
    "a": [
-    "het"
+    "het",
+    "dat"
    ],
    "x": "<b>Het</b> is hier het onderwerp, de persoon is het voorwerp (<b>me</b>): het lukt me.",
    "en": "Yes, but I don't always manage it.",
    "rule": "Het of dat: werkwoord zonder voorzetsel"
   },
   {
-   "q": "Ken je die app nog? Ik weet het niet. Ik heb ___ al een tijd niet gebruikt.",
+   "q": "Ken je dat spel nog? Ja, maar ik heb ___ al een tijd niet gespeeld.",
    "a": [
     "het"
    ],
-   "x": "<b>Het</b> verwijst naar de app en staat na het werkwoord <b>heb</b>.",
-   "en": "I don't know. I haven't used it for a while.",
+   "x": "<b>Het</b> verwijst naar het spel en staat na het werkwoord <b>heb</b>.",
+   "en": "Yes, but I haven't played it for a while.",
    "rule": "Het of dat: werkwoord zonder voorzetsel"
   },
   {
    "q": "Weten jullie al waarom het misging? Nee, we gaan ___ onderzoeken.",
    "a": [
-    "het"
+    "het",
+    "dat"
    ],
    "x": "<b>Onderzoeken</b> heeft een lijdend voorwerp: het onderzoeken. Het zelfstandig naamwoord wel met naar: onderzoek doen naar.",
    "en": "No, we're going to investigate it.",
@@ -68091,7 +68099,18 @@
    ],
    "en": "No, I don't spend much money on that.",
    "x": "<b>Daar</b> vooraan (nadruk), dan inversie: besteed ik. Het voorzetsel <b>aan</b> achteraan.",
-   "rule": "Er en het voorzetsel: er vooraan, voorzetsel achteraan"
+   "rule": "Er en het voorzetsel: er vooraan, voorzetsel achteraan",
+   "alt": [
+    [
+     "Nee",
+     "ik",
+     "besteed",
+     "daar",
+     "niet",
+     "veel geld",
+     "aan"
+    ]
+   ]
   },
   {
    "t": [
@@ -68201,7 +68220,7 @@
     "eruit",
     "afleiden"
    ],
-   "en": "You can deduce it from it.",
+   "en": "You can deduce it from that.",
    "x": "Afleiden uit + modaal: <b>eruit</b> (niets ertussen) vlak voor <b>afleiden</b>.",
    "rule": "Er en het voorzetsel: er vooraan, voorzetsel achteraan"
   },
@@ -68231,7 +68250,18 @@
    ],
    "en": "Of course, I'll take it into account.",
    "x": "Rekening houden met: na er of daar wordt <b>met</b> altijd <b>mee</b>. Met een modaal (zal) staat <b>houden</b> helemaal achteraan.",
-   "rule": "Er en het voorzetsel: er vooraan, voorzetsel achteraan"
+   "rule": "Er en het voorzetsel: er vooraan, voorzetsel achteraan",
+   "alt": [
+    [
+     "Natuurlijk",
+     "zal",
+     "ik",
+     "er",
+     "rekening",
+     "mee",
+     "houden"
+    ]
+   ]
   },
   {
    "t": [
@@ -68440,7 +68470,7 @@
     "op"
    ],
    "en": "I'm surprised by it.",
-   "x": "<b>opkijken van</b> = verbaasd zijn over: <b>op</b> hoort bij het werkwoord, <b>van</b> is het voorzetsel. Vergelijk: ik kijk <b>erop</b> = I look at it.",
+   "x": "<b>opkijken van</b> = verbaasd zijn over: <b>op</b> hoort bij het werkwoord, <b>van</b> is het voorzetsel. Vergelijk: ik kijk <b>erop</b> = I look at it. In het echt hoor je vooral: <b>Daar kijk ik (niet) van op</b> of <b>Ik kijk er niet van op</b>.",
    "rule": "Er en het voorzetsel: er vooraan, voorzetsel achteraan"
   },
   {
@@ -68467,8 +68497,9 @@
     "Overigens"
    ],
    "a": "Ten eerste",
-   "x": "the first argument in a row: <b>ten eerste</b>, then ten tweede, ten slotte.",
-   "rule": "Meerdere argumenten"
+   "x": "Het eerste argument in een rij: <b>ten eerste</b>, dan ten tweede, ten slotte. <s>Overigens</s> is een opmerking tussendoor.",
+   "rule": "Meerdere argumenten",
+   "en": "It's important to be able to speak Dutch. First of all, it's then easier to make friends."
   },
   {
    "q": "___ dat je je moet kunnen redden, wil je toch ook graag je emoties kunnen uiten.",
@@ -68479,18 +68510,20 @@
    ],
    "a": "Behalve",
    "x": "<b>behalve dat</b> = apart from (the fact) that: het ene argument, en ook nog een ander.",
-   "rule": "Meerdere argumenten"
+   "rule": "Meerdere argumenten",
+   "en": "Apart from needing to be able to manage, you also want to be able to express your emotions."
   },
   {
-   "q": "___ komt dat het veel gemakkelijker is om iemand in vertrouwen te nemen als hij je eigen taal spreekt.",
+   "q": "___ komt dat het veel gemakkelijker is om iemand in vertrouwen te nemen als die je eigen taal spreekt.",
    "o": [
     "Daarbij",
     "Behalve",
-    "Reden temeer"
+    "Reden te meer"
    ],
    "a": "Daarbij",
    "x": "<b>daarbij komt (dat)</b> = in addition: je voegt een argument toe.",
-   "rule": "Meerdere argumenten"
+   "rule": "Meerdere argumenten",
+   "en": "On top of that, it's much easier to confide in someone if they speak your own language."
   },
   {
    "q": "___ argument is dat er heel mooie Nederlandse poëzie geschreven is.",
@@ -68501,7 +68534,8 @@
    ],
    "a": "Een ander",
    "x": "<b>een ander argument is</b>: een nieuw argument in de rij.",
-   "rule": "Meerdere argumenten"
+   "rule": "Meerdere argumenten",
+   "en": "Another argument is that some very beautiful Dutch poetry has been written."
   },
   {
    "q": "___ dat niet opgaat, dan nog zul je af en toe uitdrukkingen tegenkomen die te mooi zijn om niet te gebruiken.",
@@ -68512,10 +68546,11 @@
    ],
    "a": "Zelfs als",
    "x": "<b>zelfs als ..., dan nog ...</b> = even if this does not apply, still ...: het argument blijft sterk.",
-   "rule": "Meerdere argumenten"
+   "rule": "Meerdere argumenten",
+   "en": "Even if that doesn't apply, you will still come across expressions now and then that are too beautiful not to use."
   },
   {
-   "q": "___ is, is om Nederlands te kunnen spreken.",
+   "q": "___ is, is dat je dan met je buren kunt praten.",
    "o": [
     "Wat nog belangrijker",
     "Een ander argument",
@@ -68523,29 +68558,32 @@
    ],
    "a": "Wat nog belangrijker",
    "x": "<b>wat nog belangrijker is</b>: het sterkste argument komt eraan.",
-   "rule": "Meerdere argumenten"
+   "rule": "Meerdere argumenten",
+   "en": "What is even more important is that you can then talk to your neighbours."
   },
   {
    "q": "___ dus om allemaal zo veel mogelijk de puntjes op de i te blijven zetten.",
    "o": [
-    "Reden temeer",
+    "Reden te meer",
     "Zelfs als",
     "Behalve dat"
    ],
-   "a": "Reden temeer",
-   "x": "<b>reden temeer om</b> = all the more reason to: een conclusie die het argument versterkt.",
-   "rule": "Meerdere argumenten"
+   "a": "Reden te meer",
+   "x": "<b>reden te meer om</b> = all the more reason to: een conclusie die het argument versterkt.",
+   "rule": "Meerdere argumenten",
+   "en": "All the more reason, then, for all of us to keep dotting the i's as much as possible."
   },
   {
    "q": "De meeste Nederlanders beheersen hun moedertaal ___ ook lang niet zo goed.",
    "o": [
     "overigens",
     "ten eerste",
-    "reden temeer"
+    "reden te meer"
    ],
    "a": "overigens",
    "x": "<b>overigens</b> = incidentally, by the way: een opmerking tussendoor.",
-   "rule": "Meerdere argumenten"
+   "rule": "Meerdere argumenten",
+   "en": "Incidentally, most Dutch people don't master their mother tongue nearly as well either."
   },
   {
    "q": "Dat is ___ in wel meer landen zo.",
@@ -68556,7 +68594,8 @@
    ],
    "a": "trouwens",
    "x": "<b>trouwens</b> = by the way, besides: een extra opmerking, informeler dan overigens.",
-   "rule": "Meerdere argumenten"
+   "rule": "Meerdere argumenten",
+   "en": "By the way, that's the case in quite a few other countries too."
   },
   {
    "q": "Het komt nogal ongeïnteresseerd over. ___ omdat er al zo veel negatieve vooroordelen zijn over buitenlanders.",
@@ -68567,7 +68606,8 @@
    ],
    "a": "Vooral ook",
    "x": "<b>vooral ook omdat</b> = especially since: je geeft een extra sterke reden.",
-   "rule": "Meerdere argumenten"
+   "rule": "Meerdere argumenten",
+   "en": "It comes across as rather uninterested. Especially since there are already so many negative prejudices about foreigners."
   }
  ],
  "woordkeuze_h3": [
@@ -68660,14 +68700,14 @@
    "rule": "Welk woord past het best?"
   },
   {
-   "q": "Fijn dat je meewerkt. Ik kom ___ wat later op de vergadering.",
+   "q": "Bedankt voor je mail. Ik kom ___ wat later naar de vergadering, want mijn trein heeft vertraging.",
    "o": [
     "overigens",
     "ten eerste"
    ],
    "a": "overigens",
    "x": "<b>overigens</b> = by the way, incidentally: iets wat je er even bij zegt.",
-   "en": "Great that you are helping. By the way, I'll be a bit late for the meeting.",
+   "en": "Thanks for your email. By the way, I'll be a bit late for the meeting because my train is delayed.",
    "rule": "Welk woord past het best?"
   },
   {
@@ -68688,7 +68728,7 @@
     "rimpel"
    ],
    "a": "naald",
-   "x": "<b>de naald</b> = needle. Ook: onder de naald liggen (getatoeëerd worden).",
+   "x": "<b>de naald</b> = needle. Ook: onder de naald gaan (een tatoeage laten zetten).",
    "en": "I can't get the thread through the needle.",
    "rule": "Welk woord past het best?"
   },
@@ -68728,14 +68768,14 @@
    "rule": "Perfectum of imperfectum?"
   },
   {
-   "q": "Het perfectum kan ___ gewoonte in het verleden beschrijven.",
+   "q": "Voor een gewoonte in het verleden gebruik je meestal ___ perfectum.",
    "o": [
     "geen",
     "wel een"
    ],
    "a": "geen",
-   "x": "Een <b>gewoonte</b> vroeger (elke zomer, altijd) beschrijf je met het <b>imperfectum</b>: vroeger <b>gingen</b> we elke zomer naar Spanje.",
-   "en": "The perfect cannot describe a habit in the past.",
+   "x": "Vuistregel: Een <b>gewoonte</b> vroeger (elke zomer, altijd) beschrijf je met het <b>imperfectum</b>: vroeger <b>gingen</b> we elke zomer naar Spanje.",
+   "en": "For a past habit you usually don't use the perfect.",
    "rule": "Perfectum of imperfectum?"
   },
   {
@@ -68981,19 +69021,19 @@
     "stijgt"
    ],
    "show": "stijgt",
-   "x": "<b>stijgen</b>, steeg, is gestegen. <b>Het aantal</b>, <b>het percentage</b> en <b>...% van de</b> krijgen een werkwoord in het enkelvoud.",
+   "x": "<b>stijgen</b>, steeg, is gestegen. <b>Het aantal</b> en <b>het percentage</b> krijgen een werkwoord in het enkelvoud.",
    "en": "The number of students rises every year.",
    "rule": "Een grafiek beschrijven: werkwoorden"
   },
   {
-   "q": "Het percentage rokers ___ in 2020 met vijf procent.",
+   "q": "Het percentage rokers ___ in 2020 met vijf procentpunten.",
    "br": "het percentage · dalen · imperfectum",
    "a": [
     "daalde"
    ],
    "show": "daalde",
-   "x": "<b>dalen</b>, daalde, is gedaald (regelmatig). <b>Het aantal</b>, <b>het percentage</b> en <b>...% van de</b> krijgen een werkwoord in het enkelvoud.",
-   "en": "The percentage of smokers fell by five percent in 2020.",
+   "x": "<b>dalen</b>, daalde, is gedaald (regelmatig). <b>Het aantal</b> en <b>het percentage</b> krijgen een werkwoord in het enkelvoud. Bij een percentage zeg je: met ... procentpunten.",
+   "en": "The percentage of smokers fell by five percentage points in 2020.",
    "rule": "Een grafiek beschrijven: werkwoorden"
   },
   {
@@ -69037,10 +69077,11 @@
    "q": "Veertig procent van de Nederlanders ___ naar het werk.",
    "br": "40% van de Nederlanders · fietsen · presens",
    "a": [
-    "fietst"
+    "fietst",
+    "fietsen"
    ],
    "show": "fietst",
-   "x": "Na <b>...% van de</b> komt het werkwoord in het enkelvoud: veertig procent van de Nederlanders <b>fietst</b>. <b>Het aantal</b>, <b>het percentage</b> en <b>...% van de</b> krijgen een werkwoord in het enkelvoud.",
+   "x": "Na <b>...% van de</b> + meervoud mag het werkwoord in het enkelvoud of het meervoud: veertig procent van de Nederlanders <b>fietst</b> (of <b>fietsen</b>). Bij het aantal en het percentage: altijd enkelvoud.",
    "en": "Forty percent of Dutch people cycle to work.",
    "rule": "Een grafiek beschrijven: werkwoorden"
   },
@@ -69086,7 +69127,7 @@
     "daalde"
    ],
    "show": "daalde",
-   "x": "<b>dalen</b>, daalde, is gedaald. <b>Het aantal</b>, <b>het percentage</b> en <b>...% van de</b> krijgen een werkwoord in het enkelvoud.",
+   "x": "<b>dalen</b>, daalde, is gedaald. <b>Het aantal</b> en <b>het percentage</b> krijgen een werkwoord in het enkelvoud.",
    "en": "The number of accidents fell gradually last year.",
    "rule": "Een grafiek beschrijven: werkwoorden"
   },
@@ -69178,7 +69219,7 @@
    ],
    "a": "kleuter",
    "x": "<b>de kleuter</b> = kind van vier tot zes jaar. <s>de gids</s> = guide.",
-   "en": "The confused man behaved like a toddler. He was very boisterous and threw paper planes.",
+   "en": "The confused man behaved like a small child. He was very boisterous and threw paper planes.",
    "rule": "Welk woord past het best?"
   },
   {
@@ -69259,14 +69300,14 @@
    "rule": "Welk woord past het best?"
   },
   {
-   "q": "Zij heeft zich erg ___ voor een beter salaris voor vrouwen.",
+   "q": "Zij heeft zich sterk ___ voor betere salarissen voor vrouwen.",
    "o": [
     "ingezet",
     "verzet"
    ],
    "a": "ingezet",
    "x": "<b>zich inzetten voor</b> = to work hard for, to campaign for. <s>zich verzetten</s> gaat met <b>tegen</b>.",
-   "en": "She worked hard for better pay for women.",
+   "en": "She campaigned hard for better pay for women.",
    "rule": "Welk woord past het best?"
   },
   {
@@ -69379,12 +69420,12 @@
    "en": "your path through school is your educational career"
   },
   {
-   "q": "Met school- uit de tekst: de keuze voor vmbo, havo of vwo heet de school___.",
+   "q": "Met school- uit de tekst: het selecteren van leerlingen voor vmbo, havo of vwo heet de school___.",
    "a": [
     "selectie"
    ],
    "x": "<b>de schoolselectie</b> (r. 135). In de tekst ook: schoolvoorzieningen, schoolverlaters.",
-   "en": "the choice of school type is called school selection"
+   "en": "selecting pupils for a school type is called school selection"
   },
   {
    "q": "Schrijf als één woord: arbeid + markt",
@@ -69535,14 +69576,14 @@
    "rule": "Ter of ten?"
   },
   {
-   "q": "Hoe sta jij ___ opzichte van dit plan?",
+   "q": "De prijzen zijn ___ opzichte van vorig jaar flink gestegen.",
    "o": [
     "ter",
     "ten"
    ],
    "a": "ten",
    "x": "<b>ten</b>: <b>het opzicht</b> is een het-woord. Het-woord: <b>ten</b> (te + den).",
-   "en": "What is your position with regard to this plan?",
+   "en": "Prices have risen sharply compared with last year.",
    "rule": "Ter of ten?"
   },
   {
@@ -69557,14 +69598,14 @@
    "rule": "Ter of ten?"
   },
   {
-   "q": "Wat vind je ___ aanzien van de nieuwe regels?",
+   "q": "De gemeente heeft strengere regels ___ aanzien van parkeren.",
    "o": [
     "ter",
     "ten"
    ],
    "a": "ten",
    "x": "<b>ten</b>: <b>het aanzien</b> is een het-woord. Het-woord: <b>ten</b> (te + den).",
-   "en": "What do you think regarding the new rules?",
+   "en": "The council has stricter rules regarding parking.",
    "rule": "Ter of ten?"
   },
   {
@@ -69618,7 +69659,7 @@
     "ten"
    ],
    "a": "ten",
-   "x": "<b>ten</b>: na <b>onrechte</b> komt geen zelfstandig naamwoord. Rangtelwoord, bijvoeglijk naamwoord of bijwoord: altijd <b>ten</b>. Ten onrechte = wrongly.",
+   "x": "<b>ten</b>: <b>het onrecht</b> is een het-woord (onrechte is een oude naamvalsvorm). Het-woord: ten. Ten onrechte = wrongly.",
    "en": "You wrongly blamed him.",
    "rule": "Ter of ten?"
   },
@@ -69629,7 +69670,7 @@
     "ten"
    ],
    "a": "ten",
-   "x": "<b>ten</b>: na <b>minste</b> komt geen zelfstandig naamwoord. Rangtelwoord, bijvoeglijk naamwoord of bijwoord: altijd <b>ten</b>. Zo ook: ten hoogste, ten volle, ten zeerste.",
+   "x": "<b>ten</b>: na <b>minste</b> komt geen zelfstandig naamwoord. Rangtelwoord, bijvoeglijk naamwoord of bijwoord: altijd <b>ten</b>. Zo ook: ten hoogste, ten volle, ten zeerste. Ten minste (los) = minimaal. Tenminste (één woord) = althans, at any rate.",
    "en": "A room in that hotel costs at least a hundred euros.",
    "rule": "Ter of ten?"
   },
@@ -69684,19 +69725,19 @@
     "ten"
    ],
    "a": "ten",
-   "x": "<b>ten</b>: een uitzondering. <b>de gunst</b> is een de-woord, maar het was vroeger mannelijk. Leer het als vaste combinatie.",
+   "x": "<b>ten</b>: een uitzondering. <b>De gunst</b> is een de-woord, toch zeg je ten gunste van. Leer het als vaste combinatie.",
    "en": "The judge ruled in favour of the tenant.",
    "rule": "Ter of ten?"
   },
   {
-   "q": "We gaan morgen naar de bioscoop, ___ minste als het niet regent.",
+   "q": "De opbrengst van de verkoop komt ___ goede aan het dierenasiel.",
    "o": [
     "ter",
     "ten"
    ],
    "a": "ten",
-   "x": "<b>ten</b>: na <b>minste</b> komt geen zelfstandig naamwoord. Rangtelwoord, bijvoeglijk naamwoord of bijwoord: altijd <b>ten</b>.",
-   "en": "We're going to the cinema tomorrow, at least if it doesn't rain.",
+   "x": "<b>ten</b>: na <b>goede</b> komt geen zelfstandig naamwoord. Bijvoeglijk naamwoord: altijd ten. Ten goede komen aan = to benefit. (Let op: tenminste in één woord = althans, at any rate. Ten minste los = minimaal.)",
+   "en": "The proceeds of the sale go to the animal shelter.",
    "rule": "Ter of ten?"
   },
   {
@@ -69780,7 +69821,7 @@
    "rule": "Opdracht 5: reageer met het woord"
   },
   {
-   "q": "Dat maak ik ___ uit de openingstijden op de website. (opmaken uit)",
+   "q": "Dat maak ik ___ uit de openingstijden op de website. (Engels: to conclude from)",
    "a": [
     "op"
    ],
@@ -69881,13 +69922,13 @@
   },
   {
    "t": [
-    "Hoewel de tasjesdieven op de scooter zijn ontkomen",
+    "Hoewel de tasjesdieven op een scooter zijn ontkomen",
     "heeft",
     "de politie",
     "hun kenteken",
     "genoteerd"
    ],
-   "en": "Although the bag snatchers escaped on the scooter, the police noted their number plate.",
+   "en": "Although the bag snatchers escaped on a scooter, the police noted their number plate.",
    "x": "De hoewel-zin staat op plaats 1. Dan begint de hoofdzin met het werkwoord: <b>heeft de politie</b>.",
    "rule": "Bijzin vooraan: daarna werkwoord, onderwerp"
   },
@@ -69903,22 +69944,45 @@
     "help",
     "met de verhuizing"
    ],
-   "en": "Of course you can count on me helping you with the move.",
+   "en": "Of course you can assume I'll help you with the move.",
    "x": "Natuurlijk vooraan: inversie (<b>kun je</b>). In de dat-zin staat <b>help</b> na onderwerp en voorwerp. Met de verhuizing mag erachter.",
-   "rule": "Dat-zin: werkwoord achter onderwerp en voorwerp"
+   "rule": "Dat-zin: werkwoord achter onderwerp en voorwerp",
+   "alt": [
+    [
+     "Natuurlijk",
+     "kun",
+     "je",
+     "ervan uitgaan",
+     "dat",
+     "ik",
+     "je",
+     "met de verhuizing",
+     "help"
+    ]
+   ]
   },
   {
    "t": [
-    "Ik ben tevreden over zijn aandeel",
+    "Ik ben pas tevreden",
     "als",
     "hij",
     "zijn deel van het werk",
     "op tijd",
     "inlevert"
    ],
-   "en": "I'm happy with his contribution if he hands in his part of the work on time.",
+   "en": "I'll only be satisfied if he hands in his part of the work on time.",
    "x": "<b>als</b> = if: een bijzin. Het scheidbare werkwoord staat als één woord achteraan: <b>inlevert</b>.",
-   "rule": "Bijzin: werkwoord achteraan"
+   "rule": "Bijzin: werkwoord achteraan",
+   "alt": [
+    [
+     "Ik ben pas tevreden",
+     "als",
+     "hij",
+     "op tijd",
+     "zijn deel van het werk",
+     "inlevert"
+    ]
+   ]
   },
   {
    "t": [
@@ -70185,7 +70249,7 @@
     "(niets)"
    ],
    "a": "over",
-   "x": "<b>gaan over</b> = to be about. Naar na gaan is een richting.",
+   "x": "<b>gaan over</b> = to be about: waar gaat het boek over? Het gaat over een familie. Zonder voorzetsel betekent de zin iets anders (waar gaat het boek naartoe).",
    "en": "What is that book about?",
    "rule": "Met of zonder voorzetsel?"
   },
@@ -70287,7 +70351,7 @@
    "rule": "Vaste paren"
   },
   {
-   "q": "Na de val van zijn fiets zat hij ___.",
+   "q": "Na de val van zijn fiets was hij ___.",
    "o": [
     "bont en blauw",
     "dubbel en dwars",
@@ -70406,25 +70470,25 @@
    "rule": "Er + voorzetsel: om of dat?"
   },
   {
-   "q": "Ik ga ervan uit ___ alles wordt georganiseerd.",
+   "q": "Ik ga ervan uit ___ alles goed geregeld is.",
    "o": [
     "om",
     "dat"
    ],
    "a": "dat",
    "x": "<b>Uitgaan van</b> gaat bijna altijd met <b>dat</b>. Hier is het onderwerp ook anders (alles). Schrijf ervan aan elkaar, uit los.",
-   "en": "I assume everything will be organised.",
+   "en": "I assume everything has been properly arranged.",
    "rule": "Er + voorzetsel: om of dat?"
   },
   {
-   "q": "We houden er rekening mee ___ we een jaar in het buitenland gaan wonen.",
+   "q": "We houden er rekening mee ___ we misschien een jaar in het buitenland gaan wonen.",
    "o": [
     "om",
     "dat"
    ],
    "a": "dat",
    "x": "<b>Rekening houden met</b> gaat bijna altijd met <b>dat</b>. Er na het werkwoord, mee na rekening.",
-   "en": "We're taking into account that we'll live abroad for a year.",
+   "en": "We're allowing for the possibility that we might live abroad for a year.",
    "rule": "Er + voorzetsel: om of dat?"
   },
   {
@@ -70516,14 +70580,14 @@
    "rule": "Er + voorzetsel: om of dat?"
   },
   {
-   "q": "Ik ben er enthousiast over ___ mijn Nederlands vooruitgaat.",
+   "q": "Ik ben er trots op ___ mijn Nederlands vooruitgaat.",
    "o": [
     "om",
     "dat"
    ],
    "a": "dat",
-   "x": "Een ander onderwerp: <b>dat</b> + onderwerp ... werkwoord achteraan. Ik ben enthousiast, mijn Nederlands gaat vooruit.",
-   "en": "I'm excited that my Dutch is improving.",
+   "x": "Een ander onderwerp: <b>dat</b> + onderwerp ... werkwoord achteraan. Ik ben trots, mijn Nederlands gaat vooruit.",
+   "en": "I'm proud that my Dutch is improving.",
    "rule": "Er + voorzetsel: om of dat?"
   },
   {
@@ -70555,7 +70619,7 @@
     "dat"
    ],
    "a": "dat",
-   "x": "Een ander onderwerp: <b>dat</b> + onderwerp ... werkwoord achteraan. Ook bij wij is het een feit met een eigen onderwerp en werkwoord: dat.",
+   "x": "Een ander onderwerp (ik ... we): <b>dat</b> + onderwerp ... werkwoord achteraan.",
    "en": "It shocks me that we have to keep an emergency kit at home.",
    "rule": "Er + voorzetsel: om of dat?"
   },
@@ -70574,11 +70638,10 @@
    "q": "Ik heb er een hekel aan ___ mensen te laat komen.",
    "o": [
     "als",
-    "om",
-    "dat"
+    "om"
    ],
    "a": "als",
-   "x": "<b>als</b>: iets wat steeds weer gebeurt. <b>dat</b> is voor één feit: ik heb er een hekel aan dat het zo koud is.",
+   "x": "<b>als</b>: iets wat steeds weer gebeurt (elke keer wanneer mensen te laat komen). <s>om</s> kan niet, want er staat een eigen onderwerp en werkwoord (mensen ... komen). Dat kan hier ook: ik heb er een hekel aan dat mensen te laat komen.",
    "en": "I hate it when people are late.",
    "rule": "Er + voorzetsel: om of dat?"
   },
@@ -70586,11 +70649,10 @@
    "q": "Ik heb er een hekel aan ___ het vandaag zo koud is.",
    "o": [
     "dat",
-    "om",
-    "als"
+    "om"
    ],
    "a": "dat",
-   "x": "<b>dat</b>: een feit, nu. <b>als</b> zou zijn: elke keer wanneer het gebeurt.",
+   "x": "<b>dat</b>: een feit, nu (het is zo koud). <s>om</s> kan niet: er staat een eigen onderwerp (het).",
    "en": "I hate that it's so cold today.",
    "rule": "Er + voorzetsel: om of dat?"
   }

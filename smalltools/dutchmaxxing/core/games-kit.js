@@ -89,7 +89,13 @@
   }
   // an order item as text: words joined into one sentence, or (it.sentences) blocks that are sentences themselves
   // the end mark follows the English: a question gets ?, an exclamation !, the rest a full stop
-  function orderText(it, toks) { const end = (/[?!]$/.exec(String(it.en || '').trim()) || ['.'])[0]; return it.sentences ? toks.map(s => /[.!?:]$/.test(s) ? s : s + '.').join(' ') : toks.join(' ') + end; }
+  // a leading interjection gets its comma back (Nee, ik ...), and Natuurlijk too when the subject follows (Natuurlijk, ik zal ...)
+  const LEAD_I = /^(Nee|Ja|Ja hoor|Nou|Ach|Oké|Jammer)$/, LEAD_A = /^(Natuurlijk|Inderdaad|Zeker)$/, SUBJ = /^(ik|je|jij|we|wij|ze|zij|hij|u|het|dat|daar)$/i;
+  function leadComma(toks) {
+    if (toks.length < 2 || /[,:]$/.test(toks[0])) return toks;
+    return LEAD_I.test(toks[0]) || (LEAD_A.test(toks[0]) && SUBJ.test(toks[1])) ? [toks[0] + ',', ...toks.slice(1)] : toks;
+  }
+  function orderText(it, toks) { const end = (/[?!]$/.exec(String(it.en || '').trim()) || ['.'])[0]; if (!it.sentences) toks = leadComma(toks); return it.sentences ? toks.map(s => /[.!?:]$/.test(s) ? s : s + '.').join(' ') : toks.join(' ') + end; }
   // sentence blocks in the correct order, the ones that were in another place marked
   function orderListHtml(it, got) {
     return '<ol class="ord-sent">' + it.t.map((s, i) => '<li' + (got && got[i] !== s ? ' class="bad"' : '') + '>' + esc(s) + '</li>').join('') + '</ol>';
