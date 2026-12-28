@@ -3869,30 +3869,6 @@
    "en": "If it rains tomorrow, we'll stay home."
   },
   {
-   "q": "Als ik jou ___, zou ik het doen.",
-   "o": [
-    "was",
-    "ben",
-    "word"
-   ],
-   "a": "was",
-   "x": "Ik ben jou niet: een onwerkelijke situatie. Na <b>als</b> komt dan de verleden tijd: als ik jou <b>was</b> (if I were you). <s>ben</s> is presens en klinkt als een echte situatie. <s>word</s> betekent become.",
-   "rule": "Zou: als ik ... had/was (onwerkelijk)",
-   "en": "If I were you, I would do it."
-  },
-  {
-   "q": "Als ik rijk ___, zou ik een huis kopen.",
-   "o": [
-    "was",
-    "ben",
-    "word"
-   ],
-   "a": "was",
-   "x": "Ik ben niet rijk: onwerkelijk. Na <b>als</b> de verleden tijd: als ik rijk <b>was</b>, zou ik ... <s>ben</s> gebruik je bij een echte mogelijkheid (Als ik morgen ziek ben). <s>word</s> betekent become.",
-   "rule": "Zou: als ik ... had/was (onwerkelijk)",
-   "en": "If I were rich, I would buy a house."
-  },
-  {
    "q": "Wat ___ jij doen als je de loterij won?",
    "o": [
     "zou",
@@ -3915,30 +3891,6 @@
    "x": "Beleefd verzoek: zou ... kunnen. Het onderwerp is <b>jullie</b> (meervoud): <b>Zouden</b>. <s>Zou</s> is enkelvoud. <s>Zullen</s> jullie klinkt als een voorstel of bevel, niet als een beleefde vraag.",
    "rule": "Zou: beleefd verzoek of advies",
    "en": "Could you help me for a moment?"
-  },
-  {
-   "q": "Als ik dat had geweten, ___ ik het anders gedaan.",
-   "o": [
-    "had",
-    "zou",
-    "was"
-   ],
-   "a": "had",
-   "x": "<b>Als ik dat had geweten</b>: onwerkelijk verleden (ik wist het niet). In de hoofdzin dan <b>had</b> + deelwoord: had ik het anders gedaan. <s>zou</s> ik het anders gedaan is fout: dan moet er hebben bij (zou ... gedaan hebben). <s>was</s> past niet bij doen.",
-   "rule": "Onwerkelijk verleden: had / was + deelwoord",
-   "en": "If I had known, I would have done it differently."
-  },
-  {
-   "q": "Als ik dat had geweten, ___ ik niet gekomen.",
-   "o": [
-    "was",
-    "had",
-    "zou"
-   ],
-   "a": "was",
-   "x": "Onwerkelijk verleden met <b>komen</b>: komen gaat met zijn, dus <b>was</b> + deelwoord: was ik niet gekomen. <s>had</s> past niet bij komen. <s>zou</s> ik niet gekomen mist zijn (zou ik niet gekomen zijn).",
-   "rule": "Onwerkelijk verleden: had / was + deelwoord",
-   "en": "If I had known, I wouldn't have come."
   },
   {
    "q": "Ik ___ je morgen bellen, beloofd!",
@@ -11127,6 +11079,54 @@
    "x": "<b>Gaan</b> gaat met <b>zijn</b> (we zijn gegaan). Verleden, niet gebeurd: <b>waren</b> we gegaan. <s>hadden</s> past niet bij gaan. <s>zouden</s> mist zijn (zouden ... zijn gegaan).",
    "en": "If it had not rained yesterday, we would have gone to the beach.",
    "rule": "verleden niet echt: had/was + deelwoord"
+  },
+  {
+   "q": "Als ik jou ___, zou ik het doen.",
+   "o": [
+    "was",
+    "ben",
+    "word"
+   ],
+   "a": "was",
+   "x": "Ik ben jou niet: een onwerkelijke situatie. Na <b>als</b> komt dan de verleden tijd: als ik jou <b>was</b> (if I were you). <s>ben</s> is presens en klinkt als een echte situatie. <s>word</s> betekent become.",
+   "rule": "Zou: als ik ... had/was (onwerkelijk)",
+   "en": "If I were you, I would do it."
+  },
+  {
+   "q": "Als ik rijk ___, zou ik een huis kopen.",
+   "o": [
+    "was",
+    "ben",
+    "word"
+   ],
+   "a": "was",
+   "x": "Ik ben niet rijk: onwerkelijk. Na <b>als</b> de verleden tijd: als ik rijk <b>was</b>, zou ik ... <s>ben</s> gebruik je bij een echte mogelijkheid (Als ik morgen ziek ben). <s>word</s> betekent become.",
+   "rule": "Zou: als ik ... had/was (onwerkelijk)",
+   "en": "If I were rich, I would buy a house."
+  },
+  {
+   "q": "Als ik dat had geweten, ___ ik het anders gedaan.",
+   "o": [
+    "had",
+    "zou",
+    "was"
+   ],
+   "a": "had",
+   "x": "<ul class=\"x-list\"><li><b>Als ik dat had geweten</b>: ik wist het niet. Het is een onwerkelijk verleden (iets wat niet gebeurd is).</li><li>Voor <b>would have</b> heeft het Nederlands twee vormen die hetzelfde betekenen: <b>zou</b> ik het anders gedaan <b>hebben</b> = <b>had</b> ik het anders gedaan. Had is hier de korte vorm van zou ... hebben, niet het gewone verleden.</li><li><s>zou</s> past hier niet: aan het eind staat geen <b>hebben</b>, en zou heeft dat nodig (zou ... gedaan hebben).</li><li><s>was</s> past niet: doen gaat met hebben (ik heb het gedaan), niet met zijn.</li><li>Zou is meestal <b>would</b>, geen wens: Ik zou dat niet doen (I wouldn't do that). Een wens maak je met maar: Had ik het maar geweten!</li></ul>",
+   "rule": "Onwerkelijk verleden: had / was + deelwoord",
+   "en": "If I had known, I would have done it differently."
+  },
+  {
+   "q": "Als ik dat had geweten, ___ ik niet gekomen.",
+   "o": [
+    "was",
+    "had",
+    "zou"
+   ],
+   "a": "was",
+   "x": "Onwerkelijk verleden met <b>komen</b>: komen gaat met zijn, dus <b>was</b> + deelwoord: was ik niet gekomen. <s>had</s> past niet bij komen. <s>zou</s> ik niet gekomen mist zijn (zou ik niet gekomen zijn).",
+   "rule": "Onwerkelijk verleden: had / was + deelwoord",
+   "en": "If I had known, I wouldn't have come."
   }
  ],
  "zou_onzeker": [
