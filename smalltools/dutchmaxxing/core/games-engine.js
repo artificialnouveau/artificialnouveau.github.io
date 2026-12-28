@@ -158,7 +158,6 @@
       { title: 'Het hangt ervan af, ik ben het eens', sub: 'It depends en agree: het hangt ervan af, dat ligt eraan, afhankelijk van; het eens zijn met, het eens worden over, akkoord gaan met, instemmen met, afspreken, overeenkomen. Kiezen, zelf typen en zinnen bouwen', parts: ['zinnen/afhangen-eens', 'zinnenbouwer/afhangen-eens'] },
       { title: 'Vaste uitdrukkingen met het en er', sub: 'Het redden, het opgeven, het menen, het druk hebben, het koud hebben, het op prijs stellen; er goed uitzien, erachter komen, er niets aan kunnen doen. Kiezen, zelf typen en zinnen bouwen', parts: ['zinnen/het-er-uitdr', 'zinnenbouwer/het-er-uitdr'] },
       { title: 'Vaste combinaties met ter', sub: 'Ter = te + der (aan de, naar de, voor de): ter plaatse, ter sprake komen, ter attentie van, ter verduidelijking, ter waarde van, ter beschikking stellen; en terecht, terloops. Formeel, veel in brieven en nieuws. Eerst kiezen, dan zelf typen', parts: ['zinnen/ter'] },
-      { title: 'Hoe laat is het?', sub: 'De klok in het Nederlands: kwart over zeven, tien voor half negen, vijf over half drie. Half negen is 8:30, niet 9:30', parts: ['basis/klok'] },
       { title: 'Woordcombinaties', sub: 'Een besluit nemen, een rol spelen; be- / ver- / ont-, -ing en -heid', parts: ['combinaties/collocaties', 'combinaties/woordvorming'] },
       { title: 'De / het', sub: 'Het lidwoord bij elk zelfstandig naamwoord', parts: ['snelrenner/de-het'] },
       { title: 'Meervoud', sub: 'Typ het meervoud: -en of -s, \'s en -ën, de spelling (vriendinnen, bomen, brieven, huizen), -eren (kinderen) en woorden zonder meervoud (het geld)', parts: ['meervoud/regels'] },
@@ -237,7 +236,7 @@
     'Conjuncties': 'B1', 'Signaalwoorden': 'B2', 'Lezen B1': 'B1', 'Lezen B2': 'B2', 'Voorzetsels': 'B1', 'Er en het voorzetsel': 'B2',
     'Die, dat, wat, waar(over), met wie': 'B1', 'Vergelijken': 'A2', 'Zijn, haar, hun, hen': 'A2', 'Niet / geen, mooi / mooie': 'A2',
     'Woordvolgorde': 'B1', 'Passief': 'B1',
-    'Indirecte rede': 'B1', 'Vaste combinaties met ter': 'B2', 'Vaste uitdrukkingen met het en er': 'B2', 'Het hangt ervan af, ik ben het eens': 'B2', 'Daarom, daardoor, nadat, zodat': 'B1', 'Hoe laat is het?': 'A2', 'Deelwoord als bijvoeglijk naamwoord': 'B2', 'Een betoog opbouwen': 'B2', 'Schrijven: zinnen en brieven': 'B2',
+    'Indirecte rede': 'B1', 'Vaste combinaties met ter': 'B2', 'Vaste uitdrukkingen met het en er': 'B2', 'Het hangt ervan af, ik ben het eens': 'B2', 'Daarom, daardoor, nadat, zodat': 'B1', 'Deelwoord als bijvoeglijk naamwoord': 'B2', 'Een betoog opbouwen': 'B2', 'Schrijven: zinnen en brieven': 'B2',
   };
   const cefrOf = title => CEFR[title] || 'B1';
   const cefrBadge = title => '<span class="sk-cefr cefr-' + cefrOf(title).toLowerCase() + '" title="Niveau ' + cefrOf(title) + '">' + cefrOf(title) + '</span>';
