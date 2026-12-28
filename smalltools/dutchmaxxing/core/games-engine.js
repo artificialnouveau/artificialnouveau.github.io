@@ -614,8 +614,8 @@
     const tip = (cls, txt, n, t) => '<span class="' + cls + '" title="' + t + '" tabindex="0">' + txt + ' <b>' + n + '</b></span>';
     box.innerHTML = tip('ht-total', 'vragen', c.total, 'Zoveel verschillende vragen heeft dit spel of deze kaart in totaal.').replace(/vragen <b>(\d+)<\/b>/, '<b>$1</b> vragen') +
       tip('', 'nieuw', c.total - c.had, 'Vragen die je nog nooit hebt gehad.') +
-      tip('tr-good', 'steeds goed', c.good, 'Vragen die je de laatste 2 of 3 keer dat je ze kreeg elke keer meteen goed had. Die zitten er goed in.') +
-      tip('tr-bad', 'steeds fout', c.bad.length, 'Vragen die je de laatste 2 of 3 keer dat je ze kreeg elke keer fout had. Die komen vaker terug.') +
+      tip('tr-good', 'steeds goed', c.good, 'Telt over meerdere rondes: vragen die je minstens 2 keer hebt gehad en de laatste 2 of 3 keer elke keer meteen goed had. Na één ronde vaak nog 0.') +
+      tip('tr-bad', 'steeds fout', c.bad.length, 'Telt over meerdere rondes: vragen die je minstens 2 keer hebt gehad en de laatste 2 of 3 keer elke keer fout had. Die komen vaker terug.') +
       '<span class="ht-help" aria-hidden="true">tik voor uitleg</span>';
     box.onclick = () => box.classList.toggle('open');
   }
@@ -803,12 +803,13 @@
     const d = n => n > 0 ? ' <i class="ep-up">+' + n + '</i>' : n < 0 ? ' <i class="ep-down">' + n + '</i>' : '';
     const learned = S.scope.filter(it => b.goodSet.has(it.key) && !a.goodSet.has(it.key));
     const box = (n, lab, t, cls) => '<div class="' + (cls || '') + '" title="' + t + '"><b>' + n + '</b><span>' + lab + '</span></div>';
-    return '<h3>Je voortgang in dit spel</h3><p class="sk-cover">Van alle ' + b.total + ' vragen, na deze ronde. Tussen haakjes wat deze ronde veranderde.</p>' +
+    return '<h3>Je voortgang in dit spel</h3><p class="sk-cover">Van alle ' + b.total + ' vragen, na deze ronde. Het kleine getal is wat deze ronde veranderde. ' +
+      '<b>Steeds goed</b> en <b>steeds fout</b> tellen over meerdere rondes: een vraag telt pas mee als je hem minstens 2 keer hebt gehad (in 2 rondes), en dan je laatste 2 of 3 keer elke keer goed of elke keer fout. Na je eerste ronde staan ze dus vaak nog op 0.</p>' +
       '<div class="end-stats end-prog">' +
       box((b.had - a.had), 'nieuwe vragen gehad', 'Vragen die je deze ronde voor het eerst kreeg.') +
       box((b.total - b.had), 'nog nieuw', 'Vragen die je nog nooit hebt gehad.') +
-      box(b.good + d(b.good - a.good), 'steeds goed', 'De laatste 2 of 3 keer dat je deze vraag kreeg elke keer meteen goed.', 'tr-good') +
-      box(b.bad.length + d(b.bad.length - a.bad.length), 'steeds fout', 'De laatste 2 of 3 keer dat je deze vraag kreeg elke keer fout. Die komen vaker terug.', 'tr-bad') + '</div>' +
+      box(b.good + d(b.good - a.good), 'steeds goed <small>laatste 2 à 3 keer</small>', 'De laatste 2 of 3 keer dat je deze vraag kreeg elke keer meteen goed.', 'tr-good') +
+      box(b.bad.length + d(b.bad.length - a.bad.length), 'steeds fout <small>laatste 2 à 3 keer</small>', 'De laatste 2 of 3 keer dat je deze vraag kreeg elke keer fout. Die komen vaker terug.', 'tr-bad') + '</div>' +
       (learned.length ? '<details class="tr-list" open><summary>Nu steeds goed (' + learned.length + ')</summary><ul>' + learned.slice(0, 30).map(it => '<li>' + trackLabel(it) + '</li>').join('') + '</ul></details>' : '');
   }
   function endGame() {
