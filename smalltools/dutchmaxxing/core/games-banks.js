@@ -46,7 +46,7 @@
       Object.entries(gram.gloss_extra || {}).forEach(([k, e]) => { if (!GLOSS[k]) GLOSS[k] = e; });
       Object.assign(VERB_ZIN, gram.verb_zin || {});
       Object.assign(VERB_ZIN_EN, gram.verb_en || {});
-      buildVerbLex(verbs, vocab, gram);
+      buildVerbLex(verbs, vocab, gram, preps);
       return { verbs, preps, vocab, gram, rules, phrases };
     });
     _data.catch(() => { _data = null; });
@@ -1517,7 +1517,7 @@
   // ---------- word order colours: persoonsvorm and the verbs at the end ----------
   // verbRoles(tokens) -> roles[] ('pv' | 'end' | ''), for the feedback answer. Built to be sure rather than complete:
   // when a clause is unclear (no persoonsvorm found) nothing in it is coloured.
-  const VLEX = { fin: new Map(), inf: new Set(), pp: new Set(), sep: new Set(), ready: false };
+  const VLEX = { fin: new Map(), inf: new Set(), pp: new Set(), ppInf: new Map(), sep: new Set(), noun: new Map(), prepv: new Map(), ready: false };
   const VM_PART = ['op', 'af', 'aan', 'uit', 'in', 'mee', 'weg', 'terug', 'door', 'over', 'om', 'voor', 'na', 'toe', 'bij', 'neer', 'samen', 'vast', 'los', 'open', 'dicht', 'tegen', 'achter', 'langs', 'rond', 'mis', 'thuis', 'kapot', 'schoon', 'klaar', 'tevreden', 'teleur', 'stil', 'binnen', 'buiten', 'vrij', 'goed', 'fout', 'hard', 'kwijt', 'bekend', 'plaats', 'deel', 'les'];
   const VM_DET = new Set(['de', 'het', 'een', 'dit', 'deze', 'mijn', 'jouw', 'zijn', 'haar', 'onze', 'ons', 'hun', 'uw', 'elk', 'elke', 'ieder', 'iedere', 'geen', 'alle', 'enkele', 'sommige', 'welke', 'welk', "zo'n", 'veel', 'weinig', 'meer', 'minder', 'jullie']);
   const VM_SUBJ = new Set(['ik', 'jij', 'je', 'hij', 'zij', 'ze', 'wij', 'we', 'jullie', 'u', 'het', 'er', 'men', 'iemand', 'niemand', 'iedereen', 'dit', 'dat', 'die', 'alles', 'niets']);
@@ -1538,9 +1538,9 @@
     if (pres) Object.entries(pres).forEach(([k, f]) => [].concat(f).forEach(x => vmAdd(x, inf, k === 'ik' || k === 'jij_inv' ? 'stem' : k === 'wij' ? 'en' : 't')));
     else { const st = stemGuess(inf); if (st) { vmAdd(st, inf, 'stem'); vmAdd(/t$/.test(st) ? st : st + 't', inf, 't'); } }
     [s, p].forEach(x => x && x !== '-' && vmAdd(x, inf, 'past'));
-    if (pp && pp !== '-') VLEX.pp.add(pp.toLowerCase());
+    if (pp && pp !== '-') { VLEX.pp.add(pp.toLowerCase()); VLEX.ppInf.set(pp.toLowerCase(), inf); }
   }
-  function buildVerbLex(verbs, vocab, gram) {
+  function buildVerbLex(verbs, vocab, gram, preps) {
     if (VLEX.ready) return;
     const pres = inf => (gram.presens.irregular || {})[inf] || ((gram.presens.regular || {})[inf] ? presentForms(inf, gram) : null);
     verbMap(verbs).forEach(f => vmVerb(f.inf, f.s, f.p, f.pp, pres(f.inf)));
@@ -1571,6 +1571,25 @@
         if (!f) { const st = stemGuess(inf); if (st) VLEX.pp.add((noGe(inf) ? '' : 'ge') + st + (/[td]$/.test(st) ? '' : /[tkfschp]$/.test(st) ? 't' : 'd')); }
       }
     });
+    // nouns with their article (de / het), from every list that has them; a word seen with both is left out
+    const addNoun = (art, w) => { w = String(w || '').toLowerCase(); if (!/^(de|het)$/.test(art) || !/^[\p{L}-]+$/u.test(w)) return; const o = VLEX.noun.get(w); VLEX.noun.set(w, o && o !== art ? 'x' : art); };
+    vocab.forEach(v => { const m = /^(de|het) ([\p{L}-]+)$/u.exec(v.nl || ''); if (m) addNoun(m[1], m[2]); });
+    Object.keys(gram).filter(k => /^thema_/.test(k)).forEach(k => (gram[k] || []).forEach(it => { const m = /^(de|het) ([\p{L}-]+)$/u.exec(it.nl || ''); if (m) addNoun(m[1], m[2]); }));
+    (gram.drill_nouns || []).forEach(it => addNoun(it.art, it.w));
+    Object.entries(VM_CORE_NOUNS).forEach(([art, ws]) => ws.split(' ').forEach(w => addNoun(art, w)));
+    [...VLEX.noun].forEach(([w, a]) => { if (a === 'x') VLEX.noun.delete(w); });
+    // fixed prepositions: verb, adjective or noun + preposition (wachten op, trots op, een hekel aan)
+    const PREPS_ALL = new Set(PREPS.concat(['door', 'tussen', 'na', 'zonder', 'achter', 'tijdens']));
+    const addPv = phrase => {
+      const ws = String(phrase || '').toLowerCase().replace(/[()]/g, ' ').split(/\s+/).filter(Boolean);
+      const prep = ws[ws.length - 1];
+      if (!PREPS_ALL.has(prep) || ws.length < 2) return;
+      const head = ws.find(x => !/^(zich|iets|iemand|een|de|het|je|me|zijn|hebben|worden|raken|voelen|staan)$/.test(x) && x !== prep);
+      if (!head) return;
+      (VLEX.prepv.get(head) || VLEX.prepv.set(head, new Set()).get(head)).add(prep);
+    };
+    (preps || []).forEach(p => addPv(p.phrase));
+    vocab.filter(v => (v.tags || []).includes('voorzetsel')).forEach(v => addPv(v.nl));
     VLEX.ready = true;
   }
   const vmWord = t => /^[\p{L}'’-]+$/u.test(t);
@@ -1592,7 +1611,8 @@
         const isPp = (VLEX.pp.has(x) || ppLike) && !VLEX.inf.has(x) && !VM_ADJ.has(x);
         // an infinitive at the end: only with a verb that takes one, or with te (not: na drie jaar intensief studeren)
         if (!isSub && VLEX.inf.has(x) && !isPp && w[i - 1] !== 'te' && !out.length && !pvTakesInf) break;
-        if ((VLEX.inf.has(x) || isPp || (isSub && fin(x))) && !(isPp ? VM_DET.has(w[i - 1]) || w[i - 1] === 'dat' : nounUse(i))) { out.push(i); continue; }
+        const auxBefore = out.length && fin(x) && [...fin(x).infs].some(inf => /^(kunnen|moeten|mogen|willen|zullen|gaan|hebben|zijn|worden|blijven|laten)$/.test(inf)); // meer moeten investeren
+        if ((VLEX.inf.has(x) || isPp || (isSub && fin(x))) && (auxBefore || !(isPp ? VM_DET.has(w[i - 1]) || w[i - 1] === 'dat' : nounUse(i)))) { out.push(i); continue; }
         break;
       }
       return out;
@@ -1622,6 +1642,7 @@
       if (VM_DET.has(x) && x !== 'jullie') { i = vmSkipNp(w, i); continue; }
       if (!e || VM_PART.includes(x) || VM_PREP.has(x) || VLEX.pp.has(x) && !e.kinds.has('t') && !e.kinds.has('past')) continue;
       const k = e.kinds;
+      if (i === 1 && VM_PREP.has(w[0]) && (VLEX.inf.has(x) || /en$/.test(x) || !k.has('t') && !k.has('past'))) continue; // In wezen, Op tijd: a noun after a first preposition
       if (w[i - 1] === 'te') continue; // te + infinitive is never the persoonsvorm (te voeren, not voeren from varen)
       // right after an article (also die / dat after a preposition: om die reden) it is a noun
       if (i > 0 && (VM_DET.has(w[i - 1]) && !(i === 1 && /^(het|dit|deze)$/.test(w[0])) || /^(die|dat)$/.test(w[i - 1]) && i > 1 && VM_PREP.has(w[i - 2]))) continue;
@@ -1649,6 +1670,70 @@
   }
   // skip a noun phrase after a determiner: adjectives (on -e) and the noun; returns the last index of the phrase
   function vmSkipNp(w, i) { if (i === 0 && /^(het|dit|deze|die|dat)$/.test(w[i]) && VLEX.fin.has(w[i + 1] || '')) return i; /* Het was ..., Dat is ...: a subject, not an article */ let j = i + 1; while (j < w.length - 1 && /e$/.test(w[j]) && !VLEX.fin.has(w[j]) && !VLEX.fin.has(w[j + 1])) j++; return j; }
+  // Everything the answer can show about a sentence, per token: roles (pv / end), and marks:
+  // sub (the word that sends the verbs to the end), n-de / n-het (a noun after its article), adj-e (the -e of an
+  // adjective in that noun phrase), lk-vp (verb or word + its fixed preposition), lk-er (er ... op).
+  const VM_ERW = /^(er|daar|hier|waar)$/, VM_PREPA = { met: 'mee', tot: 'toe' };
+  function sentenceMarks(tokens) {
+    const roles = verbRoles(tokens), marks = tokens.map(() => new Set());
+    if (!VLEX.ready) return { roles, marks };
+    VM_LAST.forEach(({ w, idx, sub }) => {
+      const n = w.length, fin = x => VLEX.fin.get(x);
+      const has = k => roles[idx[k]];
+      if (sub && idx.some(i => roles[i]) && VM_SUB.has(w[0])) marks[idx[0]].add('sub');
+      // nouns: an article (and adjectives) right before a noun from the lists
+      for (let k = 1; k < n; k++) {
+        const g = VLEX.noun.get(w[k]); if (!g || has(k)) continue;
+        let j = k - 1, steps = 0;
+        while (j >= 0 && steps < 3 && !VM_DET.has(w[j]) && !/^(die|dat|dit|deze)$/.test(w[j]) && /\p{L}/u.test(w[j]) && !fin(w[j]) && !VM_PREP.has(w[j])) { j--; steps++; }
+        if (j < 0 || !(VM_DET.has(w[j]) || /^(die|dat|dit|deze)$/.test(w[j]))) continue;
+        const d = w[j];
+        if ((d === 'de' || d === 'deze' || d === 'die') && g === 'het' || (d === 'het' || d === 'dit' || d === 'dat') && g === 'de') continue; // a plural or another word
+        marks[idx[k]].add('n-' + g);
+        for (let a = j + 1; a < k; a++) if (/e$/.test(w[a]) && !/ee$/.test(w[a]) && w[a].length > 3 && !VLEX.fin.has(w[a])) marks[idx[a]].add('adj-e');
+      }
+      // verb (or word) + fixed preposition in this clause
+      const lemmas = x => { const out = new Set([x]); const f = fin(x); if (f) f.infs.forEach(i => out.add(i)); if (VLEX.ppInf.has(x)) out.add(VLEX.ppInf.get(x)); return out; };
+      const prepAt = (p, from) => { let best = -1; w.forEach((y, m) => { if (m === from) return; const q = VM_PREPA[p] || p; if (y === p || y === q || VM_ERW.test(y.slice(0, y.length - q.length)) && y.endsWith(q) && y.length > q.length) if (best < 0 || Math.abs(m - from) < Math.abs(best - from)) best = m; }); return best; };
+      // motion and all-purpose verbs with a place (gaat naar de opvang) are not a fixed combination
+      const VM_LKSKIP = /^(gaan|komen|zijn|hebben|worden|doen|maken|zitten|staan|liggen|brengen|schrijven|lopen|rijden|zetten|leggen|houden|krijgen|nemen|geven|blijven|kunnen|moeten|mogen|willen|zullen|laten)$/;
+      for (let k = 0; k < n; k++) {
+        if (VM_PREP.has(w[k]) || VM_SUBJ.has(w[k]) || VM_DET.has(w[k]) || VM_PART.includes(w[k])) continue;
+        for (const l of lemmas(w[k])) {
+          if (VM_LKSKIP.test(l)) continue;
+          const ps = VLEX.prepv.get(l); if (!ps) continue;
+          for (const p of ps) { const m = prepAt(p, k); if (m >= 0 && Math.abs(m - k) <= 6) { marks[idx[k]].add('lk-vp'); marks[idx[m]].add('lk-vp'); break; } }
+        }
+      }
+      // er / daar / hier / waar ... preposition at the end of the clause (Ik kijk er even op, Daar heb ik niet aan gedacht)
+      for (let k = 0; k < n; k++) {
+        if (!VM_ERW.test(w[k])) continue;
+        for (let m = k + 2; m < n; m++) {
+          const y = w[m];
+          if (!(VM_PREP.has(y) || y === 'mee' || y === 'toe')) continue;
+          const after = w.slice(m + 1);
+          if (after.every(z => z === 'te' || VLEX.inf.has(z) || VLEX.pp.has(z) || fin(z) && (sub || roles[idx[w.indexOf(z)]]))) { marks[idx[k]].add('lk-er'); marks[idx[m]].add('lk-er'); }
+          break;
+        }
+      }
+    });
+    return { roles, marks };
+  }
+  // 't kofschip: a regular past form or participle split into stem and ending (werk|te, ge|werk|t, woon|de)
+  function kofSplit(word) {
+    if (!VLEX.ready) return null;
+    const x = String(word || '').toLowerCase();
+    const stemOf = (st, form) => { const f = VLEX.fin.get(st); if (!f || !f.kinds.has('stem')) return false; const fx = VLEX.fin.get(form), pi = VLEX.ppInf.get(form); return [...f.infs].some(i => fx && fx.infs.has(i) || pi === i); };
+    let m = /^(.+?)(te|de|ten|den)$/.exec(x);
+    if (m && /[^aeiou]$|[aeiou]{2}$/.test(m[1]) && stemOf(m[1], x)) return [word.slice(0, m[1].length), word.slice(m[1].length)];
+    m = /^(.+?)([td])$/.exec(x);
+    if (m && VLEX.pp.has(x)) {
+      const r = m[1], g = r.indexOf('ge');
+      if (stemOf(r, x)) return [word.slice(0, r.length), word.slice(r.length)];
+      if (g >= 0 && stemOf(r.slice(0, g) + r.slice(g + 2), x) || g === 0 && stemOf(r.slice(2), x)) return [word.slice(0, g + 2), word.slice(g + 2, r.length), word.slice(r.length)];
+    }
+    return null;
+  }
   // a sentence that starts with a bijzin gets its comma before the main clause: Als het regent, neem ik de bus.
   // blocks: the word blocks of an order item. The boundary: the first persoonsvorm after the bijzin's own verb,
   // followed by a subject (inversion). Returns the index of the block that gets the comma, or -1.
@@ -1665,7 +1750,10 @@
     }
     return -1;
   }
+  const VM_CORE_NOUNS = { de: 'man vrouw jongen fiets auto bus trein tram weg straat stad school klas les leraar docent tafel stoel deur kamer keuken tuin winkel markt dag week maand ochtend middag avond nacht tijd keer vraag reden manier mening ervaring baan job collega baas vriend vriendin familie moeder vader zus broer oma opa buurman buurvrouw buurt wijk regering overheid gemeente politie dokter arts taal brief mail krant tekst zin koffie thee melk soep kaas fles tas jas broek schoen hand voet arm neus mond kop telefoon computer laptop foto film muziek reis vakantie trip toekomst wereld zon maan regen wind sneeuw zee rivier lucht natuur kerk vergadering afspraak oplossing keuze kans cursus opleiding universiteit studie studenten toets gezondheid ziekte pijn liefde hulp sport wedstrijd club groep klant prijs rekening betaling kosten bank fout reactie discussie toon bal pen sleutel lamp bed kast muur vloer trap lift supermarkt bakker apotheek bibliotheek stem hond kat vogel koe boom bloem', het: 'huis kind meisje boek werk geld jaar uur land water brood ei vlees fruit bier glas bord mes eten weer verkeer station centrum dorp park strand bos raam dak feest probleem idee antwoord verhaal nieuws artikel bericht gesprek gevoel leven lichaam hoofd hart oog been haar gezicht gezin bedrijf kantoor team project plan doel resultaat onderzoek onderwijs examen cijfer diploma ziekenhuis museum theater concert spel programma internet scherm wachtwoord adres nummer formulier contract salaris begin einde moment weekend seizoen voorjaar najaar milieu klimaat beleid bestuur systeem verschil voordeel nadeel risico gevaar ongeluk licht geluid lawaai woord zinnetje dier paard schaap varken vliegtuig schip fietspad kanaal plein' };
+  let VM_LAST = []; // the clauses of the last verbRoles call: { w, idx, sub }
   function verbRoles(tokens) {
+    VM_LAST = [];
     const roles = tokens.map(() => '');
     if (!VLEX.ready) return roles;
     let seg = [];
@@ -1694,11 +1782,12 @@
         const question = endTok === '?' && ci === 0;
         const startOfSentence = c[0].sentStart;
         // of / en / maar right before a persoonsvorm joins two main clauses (... of moet ik contant betalen?)
-        if (ci > 0 && /^(of|en|maar)$/.test(first) && w.length > 1 && VLEX.fin.has(w[1]) && !VLEX.inf.has(w[1])) { vmClause(w.slice(1), roles, c.map(p => p.i).slice(1), false); return; }
+        if (ci > 0 && /^(of|en|maar)$/.test(first) && w.length > 1 && VLEX.fin.has(w[1]) && !VLEX.inf.has(w[1])) { vmClause(w.slice(1), roles, c.map(p => p.i).slice(1), false); VM_LAST.push({ w: w.slice(1), idx: c.map(p => p.i).slice(1), sub: false }); return; }
         // dat / die at the start followed by a persoonsvorm points back (Twee uur reizen, dat moet je niet uitvlakken)
         const demo = /^(dat|die|dit)$/.test(first) && w.length > 1 && VLEX.fin.has(w[1]) && !VLEX.inf.has(w[1]);
         const isSub = !demo && VM_SUB.has(first) && !question && !(startOfSentence && ['dat', 'die', 'wat', 'wie', 'hoe', 'waar', 'waarom'].includes(first) && !(first === 'wat' && w.includes('ik') === false && false));
         vmClause(isSub ? w : w.filter((x, k) => !(k === 0 && VM_COORD.has(x))), roles, isSub ? c.map(p => p.i) : c.map(p => p.i).filter((x, k) => !(k === 0 && VM_COORD.has(w[0]))), isSub);
+        VM_LAST.push({ w, idx: c.map(p => p.i), sub: isSub });
       });
       seg = [];
     };
@@ -2593,5 +2682,5 @@
   // (vocabulary is the exception: a choice in normal play, typed in Zwaar)
   const NO_HARD = /^(snelrenner\/(de-het|adjectief)|werkwoordrenner\/(dt|zwak-sterk|hebben-zijn)|voorzetselrenner\/(werkwoorden|uitdrukkingen))$/;
   GAMES.forEach(g => g.topics.forEach(t => { if (NO_HARD.test(g.id + '/' + t.id)) t.noHard = true; }));
-  global.SpeelhalBanks = { verbRoles, subCommaAt, GAMES, QUICK_DRILLS: QUICK_DRILLS.concat(QUICK_RULES), loadAll, esc, itemsFor, allItems, ONREG_OP_NIVEAU, OP_NIVEAU, PREPS, chaptersOf, isPrepTag };
+  global.SpeelhalBanks = { verbRoles, sentenceMarks, kofSplit, subCommaAt, GAMES, QUICK_DRILLS: QUICK_DRILLS.concat(QUICK_RULES), loadAll, esc, itemsFor, allItems, ONREG_OP_NIVEAU, OP_NIVEAU, PREPS, chaptersOf, isPrepTag };
 })(window);

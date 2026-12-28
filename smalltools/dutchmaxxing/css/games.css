@@ -1086,8 +1086,18 @@ body.no-timer .timer, body.no-timer .bm-fuse { visibility: hidden; }
 .hub-review span { font-size: 14px; color: #444; }
 @media (max-width: 640px) { .hub-review { flex-direction: column; align-items: stretch; } }
 
-/* word order colours in the answer: persoonsvorm and the verbs at the end */
+/* colours in the answer: persoonsvorm, verbs at the end, the word that sends them there, de / het,
+   fixed combinations, adjective -e, stem + ending */
 .vm-pv { color: var(--mondrian-red); font-weight: 800; border-bottom: 3px solid var(--mondrian-red); }
 .vm-end { color: var(--mondrian-blue); font-weight: 800; border-bottom: 3px dashed var(--mondrian-blue); }
-.vm-legend { display: flex; gap: 14px; font-size: 12px; margin: 2px 0 6px; }
-.vm-legend span { padding-bottom: 1px; }
+.vm-sub { color: #0a7d5a; font-weight: 800; border-bottom: 3px double #0a7d5a; }
+.n-de { background: #cfe5ff; border-radius: 4px; padding: 0 2px; }
+.n-het { background: #ffd1dc; border-radius: 4px; padding: 0 2px; }
+.vm-lk { text-decoration: underline dotted #8a4fff 3px; text-underline-offset: 5px; }
+.adj-e { color: #c85a00; font-weight: 800; background: #ffe6c7; border-radius: 3px; }
+.ks { color: #c85a00; font-weight: 800; }
+.ks-dot { color: #999; font-weight: 400; padding: 0 1px; }
+.vm-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; margin: 2px 0 6px; }
+.vm-legend > span { padding-bottom: 1px; }
+.ld del.ld-bad { color: var(--mondrian-red); background: #ffd9d9; text-decoration: line-through 2px; }
+.ld ins.ld-miss { color: #0a7d5a; background: #d6f5e3; text-decoration: none; font-weight: 800; }

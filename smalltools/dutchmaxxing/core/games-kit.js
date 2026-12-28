@@ -274,37 +274,92 @@
     if (!/<li/i.test(html) && /<br/i.test(html)) html = html.split(/<br\s*\/?>/i).filter(seg => !repeat(textOf(seg))).join('<br>');
     return html;
   }
-  // word order colours in an answer sentence: the persoonsvorm and the verbs at the end of each clause
-  // (roles from SpeelhalBanks.verbRoles; nothing is coloured when a clause is unclear). Whole sentences only.
+  // colours in an answer: persoonsvorm, verbs at the end, the word that sends them there, de / het nouns,
+  // fixed prepositions, the -e of an adjective, and stem + ending of a regular past form ('t kofschip).
+  // Marks come from SpeelhalBanks.sentenceMarks; a clause it is unsure about stays plain.
   const VM_TOK = /[\p{L}\d'’-]+|[.,;:!?]/gu;
-  function colorVerbs(html, item) {
+  const VM_KEYS = [
+    ['vm-pv', 'persoonsvorm'], ['vm-end', 'werkwoorden achteraan'], ['vm-sub', 'voegwoord: werkwoorden naar het eind'],
+    ['n-de', 'de-woord'], ['n-het', 'het-woord'], ['vm-lk', 'vaste combinatie'], ['adj-e', 'bijvoeglijk naamwoord + e'], ['ks', 'stam + uitgang']];
+  function markAnswer(html, item) {
     const B = global.SpeelhalBanks;
-    if (!B || !B.verbRoles || !html || /^(pair|read|dict|speak|opdracht|set)$/.test(item.kind || '')) return { html, hit: false };
+    if (!B || !B.sentenceMarks || !html || /^(pair|read|dict|speak|opdracht)$/.test(item.kind || '')) return { html, used: new Set() };
     const box = document.createElement('div'); box.innerHTML = html;
-    const nodes = [], walk = n => n.childNodes.forEach(c => { if (c.nodeType === 3) nodes.push(c); else if (c.nodeType === 1 && !c.matches('button, .say, .fb-en')) walk(c); });
+    const nodes = [], walk = n => n.childNodes.forEach(c => { if (c.nodeType === 3) nodes.push(c); else if (c.nodeType === 1 && !c.matches('button, .say, .fb-en, .q-hint')) walk(c); });
     walk(box);
     const per = nodes.map(nd => nd.nodeValue.match(VM_TOK) || []), toks = per.flat();
-    if (toks.filter(t => /\p{L}/u.test(t)).length < 3) return { html, hit: false };
-    const roles = B.verbRoles(toks);
-    if (!roles.some(Boolean)) return { html, hit: false };
+    const words = toks.filter(t => /\p{L}/u.test(t)).length;
+    const { roles, marks } = words >= 3 ? B.sentenceMarks(toks) : { roles: toks.map(() => ''), marks: toks.map(() => new Set()) };
+    const used = new Set();
     let k = 0;
     nodes.forEach((nd, ni) => {
-      const mine = per[ni].map(() => roles[k++]);
-      if (!mine.some(Boolean)) return;
+      const inGap = !!(nd.parentNode && nd.parentNode.closest && nd.parentNode.closest('.gap')) || words === 1;
+      const parts = per[ni].map(t => {
+        const r = roles[k], m = marks[k]; k++;
+        const cls = [];
+        if (r) cls.push('vm-' + r);
+        if (m.has('sub')) cls.push('vm-sub');
+        if (m.has('n-de')) cls.push('n-de');
+        if (m.has('n-het')) cls.push('n-het');
+        if (m.has('lk-vp') || m.has('lk-er')) cls.push('vm-lk');
+        let inner = esc(t);
+        if (m.has('adj-e') && /e$/.test(t)) { inner = esc(t.slice(0, -1)) + '<span class="adj-e">e</span>'; used.add('adj-e'); }
+        const ks = inGap && B.kofSplit ? B.kofSplit(t) : null;
+        if (ks) { inner = ks.slice(0, -1).map(esc).join('<span class="ks-dot">·</span>') + '<span class="ks-dot">·</span><span class="ks">' + esc(ks[ks.length - 1]) + '</span>'; used.add('ks'); }
+        cls.forEach(c => used.add(c));
+        return cls.length || inner !== esc(t) ? '<span class="' + (cls.join(' ') || 'vm') + '">' + inner + '</span>' : null;
+      });
+      if (!parts.some(Boolean)) return;
       let q = 0;
-      const out = nd.nodeValue.replace(VM_TOK, m => { const r = mine[q++]; return r ? '\u0000' + r + '\u0001' + m + '\u0002' : m; });
-      const span = document.createElement('span');
-      span.innerHTML = esc(out).replace(/\u0000(pv|end)\u0001([^\u0002]*)\u0002/g, (_, r, w) => '<span class="vm-' + r + '">' + w + '</span>');
+      const out = esc(nd.nodeValue).replace(VM_TOK, m => { const p = parts[q++]; return p == null ? m : '\u0000' + q + '\u0001'; })
+        .replace(/\u0000(\d+)\u0001/g, (_, n) => parts[n - 1]);
+      const span = document.createElement('span'); span.innerHTML = out;
       nd.replaceWith(...span.childNodes);
     });
-    return { html: box.innerHTML, hit: true };
+    return { html: box.innerHTML, used };
   }
-  const VM_LEGEND = '<div class="vm-legend"><span class="vm-pv">persoonsvorm</span><span class="vm-end">werkwoorden achteraan</span></div>';
+  const vmLegend = used => used.size ? '<div class="vm-legend">' + VM_KEYS.filter(([c]) => used.has(c)).map(([c, t]) => '<span' + (c === 'adj-e' || c === 'ks' ? '' : ' class="' + c + '"') + '>' + (c === 'adj-e' ? 'mooi<span class="adj-e">e</span>' : c === 'ks' ? 'werk<span class="ks-dot">·</span><span class="ks">te</span>' : t) + '</span>' + (c === 'adj-e' ? ' = ' + t : c === 'ks' ? ' = ' + t : '')).join('') + '</div>' : '';
+
+  // your answer letter by letter against the closest right answer: wrong or extra letters struck through, missing ones added
+  function letterDiff(given, targets) {
+    const g = String(given || '').trim();
+    if (!g || g.length > 80) return null;
+    let best = null;
+    targets.forEach(t => {
+      t = String(t || '').trim(); if (!t || t.length > 80) return;
+      const a = g, b = t, n = a.length, m = b.length, D = [];
+      for (let i = 0; i <= n; i++) { D.push(new Array(m + 1).fill(0)); D[i][0] = i; }
+      for (let j = 0; j <= m; j++) D[0][j] = j;
+      for (let i = 1; i <= n; i++) for (let j = 1; j <= m; j++) D[i][j] = Math.min(D[i - 1][j] + 1, D[i][j - 1] + 1, D[i - 1][j - 1] + (a[i - 1].toLowerCase() === b[j - 1].toLowerCase() ? 0 : 1));
+      if (!best || D[n][m] < best.d) best = { d: D[n][m], D, a, b };
+    });
+    if (!best || best.d === 0 || best.d > Math.max(2, Math.floor(best.b.length * 0.34))) return null;
+    const { D, a, b } = best, ops = [];
+    let i = a.length, j = b.length;
+    while (i > 0 || j > 0) {
+      if (i > 0 && j > 0 && a[i - 1].toLowerCase() === b[j - 1].toLowerCase() && D[i][j] === D[i - 1][j - 1]) { ops.push(['=', a[i - 1]]); i--; j--; }
+      else if (i > 0 && j > 0 && D[i][j] === D[i - 1][j - 1] + 1) { ops.push(['+', b[j - 1]]); ops.push(['-', a[i - 1]]); i--; j--; }
+      else if (i > 0 && D[i][j] === D[i - 1][j] + 1) { ops.push(['-', a[i - 1]]); i--; }
+      else { ops.push(['+', b[j - 1]]); j--; }
+    }
+    return ops.reverse().map(([o, c]) => o === '=' ? esc(c) : o === '-' ? '<del class="ld-bad">' + esc(c) + '</del>' : '<ins class="ld-miss">' + esc(c) + '</ins>').join('');
+  }
+  const plain = h => { const d = document.createElement('div'); d.innerHTML = String(h || ''); d.querySelectorAll('button, .say, .q-hint, .fb-en').forEach(e => e.remove()); return d.textContent.replace(/\s+/g, ' ').trim(); };
+  function givenHtml(item, correctHtml, given) {
+    const targets = [];
+    if (Array.isArray(item.a)) item.a.forEach(x => typeof x === 'string' && targets.push(x));
+    else if (typeof item.a === 'string') targets.push(item.a);
+    if (item.show) targets.push(plain(item.show));
+    targets.push(plain(correctHtml));
+    const d = letterDiff(given, targets);
+    return d ? '<div class="fb-given">Jij: <span class="ld">' + d + '</span></div>' : '<div class="fb-given">Jij: <s>' + esc(given) + '</s></div>';
+  }
   function explainHtml(item, correctHtml, given, extra) {
-    const cv = colorVerbs(correctHtml, item); correctHtml = cv.html;
+    const given0 = given ? givenHtml(item, correctHtml, given) : '';
+    const cv = markAnswer(correctHtml, item); correctHtml = cv.html;
     // the English right under the Dutch answer; for word choices a table of every option with its English
-    return '<div class="fb-answer">' + correctHtml + '</div>' + (cv.hit ? VM_LEGEND : '') + (item.en ? '<div class="fb-en fb-en-top">' + esc(item.en) + '</div>' : '') + sayBtn(sayText(item)) +
-      (given ? '<div class="fb-given">Jij: <s>' + esc(given) + '</s></div>' : '') + (extra || '') +
+    return '<div class="fb-answer">' + correctHtml + '</div>' + vmLegend(cv.used) + (item.en ? '<div class="fb-en fb-en-top">' + esc(item.en) + '</div>' : '') + sayBtn(sayText(item)) +
+      given0 + (extra || '') +
       (item.x ? '<div class="fb-x">' + dedupeX(item.x, [correctHtml, item.en, item.q]) + '</div>' : '') +
       (item.gloss && item.gloss.length ? '<table class="rule-table fb-gloss"><thead><tr><th>Nederlands</th><th>Engels</th></tr></thead><tbody>' +
         item.gloss.map(([nl, en]) => '<tr' + (nl === label(item.a) ? ' class="on"' : '') + '><td><b>' + esc(nl) + '</b></td><td>' + esc(en) + '</td></tr>').join('') + '</tbody></table>' : '');
