@@ -44,6 +44,7 @@
       verbs.forEach(v => { if (v.en && !GLOSS[v.inf]) GLOSS[v.inf] = v.en; });
       // words that are in no list (signaalwoorden, conjunctions, verb forms): data/grammar-games.json gloss_extra
       Object.entries(gram.gloss_extra || {}).forEach(([k, e]) => { if (!GLOSS[k]) GLOSS[k] = e; });
+      preps.forEach(p => { if (p.phrase && p.en) { PREP_EN[p.phrase] = p.en; PREP_EN[p.phrase.replace(/^zich /, '')] = PREP_EN[p.phrase.replace(/^zich /, '')] || p.en; } }); // verb + preposition -> English
       Object.assign(COMBOS, gram.prep_combos || {}); Object.assign(PAST, gram.past_forms || {}); // base -> the other prepositions that really go with it: { over: { en, same } }
       Object.assign(VERB_ZIN, gram.verb_zin || {});
       Object.assign(VERB_ZIN_EN, gram.verb_en || {});
@@ -1375,6 +1376,7 @@
   const bareWord = nl => nl.replace(/^(de|het|een) /i, '').replace(/\s*\([^)]*\)/g, '').trim();
   // a verb with its past forms, as Op Niveau writes them: uitvinden (vond uit, uitgevonden). From the verb list,
   // or a separable verb built on a verb from the list (uit + vinden). Nothing when we do not know them for sure
+  const PREP_EN = {};
   const PAST = {}; // the past forms of the vocabulary verbs that are not in the verb list (data/grammar-games.json past_forms)
   function withPast(nl) {
     if (/\(/.test(nl) || /\s/.test(nl) || !/en$/.test(nl)) return nl;
@@ -2033,6 +2035,31 @@
   }
   // sentence choices for learning: a calm choice (no timer) in normal play, typed in the sentence in Zwaar (it.typed)
   const learnFirst = items => items.map(it => it.kind !== 'choice' ? it : Object.assign({}, it, { grad: true, eng: 'choice', typed: Object.assign({}, it, { eng: 'typ' }) }));
+  // a preposition typed in a sentence (vz_tekst): the verb underlined instead of '(zeggen ...)' after it, the answer underlined
+  // with it, and a table of this verb with its preposition and the other prepositions it really takes (zeggen tegen / over)
+  function vzTekstItems(list, prefix) {
+    return writeItems(list, prefix).map(it => {
+      const m = /\s*\(([^()]*?)\s*\.\.\.\)\s*$/.exec(it.q), prep = String(it.a[0] || '').trim();
+      // the verb: from '(zeggen ...)' after the sentence, else from the explanation (<b>luisteren naar</b>)
+      const xb = /<b>([^<=]+?)(?:\s*=\s*([^<]+))?<\/b>(?:\s*=\s*([^<.]+))?/.exec(it.x || '');
+      const base = m ? m[1].trim() : xb && prep && new RegExp('\\s' + prep + '$').test(xb[1].trim()) ? xb[1].trim().replace(new RegExp('\\s' + prep + '$'), '') : '';
+      if (!base || !prep || /\s/.test(prep)) return it;
+      const q0 = (m ? it.q.slice(0, m.index) : it.q).trim(), phrase = base + ' ' + prep;
+      const c = COMBOS[base] || {};
+      const en = (xb && (xb[2] || xb[3]) || PREP_EN[phrase] || PREP_EN[phrase.replace(/^zich /, '')] || (c[prep] && c[prep].en) || '').trim();
+      const und = prepSentence({ phrase, prep, example: q0.replace('___', prep) });
+      const rows = [[phrase, en]].concat(Object.keys(c).filter(k => k !== prep && c[k].en).map(k => [base + ' ' + k, c[k].en + (c[k].same ? ' (mag ook)' : '')]));
+      // what the explanation adds after the combination itself (niet naar, daar + tegen = daartegen)
+      const rest = String(it.x || '').replace(/^\s*<b>[^<]*<\/b>(\s*=\s*[^<.]*)?\.?\s*/, '').replace(/Leer de combinatie als één geheel\.\s*/g, '').trim();
+      return Object.assign(it, {
+        // the same as the other preposition questions: the sentence with the verb underlined, the meaning beside it
+        q: (und || esc(q0)) + (en ? ' <span class="q-hint">' + esc(en) + '</span>' : ''), html: true, prepBase: base, prepEn: en,
+        x: '<b>' + esc(phrase) + '</b>' + (en ? ' = ' + esc(en) : '') + (rest ? '<br>' + rest : ''),
+        gloss: en ? rows.filter(r => r[1]) : undefined, noGloss: !en,
+        a: [...new Set([...it.a, ...Object.keys(c).filter(k => c[k].same)])], // a 'mag ook' preposition counts too
+      });
+    });
+  }
   function writeItems(list, prefix) {
     return L(list).map(it => ({ kind: 'write', key: prefix + ':' + it.q, q: it.q, a: it.a, show: it.show || it.a[0], x: it.x || '', en: it.en || '', rule: it.rule || null, hint: it.hint || '' }));
   }
@@ -2130,15 +2157,23 @@
     const addVerb = inf => {
       const st = stemOf(inf), v = VERB_BY_INF[inf];
       [inf, st, st + 't', st.replace(/d$/, '')].forEach(f => forms.add(f));
+      // the stem without a doubled vowel (luisteren: luister, not luisteer) and short verbs (gaan: ga, gaat; doen: doe, doet)
+      const raw = inf.replace(/en$/, ''); if (raw !== inf && raw.length >= 3) { forms.add(raw); forms.add(raw + 't'); stems.push(raw); }
+      if (/(aan|oen|ien)$/.test(inf)) { const n1 = inf.replace(/n$/, ''), sh = n1.replace(/aa$/, 'a'); [sh, n1 + 't'].forEach(f => forms.add(f)); } // ga, gaat / doe, doet
       if (v) [v.imp_s, v.imp_p, v.pp].forEach(f => String(f || '').split(' ').forEach(x => x && x !== '-' && forms.add(x)));
       stems.push(st);
     };
     own.forEach(w => {
       forms.add(w);
-      if (!/en$/.test(w) || w.length < 5) return;
+      if (!/(en|aan|ien|oen)$/.test(w) || w.length < 4) return;
       addVerb(w);
       const pre = PARTICLES.concat(SEP).sort((a, b) => b.length - a.length).find(x => w.startsWith(x) && w.length - x.length > 3);
-      if (pre) { forms.add(pre); addVerb(w.slice(pre.length)); }
+      if (pre) {
+        const b = w.slice(pre.length), v = VERB_BY_INF[b];
+        forms.add(pre); addVerb(b);
+        // the participle in one word: op + gehouden, toe + gegeven, bloot + gesteld
+        if (v && v.pp) forms.add(pre + v.pp); stems.push(pre + 'ge' + b.replace(/en$/, ''));
+      }
     });
     const isVerbWord = w => { const l = w.toLowerCase(); return forms.has(l) || stems.some(st => st.length >= 3 && (l.startsWith(st) || l.replace(/^ge/, '').startsWith(st))); };
     const m = hits[0], at = m.index + m[1].length;
@@ -2822,9 +2857,9 @@
         { id: 'reageer-h2', label: 'Herschrijf en reageer met het woord', build: d => writeItems(L(d.gram.reageer_h2), 'rg2') },
         { id: 'reageer-h3', label: 'Reageer met het woord', build: d => writeItems(L(d.gram.reageer_h3), 'rg3') },
         { id: 'het-er', label: 'Het of er, dat of daar: Ik probeer het, Ik wacht erop, Daar wacht ik op', build: d => writeItems(L(d.gram.het_er_dat_daar), 'hed') },
-        { id: 'h1-voorzetsels', label: 'Het voorzetsel in een zin', build: d => writeItems(L(d.gram.vz_tekst_h1), 'vzt1') },
+        { id: 'h1-voorzetsels', label: 'Het voorzetsel in een zin', build: d => vzTekstItems(L(d.gram.vz_tekst_h1), 'vzt1') },
         { id: 'h1-vorm', label: 'Verleden tijd of deelwoord?', build: d => writeItems(L(d.gram.vorm_h1), 'vm1') },
-        { id: 'h2-voorzetsels', label: 'Het voorzetsel in een zin', build: d => writeItems(L(d.gram.vz_tekst_h2), 'vzt2') },
+        { id: 'h2-voorzetsels', label: 'Het voorzetsel in een zin', build: d => vzTekstItems(L(d.gram.vz_tekst_h2), 'vzt2') },
         { id: 'h2-vorm', label: 'Onregelmatige werkwoorden, verleden tijd of deelwoord?', build: d => writeItems(L(d.gram.vorm_h2), 'vm2') },
         { id: 'h1-formeel', label: 'Formele conjuncties (aangezien, mits, indien, ofschoon, opdat, naarmate)', build: d => writeItems(L(d.gram.conj_formeel), 'cjf') },
         { id: 'h2-zinnen', label: 'Vul in en vervoeg', build: d => vervoegItems(d.gram.zin_vervoegen_h2, 'vv2') },
@@ -2832,7 +2867,7 @@
         { id: 'h4-zinnen', label: 'Vul in en vervoeg', build: d => vervoegItems(d.gram.zin_vervoegen_h4, 'vv4') },
         { id: 'h4-imperfectum', label: 'Kon, moest, wist, vond', build: d => vervoegItems(d.gram.imperfectum_h4, 'ip4') },
         { id: 'h4-grafiek', label: 'Een grafiek beschrijven, stijgen en dalen vervoegen', build: d => vervoegItems(d.gram.grafiek_vervoegen_h4, 'gv4') },
-        { id: 'h4-voorzetsels', label: 'Het voorzetsel in een tekst', build: d => writeItems(L(d.gram.vz_tekst_h4), 'vzt4') },
+        { id: 'h4-voorzetsels', label: 'Het voorzetsel in een tekst', build: d => vzTekstItems(L(d.gram.vz_tekst_h4), 'vzt4') },
         { id: 'vorm', label: 'Imperfectum of participium? Vul de goede vorm in (las of gelezen)', build: d => writeItems(L(d.gram.vorm_kiezen), 'vmk').concat(writeItems(L(d.gram.vorm_h4), 'vm4'), writeItems(L(d.gram.vorm_h1), 'vm1'), writeItems(L(d.gram.vorm_h2), 'vm2')) },
         { id: 'h4-vorm', label: 'Verleden tijd of deelwoord?', build: d => writeItems(L(d.gram.vorm_h4), 'vm4') },
       ] },
@@ -2906,15 +2941,18 @@
   }
   function prepGloss(it) {
     const c = COMBOS[it.prepBase]; if (!c) return null;
-    // only combinations that are used: the answer, then the other options that are real combinations, then look-alike separable verbs
-    const rows = it.o.map(op => [it.prepBase + ' ' + op, op === it.a ? it.prepEn : c[op] ? c[op].en + (c[op].same ? ' (mag ook)' : '') : ''])
-      .filter(r => r[1]).sort((x, y) => (y[0].endsWith(' ' + it.a)) - (x[0].endsWith(' ' + it.a)));
+    const a = Array.isArray(it.a) ? it.a[0] : it.a, o = it.o || [];
+    // only combinations that are used: the answer first, then every other preposition this word really takes (zeggen tegen /
+    // over / van, not only the ones on screen), then look-alike separable verbs among the options (geven + op = opgeven)
+    const rows = [...new Set([a, ...o, ...Object.keys(c)])].map(op => [it.prepBase + ' ' + op, op === a ? it.prepEn : c[op] ? c[op].en + (c[op].same ? ' (mag ook)' : '') : ''])
+      .filter(r => r[1]).sort((x, y) => (y[0].endsWith(' ' + a)) - (x[0].endsWith(' ' + a)));
     // another preposition that is also right here (bijdragen aan / tot): always in the table, right after the answer
-    (it.alsoOk || []).filter(p => !it.o.includes(p)).forEach((p, k) => rows.splice(1 + k, 0, [it.prepBase + ' ' + p, (c[p] ? c[p].en.replace(/\s*\(.*\)$/, '') : it.prepEn) + ' (mag ook)']));
-    it.o.forEach(op => { if (op !== it.a && !c[op]) { const r = sepVerb(it.prepBase, op); if (r) rows.push(r); } });
+    (it.alsoOk || []).filter(p => !rows.some(r => r[0] === it.prepBase + ' ' + p)).forEach((p, k) => rows.splice(1 + k, 0, [it.prepBase + ' ' + p, (c[p] ? c[p].en.replace(/\s*\(.*\)$/, '') : it.prepEn) + ' (mag ook)']));
+    o.forEach(op => { if (op !== a && !c[op]) { const r = sepVerb(it.prepBase, op); if (r) rows.push(r); } });
     return rows;
   }
   function addGloss(it) {
+    if (it.noGloss) return;
     if (it.prepBase) { const g = prepGloss(it); if (g) { it.gloss = g; return; } }
     if (it.kind !== 'choice' || !Array.isArray(it.o) || it.o.length < 2) return;
     const opts = it.o.map(o => String(o).replace(/<[^>]+>/g, '').trim());
@@ -2965,5 +3003,5 @@
     return null;
   }
   function glossOf(w) { const l = lemmaOf(w); return l ? { nl: l, en: GLOSS[glossKey(l)] || GLOSS[l] } : null; }
-  global.SpeelhalBanks = { lemmaOf, glossOf, verbForm, subCommaAt, GAMES, QUICK_DRILLS: QUICK_DRILLS.concat(QUICK_RULES), loadAll, esc, itemsFor, allItems, ONREG_OP_NIVEAU, OP_NIVEAU, PREPS, chaptersOf, isPrepTag };
+  global.SpeelhalBanks = { _prepSentence: prepSentence, lemmaOf, glossOf, verbForm, subCommaAt, GAMES, QUICK_DRILLS: QUICK_DRILLS.concat(QUICK_RULES), loadAll, esc, itemsFor, allItems, ONREG_OP_NIVEAU, OP_NIVEAU, PREPS, chaptersOf, isPrepTag };
 })(window);
