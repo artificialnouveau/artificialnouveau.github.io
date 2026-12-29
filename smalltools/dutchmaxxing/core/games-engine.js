@@ -1398,18 +1398,6 @@
   function soundBtn() { const b = $('#soundBtn'); b.textContent = Sound.on ? 'Geluid aan' : 'Geluid uit'; b.setAttribute('aria-pressed', Sound.on); }
   $('#soundBtn').onclick = () => { Sound.on = !Sound.on; store.set('games.sound', Sound.on); soundBtn(); };
   soundBtn();
-  // Stem: the next Dutch voice of this browser, with a sample; hidden when there is only one (or none)
-  (() => {
-    const b = $('#voiceBtn'); if (!b) return;
-    const short = v => v ? v.name.replace(/^(Microsoft|Google|Apple)\s+/i, '').replace(/\s*\(.*\)\s*$/, '').replace(/\s+Online.*$/i, '') : '';
-    const sync = () => { const n = Speech.ok ? Speech.voices().length : 0; b.hidden = n < 2; b.textContent = 'Stem: ' + (short(Speech.voice) || '?'); };
-    b.onclick = () => { const v = Speech.nextVoice(); sync(); if (v) Speech.say('Hallo, zo klink ik. Is dit goed te verstaan?'); };
-    sync();
-    if (Speech.ok && speechSynthesis.addEventListener) speechSynthesis.addEventListener('voiceschanged', () => setTimeout(sync, 0));
-  })();
-  function colorBtn() { const b = $('#colorBtn'); if (!b) return; b.textContent = Colors.on ? 'Kleuren aan' : 'Kleuren uit'; b.setAttribute('aria-pressed', Colors.on); }
-  if ($('#colorBtn')) $('#colorBtn').onclick = () => { Colors.on = !Colors.on; store.set('games.colors', Colors.on); colorBtn(); };
-  colorBtn();
   window.addEventListener('hashchange', route);
   // a link to the page you are already on (Oefen mijn fouten after a fouten round) still starts it
   document.addEventListener('click', e => {

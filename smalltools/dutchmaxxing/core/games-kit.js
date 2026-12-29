@@ -8,7 +8,7 @@
   function el(tag, cls, html) { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
   const RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  const Colors = { on: store.get('games.colors', false) }; // word order and grammar colours in answers: off unless switched on
+  const Colors = { on: false }; // word order and grammar colours in answers: off unless switched on
   // ---------- sound ----------
   const Sound = {
     ctx: null, on: store.get('games.sound', true),
