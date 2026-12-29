@@ -960,6 +960,8 @@
         x: it.x || '', en: it.en || '', rule: it.rule || null };
     }).filter(Boolean);
   }
+  // possessives: what each option means here (never zijn = to be)
+  const POSS_EN = { zijn: 'his, its (bij een man of een het-woord)', haar: 'her, its (bij een vrouw of formeel een de-woord)', hun: 'their (bij meer mensen)' };
   // personal pronouns: each option with its English and what it does, plus the he/him/his test for you
   const PRON = {
     ik: 'ik = I. Ik doe zelf iets: <i>Ik woon hier.</i>',
@@ -2580,7 +2582,7 @@
       topics: [
         // die / dat / wat / waar, waar + voorzetsel and met wie in one topic; each bank keeps its own key prefix, so saved mistakes stay
         { id: 'die-dat', label: 'Die, dat, wat, waar(over), met wie', zelf: d => zelfItems(d.gram.zelf_rel, 'zrel'), build: d => uniqQ([...chooseItems(d.gram.die_dat_wat, 'ddw'), ...chooseItems(d.gram.waar_vz, 'wvz'), ...chooseItems(L(d.gram.rel_wie), 'rw')]) },
-        { id: 'zijn-haar', label: 'Zijn / haar / hun / zich', build: d => chooseItems(d.gram.zijn_haar_zich, 'zh') },
+        { id: 'zijn-haar', label: 'Zijn / haar / hun', build: d => chooseItems(d.gram.zijn_haar_zich, 'zh').map(it => { it.gloss = it.o.map(o => [o, POSS_EN[o] || '']); return it; }) },
         { id: 'hun-hen', label: 'Hun / hen / ze', build: d => chooseItems(d.gram.hun_hen, 'hh') },
         { id: 'zich', label: 'Zich (wederkerend)', build: d => chooseItems(d.gram.zich, 'zi') },
         { id: 'deelwoord', label: 'Deelwoord als bijvoeglijk naamwoord: de stijgende prijzen, het gestolen geld', build: d => chooseItems(L(d.gram.deelwoord_adj), 'dwa') },
