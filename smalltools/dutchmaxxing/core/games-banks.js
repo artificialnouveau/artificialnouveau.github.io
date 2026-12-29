@@ -2339,6 +2339,41 @@
     });
   }
 
+  // is / was, zijn / waren as a choice: the right form, the other tense, the other number, and hebben in the same
+  // person (heeft / had), because zijn or hebben is the real doubt with a deelwoord
+  const IS_WAS_OPTS = {
+    is: ['was', 'zijn', 'heeft', 'had'], was: ['is', 'waren', 'had', 'heeft'], zijn: ['waren', 'is', 'hebben', 'hadden'],
+    waren: ['zijn', 'was', 'hadden', 'hebben'], ben: ['was', 'is', 'heb', 'had'], bent: ['was', 'is', 'hebt', 'had'],
+  };
+  // the English decides the tense: a first line that says what it shows, and why not hebben
+  const IS_WAS_NOW = { was: 'is', waren: 'zijn' }, IS_WAS_PAST = { is: 'was', zijn: 'waren', ben: 'was', bent: 'was' };
+  const IS_WAS_EN = { was: 'was', waren: 'were', is: 'is', zijn: 'are', ben: 'am', bent: 'are' };
+  function isWasWhy(it, a) {
+    const x = String(it.x || ''), past = a === 'was' || a === 'waren';
+    const B = w => '<b>' + w + '</b>';
+    if (/twee infinitieven/.test(x)) return [
+      'Kijk naar het Engels: een afgelopen gebeurtenis (' + esc(it.en) + '). Blijven en komen + een tweede werkwoord: ' + B(a) + ' + twee infinitieven (we zijn blijven wonen = we stayed on). ' + B(IS_WAS_PAST[a]) + ' blijven wonen = had stayed on: nog eerder.',
+      'Waarom niet ' + B('hebben') + '? Blijven en komen krijgen altijd ' + B('zijn') + '.'];
+    const hebDeel = 'Waarom niet ' + B('hebben') + '? Werkwoorden van beweging of verandering (gaan, komen, vertrekken, worden, kapotgaan, verhuizen) en ook blijven en zijn krijgen ' + B('zijn') + ' in de voltooide tijd. Ze hebben geen lijdend voorwerp.';
+    if (/is een deelwoord/.test(x)) return past ? [
+      'Kijk naar het Engels: ' + B('had') + ' + deelwoord (had left) = nog eerder in het verleden. In het Nederlands: ' + B(a) + ' + deelwoord (was vertrokken). ' + B(IS_WAS_NOW[a]) + ' + deelwoord = has left of left.', hebDeel] : [
+      'Kijk naar het Engels: de gewone verleden tijd (broke, went, left). Voor een afgelopen gebeurtenis gebruikt het Nederlands de voltooide tijd: ' + B(a) + ' + deelwoord. ' + B(IS_WAS_PAST[a]) + ' + deelwoord = had ...: nog eerder.', hebDeel];
+    const hebBeschr = 'Waarom niet ' + B('hebben') + '? Hier staat geen deelwoord maar een beschrijving (moe, mooi, in Rotterdam). Een beschrijving gaat altijd met ' + B('zijn') + ': het weer was mooi.';
+    return past ? [
+      'Kijk naar het Engels: ' + B(IS_WAS_EN[a]) + ' = verleden tijd, dus ' + B(a) + '. ' + B(IS_WAS_NOW[a]) + ' is de nu-vorm (' + IS_WAS_EN[IS_WAS_NOW[a]] + '): dat zou betekenen dat het nu zo is.', hebBeschr] : [
+      'Kijk naar het Engels: ' + B(IS_WAS_EN[a]) + ' = nu, dus ' + B(a) + '. ' + B(IS_WAS_PAST[a]) + ' is de verleden tijd (' + IS_WAS_EN[IS_WAS_PAST[a]] + ').', hebBeschr];
+  }
+  function isWasItems(list) {
+    return list.map(it => {
+      const a = String(it.show || it.a[0]).toLowerCase(), [tense, heb] = isWasWhy(it, a);
+      // the English line first (after the sentence), the hebben line last
+      const x = String(it.x || '').replace(/<\/li>/, '</li><li>' + tense + '</li>').replace(/<\/ul>\s*$/, '<li>' + heb + '</li></ul>');
+      return {
+        kind: 'choice', eng: 'bomb', key: 'isw:' + it.q, q: esc(it.q) + ' <span class="q-hint">' + esc(it.en) + '</span>',
+        o: shuffle([a, ...IS_WAS_OPTS[a]]), a, x, rule: it.rule || null, en: it.en, noWhy: true,
+      };
+    });
+  }
   // separable verbs: imperfectum, perfectum, om ... te
   // step by step: the base verb, the particle at the end, ge- and te in the middle, heeft or is, and the bijzin
   function sepWhy(v, part, base, auxes, te) {
@@ -2841,7 +2876,7 @@
       topics: [
         { id: 'gebiedende-wijs', label: 'Gebiedende wijs: Doe het raam dicht. Wacht u hier maar.', build: d => writeItems(L(d.gram.gebiedende_wijs), 'gbw') },
         // is / was, zijn / waren: a description or a deelwoord, an earlier past or not; the English decides
-        { id: 'is-was', label: 'Is of was, zijn of waren?', build: d => writeItems(L(d.gram.is_was), 'isw').map(it => Object.assign(it, { html: true, q: esc(it.q).replace('___', '<span class="q-gap">___</span>') + ' <span class="q-hint">' + esc(it.en) + '</span>' })) },
+        { id: 'is-was', label: 'Is of was, zijn of waren?', build: d => isWasItems(L(d.gram.is_was)) },
         { id: 'reageer-h2', label: 'Op Niveau H2: herschrijf en reageer met het woord (opdracht 8 en 10)', build: d => writeItems(L(d.gram.reageer_h2), 'rg2') },
         { id: 'reageer-h3', label: 'Op Niveau H3: reageer met het woord (opdracht 5)', build: d => writeItems(L(d.gram.reageer_h3), 'rg3') },
         { id: 'het-er', label: 'Het of er, dat of daar: Ik probeer het, Ik wacht erop, Daar wacht ik op (H3, opdracht 11 en 14)', build: d => writeItems(L(d.gram.het_er_dat_daar), 'hed') },

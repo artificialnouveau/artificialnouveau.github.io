@@ -329,7 +329,7 @@
   const givenHtml = given => '<div class="fb-given">Jij: <span class="nee">' + esc(given) + '</span></div>';
   // the word you chose, in English next to the right one: lijkt = seems, blijkt = turns out
   function whyChoice(item, given) {
-    const B = global.SpeelhalBanks; if (!given || !B || !B.glossOf || typeof given !== 'string') return '';
+    const B = global.SpeelhalBanks; if (!given || item.noWhy || !B || !B.glossOf || typeof given !== 'string') return ''; // noWhy: the explanation covers it
     const right = String(item.show || (Array.isArray(item.a) ? item.a[0] : item.a) || '').replace(/<[^>]+>/g, '');
     if (!right || given.trim().toLowerCase() === right.toLowerCase()) return '';
     if (item.gloss && item.gloss.some(([nl]) => nl.toLowerCase() === given.trim().toLowerCase())) return ''; // the table shows it already
