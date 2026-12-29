@@ -962,8 +962,9 @@
       '<div id="hubPanel"></div>';
     renderPanel();
     show('hub');
-    fillCefrSeen();
-    pruneMisses().then(changed => { if (changed && !$('#hub').hidden) renderHub(); });
+    // the counts that need every question built come after the hub has been drawn, so it shows at once
+    const nav = navSeq;
+    setTimeout(() => { if (nav !== navSeq || $('#hub').hidden) return; fillCefrSeen(); pruneMisses().then(changed => { if (changed && !$('#hub').hidden) renderHub(); }); }, 50);
   }
 
   // saved mistakes whose question no longer exists (removed or reworded) are dropped,
@@ -1120,6 +1121,10 @@
     if (!current) return;
     const S = current.S;
     current.engine.stop();
+    // the round is over: timers it still had waiting (the next question, a feedback card) must not fire on the end screen
+    // or on the hub after it (they used to bring the game back, so ← Speelhal needed a second click)
+    S.stopped = true;
+    { const fb = $('#feedback'); fb.hidden = true; fb.innerHTML = ''; Feedback.go = null; }
     const log = S.log.filter(l => !l.item.extra), total = log.length, pct = total ? log.filter(l => l.ok).length / total : 0; // repeats do not count
     const stars = !total ? 0 : S.hearts <= 0 ? (pct >= 0.5 ? 1 : 0) : pct >= 0.9 ? 3 : pct >= 0.7 ? 2 : 1;
     const isCard = S.game.id === 'kaart';
@@ -1227,7 +1232,7 @@
     const tab = currentTab();
     if (tab === 'werk') {
       panel.innerHTML = '<section id="wvd" class="wvd"></section>' + quickDrillsHtml() + hubFocusHtml() + hubCommonHtml() +
-        '<p class="hub-export"><button type="button" class="btn btn-small btn-ghost" data-export="1">Alle vragen en antwoorden downloaden (JSON)</button></p>'; fillFocusSeen(); fillWordOfDay();
+        '<p class="hub-export"><button type="button" class="btn btn-small btn-ghost" data-export="1">Alle vragen en antwoorden downloaden (JSON)</button></p>'; fillWordOfDay(); setTimeout(fillFocusSeen, 30);
       if (typed) { $('#hubSearch').value = typed; searchPanel(); } else $('#hubGroups').classList.remove('searching');
       return;
     }
