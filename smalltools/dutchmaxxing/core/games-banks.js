@@ -2155,39 +2155,67 @@
     if (hits.length !== 1) return null;
     // the phrase's own words and every form of them: wijzen -> wijs, wees, gewezen; ingaan -> ga, ging, in; zin -> zin
     const own = p.phrase.toLowerCase().split(/\s+/).filter(w => w !== p.prep && !PREP_SKIP.has(w) && w.length > 1);
-    const forms = new Set(), stems = [];
-    const addVerb = inf => {
-      const st = stemOf(inf), v = VERB_BY_INF[inf];
-      [inf, st, st + 't', st.replace(/d$/, '')].forEach(f => forms.add(f));
-      // the stem without a doubled vowel (luisteren: luister, not luisteer) and short verbs (gaan: ga, gaat; doen: doe, doet)
-      const raw = inf.replace(/en$/, ''); if (raw !== inf && raw.length >= 3) { forms.add(raw); forms.add(raw + 't'); stems.push(raw); }
-      if (/(aan|oen|ien)$/.test(inf)) { const n1 = inf.replace(/n$/, ''), sh = n1.replace(/aa$/, 'a'); [sh, n1 + 't'].forEach(f => forms.add(f)); } // ga, gaat / doe, doet
-      if (v) [v.imp_s, v.imp_p, v.pp].forEach(f => String(f || '').split(' ').forEach(x => x && x !== '-' && forms.add(x)));
-      stems.push(st);
-    };
-    own.forEach(w => {
-      forms.add(w);
-      if (!/(en|aan|ien|oen)$/.test(w) || w.length < 4) return;
+    // per word of the phrase: its forms (gaf, gegeven), its stems, and its separate first part (uit in geeft ... uit)
+    const groups = own.map(w => {
+      const forms = new Set([w]), stems = [], parts = new Set();
+      const addVerb = inf => {
+        const st = stemOf(inf), v = VERB_BY_INF[inf];
+        [inf, st, st + 't', st.replace(/d$/, '')].forEach(f => forms.add(f));
+        // the stem without a doubled vowel (luisteren: luister, not luisteer) and short verbs (gaan: ga, gaat; doen: doe, doet)
+        const raw = inf.replace(/en$/, ''); if (raw !== inf && raw.length >= 3) { forms.add(raw); forms.add(raw + 't'); stems.push(raw); }
+        if (/(aan|oen|ien)$/.test(inf)) { const n1 = inf.replace(/n$/, ''); [n1.replace(/aa$/, 'a'), n1 + 't'].forEach(f => forms.add(f)); }
+        if (v) [v.imp_s, v.imp_p, v.pp].forEach(f => String(f || '').split(' ').forEach(x => x && x !== '-' && forms.add(x)));
+        stems.push(st);
+      };
+      if (!/(en|aan|ien|oen)$/.test(w) || w.length < 4) return { forms, stems, parts };
       addVerb(w);
+      if (PAST[w]) PAST[w].split(/[\s,]+/).forEach(f => f && forms.add(f)); // the past forms we know (stelde bloot, blootgesteld)
       const pre = PARTICLES.concat(SEP).sort((a, b) => b.length - a.length).find(x => w.startsWith(x) && w.length - x.length > 3);
       // an inseparable prefix on a known verb: ver + wijzen gives verwees, verwezen
       const ins = ['ver', 'be', 'ont', 'her', 'er'].find(x => w.startsWith(x) && VERB_BY_INF[w.slice(x.length)]);
       if (ins) { const v = VERB_BY_INF[w.slice(ins.length)]; [v.imp_s, v.imp_p, String(v.pp || '').replace(/^ge/, '')].forEach(f => f && forms.add(ins + f)); }
-      // a first part that is no particle but stands apart in the sentence: voort + komen, bloot + stellen, bekend + staan
-      if (PAST[w]) PAST[w].split(/[\s,]+/).forEach(f => f && forms.add(f)); // the past forms we know (stelde bloot, blootgesteld)
-      const suf = pre && VERB_BY_INF[w.slice(pre.length)] || ins ? null : [...Array(w.length).keys()].slice(2).map(i => w.slice(i)).find(t => t.length >= 4 && VERB_BY_INF[t]);
-      if (suf) { const head = w.slice(0, w.length - suf.length), v = VERB_BY_INF[suf]; forms.add(head); addVerb(suf); if (v.pp) forms.add(head + v.pp); stems.push(head + 'ge' + suf.replace(/en$/, '')); }
-      if (pre) {
-        const b = w.slice(pre.length), v = VERB_BY_INF[b];
-        forms.add(pre); addVerb(b);
-        // the participle in one word: op + gehouden, toe + gegeven, bloot + gesteld
-        if (v && v.pp) { forms.add(pre + v.pp); forms.add(pre + v.pp.replace(/^ge/, '')); } stems.push(pre + 'ge' + b.replace(/en$/, ''));
-      }
+      // a first part that is no particle but stands apart in the sentence: voort + komen, overeen + komen
+      const suf = pre && VERB_BY_INF[w.slice(pre.length)] || ins ? null : [...Array(w.length).keys()].slice(2).map(k => w.slice(k)).find(t => t.length >= 4 && VERB_BY_INF[t]);
+      const split = (head, b) => { // geeft ... uit; the participle in one word: uitgegeven, (inseparable) onderworpen
+        const v = VERB_BY_INF[b]; parts.add(head); addVerb(b);
+        if (v && v.pp) { forms.add(head + v.pp); forms.add(head + v.pp.replace(/^ge/, '')); }
+        stems.push(head + 'ge' + b.replace(/en$/, ''));
+      };
+      if (suf) split(w.slice(0, w.length - suf.length), suf);
+      else if (pre) split(pre, w.slice(pre.length));
+      return { forms, stems, parts };
     });
-    const isVerbWord = w => { const l = w.toLowerCase(); return forms.has(l) || stems.some(st => st.length >= 3 && (l.startsWith(st) || l.replace(/^ge/, '').startsWith(st))); };
-    const m = hits[0], at = m.index + m[1].length;
-    const mark = t => esc(t).replace(/[\p{L}'-]+/gu, w => isVerbWord(w) ? '<u class="q-verb">' + w + '</u>' : w);
-    return mark(ex.slice(0, at)) + '___' + mark(ex.slice(at + m[2].length));
+    // which word of the phrase a word in the sentence is (and whether it is the separate first part), else null
+    const whose = word => {
+      const l = word.toLowerCase();
+      for (let k = 0; k < groups.length; k++) {
+        const g = groups[k];
+        if (g.parts.has(l)) return k + ':part';
+        if (g.forms.has(l) || g.stems.some(st => st.length >= 3 && (l.startsWith(st) || l.replace(/^ge/, '').startsWith(st)))) return k + ':word';
+      }
+      return null;
+    };
+    const m = hits[0], at = m.index + m[1].length, end = at + m[2].length;
+    // each word of the phrase underlined once, where it stands closest to the gap (Ga iets doen wat geen beroep doet op:
+    // doet, not the first doen; In die functie kom ik in aanraking met: the second in)
+    const best = new Map();
+    for (const w of ex.matchAll(/[\p{L}'-]+/gu)) {
+      if (w.index >= at && w.index < end) continue;
+      const key = whose(w[0]); if (!key) continue;
+      const dist = w.index < at ? at - w.index : w.index - end;
+      if (!best.has(key) || dist < best.get(key).dist) best.set(key, { i: w.index, dist });
+    }
+    const marked = new Set([...best.values()].map(b => b.i));
+    const mark = (from, to) => {
+      let out = '', pos = from;
+      for (const w of ex.slice(from, to).matchAll(/[\p{L}'-]+/gu)) {
+        const k = from + w.index;
+        out += esc(ex.slice(pos, k)) + (marked.has(k) ? '<u class="q-verb">' + esc(w[0]) + '</u>' : esc(w[0]));
+        pos = k + w[0].length;
+      }
+      return out + esc(ex.slice(pos, to));
+    };
+    return mark(0, at) + '___' + mark(end, ex.length);
   }
   function prepRunItem(p, valid) {
     const other = [...new Set([...(valid || []), ...alsoOk(p.phrase, p.prep), ...sameOk(p.phrase, p.prep)])].filter(x => x !== p.prep);
