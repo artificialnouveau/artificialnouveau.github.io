@@ -1040,8 +1040,6 @@ h1, h2, h3, .sh-logo, .hud-title { font-family: 'Syne', sans-serif; font-weight:
 .ks-dot { color: #999; font-weight: 400; padding: 0 1px; }
 .vm-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; margin: 2px 0 6px; }
 .vm-legend > span { padding-bottom: 1px; }
-.ld del.ld-bad { color: var(--mondrian-red); background: #ffd9d9; text-decoration: line-through 2px; }
-.ld ins.ld-miss { color: #0a7d5a; background: #d6f5e3; text-decoration: none; font-weight: 800; }
 .ty-note .acc, .acc { color: var(--mondrian-red); font-weight: 800; background: #ffe9a8; border-radius: 3px; padding: 0 1px; }
 .sk-what { margin: 0 0 6px; padding: 6px 10px; background: #fff8d6; border-left: 4px solid var(--mondrian-yellow); border-radius: 4px; }
 .hud-track { display: flex; flex-direction: column; align-items: flex-end; font: 600 11px 'Space Mono', monospace; line-height: 1.35; white-space: nowrap; }
@@ -1103,7 +1101,6 @@ h1, h2, h3, .sh-logo, .hud-title { font-family: 'Syne', sans-serif; font-weight:
 .sk-delen-gh { font-size: 13px; margin: 6px 0 4px; }
 /* a wrong form or your own wrong answer: red, never struck through, so you can read it back */
 .nee { color: var(--mondrian-red); }
-.ld del.ld-bad { text-decoration: none; }
 
 .bm-stage { padding-top: 8px; }
 .q-again { display: inline-block; font: 700 11px 'Space Mono', monospace; text-transform: uppercase; letter-spacing: .04em; padding: 2px 6px; border-radius: 4px; vertical-align: middle; margin-right: 6px; }

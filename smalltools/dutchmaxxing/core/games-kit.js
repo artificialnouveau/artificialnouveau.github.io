@@ -325,40 +325,8 @@
   }
   const vmLegend = used => used.size ? '<div class="vm-legend">' + VM_KEYS.filter(([c]) => used.has(c)).map(([c, t]) => '<span' + (c === 'adj-e' || c === 'ks' ? '' : ' class="' + c + '"') + '>' + (c === 'adj-e' ? 'mooi<span class="adj-e">e</span>' : c === 'ks' ? 'werk<span class="ks-dot">·</span><span class="ks">te</span>' : t) + '</span>' + (c === 'adj-e' ? ' = ' + t : c === 'ks' ? ' = ' + t : '')).join('') + '</div>' : '';
 
-  // your answer letter by letter against the closest right answer: wrong or extra letters struck through, missing ones added
-  function letterDiff(given, targets) {
-    const g = String(given || '').trim();
-    if (!g || g.length > 80) return null;
-    let best = null;
-    targets.forEach(t => {
-      t = String(t || '').trim(); if (!t || t.length > 80) return;
-      const a = g, b = t, n = a.length, m = b.length, D = [];
-      for (let i = 0; i <= n; i++) { D.push(new Array(m + 1).fill(0)); D[i][0] = i; }
-      for (let j = 0; j <= m; j++) D[0][j] = j;
-      for (let i = 1; i <= n; i++) for (let j = 1; j <= m; j++) D[i][j] = Math.min(D[i - 1][j] + 1, D[i][j - 1] + 1, D[i - 1][j - 1] + (a[i - 1].toLowerCase() === b[j - 1].toLowerCase() ? 0 : 1));
-      if (!best || D[n][m] < best.d) best = { d: D[n][m], D, a, b };
-    });
-    if (!best || best.d === 0 || best.d > Math.max(2, Math.floor(best.b.length * 0.34))) return null;
-    const { D, a, b } = best, ops = [];
-    let i = a.length, j = b.length;
-    while (i > 0 || j > 0) {
-      if (i > 0 && j > 0 && a[i - 1].toLowerCase() === b[j - 1].toLowerCase() && D[i][j] === D[i - 1][j - 1]) { ops.push(['=', a[i - 1]]); i--; j--; }
-      else if (i > 0 && j > 0 && D[i][j] === D[i - 1][j - 1] + 1) { ops.push(['+', b[j - 1]]); ops.push(['-', a[i - 1]]); i--; j--; }
-      else if (i > 0 && D[i][j] === D[i - 1][j] + 1) { ops.push(['-', a[i - 1]]); i--; }
-      else { ops.push(['+', b[j - 1]]); j--; }
-    }
-    return ops.reverse().map(([o, c]) => o === '=' ? esc(c) : o === '-' ? '<del class="ld-bad">' + esc(c) + '</del>' : '<ins class="ld-miss">' + esc(c) + '</ins>').join('');
-  }
-  const plain = h => { const d = document.createElement('div'); d.innerHTML = String(h || ''); d.querySelectorAll('button, .say, .q-hint, .fb-en').forEach(e => e.remove()); return d.textContent.replace(/\s+/g, ' ').trim(); };
-  function givenHtml(item, correctHtml, given) {
-    const targets = [];
-    if (Array.isArray(item.a)) item.a.forEach(x => typeof x === 'string' && targets.push(x));
-    else if (typeof item.a === 'string') targets.push(item.a);
-    if (item.show) targets.push(plain(item.show));
-    targets.push(plain(correctHtml));
-    const d = letterDiff(given, targets);
-    return d ? '<div class="fb-given">Jij: <span class="ld">' + d + '</span></div>' : '<div class="fb-given">Jij: <span class="nee">' + esc(given) + '</span></div>';
-  }
+  // what you typed, as you typed it (the right answer stands above it)
+  const givenHtml = given => '<div class="fb-given">Jij: <span class="nee">' + esc(given) + '</span></div>';
   // the word you chose, in English next to the right one: lijkt = seems, blijkt = turns out
   function whyChoice(item, given) {
     const B = global.SpeelhalBanks; if (!given || !B || !B.glossOf || typeof given !== 'string') return '';
@@ -371,7 +339,7 @@
     return '<div class="fb-why"><span class="fb-why-h">Het verschil:</span> ' + line(given.trim(), g) + (r ? '<br>' + line(right, r) : '') + '</div>';
   }
   function explainHtml(item, correctHtml, given, extra) {
-    const given0 = given ? givenHtml(item, correctHtml, given) : '';
+    const given0 = given ? givenHtml(given) : '';
     const cv = markAnswer(correctHtml, item); correctHtml = cv.html;
     // the English right under the Dutch answer; for word choices a table of every option with its English
     return '<div class="fb-answer">' + correctHtml + '</div>' + vmLegend(cv.used) + (item.en ? '<div class="fb-en fb-en-top">' + esc(item.en) + '</div>' : '') + sayBtn(sayText(item)) +
