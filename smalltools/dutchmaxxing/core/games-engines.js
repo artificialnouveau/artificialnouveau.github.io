@@ -50,7 +50,7 @@
     if (hidden < 2) r = r.replace(/(?<![\p{L}_])(\p{L})(?:_\p{L}|\p{L}_)(?![\p{L}_])/u, (m, a) => (hidden++, a + '__')); // still one: the other letter of that 3-letter word
     return r;
   }
-  const { orderText, orderListHtml, el, RM, Sound, Speech, sayBtn, gapHtml, filledHtml, label, blob, floatText, shake, later, Pause, Feedback, showFeedback, showRight, explainHtml, ruleTable, accentHtml } = global.SpeelhalKit;
+  const { sentenceWithAnswer, orderText, orderListHtml, el, RM, Sound, Speech, sayBtn, gapHtml, filledHtml, label, blob, floatText, shake, later, Pause, Feedback, showFeedback, showRight, explainHtml, ruleTable, accentHtml } = global.SpeelhalKit;
   // the accepted answer that the typed text matches once accents are ignored (to show its spelling)
   const accentOf = (val, list, opts) => { const o = Object.assign({ punct: 'all' }, opts, { diacritics: true }), k = normalizeAnswer(val, o); return [].concat(list).map(String).find(a => normalizeAnswer(a, o) === k) || [].concat(list)[0]; };
   const $ = (s, r) => (r || document).querySelector(s);
@@ -206,7 +206,7 @@
       prompt.querySelector('.q').innerHTML = gapHtml(it.q, it.show, 'filled');
       later(S, () => {
         // last heart too: show the explanation first, game over comes after Verder
-        showFeedback(explainHtml(it, '<b>' + esc(it.show) + '</b>', given, it.feedback ? it.feedback(given) : ''), () => { if (S.advance()) setup(); });
+        showFeedback(explainHtml(it, (!it.rowInputs && sentenceWithAnswer(it)) || '<b>' + esc(it.show) + '</b>', given, it.feedback ? it.feedback(given) : ''), () => { if (S.advance()) setup(); });
       }, 300);
     }
     setup();
@@ -443,7 +443,7 @@
     }
     function answerShown(it) {
       if (it.kind === 'order') return '<b>' + esc(sentenceOf(it)) + '</b>';
-      if (it.kind === 'write') { const alt = altAnswers(it); return '<b>' + esc(it.show) + '</b>' + (alt.length ? '<div class="ty-alt">Ook goed: ' + alt.map(esc).join(' &middot; ') + '</div>' : ''); }
+      if (it.kind === 'write') { const alt = altAnswers(it); return (sentenceWithAnswer(it) || '<b>' + esc(it.show) + '</b>') + (alt.length ? '<div class="ty-alt">Ook goed: ' + alt.map(esc).join(' &middot; ') + '</div>' : ''); }
       if (it.kind === 'pair') return '<b>' + esc(it.nl) + '</b> = ' + esc(it.en) + (it.example ? '<div class="mt-ex">' + esc(it.example) + ' ' + sayBtn(it.example, 'Zin') + '</div>' : '');
       return gapHtml(it.q, label(it.a), 'filled');
     }

@@ -2159,7 +2159,7 @@
   // reading: two texts per round, questions kept in order
   function readItems(list) {
     return shuffle(L(list)).flatMap(tx => tx.questions.map((q, i) => ({
-      kind: 'read', key: 'lz:' + tx.title + ':' + i, title: tx.title, text: tx.text, textKey: tx.title, text_en: tx.text_en || '', q_en: ((tx.questions_en || [])[i] || {}).q || '', a_en: ((tx.questions_en || [])[i] || {}).a || '', q: q.q, o: q.o, a: q.a, x: q.x || '', qi: i + 1, qn: tx.questions.length, rule: q.rule || 'Lezen: ' + tx.title,
+      kind: 'read', key: 'lz:' + tx.title + ':' + i, title: tx.title, text: tx.text, textKey: tx.title, text_en: tx.text_en || '', q_en: ((tx.questions_en || [])[i] || {}).q || '', en: ((tx.questions_en || [])[i] || {}).q || '', a_en: ((tx.questions_en || [])[i] || {}).a || '', q: q.q, o: q.o, a: q.a, x: q.x || '', qi: i + 1, qn: tx.questions.length, rule: q.rule || 'Lezen: ' + tx.title,
     })));
   }
   const WEAK_PREPS = ['denken aan', 'deelnemen aan', 'twijfelen aan', 'zich ergeren aan', 'gewend zijn aan', 'bijdragen aan', 'lijden aan', 'wennen aan',
@@ -2979,6 +2979,23 @@
     const pi = VLEX.ppInf.get(f); if (pi && GLOSS[[].concat(pi)[0]]) return [].concat(pi)[0];
     return null;
   }
+  // a verb form and where it comes from: verhief -> { inf: verheffen, kind: imperfectum }; heeft verheven -> perfectum.
+  // null for an infinitive, a non-verb, or a longer answer
+  function verbForm(w) {
+    const t = String(w || '').toLowerCase().replace(/<[^>]+>/g, '').trim();
+    if (!t || /[,;/]/.test(t)) return null;
+    const ws = t.split(/\s+/); if (ws.length > 2) return null;
+    if (ws.length === 2) {
+      if (!/^(heeft|hebben|heb|hebt|is|zijn|ben|bent|had|hadden|was|waren)$/.test(ws[0])) return null;
+      const inf = VLEX.ppInf.get(ws[1]); if (!inf) return null;
+      return { inf: [].concat(inf)[0], kind: /^(had|hadden|was|waren)$/.test(ws[0]) ? 'plusquamperfectum' : 'perfectum' };
+    }
+    const e = VLEX.fin.get(t), pp = VLEX.ppInf.get(t);
+    if (e && e.kinds.has('past')) return { inf: [...e.infs][0], kind: 'imperfectum' };
+    if (pp && [].concat(pp)[0] !== t) return { inf: [].concat(pp)[0], kind: 'voltooid deelwoord' };
+    if (e && (e.kinds.has('t') || e.kinds.has('stem')) && !VLEX.inf.has(t)) return { inf: [...e.infs][0], kind: 'presens' };
+    return null;
+  }
   function glossOf(w) { const l = lemmaOf(w); return l ? { nl: l, en: GLOSS[glossKey(l)] || GLOSS[l] } : null; }
-  global.SpeelhalBanks = { lemmaOf, glossOf, verbRoles, sentenceMarks, kofSplit, subCommaAt, GAMES, QUICK_DRILLS: QUICK_DRILLS.concat(QUICK_RULES), loadAll, esc, itemsFor, allItems, ONREG_OP_NIVEAU, OP_NIVEAU, PREPS, chaptersOf, isPrepTag };
+  global.SpeelhalBanks = { lemmaOf, glossOf, verbForm, verbRoles, sentenceMarks, kofSplit, subCommaAt, GAMES, QUICK_DRILLS: QUICK_DRILLS.concat(QUICK_RULES), loadAll, esc, itemsFor, allItems, ONREG_OP_NIVEAU, OP_NIVEAU, PREPS, chaptersOf, isPrepTag };
 })(window);

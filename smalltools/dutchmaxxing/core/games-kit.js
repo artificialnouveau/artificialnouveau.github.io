@@ -338,11 +338,27 @@
     const line = (w, x) => '<b>' + esc(w) + '</b>' + (x.nl.toLowerCase() !== w.toLowerCase() ? ' (' + esc(x.nl) + ')' : '') + ' = ' + esc(x.en);
     return '<div class="fb-why"><span class="fb-why-h">Het verschil:</span> ' + line(given.trim(), g) + (r ? '<br>' + line(right, r) : '') + '</div>';
   }
+  // the question sentence with the answer in its gaps (bold), without the hints: Ze <b>vermeed</b> elk contact met hem.
+  // '' when the question has no gap. Several gaps take the parts of the answer (legt ... uit; werkte, heeft gewerkt)
+  function sentenceWithAnswer(it) {
+    if (typeof it.q !== 'string' || !/_{3}/.test(it.q)) return '';
+    const d = document.createElement('div'); d.innerHTML = it.html || /<[a-z][^>]*>/i.test(it.q) ? it.q : esc(it.q);
+    d.querySelectorAll('.q-br, .q-how, .q-hint, .q-rule, .q-verb-en, .q-en, .qd-t, button').forEach(e => e.remove());
+    const show = String(it.show || (Array.isArray(it.a) ? it.a[0] : it.a) || '').split(/\s+\/\s+/)[0], gaps = (d.innerHTML.match(/_{3}/g) || []).length;
+    const w = show.split(/\s+/);
+    const parts = gaps < 2 ? [show] : show.includes('...') ? show.split(/\s*\.\.\.\s*/) : show.includes(',') ? show.split(/\s*,\s*/) : [w[0], w.slice(1).join(' ')];
+    let i = 0;
+    const html = d.innerHTML.replace(/<span class="q-gap">_{3}<\/span>|_{3}/g, () => '<b>' + esc(parts[i++] || '') + '</b>');
+    return html.replace(/\s+/g, ' ').trim();
+  }
   function explainHtml(item, correctHtml, given, extra) {
     const given0 = given ? givenHtml(given) : '';
     const cv = markAnswer(correctHtml, item); correctHtml = cv.html;
     // the English right under the Dutch answer; for word choices a table of every option with its English
-    return '<div class="fb-answer">' + correctHtml + '</div>' + vmLegend(cv.used) + (item.en ? '<div class="fb-en fb-en-top">' + esc(item.en) + '</div>' : '') + sayBtn(sayText(item)) +
+    // a verb form: where it comes from, verheffen → verhief (imperfectum)
+    const vf = global.SpeelhalBanks && global.SpeelhalBanks.verbForm && global.SpeelhalBanks.verbForm(Array.isArray(item.a) ? item.a[0] : item.a);
+    const form = vf ? '<div class="fb-form">' + esc(vf.inf) + ' &rarr; <b>' + esc(Array.isArray(item.a) ? item.a[0] : item.a) + '</b> (' + vf.kind + ')</div>' : '';
+    return '<div class="fb-answer">' + correctHtml + '</div>' + form + vmLegend(cv.used) + (item.en ? '<div class="fb-en fb-en-top">' + esc(item.en) + '</div>' : '') + sayBtn(sayText(item)) +
       given0 + whyChoice(item, given) + (extra || '') +
       (item.x ? '<div class="fb-x">' + dedupeX(item.x, [correctHtml, item.en, item.q]) + '</div>' : '') +
       (item.gloss && item.gloss.length ? '<table class="rule-table fb-gloss"><thead><tr><th>Nederlands</th><th>Engels</th></tr></thead><tbody>' +
@@ -358,5 +374,5 @@
       '<tbody>' + tb.r.map(row => '<tr>' + row.map(c => '<td>' + c + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>';
   }
 
-  global.SpeelhalKit = { Colors, accentHtml, orderText, orderListHtml, el, RM, Sound, Misses, Patterns, answerHtml, dayKey, Stats, Speech, sayBtn, gapHtml, filledHtml, label, blob, floatText, shake, loop, later, Pause, Feedback, showFeedback, showRight, explainHtml, ruleTable };
+  global.SpeelhalKit = { sentenceWithAnswer, Colors, accentHtml, orderText, orderListHtml, el, RM, Sound, Misses, Patterns, answerHtml, dayKey, Stats, Speech, sayBtn, gapHtml, filledHtml, label, blob, floatText, shake, loop, later, Pause, Feedback, showFeedback, showRight, explainHtml, ruleTable };
 })(window);
