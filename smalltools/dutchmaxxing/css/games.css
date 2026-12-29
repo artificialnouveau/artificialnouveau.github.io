@@ -1047,3 +1047,16 @@ h1, h2, h3, .sh-logo, .hud-title { font-family: 'Syne', sans-serif; font-weight:
 .rule-mnem { margin: 4px 0 14px; }
 .rule-mnem ul { margin: 6px 0 8px; padding-left: 20px; }
 .rule-mnem li { margin: 3px 0; }
+.wvd { margin: 0 0 22px; }
+.wvd details { background: var(--paper); border: var(--line); border-radius: var(--r); box-shadow: var(--pop); padding: 12px 16px; }
+.wvd details[open] .sk-caret { transform: rotate(90deg); }
+.wvd summary b { font: 800 20px 'Syne', sans-serif; }
+.wvd summary { cursor: pointer; list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 18px; }
+.wvd summary::-webkit-details-marker { display: none; }
+.wvd-lab { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: #777; }
+.wvd-en { font-style: italic; color: #555; }
+.wvd-kind { font-size: 13px; color: #777; }
+.wvd-intro { margin: 10px 0; }
+.wvd h4 { margin: 14px 0 6px; font-size: 15px; }
+.wvd-t td:first-child { white-space: nowrap; color: #555; }
+@media (max-width: 600px) { .wvd-t td:first-child { white-space: normal; } }

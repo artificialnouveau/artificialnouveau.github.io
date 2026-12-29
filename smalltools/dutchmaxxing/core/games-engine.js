@@ -1171,12 +1171,32 @@
     box.innerHTML = hits.length ? '<ul class="sk-list">' + hits.map(skillRowHtml).join('') + '</ul>' : '<p class="hc-note">Niets gevonden voor "' + esc(q) + '".</p>';
     fillFocusSeen();
   }
+  // Woord van vandaag: one word with several meanings, a new one every day (same word all day, in order through the list)
+  let WVD = null;
+  function fillWordOfDay() {
+    const box = $('#wvd'); if (!box) return;
+    (WVD ? Promise.resolve(WVD) : fetchJSON('data/woord-van-de-dag.json').then(l => (WVD = l))).then(list => {
+      if (!list || !list.length || !document.body.contains(box)) return;
+      const now = new Date(), day = Math.floor((Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5);
+      const w = list[((day - 20816) % list.length + list.length) % list.length]; // 20816 = 29 Dec 2026, the first word
+      const rows = (h, r) => '<table class="rule-table wvd-t"><thead><tr>' + h.map(x => '<th>' + x + '</th>').join('') + '</tr></thead><tbody>' +
+        r.map(c => '<tr><td>' + esc(c[0]) + '</td><td>' + c[1] + '</td><td>' + esc(c[2]) + '</td></tr>').join('') + '</tbody></table>';
+      const open = store.get('games.wvdOpen', true);
+      box.innerHTML = '<details' + (open ? ' open' : '') + '><summary><span class="sk-caret" aria-hidden="true"></span><span class="wvd-lab">Woord van vandaag</span> <b>' + esc(w.w) + '</b> <span class="wvd-en">' + esc(w.en) + '</span>' +
+        (w.kind ? ' <span class="wvd-kind">' + esc(w.kind) + '</span>' : '') + '</summary>' +
+        '<p class="wvd-intro">' + esc(w.intro || '') + '</p>' +
+        (w.forms && w.forms.length ? rows(['Vorm', 'Nederlands', 'Engels'], w.forms) : '') +
+        (w.meanings && w.meanings.length ? '<h4>Betekenissen</h4>' + rows(['Betekenis', 'Voorbeeld', 'Engels'], w.meanings) : '') +
+        (w.tip ? '<p class="rule-trick"><span class="trick-lab">Tip</span> ' + esc(w.tip) + '</p>' : '') + '</details>';
+      box.querySelector('details').addEventListener('toggle', e => store.set('games.wvdOpen', e.target.open));
+    }).catch(() => {});
+  }
   function renderPanel() {
     const typed = ($('#hubSearch') || {}).value || '', panel = $('#hubPanel');
     const tab = currentTab();
     if (tab === 'werk') {
-      panel.innerHTML = quickDrillsHtml() + hubFocusHtml() + hubCommonHtml() +
-        '<p class="hub-export"><button type="button" class="btn btn-small btn-ghost" data-export="1">Alle vragen en antwoorden downloaden (JSON)</button></p>'; fillFocusSeen();
+      panel.innerHTML = '<section id="wvd" class="wvd"></section>' + quickDrillsHtml() + hubFocusHtml() + hubCommonHtml() +
+        '<p class="hub-export"><button type="button" class="btn btn-small btn-ghost" data-export="1">Alle vragen en antwoorden downloaden (JSON)</button></p>'; fillFocusSeen(); fillWordOfDay();
       if (typed) { $('#hubSearch').value = typed; searchPanel(); } else $('#hubGroups').classList.remove('searching');
       return;
     }
