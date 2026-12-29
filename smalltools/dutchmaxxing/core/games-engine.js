@@ -1270,7 +1270,9 @@
     ).join('') + '</ul></section>';
   }
 
-  const noMnem = r => r && r.mnem ? Object.assign({}, r, { mnem: '' }) : r;
+  // a memory tip shared by several topics shows in the first card that has it, not again in the next ones
+  let mnemSeen = new Set();
+  const noMnem = r => { if (!r || !r.mnem) return r; if (!mnemSeen.has(r.mnem)) { mnemSeen.add(r.mnem); return r; } return Object.assign({}, r, { mnem: '' }); };
   // one topic's rule: tables, points, trick
   function ruleBodyHtml(r) {
     // r.first: a short basic rule shown above everything else
@@ -1353,6 +1355,7 @@
     if (nav !== navSeq) return;
     const rules = data.rules[id] || {};
     const top = Patterns.top(id, 2, 4);
+    mnemSeen = new Set();
     $('#rulesBox').innerHTML =
       '<div class="rules-head"><a class="btn btn-small btn-ghost" href="#/">&larr; Speelhal</a><h1>Regels: ' + esc(game.title) + '</h1></div>' +
       (top.length ? '<div class="rules-mine"><h2>Hier ga jij vaak de mist in</h2><ul>' + top.map(([lab, p]) =>
@@ -1360,8 +1363,6 @@
         '<button type="button" class="btn btn-small" data-clear="' + id + '">Wis fouten van dit spel</button></div>' : '') +
       // '*' = how the whole game works, for topics without a rule card of their own
       (rules['*'] ? '<section class="rule-card" id="r-all"><h2>Zo werkt het</h2>' + ruleBodyHtml(rules['*']) + '</section>' : '') +
-      // a memory tip shared by several topics: once, at the top of the page, not in every card
-      (() => { const seen = new Set(Object.values(rules).filter(r => r && r.mnem).map(r => r.mnem)); return [...seen].map(m => '<div class="rule-trick rule-mnem"><span class="trick-lab">Onthoud het zo</span> ' + m + '</div>').join(''); })() +
       game.topics.filter(t => !t.quick).map(t => {
         // a mixed topic: one card with the rule of each part
         const r = rules[t.id] || (t.parts && t.parts.some(p => rules[p.id]) ? { mixed: true } : null);
