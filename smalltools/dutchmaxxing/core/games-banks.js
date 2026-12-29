@@ -960,6 +960,41 @@
         x: it.x || '', en: it.en || '', rule: it.rule || null };
     }).filter(Boolean);
   }
+  // personal pronouns: each option with its English and what it does, plus the he/him/his test for you
+  const PRON = {
+    ik: 'ik = I. Ik doe zelf iets: <i>Ik woon hier.</i>',
+    mij: 'mij = me. Iemand doet iets met mij, of na een voorzetsel: <i>Bel mij. Met mij.</i>',
+    me: 'me = me, de korte vorm van mij: <i>Bel me.</i>',
+    mijn: 'mijn = my, altijd met een woord erachter: <i>mijn fiets</i>.',
+    jij: 'jij = you, als jij zelf iets doet: <i>Jij vraagt iets.</i>',
+    jou: 'jou = you, als iemand iets met jou doet, of na een voorzetsel: <i>Ik vraag jou iets. Met jou.</i>',
+    je: 'je = you, de korte vorm van jij en van jou: <i>Ik zie je straks.</i>',
+    jouw: 'jouw = your, altijd met een woord erachter: <i>jouw jas</i>.',
+    hij: 'hij = he. Hij doet zelf iets: <i>Hij werkt.</i>',
+    hem: 'hem = him. Iemand doet iets met hem, of na een voorzetsel: <i>Ik zie hem. Voor hem.</i>',
+    zijn: 'zijn = his, altijd met een woord erachter: <i>zijn auto</i>.',
+    zij: 'zij = she of they. Zij doet of doen zelf iets: <i>Zij werkt.</i>',
+    ze: 'ze = de korte vorm van zij (she, they) en van haar of hen (her, them): <i>Ik haal ze op.</i>',
+    haar: 'haar = her: <i>Ik bel haar.</i> Ook bezit: <i>haar jas</i> (her coat).',
+    hun: 'hun = their: <i>hun huis</i>. Ook them bij geven, vragen, zeggen: <i>Ik geef hun het boek.</i>',
+    wij: 'wij = we. Wij doen zelf iets: <i>Wij gaan.</i>',
+    we: 'we = we, de korte vorm van wij.',
+    ons: 'ons = us: <i>bij ons</i>. Ook our bij een het-woord: <i>ons huis</i>.',
+    onze: 'onze = our, bij een de-woord of meervoud: <i>onze kinderen</i>.',
+    jullie: 'jullie = you, voor meer personen. Het blijft altijd jullie.',
+    u: 'u = you, beleefd. Het blijft altijd u.',
+    uw: 'uw = your, beleefd: <i>uw paspoort</i>.',
+  };
+  function pronounX(it) {
+    const opts = [it.a].concat(it.o.filter(o => o !== it.a));
+    const lines = opts.map((o, i) => { const l = PRON[o.toLowerCase()]; return l ? '<li>' + (i ? '' : '<b>') + l.replace(/^(\S+) =/, (m, w) => (i ? '<span class="nee">' + w + '</span>' : w) + ' =') + (i ? '' : '</b>') + '</li>' : ''; }).join('');
+    const you = opts.some(o => /^(jij|je)$/i.test(o)) && opts.some(o => /^(jou|jouw)$/i.test(o));
+    const test = you ? '<li>Bij you hoor je het verschil niet. Test met he, him, his: <b>he</b> past = jij, <b>him</b> past = jou, <b>his</b> past = jouw. <i>He asks</i> = jij vraagt. <i>I ask him</i> = ik vraag jou. <i>His coat</i> = jouw jas.</li>' : '';
+    const first = (it.x.match(/<li>([\s\S]*?)<\/li>/) || [])[1] || '';
+    const keep = /Let op/.test(first) ? first.slice(first.indexOf('Let op')) : /^(Het )?(is het )?(voorwerp|onderwerp|na een voorzetsel)/i.test(first) ? '' : first;
+    it.x = '<ul class="x-list">' + (keep ? '<li>' + keep + '</li>' : '') + lines + test + '</ul>';
+    return it;
+  }
   function chooseItems(list, prefix, fixedOpts) {
     return list.map((it, i) => ({
       kind: 'choice', key: prefix + ':' + (it.q || i), q: it.q, o: shuffle(fixedOpts || it.o), a: it.a, x: it.x || '', en: it.en || '', rule: it.rule || null,
@@ -2562,7 +2597,7 @@
         { id: 'vz-tijd', label: 'Voorzetsels van tijd: om drie uur, op maandag, in mei', build: d => chooseItems(L(d.gram.vz_tijd), 'vzt') },
         { id: 'vz-plaats', label: 'Voorzetsels van plaats: op tafel, in de kast, aan de muur, naar huis', build: d => chooseItems(L(d.gram.vz_plaats), 'vzp') },
         { id: 'vraagwoorden', label: 'Vraagwoorden: wie, wat, waar, wanneer, hoe, welk / welke', build: d => chooseItems(L(d.gram.vraagwoorden), 'vrw') },
-        { id: 'voornaamwoorden', label: 'Persoonlijke voornaamwoorden: ik / mij / me, hij / hem', build: d => chooseItems(L(d.gram.voornaamwoorden), 'pvn') },
+        { id: 'voornaamwoorden', label: 'Persoonlijke voornaamwoorden: ik / mij / me, hij / hem', build: d => chooseItems(L(d.gram.voornaamwoorden), 'pvn').map(pronounX) },
         { id: 'niet', label: 'Waar staat niet?', build: d => nietTyped(d.gram.niet_a2) },
       ] },
     // Woorden
@@ -2826,7 +2861,9 @@
       heeft: 'actief: has ...ed (het onderwerp doet het zelf)', hebben: 'actief: have ...ed (het onderwerp doet het zelf)', had: 'actief: had ...ed', hadden: 'actief: had ...ed' };
     const after = String(it.q || '').replace(/<[^>]+>/g, ' ').split('___')[1] || '';
     const passive = /\b(ge\w+(d|t|en)|\w+(eerd|ord|oord))\b/i.test(after) && opts.some(o => /^(worden|wordt|werd|werden)$/i.test(o)) && opts.some(o => /^(is|zijn|was|waren)$/i.test(o));
-    const rows = opts.map(o => [o, passive && PASS[o.toLowerCase()] || GLOSS[glossKey(o)] || '']);
+    // a verb form that is in no list: the English of its verb, with the tense (antwoordden = to answer, imperfectum)
+    const vfEn = o => { const v = verbForm(o), e = v && GLOSS[glossKey(v.inf)]; return e ? e + ' (' + v.kind + ')' : ''; };
+    const rows = opts.map(o => [o, passive && PASS[o.toLowerCase()] || GLOSS[glossKey(o)] || vfEn(o) || '']);
     if (rows.filter(r => r[1]).length >= 2) it.gloss = rows.map(r => [r[0], r[1] || '']);
   }
 
