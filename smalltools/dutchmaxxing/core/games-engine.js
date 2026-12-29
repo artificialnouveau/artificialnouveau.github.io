@@ -204,11 +204,22 @@
     $('#hudHearts').innerHTML = Array.from({ length: S.maxHearts }, (_, i) => i).map(i => '<span class="heart' + (i < S.hearts ? '' : ' lost') + '"></span>').join('');
     const cnt = S.count(); $('#hudProg').textContent = cnt.n + '/' + cnt.real;
     const it = S.item() || {}, tag = $('#qTag'), enEl = $('#qEn'), en = enLineOf(it);
-    enEl.hidden = !en; enEl.textContent = en;
+    enEl.textContent = en; enEl.hidden = true; placeEn();
     tag.hidden = !it.tag; tag.textContent = it.tag || ''; tag.className = 'q-again ' + (it.tagCls || '');
     hudTrack(S);
   }
 
+  // the English goes inside the white question box, as its last line; the engines redraw #prompt per question,
+  // so it is put back whenever the box changes (#qEn only holds the text)
+  function placeEn() {
+    const box = $('#prompt'), en = ($('#qEn') || {}).textContent || ''; if (!box) return;
+    const old = box.querySelector(':scope > .q-en-in');
+    if (!en) { if (old) old.remove(); return; }
+    if (old && old.textContent === en && old === box.lastElementChild) return;
+    if (old) old.remove();
+    const p = document.createElement('p'); p.className = 'q-en-in'; p.textContent = en; box.appendChild(p);
+  }
+  new MutationObserver(placeEn).observe(document.getElementById('prompt') || document.body, { childList: true });
   function engineOf(S, it) {
     if (it.kind === 'set') return 'contrast';
     if (S.hard && !it.sentences) return 'typ'; // Zwaar: always type (typing a whole argument is not an exercise)
