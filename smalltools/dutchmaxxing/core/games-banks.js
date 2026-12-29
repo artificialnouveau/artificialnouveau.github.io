@@ -2392,7 +2392,7 @@
       return {
         kind: 'write', html: true, eng: 'typ', key: 'qsz:' + it.q,
         q: esc(it.q).replace(/___/g, '<span class="q-gap">___</span>') + ' <span class="q-br">(' + esc(it.inf) + ' &middot; ' + esc(it.form) + ')</span>',
-        a: withSplit(it.a), show: n > 1 ? parts.join(' ... ') : it.a[0], hint: 'Typ wat er op de ___ hoort, in volgorde (bv. bracht mee).',
+        a: withSplit(it.a), show: n > 1 ? parts.join(' ... ') : it.a[0], hint: '<i>' + esc(it.en) + '</i>', // the English sentence, so you know what it says
         x: '<ul class="x-list"><li>' + filled + '</li><li>' + it.why + '</li></ul>', en: it.en || '', rule: 'Scheidbare werkwoorden in zinnen',
       };
     });
