@@ -307,7 +307,9 @@
     const given0 = given ? givenHtml(given) : '';
     // the English right under the Dutch answer; for word choices a table of every option with its English
     // a verb form: where it comes from, verheffen → verhief (imperfectum)
-    const vf = global.SpeelhalBanks && global.SpeelhalBanks.verbForm && global.SpeelhalBanks.verbForm(Array.isArray(item.a) ? item.a[0] : item.a);
+    let vf = global.SpeelhalBanks && global.SpeelhalBanks.verbForm && global.SpeelhalBanks.verbForm(Array.isArray(item.a) ? item.a[0] : item.a);
+    // not for a helper or modal verb (waren in 'waren we gegaan' is no imperfectum of zijn here)
+    if (vf && /^(zijn|hebben|worden|zullen|kunnen|moeten|mogen|willen|hoeven)$/.test(vf.inf)) vf = null;
     const form = vf ? '<div class="fb-form">' + esc(vf.inf) + ' &rarr; <b>' + esc(Array.isArray(item.a) ? item.a[0] : item.a) + '</b> (' + vf.kind + ')</div>' : '';
     return '<div class="fb-answer">' + correctHtml + '</div>' + form + (item.en ? '<div class="fb-en fb-en-top">' + esc(item.en) + '</div>' : '') + sayBtn(sayText(item)) +
       given0 + whyChoice(item, given) + (extra || '') +

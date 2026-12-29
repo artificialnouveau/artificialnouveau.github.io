@@ -281,10 +281,10 @@
     { group: 'Werkwoorden', rows: [
       { title: 'Scheidbare werkwoorden', sub: 'De vormen (kwam aan, is aangekomen, om aan te komen) en dezelfde werkwoorden in echte zinnen door elkaar, zodat je ziet waar het deeltje staat: hoofdzin, vraag, bijzin, met een modaal werkwoord, om ... te', parts: ['snelregels/scheidbaar'] },
       { title: 'Imperfectum of participium?', sub: 'Vul het werkwoord in de goede vorm in: las of gelezen, stegen of gestegen. Staat er is, heeft, wordt of werd bij? Dan het participium. Alleen? Dan het imperfectum.', parts: ['vervoegen/vorm'] },
-      { title: 'Is of was, zijn of waren?', sub: 'Wij waren moe. Hij is naar huis gegaan. Hij was al vertrokken toen ik kwam. Een beschrijving of een deelwoord, en gebeurde het eerder?', parts: ['vervoegen/is-was'] },
+      { title: 'Is of was, zijn of waren?', sub: 'Wij waren moe. Hij is naar huis gegaan. Hij was al vertrokken toen ik kwam. Een beschrijving of een deelwoord, gebeurde het eerder, en werd (toen, steeds)?', parts: ['vervoegen/is-was', 'werkwoordrenner/is-was-werd'] },
       { title: 'Gebiedende wijs', sub: 'Een opdracht of verzoek: Doe het raam dicht. Kom binnen. Wees voorzichtig. Wacht u hier maar.', parts: ['vervoegen/gebiedende-wijs'] },
       { title: 'Werkwoordvormen maken', sub: "De regels met 75 veelgebruikte werkwoorden: zwak (-te / -de, 't kofschip) of sterk (de klinker verandert) of onregelmatig, heeft of is, en d of dt in het presens. Werkte, heeft gewerkt; liep, is gelopen; hij wordt", parts: ['werkwoordrenner/zwak-sterk', 'werkwoordrenner/dt'] }, // about 100 core verbs: the rules, not every verb
-      { title: 'Welke tijd gebruik je?', sub: 'Presens, imperfectum, perfectum of plusquamperfectum: kies de tijd die bij de situatie past, gebruik het plusquamperfectum in een zin (toen ik aankwam, was de trein al vertrokken), en de toekomst met zal, gaan of zou', parts: ['werkwoordrenner/welke-tijd', 'werkwoordrenner/h4-tijden', 'vervoegen/h4-imperfectum', 'werkwoordrenner/is-was-werd', 'werkwoordrenner/toekomst', 'werkwoordrenner/voltooid-toekomend', 'werkwoordbaas/plusquamperfectum'], diff: 'werkwoordrenner/tijden-verschil' },
+      { title: 'Welke tijd gebruik je?', sub: 'Presens, imperfectum, perfectum of plusquamperfectum: kies de tijd die bij de situatie past, gebruik het plusquamperfectum in een zin (toen ik aankwam, was de trein al vertrokken), en de toekomst met zal, gaan of zou', parts: ['werkwoordrenner/welke-tijd', 'werkwoordrenner/h4-tijden', 'vervoegen/h4-imperfectum', 'werkwoordrenner/toekomst', 'werkwoordrenner/voltooid-toekomend', 'werkwoordbaas/plusquamperfectum'], diff: 'werkwoordrenner/tijden-verschil' },
       { title: 'Moet, hoeft of mag', sub: 'Modale werkwoorden: moeten, hoeven (niet ... te), mogen, kunnen, willen. Je hoeft niet = you do not have to; je mag niet = you are not allowed.', parts: ['modalen/modalen'], diff: 'modalen/verschil' },
       { title: 'Te, om te of geen te?', sub: 'Ik probeer te slapen. Ik heb besloten om een andere baan te zoeken. Ik kan niet slapen. Na welke werkwoorden staat te, om te of niets?', parts: ['modalen/te'] },
       { title: 'Wanneer zou?', sub: 'Wat doet zou met de betekenis? De zin met en zonder zou naast elkaar, en zelf kiezen: een wens, als ik ... had (irrealis), onzekere informatie, een advies, beleefd vragen', parts: ['zou/betekenis', 'zou/alle'], diff: 'zou/verschil' },
@@ -823,7 +823,7 @@
   }
   // one topic line (its group and card are the headings above it)
   function focusItemHtml(e) {
-    const sub = e.sc.n && e.sc.n < 5 ? 'pas ' + e.sc.n + ' antwoord' + (e.sc.n === 1 ? '' : 'en') : '';
+    const sub = e.sc.n && e.sc.n < 5 ? e.sc.n + ' van 5 antwoorden, dan zie je je %' : ''; // a score needs 5 answers
     return '<li><label class="hf-sel"><input type="checkbox" data-sel="' + esc(e.ref) + '" aria-label="Selecteer ' + esc(e.row) + '"></label>' +
       (e.sc.pct == null ? '<span class="sk-pct none">nieuw</span>' : '<span class="sk-pct pg-' + e.sc.cls + '" title="' + e.sc.n + ' antwoorden">' + e.sc.pct + '%</span>') +
       zwaarBadge(skillLevel(e.r.parts, true)) +

@@ -71,7 +71,8 @@
   // word + two prepositions that are both standard Dutch (bang voor / bang van): the other one is never a wrong option
   const ALSO_OK = [[/\bdromen\b/, ['over', 'van']], [/\bhelpen\b/, ['met', 'bij']], [/\bleveren\b/, ['aan', 'naar']], [/\bwijzen\b/, ['naar', 'op']],
     [/schakel(en|t)? over|overschakel/, ['op', 'naar']], [/afkomstig/, ['uit', 'van']], [/zorgen maken/, ['over', 'om']], [/\berger/, ['aan', 'over']],
-    [/\bbang\b/, ['voor', 'van']], [/\bstemmen\b/, ['op', 'voor']], [/\bschrijven\b/, ['aan', 'naar']]];
+    [/\bbang\b/, ['voor', 'van']], [/\bstemmen\b/, ['op', 'voor']], [/\bschrijven\b/, ['aan', 'naar']],
+    [/\bbezorgd\b/, ['over', 'om']], [/\bsolliciteer|\bsolliciteren\b/, ['naar', 'op']], [/\bovermaken|\bmaak.* over\b/, ['naar', 'op']]];
   const alsoOk = (phrase, a) => { const m = ALSO_OK.find(([re, ps]) => re.test(phrase || '') && ps.includes(a)); return m ? m[1].filter(x => x !== a) : []; };
   function prepOptions(a, phrase) {
     const also = alsoOk(phrase, a);
@@ -267,6 +268,8 @@
   const norm = s => String(s || '').toLowerCase().trim().replace(/\s+/g, ' ');
   // the core verbs (grammar-games.json verb_core): about 100 common verbs that show every rule, for the verb form card
   const coreVerbs = d => { const c = new Set(d.gram.verb_core); return d.verbs.filter(v => c.has(v.inf)); };
+  // a fixed quarter of the core verbs (k = 0..3), so each part of a drill has its own 20 verbs and a round stays about the rule
+  const quarter = (d, k) => coreVerbs(d).filter((v, i) => i % 4 === k);
   const coreGram = d => {
     const c = new Set(d.gram.verb_core);
     const keep = o => Object.fromEntries(Object.entries(o).filter(([k]) => c.has(k)));
@@ -868,8 +871,10 @@
       };
     });
   }
+  // the rule is short (had / was + deelwoord): a fixed set of common verbs, half with zijn, is enough to learn it
+  const PQ_VERBS = ['gaan', 'komen', 'worden', 'blijven', 'verhuizen', 'vliegen', 'eten', 'schrijven', 'kopen', 'zien', 'doen', 'lezen', 'maken'];
   function plusquamItems(verbs) {
-    return verbs.filter(v => v.pp && v.pp !== '-' && /heeft|is/.test(v.aux)).map(v => {
+    return verbs.filter(v => PQ_VERBS.includes(v.inf) && v.pp && v.pp !== '-' && /heeft|is/.test(v.aux)).map(v => {
       const sub = zinSub(v.inf, (k0 => ({ s: k0, k: k0 }))(pick(Object.keys(AUX_PQ)))), k = sub.k;
       const both = /heeft/.test(v.aux) && /is/.test(v.aux), one = both && zinOf(v.inf) ? (auxPick(v) === 'is' ? [AUX_PQ[k][1]] : [AUX_PQ[k][0]]) : null;
       const ans = (one || auxPq(v, k)).map(a => a + ' ' + v.pp);
@@ -1625,11 +1630,11 @@
     ['desondanks', 'hoewel'], ['ondanks', 'hoewel'], ['zodat', 'daardoor'], ['waardoor', 'doordat'], ['toen', 'dan'], ['toen', 'wanneer'], ['dus', 'want']];
   // words that can replace each other in a sentence: never one of them as the wrong option for another
   const SYN_GROUPS = [['desondanks', 'desalniettemin', 'niettemin', 'toch', 'echter', 'nochtans', 'evengoed'], ['bovendien', 'daarnaast', 'ook', 'verder', 'tevens', 'eveneens'],
-    ['trouwens', 'overigens'], ['tot slot', 'concluderend', 'kortom', 'samenvattend', 'al met al', 'ten slotte'], ['gesteld dat', 'aangenomen dat', 'stel dat', 'verondersteld dat'],
+    ['trouwens', 'overigens'], ['echter', 'daarentegen'], ['tot slot', 'concluderend', 'kortom', 'samenvattend', 'al met al', 'ten slotte'], ['gesteld dat', 'aangenomen dat', 'stel dat', 'verondersteld dat'],
     ['intussen', 'ondertussen', 'inmiddels'], ['blijkbaar', 'kennelijk', 'klaarblijkelijk'], ['lekker', 'zalig', 'heerlijk'], ['dus', 'daarom', 'derhalve', 'dientengevolge'],
     ['omdat', 'doordat', 'aangezien'], ['indien', 'mits', 'als', 'wanneer', 'ingeval'], ['elkaar', 'mekaar'], ['antwoord', 'weerwoord'], ['kinderopvang', 'opvang']];
   const SYN = {};
-  SYN_GROUPS.forEach(g => g.forEach(w => { SYN[w] = new Set(g); }));
+  SYN_GROUPS.forEach(g => g.forEach(w => { SYN[w] = new Set([...(SYN[w] || []), ...g]); }));
   const synOf = (a, b) => { const x = bareWord(a).toLowerCase().replace(/[,.!?]/g, '').trim(), y = bareWord(b).toLowerCase().replace(/[,.!?]/g, '').trim(); return !!(SYN[x] && SYN[x].has(y)); };
   const TWINS = {};
   TWIN_PAIRS.forEach(([a, b]) => { (TWINS[a] = TWINS[a] || []).push(b); (TWINS[b] = TWINS[b] || []).push(a); });
@@ -1752,7 +1757,7 @@
   }
   // the English of only the sentence on screen: the example has two sentences and the question shows one
   function enShown(shownHtml, nl, en) {
-    en = String(en || ''); const split = t => String(t || '').split(/\n+|(?<=[.!?])\s+(?=[\p{Lu}"'(])/u).map(x => x.trim()).filter(Boolean);
+    en = String(en || ''); const split = t => String(t || '').split(/\n+|<br\s*\/?>|(?<=[.!?])\s+(?=[\p{Lu}"'(])/u).map(x => x.trim()).filter(Boolean);
     const N = split(nl), E = split(en);
     if (N.length < 2 || N.length !== E.length) return en;
     const shown = String(shownHtml || '').replace(/<[^>]+>/g, ' ').toLowerCase(), ws = t => t.toLowerCase().match(/\p{L}+/gu) || [];
@@ -2276,17 +2281,20 @@
   }
 
   // what does zou add? The sentence without zou (with its English) and with zou: choose what the zou sentence means
+  // a situation (who you talk to, what you know) and two Dutch sentences, with and without zou: pick the one that fits
   function zouMeaningItems(list, uses) {
-    return L(list).map(it => {
+    return L(list).filter(it => it.sit).map(it => {
       const [name, why] = (uses || {})[it.use] || ['', ''];
+      const a = it.pick === 'zonder' ? it.zonder : it.met;
       return {
         kind: 'choice', wide: true, key: 'zb:' + it.met,
-        q: '<span class="q-rule">Zonder zou:</span> ' + esc(it.zonder) + ' <span class="q-hint">' + esc(it.zonder_en) + '</span><br><span class="q-rule">Met zou:</span> <b>' + esc(it.met) + '</b><br>Wat betekent de zin met zou?',
-        o: shuffle([it.a, ...it.wrong]), a: it.a, en: '', rule: 'Wat doet zou? ' + name,
-        x: '<ul class="x-list"><li><b>' + esc(name) + '</b>. ' + why + '</li></ul>',
+        q: esc(it.sit) + ' Wat zeg je? ___', o: shuffle([it.met, it.zonder]), a, en: it.sit_en, noWhy: true, rule: 'Met of zonder zou? ' + name,
+        x: '<ul class="x-list"><li><b>Met zou</b>: ' + esc(it.met) + ' <i>' + esc(it.a) + '</i></li><li><b>Zonder zou</b>: ' + esc(it.zonder) + ' <i>' + esc(it.zonder_en) + '</i></li>' +
+          '<li>' + (it.pick === 'zonder' ? '<b>Hier zonder zou</b>: het is zeker, gewoon of direct, dus geen zou nodig.' : '<b>Hier met zou</b>: ' + esc(name) + '. ' + why) + '</li></ul>',
       };
     });
   }
+
 
   // comparing: groter dan, het grootst, de grootste, even groot als
   const CMP_IRR = [['Dit boek is ___ dan dat boek.', 'goed', 'beter', 'This book is better than that book.'], ['Ik drink ___ koffie dan thee.', 'veel', 'meer', 'I drink more coffee than tea.'],
@@ -2450,11 +2458,11 @@
       topics: [
         { id: 'presens', label: 'Presens: typ de vorm', build: d => presensItems(coreGram(d)) },
         mixedTopic('verleden', 'Verleden tijd typen: imperfectum, perfectum of allebei (werkte, heeft gewerkt; liep, is gelopen)', [
-          { id: 'imperfectum', label: 'Imperfectum', use: 'Imperfectum', build: d => imperfectItems(d.verbs, true) },
-          { id: 'perfectum', label: 'Perfectum', use: 'Perfectum', build: d => perfectItems(d.verbs) },
-          { id: 'zwak-sterk-rij', label: 'De hele rij typen: werkte, gewerkt / liep, gelopen', use: 'Imperfectum en perfectum', build: d => verbRowItems(d.verbs) },
-          { id: 'sterk-zwak', label: 'Eén vorm typen: sterk en zwak door elkaar', use: 'Eén vorm', build: d => stamItems(d.verbs) },
-          { id: 'regel-toepassen', label: 'Regel toepassen: typ imperfectum en perfectum', use: 'Regel toepassen', build: d => ruleApplyItems(d.verbs) },
+          { id: 'imperfectum', label: 'Imperfectum', use: 'Imperfectum', build: d => imperfectItems(quarter(d, 0), true) },
+          { id: 'perfectum', label: 'Perfectum', use: 'Perfectum', build: d => perfectItems(quarter(d, 1)) },
+          { id: 'zwak-sterk-rij', label: 'De hele rij typen: werkte, gewerkt / liep, gelopen', use: 'Imperfectum en perfectum', build: d => verbRowItems(quarter(d, 2)) },
+          { id: 'sterk-zwak', label: 'Eén vorm typen: sterk en zwak door elkaar', use: 'Eén vorm', build: d => stamItems(quarter(d, 3)) },
+          { id: 'regel-toepassen', label: 'Regel toepassen: typ imperfectum en perfectum', use: 'Regel toepassen', build: d => ruleApplyItems(quarter(d, 0).concat(quarter(d, 2)).filter((v, i) => i % 2)) },
         ]),
         { id: 'plusquamperfectum', label: 'Plusquamperfectum', build: d => plusquamItems(d.verbs) },
         // Quick drills (the red block at the top of the hub): one rule of the recipe at a time, 10 questions, rule shown
@@ -2586,7 +2594,7 @@
       ] },
     { id: 'zou', group: 'Werkwoorden', engine: 'choice', title: 'Zou(den)', sub: 'Every use of zou: a wish, the unreal (als ik ... had), unconfirmed news, advice, polite requests',
       topics: [
-        { id: 'betekenis', label: 'Wat doet zou? Met en zonder zou', build: d => zouMeaningItems(d.gram.zou_betekenis, d.gram.zou_betekenis_uses) },
+        { id: 'betekenis', label: 'Met of zonder zou? Kies de zin die bij de situatie past', build: d => zouMeaningItems(d.gram.zou_betekenis, d.gram.zou_betekenis_uses) },
         mixedTopic('alle', 'Wanneer zou? Wens, irrealis, onzeker nieuws, advies en zou of zal door elkaar', [
           { id: 'wens', label: 'Een wens', use: 'Gebruik: een wens', build: d => chooseItems(L(d.gram.zou_wens), 'zw') },
           { id: 'irrealis', label: 'Als ik ... had (irrealis)', use: 'Gebruik: niet echt (als ik ... had)', build: d => chooseItems(L(d.gram.zou_irrealis), 'zir') },
