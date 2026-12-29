@@ -961,7 +961,7 @@
     }).filter(Boolean);
   }
   // possessives: what each option means here (never zijn = to be)
-  const POSS_EN = { zijn: 'his, its (bij een man of een het-woord)', haar: 'her, its (bij een vrouw of formeel een de-woord)', hun: 'their (bij meer mensen)' };
+  const POSS_EN = { zijn: 'his, its (bij een man, een mannelijk de-woord of een het-woord)', haar: 'her, its (bij een vrouw of een vrouwelijk de-woord: -ing, -heid, -tie, -teit)', hun: 'their (bij meer mensen)' };
   // personal pronouns: each option with its English and what it does, plus the he/him/his test for you
   const PRON = {
     ik: 'ik = I. Ik doe zelf iets: <i>Ik woon hier.</i>',
