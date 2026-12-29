@@ -13527,30 +13527,6 @@
    "rule": "Wanneer: elke keer dat, of later"
   },
   {
-   "q": "___ ik een auto heb, kan ik makkelijker naar mijn werk.",
-   "o": [
-    "Nu",
-    "Toen",
-    "Totdat"
-   ],
-   "a": "Nu",
-   "x": "<b>Nu</b> als voegwoord betekent 'now that': er is een nieuwe situatie (ik heb een auto) en daardoor is er nu iets anders. <b>Toen</b> moet met de verleden tijd (<i>toen ik een auto had</i>), en <b>totdat</b> geeft een eindpunt.",
-   "en": "Now that I have a car, I can get to work more easily.",
-   "rule": "Nu: nu de situatie zo is (now that)"
-  },
-  {
-   "q": "___ je toch hier bent, kun je me even helpen?",
-   "o": [
-    "Nu",
-    "Toen",
-    "Nadat"
-   ],
-   "a": "Nu",
-   "x": "Je bent er nu toch (nieuwe situatie), dus je kunt meteen helpen: <b>nu</b> (= now that). <b>Toen</b> past niet bij de tegenwoordige tijd <i>bent</i>. <b>Nadat</b> zou betekenen: pas als je hier geweest bent.",
-   "en": "Now that you're here anyway, could you help me for a moment?",
-   "rule": "Nu: nu de situatie zo is (now that)"
-  },
-  {
    "q": "___ het later werd, werd het rustiger op straat.",
    "o": [
     "Naarmate",
@@ -13573,6 +13549,42 @@
    "x": "Hoe meer je oefent, hoe beter je Nederlands: twee dingen groeien samen, dus <b>naarmate</b>. Let op <b>meer</b> en <b>beter</b>: dat zijn de signalen. <b>Totdat</b> en <b>voordat</b> gaan over een moment in de tijd.",
    "en": "Your Dutch gets better the more you practise.",
    "rule": "Naarmate: hoe meer ..., hoe meer ..."
+  },
+  {
+   "q": "De winkel is open ___ zes uur.",
+   "o": [
+    "tot",
+    "totdat",
+    "toen"
+   ],
+   "a": "tot",
+   "en": "The shop is open until six.",
+   "x": "<ul class=\"x-list\"><li>Na het woord komt alleen een tijd (zes uur), geen hele zin. Dus het voorzetsel <b>tot</b>.</li><li><b>totdat</b> gebruik je voor een hele zin: totdat de winkel <b>sluit</b>.</li></ul>",
+   "rule": "tot of totdat"
+  },
+  {
+   "q": "We blijven binnen ___ het stopt met regenen.",
+   "o": [
+    "totdat",
+    "sinds",
+    "nadat"
+   ],
+   "a": "totdat",
+   "en": "We'll stay inside until it stops raining.",
+   "x": "<ul class=\"x-list\"><li>Er volgt een hele zin (het stopt met regenen) en het gaat om een eindpunt: <b>totdat</b> (until). Het werkwoord <b>stopt</b> gaat naar het eind.</li><li><span class=\"nee\">sinds</span> = vanaf een begin tot nu. <span class=\"nee\">nadat</span> = na iets dat al gebeurd is.</li></ul>",
+   "rule": "tot of totdat"
+  },
+  {
+   "q": "Ik ben ___ maandag op vakantie.",
+   "o": [
+    "tot",
+    "totdat",
+    "zodra"
+   ],
+   "a": "tot",
+   "en": "I'm on holiday until Monday.",
+   "x": "<ul class=\"x-list\"><li>Na het woord komt een dag (maandag), geen hele zin. Dus <b>tot</b>.</li><li><span class=\"nee\">totdat</span> en <span class=\"nee\">zodra</span> beginnen een hele zin met een werkwoord.</li></ul>",
+   "rule": "tot of totdat"
   }
  ],
  "conj_reden": [
