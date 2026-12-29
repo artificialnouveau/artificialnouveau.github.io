@@ -2591,7 +2591,6 @@
         { id: 'hun-hen', label: 'Hun / hen / ze', build: d => chooseItems(d.gram.hun_hen, 'hh') },
         { id: 'zich', label: 'Zich (wederkerend)', build: d => chooseItems(d.gram.zich, 'zi') },
         { id: 'deelwoord', label: 'Deelwoord als bijvoeglijk naamwoord: de stijgende prijzen, het gestolen geld', build: d => chooseItems(L(d.gram.deelwoord_adj), 'dwa') },
-        { id: 'indirect', label: 'Indirecte rede', zelf: d => zelfItems(d.gram.zelf_indirect, 'zind'), build: d => chooseItems(L(d.gram.indirect), 'ind') },
         { id: 'vergelijken', label: 'Vergelijken: kies de vorm, dan of als', zelf: d => zelfItems(d.gram.zelf_vgl, 'zvgl'), build: d => shuffle(chooseItems(L(d.gram.vergelijken), 'vgl').concat(chooseItems(d.gram.dan_als, 'da'))) },
         { id: 'vergelijken-verschil', label: 'Verschil: even / -er / -st', round: 6, build: d => setItems(d.gram.vergelijken_contrast, 'vglc') },
         { id: 'scheidbaar-zich', label: 'Scheidbaar + zich (invullen)', build: d => chooseItems(L(d.gram.scheidbaar_zich_choice), 'szc') },

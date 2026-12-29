@@ -313,7 +313,6 @@
       { title: 'Conjuncties', sub: 'Dus, want, toen, nadat, zodra, doordat, zodat, mits, tenzij, hoewel; omdat of daarom, doordat of daardoor: het woord en de woordvolgorde erna', parts: ['conjuncties/tijd', 'conjuncties/reden', 'conjuncties/voorwaarde', 'zinnenbouwer/voegwoorden', 'vervoegen/h1-formeel', 'zinnenbouwer/conj-h1', 'zinnen/verbinden'], diff: 'conjuncties/verschil' },
       { title: 'Zijn, haar, hun, hen', sub: 'Bezit (zijn / haar / hun) en hun / hen / ze', parts: ['grammatica/zijn-haar', 'grammatica/hun-hen'], diff: 'grammatica/verschil' },
       { title: 'Die, dat, wat, waar(over), met wie', sub: 'Die, dat, wat, waar, wie: de man die, het huis dat, alles wat, met wie, waarmee', parts: ['grammatica/die-dat'], diff: 'grammatica/verschil' },
-      { title: 'Indirecte rede', sub: 'Vertellen wat iemand zei of vroeg: Hij zegt dat hij moe is; ze vroeg of ik kwam; hij vroeg waar ik woon', parts: ['grammatica/indirect'] },
       { title: 'Deelwoord als bijvoeglijk naamwoord', sub: 'De stijgende prijzen (gebeurt nu), het gestolen geld (al gebeurd), lachend binnenkomen: veel in B2-teksten', parts: ['grammatica/deelwoord'] },
       { title: 'Niet / geen, mooi / mooie', sub: 'Snelle keuzes tussen twee kleine woorden', parts: ['snelrenner/niet-geen', 'snelrenner/adjectief'], diff: 'snelrenner/verschil' },
       { title: 'Woordvolgorde', sub: 'Inversie, waar niet staat, bijzinnen, scheidbare werkwoorden (ik bereid me voor op ...), alle werkwoorden achteraan (dat hij het had kunnen weten) en twee objecten (ik geef het hem): zet de woorden op hun plek', parts: ['zinnenbouwer/woordvolgorde', 'zinnenbouwer/twee-objecten', 'zinnenbouwer/niet-plaats', 'zinnenbouwer/scheidbaar', 'zinnenbouwer/bijzin-werkwoorden', 'zinnenbouwer/scheidbaar-zich', 'grammatica/scheidbaar-zich'] },
@@ -347,7 +346,7 @@
     'Conjuncties': 'B1', 'Signaalwoorden': 'B2', 'Lezen B1': 'B1', 'Lezen B2': 'B2', 'Voorzetsels': 'B1', 'Er en het voorzetsel': 'B2',
     'Die, dat, wat, waar(over), met wie': 'B1', 'Vergelijken': 'A2', 'Zijn, haar, hun, hen': 'A2', 'Niet / geen, mooi / mooie': 'A2',
     'Woordvolgorde': 'B1', 'Passief': 'B1',
-    'Indirecte rede': 'B1', 'Vaste combinaties met ter': 'B2', 'Vaste uitdrukkingen met het en er': 'B2', 'Het hangt ervan af, ik ben het eens': 'B2', 'Daarom, daardoor, nadat, zodat': 'B1', 'Deelwoord als bijvoeglijk naamwoord': 'B2', 
+    'Vaste combinaties met ter': 'B2', 'Vaste uitdrukkingen met het en er': 'B2', 'Het hangt ervan af, ik ben het eens': 'B2', 'Daarom, daardoor, nadat, zodat': 'B1', 'Deelwoord als bijvoeglijk naamwoord': 'B2', 
   };
   const cefrOf = title => CEFR[title] || 'B1';
   const cefrBadge = title => '<span class="sk-cefr cefr-' + cefrOf(title).toLowerCase() + '" title="Niveau ' + cefrOf(title) + '">' + cefrOf(title) + '</span>';
@@ -666,11 +665,6 @@
       const { g, t } = partOf(ref); if (!t) return [];
       return (t.keepOrder ? itemsFor(g, data, t.id) : shuffle(itemsFor(g, data, t.id))).map(it => Object.assign(it, { gameId: g.id, engine: it.kind === 'set' ? 'contrast' : g.engine }));
     };
-    const takeTurns = (lists, n) => {
-      const res = [];
-      for (let i = 0; res.length < n && lists.some(l => i < l.length); i++) shuffle(lists).forEach(l => { if (l[i] && res.length < n) res.push(l[i]); });
-      return res;
-    };
     // a group test spreads over the cards first (a card with 15 topics does not take over), then over each card's topics
     const N = test ? TEST_N[testKind] : 15;
     const oneTask = l => (l[0] && l[0].engine === 'opdracht' ? l.slice(0, 1) : l); // one exam task, so the round keeps its length
@@ -696,15 +690,7 @@
     else {
       // a card round: 10 questions you never had (spread over the card's parts) and 10 you had, the weakest first
       // (wrong last time, then most often wrong); a question you get wrong comes back later in the round as well
-      const hist = ItemHist.all(), lv = WordLvl.all(), seen = it => hist[it.key] != null || lv[it.key] != null;
-      const uniqKey = l => { const ks = new Set(); return l.filter(it => !ks.has(it.key) && ks.add(it.key)); };
-      const freshLists = lists.map(l => l.filter(it => !seen(it))).filter(l => l.length);
-      const weak = it => { const h = hist[it.key] || ''; return (h.endsWith('0') ? 10 : 0) + (h.match(/0/g) || []).length; };
-      const old = uniqKey(shuffle(lists.flat().filter(seen))).sort((x, y) => weak(y) - weak(x));
-      const freshN = freshLists.reduce((n, l) => n + l.length, 0);
-      const nf = Math.min(freshN, Math.max(NEW_N, CARD_ROUND - old.length));
-      const fresh = uniqKey(takeTurns(freshLists, nf));
-      out = fresh.concat(old.filter(it => !fresh.some(f => f.key === it.key)).slice(0, CARD_ROUND - fresh.length));
+      out = newAndRepeat(lists, CARD_ROUND);
     }
     if (!hard && !test) out = out.map(promoteWord);
     if (!out.length) { alert('Hier staan nog geen oefeningen in.'); location.hash = '#/'; return; }
@@ -1033,6 +1019,24 @@
     const fb = $('#feedback'); fb.hidden = true; fb.innerHTML = ''; Feedback.go = null;
   }
 
+  // a round: half questions you never had (taken in turn from each list), half you had, the weakest first
+  // (wrong last time, then most often wrong); too few of one kind: more of the other
+  function takeTurns(lists, n) {
+    const res = [];
+    for (let i = 0; res.length < n && lists.some(l => i < l.length); i++) shuffle(lists).forEach(l => { if (l[i] && res.length < n) res.push(l[i]); });
+    return res;
+  }
+  function newAndRepeat(lists, n) {
+    const hist = ItemHist.all(), lv = WordLvl.all(), seen = it => hist[it.key] != null || lv[it.key] != null;
+    const uniqKey = l => { const ks = new Set(); return l.filter(it => !ks.has(it.key) && ks.add(it.key)); };
+    const freshLists = lists.map(l => l.filter(it => !seen(it))).filter(l => l.length);
+    const weak = it => { const h = hist[it.key] || ''; return (h.endsWith('0') ? 10 : 0) + (h.match(/0/g) || []).length; };
+    const old = uniqKey(shuffle(lists.flat().filter(seen))).sort((x, y) => weak(y) - weak(x));
+    const freshN = freshLists.reduce((k, l) => k + l.length, 0);
+    const nf = Math.min(freshN, Math.max(Math.round(n / 2), n - old.length));
+    const fresh = uniqKey(takeTurns(freshLists, nf));
+    return fresh.concat(old.filter(it => !fresh.some(f => f.key === it.key)).slice(0, n - fresh.length));
+  }
   async function startGame(id, mode, hard) {
     const game = GAMES.find(g => g.id === id);
     if (!game) { location.hash = '#/'; return; }
@@ -1063,12 +1067,19 @@
     if (hard) items = items.filter(it => !modeNoHard(game, it.topicId)).map(it => it.typed || it.pair ? Object.assign({}, it.typed || it.pair, { topic: it.topic, topicId: it.topicId, gameId: it.gameId }) : it);
     else items = items.map(promoteWord);
     const pool = items;
-    const n = topic && topic.round ? topic.round : !hard && game.round ? game.round : ENGINES[hard ? 'typ' : game.engine].round;
-    if (!topic && items.some(it => it.kind === 'set')) {
-      // a mix keeps the contrast sets together at the end (at most 3), so the screen does not flip back and forth
-      const sets = items.filter(it => it.kind === 'set').slice(0, 3);
-      items = [...items.filter(it => it.kind !== 'set').slice(0, n - sets.length), ...sets];
-    } else items = items.slice(0, n);
+    const n0 = topic && topic.round ? topic.round : !hard && game.round ? game.round : ENGINES[hard ? 'typ' : game.engine].round;
+    // short questions (choice, typing): 20 a round, like a card. Big ones (sentence builder, reading, writing) keep their size.
+    // Half new, half to repeat (weakest first), taken in turn from each topic; contrast sets (at most 3) at the end of a mix
+    const isSet = it => it.kind === 'set';
+    const short = it => !['opdracht', 'read'].includes(it.kind) && !['build', 'contrast', 'lezen', 'opdracht'].includes(it.engine || game.engine);
+    const plain = items.filter(it => !isSet(it)), sets = topic ? [] : items.filter(isSet).slice(0, 3);
+    const mixable = mode !== 'fouten' && !(topic && topic.keepOrder) && plain.length;
+    const n = mixable && plain.every(short) ? Math.max(n0, CARD_ROUND) : n0;
+    if (mixable) {
+      const byTopic = {}; plain.forEach(it => (byTopic[it.topicId || ''] = byTopic[it.topicId || ''] || []).push(it));
+      items = newAndRepeat(Object.values(byTopic).map(l => shuffle(l)), n - sets.length).concat(sets);
+    } else if (sets.length) items = [...plain.slice(0, n - sets.length), ...sets];
+    else items = items.slice(0, n);
     // word cards after the questions, so the screen does not switch back and forth; within each, words of one type
     // together (it.order: nouns, verbs, adjectives, phrases)
     const byOrder = list => list.slice().sort((a, b) => (a.order || 0) - (b.order || 0));
