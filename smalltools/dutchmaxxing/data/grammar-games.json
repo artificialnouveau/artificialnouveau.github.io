@@ -13716,7 +13716,7 @@
     "want"
    ],
    "a": "opdat",
-   "x": "Het gaat om een doel: de gemeente wil dat bewoners zich veiliger voelen. <b>Opdat</b> is een formeel woord voor zo'n doel (gewoon Nederlands: <b>zodat</b>). <b>Doordat</b> geeft een oorzaak, en na <b>want</b> moet de volgorde normaal zijn (<i>want bewoners voelen</i>).",
+   "x": "Het gaat om een doel: de gemeente wil dat bewoners zich veiliger voelen. <b>Opdat</b> geeft alleen een doel en is formeel. In gewone taal zeg je <b>zodat</b>, dat kan ook voor een doel. <b>Doordat</b> geeft een oorzaak, en na <b>want</b> moet de volgorde normaal zijn (<i>want bewoners voelen</i>).",
    "en": "The municipality is placing extra street lamps so that residents feel safer in the evening.",
    "rule": "Opdat: doel (formeel)"
   },
@@ -13728,7 +13728,7 @@
     "nadat"
    ],
    "a": "opdat",
-   "x": "De brief heeft een doel: u moet op tijd kunnen reageren. In een formele brief is dat <b>opdat</b> (= zodat, met als doel). <b>Doordat</b> geeft een oorzaak en <b>nadat</b> een volgorde in de tijd.",
+   "x": "De brief heeft een doel: u moet op tijd kunnen reageren. In een formele brief is dat <b>opdat</b> (= zodat, met als doel). Opdat kan alleen bij een doel, en hier wil iemand iets bereiken. <b>Doordat</b> geeft een oorzaak en <b>nadat</b> een volgorde in de tijd.",
    "en": "We are sending you this letter so that you can respond in time.",
    "rule": "Opdat: doel (formeel)"
   },
@@ -13851,6 +13851,18 @@
    "x": "Tien jaar hier wonen is de oorzaak, goed Nederlands spreken is het gevolg: <b>dus</b>. Met <b>want</b> zou haar goede Nederlands de reden zijn dat ze hier woont, en <b>of</b> geeft een keuze.",
    "en": "She has lived in the Netherlands for ten years, so she speaks Dutch well.",
    "rule": "Dus: gevolg (inversie mag)"
+  },
+  {
+   "q": "Het regende hard, ___ de straat nat werd.",
+   "o": [
+    "zodat",
+    "opdat",
+    "doordat"
+   ],
+   "a": "zodat",
+   "en": "It rained hard, so the street got wet.",
+   "rule": "zodat of opdat",
+   "x": "<ul class=\"x-list\"><li>De natte straat is het <b>gevolg</b> van de regen: <b>zodat</b>. Het werkwoord <b>werd</b> gaat naar het eind.</li><li><span class=\"nee\">opdat</span> kan niet: opdat geeft alleen een doel, en regen heeft geen doel. De regen viel niet om de straat nat te maken.</li><li><span class=\"nee\">doordat</span> geeft de oorzaak: De straat werd nat doordat het hard regende.</li></ul>"
   }
  ],
  "conj_voorwaarde": [
