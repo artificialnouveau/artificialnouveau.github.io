@@ -11,7 +11,7 @@
 //   write:  { kind:'write',  key, q (html, often with a ___ gap), a:[accepted], show, hint, x }  (typ engine)
 //   also: set (contrast), card (kaart), dict (dictee), speak (spreek), read (lezen), opdracht (exam task)
 //
-// GAMES lists every game: id, engine (runner | bomb | boss | build | typ | contrast | kaart | dictee | spreek | lezen | opdracht),
+// GAMES lists every game: id, engine (choice | boss | build | typ | contrast | lezen | opdracht; round overrides the engine round),
 // group and sub (notes for whoever edits this file; the hub cards live in games-engine.js), and topics[].build(data) -> items.
 (function (global) {
   'use strict';
@@ -159,7 +159,7 @@
     const t = {
       pres: subj + ' ' + (he ? e.s3 : e.v === 'be' ? (subj === 'I' ? 'am' : 'are') : e.v) + tail,
       inv: 'Tomorrow ' + subj + ' will ' + e.v + tail,
-      imp: 'Yesterday ' + subj + ' ' + (e.past === 'was' && !he && subj !== 'I' ? 'were' : e.past) + tail,
+      imp: (e.y || 'Yesterday') + ' ' + subj + ' ' + (e.past === 'was' && !he && subj !== 'I' ? 'were' : e.past) + tail,
       perf: subj + ' ' + (he ? 'has' : 'have') + ' ' + e.pp + tail,
       pq: (EN_START[start] || 'Before that') + ', ' + subj + ' had already ' + e.pp + tail,
     }[{ pp: 'perf', aux: 'perf', pqaux: 'pq' }[frame] || frame];
@@ -181,7 +181,7 @@
     const t = {
       pres: subj + ' ___ ' + c + part,
       inv: 'Morgen ___ ' + subj + ' ' + c + part,
-      imp: 'Gisteren ___ ' + subj + ' ' + c + part,
+      imp: (z.y || 'Gisteren') + ' ___ ' + subj + ' ' + c + part, // y: a state takes another time word (Vroeger woonde ik ...)
       perf: subj + ' ___ ' + c + ' ___',
       pq: start + ', ___ ' + subj + ' al ' + c + ' ___',
       pp: subj + ' ' + esc(o.aux || '') + ' ' + c + ' ___',
@@ -194,7 +194,7 @@
   function auxPick(v) {
     const both = /heeft/.test(v.aux) && /is/.test(v.aux), z = zinOf(v.inf);
     if (!both) return /^is/.test(v.aux) ? 'is' : 'heeft';
-    return z && /\b(naar|huis|terug|weg|binnen|buiten|over de|door de)\b/.test(z.c) ? 'is' : 'heeft';
+    return z && /\b(naar|huis|terug|weg|binnen|buiten|over de|door de|in dienst|van de|in het water)\b/.test(z.c) ? 'is' : 'heeft';
   }
   // two whole sentences for a row drill: Gisteren ___ hij de deur. Hij ___ de deur ___. (perf: the aux is asked too)
   function rowZin(v, sub, perf) {
@@ -628,8 +628,8 @@
     ['plusquamperfectum', '<b>Eerder dan een ander moment in het verleden</b>: er staat al een verleden tijd in de zin, en dit gebeurde daarvóór (toen ... al, voordat, nadat, de dag ervoor). <b>Plusquamperfectum</b>: hij had gewerkt.'],
     ['toekomst', '<b>Later</b> dan nu (<b>zal</b>, gaat) of later dan een moment in het verleden (<b>zou</b>).'],
   ];
-  // questions that need thinking: plain choice with the chart (bomb), not the quick runner round
-  const noRush = it => Object.assign({}, it, { eng: 'bomb' });
+  // questions that need thinking: plain choice with the chart
+  const noRush = it => Object.assign({}, it, { eng: 'choice' });
   function tijdSteps(it) {
     const r = String(it.rule || '').toLowerCase();
     const here = /^plusq/.test(r) ? 'plusquamperfectum' : /^perfectum/.test(r) ? 'perfectum' : /^imperfectum/.test(r) ? 'imperfectum' : /^presens/.test(r) ? 'presens' : /^(zou|zullen)/.test(r) ? 'toekomst' : '';
@@ -682,7 +682,7 @@
         const o = shuffle(uniq([ans, auxWrong + ' ... ' + v.pp, auxThird + ' ... ' + v.pp]));
         const z = verbZin(v.inf, pq ? 'pq' : 'perf', zs);
         return {
-          kind: 'choice', key: 'vf:' + v.inf, wide: true, eng: 'bomb', // long options: one per row, no timer
+          kind: 'choice', key: 'vf:' + v.inf, wide: true, eng: 'choice', // long options: one per row, no timer
           q: (z || (pq ? 'Toen ik thuiskwam, ___ <b>ik</b> al ___' : '<b>ik</b> ___ ___')) + ' ' + vHint(v.inf, pq ? ', plusquamperfectum' : ', perfectum'),
           o, a: ans,
           x: kindWhy(v) + '<ul class="x-list"><li>' + (pq ? 'Plusquamperfectum: <b>had</b> of <b>was</b>' : 'Perfectum: <b>hebben</b> of <b>zijn</b>') + ' + voltooid deelwoord. ' + esc(v.inf) + ' gaat met <b>' + (isZijn ? 'zijn' : 'hebben') + '</b>' +
@@ -871,7 +871,8 @@
   function plusquamItems(verbs) {
     return verbs.filter(v => v.pp && v.pp !== '-' && /heeft|is/.test(v.aux)).map(v => {
       const sub = zinSub(v.inf, (k0 => ({ s: k0, k: k0 }))(pick(Object.keys(AUX_PQ)))), k = sub.k;
-      const ans = auxPq(v, k).map(a => a + ' ' + v.pp);
+      const both = /heeft/.test(v.aux) && /is/.test(v.aux), one = both && zinOf(v.inf) ? (auxPick(v) === 'is' ? [AUX_PQ[k][1]] : [AUX_PQ[k][0]]) : null;
+      const ans = (one || auxPq(v, k)).map(a => a + ' ' + v.pp);
       return {
         kind: 'typed', key: 'pq:' + v.inf,
         q: (verbZin(v.inf, 'pq', sub) || esc(pick(PQ_CONTEXT)) + ' &middot; <b>' + k + '</b> ___') + ' ' + vHint(v.inf, ', plusquamperfectum'),
@@ -881,7 +882,7 @@
         diagnose: g => {
           const parts = norm(g).split(' ');
           const aux = parts[0], rest = parts.slice(1).join(' ');
-          const okAux = auxPq(v, k);
+          const okAux = one || auxPq(v, k);
           if (!okAux.includes(aux)) {
             if (Object.values(AUX).flat().includes(aux)) return 'Perfectum in plaats van plusquamperfectum (heeft/is wordt had/was)';
             if (AUX_PQ[k].includes(aux) && rest === v.pp) return 'Had en was verwisseld';
@@ -1171,6 +1172,10 @@
   // Woorden typen: the example sentence of a word with the word blanked. A verb shows its infinitive in brackets and you type
   // the form the sentence needs (bewoog); a word in its dictionary form shows the English, so you recall the Dutch.
   // The answer is always the text of the example itself.
+  // more accepted spellings of a typed word (both are standard Dutch)
+  const TYPE_ALSO = { houd: ['hou'], hou: ['houd'], daaraan: ['eraan'], hetzelfde: ['dezelfde'], intussen: ['ondertussen', 'inmiddels'], ondertussen: ['intussen', 'inmiddels'],
+    wanneer: ['als'], doordat: ['omdat'], blijkbaar: ['kennelijk'], kennelijk: ['blijkbaar'], desalniettemin: ['niettemin', 'desondanks', 'toch'], niettemin: ['desalniettemin', 'desondanks'],
+    desondanks: ['desalniettemin', 'niettemin'], trouwens: ['overigens'], overigens: ['trouwens'] };
   function wordTypeItems(vocab, verbs, filter, prefix) {
     const seen = new Set(), keyOf = seenKey(vocab);
     return vocab.filter(filter).map(v => {
@@ -1180,17 +1185,22 @@
       for (const c of typeForms(v, verbs)) {
         const ms = [...ex.matchAll(reWord(c.f))];
         if (ms.length !== 1) continue;
-        const m = ms[0], at = m.index + m[1].length, got = m[2];
+        const m = ms[0], at = m.index + m[1].length, got = m[2].replace(/[,.;:!?]+$/, ''); // a comma after the word stays in the sentence
         if (c.after && !reWord(c.after).test(ex.slice(at + got.length))) continue;
         seen.add(v.nl + '|' + v.example);
+        // a word that fits just as well is also right: Intussen / Ondertussen, houd / hou, Wanneer / Als
+        const cap = /^\p{Lu}/u.test(got), fit = t => cap ? t.charAt(0).toUpperCase() + t.slice(1) : t, low = got.toLowerCase();
+        const also = (TYPE_ALSO[low] || []).map(fit);
         const enShort = String(v.en || '').split(' / ').slice(0, 2).join(' / ');
         const same = !c.multi && got.toLowerCase() === wordHead(v.nl).toLowerCase();
-        const br = same ? enShort : c.br;
+        // the hint never gives the answer away: a bracket with the form itself (floot, gefloten) is left out
+        const hide = t => String(t).replace(/\s*\(([^()]*)\)/g, (m, inner) => reWord(got).test(inner) ? '' : m).trim();
+        const br = hide(same ? enShort : c.br);
         const vf = (v.tags || []).includes('werkwoord') && verbMap(verbs).get(wordHead(v.nl));
         return {
           kind: 'write', html: true, key: prefix + ':' + keyOf(v),
           q: esc(ex.slice(0, at)) + '<span class="q-gap">___</span>' + esc(ex.slice(at + got.length)) + ' <span class="q-br">(' + esc(br) + ')</span>',
-          a: [got], show: got,
+          a: [got, ...also], show: got,
           x: '<b>' + esc(v.nl) + '</b> = ' + esc(v.en || '') + (vf ? '<br>' + esc(vf.inf) + ': ' + esc(vf.s) + ' / ' + esc(vf.p) + ' &middot; ' + esc(vf.aux) + ' ' + esc(vf.pp) : '') +
             (v.note ? '<br><span class="x-note">' + esc(v.note.length > 220 ? v.note.slice(0, 217) + '...' : v.note) + '</span>' : ''),
           en: v.example_en || '', rule: same || c.multi ? 'Woord: ' + v.nl : 'Vorm in de zin: ' + wordHead(v.nl),
@@ -1331,7 +1341,10 @@
   const EN_STOP = new Set('something someone somebody about with that this from have into your their them they what when there make take'.split(' '));
   const meaningWords = en => new Set(String(en || '').toLowerCase().split(/[^a-z]+/).filter(w => w.length > 3 && !EN_STOP.has(w)));
   // the vocabulary note as bullet points: one per sentence or per ';' part, without the chapter label (Op Niveau H1, H4.)
-  const noteBullets = n => String(n || '').replace(/^\s*Op Niveau[^.]*\.\s*/i, '').split(/(?<=\.)\s+(?=[A-Z(])|;\s+/).map(t => t.trim().replace(/\.$/, '')).filter(Boolean);
+  const noteSource = n => { let t = String(n || '').replace(/^\s*Op Niveau\s*H\d+(?:\s+en\s+H?\d+)?\s*(?:\([^()]*?(?:,?\s*r\.\s*\d+)?(?:\)|\.)\s*)?\.?\s*/i, '');
+    if ((t.match(/\)/g) || []).length > (t.match(/\(/g) || []).length) t = t.replace(/\)\s*$/, ''); // the tag's bracket closed at the end
+    return t.trim(); };
+  const noteBullets = n => noteSource(n).split(/(?<=\.)\s+(?=[A-Z(])|;\s+/).map(t => t.trim().replace(/\.$/, '')).filter(Boolean);
   // the example sentence with the word (every part of it: nam ... waar) hidden, as a clue when the word is asked from the English
   // an example of several lines: the question shows only the line with the hidden word (the other lines would give it away)
   function hiddenIn(p, verbs) {
@@ -1610,9 +1623,16 @@
   const TWIN_PAIRS = [['daarna', 'nadat'], ['daarvoor', 'voordat'], ['daardoor', 'doordat'], ['daarom', 'omdat'],
     ['nadat', 'na'], ['voordat', 'voor'], ['doordat', 'door'], ['totdat', 'tot'], ['ondertussen', 'terwijl'], ['intussen', 'terwijl'],
     ['desondanks', 'hoewel'], ['ondanks', 'hoewel'], ['zodat', 'daardoor'], ['waardoor', 'doordat'], ['toen', 'dan'], ['toen', 'wanneer'], ['dus', 'want']];
+  // words that can replace each other in a sentence: never one of them as the wrong option for another
+  const SYN_GROUPS = [['desondanks', 'desalniettemin', 'niettemin', 'toch', 'echter', 'nochtans', 'evengoed'], ['bovendien', 'daarnaast', 'ook', 'verder', 'tevens', 'eveneens'],
+    ['trouwens', 'overigens'], ['tot slot', 'concluderend', 'kortom', 'samenvattend', 'al met al', 'ten slotte'], ['gesteld dat', 'aangenomen dat', 'stel dat', 'verondersteld dat'],
+    ['intussen', 'ondertussen', 'inmiddels'], ['blijkbaar', 'kennelijk', 'klaarblijkelijk'], ['lekker', 'zalig', 'heerlijk'], ['dus', 'daarom', 'derhalve', 'dientengevolge'],
+    ['omdat', 'doordat', 'aangezien'], ['indien', 'mits', 'als', 'wanneer', 'ingeval'], ['elkaar', 'mekaar'], ['antwoord', 'weerwoord'], ['kinderopvang', 'opvang']];
+  const SYN = {};
+  SYN_GROUPS.forEach(g => g.forEach(w => { SYN[w] = new Set(g); }));
+  const synOf = (a, b) => { const x = bareWord(a).toLowerCase().replace(/[,.!?]/g, '').trim(), y = bareWord(b).toLowerCase().replace(/[,.!?]/g, '').trim(); return !!(SYN[x] && SYN[x].has(y)); };
   const TWINS = {};
   TWIN_PAIRS.forEach(([a, b]) => { (TWINS[a] = TWINS[a] || []).push(b); (TWINS[b] = TWINS[b] || []).push(a); });
-  const twinOf = (a, b) => (TWINS[bareWord(a).toLowerCase()] || []).includes(bareWord(b).toLowerCase());
   function closeness(p, o, kind, mates) {
     let sc = looksAlike(p.nl, o.nl) * 2;
     const ch = chapterTag(p); if (ch && ch === chapterTag(o)) sc += 2;
@@ -1697,6 +1717,7 @@
       if (pool.length < 2) pool = shuffle(alike).filter(o => !sameSlot(o) && okMeaning(o) && !(kind === 'phrase' && (within(p.nl, o.nl) || within(o.nl, p.nl))));
       // in the sentence when the word stands there as it is (de gesp); a verb in another form (draagt) is asked from the English
       const inSentence = g && g.surface.toLowerCase() === w.toLowerCase();
+      pool = pool.filter(o => !synOf(p.nl, o.nl)); // a word that fits just as well is no wrong option
       // two wrong options that mean the same (desondanks, desalniettemin): one is enough
       pool = pool.filter((o, k) => !pool.slice(0, k).some(q => { const A = meaningWords(q.en); return [...meaningWords(o.en)].some(x => A.has(x)); }));
       const pick2 = f => uniq(pool.map(f)).filter(t => t.toLowerCase() !== f(p).toLowerCase()).slice(0, 2);
@@ -1725,9 +1746,19 @@
       return {
         kind: 'choice', grad: true, typed, spell, noPromote: p.receptief, key: p.key, q, o: shuffle(o), a, pair: p, rule: p.rule, order: KIND_ORDER.indexOf(kind),
         // the sentence is in the question (with the word hidden): the answer card fills it in and gives the English, no second copy
-        x: (inSentence || ctx ? x : x + exLine) + vs, en: inSentence || ctx ? p.exampleEn || '' : '', gloss,
+        x: (inSentence || ctx ? x : x + exLine) + vs, en: inSentence || ctx ? enShown(inSentence ? g.q : ctx, p.example, p.exampleEn) : '', gloss,
       };
     });
+  }
+  // the English of only the sentence on screen: the example has two sentences and the question shows one
+  function enShown(shownHtml, nl, en) {
+    en = String(en || ''); const split = t => String(t || '').split(/\n+|(?<=[.!?])\s+(?=[\p{Lu}"'(])/u).map(x => x.trim()).filter(Boolean);
+    const N = split(nl), E = split(en);
+    if (N.length < 2 || N.length !== E.length) return en;
+    const shown = String(shownHtml || '').replace(/<[^>]+>/g, ' ').toLowerCase(), ws = t => t.toLowerCase().match(/\p{L}+/gu) || [];
+    const score = N.map(t => { const w = ws(t); return w.filter(x => shown.includes(x)).length / (w.length || 1); });
+    const keep = E.filter((x, i) => score[i] >= 0.5);
+    return keep.length ? keep.join(' ') : en;
   }
   const words = build => d => { optBank(d); return wordQuestions(build(d), d.gram.phrase_use, d.verbs, d.gram.woord_verschil); };
   // the memory hook: Letterlijk (the literal picture) or Onthoud het zo (word parts, a false friend, a link to English)
@@ -2117,7 +2148,7 @@
     });
   }
   // sentence choices for learning: a calm choice (no timer) in normal play, typed in the sentence in Zwaar (it.typed)
-  const learnFirst = items => items.map(it => it.kind !== 'choice' ? it : Object.assign({}, it, { grad: true, eng: 'bomb', typed: Object.assign({}, it, { eng: 'typ' }) }));
+  const learnFirst = items => items.map(it => it.kind !== 'choice' ? it : Object.assign({}, it, { grad: true, eng: 'choice', typed: Object.assign({}, it, { eng: 'typ' }) }));
   function writeItems(list, prefix) {
     return L(list).map(it => ({ kind: 'write', key: prefix + ':' + it.q, q: it.q, a: it.a, show: it.show || it.a[0], x: it.x || '', en: it.en || '', rule: it.rule || null, hint: it.hint || '' }));
   }
@@ -2332,7 +2363,7 @@
       const forms = { v2: w.subj + ' ' + w.verb + ' ' + w.rest, inv: w.verb + ' ' + w.subj + ' ' + w.rest, end: w.subj + ' ' + w.rest + ' ' + w.verb };
       const word = w.conn.replace(/^[,.]?\s*/, '');
       return {
-        kind: 'choice', eng: 'bomb', wide: true, key: 'qw:' + w.lead + w.conn + w.rest, q: esc(w.lead + w.conn) + ' ___' + endMark(w.en) + enLine(w.en),
+        kind: 'choice', eng: 'choice', wide: true, key: 'qw:' + w.lead + w.conn + w.rest, q: esc(w.lead + w.conn) + ' ___' + endMark(w.en) + enLine(w.en),
         o: ['v2', 'inv', 'end'].map(k => forms[k]), a: forms[w.order],
         x: '<ul class="x-list"><li>Na <b>' + esc(word) + '</b>: ' + name[w.order] + '.</li><li>' + WO_RULE + '</li></ul>', rule: 'maar ik werkte; daarom werkte ik; omdat ik werkte',
       };
@@ -2375,7 +2406,7 @@
       // the English line first (after the sentence), the hebben line last
       const x = reasonX(it.x, tense, heb);
       return {
-        kind: 'choice', eng: 'bomb', key: 'isw:' + it.q, q: esc(it.q) + ' <span class="q-hint">' + esc(it.en) + '</span>',
+        kind: 'choice', eng: 'choice', key: 'isw:' + it.q, q: esc(it.q) + ' <span class="q-hint">' + esc(it.en) + '</span>',
         o: shuffle([a, ...IS_WAS_OPTS[a]]), a, x, rule: it.rule || null, en: it.en, noWhy: true,
       };
     });
@@ -2384,6 +2415,11 @@
   const WERD_OPTS = { is: ['was', 'werd', 'wordt'], was: ['is', 'werd', 'wordt'], werd: ['is', 'was', 'wordt'], waren: ['zijn', 'werden', 'worden'] };
   function werdWhy(it, a) {
     const B = w => '<b>' + w + '</b>', had = /\bhad\b/.test(it.en || ''), many = a === 'waren';
+    // what comes after the gap: a participle (passive, or a verb that takes zijn) or an adjective (boos, donkerder)
+    const after = String(it.q).split('___')[1] || '', pp = (after.toLowerCase().match(/\p{L}+/gu) || []).find(w => VLEX.ppInf.has(w));
+    const ppInf = pp && [].concat(VLEX.ppInf.get(pp))[0], zijnVerb = ppInf && VERB_BY_INF[ppInf] && /^is/.test(VERB_BY_INF[ppInf].aux);
+    if (a === 'werd' && !pp) return 'Kijk naar het Engels: ' + B('became / got') + ' + een beschrijving (boos, donker, beter) = ' + B('werd') + ': worden = veranderen. ' + B('Was') + ' boos = was angry (zo was het). ' + B('Is') + ' boos = is angry (nu).';
+    if (a === 'is' && zijnVerb) return 'Kijk naar het Engels: ' + B('has ...ed') + ' (has left, has moved): gewoon het perfectum van ' + B(ppInf) + ', dat ' + B('zijn') + ' krijgt. Geen passief: het onderwerp doet het zelf. ' + B('Werd') + ' + deelwoord is passief, dat past hier niet.';
     if (a === 'werd') return 'Kijk naar het Engels: ' + B('was ...ed') + ' of ' + B('was being ...ed') + ' = het gebeurde toen: ' + B('werd') + ' + deelwoord. ' + B('Is') + ' + deelwoord = has been ...ed (nu klaar). ' + B('Was') + ' + deelwoord = had been ...ed (nog eerder).';
     if (a === 'is') return 'Kijk naar het Engels: ' + B('has been ...ed') + ' = het is nu klaar, je ziet het resultaat: ' + B('is') + ' + deelwoord. ' + B('Werd') + ' = was being ...ed: toen, in een verhaal.';
     if (had) return 'Kijk naar het Engels: ' + B('had (been) ...ed') + ' = nog eerder dan een ander moment in het verleden: ' + B(a) + ' + deelwoord. ' + B(many ? 'Werden' : 'Werd') + ' = ' + (many ? 'were' : 'was') + ' being ...ed: op dat moment zelf.';
@@ -2393,7 +2429,7 @@
     return list.map(it => {
       const a = String(it.show || it.a[0]).toLowerCase();
       return {
-        kind: 'choice', eng: 'bomb', key: 'iww:' + it.q, q: esc(it.q) + ' <span class="q-hint">' + esc(it.en) + '</span>',
+        kind: 'choice', eng: 'choice', key: 'iww:' + it.q, q: esc(it.q) + ' <span class="q-hint">' + esc(it.en) + '</span>',
         o: shuffle([a, ...WERD_OPTS[a]]), a, x: reasonX(it.x, werdWhy(it, a)), rule: it.rule || null, en: it.en, noWhy: true,
       };
     });
@@ -2641,24 +2677,24 @@
         { id: 'plusquamperfectum', label: 'Plusquamperfectum', build: d => plusquamItems(d.verbs) },
         // Quick drills (the red block at the top of the hub): one rule of the recipe at a time, 10 questions, rule shown
         ...QUICK_DRILLS.map(q => ({ id: q.id, label: q.label, quick: true, keepOrder: true, round: 10, build: d => quickDrillItems(d.verbs).map(it => Object.assign(it, { ruleId: 'regel-toepassen' })) })),
-        { id: 'h1-onregelmatig', label: 'Op Niveau H1: verleden tijd van de onregelmatige werkwoorden (floot, heeft gefloten)', build: () => onregOpNiveauItems(1) },
-        { id: 'h3-onregelmatig', label: 'Op Niveau H3: verleden tijd van de onregelmatige werkwoorden (koos, heeft gekozen)', build: () => onregOpNiveauItems(3) },
-        { id: 'h4-onregelmatig', label: 'Op Niveau H4: verleden tijd van de onregelmatige werkwoorden (koos, heeft gekozen)', build: () => onregOpNiveauItems(4) },
+        { id: 'h1-onregelmatig', label: 'Verleden tijd van de onregelmatige werkwoorden (floot, heeft gefloten)', build: () => onregOpNiveauItems(1) },
+        { id: 'h3-onregelmatig', label: 'Verleden tijd van de onregelmatige werkwoorden (koos, heeft gekozen)', build: () => onregOpNiveauItems(3) },
+        { id: 'h4-onregelmatig', label: 'Verleden tijd van de onregelmatige werkwoorden (koos, heeft gekozen)', build: () => onregOpNiveauItems(4) },
       ] },
-    { id: 'werkwoordrenner', group: 'Werkwoorden', engine: 'runner', title: 'Werkwoordkeuze', sub: "Quick choices: d, t or dt ('t kofschip), hebben or zijn, had or was",
+    { id: 'werkwoordrenner', group: 'Werkwoorden', engine: 'choice', round: 15, title: 'Werkwoordkeuze', sub: "Quick choices: d, t or dt ('t kofschip), hebben or zijn, had or was",
       topics: [
         { id: 'dt', label: 'd, t of dt: kies of typ de goede vorm', build: d => dtItems(coreGram(d), coreVerbs(d)) }, // the past forms are in zwak-sterk
         { id: 'zwak-sterk', label: 'Typ de goede vorm: liep of loopte, werkte of werkde?', build: d => verbFormItems(coreVerbs(d), d.gram) },
         { id: 'hebben-zijn', label: 'Hebben of zijn: heb / ben en had / was', build: d => shuffle(hebbenZijnItems(coreVerbs(d)).concat(hadWasItems(coreVerbs(d)))) },
         { id: 'welke-tijd', label: 'Welke tijd?', build: d => chooseItems(L(d.gram.tijd_kiezen), 'tk').map(tijdSteps).map(noRush) },
-        { id: 'h4-tijden', label: 'Op Niveau H4: perfectum of imperfectum? (werkwoordstijden 1)', build: d => chooseItems(L(d.gram.tijden_h4), 'tj4').map(noRush) },
+        { id: 'h4-tijden', label: 'Perfectum of imperfectum?', build: d => chooseItems(L(d.gram.tijden_h4), 'tj4').map(noRush) },
         // is, was or werd: a passive then (werd verkocht), the result now (is verkocht), earlier (was verkocht), became (werd boos)
         { id: 'is-was-werd', label: 'Is, was of werd?', build: d => werdItems(L(d.gram.is_was_werd)) },
         { id: 'toekomst', label: 'Toekomst: zal, gaat of zou + infinitief', build: d => chooseItems(L(d.gram.futurum), 'fut').map(toekomstSteps).map(noRush) },
         { id: 'voltooid-toekomend', label: 'Voltooid toekomende tijd: zal ... hebben gedaan', build: d => chooseItems(L(d.gram.vtt), 'vtt').map(noRush) },
         { id: 'tijden-verschil', label: 'Verschil: tijden', round: 6, build: d => setItems(d.gram.tijden_contrast, 'tc') },
       ] },
-    { id: 'modalen', group: 'Werkwoorden', engine: 'bomb', title: 'Moet, hoeft of mag?', sub: 'moeten / hoeven / mogen, te or om te or no te',
+    { id: 'modalen', group: 'Werkwoorden', engine: 'choice', title: 'Moet, hoeft of mag?', sub: 'moeten / hoeven / mogen, te or om te or no te',
       topics: [
         { id: 'modalen', label: 'Modale werkwoorden', build: d => chooseItems(d.gram.modalen, 'mod') },
         { id: 'te', label: 'Te / om te / geen te', zelf: d => zelfItems(d.gram.zelf_te, 'zte'), build: d => chooseItems(d.gram.te_om, 'te') },
@@ -2666,14 +2702,14 @@
       ] },
 
     // Zinnen
-    { id: 'er', group: 'Zinnen', engine: 'bomb', title: 'Er-keuze', sub: 'Use er: there is, erop / eraan / ermee, ik heb er twee, ik ben er geweest, and when to say hem / het / ze or op hem instead',
+    { id: 'er', group: 'Zinnen', engine: 'choice', title: 'Er-keuze', sub: 'Use er: there is, erop / eraan / ermee, ik heb er twee, ik ben er geweest, and when to say hem / het / ze or op hem instead',
       topics: [
         { id: 'er-of-niet', label: 'Er of niets', build: d => chooseItems(d.gram.er_of_niet, 'ern', ['er', '-']) },
         { id: 'er-vz', label: 'Er + voorzetsel', zelf: d => zelfItems(d.gram.zelf_er, 'zer'), build: d => chooseItems(d.gram.er_vz, 'ervz') },
         { id: 'verwijzen', label: 'Hem, het, ze of er?', build: d => chooseItems(d.gram.er_verwijzen, 'erv') },
         { id: 'er-getal', label: 'Er bij getal en plaats', build: d => chooseItems(d.gram.er_getal_plaats, 'ergp') },
         { id: 'daar-vz', label: 'Daar + voorzetsel: daarmee, daarop, daarna', build: d => chooseItems(L(d.gram.daar_vz), 'dvz') },
-        { id: 'om-dat', label: 'Er + voorzetsel: om of dat? Ik geniet ervan om, wij zorgen ervoor dat (H3, opdracht 32 en 33)', build: d => chooseItems(L(d.gram.om_dat_h3), 'od3') },
+        { id: 'om-dat', label: 'Er + voorzetsel: om of dat? Ik geniet ervan om, wij zorgen ervoor dat', build: d => chooseItems(L(d.gram.om_dat_h3), 'od3') },
         { id: 'er-dat', label: 'Er + voorzetsel + dat-zin: erop dat, ervoor zorgen dat', build: d => chooseItems(L(d.gram.er_dat), 'erd') },
       ] },
     { id: 'zinnenbouwer', group: 'Zinnen', engine: 'build', title: 'Zinnenbouwer', sub: 'Put the blocks in order: word order, split er, het / er / preposition, separable verbs, want / omdat / daarom',
@@ -2692,13 +2728,13 @@
         { id: 'afhangen-eens', label: 'Zinnen bouwen: afhangen van, het eens zijn', build: d => orderItems(L(d.gram.afh_eens_bouw), 'afhb') },
         { id: 'het-er-uitdr', label: 'Zinnen bouwen met vaste uitdrukkingen: het en er', build: d => orderItems(L(d.gram.het_er_bouw), 'hebw') },
         // Op Niveau H6: er / daar with separable and reflexive verbs (Ik ga daar niet op in, Hij legt zich er niet bij neer)
-        { id: 'h3-o6', label: 'Op Niveau H3: maak de zin af, let op het werkwoord (opdracht 6)', build: d => orderItems(d.gram.zinnen_h3_o6, 'o63') },
-        { id: 'er-positie', label: 'Er en het voorzetsel in de zin: Ik wacht er al weken op, Ik denk er even over na (H3, opdracht 16 en 17)', build: d => orderItems(L(d.gram.er_positie_h3), 'erp3') },
+        { id: 'h3-o6', label: 'Maak de zin af, let op het werkwoord', build: d => orderItems(d.gram.zinnen_h3_o6, 'o63') },
+        { id: 'er-positie', label: 'Er en het voorzetsel in de zin: Ik wacht er al weken op, Ik denk er even over na', build: d => orderItems(L(d.gram.er_positie_h3), 'erp3') },
         { id: 'conj-h1', label: 'Conjuncties en adverbia: de woordvolgorde (aangezien, naarmate, hoe ... hoe, indirecte vraag)', build: d => orderItems(L(d.gram.conj_volgorde_h1), 'cjv1') },
         { id: 'er-scheidbaar', label: 'Er en daar bij scheidbare en wederkerende werkwoorden: daar niet op in, zich er niet bij neer (H6)', build: d => orderItems(L(d.gram.er_scheidbaar), 'ers') },
         { id: 'twee-objecten', label: 'Twee objecten: ik geef het hem, ik geef hem het boek', build: d => orderItems(L(d.gram.twee_objecten), 'two') },
       ] },
-    { id: 'grammatica', group: 'Zinnen', engine: 'bomb', title: 'Grammaticakeuze', sub: 'Relative pronouns, waar + preposition, possessives, hun/hen, zich, comparing, reported speech',
+    { id: 'grammatica', group: 'Zinnen', engine: 'choice', title: 'Grammaticakeuze', sub: 'Relative pronouns, waar + preposition, possessives, hun/hen, zich, comparing, reported speech',
       topics: [
         // die / dat / wat / waar, waar + voorzetsel and met wie in one topic; each bank keeps its own key prefix, so saved mistakes stay
         { id: 'die-dat', label: 'Die, dat, wat, waar(over), met wie', zelf: d => zelfItems(d.gram.zelf_rel, 'zrel'), build: d => uniqQ([...chooseItems(d.gram.die_dat_wat, 'ddw'), ...chooseItems(d.gram.waar_vz, 'wvz'), ...chooseItems(L(d.gram.rel_wie), 'rw')]) },
@@ -2714,7 +2750,7 @@
       ] },
 
     // A2 basis: the small words you need everywhere
-    { id: 'basis', group: 'Woorden', engine: 'bomb', title: 'Basis', sub: 'A2 basics: prepositions of time and place, question words, pronouns, where niet goes',
+    { id: 'basis', group: 'Woorden', engine: 'choice', title: 'Basis', sub: 'A2 basics: prepositions of time and place, question words, pronouns, where niet goes',
       topics: [
         { id: 'vz-tijd', label: 'Voorzetsels van tijd: om drie uur, op maandag, in mei', build: d => chooseItems(L(d.gram.vz_tijd), 'vzt') },
         { id: 'vz-plaats', label: 'Voorzetsels van plaats: op tafel, in de kast, aan de muur, naar huis', build: d => chooseItems(L(d.gram.vz_plaats), 'vzp') },
@@ -2723,42 +2759,42 @@
         { id: 'niet', label: 'Waar staat niet?', build: d => nietTyped(d.gram.niet_a2) },
       ] },
     // Woorden
-    { id: 'snelrenner', group: 'Woorden', engine: 'runner', title: 'Snelle keuze', sub: 'Two-way choices: de or het, niet or geen, mooi or mooie, dan or als',
+    { id: 'snelrenner', group: 'Woorden', engine: 'choice', round: 15, title: 'Snelle keuze', sub: 'Two-way choices: de or het, niet or geen, mooi or mooie, dan or als',
       topics: [
         { id: 'de-het', label: 'De / het', noHard: true, build: d => nounItems(d.gram) },
         { id: 'niet-geen', label: 'Niet / geen', build: d => chooseItems(d.gram.niet_geen, 'ng', ['niet', 'geen']) },
         { id: 'adjectief', label: 'Mooi / mooie', build: d => chooseItems(d.gram.adjectief_e, 'adj') },
         { id: 'verschil', label: 'Verschil: zet naast elkaar', round: 6, build: d => setItems(d.gram.snel_contrast, 'sc') },
       ] },
-    { id: 'voorzetsels', group: 'Woorden', engine: 'bomb', title: 'Voorzetselkeuze', sub: 'Fixed prepositions',
+    { id: 'voorzetsels', group: 'Woorden', engine: 'choice', title: 'Voorzetselkeuze', sub: 'Fixed prepositions',
       topics: [
         { id: 'valkuilen', label: 'Mijn valkuilen', build: d => prepsAll(d).filter((it, i) => WEAK_PREPS.includes(d.preps[i].phrase)) },
       ] },
-    { id: 'voorzetselrenner', group: 'Woorden', engine: 'runner', title: 'Voorzetsels bij werkwoorden', sub: 'Which preposition goes with which verb or phrase, in a whole sentence with the verb underlined.',
+    { id: 'voorzetselrenner', group: 'Woorden', engine: 'choice', round: 15, title: 'Voorzetsels bij werkwoorden', sub: 'Which preposition goes with which verb or phrase, in a whole sentence with the verb underlined.',
       topics: [
         { id: 'werkwoorden', label: 'Werkwoord + voorzetsel: typ het voorzetsel', build: d => prepRunItems(d, p => !isPhrase(p)) },
         { id: 'uitdrukkingen', label: 'Zijn / hebben + voorzetsel: typ het voorzetsel', build: d => prepRunItems(d, isPhrase) },
         { id: 'verschil', label: 'Verschil: aan / van / over, aan / naar', round: 6, build: d => setItems(d.gram.vz_contrast, 'vzc') },
       ] },
-    { id: 'woordkoppel', group: 'Woorden', engine: 'bomb', title: 'Woordkoppel', sub: 'Use each word: fill it into its example sentence, or pick the Dutch for the English. The wrong options are words of the same kind.',
+    { id: 'woordkoppel', group: 'Woorden', engine: 'choice', title: 'Woordkoppel', sub: 'Use each word: fill it into its example sentence, or pick the Dutch for the English. The wrong options are words of the same kind.',
       topics: [
         { id: 'uitdrukkingen', label: 'Uitdrukkingen', build: words(d => [...pairItems(d.vocab, isIdiom), ...bankPairs(d.gram.uitdrukkingen, 'uitd')]) },
         { id: 'brief', label: 'Briefzinnen', build: words(d => bankPairs(d.gram.brief_paren, 'brp')) },
       ] },
 
     // Examen
-    { id: 'schrijven', group: 'Examen', engine: 'bomb', title: 'Schrijfkeuze', sub: 'For the writing exam: linking words (bovendien, echter, daardoor), the word order after them, and fixed phrases for formal letters',
+    { id: 'schrijven', group: 'Examen', engine: 'choice', title: 'Schrijfkeuze', sub: 'For the writing exam: linking words (bovendien, echter, daardoor), the word order after them, and fixed phrases for formal letters',
       topics: [
         mixedTopic('signaalwoorden', 'Signaalwoorden: welk woord past, en de woordvolgorde erna', [
           { id: 'verbinders', label: 'Welk signaalwoord past? (betekenis)', use: 'Betekenis', build: d => chooseItems(d.gram.verbinders, 'vb') },
           { id: 'in-de-zin', label: 'Woordvolgorde na het signaalwoord', use: 'Woordvolgorde', build: d => chooseItems(d.gram.verbinder_zin, 'vbz') },
           { id: 'b2', label: 'B2-signaalwoorden: niettemin, immers, vandaar dat', use: 'Betekenis', build: d => chooseItems(L(d.gram.signaal_extra), 'sgx') },
-          { id: 'structuur', label: 'Structuurwoorden (Op Niveau H1): welk verband? tijd, opsomming, reden, tegenstelling ...', use: 'Betekenis', build: d => chooseItems(L(d.gram.structuurwoorden), 'stw') },
+          { id: 'structuur', label: 'Structuurwoorden: welk verband? tijd, opsomming, reden, tegenstelling ...', use: 'Betekenis', build: d => chooseItems(L(d.gram.structuurwoorden), 'stw') },
         ], { zelf: d => zelfItems(d.gram.zelf_signaal.concat(d.gram.combineren), 'zsg') }),
         { id: 'brief', label: 'Formele brief', build: d => chooseItems(d.gram.brief_zinnen, 'brf') },
         { id: 'formeel', label: 'Formeler schrijven', build: d => chooseItems(L(d.gram.formeel), 'frm') },
       ] },
-    { id: 'conjuncties', group: 'Zinnen', engine: 'bomb', title: 'Conjuncties', sub: 'Linking words: en / maar / want, toen / nadat / zodra, omdat / doordat / zodat, mits / tenzij / hoewel, and omdat versus daarom',
+    { id: 'conjuncties', group: 'Zinnen', engine: 'choice', title: 'Conjuncties', sub: 'Linking words: en / maar / want, toen / nadat / zodra, omdat / doordat / zodat, mits / tenzij / hoewel, and omdat versus daarom',
       topics: [
         { id: 'tijd', label: 'Tijd: toen, nadat, zodra ...', zelf: d => zelfItems(d.gram.zelf_tijd, 'ztijd'), build: d => chooseItems(L(d.gram.conj_tijd), 'cjt') },
         { id: 'reden', label: 'Reden en gevolg: omdat, daarom, want, dus', zelf: d => zelfItems(d.gram.zelf_reden, 'zred'), build: d => uniqQ([...chooseItems(L(d.gram.conj_reden), 'cjr'), ...chooseItems(L(d.gram.conj_adverbia), 'cja')]) },
@@ -2766,7 +2802,7 @@
         { id: 'voorwaarde', label: 'Voorwaarde en tegenstelling', zelf: d => zelfItems(d.gram.zelf_voorwaarde, 'zvw'), build: d => chooseItems(L(d.gram.conj_voorwaarde), 'cjv') },
         { id: 'verschil', label: 'Verschil: zet naast elkaar', round: 6, build: d => setItems(d.gram.conj_contrast, 'cjc') },
       ] },
-    { id: 'zou', group: 'Werkwoorden', engine: 'bomb', title: 'Zou(den)', sub: 'Every use of zou: a wish, the unreal (als ik ... had), unconfirmed news, advice, polite requests',
+    { id: 'zou', group: 'Werkwoorden', engine: 'choice', title: 'Zou(den)', sub: 'Every use of zou: a wish, the unreal (als ik ... had), unconfirmed news, advice, polite requests',
       topics: [
         { id: 'betekenis', label: 'Wat doet zou? Met en zonder zou', build: d => zouMeaningItems(d.gram.zou_betekenis, d.gram.zou_betekenis_uses) },
         mixedTopic('alle', 'Wanneer zou? Wens, irrealis, onzeker nieuws, advies en zou of zal door elkaar', [
@@ -2780,12 +2816,11 @@
         ], { zelf: d => zelfItems(d.gram.zelf_zou, 'zzou') }),
         { id: 'verschil', label: 'Verschil: zet naast elkaar', round: 6, build: d => setItems(d.gram.zou_contrast, 'zc') },
       ] },
-    { id: 'passief', group: 'Zinnen', engine: 'bomb', title: 'Passief', sub: 'Passive in every tense, with modals, worden or zijn, and the door phrase',
+    { id: 'passief', group: 'Zinnen', engine: 'choice', title: 'Passief', sub: 'Passive in every tense, with modals, worden or zijn, and the door phrase',
       topics: [
         { id: 'tijden', label: 'In alle tijden', zelf: d => zelfItems(d.gram.passief_omzetten, 'pot', pasSteps), build: d => uniqQ([...chooseItems(L(d.gram.passief_tijden), 'pt'), ...chooseItems(L(d.gram.passief), 'pas')]) },
         { id: 'modaal', label: 'Met kan / moet / zou kunnen', zelf: d => zelfItems(d.gram.passief_omzetten_modaal, 'pom', pasSteps), build: d => chooseItems(L(d.gram.passief_modaal), 'pm') },
         { id: 'worden-zijn', label: 'Worden of zijn', zelf: d => zelfItems(d.gram.passief_omzetten, 'pot', pasSteps), build: d => chooseItems(L(d.gram.passief_worden_zijn), 'pwz') },
-        { id: 'door', label: 'Met door', zelf: d => zelfItems(d.gram.passief_omzetten.filter(i => /met door/.test(i.q)), 'pot', pasSteps), build: d => chooseItems(L(d.gram.passief_door), 'pd') },
         { id: 'er', label: 'Er wordt gedanst: passief zonder onderwerp', zelf: d => zelfItems(d.gram.passief_omzetten_er, 'poe', pasSteps), build: d => chooseItems(L(d.gram.passief_er), 'per') },
       ] },
     // the passive typed: the active sentence is given, you type the passive one
@@ -2794,10 +2829,10 @@
         { id: 'tijden', label: 'Actief naar passief: alle tijden, met of zonder door', build: d => writeItems(L(d.gram.passief_omzetten), 'pot').map(pasSteps) },
         { id: 'modaal', label: 'Actief naar passief: met moet / kan / mag', build: d => writeItems(L(d.gram.passief_omzetten_modaal), 'pom').map(pasSteps) },
         { id: 'er', label: 'Actief naar passief: met er (Er is een fiets gestolen)', build: d => writeItems(L(d.gram.passief_omzetten_er), 'poe').map(pasSteps) },
-        { id: 'h2-modaal', label: 'Op Niveau H2: passief met een modaal (opdracht 24 en 25: mag geleend worden)', build: d => writeItems(L(d.gram.passief_modaal_h2), 'pm2') },
-        { id: 'actief', label: 'Passief naar actief: maak de zin actief (Op Niveau H2, Fietsetiquette)', build: d => writeItems(L(d.gram.passief_naar_actief), 'pna') },
+        { id: 'h2-modaal', label: 'Passief met een modaal (mag geleend worden)', build: d => writeItems(L(d.gram.passief_modaal_h2), 'pm2') },
+        { id: 'actief', label: 'Passief naar actief: maak de zin actief', build: d => writeItems(L(d.gram.passief_naar_actief), 'pna') },
       ] },
-    { id: 'combinaties', group: 'Woorden', engine: 'runner', title: 'Woordcombinaties', sub: 'Fixed verb + noun pairs (een besluit nemen) and word formation (be- / ver- / ont-, -ing, -heid)',
+    { id: 'combinaties', group: 'Woorden', engine: 'choice', round: 15, title: 'Woordcombinaties', sub: 'Fixed verb + noun pairs (een besluit nemen) and word formation (be- / ver- / ont-, -ing, -heid)',
       topics: [
         { id: 'collocaties', label: 'Werkwoord + naamwoord', build: d => chooseItems(L(d.gram.collocaties), 'col') },
         { id: 'woordvorming', label: 'Woordvorming', build: d => chooseItems(L(d.gram.woordvorming), 'wvm') },
@@ -2827,7 +2862,7 @@
         { id: 'rekenen', label: 'Rekenen: optellen, delen, keer', build: d => learnFirst(chooseItems(L(d.gram.rekenen), 'rek')) },
         { id: 'grafiek', label: 'Een grafiek of tabel beschrijven', build: d => learnFirst(chooseItems(L(d.gram.grafiek_beschrijven), 'grf')) },
       ] },
-    { id: 'zinnen', group: 'Woorden', engine: 'bomb', title: 'Veelgebruikte zinnen', sub: 'Ready-made phrases for everyday Dutch, so you do not have to build every sentence from scratch',
+    { id: 'zinnen', group: 'Woorden', engine: 'choice', title: 'Veelgebruikte zinnen', sub: 'Ready-made phrases for everyday Dutch, so you do not have to build every sentence from scratch',
       topics: [
         { id: 'alledaags', label: 'Alledaags', build: words(d => bankPairs(L(d.gram.zinnen_alledaags), 'zal')) },
         { id: 'boek', label: 'B2-uitdrukkingen per thema', build: words(d => bankPairs(L(d.gram.zinnen_boek), 'zbk')) },
@@ -2839,32 +2874,32 @@
         { id: 'chattaal', label: 'Chattaal: ff, idd, mss, sws, m\'n (en hoe je het netjes zegt)', build: d => chooseItems(L(d.gram.chattaal), 'cht') },
         { id: 'afhangen-eens', label: 'Het hangt ervan af, ik ben het ermee eens, akkoord gaan, afspreken', zelf: d => zelfItems(d.gram.zelf_afh_eens, 'zafh'), build: d => chooseItems(L(d.gram.afh_eens), 'afh') },
         { id: 'het-er-uitdr', label: 'Het redden, het opgeven, er goed uitzien: vaste uitdrukkingen met het en er', zelf: d => zelfItems(d.gram.zelf_het_er, 'zher'), build: d => chooseItems(L(d.gram.het_er_uitdr), 'her') },
-        { id: 'vz-of-niet', label: 'Met of zonder voorzetsel? Ik zie de hond, ik kijk naar de hond (H3, opdracht 10)', build: d => chooseItems(L(d.gram.vz_of_niet_h3), 'vzn') },
-        { id: 'vaste-paren', label: 'Vaste paren: wikken en wegen, voor dag en dauw (H3, opdracht 30)', build: d => chooseItems(L(d.gram.vaste_paren_h3), 'vp3') },
+        { id: 'vz-of-niet', label: 'Met of zonder voorzetsel? Ik zie de hond, ik kijk naar de hond', build: d => chooseItems(L(d.gram.vz_of_niet_h3), 'vzn') },
+        { id: 'vaste-paren', label: 'Vaste paren: wikken en wegen, voor dag en dauw', build: d => chooseItems(L(d.gram.vaste_paren_h3), 'vp3') },
         { id: 'ter-ten', label: 'Ter of ten? Ter vergelijking, ten gevolge van, ten noorden van', build: d => chooseItems(L(d.gram.ter_ten), 'ttn') },
-        { id: 'oude-naamval', label: 'Oude naamvalsvormen: ten einde raad, uit den boze, op den duur (H3, opdracht 31)', build: d => chooseItems(L(d.gram.oude_naamval), 'onv') },
-        { id: 'woordkeuze-h2', label: 'Op Niveau H2: welk woord past het best? (opdracht 7 en 9)', build: d => chooseItems(L(d.gram.woordkeuze_h2), 'wk2') },
-        { id: 'idioom-h2', label: 'Op Niveau H2: uitdrukkingen en receptieve woorden (opdracht 5, 17, 18 en 28)', build: d => chooseItems(L(d.gram.idioom_h2), 'id2') },
-        { id: 'versterkingen-h2', label: 'Op Niveau H2: versterkingen (kerngezond, apetrots, doodmoe)', build: d => writeItems(L(d.gram.versterkingen_h2), 'vst2').map(it => Object.assign(it, { eng: 'typ' })) },
-        { id: 'woordkeuze-h3', label: 'Op Niveau H3: welk woord past het best? (opdracht 27)', build: d => chooseItems(L(d.gram.woordkeuze_h3), 'wk3') },
-        { id: 'uitgaan-naar-h4', label: 'Op Niveau H4: handige zinnen (mijn voorkeur gaat uit naar, de voorkeur geven aan, tegenvallen, betreuren, goed voor elkaar)', build: d => chooseItems(L(d.gram.uitgaan_naar_h4), 'uin4') },
-        { id: 'woordkeuze-h4', label: 'Op Niveau H4: welk woord past het best? (opdracht 24)', build: d => chooseItems(L(d.gram.woordkeuze_h4), 'wk4') },
-        { id: 'samengesteld-h4', label: 'Op Niveau H4: samengestelde woorden en de tussen-s (opdracht 8)', build: d => writeItems(L(d.gram.samengesteld_h4), 'sw4').map(it => Object.assign(it, { eng: 'typ' })) },
+        { id: 'oude-naamval', label: 'Oude naamvalsvormen: ten einde raad, uit den boze, op den duur', build: d => chooseItems(L(d.gram.oude_naamval), 'onv') },
+        { id: 'woordkeuze-h2', label: 'Welk woord past het best?', build: d => chooseItems(L(d.gram.woordkeuze_h2), 'wk2') },
+        { id: 'idioom-h2', label: 'Uitdrukkingen en receptieve woorden', build: d => chooseItems(L(d.gram.idioom_h2), 'id2') },
+        { id: 'versterkingen-h2', label: 'Versterkingen (kerngezond, apetrots, doodmoe)', build: d => writeItems(L(d.gram.versterkingen_h2), 'vst2').map(it => Object.assign(it, { eng: 'typ' })) },
+        { id: 'woordkeuze-h3', label: 'Welk woord past het best?', build: d => chooseItems(L(d.gram.woordkeuze_h3), 'wk3') },
+        { id: 'uitgaan-naar-h4', label: 'Handige zinnen (mijn voorkeur gaat uit naar, de voorkeur geven aan, tegenvallen, betreuren, goed voor elkaar)', build: d => chooseItems(L(d.gram.uitgaan_naar_h4), 'uin4') },
+        { id: 'woordkeuze-h4', label: 'Welk woord past het best?', build: d => chooseItems(L(d.gram.woordkeuze_h4), 'wk4') },
+        { id: 'samengesteld-h4', label: 'Samengestelde woorden en de tussen-s', build: d => writeItems(L(d.gram.samengesteld_h4), 'sw4').map(it => Object.assign(it, { eng: 'typ' })) },
         { id: 'ter', label: 'Ter plaatse, ter sprake, ter beschikking: vaste combinaties met ter', zelf: d => zelfItems(d.gram.zelf_ter, 'zter'), build: d => chooseItems(L(d.gram.ter), 'ter') },
       ] },
-    { id: 'betoog', group: 'Examen', engine: 'bomb', title: 'Betoog', sub: 'Build an argument: ten eerste / ten tweede / ten slotte, bovendien, enerzijds ... anderzijds, weliswaar ... maar, kortom',
+    { id: 'betoog', group: 'Examen', engine: 'choice', title: 'Betoog', sub: 'Build an argument: ten eerste / ten tweede / ten slotte, bovendien, enerzijds ... anderzijds, weliswaar ... maar, kortom',
       topics: [
         { id: 'meer-argumenten', label: 'Meerdere argumenten: daarbij komt, wat nog belangrijker is, reden temeer om (H3)', build: d => chooseItems(L(d.gram.meer_argumenten), 'mar') },
         { id: 'opbouw', label: 'Signaalwoorden in een betoog', zelf: d => zelfItems(d.gram.zelf_signaal, 'zsg'), build: d => chooseItems(L(d.gram.betoog_opbouw), 'bto') },
         { id: 'verschil', label: 'Verschil: zet naast elkaar', round: 6, build: d => setItems(d.gram.betoog_contrast, 'btc') },
       ] },
-    { id: 'woordfamilies', group: 'Woorden', engine: 'bomb', title: 'Woorden die op elkaar lijken', sub: 'Similar words side by side: one verb with different prefixes (aankijken, opkijken, uitkijken) and words learners mix up (kennen, weten, kunnen)',
+    { id: 'woordfamilies', group: 'Woorden', engine: 'choice', title: 'Woorden die op elkaar lijken', sub: 'Similar words side by side: one verb with different prefixes (aankijken, opkijken, uitkijken) and words learners mix up (kennen, weten, kunnen)',
       topics: [
         { id: 'werkwoorden', label: 'Eén werkwoord, andere voorvoegsels', round: 6, build: d => setItems(L(d.gram.wf_werkwoorden), 'wfw') },
         { id: 'verwar', label: 'Bijna hetzelfde: kennen of weten, liggen of leggen, al of nog', round: 6, build: d => setItems(L(d.gram.wf_verwar), 'wfv') },
         { id: 'voorvoegsels', label: 'Werkwoordfamilies: aanstellen, uitstellen, vaststellen ... (de betekenis)', build: words(d => pairItems(d.vocab, v => outsideBook(v) && isFamily(v))) },
       ] },
-    { id: 'opniveau', group: 'Woorden', engine: 'bomb', title: 'Op Niveau', sub: 'The words, idioms and verbs with a preposition of each Op Niveau chapter',
+    { id: 'opniveau', group: 'Woorden', engine: 'choice', title: 'Op Niveau', sub: 'The words, idioms and verbs with a preposition of each Op Niveau chapter',
       topics: OP_NIVEAU.flatMap(([n, name]) => {
         const inCh = v => chaptersOf(v).includes(n);
         return [
@@ -2882,7 +2917,7 @@
           }).filter(Boolean) },
         ];
       }) },
-    { id: 'situaties', group: 'Woorden', engine: 'bomb', title: 'Woorden per situatie', sub: 'Concrete words for describing a picture or a situation: clothing, appearance, the kitchen, safety, graphs and more',
+    { id: 'situaties', group: 'Woorden', engine: 'choice', title: 'Woorden per situatie', sub: 'Concrete words for describing a picture or a situation: clothing, appearance, the kitchen, safety, graphs and more',
       topics: THEMES.map(([id, label]) => ({ id, label, build: words(d => bankPairs(L(d.gram['thema_' + id]), 'th-' + id).concat(pairItems(d.vocab, v => vocThemeOf(v) === id))) })) },
     { id: 'woordtypen', group: 'Woorden', engine: 'typ', title: 'Woorden typen', sub: 'Every word of an Op Niveau chapter in its example sentence (type the word, or the form the sentence needs: bewegen, bewoog), and every verb as a row (koos, heeft gekozen)',
       how: 'Typ wat er op de lege plek hoort en druk Enter. Tussen haakjes: de betekenis, of het woord als de zin een andere vorm nodig heeft (bewegen: bewoog). Zie je alleen een werkwoord? Typ dan de rij: imperfectum en perfectum (koos, heeft gekozen). Hint: eerst de eerste letters, dan de helft. Weet ik niet: je ziet het antwoord (telt als fout).',
@@ -2901,31 +2936,31 @@
         { id: 'gebiedende-wijs', label: 'Gebiedende wijs: Doe het raam dicht. Wacht u hier maar.', build: d => writeItems(L(d.gram.gebiedende_wijs), 'gbw') },
         // is / was, zijn / waren: a description or a deelwoord, an earlier past or not; the English decides
         { id: 'is-was', label: 'Is of was, zijn of waren?', build: d => isWasItems(L(d.gram.is_was)) },
-        { id: 'reageer-h2', label: 'Op Niveau H2: herschrijf en reageer met het woord (opdracht 8 en 10)', build: d => writeItems(L(d.gram.reageer_h2), 'rg2') },
-        { id: 'reageer-h3', label: 'Op Niveau H3: reageer met het woord (opdracht 5)', build: d => writeItems(L(d.gram.reageer_h3), 'rg3') },
-        { id: 'het-er', label: 'Het of er, dat of daar: Ik probeer het, Ik wacht erop, Daar wacht ik op (H3, opdracht 11 en 14)', build: d => writeItems(L(d.gram.het_er_dat_daar), 'hed') },
-        { id: 'h1-voorzetsels', label: 'Op Niveau H1: het voorzetsel in een zin (opdracht 31, 32 en 33)', build: d => writeItems(L(d.gram.vz_tekst_h1), 'vzt1') },
-        { id: 'h1-vorm', label: 'Op Niveau H1: verleden tijd of deelwoord? (opdracht 34)', build: d => writeItems(L(d.gram.vorm_h1), 'vm1') },
-        { id: 'h2-voorzetsels', label: 'Op Niveau H2: het voorzetsel in een zin (opdracht 40)', build: d => writeItems(L(d.gram.vz_tekst_h2), 'vzt2') },
-        { id: 'h2-vorm', label: 'Op Niveau H2: onregelmatige werkwoorden, verleden tijd of deelwoord? (opdracht 41)', build: d => writeItems(L(d.gram.vorm_h2), 'vm2') },
-        { id: 'h1-formeel', label: 'Op Niveau H1: formele conjuncties (aangezien, mits, indien, ofschoon, opdat, naarmate)', build: d => writeItems(L(d.gram.conj_formeel), 'cjf') },
-        { id: 'h2-zinnen', label: 'Op Niveau H2: vul in en vervoeg (Fietsetiquette)', build: d => vervoegItems(d.gram.zin_vervoegen_h2, 'vv2') },
-        { id: 'h3-zinnen', label: 'Op Niveau H3: vul in en vervoeg', build: d => vervoegItems(d.gram.zin_vervoegen_h3, 'vv3') },
-        { id: 'h4-zinnen', label: 'Op Niveau H4: vul in en vervoeg', build: d => vervoegItems(d.gram.zin_vervoegen_h4, 'vv4') },
-        { id: 'h4-imperfectum', label: 'Op Niveau H4: kon, moest, wist, vond (opdracht 13)', build: d => vervoegItems(d.gram.imperfectum_h4, 'ip4') },
-        { id: 'h4-grafiek', label: 'Op Niveau H4: een grafiek beschrijven, stijgen en dalen vervoegen', build: d => vervoegItems(d.gram.grafiek_vervoegen_h4, 'gv4') },
-        { id: 'h4-voorzetsels', label: 'Op Niveau H4: het voorzetsel in een tekst (opdracht 45)', build: d => writeItems(L(d.gram.vz_tekst_h4), 'vzt4') },
+        { id: 'reageer-h2', label: 'Herschrijf en reageer met het woord', build: d => writeItems(L(d.gram.reageer_h2), 'rg2') },
+        { id: 'reageer-h3', label: 'Reageer met het woord', build: d => writeItems(L(d.gram.reageer_h3), 'rg3') },
+        { id: 'het-er', label: 'Het of er, dat of daar: Ik probeer het, Ik wacht erop, Daar wacht ik op', build: d => writeItems(L(d.gram.het_er_dat_daar), 'hed') },
+        { id: 'h1-voorzetsels', label: 'Het voorzetsel in een zin', build: d => writeItems(L(d.gram.vz_tekst_h1), 'vzt1') },
+        { id: 'h1-vorm', label: 'Verleden tijd of deelwoord?', build: d => writeItems(L(d.gram.vorm_h1), 'vm1') },
+        { id: 'h2-voorzetsels', label: 'Het voorzetsel in een zin', build: d => writeItems(L(d.gram.vz_tekst_h2), 'vzt2') },
+        { id: 'h2-vorm', label: 'Onregelmatige werkwoorden, verleden tijd of deelwoord?', build: d => writeItems(L(d.gram.vorm_h2), 'vm2') },
+        { id: 'h1-formeel', label: 'Formele conjuncties (aangezien, mits, indien, ofschoon, opdat, naarmate)', build: d => writeItems(L(d.gram.conj_formeel), 'cjf') },
+        { id: 'h2-zinnen', label: 'Vul in en vervoeg', build: d => vervoegItems(d.gram.zin_vervoegen_h2, 'vv2') },
+        { id: 'h3-zinnen', label: 'Vul in en vervoeg', build: d => vervoegItems(d.gram.zin_vervoegen_h3, 'vv3') },
+        { id: 'h4-zinnen', label: 'Vul in en vervoeg', build: d => vervoegItems(d.gram.zin_vervoegen_h4, 'vv4') },
+        { id: 'h4-imperfectum', label: 'Kon, moest, wist, vond', build: d => vervoegItems(d.gram.imperfectum_h4, 'ip4') },
+        { id: 'h4-grafiek', label: 'Een grafiek beschrijven, stijgen en dalen vervoegen', build: d => vervoegItems(d.gram.grafiek_vervoegen_h4, 'gv4') },
+        { id: 'h4-voorzetsels', label: 'Het voorzetsel in een tekst', build: d => writeItems(L(d.gram.vz_tekst_h4), 'vzt4') },
         { id: 'vorm', label: 'Imperfectum of participium? Vul de goede vorm in (las of gelezen)', build: d => writeItems(L(d.gram.vorm_kiezen), 'vmk').concat(writeItems(L(d.gram.vorm_h4), 'vm4'), writeItems(L(d.gram.vorm_h1), 'vm1'), writeItems(L(d.gram.vorm_h2), 'vm2')) },
-        { id: 'h4-vorm', label: 'Op Niveau H4: verleden tijd of deelwoord? (opdracht 46)', build: d => writeItems(L(d.gram.vorm_h4), 'vm4') },
+        { id: 'h4-vorm', label: 'Verleden tijd of deelwoord?', build: d => writeItems(L(d.gram.vorm_h4), 'vm4') },
       ] },
     { id: 'examenopdracht', group: 'Examen', engine: 'opdracht', title: 'Examenopdracht', sub: 'A B2 writing or speaking task, typed: target words light up as you use them, word count, linking words, sentence starters and a model answer',
       topics: [
         { id: 'spreken-b1', label: 'Spreken B1 (getypt): reageren, vertellen, advies geven', build: d => speakTyped(d.gram.spreken_situatie, 'situatie', 'sps', d).concat(speakTyped(d.gram.spreken_vertellen, 'vertellen', 'spe', d), speakTyped(d.gram.spreken_advies, 'advies', 'spa', d), opdrachtItems(L(d.gram.examen_opdracht).filter(t => t.type === 'spreken' && t.level === 'B1'), 'exo', d)) },
         { id: 'spreken-b2', label: 'Spreken B2 (getypt): vergelijken, mening, standpunt verdedigen', build: d => speakTyped(d.gram.spreken_vergelijken, 'vergelijken', 'spg', d).concat(speakTyped(d.gram.spreken_mening, 'mening', 'spm', d), speakTyped(d.gram.betoog_mening, 'betoog', 'spb', d), opdrachtItems(L(d.gram.examen_opdracht).filter(t => t.type === 'spreken' && t.level === 'B2'), 'exo', d)) },
-        { id: 'h1', label: 'Op Niveau H1: schrijven en spreken (typen)', build: d => opdrachtItems(d.gram.examen_opdracht_h1, 'exo1', d) },
-        { id: 'h2', label: 'Op Niveau H2: schrijven en spreken (typen)', build: d => opdrachtItems(d.gram.examen_opdracht_h2, 'exo2', d) },
-        { id: 'h3-h4', label: 'Op Niveau H3 en H4: schrijven en spreken (typen)', build: d => opdrachtItems(d.gram.examen_opdracht_h34, 'exo', d) },
-        { id: 'h5-h6', label: 'Op Niveau H5 en H6: schrijven en spreken (typen)', build: d => opdrachtItems(d.gram.examen_opdracht_h56, 'exo56', d) },
+        { id: 'h1', label: 'Schrijven en spreken (typen)', build: d => opdrachtItems(d.gram.examen_opdracht_h1, 'exo1', d) },
+        { id: 'h2', label: 'Schrijven en spreken (typen)', build: d => opdrachtItems(d.gram.examen_opdracht_h2, 'exo2', d) },
+        { id: 'h3-h4', label: 'Schrijven en spreken (typen)', build: d => opdrachtItems(d.gram.examen_opdracht_h34, 'exo', d) },
+        { id: 'h5-h6', label: 'Schrijven en spreken (typen)', build: d => opdrachtItems(d.gram.examen_opdracht_h56, 'exo56', d) },
         { id: 'schrijven-b1', label: 'Schrijven B1: formulier, e-mail, zinnen afmaken', build: d => opdrachtItems(L(d.gram.examen_opdracht).filter(t => t.type === 'schrijven' && t.level === 'B1'), 'exs', d) },
         { id: 'schrijven-b2', label: 'Schrijven B2: formele e-mail, samenvatting, betoog', build: d => opdrachtItems(L(d.gram.examen_opdracht).filter(t => t.type === 'schrijven' && t.level === 'B2'), 'exs', d) },
       ] },
@@ -2955,13 +2990,26 @@
     return out;
   }
   function allItems(game, d) { return game.topics.flatMap(t => tagged(t, d)); }
-  function tagged(t, d) { return t.build(d).map(it => { it.topic = t.label; it.topicId = t.id; if (!it.gloss) addGloss(it); return it; }); }
+  function tagged(t, d) { return t.build(d).map(it => { it.topic = t.label; it.topicId = t.id; dropSynonyms(it); if (!it.gloss) addGloss(it); return it; }); }
+  // a multiple-choice option that fits just as well as the answer (trouwens / overigens) is taken out
+  function dropSynonyms(it) {
+    if (it.kind !== 'choice' || !Array.isArray(it.o) || typeof it.a !== 'string') return;
+    const o = it.o.filter(x => x === it.a || !synOf(String(it.a), String(x)));
+    if (o.length >= 2 && o.length < it.o.length) it.o = o;
+  }
   // a word choice (options of one to three words): every option with its English, when at least two are known
   function addGloss(it) {
     if (it.kind !== 'choice' || !Array.isArray(it.o) || it.o.length < 2) return;
     const opts = it.o.map(o => String(o).replace(/<[^>]+>/g, '').trim());
     if (opts.some(o => !o || o.split(/\s+/).length > 3)) return;
-    const rows = opts.map(o => [o, GLOSS[glossKey(o)] || '']);
+    // a passive sentence (a participle after the gap, worden and zijn among the options): what each helper means here
+    const PASS = { worden: 'passief, het gebeurt (nu of steeds): is/are (being) ...ed', wordt: 'passief, het gebeurt (nu of steeds): is (being) ...ed',
+      werd: 'passief, toen: was ...ed', werden: 'passief, toen: were ...ed', is: 'passief, klaar: has been ...ed', zijn: 'passief, klaar: have been ...ed',
+      was: 'passief, al klaar (eerder): had been ...ed', waren: 'passief, al klaar (eerder): had been ...ed',
+      heeft: 'actief: has ...ed (het onderwerp doet het zelf)', hebben: 'actief: have ...ed (het onderwerp doet het zelf)', had: 'actief: had ...ed', hadden: 'actief: had ...ed' };
+    const after = String(it.q || '').replace(/<[^>]+>/g, ' ').split('___')[1] || '';
+    const passive = /\b(ge\w+(d|t|en)|\w+(eerd|ord|oord))\b/i.test(after) && opts.some(o => /^(worden|wordt|werd|werden)$/i.test(o)) && opts.some(o => /^(is|zijn|was|waren)$/i.test(o));
+    const rows = opts.map(o => [o, passive && PASS[o.toLowerCase()] || GLOSS[glossKey(o)] || '']);
     if (rows.filter(r => r[1]).length >= 2) it.gloss = rows.map(r => [r[0], r[1] || '']);
   }
 
@@ -2997,5 +3045,5 @@
     return null;
   }
   function glossOf(w) { const l = lemmaOf(w); return l ? { nl: l, en: GLOSS[glossKey(l)] || GLOSS[l] } : null; }
-  global.SpeelhalBanks = { lemmaOf, glossOf, verbForm, verbRoles, sentenceMarks, kofSplit, subCommaAt, GAMES, QUICK_DRILLS: QUICK_DRILLS.concat(QUICK_RULES), loadAll, esc, itemsFor, allItems, ONREG_OP_NIVEAU, OP_NIVEAU, PREPS, chaptersOf, isPrepTag };
+  global.SpeelhalBanks = { lemmaOf, glossOf, verbForm, sentenceMarks, kofSplit, subCommaAt, GAMES, QUICK_DRILLS: QUICK_DRILLS.concat(QUICK_RULES), loadAll, esc, itemsFor, allItems, ONREG_OP_NIVEAU, OP_NIVEAU, PREPS, chaptersOf, isPrepTag };
 })(window);

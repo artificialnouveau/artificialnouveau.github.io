@@ -10,18 +10,6 @@
   // Zwaar only for sentence topics: a topic of single words or forms has noHard (see NO_HARD in games-banks.js)
   const modeNoHard = (g, mode) => String(mode || '').split('+').some(m => (g.topics.find(t => t.id === m) || {}).noHard);
   const $ = (s, r) => (r || document).querySelector(s);
-  function calendarHtml(weeks) {
-    const days = store.get('games.days', {});
-    const end = new Date(), start = new Date();
-    start.setDate(end.getDate() - ((end.getDay() + 6) % 7) - (weeks - 1) * 7); // a Monday
-    const cells = [];
-    for (const d = new Date(start); d <= end; d.setDate(d.getDate() + 1)) {
-      const k = dayKey(d), n = days[k] || 0;
-      const lv = !n ? 0 : n < 15 ? 1 : n < 40 ? 2 : 3;
-      cells.push('<i class="cal-d l' + lv + (k === dayKey(end) ? ' today' : '') + '" title="' + k + ': ' + n + ' antwoorden"></i>');
-    }
-    return '<div class="cal" style="--weeks:' + weeks + '">' + cells.join('') + '</div>';
-  }
 
   // ---------- session ----------
   let current = null; // { S, engine }
@@ -281,16 +269,16 @@
       { title: 'Woorden H4 Internationaal', cover: true, sub: 'De woordenschat van Op Niveau H4: alleen de woorden en uitdrukkingen. Werkwoord + voorzetsel staat op een eigen kaart', parts: ['opniveau/h4-woorden', 'opniveau/h4-uitdrukkingen'] },
       { title: 'Woorden H5 Creatief', cover: true, sub: 'De woordenschat van Op Niveau H5: alleen de woorden en uitdrukkingen. Werkwoord + voorzetsel staat op een eigen kaart', parts: ['opniveau/h5-woorden', 'opniveau/h5-uitdrukkingen'] },
       { title: 'Woorden H6 Duurzaam', cover: true, sub: 'De woordenschat van Op Niveau H6: alleen de woorden en uitdrukkingen. Werkwoord + voorzetsel staat op een eigen kaart', parts: ['opniveau/h6-woorden', 'opniveau/h6-uitdrukkingen'] },
-      { title: 'Werkwoord + voorzetsel H1 Positief', sub: 'De werkwoorden met een vast voorzetsel uit Op Niveau H1: typ het voorzetsel, los en in de zinnen van opdracht 31, 32 en 33', parts: ['opniveau/h1-voorzetsels', 'vervoegen/h1-voorzetsels'] },
+      { title: 'Werkwoord + voorzetsel H1 Positief', sub: 'De werkwoorden met een vast voorzetsel uit Op Niveau H1: typ het voorzetsel, los en in zinnen', parts: ['opniveau/h1-voorzetsels', 'vervoegen/h1-voorzetsels'] },
       { title: 'Werkwoord + voorzetsel H2 Sociaal', sub: 'De werkwoorden met een vast voorzetsel uit Op Niveau H2: typ het voorzetsel', parts: ['opniveau/h2-voorzetsels', 'vervoegen/h2-voorzetsels'] },
       { title: 'Werkwoord + voorzetsel H3 Progressief', sub: 'De werkwoorden met een vast voorzetsel uit Op Niveau H3: typ het voorzetsel', parts: ['opniveau/h3-voorzetsels'] },
-      { title: 'Werkwoord + voorzetsel H4 Internationaal', sub: 'De werkwoorden met een vast voorzetsel uit Op Niveau H4: typ het voorzetsel, los en in de tekst van opdracht 45', parts: ['opniveau/h4-voorzetsels', 'vervoegen/h4-voorzetsels'] },
+      { title: 'Werkwoord + voorzetsel H4 Internationaal', sub: 'De werkwoorden met een vast voorzetsel uit Op Niveau H4: typ het voorzetsel, los en in een tekst', parts: ['opniveau/h4-voorzetsels', 'vervoegen/h4-voorzetsels'] },
       { title: 'Werkwoord + voorzetsel H5 Creatief', sub: 'De werkwoorden met een vast voorzetsel uit Op Niveau H5: typ het voorzetsel', parts: ['opniveau/h5-voorzetsels'] },
       { title: 'Werkwoord + voorzetsel H6 Duurzaam', sub: 'De werkwoorden met een vast voorzetsel uit Op Niveau H6: typ het voorzetsel', parts: ['opniveau/h6-voorzetsels'] },
     ] },
     { group: 'Werkwoorden', rows: [
       { title: 'Scheidbare werkwoorden', sub: 'De vormen (kwam aan, is aangekomen, om aan te komen) en dezelfde werkwoorden in echte zinnen door elkaar, zodat je ziet waar het deeltje staat: hoofdzin, vraag, bijzin, met een modaal werkwoord, om ... te', parts: ['snelregels/scheidbaar'] },
-      { title: 'Imperfectum of participium?', sub: 'Vul het werkwoord in de goede vorm in: las of gelezen, stegen of gestegen. Staat er is, heeft, wordt of werd bij? Dan het participium. Alleen? Dan het imperfectum. Met de zinnen van opdracht 34 (H1) en 46 (H4).', parts: ['vervoegen/vorm'] },
+      { title: 'Imperfectum of participium?', sub: 'Vul het werkwoord in de goede vorm in: las of gelezen, stegen of gestegen. Staat er is, heeft, wordt of werd bij? Dan het participium. Alleen? Dan het imperfectum.', parts: ['vervoegen/vorm'] },
       { title: 'Is of was, zijn of waren?', sub: 'Wij waren moe. Hij is naar huis gegaan. Hij was al vertrokken toen ik kwam. Een beschrijving of een deelwoord, en gebeurde het eerder?', parts: ['vervoegen/is-was'] },
       { title: 'Gebiedende wijs', sub: 'Een opdracht of verzoek: Doe het raam dicht. Kom binnen. Wees voorzichtig. Wacht u hier maar.', parts: ['vervoegen/gebiedende-wijs'] },
       { title: 'Werkwoordvormen maken', sub: "De regels met 75 veelgebruikte werkwoorden: zwak (-te / -de, 't kofschip) of sterk (de klinker verandert) of onregelmatig, heeft of is, en d of dt in het presens. Werkte, heeft gewerkt; liep, is gelopen; hij wordt", parts: ['werkwoordrenner/zwak-sterk', 'werkwoordrenner/dt'] }, // about 100 core verbs: the rules, not every verb
@@ -299,7 +287,7 @@
       { title: 'Te, om te of geen te?', sub: 'Ik probeer te slapen. Ik heb besloten om een andere baan te zoeken. Ik kan niet slapen. Na welke werkwoorden staat te, om te of niets?', parts: ['modalen/te'] },
       { title: 'Wanneer zou?', sub: 'Wat doet zou met de betekenis? De zin met en zonder zou naast elkaar, en zelf kiezen: een wens, als ik ... had (irrealis), onzekere informatie, een advies, beleefd vragen', parts: ['zou/betekenis', 'zou/alle'], diff: 'zou/verschil' },
       { title: 'Zich (wederkerend)', sub: 'Wederkerende werkwoorden: me, je, zich, ons', parts: ['grammatica/zich'] },
-      { title: 'Passief', sub: 'Je krijgt een actieve zin en typt de passieve: in alle tijden, met moet / kan / mag, met of zonder door, en met er (Er is een fiets gestolen)', parts: ['passief/worden-zijn', 'passief/door', 'passief/er', 'passieftypen/tijden', 'passieftypen/modaal', 'passieftypen/er', 'passieftypen/actief', 'passieftypen/h2-modaal'] },
+      { title: 'Passief', sub: 'Je krijgt een actieve zin en typt de passieve: in alle tijden, met moet / kan / mag, en met er (Er is een fiets gestolen)', parts: ['passief/worden-zijn', 'passief/er', 'passieftypen/tijden', 'passieftypen/modaal', 'passieftypen/er', 'passieftypen/actief', 'passieftypen/h2-modaal'] },
     ] },
     { group: 'Grammatica', rows: [
       { title: 'Voorzetsels van tijd en plaats', sub: 'Om drie uur, op maandag, in mei, over twee weken; op tafel, in de kast, aan de muur, bij de bakker, naar huis', parts: ['basis/vz-tijd', 'basis/vz-plaats'] },
@@ -327,9 +315,9 @@
     { group: 'Op Niveau', rows: [
       // one card per chapter of the book: its words, idioms and verbs with a preposition, and the grammar of the chapter
       { title: 'H1 Positief', sub: 'Karakter en positief denken; conjuncties en adverbia (ook formeel: aangezien, mits, indien, ofschoon, opdat, naarmate), structuurwoorden, een wens met zou, onregelmatige werkwoorden', parts: ['opniveau/h1-woorden', 'woordtypen/h1', 'opniveau/h1-uitdrukkingen', 'opniveau/h1-voorzetsels', 'vervoegen/h1-voorzetsels', 'werkwoordbaas/h1-onregelmatig', 'vervoegen/h1-vorm', 'conjuncties/reden', 'vervoegen/h1-formeel', 'zinnenbouwer/conj-h1', 'zinnenbouwer/voegwoorden', 'schrijven/signaalwoorden', 'zou/alle', 'examenopdracht/h1'] },
-      { title: 'H2 Sociaal', sub: 'Online, fietsetiquette, sociaal gedrag. Passief met modaal en passief naar actief, er, zou, zinnen met de woorden uit Fietsetiquette, versterkingen (kerngezond), uitdrukkingen, onregelmatige werkwoorden, schrijf- en spreekopdrachten', parts: ['opniveau/h2-woorden', 'woordtypen/h2', 'opniveau/h2-uitdrukkingen', 'opniveau/h2-voorzetsels', 'vervoegen/h2-zinnen', 'zou/alle', 'passief/modaal', 'passieftypen/actief', 'er/er-of-niet', 'er/er-vz', 'examenopdracht/h2', 'zinnen/woordkeuze-h2', 'vervoegen/reageer-h2', 'zinnen/idioom-h2', 'zinnen/versterkingen-h2', 'passieftypen/h2-modaal', 'vervoegen/h2-voorzetsels', 'vervoegen/h2-vorm'] },
+      { title: 'H2 Sociaal', sub: 'Online, fietsetiquette, sociaal gedrag. Passief met modaal en passief naar actief, er, zou, zinnen met de woorden van het hoofdstuk, versterkingen (kerngezond), uitdrukkingen, onregelmatige werkwoorden, schrijf- en spreekopdrachten', parts: ['opniveau/h2-woorden', 'woordtypen/h2', 'opniveau/h2-uitdrukkingen', 'opniveau/h2-voorzetsels', 'vervoegen/h2-zinnen', 'zou/alle', 'passief/modaal', 'passieftypen/actief', 'er/er-of-niet', 'er/er-vz', 'examenopdracht/h2', 'zinnen/woordkeuze-h2', 'vervoegen/reageer-h2', 'zinnen/idioom-h2', 'zinnen/versterkingen-h2', 'passieftypen/h2-modaal', 'vervoegen/h2-voorzetsels', 'vervoegen/h2-vorm'] },
       { title: 'H3 Progressief', sub: 'Er in alle vormen, passief, waar + voorzetsel, argumenteren', parts: ['opniveau/h3-woorden', 'woordtypen/h3', 'opniveau/h3-uitdrukkingen', 'opniveau/h3-voorzetsels', 'werkwoordbaas/h3-onregelmatig', 'vervoegen/h3-zinnen', 'vervoegen/het-er', 'zinnenbouwer/er-positie', 'vervoegen/reageer-h3', 'zinnenbouwer/h3-o6', 'zinnen/vz-of-niet', 'er/om-dat', 'zinnen/vaste-paren', 'zinnen/oude-naamval', 'zinnen/ter-ten', 'zinnen/woordkeuze-h3', 'betoog/meer-argumenten', 'er/er-vz', 'er/verwijzen', 'zinnenbouwer/het-er', 'zinnenbouwer/er-splitsen', 'er/daar-vz', 'er/er-dat', 'grammatica/die-dat', 'passief/tijden', 'betoog/opbouw'] },
-      { title: 'H4 Internationaal', sub: 'Imperfectum of perfectum (werkwoordstijden 1, opdracht 13), plusquamperfectum, zou (irrealis), grafieken beschrijven, welk woord past (opdracht 24), samengestelde woorden (opdracht 8)', parts: ['opniveau/h4-woorden', 'woordtypen/h4', 'opniveau/h4-uitdrukkingen', 'opniveau/h4-voorzetsels', 'werkwoordbaas/h4-onregelmatig', 'vervoegen/h4-zinnen', 'vervoegen/h4-voorzetsels', 'vervoegen/h4-vorm', 'werkwoordbaas/verleden', 'werkwoordbaas/plusquamperfectum', 'werkwoordrenner/welke-tijd', 'werkwoordrenner/h4-tijden', 'vervoegen/h4-imperfectum', 'zou/alle', 'situaties/grafieken-cijfers', 'combinaties/grafiek', 'vervoegen/h4-grafiek', 'zinnen/woordkeuze-h4', 'zinnen/samengesteld-h4', 'examenopdracht/h3-h4'] },
+      { title: 'H4 Internationaal', sub: 'Imperfectum of perfectum, plusquamperfectum, zou (irrealis), grafieken beschrijven, welk woord past, samengestelde woorden', parts: ['opniveau/h4-woorden', 'woordtypen/h4', 'opniveau/h4-uitdrukkingen', 'opniveau/h4-voorzetsels', 'werkwoordbaas/h4-onregelmatig', 'vervoegen/h4-zinnen', 'vervoegen/h4-voorzetsels', 'vervoegen/h4-vorm', 'werkwoordbaas/verleden', 'werkwoordbaas/plusquamperfectum', 'werkwoordrenner/welke-tijd', 'werkwoordrenner/h4-tijden', 'vervoegen/h4-imperfectum', 'zou/alle', 'situaties/grafieken-cijfers', 'combinaties/grafiek', 'vervoegen/h4-grafiek', 'zinnen/woordkeuze-h4', 'zinnen/samengesteld-h4', 'examenopdracht/h3-h4'] },
       { title: 'H5 Creatief', sub: 'Betrekkelijk voornaamwoord (die, dat, wat, waarmee, met wie, waar), zou bij onzekere informatie', parts: ['opniveau/h5-woorden', 'woordtypen/h5', 'opniveau/h5-uitdrukkingen', 'opniveau/h5-voorzetsels', 'grammatica/die-dat', 'zou/alle', 'examenopdracht/h5-h6'] },
       { title: 'H6 Duurzaam', sub: 'Er, daar en hier bij scheidbare en wederkerende werkwoorden (Ik ga daar niet op in, Hij legt zich er niet bij neer), zou bij een advies, chattaal', parts: ['opniveau/h6-woorden', 'woordtypen/h6', 'opniveau/h6-uitdrukkingen', 'opniveau/h6-voorzetsels', 'zinnenbouwer/er-scheidbaar', 'er/er-vz', 'er/daar-vz', 'zinnenbouwer/scheidbaar-zich', 'zou/alle', 'zinnen/chattaal', 'examenopdracht/h5-h6'] },
     ] },
@@ -730,8 +718,7 @@
   }
   // what you do in a card, per kind of game (shown first when you tap the card's name)
   const WHAT = {
-    runner: 'Kies het goede antwoord uit een paar mogelijkheden. Geen tijdslimiet. Moest je letters invullen? Dan typ je het woord daarna helemaal.',
-    bomb: 'Kies het goede antwoord uit een paar mogelijkheden. Geen tijdslimiet. Moest je letters invullen? Dan typ je het woord daarna helemaal.',
+    choice: 'Kies het goede antwoord uit een paar mogelijkheden. Geen tijdslimiet. Moest je letters invullen? Dan typ je het woord daarna helemaal.',
     boss: 'Typ het antwoord zelf, bijvoorbeeld een werkwoordsvorm. Fout? Dan zie je meteen de goede vorm en waarom.',
     build: 'Zet de woordblokjes in de goede volgorde, zodat je een goede zin krijgt.',
     contrast: 'Woorden die op elkaar lijken: eerst kies je bij elke betekenis het woord, dan per zin het goede woord.',
@@ -1049,7 +1036,7 @@
     if (hard) items = items.filter(it => !modeNoHard(game, it.topicId)).map(it => it.typed || it.pair ? Object.assign({}, it.typed || it.pair, { topic: it.topic, topicId: it.topicId, gameId: it.gameId }) : it);
     else items = items.map(promoteWord);
     const pool = items;
-    const n = topic && topic.round ? topic.round : ENGINES[hard ? 'typ' : game.engine].round;
+    const n = topic && topic.round ? topic.round : !hard && game.round ? game.round : ENGINES[hard ? 'typ' : game.engine].round;
     if (!topic && items.some(it => it.kind === 'set')) {
       // a mix keeps the contrast sets together at the end (at most 3), so the screen does not flip back and forth
       const sets = items.filter(it => it.kind === 'set').slice(0, 3);
@@ -1175,7 +1162,8 @@
     const typed = ($('#hubSearch') || {}).value || '', panel = $('#hubPanel');
     const tab = currentTab();
     if (tab === 'werk') {
-      panel.innerHTML = quickDrillsHtml() + hubFocusHtml() + hubCommonHtml(); fillFocusSeen();
+      panel.innerHTML = quickDrillsHtml() + hubFocusHtml() + hubCommonHtml() +
+        '<p class="hub-export"><button type="button" class="btn btn-small btn-ghost" data-export="1">Alle vragen en antwoorden downloaden (JSON)</button></p>'; fillFocusSeen();
       if (typed) { $('#hubSearch').value = typed; searchPanel(); } else $('#hubGroups').classList.remove('searching');
       return;
     }
@@ -1196,6 +1184,37 @@
     renderPanel();
   });
   document.addEventListener('input', e => { if (e.target.id === 'hubSearch') searchPanel(); });
+  // every question of every part as JSON: question, options, the correct answer (and other accepted answers), English, explanation
+  async function exportAll(btn) {
+    btn.disabled = true; btn.textContent = 'Bezig ...';
+    let data; try { data = await loadAll(); } catch (e) { btn.disabled = false; return; }
+    const txt = h => { const d = document.createElement('div'); d.innerHTML = String(h == null ? '' : h).replace(/<(br|div|p|li|tr|td|span)\b/gi, ' <$1'); d.querySelectorAll('button, .q-how').forEach(b => b.remove()); return d.textContent.replace(/\s+/g, ' ').replace(/\s+([,.;:?!)])/g, '$1').trim(); };
+    const one = it => {
+      const a = [].concat(it.a == null ? [] : it.a).map(txt), o = {};
+      if (it.kind === 'order') o.vraag = txt(it.q || 'Zet in de goede volgorde'), o.antwoord = txt(it.sentence || it.t || (it.sentences || []).join(' '));
+      else if (it.kind === 'pair') o.vraag = txt(it.nl), o.antwoord = txt(it.en);
+      else if (it.kind === 'set') o.zinnen = (it.o || []).map(x => typeof x === 'object' ? x : txt(x)), o.uitleg = txt(it.x);
+      else {
+        o.vraag = txt(it.q);
+        if (it.kind === 'read') o.tekst = it.title;
+        if (Array.isArray(it.o) && it.o.length) o.opties = it.o.map(txt);
+        o.antwoord = txt(it.show || a[0] || '');
+        if (a.length > 1) o.ook_goed = [...new Set(a.slice(1))].filter(x => x !== o.antwoord);
+      }
+      if (it.en) o.engels = txt(it.en);
+      if (it.x && !o.uitleg) o.uitleg = txt(it.x);
+      return o;
+    };
+    const out = { gemaakt: new Date().toISOString().slice(0, 10), spellen: GAMES.map(g => {
+      let all = []; try { all = allItems(g, data); } catch (e) {}
+      return { spel: g.title, onderdelen: g.topics.map(t => ({ onderdeel: t.label, vragen: all.filter(it => it.topicId === t.id).map(one) })) };
+    }) };
+    const url = URL.createObjectURL(new Blob([JSON.stringify(out, null, 1)], { type: 'application/json' }));
+    const link = document.createElement('a'); link.href = url; link.download = 'speelhal-vragen.json'; document.body.appendChild(link); link.click(); link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+    btn.disabled = false; btn.textContent = 'Alle vragen en antwoorden downloaden (JSON)';
+  }
+  document.addEventListener('click', e => { const b = e.target.closest('[data-export]'); if (b) exportAll(b); });
   // Quick drills: vervoegen, at the top of Werk hieraan: one rule of the recipe per button, 10 quick questions
   function quickDrillsHtml() {
     const any = QUICK_DRILLS.some(q => Stats.get(q.game, q.id));

@@ -1,6 +1,6 @@
 // Dutchmaxxing Speelhal: the game engines. Each one gets a session S (S.item(), S.right(), S.wrong(),
 // S.advance()), the play field and the prompt box, and returns { key(e), stop() }.
-// runner and bomb (both plain multiple choice), boss (typing), build: the arcade games; contrast: sentences side by side;
+// choice (plain multiple choice), boss (typing), build: the arcade games; contrast: sentences side by side;
 // typ: Zwaar mode (type everything); dictee, spreek, lezen: the B2 skills.
 (function (global) {
   'use strict';
@@ -58,7 +58,7 @@
   const typed = v => String(v).replace(/\s*(?:\.{2,}|\u2026)\s*/g, ' ').trim();
 
   // ======================================================================
-  // CHOICE: plain multiple choice, no time limit (registry ids bomb and runner)
+  // CHOICE: plain multiple choice, no time limit
   // ======================================================================
   function choice(S, field, prompt) {
     const stage = el('div', 'bm-stage', '<div class="bm-opts"></div>');
@@ -798,9 +798,7 @@
   // Every engine with what the rest of the Speelhal needs to know about it:
   // how (the help line under the game), round (questions per round), hard (offers the Zwaar mode, which plays with typ)
   global.SpeelhalEngines = {
-    // the running game is now plain multiple choice too (no gates, no clock)
-    runner: { mount: choice, round: 15, hard: true, how: 'Kies het goede antwoord. Tik, klik of druk 1 tot 5. Er is geen tijdslimiet.' },
-    bomb: { mount: choice, round: 12, hard: true, how: 'Kies het goede antwoord. Tik, klik of druk 1 tot 5. Er is geen tijdslimiet.' },
+    choice: { mount: choice, round: 12, hard: true, how: 'Kies het goede antwoord. Tik, klik of druk 1 tot 5. Er is geen tijdslimiet.' },
     boss: { mount: boss, round: 15, hard: false, how: 'Typ het antwoord en druk Enter. Een fout? Dan zie je meteen de goede vorm en waarom.' },
     build: { mount: build, round: 8, hard: true, how: 'Klik de blokjes in de goede volgorde (of druk 1 tot 9). Backspace = terug.' },
     contrast: { mount: contrast, round: 6, hard: true, how: 'Eerst de betekenissen: kies bij elke betekenis het woord. Dan de zinnen: kies voor elke zin het goede woord (tik, of druk 1 tot 3 voor de eerste lege zin) en druk op Check. Daarna zie je de zinnen naast elkaar met het verschil in een tabel.' },
