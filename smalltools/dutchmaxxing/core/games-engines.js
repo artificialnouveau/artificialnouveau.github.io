@@ -487,8 +487,8 @@
         const note = { html: [r === 'accent' ? accentHtml(accentOf(val, accList)) : r.note ? esc(r.note) : '', hints ? 'Met hint.' : ''].filter(Boolean).join(' ') };
         if (!note.html) note.html = '';
         if (it.kind === 'choice') prompt.querySelector('.q').innerHTML = gapHtml(it.q, label(it.a), it.prepBase ? 'filled q-verb' : 'filled');
-        else hintEl().innerHTML = answerShown(it) + (note.html ? '<div class="ty-note">' + note.html + '</div>' : '');
-        if (it.kind === 'choice' && note.html) hintEl().innerHTML = '<span class="ty-note">' + note.html + '</span>';
+        // the answer itself is on the Goed card that follows, so not a second time under the question; only a remark
+        if (note.html) hintEl().innerHTML = '<span class="ty-note">' + note.html + '</span>';
         later(S, () => showRight(it, it.kind === 'choice' ? gapHtml(it.q, label(it.a), it.prepBase ? 'filled q-verb' : 'filled') : answerShown(it), () => { if (S.advance()) setup(); }, note.html ? note : ''), RM ? 150 : 450);
       } else {
         shake(wrap);
