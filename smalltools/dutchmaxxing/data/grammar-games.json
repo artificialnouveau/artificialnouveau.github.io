@@ -56881,7 +56881,7 @@
     "ervoor"
    ],
    "a": "erop",
-   "x": "<ul class=\"x-list\"><li>Het werkwoord is <b>hopen op</b>. Na het voorzetsel komt geen ding maar een hele zin (dat ...).</li><li>In gesproken taal laat men erop hier vaak weg (Ik hoop dat ...). Allebei goed. Met erop is het nadrukkelijker.</li><li>Niet <b>eraan</b>: dat hoort bij een woord met <i>aan</i> (denken aan, wennen aan, twijfelen aan).</li><li>Niet <b>ervoor</b>: dat hoort bij een woord met <i>voor</i> (kiezen voor, zorgen voor, bedanken voor).</li></ul>",
+   "x": "<p><b>Er</b> staat er omdat het werkwoord <b>hopen op</b> is (to hope for), en <i>op</i> is een voorzetsel. Na een voorzetsel kan geen dat-zin komen, dus het Nederlands vult het gat met <b>er</b>:</p><ul class=\"x-list\"><li>Ik hoop <b>op</b> mooi weer. <i>(I'm hoping for nice weather.)</i> Na op komt een ding, dus geen er.</li><li>Ik hoop <b>erop</b> <b>dat</b> het morgen mooi weer is. <i>(I'm hoping that the weather will be nice tomorrow.)</i> Er volgt een hele zin, dus erop.</li></ul><p><b>Er</b> betekent hier <i>it</i> en wijst <b>vooruit</b> naar de dat-zin: ik hoop <b>erop</b>, namelijk <b>dat</b> het mooi weer is.</p><p>Bij <b>hopen</b> mag je erop ook weglaten: Ik <b>hoop dat</b> het morgen mooi weer is. Dat zeg je het vaakst. Maar <span class=\"nee\">Ik hoop op dat ...</span> kan nooit.</p><p>Bij veel andere werkwoorden moet het er-woord er wel staan: Ik ga <b>ervan</b> uit dat hij komt. Ik reken <b>erop</b> dat je me helpt.</p>",
    "en": "I hope the weather is nice tomorrow.",
    "rule": "Vooruitwijzend er: er + voorzetsel + dat-zin"
   },
@@ -56956,6 +56956,126 @@
    "x": "<ul class=\"x-list\"><li>Het werkwoord is <b>zorgen voor</b>. Na het voorzetsel komt geen ding maar een hele zin (dat ...).</li><li>Perfectum: heeft ervoor gezorgd dat ...</li><li>Niet <b>erop</b>: dat hoort bij een woord met <i>op</i> (wachten op, rekenen op, letten op).</li><li>Niet <b>eraan</b>: dat hoort bij een woord met <i>aan</i> (denken aan, wennen aan, twijfelen aan).</li></ul>",
    "en": "He made sure everyone got an invitation.",
    "rule": "Vooruitwijzend er: er + voorzetsel + dat-zin"
+  },
+  {
+   "q": "Ik reken ___ jouw hulp.",
+   "o": [
+    "op",
+    "erop",
+    "op dat"
+   ],
+   "a": "op",
+   "en": "I'm counting on your help.",
+   "x": "<ul class=\"x-list\"><li>Het werkwoord is <b>rekenen op</b> (to count on). Na het voorzetsel komt hier een ding, geen hele zin. Dan alleen het voorzetsel: <b>op</b>.</li><li><b>er</b> + voorzetsel gebruik je alleen als er een dat-zin volgt (of als het ding al eerder genoemd is): Ik reken er<b>op</b> dat ...</li></ul>",
+   "rule": "Voorzetsel of er + voorzetsel?"
+  },
+  {
+   "q": "Ik reken ___ dat je me morgen helpt.",
+   "o": [
+    "erop",
+    "op",
+    "op dat"
+   ],
+   "a": "erop",
+   "en": "I'm counting on you helping me tomorrow.",
+   "x": "<ul class=\"x-list\"><li>Het werkwoord is <b>rekenen op</b> (to count on). Na het voorzetsel komt hier een hele zin met <b>dat</b>, dus je zet <b>er</b> ervoor: <b>erop</b> dat ...</li><li>Een voorzetsel kan niet direct voor een dat-zin staan: <span class=\"nee\">op dat</span> kan niet. Er betekent <i>it</i> en wijst vooruit naar de dat-zin.</li></ul>",
+   "rule": "Voorzetsel of er + voorzetsel?"
+  },
+  {
+   "q": "Wij wachten nog ___ de uitslag van het examen.",
+   "o": [
+    "op",
+    "erop",
+    "op dat"
+   ],
+   "a": "op",
+   "en": "We're still waiting for the exam result.",
+   "x": "<ul class=\"x-list\"><li>Het werkwoord is <b>wachten op</b> (to wait for). Na het voorzetsel komt hier een ding, geen hele zin. Dan alleen het voorzetsel: <b>op</b>.</li><li><b>er</b> + voorzetsel gebruik je alleen als er een dat-zin volgt (of als het ding al eerder genoemd is): Ik reken er<b>op</b> dat ...</li></ul>",
+   "rule": "Voorzetsel of er + voorzetsel?"
+  },
+  {
+   "q": "Wij wachten ___ dat de uitslag bekend wordt.",
+   "o": [
+    "erop",
+    "op",
+    "op dat"
+   ],
+   "a": "erop",
+   "en": "We're waiting for the result to be announced.",
+   "x": "<ul class=\"x-list\"><li>Het werkwoord is <b>wachten op</b> (to wait for). Na het voorzetsel komt hier een hele zin met <b>dat</b>, dus je zet <b>er</b> ervoor: <b>erop</b> dat ...</li><li>Een voorzetsel kan niet direct voor een dat-zin staan: <span class=\"nee\">op dat</span> kan niet. Er betekent <i>it</i> en wijst vooruit naar de dat-zin.</li></ul>",
+   "rule": "Voorzetsel of er + voorzetsel?"
+  },
+  {
+   "q": "Zij zorgt ___ haar zieke moeder.",
+   "o": [
+    "voor",
+    "ervoor",
+    "voordat"
+   ],
+   "a": "voor",
+   "en": "She takes care of her sick mother.",
+   "x": "<ul class=\"x-list\"><li>Het werkwoord is <b>zorgen voor</b> (to take care of). Na het voorzetsel komt hier een ding, geen hele zin. Dan alleen het voorzetsel: <b>voor</b>.</li><li><b>er</b> + voorzetsel gebruik je alleen als er een dat-zin volgt (of als het ding al eerder genoemd is): Ik reken er<b>op</b> dat ...</li></ul>",
+   "rule": "Voorzetsel of er + voorzetsel?"
+  },
+  {
+   "q": "Zij zorgt ___ dat haar moeder niets tekortkomt.",
+   "o": [
+    "ervoor",
+    "voor",
+    "voordat"
+   ],
+   "a": "ervoor",
+   "en": "She makes sure her mother lacks nothing.",
+   "x": "<ul class=\"x-list\"><li>Het werkwoord is <b>zorgen voor</b> (to make sure). Na het voorzetsel komt hier een hele zin met <b>dat</b>, dus je zet <b>er</b> ervoor: <b>ervoor</b> dat ...</li><li>Een voorzetsel kan niet direct voor een dat-zin staan: <span class=\"nee\">voor dat</span> kan niet. Er betekent <i>it</i> en wijst vooruit naar de dat-zin.</li></ul>",
+   "rule": "Voorzetsel of er + voorzetsel?"
+  },
+  {
+   "q": "Ik ga ___ uit dat hij morgen komt.",
+   "o": [
+    "ervan",
+    "van",
+    "van dat"
+   ],
+   "a": "ervan",
+   "en": "I assume that he's coming tomorrow.",
+   "x": "<ul class=\"x-list\"><li>Het werkwoord is <b>uitgaan van</b> (to assume). Na het voorzetsel komt hier een hele zin met <b>dat</b>, dus je zet <b>er</b> ervoor: <b>ervan</b> dat ...</li><li>Een voorzetsel kan niet direct voor een dat-zin staan: <span class=\"nee\">van dat</span> kan niet. Er betekent <i>it</i> en wijst vooruit naar de dat-zin.</li></ul>",
+   "rule": "Voorzetsel of er + voorzetsel?"
+  },
+  {
+   "q": "We gaan ___ de cijfers van vorig jaar uit.",
+   "o": [
+    "van",
+    "ervan",
+    "van dat"
+   ],
+   "a": "van",
+   "en": "We're working from last year's figures.",
+   "x": "<ul class=\"x-list\"><li>Het werkwoord is <b>uitgaan van</b> (to start from, assume). Na het voorzetsel komt hier een ding, geen hele zin. Dan alleen het voorzetsel: <b>van</b>.</li><li><b>er</b> + voorzetsel gebruik je alleen als er een dat-zin volgt (of als het ding al eerder genoemd is): Ik reken er<b>op</b> dat ...</li></ul>",
+   "rule": "Voorzetsel of er + voorzetsel?"
+  },
+  {
+   "q": "Ik verheug me ___ de vakantie.",
+   "o": [
+    "op",
+    "erop",
+    "op dat"
+   ],
+   "a": "op",
+   "en": "I'm looking forward to the holiday.",
+   "x": "<ul class=\"x-list\"><li>Het werkwoord is <b>zich verheugen op</b> (to look forward to). Na het voorzetsel komt hier een ding, geen hele zin. Dan alleen het voorzetsel: <b>op</b>.</li><li><b>er</b> + voorzetsel gebruik je alleen als er een dat-zin volgt (of als het ding al eerder genoemd is): Ik reken er<b>op</b> dat ...</li></ul>",
+   "rule": "Voorzetsel of er + voorzetsel?"
+  },
+  {
+   "q": "Hij klaagt altijd ___ het lawaai van de buren.",
+   "o": [
+    "over",
+    "erover",
+    "over dat"
+   ],
+   "a": "over",
+   "en": "He always complains about the neighbours' noise.",
+   "x": "<ul class=\"x-list\"><li>Het werkwoord is <b>klagen over</b> (to complain about). Na het voorzetsel komt hier een ding, geen hele zin. Dan alleen het voorzetsel: <b>over</b>.</li><li><b>er</b> + voorzetsel gebruik je alleen als er een dat-zin volgt (of als het ding al eerder genoemd is): Ik reken er<b>op</b> dat ...</li></ul>",
+   "rule": "Voorzetsel of er + voorzetsel?"
   }
  ],
  "zou_voorstel": [
