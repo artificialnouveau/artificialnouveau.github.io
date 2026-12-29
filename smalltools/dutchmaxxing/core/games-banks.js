@@ -44,6 +44,7 @@
       verbs.forEach(v => { if (v.en && !GLOSS[v.inf]) GLOSS[v.inf] = v.en; });
       // words that are in no list (signaalwoorden, conjunctions, verb forms): data/grammar-games.json gloss_extra
       Object.entries(gram.gloss_extra || {}).forEach(([k, e]) => { if (!GLOSS[k]) GLOSS[k] = e; });
+      Object.assign(COMBOS, gram.prep_combos || {}); // base -> the other prepositions that really go with it: { over: { en, same } }
       Object.assign(VERB_ZIN, gram.verb_zin || {});
       Object.assign(VERB_ZIN_EN, gram.verb_en || {});
       buildVerbLex(verbs, vocab, gram);
@@ -113,6 +114,7 @@
     return {
       // typed, not chosen: you write the preposition yourself (the options stay for the Snelrenner-style rounds and the gloss)
       kind: 'choice', eng: 'typ', key: 'vz:' + key, q: (und || esc(q)) + hint, o: prepOptions(prep, phrase), a: prep, alsoOk: alsoOk(phrase, prep).filter(x => x !== prep),
+      prepBase: phrase.replace(new RegExp('\\s' + prep + '$'), ''), prepEn: en,
       x: '<b>' + esc(phrase) + '</b> = ' + esc(en) + (example ? '<br>' + esc(example) : '') + (diff || ''), en: inEx ? exampleEn || '' : '',
     };
   }
@@ -2114,6 +2116,7 @@
       kind: 'choice', eng: 'typ', key: 'vzr:' + p.id, q: q + ' <span class="q-hint">' + esc(p.en) + '</span>', o: shuffle([p.prep, ...conf]), a: p.prep,
       x: '<b>' + esc(p.phrase) + '</b> = ' + esc(p.en) + (p.example ? '<br>' + esc(p.example) : '') + (PREP_IDEA[p.prep] ? '<br><span class="x-idea">' + PREP_IDEA[p.prep] + '</span>' : ''),
       en: p.example_en || '', rule: 'Werkwoorden en uitdrukkingen met ' + p.prep, alsoOk: other,
+      prepBase: p.phrase.replace(new RegExp('\\s' + p.prep + '$'), ''), prepEn: p.en,
     };
   }
   // ---------- Quick drills: grammar reflexes (game snelregels) ----------
@@ -2852,7 +2855,15 @@
     if (o.length >= 2 && o.length < it.o.length) it.o = o;
   }
   // a word choice (options of one to three words): every option with its English, when at least two are known
+  // a verb + preposition: every option as a combination (bang zijn voor, bang zijn op) with its meaning, only real ones get one
+  const COMBOS = {};
+  function prepGloss(it) {
+    const c = COMBOS[it.prepBase]; if (!c) return null;
+    return it.o.map(op => { const k = it.prepBase + ' ' + op, e = op === it.a ? it.prepEn : c[op] ? c[op].en + (c[op].same ? ' (mag ook)' : '') : 'niet gebruikelijk (not used this way)';
+      return [k, e]; }).sort((x, y) => (y[0].endsWith(' ' + it.a)) - (x[0].endsWith(' ' + it.a)) || /^niet gebruikelijk/.test(x[1]) - /^niet gebruikelijk/.test(y[1])); // the answer first, unused last
+  }
   function addGloss(it) {
+    if (it.prepBase) { const g = prepGloss(it); if (g) { it.gloss = g; return; } }
     if (it.kind !== 'choice' || !Array.isArray(it.o) || it.o.length < 2) return;
     const opts = it.o.map(o => String(o).replace(/<[^>]+>/g, '').trim());
     if (opts.some(o => !o || o.split(/\s+/).length > 3)) return;

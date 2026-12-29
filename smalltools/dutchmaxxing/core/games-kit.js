@@ -284,7 +284,7 @@
     const B = global.SpeelhalBanks; if (!given || item.noWhy || !B || !B.glossOf || typeof given !== 'string') return ''; // noWhy: the explanation covers it
     const right = String(item.show || (Array.isArray(item.a) ? item.a[0] : item.a) || '').replace(/<[^>]+>/g, '');
     if (!right || given.trim().toLowerCase() === right.toLowerCase()) return '';
-    if (item.gloss && item.gloss.some(([nl]) => nl.toLowerCase() === given.trim().toLowerCase())) return ''; // the table shows it already
+    if (item.prepBase || item.gloss && (item.gloss.some(([nl]) => nl.toLowerCase() === given.trim().toLowerCase()))) return ''; // the table shows it already
     const g = B.glossOf(given.trim()), r = B.glossOf(right) || (item.pair && item.pair.en ? { nl: item.pair.nl, en: String(item.pair.en).split(' / ')[0] } : null);
     if (!g || r && g.nl === r.nl) return '';
     const line = (w, x) => '<b>' + esc(w) + '</b>' + (x.nl.toLowerCase() !== w.toLowerCase() ? ' (' + esc(x.nl) + ')' : '') + ' = ' + esc(x.en);
@@ -315,8 +315,9 @@
       given0 + whyChoice(item, given) + (extra || '') +
       (item.x ? '<div class="fb-x">' + dedupeX(item.x, [correctHtml, item.fbEn || item.en, item.q]) + '</div>' : '') +
       (item.gloss && item.gloss.length ? '<table class="rule-table fb-gloss"><thead><tr><th>Nederlands</th><th>Engels</th></tr></thead><tbody>' +
-        item.gloss.map(([nl, en]) => { const mine = given && typeof given === 'string' && nl.toLowerCase() === given.trim().toLowerCase() && nl !== label(item.a);
-          return '<tr' + (nl === label(item.a) ? ' class="on"' : mine ? ' class="mine"' : '') + '><td><b>' + esc(nl) + '</b>' + (mine ? ' <span class="fb-mine">jouw keuze</span>' : '') + '</td><td>' + esc(en) + '</td></tr>'; }).join('') + '</tbody></table>' : '');
+        item.gloss.map(([nl, en]) => { const key = item.prepBase ? nl.split(' ').pop() : nl; // bang zijn voor: the option is voor
+          const mine = given && typeof given === 'string' && key.toLowerCase() === given.trim().toLowerCase() && key !== label(item.a);
+          return '<tr' + (key === label(item.a) ? ' class="on"' : mine ? ' class="mine"' : '') + '><td><b>' + esc(nl) + '</b>' + (mine ? ' <span class="fb-mine">jouw keuze</span>' : '') + '</td><td>' + esc(en) + '</td></tr>'; }).join('') + '</tbody></table>' : '');
   }
 
 
