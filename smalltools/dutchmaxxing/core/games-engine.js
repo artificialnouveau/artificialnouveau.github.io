@@ -1270,10 +1270,13 @@
     ).join('') + '</ul></section>';
   }
 
+  const noMnem = r => r && r.mnem ? Object.assign({}, r, { mnem: '' }) : r;
   // one topic's rule: tables, points, trick
   function ruleBodyHtml(r) {
     // r.first: a short basic rule shown above everything else
-    return (r.first ? '<div class="rule-first">' + r.first + '</div>' : '') + (r.tables || []).map(ruleTable).join('') +
+    // r.mnem: one idea to remember the whole topic by (Onthoud het zo), above everything
+    return (r.mnem ? '<div class="rule-trick rule-mnem"><span class="trick-lab">Onthoud het zo</span> ' + r.mnem + '</div>' : '') +
+      (r.first ? '<div class="rule-first">' + r.first + '</div>' : '') + (r.tables || []).map(ruleTable).join('') +
       ((r.points || []).length ? '<ul>' + r.points.map(p => '<li>' + p + '</li>').join('') + '</ul>' : '') +
       (r.trick ? '<div class="rule-trick"><span class="trick-lab">Trucje</span> ' + r.trick +
         (r.ex ? '<div class="trick-ex"><span class="trick-ex-h">Bijvoorbeeld:</span> ' + r.ex + '</div>' : '') + '</div>' : '');
@@ -1357,13 +1360,15 @@
         '<button type="button" class="btn btn-small" data-clear="' + id + '">Wis fouten van dit spel</button></div>' : '') +
       // '*' = how the whole game works, for topics without a rule card of their own
       (rules['*'] ? '<section class="rule-card" id="r-all"><h2>Zo werkt het</h2>' + ruleBodyHtml(rules['*']) + '</section>' : '') +
+      // a memory tip shared by several topics: once, at the top of the page, not in every card
+      (() => { const seen = new Set(Object.values(rules).filter(r => r && r.mnem).map(r => r.mnem)); return [...seen].map(m => '<div class="rule-trick rule-mnem"><span class="trick-lab">Onthoud het zo</span> ' + m + '</div>').join(''); })() +
       game.topics.filter(t => !t.quick).map(t => {
         // a mixed topic: one card with the rule of each part
         const r = rules[t.id] || (t.parts && t.parts.some(p => rules[p.id]) ? { mixed: true } : null);
         if (!r) return '';
         const l = Stats.level(Stats.get(id, t.id));
         return '<section class="rule-card" id="r-' + t.id + '"><h2>' + esc(t.label) + (l.pct != null ? ' <span class="pg-chip pg-' + l.cls + '">' + l.pct + '% &middot; ' + l.lab + '</span>' : '') + '</h2>' +
-          (r.mixed ? t.parts.filter(p => rules[p.id]).map(p => '<h3 class="rule-part" id="r-' + p.id + '">' + esc(p.label) + '</h3>' + ruleBodyHtml(rules[p.id])).join('') : ruleBodyHtml(r)) +
+          (r.mixed ? t.parts.filter(p => rules[p.id]).map(p => '<h3 class="rule-part" id="r-' + p.id + '">' + esc(p.label) + '</h3>' + ruleBodyHtml(noMnem(rules[p.id]))).join('') : ruleBodyHtml(noMnem(r))) +
           '<div class="rule-btns"><a class="btn" href="#/spel/' + id + '/' + t.id + '">Speel: ' + esc(t.label) + '</a>' +
           (hasHard(game) && !t.noHard ? '<a class="btn btn-ghost btn-hard" href="' + playHref(id, t.id, true) + '">Zwaar</a>' : '') +
           (r.more || []).map(m => '<a class="btn btn-ghost" href="' + esc(m.href) + '">' + esc(m.label) + '</a>').join('') + '</div></section>';
