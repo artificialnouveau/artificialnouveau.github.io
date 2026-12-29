@@ -313,7 +313,6 @@
       { title: 'Conjuncties', sub: 'Dus, want, toen, nadat, zodra, doordat, zodat, mits, tenzij, hoewel; omdat of daarom, doordat of daardoor: het woord en de woordvolgorde erna', parts: ['conjuncties/tijd', 'conjuncties/reden', 'conjuncties/voorwaarde', 'zinnenbouwer/voegwoorden', 'vervoegen/h1-formeel', 'zinnenbouwer/conj-h1', 'zinnen/verbinden'], diff: 'conjuncties/verschil' },
       { title: 'Zijn, haar, hun, hen', sub: 'Bezit (zijn / haar / hun) en hun / hen / ze', parts: ['grammatica/zijn-haar', 'grammatica/hun-hen'], diff: 'grammatica/verschil' },
       { title: 'Die, dat, wat, waar(over), met wie', sub: 'Die, dat, wat, waar, wie: de man die, het huis dat, alles wat, met wie, waarmee', parts: ['grammatica/die-dat'], diff: 'grammatica/verschil' },
-      { title: 'Deelwoord als bijvoeglijk naamwoord', sub: 'De stijgende prijzen (gebeurt nu), het gestolen geld (al gebeurd), lachend binnenkomen: veel in B2-teksten', parts: ['grammatica/deelwoord'] },
       { title: 'Niet / geen, mooi / mooie', sub: 'Snelle keuzes tussen twee kleine woorden', parts: ['snelrenner/niet-geen', 'snelrenner/adjectief'], diff: 'snelrenner/verschil' },
       { title: 'Woordvolgorde', sub: 'Inversie, waar niet staat, bijzinnen, scheidbare werkwoorden (ik bereid me voor op ...), alle werkwoorden achteraan (dat hij het had kunnen weten) en twee objecten (ik geef het hem): zet de woorden op hun plek', parts: ['zinnenbouwer/woordvolgorde', 'zinnenbouwer/twee-objecten', 'zinnenbouwer/niet-plaats', 'zinnenbouwer/scheidbaar', 'zinnenbouwer/bijzin-werkwoorden', 'zinnenbouwer/scheidbaar-zich', 'grammatica/scheidbaar-zich'] },
       { title: 'Vergelijken', sub: 'Stap 1: kies de vorm, dan of als. Stap 2: typ de vorm zelf (een groter huis, een duurdere fiets, het beste wat)', parts: ['grammatica/vergelijken', 'snelregels/vergelijken'], diff: 'grammatica/vergelijken-verschil' },
@@ -346,7 +345,7 @@
     'Conjuncties': 'B1', 'Signaalwoorden': 'B2', 'Lezen B1': 'B1', 'Lezen B2': 'B2', 'Voorzetsels': 'B1', 'Er en het voorzetsel': 'B2',
     'Die, dat, wat, waar(over), met wie': 'B1', 'Vergelijken': 'A2', 'Zijn, haar, hun, hen': 'A2', 'Niet / geen, mooi / mooie': 'A2',
     'Woordvolgorde': 'B1', 'Passief': 'B1',
-    'Vaste combinaties met ter': 'B2', 'Vaste uitdrukkingen met het en er': 'B2', 'Het hangt ervan af, ik ben het eens': 'B2', 'Daarom, daardoor, nadat, zodat': 'B1', 'Deelwoord als bijvoeglijk naamwoord': 'B2', 
+    'Vaste combinaties met ter': 'B2', 'Vaste uitdrukkingen met het en er': 'B2', 'Het hangt ervan af, ik ben het eens': 'B2', 'Daarom, daardoor, nadat, zodat': 'B1', 
   };
   const cefrOf = title => CEFR[title] || 'B1';
   const cefrBadge = title => '<span class="sk-cefr cefr-' + cefrOf(title).toLowerCase() + '" title="Niveau ' + cefrOf(title) + '">' + cefrOf(title) + '</span>';
