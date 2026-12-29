@@ -44,7 +44,7 @@
       verbs.forEach(v => { if (v.en && !GLOSS[v.inf]) GLOSS[v.inf] = v.en; });
       // words that are in no list (signaalwoorden, conjunctions, verb forms): data/grammar-games.json gloss_extra
       Object.entries(gram.gloss_extra || {}).forEach(([k, e]) => { if (!GLOSS[k]) GLOSS[k] = e; });
-      Object.assign(COMBOS, gram.prep_combos || {}); // base -> the other prepositions that really go with it: { over: { en, same } }
+      Object.assign(COMBOS, gram.prep_combos || {}); Object.assign(PAST, gram.past_forms || {}); // base -> the other prepositions that really go with it: { over: { en, same } }
       Object.assign(VERB_ZIN, gram.verb_zin || {});
       Object.assign(VERB_ZIN_EN, gram.verb_en || {});
       buildVerbLex(verbs, vocab, gram);
@@ -1373,6 +1373,21 @@
   const wordKind = p => isMultiword(p.nl) ? 'phrase' : /^(de|het) /i.test(p.nl) ? 'noun' : p.pos || (/en$/.test(p.nl) ? 'verb' : 'adj');
   const KIND_ORDER = ['noun', 'verb', 'adj', 'phrase'];
   const bareWord = nl => nl.replace(/^(de|het|een) /i, '').replace(/\s*\([^)]*\)/g, '').trim();
+  // a verb with its past forms, as Op Niveau writes them: uitvinden (vond uit, uitgevonden). From the verb list,
+  // or a separable verb built on a verb from the list (uit + vinden). Nothing when we do not know them for sure
+  const PAST = {}; // the past forms of the vocabulary verbs that are not in the verb list (data/grammar-games.json past_forms)
+  function withPast(nl) {
+    if (/\(/.test(nl) || /\s/.test(nl) || !/en$/.test(nl)) return nl;
+    if (PAST[nl]) return nl + ' (' + PAST[nl] + ')';
+    const v = VERB_BY_INF[nl];
+    if (v && v.imp_s && v.pp) return nl + ' (' + v.imp_s + ', ' + v.pp + ')';
+    const prt = [...SEP, 'rond'].filter(x => !['voor', 'door', 'over', 'onder', 'om', 'tegen', 'in'].includes(x)).find(x => nl.startsWith(x) && VERB_BY_INF[nl.slice(x.length)]), b = prt && VERB_BY_INF[nl.slice(prt.length)];
+    if (b && b.imp_s && b.pp) return nl + ' (' + b.imp_s + ' ' + prt + ', ' + prt + b.pp + ')';
+    // an inseparable prefix on a verb from the list (be + slaan: besloeg, beslagen; ver + leiden: verleidde, verleid)
+    const ins = ['ver', 'be', 'ont', 'her', 'mis', 'er'].find(x => nl.startsWith(x) && VERB_BY_INF[nl.slice(x.length)]), c = ins && VERB_BY_INF[nl.slice(ins.length)];
+    if (c && c.imp_s && c.pp && /^ge/.test(c.pp)) return nl + ' (' + ins + c.imp_s + ', ' + ins + c.pp.replace(/^ge/, '') + ')';
+    return nl;
+  }
   const reEsc = t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   function gapped(example, word) {
     const m = new RegExp('(^|[^\\p{L}])(' + reEsc(word) + ')(?![\\p{L}])', 'iu').exec(example || '');
@@ -1782,15 +1797,19 @@
       if (inSentence) {
         const cap = /^\p{Lu}/u.test(g.surface), fit = t => cap ? t.charAt(0).toUpperCase() + t.slice(1) : t;
         a = g.surface; o = [a, ...wrong.map(fit)];
-        q = g.q + ' <span class="q-hint">' + esc(p.enShort || p.en) + '</span>';
+        q = g.q; // the English sentence under it underlines the word (enMark)
       } else {
-        a = p.nl; o = [a, ...wrong];
+        // a verb: every option with its past forms (vond uit, uitgevonden), so you learn those too
+        const vf = kind === 'verb' ? withPast : t => t;
+        a = vf(p.nl); o = [a, ...wrong.map(vf)];
         ctx = hiddenIn(p, verbs);
-        q = '<span class="q-en">' + esc(p.enShort || p.en) + '</span> in het Nederlands: ___' +
+        // a verb: the English asks for the Dutch, the sentence under it (the form in the sentence is not the infinitive);
+        // other words: the Dutch sentence with the word hidden is the question, the English sentence underlines the word
+        q = ctx && kind !== 'verb' ? ctx : '<span class="q-en">' + esc(p.enShort || p.en) + '</span> in het Nederlands: ___' +
           (ctx ? '<div class="q-ctx"><span class="q-ctx-h">In een zin:</span> ' + ctx + '</div>' : p.exampleEn ? '<div class="q-ctx"><span class="q-ctx-h">In een zin:</span> <i>' + esc(flat(p.exampleEn)) + '</i></div>' : '');
       }
       // every option with its English (the table under the answer), from the words these options came from
-      const enOf = t => { const l = t.toLowerCase(), m = [p, ...pool].find(z => z.nl.toLowerCase() === l || bareWord(z.nl).toLowerCase() === l); return m ? m.enShort || m.en : ''; };
+      const enOf = t => { const l = t.replace(/\s*\([^)]*\)$/, '').toLowerCase(), m = [p, ...pool].find(z => z.nl.toLowerCase() === l || bareWord(z.nl).toLowerCase() === l); return m ? m.enShort || m.en : ''; };
       const gloss0 = o.map(t => [t, enOf(t) || GLOSS[glossKey(t)] || '']), gloss = gloss0.every(g => g[1]) ? gloss0 : undefined;
       // spell: the options show with letters missing; after the right pick you type the word in full (up to four words)
       // receptief: a word you only need to recognise, so no spelling step and it never turns into a typed question
@@ -1802,6 +1821,7 @@
         kind: 'choice', grad: true, typed, spell, noPromote: p.receptief, key: p.key, q, o: shuffle(o), a, pair: p, rule: p.rule, order: KIND_ORDER.indexOf(kind),
         // the sentence is in the question (with the word hidden): the answer card fills it in and gives the English, no second copy
         x: (inSentence || ctx ? x : x + exLine) + vs, en: inSentence || ctx ? enShown(inSentence ? g.q : ctx, p.example, p.exampleEn, inSentence ? '' : p.nl) : '', gloss,
+        enMark: inSentence || ctx && kind !== 'verb' ? p.enShort || p.en : '', // underlined in the English sentence: the word you look for
       };
     });
   }

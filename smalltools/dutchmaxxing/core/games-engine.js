@@ -204,7 +204,7 @@
     $('#hudHearts').innerHTML = Array.from({ length: S.maxHearts }, (_, i) => i).map(i => '<span class="heart' + (i < S.hearts ? '' : ' lost') + '"></span>').join('');
     const cnt = S.count(); $('#hudProg').textContent = cnt.n + '/' + cnt.real;
     const it = S.item() || {}, tag = $('#qTag'), enEl = $('#qEn'), en = enLineOf(it);
-    enEl.textContent = en; enEl.hidden = true; placeEn();
+    enEl.textContent = en; enEl.dataset.mark = it.enMark || ''; enEl.hidden = true; placeEn();
     tag.hidden = !it.tag; tag.textContent = it.tag || ''; tag.className = 'q-again ' + (it.tagCls || '');
     hudTrack(S);
   }
@@ -217,7 +217,28 @@
     if (!en) { if (old) old.remove(); return; }
     if (old && old.textContent === en && old === box.lastElementChild) return;
     if (old) old.remove();
-    const p = document.createElement('p'); p.className = 'q-en-in'; p.textContent = en; box.appendChild(p);
+    const p = document.createElement('p'); p.className = 'q-en-in';
+    const m = markSpan(en, ($('#qEn').dataset || {}).mark || '');
+    if (m) { p.append(en.slice(0, m[0])); const u = document.createElement('u'); u.className = 'q-en-mark'; u.textContent = en.slice(m[0], m[1]); p.append(u, en.slice(m[1])); }
+    else p.textContent = en;
+    box.appendChild(p);
+  }
+  // where the English of the word stands in the English sentence: the whole meaning, else one of its choices (vivid / lively),
+  // a verb without 'to' and in another form (remember: remembered), else nothing
+  function markSpan(en, mark) {
+    if (!mark || !en) return null;
+    const low = en.toLowerCase();
+    const alts = String(mark).replace(/\([^)]*\)/g, ' ').split(/\s*[\/,;]\s*|\s+or\s+/).map(t => t.replace(/^(to|a|an|the)\s+/i, '').replace(/\s*(sth|something|someone|sb|so)\.?$/i, '').trim()).filter(t => t.length > 1);
+    for (const a of [String(mark).replace(/^(to|a|an|the)\s+/i, '').trim(), ...alts]) {
+      const i = low.indexOf(a.toLowerCase());
+      if (a.length > 1 && i >= 0 && !/[a-z]/.test(low[i - 1] || '')) { let j = i + a.length; while (/[a-z]/.test(low[j] || '')) j++; return [i, j]; }
+    }
+    for (const a of alts) {
+      if (/\s/.test(a) || a.length < 4) continue;
+      const stem = a.toLowerCase().replace(/(e|y)$/, ''), r = new RegExp('\\b' + stem.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '[a-z]*', 'i').exec(en);
+      if (r) return [r.index, r.index + r[0].length];
+    }
+    return null;
   }
   new MutationObserver(placeEn).observe(document.getElementById('prompt') || document.body, { childList: true });
   function engineOf(S, it) {
@@ -1145,7 +1166,7 @@
       '</div></div>' +
       '<div class="end-stats"><div><b>' + (total ? Math.round(pct * 100) + '%' : '&ndash;') + '</b><span>' + (total ? 'goed' : 'geen antwoorden, telt niet mee') + '</span></div>' +
       '<div><b>' + log.filter(l => l.ok).length + ' van ' + total + '</b><span>vragen goed</span></div><div><b>' + S.bestStreak + '</b><span>langste reeks</span></div></div>' +
-      '<div class="end-btns"><button class="btn" id="againBtn">Nog een keer</button>' +
+      '<div class="end-btns"><button class="btn" id="againBtn" title="Toets 1">Nog een keer <span class="key-hint">(1)</span></button>' +
       (isCard && !testKind && cardHasHard(ALL_ROWS().find(r => slugOf(r.title) === S.game.slug) || { parts: [] }) ? '<a class="btn btn-ghost' + (S.hard ? '' : ' btn-hard') + '" href="#/kaart/' + S.game.slug + (S.hard ? '' : '/zwaar') + '">' + (S.hard ? 'Normaal spelen' : 'Probeer zwaar') + '</a>' : '') +
       (!isCard && hasHard(S.game) && !modeNoHard(S.game, S.mode) ? '<a class="btn btn-ghost' + (S.hard ? '' : ' btn-hard') + '" href="' + playHref(S.game.id, S.mode === 'normal' ? null : S.mode, !S.hard) + '">' + (S.hard ? 'Normaal spelen' : 'Probeer zwaar') + '</a>' : '') +
       (!isCard && Misses.list(S.game.id).length ? '<a class="btn btn-ghost" href="' + playHref(S.game.id, 'fouten', S.hard) + '">Oefen mijn fouten' + (S.hard ? ' (zwaar)' : '') + '</a>' : '') +
@@ -1482,6 +1503,8 @@
 
   // ---------- global input ----------
   document.addEventListener('keydown', e => {
+    // the end screen: 1 = Nog een keer
+    if (e.key === '1' && !$('#end').hidden && !e.metaKey && !e.ctrlKey && !e.altKey && !/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) && $('#againBtn')) { e.preventDefault(); $('#againBtn').click(); return; }
     if (!$('#ruleSheet').hidden) { if (e.key === 'Escape' || e.key === '?') { e.preventDefault(); closeRuleSheet(); } return; }
     if (e.key === '?' && current && !$('#stage').hidden && e.target.tagName !== 'INPUT' && e.target.tagName !== 'TEXTAREA') { e.preventDefault(); openRuleSheet(); return; }
     if (Feedback.go && !$('#stage').hidden && (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowRight') && !(e.target.closest && e.target.closest('[data-say]'))) { e.preventDefault(); Feedback.go(); return; }
