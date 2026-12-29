@@ -2363,14 +2363,38 @@
       'Kijk naar het Engels: ' + B(IS_WAS_EN[a]) + ' = verleden tijd, dus ' + B(a) + '. ' + B(IS_WAS_NOW[a]) + ' is de nu-vorm (' + IS_WAS_EN[IS_WAS_NOW[a]] + '): dat zou betekenen dat het nu zo is.', hebBeschr] : [
       'Kijk naar het Engels: ' + B(IS_WAS_EN[a]) + ' = nu, dus ' + B(a) + '. ' + B(IS_WAS_PAST[a]) + ' is de verleden tijd (' + IS_WAS_EN[IS_WAS_PAST[a]] + ').', hebBeschr];
   }
+  // the explanation without the filled sentence (it stands above already) and without the closing Dus: ..., with the
+  // reason from the English first and an optional line last
+  const reasonX = (x, first, last) => {
+    const lis = (String(x || '').match(/<li>[\s\S]*?<\/li>/g) || []).slice(1).filter(li => !/^<li>Dus:/.test(li));
+    return '<ul class="x-list"><li>' + first + '</li>' + lis.join('') + (last ? '<li>' + last + '</li>' : '') + '</ul>';
+  };
   function isWasItems(list) {
     return list.map(it => {
       const a = String(it.show || it.a[0]).toLowerCase(), [tense, heb] = isWasWhy(it, a);
       // the English line first (after the sentence), the hebben line last
-      const x = String(it.x || '').replace(/<\/li>/, '</li><li>' + tense + '</li>').replace(/<\/ul>\s*$/, '<li>' + heb + '</li></ul>');
+      const x = reasonX(it.x, tense, heb);
       return {
         kind: 'choice', eng: 'bomb', key: 'isw:' + it.q, q: esc(it.q) + ' <span class="q-hint">' + esc(it.en) + '</span>',
         o: shuffle([a, ...IS_WAS_OPTS[a]]), a, x, rule: it.rule || null, en: it.en, noWhy: true,
+      };
+    });
+  }
+  // the passive: is, was or werd (+ deelwoord) as a choice, wordt as the fourth (plural: zijn, waren, werden, worden)
+  const WERD_OPTS = { is: ['was', 'werd', 'wordt'], was: ['is', 'werd', 'wordt'], werd: ['is', 'was', 'wordt'], waren: ['zijn', 'werden', 'worden'] };
+  function werdWhy(it, a) {
+    const B = w => '<b>' + w + '</b>', had = /\bhad\b/.test(it.en || ''), many = a === 'waren';
+    if (a === 'werd') return 'Kijk naar het Engels: ' + B('was ...ed') + ' of ' + B('was being ...ed') + ' = het gebeurde toen: ' + B('werd') + ' + deelwoord. ' + B('Is') + ' + deelwoord = has been ...ed (nu klaar). ' + B('Was') + ' + deelwoord = had been ...ed (nog eerder).';
+    if (a === 'is') return 'Kijk naar het Engels: ' + B('has been ...ed') + ' = het is nu klaar, je ziet het resultaat: ' + B('is') + ' + deelwoord. ' + B('Werd') + ' = was being ...ed: toen, in een verhaal.';
+    if (had) return 'Kijk naar het Engels: ' + B('had (been) ...ed') + ' = nog eerder dan een ander moment in het verleden: ' + B(a) + ' + deelwoord. ' + B(many ? 'Werden' : 'Werd') + ' = ' + (many ? 'were' : 'was') + ' being ...ed: op dat moment zelf.';
+    return 'Kijk naar het Engels: ' + B('was') + ' + een beschrijving (vol, moeilijk, boos), geen deelwoord. Dat is gewoon het verleden van zijn: ' + B('was') + '. ' + B('Werd') + ' = became.';
+  }
+  function werdItems(list) {
+    return list.map(it => {
+      const a = String(it.show || it.a[0]).toLowerCase();
+      return {
+        kind: 'choice', eng: 'bomb', key: 'iww:' + it.q, q: esc(it.q) + ' <span class="q-hint">' + esc(it.en) + '</span>',
+        o: shuffle([a, ...WERD_OPTS[a]]), a, x: reasonX(it.x, werdWhy(it, a)), rule: it.rule || null, en: it.en, noWhy: true,
       };
     });
   }
@@ -2629,7 +2653,7 @@
         { id: 'welke-tijd', label: 'Welke tijd?', build: d => chooseItems(L(d.gram.tijd_kiezen), 'tk').map(tijdSteps).map(noRush) },
         { id: 'h4-tijden', label: 'Op Niveau H4: perfectum of imperfectum? (werkwoordstijden 1)', build: d => chooseItems(L(d.gram.tijden_h4), 'tj4').map(noRush) },
         // is, was or werd: a passive then (werd verkocht), the result now (is verkocht), earlier (was verkocht), became (werd boos)
-        { id: 'is-was-werd', label: 'Is, was of werd?', build: d => writeItems(L(d.gram.is_was_werd), 'iww').map(it => Object.assign(it, { eng: 'typ', html: true, q: esc(it.q).replace('___', '<span class="q-gap">___</span>') + ' <span class="q-hint">' + esc(it.en) + '</span>' })) },
+        { id: 'is-was-werd', label: 'Is, was of werd?', build: d => werdItems(L(d.gram.is_was_werd)) },
         { id: 'toekomst', label: 'Toekomst: zal, gaat of zou + infinitief', build: d => chooseItems(L(d.gram.futurum), 'fut').map(toekomstSteps).map(noRush) },
         { id: 'voltooid-toekomend', label: 'Voltooid toekomende tijd: zal ... hebben gedaan', build: d => chooseItems(L(d.gram.vtt), 'vtt').map(noRush) },
         { id: 'tijden-verschil', label: 'Verschil: tijden', round: 6, build: d => setItems(d.gram.tijden_contrast, 'tc') },

@@ -133,7 +133,7 @@
     this.retries = this.retries || {};
     const n = this.retries[item.key] || 0; if (n >= 3) return;
     this.retries[item.key] = n + 1;
-    const base = item.againOf || item, copy = () => Object.assign(withTag(base, 'Nog een keer', 'qa-again'), { again: true, againOf: base });
+    const base = item.againOf || item, copy = () => Object.assign(withTag(base, 'Nog een keer', 'qa-again'), { again: true, extra: true, againOf: base });
     this.items.splice(Math.min(this.i + 4, this.items.length), 0, copy());
     if (!n) this.items.push(copy());
   };
@@ -152,9 +152,15 @@
     this.lookDone.add(lg);
     if (later) this.items.splice(this.items.indexOf(later), 1); // not twice
     const nx = withTag(found, 'Let op het verschil', 'qa-look'); // not the word itself: that would give the answer away
+    if (!later) nx.extra = true; // brought in from outside the round: not counted
     if (!nx.gameId && item.gameId) nx.gameId = item.gameId;
     if (!nx.topicId && item.topicId) nx.topicId = item.topicId;
     this.items.splice(this.i + 1, 0, nx);
+  };
+  // repeats (extra: Nog een keer, a look-alike from outside the round) are not counted: n is the real question you are on
+  Session.prototype.count = function () {
+    const real = this.items.filter(it => !it.extra).length;
+    return { n: Math.max(1, Math.min(this.items.slice(0, this.i + 1).filter(it => !it.extra).length, real)), real };
   };
   // engines schedule their next question with timers; a session that was left (stopCurrent) never moves on,
   // so a late timer cannot draw an old question over a new game
@@ -180,7 +186,7 @@
     c.className = 'hud-combo' + (S.streak >= 3 ? ' on' : '');
     $('#hudHearts').setAttribute('aria-label', S.maxHearts ? S.hearts + ' van ' + S.maxHearts + ' levens' : 'Toets: geen levens');
     $('#hudHearts').innerHTML = Array.from({ length: S.maxHearts }, (_, i) => i).map(i => '<span class="heart' + (i < S.hearts ? '' : ' lost') + '"></span>').join('');
-    $('#hudProg').textContent = Math.min(S.i + 1, S.items.length) + '/' + S.items.length;
+    const cnt = S.count(); $('#hudProg').textContent = cnt.n + '/' + cnt.real;
     const it = S.item() || {}, tag = $('#qTag');
     tag.hidden = !it.tag; tag.textContent = it.tag || ''; tag.className = 'q-again ' + (it.tagCls || '');
     hudTrack(S);
@@ -262,7 +268,8 @@
       { title: 'Gebiedende wijs', sub: 'Een opdracht of verzoek: Doe het raam dicht. Kom binnen. Wees voorzichtig. Wacht u hier maar.', parts: ['vervoegen/gebiedende-wijs'] },
       { title: 'Werkwoordvormen maken', sub: "De regels met 75 veelgebruikte werkwoorden: zwak (-te / -de, 't kofschip) of sterk (de klinker verandert) of onregelmatig, heeft of is, en d of dt in het presens. Werkte, heeft gewerkt; liep, is gelopen; hij wordt", parts: ['werkwoordrenner/zwak-sterk', 'werkwoordrenner/dt'] }, // about 100 core verbs: the rules, not every verb
       { title: 'Welke tijd gebruik je?', sub: 'Presens, imperfectum, perfectum of plusquamperfectum: kies de tijd die bij de situatie past, gebruik het plusquamperfectum in een zin (toen ik aankwam, was de trein al vertrokken), en de toekomst met zal, gaan of zou', parts: ['werkwoordrenner/welke-tijd', 'werkwoordrenner/h4-tijden', 'vervoegen/h4-imperfectum', 'werkwoordrenner/is-was-werd', 'werkwoordrenner/toekomst', 'werkwoordrenner/voltooid-toekomend', 'werkwoordbaas/plusquamperfectum'], diff: 'werkwoordrenner/tijden-verschil' },
-      { title: 'Moet, hoeft of mag', sub: 'Modale werkwoorden en te / om te', parts: ['modalen/modalen', 'modalen/te'], diff: 'modalen/verschil' },
+      { title: 'Moet, hoeft of mag', sub: 'Modale werkwoorden: moeten, hoeven (niet ... te), mogen, kunnen, willen. Je hoeft niet = you do not have to; je mag niet = you are not allowed.', parts: ['modalen/modalen'], diff: 'modalen/verschil' },
+      { title: 'Te, om te of geen te?', sub: 'Ik probeer te slapen. Ik heb besloten om een andere baan te zoeken. Ik kan niet slapen. Na welke werkwoorden staat te, om te of niets?', parts: ['modalen/te'] },
       { title: 'Wanneer zou?', sub: 'Wat doet zou met de betekenis? De zin met en zonder zou naast elkaar, en zelf kiezen: een wens, als ik ... had (irrealis), onzekere informatie, een advies, beleefd vragen', parts: ['zou/betekenis', 'zou/alle'], diff: 'zou/verschil' },
       { title: 'Zich (wederkerend)', sub: 'Wederkerende werkwoorden: me, je, zich, ons', parts: ['grammatica/zich'] },
       { title: 'Passief', sub: 'Je krijgt een actieve zin en typt de passieve: in alle tijden, met moet / kan / mag, met of zonder door, en met er (Er is een fiets gestolen)', parts: ['passief/worden-zijn', 'passief/door', 'passief/er', 'passieftypen/tijden', 'passieftypen/modaal', 'passieftypen/er', 'passieftypen/actief', 'passieftypen/h2-modaal'] },
@@ -308,7 +315,7 @@
     'Woorden die op elkaar lijken': 'B1', 'Woorden per situatie': 'B1', 'Cijfers, grafieken en tabellen': 'B1', 
     'Woordcombinaties': 'B2', 'Uitdrukkingen en vaste zinnen': 'B1', 'Schrijven B2': 'B2',
     'De / het': 'A2', 'Meervoud': 'A2', 'Verkleinwoorden': 'A2', 'Woorden H1 Positief': 'B2', 'Scheidbare werkwoorden': 'B1', 'Is of was, zijn of waren?': 'A2', 'Imperfectum of participium?': 'B1', 'Werkwoord + voorzetsel H1 Positief': 'B2', 'Werkwoord + voorzetsel H2 Sociaal': 'B2', 'Werkwoord + voorzetsel H3 Progressief': 'B2', 'Werkwoord + voorzetsel H4 Internationaal': 'B2', 'Werkwoord + voorzetsel H5 Creatief': 'B2', 'Woorden H2 Sociaal': 'B2', 'Woorden H3 Progressief': 'B2', 'Woorden H4 Internationaal': 'B2', 'Woorden H5 Creatief': 'B2', 'Gebiedende wijs': 'A2', 'Voorzetsels van tijd en plaats': 'A2', 'Vraagwoorden en voornaamwoorden': 'A2', 'Waar staat niet?': 'A2', 'Werkwoordvormen maken': 'B1', 'Welke tijd gebruik je?': 'B1',
-    'Moet, hoeft of mag': 'B1', 'Wanneer zou?': 'B2', 'Zich (wederkerend)': 'B1',
+    'Moet, hoeft of mag': 'B1', 'Te, om te of geen te?': 'B1', 'Wanneer zou?': 'B2', 'Zich (wederkerend)': 'B1',
     'Conjuncties': 'B1', 'Signaalwoorden': 'B2', 'Lezen B1': 'B1', 'Lezen B2': 'B2', 'Voorzetsels': 'B1', 'Er en het voorzetsel': 'B2',
     'Die, dat, wat, waar(over), met wie': 'B1', 'Vergelijken': 'A2', 'Zijn, haar, hun, hen': 'A2', 'Niet / geen, mooi / mooie': 'A2',
     'Woordvolgorde': 'B1', 'Passief': 'B1',
@@ -1068,21 +1075,21 @@
     if (!current) return;
     const S = current.S;
     current.engine.stop();
-    const total = S.log.length, pct = total ? S.correct / total : 0;
+    const log = S.log.filter(l => !l.item.extra), total = log.length, pct = total ? log.filter(l => l.ok).length / total : 0; // repeats do not count
     const stars = !total ? 0 : S.hearts <= 0 ? (pct >= 0.5 ? 1 : 0) : pct >= 0.9 ? 3 : pct >= 0.7 ? 2 : 1;
     const isCard = S.game.id === 'kaart';
     if (stars >= 2) Sound.win();
-    const missed = S.log.filter(l => !l.ok), testKind = isCard && S.game.testKind;
+    const missed = log.filter(l => !l.ok), testKind = isCard && S.game.testKind;
     if (testKind && total) { const t = store.get('games.tests', {}); t[testKind + '|' + S.game.slug] = { pct: Math.round(pct * 100), n: total, at: Date.now() }; store.set('games.tests', t); }
     $('#endBox').innerHTML =
       '<div class="end-head">' + blob(S.hearts > 0 ? 'yellow' : 'blue', S.hearts > 0 ? 'happy' : 'sad') +
       '<div><h2>' + (!total ? 'Gestopt' : S.hearts <= 0 ? 'Game over' : stars === 3 ? 'Perfect!' : 'Goed gedaan!') + '</h2>' +
       '<div class="stars">' + [0, 1, 2].map(i => '<span class="star' + (i < stars ? ' on' : '') + '"></span>').join('') + '</div>' +
       // the round stopped early: say why, so 8/18 at the top makes sense
-      (S.hearts <= 0 && total && S.i < S.items.length - 1 ? '<p class="end-why">Je levens waren op na vraag ' + Math.min(S.i + 1, S.items.length) + ' van de ' + S.items.length + '. De vragen die je niet kreeg, komen in een volgende ronde.</p>' : '') +
+      (S.hearts <= 0 && total && S.count().n < S.count().real ? '<p class="end-why">Je levens waren op na vraag ' + S.count().n + ' van de ' + S.count().real + '. De vragen die je niet kreeg, komen in een volgende ronde.</p>' : '') +
       '</div></div>' +
       '<div class="end-stats"><div><b>' + (total ? Math.round(pct * 100) + '%' : '&ndash;') + '</b><span>' + (total ? 'goed' : 'geen antwoorden, telt niet mee') + '</span></div>' +
-      '<div><b>' + S.correct + ' van ' + total + '</b><span>vragen goed</span></div><div><b>' + S.bestStreak + '</b><span>langste reeks</span></div></div>' +
+      '<div><b>' + log.filter(l => l.ok).length + ' van ' + total + '</b><span>vragen goed</span></div><div><b>' + S.bestStreak + '</b><span>langste reeks</span></div></div>' +
       '<div class="end-btns"><button class="btn" id="againBtn">Nog een keer</button>' +
       (isCard && !testKind && cardHasHard(ALL_ROWS().find(r => slugOf(r.title) === S.game.slug) || { parts: [] }) ? '<a class="btn btn-ghost' + (S.hard ? '' : ' btn-hard') + '" href="#/kaart/' + S.game.slug + (S.hard ? '' : '/zwaar') + '">' + (S.hard ? 'Normaal spelen' : 'Probeer zwaar') + '</a>' : '') +
       (!isCard && hasHard(S.game) && !modeNoHard(S.game, S.mode) ? '<a class="btn btn-ghost' + (S.hard ? '' : ' btn-hard') + '" href="' + playHref(S.game.id, S.mode === 'normal' ? null : S.mode, !S.hard) + '">' + (S.hard ? 'Normaal spelen' : 'Probeer zwaar') + '</a>' : '') +
@@ -1107,7 +1114,7 @@
   // Toets result per topic, weakest first, with a button to practise it
   function testTableHtml(S) {
     const by = {};
-    S.log.forEach(l => { const k = (l.item.gameId || S.game.id) + '/' + l.item.topicId; (by[k] = by[k] || { label: l.item.topic, r: 0, n: 0 }); by[k].n++; if (l.ok) by[k].r++; });
+    S.log.filter(l => !l.item.extra).forEach(l => { const k = (l.item.gameId || S.game.id) + '/' + l.item.topicId; (by[k] = by[k] || { label: l.item.topic, r: 0, n: 0 }); by[k].n++; if (l.ok) by[k].r++; });
     const rows = Object.entries(by).map(([ref, x]) => Object.assign({ ref, pct: Math.round(x.r / x.n * 100) }, x)).sort((a, b) => a.pct - b.pct);
     return '<h3>Per onderwerp</h3><table class="rule-table test-table"><thead><tr><th>Onderwerp</th><th>Goed</th><th>%</th><th></th></tr></thead><tbody>' +
       rows.map(x => '<tr><td>' + esc(x.label || x.ref) + '</td><td>' + x.r + ' van ' + x.n + '</td><td><span class="sk-pct pg-' + (x.pct >= 90 ? 'good' : x.pct >= 70 ? 'mid' : 'low') + '">' + x.pct + '%</span></td>' +
