@@ -447,7 +447,12 @@
       // a word question typed: the forms of the word (zich, iets, (on)verstandig, a / b) count too
       if (it.pair) { const r2 = tryBoth(pairForms(it.pair.nl)); if (r2) return r2; }
       // a verb that also takes another preposition (helpen met / bij)
-      return (it.alsoOk || []).some(x => tryBoth([x])) ? { note: 'Kan ook. Hier: ' + it.a } : false;
+      const also = (it.alsoOk || []).find(x => tryBoth([x]));
+      if (!also) return false;
+      // say plainly that the answer is right, and which word the sentence itself uses
+      const b = it.prepBase ? it.prepBase + ' ' : '';
+      if (it.gloss && it.prepBase && !it.gloss.some(g => g[0] === b + also)) it.gloss.splice(1, 0, [b + also, (it.prepEn || '') + ' (mag ook)']);
+      return { note: 'Goed: ' + b + also + ' mag ook. In deze zin staat ' + b + it.a + '.' };
     }
     function answerShown(it) {
       if (it.kind === 'order') return '<b>' + esc(sentenceOf(it)) + '</b>';

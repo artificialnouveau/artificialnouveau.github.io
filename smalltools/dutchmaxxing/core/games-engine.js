@@ -1101,6 +1101,12 @@
     if (stars >= 2) Sound.win();
     const missed = log.filter(l => !l.ok), testKind = isCard && S.game.testKind;
     if (testKind && total) { const t = store.get('games.tests', {}); t[testKind + '|' + S.game.slug] = { pct: Math.round(pct * 100), n: total, at: Date.now() }; store.set('games.tests', t); }
+    // a card: the same buttons as a game (fouten, regels), one per game the card takes its exercises from
+    const cardRow = isCard && !testKind ? ALL_ROWS().find(r => slugOf(r.title) === S.game.slug) : null;
+    const cardGames = cardRow ? [...new Set(cardRow.parts.map(p => p.split('/')[0]))].filter(id => GAMES.some(g => g.id === id)) : [];
+    const gTitle = id => cardGames.length > 1 ? ' (' + esc((GAMES.find(g => g.id === id) || {}).title || id) + ')' : '';
+    const cardBtns = cardGames.filter(id => Misses.list(id).length).map(id => '<a class="btn btn-ghost" href="' + playHref(id, 'fouten', S.hard) + '">Oefen mijn fouten' + gTitle(id) + (S.hard ? ' (zwaar)' : '') + '</a>').join('') +
+      cardGames.map(id => '<a class="btn btn-ghost" href="#/regels/' + cardRow.parts.find(p => p.split('/')[0] === id) + '">Regels van dit spel' + gTitle(id) + '</a>').join('');
     $('#endBox').innerHTML =
       '<div class="end-head">' + blob(S.hearts > 0 ? 'yellow' : 'blue', S.hearts > 0 ? 'happy' : 'sad') +
       '<div><h2>' + (!total ? 'Gestopt' : S.hearts <= 0 ? 'Game over' : stars === 3 ? 'Perfect!' : 'Goed gedaan!') + '</h2>' +
@@ -1114,7 +1120,7 @@
       (isCard && !testKind && cardHasHard(ALL_ROWS().find(r => slugOf(r.title) === S.game.slug) || { parts: [] }) ? '<a class="btn btn-ghost' + (S.hard ? '' : ' btn-hard') + '" href="#/kaart/' + S.game.slug + (S.hard ? '' : '/zwaar') + '">' + (S.hard ? 'Normaal spelen' : 'Probeer zwaar') + '</a>' : '') +
       (!isCard && hasHard(S.game) && !modeNoHard(S.game, S.mode) ? '<a class="btn btn-ghost' + (S.hard ? '' : ' btn-hard') + '" href="' + playHref(S.game.id, S.mode === 'normal' ? null : S.mode, !S.hard) + '">' + (S.hard ? 'Normaal spelen' : 'Probeer zwaar') + '</a>' : '') +
       (!isCard && Misses.list(S.game.id).length ? '<a class="btn btn-ghost" href="' + playHref(S.game.id, 'fouten', S.hard) + '">Oefen mijn fouten' + (S.hard ? ' (zwaar)' : '') + '</a>' : '') +
-      (isCard ? '' : '<a class="btn btn-ghost" href="#/regels/' + S.game.id + '">Regels van dit spel</a>') +
+      (isCard ? cardBtns : '<a class="btn btn-ghost" href="#/regels/' + S.game.id + '">Regels van dit spel</a>') +
       '<a class="btn btn-ghost" href="#/">Naar de speelhal</a></div>' +
       (testKind ? testTableHtml(S) : '') + progressHtml(S) +
       (missed.length ? '<h3>Fouten van deze ronde</h3><ul class="end-miss">' + missed.map(l => {
@@ -1124,7 +1130,7 @@
           '<div class="m-row"><span class="m-lab">Jij</span><span class="m-given">' + (l.given ? '<span class="nee">' + esc(l.given) + '</span>' : '(niets)') + '</span></div>' +
           (it.x ? '<details class="m-why"><summary>Waarom?</summary><div class="m-x">' + it.x + '</div></details>' : '') + '</li>';
       }).join('') + '</ul>' : '') +
-      (isCard ? '' : commonHtml(S.game.id, new Set(missed.map(l => l.pattern))));
+      (isCard ? (cardGames.filter(id => Patterns.top(id, 2, 5).length).map(id => commonHtml(id, new Set(missed.map(l => l.pattern)))).join('') || (cardGames.length ? commonHtml(cardGames[0], new Set()) : '')) : commonHtml(S.game.id, new Set(missed.map(l => l.pattern))));
 
     $('#againBtn').onclick = () => (S.game.slug === 'herhaling' ? startReview() : isCard ? startCard(S.game.slug, S.hard, testKind, S.game.deel) : startGame(S.game.id, S.mode, S.hard));
     current = null;
