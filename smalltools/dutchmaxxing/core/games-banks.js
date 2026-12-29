@@ -2859,8 +2859,9 @@
   const COMBOS = {};
   function prepGloss(it) {
     const c = COMBOS[it.prepBase]; if (!c) return null;
-    return it.o.map(op => { const k = it.prepBase + ' ' + op, e = op === it.a ? it.prepEn : c[op] ? c[op].en + (c[op].same ? ' (mag ook)' : '') : 'niet gebruikelijk (not used this way)';
-      return [k, e]; }).sort((x, y) => (y[0].endsWith(' ' + it.a)) - (x[0].endsWith(' ' + it.a)) || /^niet gebruikelijk/.test(x[1]) - /^niet gebruikelijk/.test(y[1])); // the answer first, unused last
+    // only combinations that are used: the answer, then the other options that are real combinations
+    return it.o.map(op => [it.prepBase + ' ' + op, op === it.a ? it.prepEn : c[op] ? c[op].en + (c[op].same ? ' (mag ook)' : '') : ''])
+      .filter(r => r[1]).sort((x, y) => (y[0].endsWith(' ' + it.a)) - (x[0].endsWith(' ' + it.a)));
   }
   function addGloss(it) {
     if (it.prepBase) { const g = prepGloss(it); if (g) { it.gloss = g; return; } }
