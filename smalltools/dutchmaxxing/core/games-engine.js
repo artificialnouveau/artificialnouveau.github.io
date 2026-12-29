@@ -825,11 +825,12 @@
       '<div class="ff-row"><span class="hf-ml">Niveau:</span>' + LEVELS.map(lv => chip(lv, lv)).join('') + '</div>' +
       '<div class="ff-row"><span class="hf-ml">Score:</span>' + BANDS.map(b => chip(b.id, b.lab)).join('') +
       (f.sel.length ? '<button type="button" class="btn btn-small btn-ghost ff-clear" data-ffclear="1">Wis filters</button>' : '') + '</div></div>' +
+      '<div class="hub-find"><input id="hubSearch" type="search" autocomplete="off" maxlength="40" placeholder="Zoek een onderwerp: zou, er, kleding, passief ..." aria-label="Zoek een onderwerp"></div><div id="hubHits"></div><div class="hf-list">' +
       (list.length ? '<div class="hf-tools hf-tools-top"><label class="hf-all"><input type="checkbox" data-selall="1"> Alles selecteren (' + list.length + ')</label>' +
         '<button type="button" class="btn btn-small btn-ghost" data-ffsort="1" title="Sorteer op score">' + (f.desc ? 'Hoogste % eerst &darr;' : 'Laagste % eerst &uarr;') + '</button>' +
         '<span class="hf-sp"></span><button type="button" class="btn btn-small btn-ghost" data-reset="sel">Reset geselecteerde</button><button type="button" class="btn btn-small btn-ghost" data-reset="all">Reset alles</button></div>' : '') +
       (!list.length ? '<p class="hc-note">Niets te zien met deze filters.</p>' : focusGroupsHtml(list)) +
-      '</div></section>';
+      '</div></div></section>';
   }
   // one topic line (its group and card are the headings above it)
   function focusItemHtml(e) {
@@ -958,7 +959,6 @@
     stopCurrent();
     const tab = currentTab();
     $('#hubGroups').innerHTML = reviewHtml() + cefrSummaryHtml() +
-      '<div class="hub-find"><input id="hubSearch" type="search" autocomplete="off" maxlength="40" placeholder="Zoek een onderwerp: zou, er, kleding, passief ..." aria-label="Zoek een onderwerp"></div>' +
       '<div id="hubPanel"></div>';
     renderPanel();
     show('hub');
@@ -1162,17 +1162,23 @@
   // the hub tab to show (games.hubTab), Werk hieraan when it is unknown
   function currentTab() { return 'werk'; } // one view: Werk hieraan has every card
   const norm = t => String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-  function renderPanel() {
-    const q = norm(($('#hubSearch') || {}).value || '').trim(), panel = $('#hubPanel');
+  // the search box sits under the filters: typing fills only #hubHits (the box keeps its focus), the list hides meanwhile
+  function searchPanel() {
+    const q = norm(($('#hubSearch') || {}).value || '').trim(), box = $('#hubHits'); if (!box) return;
     $('#hubGroups').classList.toggle('searching', !!q);
-    if (q) {
-      const hits = SKILLS.flatMap(gr => gr.rows.filter(r => norm([r.title, r.sub, ...r.parts.map(ref => (partOf(ref).t || {}).label || '')].join(' ')).includes(q)));
-      panel.innerHTML = hits.length ? '<ul class="sk-list">' + hits.map(skillRowHtml).join('') + '</ul>' : '<p class="hc-note">Niets gevonden voor "' + esc(q) + '".</p>';
-      fillFocusSeen();
+    if (!q) { box.innerHTML = ''; return; }
+    const hits = SKILLS.flatMap(gr => gr.rows.filter(r => norm([r.title, r.sub, ...r.parts.map(ref => (partOf(ref).t || {}).label || '')].join(' ')).includes(q)));
+    box.innerHTML = hits.length ? '<ul class="sk-list">' + hits.map(skillRowHtml).join('') + '</ul>' : '<p class="hc-note">Niets gevonden voor "' + esc(q) + '".</p>';
+    fillFocusSeen();
+  }
+  function renderPanel() {
+    const typed = ($('#hubSearch') || {}).value || '', panel = $('#hubPanel');
+    const tab = currentTab();
+    if (tab === 'werk') {
+      panel.innerHTML = quickDrillsHtml() + hubFocusHtml() + hubCommonHtml(); fillFocusSeen();
+      if (typed) { $('#hubSearch').value = typed; searchPanel(); } else $('#hubGroups').classList.remove('searching');
       return;
     }
-    const tab = currentTab();
-    if (tab === 'werk') { panel.innerHTML = quickDrillsHtml() + hubFocusHtml() + hubCommonHtml(); fillFocusSeen(); return; }
     if (tab === 'samen') { panel.innerHTML = window.SpeelhalParty.panelHtml(); return; }
     if (tab === 'verhaal') { panel.innerHTML = window.SpeelhalStory.panelHtml(); return; }
     const gr = SKILLS.find(g => g.group === tab);
@@ -1189,7 +1195,7 @@
     document.querySelectorAll('.hub-tab').forEach(b => { const on = b === t; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
     renderPanel();
   });
-  document.addEventListener('input', e => { if (e.target.id === 'hubSearch') renderPanel(); });
+  document.addEventListener('input', e => { if (e.target.id === 'hubSearch') searchPanel(); });
   // Quick drills: vervoegen, at the top of Werk hieraan: one rule of the recipe per button, 10 quick questions
   function quickDrillsHtml() {
     const any = QUICK_DRILLS.some(q => Stats.get(q.game, q.id));
