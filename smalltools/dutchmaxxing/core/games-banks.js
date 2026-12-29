@@ -1784,7 +1784,7 @@
       }
       // every option with its English (the table under the answer), from the words these options came from
       const enOf = t => { const l = t.toLowerCase(), m = [p, ...pool].find(z => z.nl.toLowerCase() === l || bareWord(z.nl).toLowerCase() === l); return m ? m.enShort || m.en : ''; };
-      const gloss = o.map(t => [t, enOf(t) || GLOSS[glossKey(t)] || '']);
+      const gloss0 = o.map(t => [t, enOf(t) || GLOSS[glossKey(t)] || '']), gloss = gloss0.every(g => g[1]) ? gloss0 : undefined;
       // spell: the options show with letters missing; after the right pick you type the word in full (up to four words)
       // receptief: a word you only need to recognise, so no spelling step and it never turns into a typed question
       const target = inSentence ? a : bareWord(a), spell = !p.receptief && /\p{L}{4}/u.test(target) && target.split(/\s+/).length <= 4 ? target : null;
@@ -2864,7 +2864,8 @@
     // a verb form that is in no list: the English of its verb, with the tense (antwoordden = to answer, imperfectum)
     const vfEn = o => { const v = verbForm(o), e = v && GLOSS[glossKey(v.inf)]; return e ? e + ' (' + v.kind + ')' : ''; };
     const rows = opts.map(o => [o, passive && PASS[o.toLowerCase()] || GLOSS[glossKey(o)] || vfEn(o) || '']);
-    if (rows.filter(r => r[1]).length >= 2) it.gloss = rows.map(r => [r[0], r[1] || '']);
+    // only a full table: a row without English reads as a mistake
+    if (rows.every(r => r[1])) it.gloss = rows;
   }
 
   // Zwaar (type it all yourself) only where the questions are whole sentences; topics of single words or forms
