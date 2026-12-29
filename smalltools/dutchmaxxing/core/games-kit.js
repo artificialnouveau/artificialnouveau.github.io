@@ -311,9 +311,9 @@
     // not for a helper or modal verb (waren in 'waren we gegaan' is no imperfectum of zijn here)
     if (vf && /^(zijn|hebben|worden|zullen|kunnen|moeten|mogen|willen|hoeven)$/.test(vf.inf)) vf = null;
     const form = vf ? '<div class="fb-form">' + esc(vf.inf) + ' &rarr; <b>' + esc(Array.isArray(item.a) ? item.a[0] : item.a) + '</b> (' + vf.kind + ')</div>' : '';
-    return '<div class="fb-answer">' + correctHtml + '</div>' + form + (item.en ? '<div class="fb-en fb-en-top">' + esc(item.en) + '</div>' : '') + sayBtn(sayText(item)) +
+    return '<div class="fb-answer">' + correctHtml + '</div>' + form + (item.fbEn || item.en ? '<div class="fb-en fb-en-top">' + esc(item.fbEn || item.en) + '</div>' : '') + sayBtn(sayText(item)) +
       given0 + whyChoice(item, given) + (extra || '') +
-      (item.x ? '<div class="fb-x">' + dedupeX(item.x, [correctHtml, item.en, item.q]) + '</div>' : '') +
+      (item.x ? '<div class="fb-x">' + dedupeX(item.x, [correctHtml, item.fbEn || item.en, item.q]) + '</div>' : '') +
       (item.gloss && item.gloss.length ? '<table class="rule-table fb-gloss"><thead><tr><th>Nederlands</th><th>Engels</th></tr></thead><tbody>' +
         item.gloss.map(([nl, en]) => { const mine = given && typeof given === 'string' && nl.toLowerCase() === given.trim().toLowerCase() && nl !== label(item.a);
           return '<tr' + (nl === label(item.a) ? ' class="on"' : mine ? ' class="mine"' : '') + '><td><b>' + esc(nl) + '</b>' + (mine ? ' <span class="fb-mine">jouw keuze</span>' : '') + '</td><td>' + esc(en) + '</td></tr>'; }).join('') + '</tbody></table>' : '');

@@ -2288,7 +2288,7 @@
       const a = it.pick === 'zonder' ? it.zonder : it.met;
       return {
         kind: 'choice', wide: true, key: 'zb:' + it.met,
-        q: esc(it.sit) + ' Wat zeg je? ___', o: shuffle([it.met, it.zonder]), a, en: it.sit_en, noWhy: true, rule: 'Met of zonder zou? ' + name,
+        q: esc(it.sit) + ' <b>Wat zeg je?</b>', show: a, o: shuffle([it.met, it.zonder]), a, en: it.sit_en, fbEn: it.pick === 'zonder' ? it.zonder_en : it.a, noWhy: true, rule: 'Met of zonder zou? ' + name,
         x: '<ul class="x-list"><li><b>Met zou</b>: ' + esc(it.met) + ' <i>' + esc(it.a) + '</i></li><li><b>Zonder zou</b>: ' + esc(it.zonder) + ' <i>' + esc(it.zonder_en) + '</i></li>' +
           '<li>' + (it.pick === 'zonder' ? '<b>Hier zonder zou</b>: het is zeker, gewoon of direct, dus geen zou nodig.' : '<b>Hier met zou</b>: ' + esc(name) + '. ' + why) + '</li></ul>',
       };
