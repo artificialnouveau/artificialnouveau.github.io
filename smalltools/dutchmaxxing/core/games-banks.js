@@ -2039,6 +2039,45 @@
   const learnFirst = items => items.map(it => it.kind !== 'choice' ? it : Object.assign({}, it, { grad: true, eng: 'choice', typed: Object.assign({}, it, { eng: 'typ' }) }));
   // a preposition typed in a sentence (vz_tekst): the verb underlined instead of '(zeggen ...)' after it, the answer underlined
   // with it, and a table of this verb with its preposition and the other prepositions it really takes (zeggen tegen / over)
+  // er / daar + voorzetsel and similar questions: the verb (with its fixed preposition) underlined in the sentence, its meaning
+  // beside it, like the preposition questions. The verb comes from the explanation (<b>rekenen op</b>, Het werkwoord is
+  // <b>hopen op</b>); the meaning is in English only, so it never gives the Dutch preposition away
+  const PREP_RE = new RegExp('^(.+?)\\s(' + ['aan', 'achter', 'bij', 'door', 'in', 'met', 'na', 'naar', 'om', 'onder', 'op', 'over', 'tegen', 'tot', 'uit', 'van', 'voor', 'zonder'].join('|') + ')$');
+  // no verb in the explanation: the preposition from the answer (erop, daarmee, op hem, mee) and the verb + preposition from
+  // the list whose words all stand in the sentence (Ja, ik wacht ___ with erop: wachten op)
+  function phraseFromAnswer(it, tail) {
+    const a = String(Array.isArray(it.a) ? it.a[0] : it.a).toLowerCase().trim();
+    let prep = (/^(?:er|daar|waar)(\w+)$/.exec(a) || [])[1] || a.split(/\s+/)[0];
+    const norm = x => x === 'mee' ? 'met' : x === 'toe' ? 'tot' : x;
+    prep = norm(prep);
+    if (!PREP_RE.test('x ' + prep)) prep = norm(((/\b(?:er|daar)(aan|bij|door|in|mee|naar|om|op|over|tegen|toe|uit|van|voor)\b/i.exec(tail) || [])[1] || '').toLowerCase()); // Ik geniet ervan ___ (om)
+    if (!PREP_RE.test('x ' + prep)) return null;
+    let best = null;
+    for (const k of Object.keys(PREP_EN)) {
+      if (!k.endsWith(' ' + prep) || /^zich /.test(k) && !/\b(me|je|zich|ons)\b/.test(tail)) continue;
+      const own = k.split(/\s+/).slice(0, -1).filter(w => !PREP_SKIP.has(w) && w.length > 1);
+      const und = own.length && prepSentence({ phrase: k, prep, example: tail.replace('___', '§'), gap: true });
+      const n = und ? (und.match(/q-verb/g) || []).length : 0;
+      if (n >= own.length && (!best || own.length > best.n)) best = { k, n: own.length };
+    }
+    return best && best.k;
+  }
+  function focusVerb(items) {
+    return items.map(it => {
+      if (typeof it.q !== 'string' || /<|q-hint/.test(it.q) || !/___/.test(it.q)) return it;
+      const bs = [...String(it.x || '').matchAll(/<b>([^<]{3,40})<\/b>/g)].map(m => m[1].replace(/\s*=.*$/, '').trim().toLowerCase());
+      const m = /^(.*?[?!.:]\s+)?([^?!.:]*___.*)$/.exec(it.q), head = m && m[1] || '', tail = m ? m[2] : it.q;
+      const phrase = bs.find(b => PREP_RE.test(b) && b.split(' ').length <= 4) || phraseFromAnswer(it, tail); if (!phrase) return it;
+      const [, base, prep] = PREP_RE.exec(phrase), c = COMBOS[base] || {};
+      const xm = new RegExp('<b>' + phrase.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?:\\s*=\\s*([^<]+))?</b>\\s*(?:\\(([^)]+)\\)|=\\s*([^<.;]+))?', 'i').exec(it.x || '');
+      let en = (xm && (xm[1] || xm[2] || xm[3]) || PREP_EN[phrase] || (c[prep] && c[prep].en) || '').trim();
+      // the sentence may hold a question and an answer (Wacht je op de bus? Ja, ik wacht ___.): underline in the part with the gap
+      if (phrase === 'zorgen voor' && /\bdat\b/.test(tail + ' ' + (it.a || ''))) en = 'to make sure'; // ervoor zorgen dat, not to take care of
+      const und = prepSentence({ phrase, prep, example: tail.replace('___', '§'), gap: true });
+      if (!und || !/q-verb/.test(und)) return en ? Object.assign(it, { q: esc(it.q) + ' <span class="q-hint">' + esc(en) + '</span>', html: true }) : it;
+      return Object.assign(it, { q: esc(head) + und + (en ? ' <span class="q-hint">' + esc(en) + '</span>' : ''), html: true });
+    });
+  }
   function vzTekstItems(list, prefix) {
     return writeItems(list, prefix).map(it => {
       const m = /\s*\(([^()]*?)\s*\.\.\.\)\s*$/.exec(it.q), prep = String(it.a[0] || '').trim();
@@ -2663,12 +2702,12 @@
     { id: 'er', group: 'Zinnen', engine: 'choice', title: 'Er-keuze', sub: 'Use er: there is, erop / eraan / ermee, ik heb er twee, ik ben er geweest, and when to say hem / het / ze or op hem instead',
       topics: [
         { id: 'er-of-niet', label: 'Er of niets', build: d => chooseItems(d.gram.er_of_niet, 'ern', ['er', '-']) },
-        { id: 'er-vz', label: 'Er + voorzetsel', zelf: d => zelfItems(d.gram.zelf_er, 'zer'), build: d => chooseItems(d.gram.er_vz, 'ervz') },
-        { id: 'verwijzen', label: 'Hem, het, ze of er?', build: d => chooseItems(d.gram.er_verwijzen, 'erv') },
+        { id: 'er-vz', label: 'Er + voorzetsel', zelf: d => zelfItems(d.gram.zelf_er, 'zer'), build: d => focusVerb(chooseItems(d.gram.er_vz, 'ervz')) },
+        { id: 'verwijzen', label: 'Hem, het, ze of er?', build: d => focusVerb(chooseItems(d.gram.er_verwijzen, 'erv')) },
         { id: 'er-getal', label: 'Er bij getal en plaats', build: d => chooseItems(d.gram.er_getal_plaats, 'ergp') },
-        { id: 'daar-vz', label: 'Daar + voorzetsel: daarmee, daarop, daarna', build: d => chooseItems(L(d.gram.daar_vz), 'dvz') },
-        { id: 'om-dat', label: 'Er + voorzetsel: om of dat? Ik geniet ervan om, wij zorgen ervoor dat', build: d => chooseItems(L(d.gram.om_dat_h3), 'od3') },
-        { id: 'er-dat', label: 'Er + voorzetsel + dat-zin: erop dat, ervoor zorgen dat', build: d => chooseItems(L(d.gram.er_dat), 'erd') },
+        { id: 'daar-vz', label: 'Daar + voorzetsel: daarmee, daarop, daarna', build: d => focusVerb(chooseItems(L(d.gram.daar_vz), 'dvz')) },
+        { id: 'om-dat', label: 'Er + voorzetsel: om of dat? Ik geniet ervan om, wij zorgen ervoor dat', build: d => focusVerb(chooseItems(L(d.gram.om_dat_h3), 'od3')) },
+        { id: 'er-dat', label: 'Er + voorzetsel + dat-zin: erop dat, ervoor zorgen dat', build: d => focusVerb(chooseItems(L(d.gram.er_dat), 'erd')) },
       ] },
     { id: 'zinnenbouwer', group: 'Zinnen', engine: 'build', title: 'Zinnenbouwer', sub: 'Put the blocks in order: word order, split er, het / er / preposition, separable verbs, want / omdat / daarom',
       topics: [
@@ -2828,9 +2867,9 @@
         { id: 'formeel', label: 'Formeel vragen en schrijven: Zou u mij kunnen vertellen, Naar aanleiding van', build: words(d => bankPairs(L(d.phrases).filter(p => p.cat === 'formal'), 'phf')) },
         { id: 'verbinden', label: 'Verbindingswoorden in een zin: zodra, terwijl, tenzij', build: words(d => bankPairs(L(d.phrases).filter(p => p.cat === 'connectors'), 'phc')) },
         { id: 'chattaal', label: 'Chattaal: ff, idd, mss, sws, m\'n (en hoe je het netjes zegt)', build: d => chooseItems(L(d.gram.chattaal), 'cht') },
-        { id: 'afhangen-eens', label: 'Het hangt ervan af, ik ben het ermee eens, akkoord gaan, afspreken', zelf: d => zelfItems(d.gram.zelf_afh_eens, 'zafh'), build: d => chooseItems(L(d.gram.afh_eens), 'afh') },
+        { id: 'afhangen-eens', label: 'Het hangt ervan af, ik ben het ermee eens, akkoord gaan, afspreken', zelf: d => zelfItems(d.gram.zelf_afh_eens, 'zafh'), build: d => focusVerb(chooseItems(L(d.gram.afh_eens), 'afh')) },
         { id: 'het-er-uitdr', label: 'Het redden, het opgeven, er goed uitzien: vaste uitdrukkingen met het en er', zelf: d => zelfItems(d.gram.zelf_het_er, 'zher'), build: d => chooseItems(L(d.gram.het_er_uitdr), 'her') },
-        { id: 'vz-of-niet', label: 'Met of zonder voorzetsel? Ik zie de hond, ik kijk naar de hond', build: d => chooseItems(L(d.gram.vz_of_niet_h3), 'vzn') },
+        { id: 'vz-of-niet', label: 'Met of zonder voorzetsel? Ik zie de hond, ik kijk naar de hond', build: d => focusVerb(chooseItems(L(d.gram.vz_of_niet_h3), 'vzn')) },
         { id: 'vaste-paren', label: 'Vaste paren: wikken en wegen, voor dag en dauw', build: d => chooseItems(L(d.gram.vaste_paren_h3), 'vp3') },
         { id: 'ter-ten', label: 'Ter of ten? Ter vergelijking, ten gevolge van, ten noorden van', build: d => chooseItems(L(d.gram.ter_ten), 'ttn') },
         { id: 'oude-naamval', label: 'Oude naamvalsvormen: ten einde raad, uit den boze, op den duur', build: d => chooseItems(L(d.gram.oude_naamval), 'onv') },
@@ -2894,7 +2933,7 @@
         { id: 'is-was', label: 'Is of was, zijn of waren?', build: d => isWasItems(L(d.gram.is_was)) },
         { id: 'reageer-h2', label: 'Herschrijf en reageer met het woord', build: d => writeItems(L(d.gram.reageer_h2), 'rg2') },
         { id: 'reageer-h3', label: 'Reageer met het woord', build: d => writeItems(L(d.gram.reageer_h3), 'rg3') },
-        { id: 'het-er', label: 'Het of er, dat of daar: Ik probeer het, Ik wacht erop, Daar wacht ik op', build: d => writeItems(L(d.gram.het_er_dat_daar), 'hed') },
+        { id: 'het-er', label: 'Het of er, dat of daar: Ik probeer het, Ik wacht erop, Daar wacht ik op', build: d => focusVerb(writeItems(L(d.gram.het_er_dat_daar), 'hed')) },
         { id: 'h1-voorzetsels', label: 'Het voorzetsel in een zin', build: d => vzTekstItems(L(d.gram.vz_tekst_h1), 'vzt1') },
         { id: 'h1-vorm', label: 'Verleden tijd of deelwoord?', build: d => writeItems(L(d.gram.vorm_h1), 'vm1') },
         { id: 'h2-voorzetsels', label: 'Het voorzetsel in een zin', build: d => vzTekstItems(L(d.gram.vz_tekst_h2), 'vzt2') },
