@@ -217,13 +217,20 @@
   // BUILD: put word blocks in the right order
   // ======================================================================
   // Sentence builder feedback: which block is in the wrong place, and where it belongs
-  const NIET_RULE = 'Niet staat <b>na</b> het vervoegde werkwoord, een bepaald object (het boek) en tijd (morgen), en <b>v&oacute;&oacute;r</b> het deelwoord of de infinitief aan het eind, een voorzetsel(groep) en een bijvoeglijk naamwoord.';
+  // niet: one short reason, based on the word that follows it in the right sentence
+  function nietReason(correct, ci) {
+    const after = correct[ci + 1];
+    if (!after) return 'Niet staat achteraan: je zegt nee tegen de hele actie.';
+    if (ci + 1 === correct.length - 1 && PREP_WORDS.test(after))
+      return '<b>' + esc(after) + '</b> hoort bij het werkwoord en staat altijd achteraan. Niet komt vlak ervóór.';
+    return 'Niet staat vlak vóór <b>' + esc(after) + '</b>: daar zeg je nee tegen.';
+  }
   const PREP_WORDS = /^(mee|over|op|aan|in|voor|van|tegen|toe|naar|met|uit|bij|om|naartoe)$/i;
   // why a word sits where it sits (only for the words that have a clear rule)
-  function orderReason(w) {
+  function orderReason(w, correct, ci) {
     if (/^het$/i.test(w)) return '<b>het</b> staat vlak na het werkwoord (en het onderwerp), nog v&oacute;&oacute;r er en niet.';
     if (/^er$/i.test(w)) return '<b>er</b> staat vlak na het werkwoord (en het onderwerp); alleen het gaat ervóór.';
-    if (/^niet$/i.test(w)) return NIET_RULE;
+    if (/^niet$/i.test(w)) return correct ? nietReason(correct, ci) : '';
     if (/^eens$/i.test(w)) return '<b>eens</b> hoort bij het werkwoord (het eens zijn) en staat aan het eind, na het voorzetsel.';
     if (PREP_WORDS.test(w)) return 'Het <b>voorzetsel</b> (' + esc(w) + ') staat achteraan: na de rest van het midden, vlak v&oacute;&oacute;r eens of het laatste werkwoord.';
     return '';
@@ -243,7 +250,7 @@
         const before = correct[ci - 1], after = correct[ci + 1];
         const where = before && after ? 'tussen <b>' + esc(before) + '</b> en <b>' + esc(after) + '</b>'
           : after ? 'v&oacute;&oacute;r <b>' + esc(after) + '</b>' : 'na <b>' + esc(before) + '</b>, aan het eind';
-        const why = orderReason(w);
+        const why = orderReason(w, correct, ci);
         return box('<b>' + esc(w) + '</b> staat op de verkeerde plek: het hoort ' + where + '.' + (why ? '<br>' + why : ''));
       }
     }
@@ -254,7 +261,7 @@
     for (let i = 0; i < n - 1; i++) {
       const x = correct[i], y = correct[i + 1];
       if (pos(x) > pos(y)) {
-        const why = [orderReason(x), orderReason(y)].find(r => r && !seen.has(r)) || '';
+        const why = [orderReason(x, correct, i), orderReason(y, correct, i + 1)].find(r => r && !seen.has(r)) || '';
         if (why) seen.add(why);
         pairs.push('<li><b>' + esc(x) + '</b> komt v&oacute;&oacute;r <b>' + esc(y) + '</b>' + (why ? ': ' + why : '.') + '</li>');
       }
