@@ -1729,8 +1729,22 @@
     }
     return sc;
   }
+  // a word that is the same in English (warm, tolerant, de norm) is no question; one spelled almost the same (creatief,
+  // optimistisch) is typed straight away, so the spelling is the test and there is no choice that gives it away
+  function cognate(p) {
+    const nl = bareWord(String(p.nl || '')).toLowerCase().replace(/\(e\)$/, '');
+    const ens = String(p.en || '').replace(/\([^)]*\)/g, ' ').toLowerCase().split(/[\/,;]/).map(e => e.trim().replace(/^(to|a|an|the)\s+/, '').trim()).filter(Boolean);
+    if (ens.includes(nl)) return 'same';
+    if (nl.length < 5 || /\s/.test(nl)) return null;
+    const close = (a, b) => { // share of letters in the same order (longest common subsequence)
+      const m = Array(b.length + 1).fill(0);
+      for (const ch of a) { let prev = 0; for (let j = 1; j <= b.length; j++) { const t = m[j]; m[j] = ch === b[j - 1] ? prev + 1 : Math.max(m[j], m[j - 1]); prev = t; } }
+      return 2 * m[b.length] / (a.length + b.length);
+    };
+    return ens.some(e => close(nl, e) >= 0.85) ? 'near' : null;
+  }
   function wordQuestions(pairs, use, verbs, vsSets) {
-    return pairs.map(p => {
+    return pairs.filter(p => cognate(p) !== 'same').map(p => {
       const u = use && use[p.nl];
       if (u) { p.use = typeof u === 'string' ? u : u.use; p.lit = u.lit; }
       const kind = wordKind(p), w = bareWord(p.nl);
@@ -1779,6 +1793,7 @@
         a: [g.surface], show: g.surface, x: x + ((vsSets || []).some(st => st.words.some(z => (z.m || [z.w]).some(m => m.toLowerCase() === p.nl.toLowerCase()))) ? vsHtml([p], vsSets) : ''), en: enShown(g.q, p.example, p.exampleEn),
         hint: 'Welk Nederlands woord hoort op de lege plek? De betekenis staat tussen haakjes.', placeholder: 'Typ wat er op de lege plek hoort...',
       } : Object.assign({}, p, { eng: 'typ', pair: p, x: x + exLine, order: KIND_ORDER.indexOf(kind) });
+      if (cognate(p) === 'near') return typed; // almost the same as the English: type it, spelling is the test
       // the wrong options: look-alikes first (the hardest), else other words of the same kind from the same list
       let pool = others;
       // its twin (daarna for nadat, voordat for daarvoor) is always one of the wrong options
