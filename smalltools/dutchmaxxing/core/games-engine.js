@@ -465,16 +465,19 @@
   };
   // the word an item is about, for the a-z split (the key holds it: voc:aanraken, imp:eten)
   const sortText = it => String(it.key || '').replace(/^[^:]*:/, '').replace(/^(de|het|zich|een) /i, '').replace(/^[^a-zà-ÿ]+/i, '').toLowerCase();
-  // themes by meaning (data/themes.json: word -> theme id), so a part is about one subject
+  // themes by meaning (data/themes.json: word -> theme id), so a part is about one subject. A chapter (h1 ...) has its own
+  // themes (chapters.h4: Migratie en integratie, Grafieken en cijfers ...), so its parts are about that chapter
   let THEMES = null;
+  const themeSet = t => { const words = new Map(); Object.entries(t.words || {}).forEach(([w, id]) => words.set(w.toLowerCase(), id)); return { names: t.names || {}, order: Object.keys(t.names || {}), words }; };
   const themesReady = () => THEMES ? Promise.resolve(THEMES) : fetchJSON('data/themes.json').then(t => {
-    const words = new Map(); Object.entries(t.words || {}).forEach(([w, id]) => words.set(w.toLowerCase(), id));
-    return (THEMES = { names: t.names || {}, words });
-  }).catch(() => (THEMES = { names: {}, words: new Map() }));
+    const set = themeSet(t); set.order = THEME_ORDER; set.chapters = {};
+    Object.entries(t.chapters || {}).forEach(([ch, c]) => { set.chapters[ch] = themeSet(c); });
+    return (THEMES = set);
+  }).catch(() => (THEMES = Object.assign(themeSet({}), { chapters: {} })));
   const bare = w => String(w || '').replace(/<[^>]+>/g, '').replace(/_/g, ' ').replace(/\s*\(.*?\)\s*/g, ' ').replace(/[.,!?;:"']/g, '').trim().toLowerCase();
-  function themeOf(it) {
-    if (!THEMES || !THEMES.words.size) return null;
-    const W = THEMES.words, p = it.pair || (it.typed && it.typed.pair) || {};
+  function themeOf(it, set) {
+    if (!set || !set.words.size) return null;
+    const W = set.words, p = it.pair || (it.typed && it.typed.pair) || {};
     const key = String(it.key || '').replace(/^[^:]*:/, '');
     const hint = (/q-hint">\(([^,)<]+)/.exec(it.q || '') || [])[1], bold = (/<b>([^<]+)<\/b>/.exec(it.x || '') || [])[1];
     for (const c of [p.nl, key, hint, bold, it.show, Array.isArray(it.a) ? it.a[0] : it.a]) {
@@ -487,19 +490,26 @@
   const RULE_FIRST = new Set(['combinaties', 'schrijven']);
   const THEME_ORDER = ['4', '3', '2', '11', '1', '7', '5', '6', '8', '9', '10', '12'];
   const cutLabs = labs => labs.join(' · ');
-  function deelGroups(items, data, gid) {
-    // first choice: themes by meaning, when nearly every item has one
-    if (!RULE_FIRST.has(gid)) {
-      const th = items.map(themeOf);
-      if (th.filter(x => x != null).length >= items.length * 0.75) {
-        const m = new Map(); items.forEach((it, i) => { const k = th[i] != null ? (THEMES.names[th[i]] || 'Overige') : 'Overige'; (m.get(k) || m.set(k, []).get(k)).push(it); });
-        return m;
-      }
+  // the theme set that covers nearly every item: the chapter's own first, then the general one
+  function themeGroups(items, chapter) {
+    for (const set of [THEMES.chapters[chapter], THEMES]) {
+      const th = items.map(it => themeOf(it, set));
+      if (!set || th.filter(x => x != null).length < items.length * 0.75) continue;
+      const m = new Map(); items.forEach((it, i) => { const k = th[i] != null ? (set.names[th[i]] || 'Overige') : 'Overige'; (m.get(k) || m.set(k, []).get(k)).push(it); });
+      const rank = lab => { const i = set.order.indexOf(Object.keys(set.names).find(k => set.names[k] === lab)); return i < 0 ? 99 : i; };
+      return new Map([...m].sort((a, b) => rank(a[0]) - rank(b[0])));
     }
+    return null;
+  }
+  function deelGroups(items, data, gid, chapter) {
+    // first choice: themes by meaning, when nearly every item has one
+    const th = !RULE_FIRST.has(gid) && themeGroups(items, chapter);
+    if (th) return th;
     const rules = items.map(it => String(it.rule || '').replace(/<[^>]+>/g, '').trim());
     const nRules = new Set(rules).size;
     if (nRules >= 2 && nRules <= items.length / 4) {
-      const m = new Map(); items.forEach((it, i) => { const k = rules[i] || 'overige'; (m.get(k) || m.set(k, []).get(k)).push(it); }); return m;
+      const m = new Map(); items.forEach((it, i) => { const k = rules[i] || 'overige'; (m.get(k) || m.set(k, []).get(k)).push(it); });
+      return new Map([...m].sort((a, b) => a[0].localeCompare(b[0], 'nl')));
     }
     // word lists: by word type (from the word itself or from the vocabulary)
     const vpos = new Map(); (data.vocab || []).forEach(v => { if (v.nl && !vpos.has(v.nl.toLowerCase())) vpos.set(v.nl.toLowerCase(), v.tags || []); });
@@ -514,7 +524,7 @@
     };
     const m = new Map(); items.forEach(it => { const k = POS_LAB[posOf(it)]; (m.get(k) || m.set(k, []).get(k)).push(it); });
     // one word type that has nearly everything (a verb drill): no split by word type
-    return m.size > 1 && Math.max(...[...m.values()].map(l => l.length)) < items.length * 0.9 ? m : new Map([['', items]]);
+    return m.size > 1 && Math.max(...[...m.values()].map(l => l.length)) < items.length * 0.9 ? new Map([...m].sort((a, b) => a[0].localeCompare(b[0], 'nl'))) : new Map([['', items]]);
   }
   // delen: [{ lab, grp, items, keys }]; a big subtopic gives its own group of delen, small subtopics are packed together
   function cardDelen(row, data) {
@@ -525,7 +535,7 @@
       const { g, t } = partOf(ref); if (!t) return;
       let items = []; try { items = itemsFor(g, data, t.id); } catch (e) {}
       items = items.filter(it => it.kind !== 'opdracht' && !seen.has(it.key) && seen.add(it.key));
-      if (items.length) { total += items.length; topics.push({ lab: shortLab(t, g.id), gid: g.id, ref: g.id + '/' + t.id, items }); }
+      if (items.length) { total += items.length; topics.push({ lab: shortLab(t, g.id), gid: g.id, ref: g.id + '/' + t.id, chapter: (/^(h\d)/.exec(t.id) || [])[1], items }); }
     });
     const delen = [];
     if (total > DEEL_FROM) {
@@ -540,9 +550,8 @@
         flush();
         const items = tp.items.slice().sort((a, b) => (a.key < b.key ? -1 : a.key > b.key ? 1 : 0));
         const units = [];
-        // related themes sit next to each other, so small ones that are put together still belong together
-        const rank = lab => { const i = THEME_ORDER.indexOf(Object.keys(THEMES ? THEMES.names : {}).find(k => THEMES.names[k] === lab)); return i < 0 ? (lab === 'Overige' ? 99 : 50) : i; };
-        [...deelGroups(items, data, tp.gid)].sort((a, b) => rank(a[0]) - rank(b[0]) || a[0].localeCompare(b[0], 'nl')).forEach(([glab, list]) => {
+        // themes come in their own order (related ones next to each other); rules and word types alphabetically
+        [...deelGroups(items, data, tp.gid, tp.chapter)].forEach(([glab, list]) => {
           list = list.slice().sort((a, b) => sortText(a).localeCompare(sortText(b), 'nl'));
           const n = Math.ceil(list.length / DEEL_MAX), size = Math.ceil(list.length / n);
           for (let k = 0; k < n; k++) {
