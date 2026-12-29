@@ -132,6 +132,7 @@
   Session.prototype.wrong = function (item, given, keepHeart, opt) {
     opt = opt || {};
     this.streak = 0; if (!keepHeart) this.hearts--;
+    if (this.hearts <= 0 && this.outAt == null) this.outAt = this.count().n; // the question where the lives ran out
     if (this.cover) Cover.mark(this.cover, item.key);
     if (isWordItem(item)) WordLvl.mark(item.key, false);
     ItemHist.mark(this, item.key, false);
@@ -146,12 +147,12 @@
   };
   // A mistake comes back in the same round: about 3 questions later, and once more near the end (wrong again: once more
   // 3 later, at most 3 times). Getting it right soon after a mistake is what makes it stick.
-  const NO_RETRY = new Set(['contrast', 'opdracht', 'lezen']);
+  const NO_RETRY = new Set(['opdracht']); // an exam task you check yourself: once is enough
   // a label above the question (Nog een keer, Let op het verschil, Vorige keer: ...): its own field, so q stays the question
   // (read aloud, escaped by typ) and hud() draws it
   const withTag = (it, tag, cls) => Object.assign({}, it, { tag, tagCls: cls });
   Session.prototype.again = function (item) {
-    if (!item.key || item.kind === 'set' || NO_RETRY.has(engineOf(this, item))) return;
+    if (!item.key || NO_RETRY.has(engineOf(this, item))) return;
     this.retries = this.retries || {};
     const n = this.retries[item.key] || 0; if (n >= 3) return;
     this.retries[item.key] = n + 1;
@@ -182,6 +183,7 @@
   // repeats (extra: Nog een keer, a look-alike from outside the round) are not counted: n is the real question you are on
   Session.prototype.count = function () {
     const real = this.items.filter(it => !it.extra).length;
+    if (this.outAt != null) return { n: this.outAt, real }; // lives gone: you stay at the question where they ran out
     return { n: Math.max(1, Math.min(this.items.slice(0, this.i + 1).filter(it => !it.extra).length, real)), real };
   };
   // engines schedule their next question with timers; a session that was left (stopCurrent) never moves on,
@@ -189,7 +191,9 @@
   Session.prototype.advance = function () {
     if (this.stopped) return false;
     this.i++;
-    if (this.hearts <= 0 || this.i >= this.items.length) { endGame(); return false; }
+    // lives gone: no new questions, but the repeats of your mistakes still come before the results
+    if (this.hearts <= 0) while (this.i < this.items.length && !this.items[this.i].again) this.i++;
+    if (this.i >= this.items.length) { endGame(); return false; }
     hud();
     // the next item may need another engine (a card round, or a contrast set in a mix): swap engines and let the new one set up
     if (engineOf(this, this.items[this.i]) !== engineOf(this, this.items[this.i - 1]) ||
@@ -198,7 +202,7 @@
     return true;
   };
 
-  Feedback.final = () => !!(current && current.S && (current.S.hearts <= 0 || current.S.i >= current.S.items.length - 1));
+  Feedback.final = () => { const S = current && current.S; if (!S) return false; const rest = S.items.slice(S.i + 1); return S.hearts <= 0 ? !rest.some(it => it.again) : !rest.length; };
   function hud() {
     if (!current) return;
     const S = current.S;
@@ -1102,7 +1106,7 @@
       '<div><h2>' + (!total ? 'Gestopt' : S.hearts <= 0 ? 'Game over' : stars === 3 ? 'Perfect!' : 'Goed gedaan!') + '</h2>' +
       '<div class="stars">' + [0, 1, 2].map(i => '<span class="star' + (i < stars ? ' on' : '') + '"></span>').join('') + '</div>' +
       // the round stopped early: say why, so 8/18 at the top makes sense
-      (S.hearts <= 0 && total && S.count().n < S.count().real ? '<p class="end-why">Je levens waren op na vraag ' + S.count().n + ' van de ' + S.count().real + '. De vragen die je niet kreeg, komen in een volgende ronde.</p>' : '') +
+      (S.outAt != null && total && S.outAt < S.count().real ? '<p class="end-why">Je levens waren op na vraag ' + S.outAt + ' van de ' + S.count().real + '. De vragen die je niet kreeg, komen in een volgende ronde.</p>' : '') +
       '</div></div>' +
       '<div class="end-stats"><div><b>' + (total ? Math.round(pct * 100) + '%' : '&ndash;') + '</b><span>' + (total ? 'goed' : 'geen antwoorden, telt niet mee') + '</span></div>' +
       '<div><b>' + log.filter(l => l.ok).length + ' van ' + total + '</b><span>vragen goed</span></div><div><b>' + S.bestStreak + '</b><span>langste reeks</span></div></div>' +
