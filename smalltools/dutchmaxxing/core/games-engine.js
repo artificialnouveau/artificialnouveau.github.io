@@ -74,7 +74,7 @@
   };
   // how well you know each word (games.wordlvl = { key: n }): +1 for a right answer without a hint, back to 0 after a mistake.
   // 0-1: choose (and spell); 2-3: type it, with a hint if you want; 4+: type it, no hint (zit erin)
-  const WORD_TYPE = 2, WORD_KNOWN = 4, COVER_ROUND = 20, CARD_ROUND = 20, NEW_N = 10; // a card round: 20 questions, 10 new and 10 to repeat
+  const WORD_TYPE = 2, WORD_KNOWN = 4, CARD_ROUND = 20, NEW_N = CARD_ROUND / 2, COVER_ROUND = CARD_ROUND; // every round: 20 questions, 10 new and 10 to repeat
   const WordLvl = {
     all() { return store.get('games.wordlvl', {}); },
     get(k) { return this.all()[k]; },
@@ -686,7 +686,6 @@
       return (t.keepOrder ? itemsFor(g, data, t.id) : shuffle(itemsFor(g, data, t.id))).map(it => Object.assign(it, { gameId: g.id, engine: it.kind === 'set' ? 'contrast' : g.engine }));
     };
     // a group test spreads over the cards first (a card with 15 topics does not take over), then over each card's topics
-    const N = test ? TEST_N[testKind] : 15;
     const oneTask = l => (l[0] && l[0].engine === 'opdracht' ? l.slice(0, 1) : l); // one exam task, so the round keeps its length
     let lists = (test && testKind === 'groep' ? test.rows.map(r => takeTurns(r.parts.map(partList).map(oneTask).filter(l => l.length), 99)) : row.parts.map(partList).map(oneTask)).filter(l => l.length);
     // one part (deel) of a big card: only its questions
@@ -694,7 +693,7 @@
     const dl = !test && deel ? cardDelen(row, data)[deel - 1] : null;
     if (deel && !dl) { location.hash = '#/'; return; }
     if (dl) lists = lists.map(l => l.filter(it => dl.keys.has(it.key))).filter(l => l.length);
-    // a word list card: 15 words per round, words you have not had yet first
+    // a word list card: COVER_ROUND words per round, half you have not had yet (most frequent first), half to repeat
     const cover = !test && row.cover;
     let out;
     if (cover) {
@@ -706,7 +705,7 @@
       const lv = WordLvl.all(), fresh = shuffle(all.filter(it => !have.has(it.key))).sort((x, y) => FREQ_ORDER(x) - FREQ_ORDER(y)), old = shuffle(all.filter(it => have.has(it.key))).sort((x, y) => (lv[x.key] || 0) - (lv[y.key] || 0)); // then the weakest words
       const nf = Math.min(fresh.length, Math.max(NEW_N, per - old.length)); // 10 new and 10 to repeat; too few of one: more of the other
       out = fresh.slice(0, nf).concat(old.slice(0, per - nf));
-    } else if (test) out = takeTurns(lists, N);
+    } else if (test) out = takeTurns(lists, TEST_N[testKind]);
     else {
       // a card round: 10 questions you never had (spread over the card's parts) and 10 you had, the weakest first
       // (wrong last time, then most often wrong); a question you get wrong comes back later in the round as well
@@ -977,7 +976,6 @@
   const TABS = [{ id: 'werk', label: 'Werk hieraan' }, ...SKILLS.map(gr => ({ id: gr.group, label: gr.group })), { id: 'verhaal', label: 'Verhaal' }, { id: 'samen', label: 'Samen spelen' }];
   function renderHub() {
     stopCurrent();
-    const tab = currentTab();
     $('#hubGroups').innerHTML = reviewHtml() + cefrSummaryHtml() +
       '<div id="hubPanel"></div>';
     renderPanel();
@@ -1037,8 +1035,9 @@
     if (current && current.engine) current.engine.stop();
     if (liveEngine) { liveEngine.stop(); liveEngine = null; }
     current = null;
-    const fb = $('#feedback'); fb.hidden = true; fb.innerHTML = ''; Feedback.go = null;
+    clearFeedback();
   }
+  function clearFeedback() { const fb = $('#feedback'); fb.hidden = true; fb.innerHTML = ''; Feedback.go = null; }
 
   // a round: half questions you never had (taken in turn from each list), half you had, the weakest first
   // (wrong last time, then most often wrong); too few of one kind: more of the other
@@ -1144,7 +1143,7 @@
     // the round is over: timers it still had waiting (the next question, a feedback card) must not fire on the end screen
     // or on the hub after it (they used to bring the game back, so ← Speelhal needed a second click)
     S.stopped = true;
-    { const fb = $('#feedback'); fb.hidden = true; fb.innerHTML = ''; Feedback.go = null; }
+    clearFeedback();
     const log = S.log.filter(l => !l.item.extra), total = log.length, pct = total ? log.filter(l => l.ok).length / total : 0; // repeats do not count
     const stars = !total ? 0 : S.hearts <= 0 ? (pct >= 0.5 ? 1 : 0) : pct >= 0.9 ? 3 : pct >= 0.7 ? 2 : 1;
     const isCard = S.game.id === 'kaart';
@@ -1504,7 +1503,7 @@
   // ---------- global input ----------
   document.addEventListener('keydown', e => {
     // the end screen: 1 = Nog een keer
-    if (e.key === '1' && !$('#end').hidden && !e.metaKey && !e.ctrlKey && !e.altKey && !/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) && $('#againBtn')) { e.preventDefault(); $('#againBtn').click(); return; }
+    if (e.key === '1' && !e.repeat && !$('#end').hidden && !e.metaKey && !e.ctrlKey && !e.altKey && !/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) && $('#againBtn')) { e.preventDefault(); $('#againBtn').click(); return; }
     if (!$('#ruleSheet').hidden) { if (e.key === 'Escape' || e.key === '?') { e.preventDefault(); closeRuleSheet(); } return; }
     if (e.key === '?' && current && !$('#stage').hidden && e.target.tagName !== 'INPUT' && e.target.tagName !== 'TEXTAREA') { e.preventDefault(); openRuleSheet(); return; }
     if (Feedback.go && !$('#stage').hidden && (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowRight') && !(e.target.closest && e.target.closest('[data-say]'))) { e.preventDefault(); Feedback.go(); return; }

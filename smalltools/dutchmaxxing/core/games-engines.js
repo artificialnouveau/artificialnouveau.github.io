@@ -451,7 +451,6 @@
       if (!also) return false;
       // say plainly that the answer is right, and which word the sentence itself uses
       const b = it.prepBase ? it.prepBase + ' ' : '';
-      if (it.gloss && it.prepBase && !it.gloss.some(g => g[0] === b + also)) it.gloss.splice(1, 0, [b + also, (it.prepEn || '') + ' (mag ook)']);
       return { note: 'Goed: ' + b + also + ' mag ook. In deze zin staat ' + b + it.a + '.' };
     }
     function answerShown(it) {

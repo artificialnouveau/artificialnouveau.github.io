@@ -1279,7 +1279,8 @@
     });
     return out;
   }
-  // type the row: imperfectum and perfectum with its helper verb (koos, heeft gekozen)
+  // type the row: imperfectum and perfectum with its helper verb (koos, heeft gekozen). The sentence is the plain verb's
+  // (uitgaan: went out), so the hint gives the plain verb's meaning, not the row's (uitgaan van = to assume)
   function onregOpNiveauItems(ch, rows, what) {
     return (rows || ONREG_OP_NIVEAU[ch] || []).map(([inf, s, p, aux, pp, en, ex]) => {
       const auxes = aux.split('/');
@@ -1287,7 +1288,7 @@
       auxes.forEach(a => [', ', ',', ' / ', '/', ' '].forEach(sep => ans.push(s + sep + a + ' ' + pp)));
       return {
         kind: 'typed', key: 'onon:' + inf, title: (ch ? 'H' + ch + ' ' : '') + (what || 'onregelmatig'),
-        q: (zinOf(inf) ? rowZin({ inf: wordHead(inf), imp_s: s, pp, aux }, { s: 'hij', k: 'hij' }, true) + ' <span class="q-hint">(' + esc(wordHead(inf)) + ' &middot; ' + esc(en) + ')</span>' + ((t => t ? '<span class="q-verb-en">' + esc(t) + '</span>' : '')(takeEn()))
+        q: (zinOf(inf) ? rowZin({ inf: wordHead(inf), imp_s: s, pp, aux }, { s: 'hij', k: 'hij' }, true) + ' <span class="q-hint">(' + esc(wordHead(inf)) + ' &middot; ' + esc((VERB_BY_INF[wordHead(inf)] || {}).en || en) + ')</span>' + ((t => t ? '<span class="q-verb-en">' + esc(t) + '</span>' : '')(takeEn()))
           : '<b>' + esc(inf) + '</b> <span class="q-hint">' + esc(en) + '</span>') +
           '<span class="q-how"><br><span class="q-hint">verleden tijd: typ het imperfectum en het perfectum met heeft of is (bv. koos, heeft gekozen)</span></span>',
         a: ans.concat(auxes.map(a => splitForm(s) + ', ' + a + ' ' + pp)), show: zinOf(inf) ? splitForm(s) + ', ' + auxes[0] + ' ... ' + pp : s + ', ' + auxes[0] + ' ' + pp,
@@ -1379,6 +1380,7 @@
   const PREP_EN = {};
   const PAST = {}; // the past forms of the vocabulary verbs that are not in the verb list (data/grammar-games.json past_forms)
   function withPast(nl) {
+    { const z = /^zich (\S+en)$/.exec(nl); if (z) { const w = withPast(z[1]); return w === z[1] ? nl : 'zich ' + w; } } // zich haasten (haastte, gehaast)
     if (/\(/.test(nl) || /\s/.test(nl) || !/en$/.test(nl)) return nl;
     if (PAST[nl]) return nl + ' (' + PAST[nl] + ')';
     const v = VERB_BY_INF[nl];
@@ -1386,7 +1388,7 @@
     const prt = [...SEP, 'rond'].filter(x => !['voor', 'door', 'over', 'onder', 'om', 'tegen', 'in'].includes(x)).find(x => nl.startsWith(x) && VERB_BY_INF[nl.slice(x.length)]), b = prt && VERB_BY_INF[nl.slice(prt.length)];
     if (b && b.imp_s && b.pp) return nl + ' (' + b.imp_s + ' ' + prt + ', ' + prt + b.pp + ')';
     // an inseparable prefix on a verb from the list (be + slaan: besloeg, beslagen; ver + leiden: verleidde, verleid)
-    const ins = ['ver', 'be', 'ont', 'her', 'mis', 'er'].find(x => nl.startsWith(x) && VERB_BY_INF[nl.slice(x.length)]), c = ins && VERB_BY_INF[nl.slice(ins.length)];
+    const ins = [...INSEP, 'mis'].filter(x => x !== 'ge').find(x => nl.startsWith(x) && VERB_BY_INF[nl.slice(x.length)]), c = ins && VERB_BY_INF[nl.slice(ins.length)];
     if (c && c.imp_s && c.pp && /^ge/.test(c.pp)) return nl + ' (' + ins + c.imp_s + ', ' + ins + c.pp.replace(/^ge/, '') + ')';
     return nl;
   }
@@ -1734,7 +1736,7 @@
   // a word that is the same in English (warm, tolerant, de norm) is no question; one spelled almost the same (creatief,
   // optimistisch) is typed straight away, so the spelling is the test and there is no choice that gives it away
   function cognate(p) {
-    const nl = bareWord(String(p.nl || '')).toLowerCase().replace(/\(e\)$/, '');
+    const nl = bareWord(String(p.nl || '')).toLowerCase();
     const ens = String(p.en || '').replace(/\([^)]*\)/g, ' ').toLowerCase().split(/[\/,;]/).map(e => e.trim().replace(/^(to|a|an|the)\s+/, '').trim()).filter(Boolean);
     if (ens.includes(nl)) return 'same';
     if (nl.length < 5 || /\s/.test(nl)) return null;
@@ -1746,7 +1748,8 @@
     return ens.some(e => close(nl, e) >= 0.85) ? 'near' : null;
   }
   function wordQuestions(pairs, use, verbs, vsSets) {
-    return pairs.filter(p => cognate(p) !== 'same').map(p => {
+    const cog = new Map(pairs.map(p => [p, cognate(p)]));
+    return pairs.filter(p => cog.get(p) !== 'same').map(p => {
       const u = use && use[p.nl];
       if (u) { p.use = typeof u === 'string' ? u : u.use; p.lit = u.lit; }
       const kind = wordKind(p), w = bareWord(p.nl);
@@ -1772,13 +1775,12 @@
       // reden and gevolg words are near synonyms among themselves (dus, daardoor, daarom): one of the same group only with another word order
       const nearSyn = o => { const c = conn && connOf(o.nl); return c && c.g === conn.g && /^(reden|gevolg)$/.test(c.g); };
       const okMeaning = o => { if (!sameMeaning(o) && !nearSyn(o)) return true; const c = conn && connOf(o.nl); return !!(nlShown && c && c.c !== conn.c && conn.c !== 'pair' && c.c !== 'pair'); };
-      const sameSlot = () => false;
       // a phrase inside another (dat valt mee / daar valt het mee) is the same expression, not a look-alike
       const neg = t => content(t, true).some(w => /^(niet|geen)$/.test(w));
       const within = (a, b) => { if (neg(a) !== neg(b)) return false; const B = new Set(content(b, true)); const A = content(a, true); return A.length > 0 && A.every(w => B.has(w)); };
       // every candidate ranked by closeness; the wrong options come from the closest few (in random order, so it varies)
       const scored = shuffle(alike).filter(o => okMeaning(o) && !(kind === 'phrase' && (within(p.nl, o.nl) || within(o.nl, p.nl))))
-        .filter(o => !sameSlot(o)).map(o => ({ o, s: closeness(p, o, kind, mates) })).sort((x, y) => y.s - x.s);
+        .map(o => ({ o, s: closeness(p, o, kind, mates) })).sort((x, y) => y.s - x.s);
       const bar = scored.length > 1 ? scored[1].s - 2 : -Infinity; // only options about as close as the second best
       const others = shuffle(scored.filter(x => x.s >= bar).slice(0, 4).map(x => x.o));
       const firstSentence = ex => { const parts = String(ex || '').replace(/<(?!br\b)[^>]+>/gi, '').split(/<br\s*\/?>|\n|\s+\/\s+|(?<=[.!?])\s+(?=[A-Z])/); return parts.find(x => gapped(x, w)) || parts[0]; }; // one sentence, so a second one cannot give the word away
@@ -1795,13 +1797,13 @@
         a: [g.surface], show: g.surface, x: x + ((vsSets || []).some(st => st.words.some(z => (z.m || [z.w]).some(m => m.toLowerCase() === p.nl.toLowerCase()))) ? vsHtml([p], vsSets) : ''), en: enShown(g.q, p.example, p.exampleEn),
         hint: 'Welk Nederlands woord hoort op de lege plek? De betekenis staat tussen haakjes.', placeholder: 'Typ wat er op de lege plek hoort...',
       } : Object.assign({}, p, { eng: 'typ', pair: p, x: x + exLine, order: KIND_ORDER.indexOf(kind) });
-      if (cognate(p) === 'near') return typed; // almost the same as the English: type it, spelling is the test
+      if (cog.get(p) === 'near') return typed; // almost the same as the English: type it, spelling is the test
       // the wrong options: look-alikes first (the hardest), else other words of the same kind from the same list
       let pool = others;
       // its twin (daarna for nadat, voordat for daarvoor) is always one of the wrong options
       const twin = (TWINS[w.toLowerCase()] || []).map(t => alike.find(o => bareWord(o.nl).toLowerCase() === t && okMeaning(o))).find(Boolean); // the first twin listed first (daarna: nadat)
       if (twin) pool = [twin, ...pool.filter(o => o !== twin)];
-      if (pool.length < 2) pool = shuffle(alike).filter(o => !sameSlot(o) && okMeaning(o) && !(kind === 'phrase' && (within(p.nl, o.nl) || within(o.nl, p.nl))));
+      if (pool.length < 2) pool = shuffle(alike).filter(o => okMeaning(o) && !(kind === 'phrase' && (within(p.nl, o.nl) || within(o.nl, p.nl))));
       // in the sentence when the word stands there as it is (de gesp); a verb in another form (draagt) is asked from the English
       const inSentence = g && g.surface.toLowerCase() === w.toLowerCase();
       pool = pool.filter(o => !synOf(p.nl, o.nl)); // a word that fits just as well is no wrong option
@@ -1817,7 +1819,7 @@
         q = g.q; // the English sentence under it underlines the word (enMark)
       } else {
         // a verb: every option with its past forms (vond uit, uitgevonden), so you learn those too
-        const vf = kind === 'verb' ? withPast : t => t;
+        const vf = kind === 'verb' || /^zich \S+en$/.test(p.nl) ? withPast : t => t; // zich haasten counts as a verb here
         a = vf(p.nl); o = [a, ...wrong.map(vf)];
         ctx = hiddenIn(p, verbs);
         // a verb: the English asks for the Dutch, the sentence under it (the form in the sentence is not the infinitive);
@@ -2046,16 +2048,15 @@
       if (!base || !prep || /\s/.test(prep)) return it;
       const q0 = (m ? it.q.slice(0, m.index) : it.q).trim(), phrase = base + ' ' + prep;
       const c = COMBOS[base] || {};
-      const en = (xb && (xb[2] || xb[3]) || PREP_EN[phrase] || PREP_EN[phrase.replace(/^zich /, '')] || (c[prep] && c[prep].en) || '').trim();
+      const en = (xb && (xb[2] || xb[3]) || PREP_EN[phrase] || (c[prep] && c[prep].en) || '').trim();
       const und = prepSentence({ phrase, prep, example: q0.replace('___', '§'), gap: true });
-      const rows = [[phrase, en]].concat(Object.keys(c).filter(k => k !== prep && c[k].en).map(k => [base + ' ' + k, c[k].en + (c[k].same ? ' (mag ook)' : '')]));
       // what the explanation adds after the combination itself (niet naar, daar + tegen = daartegen)
       const rest = String(it.x || '').replace(/^\s*<b>[^<]*<\/b>(\s*=\s*[^<.]*)?\.?\s*/, '').replace(/Leer de combinatie als één geheel\.\s*/g, '').trim();
       return Object.assign(it, {
         // the same as the other preposition questions: the sentence with the verb underlined, the meaning beside it
         q: (und || esc(q0)) + (en ? ' <span class="q-hint">' + esc(en) + '</span>' : ''), html: true, prepBase: base, prepEn: en,
         x: '<b>' + esc(phrase) + '</b>' + (en ? ' = ' + esc(en) : '') + (rest ? '<br>' + rest : ''),
-        gloss: en ? rows.filter(r => r[1]) : undefined, noGloss: !en,
+        noGloss: !en, // the table comes from prepGloss (addGloss), like the other preposition questions
         a: [...new Set([...it.a, ...Object.keys(c).filter(k => c[k].same)])], // a 'mag ook' preposition counts too
       });
     });
@@ -2172,7 +2173,7 @@
       if (PAST[w]) PAST[w].split(/[\s,]+/).forEach(f => f && forms.add(f)); // the past forms we know (stelde bloot, blootgesteld)
       const pre = PARTICLES.concat(SEP).sort((a, b) => b.length - a.length).find(x => w.startsWith(x) && w.length - x.length > 3);
       // an inseparable prefix on a known verb: ver + wijzen gives verwees, verwezen
-      const ins = ['ver', 'be', 'ont', 'her', 'er'].find(x => w.startsWith(x) && VERB_BY_INF[w.slice(x.length)]);
+      const ins = INSEP.filter(x => x !== 'ge').find(x => w.startsWith(x) && VERB_BY_INF[w.slice(x.length)]);
       if (ins) { const v = VERB_BY_INF[w.slice(ins.length)]; [v.imp_s, v.imp_p, String(v.pp || '').replace(/^ge/, '')].forEach(f => f && forms.add(ins + f)); }
       // a first part that is no particle but stands apart in the sentence: voort + komen, overeen + komen
       const suf = pre && VERB_BY_INF[w.slice(pre.length)] || ins ? null : [...Array(w.length).keys()].slice(2).map(k => w.slice(k)).find(t => t.length >= 4 && VERB_BY_INF[t]);
@@ -2977,8 +2978,9 @@
     return sep ? [v + ' (scheidbaar werkwoord)', String(en).split(' / ')[0] + ', een ander werkwoord: ' + op + ' gaat naar het eind'] : null;
   }
   function prepGloss(it) {
-    const c = COMBOS[it.prepBase]; if (!c) return null;
-    const a = Array.isArray(it.a) ? it.a[0] : it.a, o = it.o || [];
+    // a word without a list of other prepositions still gets its own row (never the bare prepositions: aan = on, to, at)
+    const c = COMBOS[it.prepBase] || {}, a = Array.isArray(it.a) ? it.a[0] : it.a, o = it.o || [];
+    if (!it.prepEn) return null;
     // only combinations that are used: the answer first, then every other preposition this word really takes (zeggen tegen /
     // over / van, not only the ones on screen), then look-alike separable verbs among the options (geven + op = opgeven)
     const rows = [...new Set([a, ...o, ...Object.keys(c)])].map(op => [it.prepBase + ' ' + op, op === a ? it.prepEn : c[op] ? c[op].en + (c[op].same ? ' (mag ook)' : '') : ''])
@@ -2986,11 +2988,11 @@
     // another preposition that is also right here (bijdragen aan / tot): always in the table, right after the answer
     (it.alsoOk || []).filter(p => !rows.some(r => r[0] === it.prepBase + ' ' + p)).forEach((p, k) => rows.splice(1 + k, 0, [it.prepBase + ' ' + p, (c[p] ? c[p].en.replace(/\s*\(.*\)$/, '') : it.prepEn) + ' (mag ook)']));
     o.forEach(op => { if (op !== a && !c[op]) { const r = sepVerb(it.prepBase, op); if (r) rows.push(r); } });
-    return rows;
+    return rows.length > 1 ? rows : null; // one row says no more than the line above it (luisteren naar = to listen to)
   }
   function addGloss(it) {
     if (it.noGloss) return;
-    if (it.prepBase) { const g = prepGloss(it); if (g) { it.gloss = g; return; } }
+    if (it.prepBase) { const g = prepGloss(it); if (g) it.gloss = g; return; } // a preposition question: only verb + preposition rows
     if (it.kind !== 'choice' || !Array.isArray(it.o) || it.o.length < 2) return;
     const opts = it.o.map(o => String(o).replace(/<[^>]+>/g, '').trim());
     if (opts.some(o => !o || o.split(/\s+/).length > 3)) return;
@@ -3040,5 +3042,5 @@
     return null;
   }
   function glossOf(w) { const l = lemmaOf(w); return l ? { nl: l, en: GLOSS[glossKey(l)] || GLOSS[l] } : null; }
-  global.SpeelhalBanks = { _prepSentence: prepSentence, lemmaOf, glossOf, verbForm, subCommaAt, GAMES, QUICK_DRILLS: QUICK_DRILLS.concat(QUICK_RULES), loadAll, esc, itemsFor, allItems, ONREG_OP_NIVEAU, OP_NIVEAU, PREPS, chaptersOf, isPrepTag };
+  global.SpeelhalBanks = { lemmaOf, glossOf, verbForm, subCommaAt, GAMES, QUICK_DRILLS: QUICK_DRILLS.concat(QUICK_RULES), loadAll, esc, itemsFor, allItems, ONREG_OP_NIVEAU, OP_NIVEAU, PREPS, chaptersOf, isPrepTag };
 })(window);
