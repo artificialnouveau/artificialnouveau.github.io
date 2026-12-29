@@ -114,6 +114,18 @@
    "a": "er",
    "x": "Het onderwerp is <b>koffie</b>, zonder lidwoord: onbepaald. Dan <b>er</b>: Is <b>er</b> nog koffie? Vergelijk: Is <b>de</b> koffie klaar? (bepaald: geen er).",
    "en": "Is there any coffee left?"
+  },
+  {
+   "q": "___ wordt in Nederland veel gefietst.",
+   "a": "Er",
+   "x": "Passief zonder onderwerp (je zegt niet wie fietst): de zin begint met <b>Er</b>: <b>Er</b> wordt in Nederland veel gefietst. <span class=\"nee\">Het</span> wordt ... gefietst kan niet. <span class=\"nee\">Men</span> gaat met een actief werkwoord: Men fietst veel.",
+   "en": "People cycle a lot in the Netherlands."
+  },
+  {
+   "q": "___ werd lang over het plan gepraat.",
+   "a": "Er",
+   "x": "Passief zonder onderwerp (je zegt niet wie praat): <b>Er</b> op plek 1, dan werd: <b>Er</b> werd lang gepraat. <span class=\"nee\">Het</span> en <span class=\"nee\">Ze</span> kunnen niet: er is geen persoon of ding dat gepraat wordt.",
+   "en": "There was a long discussion about the plan."
   }
  ],
  "er_bouwen": [
@@ -158,39 +170,6 @@
   },
   {
    "t": [
-    "Er",
-    "wordt",
-    "morgen",
-    "niet",
-    "gewerkt"
-   ],
-   "en": "There is no work tomorrow.",
-   "x": "Passief zonder onderwerp: Er + wordt + ... + deelwoord. <b>Niet</b> staat na de tijd (morgen) en v&oacute;&oacute;r het deelwoord (gewerkt).",
-   "rule": "Er in een passief zonder onderwerp",
-   "alt": [
-    [
-     "Morgen",
-     "wordt",
-     "er",
-     "niet",
-     "gewerkt"
-    ]
-   ]
-  },
-  {
-   "t": [
-    "Ik",
-    "ben",
-    "er",
-    "nog nooit",
-    "geweest"
-   ],
-   "en": "I have never been there.",
-   "x": "Hier betekent <b>er</b> daar (een plaats). Plaats-er staat vlak na het vervoegde werkwoord (<b>ben</b>): Ik ben <b>er</b> nog nooit geweest. Het deelwoord gaat naar het eind.",
-   "rule": "Er = daar (plaats)"
-  },
-  {
-   "t": [
     "Hij",
     "is",
     "er",
@@ -214,30 +193,6 @@
    "en": "We thought about it for a long time.",
    "x": "<b>er</b> direct na <b>hebben</b>, <b>over</b> vlak vóór het deelwoord <b>nagedacht</b>. <b>lang</b> staat ertussen: We hebben <b>er</b> lang <b>over</b> nagedacht.",
    "rule": "Er splitsen: er vooraan, voorzetsel achteraan"
-  },
-  {
-   "t": [
-    "Hoeveel",
-    "heb",
-    "je",
-    "er",
-    "gekocht"
-   ],
-   "en": "How many did you buy?",
-   "x": "Vraag met een vraagwoord: <b>Hoeveel</b> op plek 1, het werkwoord (<b>heb</b>) op plek 2, dan het onderwerp (je). <b>er</b> (bij een hoeveelheid) komt na het onderwerp, het deelwoord aan het eind.",
-   "rule": "Er bij een hoeveelheid"
-  },
-  {
-   "t": [
-    "Er",
-    "zijn",
-    "te",
-    "weinig",
-    "leraren"
-   ],
-   "en": "There are too few teachers.",
-   "x": "Onbepaald onderwerp (<b>te weinig leraren</b>, geen de): de zin begint met <b>Er</b>. Het werkwoord past bij het onderwerp: leraren is meervoud, dus <b>zijn</b>.",
-   "rule": "Er + onbepaald onderwerp"
   },
   {
    "t": [
@@ -7014,30 +6969,6 @@
    "x": "<ul class=\"x-list\"><li><b>vinden</b> heeft altijd een lijdend voorwerp nodig: je vindt <b>iets</b> goed. Wat vind je goed? <b>Het restaurant</b>.</li><li>Dat lijdend voorwerp vervang je door een gewoon voornaamwoord: het restaurant → <b>het</b> (een het-woord). Bij een de-woord: de film → ik vind <b>hem</b> goed.</li><li><b>er</b> kan nooit een lijdend voorwerp vervangen. Er is alleen voor:<br>(1) een plaats: Ik heb <b>er</b> gegeten (= in dat restaurant);<br>(2) een getal: Ik heb <b>er</b> drie;<br>(3) er + voorzetsel: Ik denk <b>eraan</b>.</li><li>Test: kun je <i>daar</i> (there) zeggen? \"Ik vind daar heel goed\" klopt niet, dus geen er. \"Ik heb daar gegeten\" klopt wel, dus: Ik heb <b>er</b> gegeten.</li><li>Beide in één zin: Ik heb <b>er</b> gisteren gegeten en ik vond <b>het</b> heel goed.</li></ul>",
    "en": "Do you know that restaurant? Yes, I think it's very good.",
    "rule": "Geen plaats en geen getal: gewoon het / hem / ze"
-  },
-  {
-   "q": "___ wordt in Nederland veel gefietst.",
-   "o": [
-    "Er",
-    "Het",
-    "Men"
-   ],
-   "a": "Er",
-   "x": "Passief zonder onderwerp (je zegt niet wie fietst): de zin begint met <b>Er</b>: <b>Er</b> wordt in Nederland veel gefietst. <span class=\"nee\">Het</span> wordt ... gefietst kan niet. <span class=\"nee\">Men</span> gaat met een actief werkwoord: Men fietst veel.",
-   "en": "People cycle a lot in the Netherlands.",
-   "rule": "Passief zonder onderwerp: begin met er"
-  },
-  {
-   "q": "___ werd lang over het plan gepraat.",
-   "o": [
-    "Er",
-    "Het",
-    "Ze"
-   ],
-   "a": "Er",
-   "x": "Passief zonder onderwerp (je zegt niet wie praat): <b>Er</b> op plek 1, dan werd: <b>Er</b> werd lang gepraat. <span class=\"nee\">Het</span> en <span class=\"nee\">Ze</span> kunnen niet: er is geen persoon of ding dat gepraat wordt.",
-   "en": "There was a long discussion about the plan.",
-   "rule": "Passief zonder onderwerp: begin met er"
   }
  ],
  "verbinder_zin": [
@@ -8475,54 +8406,6 @@
     ]
    ],
    "x": "Na proberen, beginnen, vergeten: <b>te</b>. Een doel (in order to): <b>om ... te</b>. Na modale werkwoorden en gaan: geen te.",
-   "th": [
-    "woord",
-    "wanneer gebruik je het",
-    "voorbeeld"
-   ]
-  },
-  {
-   "title": "zou / zal",
-   "parts": [
-    {
-     "q": "Als ik rijk was, ___ ik een huis aan zee kopen.",
-     "a": "zou",
-     "en": "If I were rich, I would buy a house by the sea."
-    },
-    {
-     "q": "Ik ___ je morgen bellen, dat beloof ik.",
-     "a": "zal",
-     "en": "I will call you tomorrow, I promise."
-    },
-    {
-     "q": "Mevrouw, ___ u het raam willen dichtdoen?",
-     "a": "zou",
-     "en": "Madam, would you close the window?"
-    }
-   ],
-   "o": [
-    "zou",
-    "zal",
-    "wil"
-   ],
-   "table": [
-    [
-     "<b>zal</b>",
-     "belofte of toekomst (will, shall)",
-     "Ik zal het doen."
-    ],
-    [
-     "<b>zou</b>",
-     "als-zin, wens of fantasie (would)",
-     "Als ik tijd had, zou ik ..."
-    ],
-    [
-     "<b>zou</b> (beleefd)",
-     "een beleefde vraag",
-     "Zou u even willen wachten?"
-    ]
-   ],
-   "x": "<ul class=\"x-list\"><li>zal = een belofte of een echte toekomst.</li><li>zou = een als-zin (niet echt) of een beleefde vraag.</li></ul>",
    "th": [
     "woord",
     "wanneer gebruik je het",
@@ -10492,30 +10375,6 @@
    "rule": "scheidbaar ww: hoofdzin splitst, bijzin niet"
   },
   {
-   "q": "Hij kon zich er niet ___ neerleggen.",
-   "o": [
-    "bij",
-    "op",
-    "aan"
-   ],
-   "a": "bij",
-   "x": "Het vaste voorzetsel is <b>zich neerleggen bij</b> (iets accepteren). Met er wordt het <b>er ... bij</b>. <span class=\"nee\">op</span> en <span class=\"nee\">aan</span> horen niet bij dit werkwoord.",
-   "en": "He could not accept it.",
-   "rule": "vast voorzetsel bij zich + scheidbaar ww"
-  },
-  {
-   "q": "Bereid je je goed voor ___ het gesprek?",
-   "o": [
-    "op",
-    "aan",
-    "voor"
-   ],
-   "a": "op",
-   "x": "<b>Zich voorbereiden op</b>: het deeltje is voor, het vaste voorzetsel is <b>op</b>. <span class=\"nee\">voor</span> lijkt logisch, maar dat is al het deeltje van het werkwoord. <span class=\"nee\">aan</span> past niet.",
-   "en": "Are you preparing well for the interview?",
-   "rule": "vast voorzetsel bij zich + scheidbaar ww"
-  },
-  {
    "q": "Vraag jij ___ dat ook af?",
    "o": [
     "je",
@@ -12199,18 +12058,6 @@
    "rule": "worden: handeling (bezig, steeds, toekomst)"
   },
   {
-   "q": "Kom binnen, de deur ___ al open.",
-   "o": [
-    "is",
-    "wordt",
-    "heeft"
-   ],
-   "a": "is",
-   "x": "<b>Open</b> is hier een toestand (bijvoeglijk naamwoord), dus <b>is</b> open. <span class=\"nee\">wordt open</span> is fout, je zegt <i>wordt geopend</i>. <span class=\"nee\">heeft</span> past niet bij open.",
-   "en": "Come in, the door is already open.",
-   "rule": "zijn: resultaat (klaar, al gebeurd)"
-  },
-  {
    "q": "Kijk, daar ___ een nieuw huis gebouwd. Je hoort de bouwvakkers.",
    "o": [
     "wordt",
@@ -12341,18 +12188,6 @@
    "x": "<ul class=\"x-list\"><li><b>Hoe vaak per week</b>: het gebeurt (steeds weer, of nu), het is nooit één keer klaar. Engels: <i>is delivered (every week)</i> = <b>wordt bezorgd</b>.</li><li><span class=\"nee\">is bezorgd</span> = <i>has been delivered</i>: één keer gebeurd en nu klaar. Dat past niet bij hoe vaak per week.</li><li><b>Let op, de valkuil:</b> het Engelse <i>is/are ...ed</i> is in het Nederlands <b>wordt/worden</b>, niet is/zijn. Nederlands <b>is/zijn + deelwoord</b> = Engels <i>has/have been ...ed</i>.</li><li><span class=\"nee\">hebben</span> is actief: dan doet het onderwerp zelf iets.</li></ul>",
    "en": "How often per week is the post delivered?",
    "rule": "worden: handeling (bezig, steeds, toekomst)"
-  },
-  {
-   "q": "De ramen ___ dicht, want het regent.",
-   "o": [
-    "zijn",
-    "worden",
-    "hebben"
-   ],
-   "a": "zijn",
-   "x": "<b>Dicht</b> is een toestand (bijvoeglijk naamwoord), dus <b>zijn</b> dicht. <span class=\"nee\">worden dicht</span> is fout, je zegt <i>worden dichtgedaan</i>. <span class=\"nee\">hebben</span> past niet bij dicht.",
-   "en": "The windows are closed, because it's raining.",
-   "rule": "zijn: resultaat (klaar, al gebeurd)"
   }
  ],
  "zinnen_alledaags": [
@@ -14077,54 +13912,6 @@
    "rule": "Ofschoon: formeel hoewel"
   },
   {
-   "q": "Hij doet ___ hij niets gehoord heeft.",
-   "o": [
-    "alsof",
-    "dat",
-    "hoewel"
-   ],
-   "a": "alsof",
-   "x": "<b>Doen alsof</b> = net doen of iets waar is, terwijl het niet zo is (to pretend). <i>Doen dat</i> bestaat in deze betekenis niet, en <b>hoewel</b> geeft een tegenstelling.",
-   "en": "He is pretending he hasn't heard anything.",
-   "rule": "Alsof: net doen of (as if)"
-  },
-  {
-   "q": "Ze keek me aan ___ ze een spook zag.",
-   "o": [
-    "alsof",
-    "hoewel",
-    "dat"
-   ],
-   "a": "alsof",
-   "x": "Ze zag geen echt spook, maar zo keek ze wel: een vergelijking met iets wat niet echt is, dus <b>alsof</b> (as if). <b>Hoewel</b> geeft een tegenstelling, en na <i>aankijken</i> volgt geen <b>dat</b>-zin.",
-   "en": "She looked at me as if she was seeing a ghost.",
-   "rule": "Alsof: net doen of (as if)"
-  },
-  {
-   "q": "Ik denk ___ hij gelijk heeft.",
-   "o": [
-    "dat",
-    "of",
-    "wat"
-   ],
-   "a": "dat",
-   "x": "Na werkwoorden als <b>denken, zeggen, weten, hopen</b> begint de inhoud met <b>dat</b> (that). <b>Of</b> gebruik je bij een ja/nee-vraag (<i>ik vraag me af of...</i>), en <b>wat</b> is hier geen voegwoord.",
-   "en": "I think that he is right.",
-   "rule": "Dat: na denken, zeggen, weten, hopen"
-  },
-  {
-   "q": "Ze zei ___ ze later zou komen.",
-   "o": [
-    "dat",
-    "of",
-    "alsof"
-   ],
-   "a": "dat",
-   "x": "Na <b>zeggen</b> volgt wat iemand zei met <b>dat</b>. <b>Of</b> hoort bij een vraag (<i>ze vroeg of...</i>), en <b>alsof</b> betekent 'as if'.",
-   "en": "She said that she would come later.",
-   "rule": "Dat: na denken, zeggen, weten, hopen"
-  },
-  {
    "q": "___ je hulp nodig hebt, moet je me bellen.",
    "o": [
     "Als",
@@ -14147,18 +13934,6 @@
    "x": "Een denkbeeldige situatie met <b>zou</b>: dat is een voorwaarde, dus <b>als</b>. <b>Toen</b> past niet bij iets wat niet echt gebeurd is, en <b>tenzij</b> (= behalve als) is hier onlogisch.",
    "en": "What would you do if you won the lottery?",
    "rule": "Als: voorwaarde (if)"
-  },
-  {
-   "q": "Kun je me vertellen ___ de winkel morgen open is?",
-   "o": [
-    "of",
-    "dat",
-    "als"
-   ],
-   "a": "of",
-   "x": "Je stelt een ja/nee-vraag (is de winkel open, ja of nee?) binnen een zin. Dan gebruik je <b>of</b> (whether). <b>Als</b> is hier een bekende fout (Engels 'if'). Met <b>dat</b> weet je het antwoord al.",
-   "en": "Can you tell me whether the shop is open tomorrow?",
-   "rule": "Of: ja/nee-vraag in een bijzin (whether)"
   },
   {
    "q": "Ik wilde naar het feest, ___ ik moest werken.",
@@ -14293,102 +14068,6 @@
    "x": "De oorzaak volgt nog, dus <b>doordat</b> (voegwoord). Het begint een bijzin: werkwoord achteraan, <i>doordat de weg glad <b>was</b></i>. 'De weg was glad' na doordat is Engelse volgorde. <b>Daardoor</b> verwijst terug en past hier niet.",
    "en": "She fell off her bike because the road was slippery.",
    "rule": "Doordat: bijzin, werkwoord achteraan"
-  },
-  {
-   "q": "Om negen uur ging ik naar mijn werk. ___",
-   "o": [
-    "Daarvoor dronk ik koffie.",
-    "Daarvoor ik dronk koffie.",
-    "Voordat dronk ik koffie."
-   ],
-   "a": "Daarvoor dronk ik koffie.",
-   "x": "<ul class=\"x-list\"><li>Test in het Engels: past <i>before that</i>? Dan <b>daarvoor</b>. Past <i>before</i> + een hele zin? Dan <b>voordat</b>.</li><li><b>daarvoor</b> = before that. Het wijst terug naar de vorige zin (om negen uur ging ik naar mijn werk). Het is één woord dat plaats 1 inneemt, dus het werkwoord komt meteen erna: <i>Daarvoor <b>dronk ik</b></i>.</li><li><b>voordat</b> = before + een hele zin. Het plakt twee gebeurtenissen aan elkaar in één zin, en na voordat komt het werkwoord achteraan: <i><b>Voordat</b> ik naar mijn werk <b>ging</b>, dronk ik koffie.</i></li><li>Hier staat de eerste gebeurtenis al in de vorige zin. Na voordat zou nog een hele zin moeten komen, en die is er niet (<span class=\"nee\">Voordat dronk ik koffie</span> mist dat stuk). Dus: <b>daarvoor</b>.</li></ul>",
-   "en": "At nine I went to work. Before that, I drank coffee.",
-   "rule": "Daarvoor (= eerder) op plaats 1: inversie"
-  },
-  {
-   "q": "Om tien uur begint de film. ___",
-   "o": [
-    "Daarvoor eten we nog iets.",
-    "Daarvoor we eten nog iets.",
-    "Voordat eten we nog iets."
-   ],
-   "a": "Daarvoor eten we nog iets.",
-   "x": "<b>Daarvoor</b> (= voor tien uur) staat op plaats 1, dus inversie: <i>Daarvoor <b>eten we</b></i>. 'Daarvoor we eten' is de Engelse volgorde. <b>Voordat</b> kan niet alleen staan: het begint een bijzin met het werkwoord achteraan.",
-   "en": "The film starts at ten. Before that, we'll have something to eat.",
-   "rule": "Daarvoor (= eerder) op plaats 1: inversie"
-  },
-  {
-   "q": "Ik dronk koffie, ___",
-   "o": [
-    "voordat ik naar mijn werk ging.",
-    "voordat ging ik naar mijn werk.",
-    "daarvoor ik naar mijn werk ging."
-   ],
-   "a": "voordat ik naar mijn werk ging.",
-   "x": "De handeling die later komt (naar je werk gaan) staat na <b>voordat</b>. Voordat begint een bijzin: werkwoord achteraan (<i>voordat ik naar mijn werk <b>ging</b></i>), nooit inversie. <b>Daarvoor</b> wijst terug naar iets wat al genoemd is.",
-   "en": "I drank coffee before I went to work.",
-   "rule": "Voordat: bijzin, werkwoord achteraan"
-  },
-  {
-   "q": "We eten nog iets, ___",
-   "o": [
-    "voordat de film begint.",
-    "voordat begint de film.",
-    "daarvoor de film begint."
-   ],
-   "a": "voordat de film begint.",
-   "x": "Het latere moment (de film begint) komt na het voegwoord <b>voordat</b>, met het werkwoord achteraan: <i>voordat de film <b>begint</b></i>. 'Voordat begint de film' is inversie, en die komt na een voegwoord nooit. <b>Daarvoor</b> verwijst alleen terug.",
-   "en": "We'll eat something before the film starts.",
-   "rule": "Voordat: bijzin, werkwoord achteraan"
-  },
-  {
-   "q": "Eerst deed ik boodschappen. ___",
-   "o": [
-    "Daarna ging ik naar huis.",
-    "Daarna ik ging naar huis.",
-    "Nadat ging ik naar huis."
-   ],
-   "a": "Daarna ging ik naar huis.",
-   "x": "<ul class=\"x-list\"><li>Test in het Engels: past <i>after that</i>? Dan <b>daarna</b>. Past <i>after</i> + een hele zin? Dan <b>nadat</b>.</li><li><b>daarna</b> = after that. Het wijst terug naar de vorige zin (ik deed boodschappen). Het is één woord dat plaats 1 inneemt, dus het werkwoord komt meteen erna: <i>Daarna <b>ging ik</b></i>.</li><li><b>nadat</b> = after + een hele zin. Het plakt twee gebeurtenissen aan elkaar in één zin, en na nadat komt het werkwoord achteraan: <i><b>Nadat</b> ik boodschappen <b>had gedaan</b>, ging ik naar huis.</i></li><li>Hier staat de eerste gebeurtenis al in de vorige zin. Na nadat zou nog een hele zin moeten komen, en die is er niet (<span class=\"nee\">Nadat ging ik naar huis</span> mist dat stuk). Dus: <b>daarna</b>.</li></ul>",
-   "en": "First I did the shopping. After that I went home.",
-   "rule": "Daarna op plaats 1: inversie"
-  },
-  {
-   "q": "De vergadering was om drie uur afgelopen. ___",
-   "o": [
-    "Daarna ging iedereen naar huis.",
-    "Daarna iedereen ging naar huis.",
-    "Nadat ging iedereen naar huis."
-   ],
-   "a": "Daarna ging iedereen naar huis.",
-   "x": "<b>Daarna</b> wijst terug naar het einde van de vergadering. Op plaats 1 geeft het inversie: <i>Daarna <b>ging iedereen</b></i>. <b>Nadat</b> kan zo niet: na nadat volgt een bijzin met het werkwoord achteraan.",
-   "en": "The meeting ended at three. After that, everyone went home.",
-   "rule": "Daarna op plaats 1: inversie"
-  },
-  {
-   "q": "Ik ging naar huis, ___",
-   "o": [
-    "nadat ik boodschappen had gedaan.",
-    "nadat ik had boodschappen gedaan.",
-    "daarna ik boodschappen had gedaan."
-   ],
-   "a": "nadat ik boodschappen had gedaan.",
-   "x": "Wat eerst gebeurde, volgt na het voegwoord <b>nadat</b>. In de bijzin staan de werkwoorden samen achteraan: <i>nadat ik boodschappen <b>had gedaan</b></i>. 'Had' mag niet tussen ik en boodschappen. <b>Daarna</b> verwijst terug en past hier niet.",
-   "en": "I went home after I had done the shopping.",
-   "rule": "Nadat: bijzin, werkwoord achteraan"
-  },
-  {
-   "q": "Iedereen ging naar huis, ___",
-   "o": [
-    "nadat de vergadering was afgelopen.",
-    "nadat was de vergadering afgelopen.",
-    "daarna de vergadering was afgelopen."
-   ],
-   "a": "nadat de vergadering was afgelopen.",
-   "x": "Wat eerst gebeurde (de vergadering was klaar) staat na <b>nadat</b>. Het is een bijzin: onderwerp vooraan, werkwoorden achteraan (<i>nadat de vergadering <b>was afgelopen</b></i>). Na een voegwoord komt nooit inversie, en <b>daarna</b> verwijst alleen terug.",
-   "en": "Everyone went home after the meeting had ended.",
-   "rule": "Nadat: bijzin, werkwoord achteraan"
   }
  ],
  "zb_bijwoorden": [
@@ -29164,18 +28843,6 @@
    "rule": "Reden: daarom, daardoor"
   },
   {
-   "q": "Volgende week is het feest in Utrecht. Ga jij daar ook ___?",
-   "o": [
-    "heen",
-    "naar",
-    "mee"
-   ],
-   "a": "heen",
-   "x": "<b>naar</b> een plaats: <b>daarheen</b> of <b>daar ... heen</b>. <i>Naar</i> wordt <i>heen</i>: <i>Ik ga daar morgen heen.</i> (Ook: <i>Ik ga erheen.</i>)",
-   "en": "Next week there is a party in Utrecht. Are you going there too?",
-   "rule": "Daar + voorzetsel van het werkwoord"
-  },
-  {
    "q": "Ik heb vijf jaar in Rotterdam gewoond, en ik denk nog vaak ___ terug.",
    "o": [
     "daaraan",
@@ -29294,18 +28961,6 @@
    "x": "<ul class=\"x-list\"><li><b>antwoord op</b> iets: <b>daarop</b>. Ook in tijd: <i>Kort daarop vertrok hij</i> (= kort daarna).</li><li>Niet <b>Daaraan</b>: dat hoort bij een woord met <i>aan</i> (denken aan, wennen aan, twijfelen aan).</li><li>Niet <b>Daarin</b>: dat hoort bij een woord met <i>in</i> (geloven in, zin hebben in).</li></ul>",
    "en": "He asked for more salary. He got no reply to that.",
    "rule": "Daar + voorzetsel van het werkwoord"
-  },
-  {
-   "q": "De man ___ ik sprak, was heel aardig.",
-   "o": [
-    "met wie",
-    "daarmee",
-    "waarmee"
-   ],
-   "a": "met wie",
-   "x": "Bij een <b>persoon</b> gebruik je geen daar- of waar-woord: <b>met wie</b>, <i>met hem</i>. Daar + voorzetsel is voor dingen en ideeën.",
-   "en": "The man I spoke with was very nice.",
-   "rule": "Niet bij personen"
   },
   {
    "q": "Mijn zus? Ik heb gisteren ___ gesproken.",
@@ -51560,18 +51215,6 @@
    "rule": "perfectum: er is + deelwoord"
   },
   {
-   "q": "Er ___ nog veel gebeuren voordat de nieuwe wijk klaar is.",
-   "o": [
-    "moet",
-    "moeten",
-    "wordt"
-   ],
-   "a": "moet",
-   "x": "<ul class=\"x-list\"><li><b>er moet nog veel gebeuren</b>: <b>veel</b> is hier het onderwerp, en dat is enkelvoud: <b>moet</b>.</li><li><span class=\"nee\">moeten</span> is meervoud. <span class=\"nee\">wordt gebeuren</span> kan niet.</li></ul>",
-   "en": "A lot still has to happen before the new neighbourhood is finished.",
-   "rule": "er + modaal werkwoord"
-  },
-  {
    "q": "Als we de deadline willen halen, moet er harder gewerkt ___.",
    "o": [
     "worden",
@@ -57847,18 +57490,6 @@
    "rule": "Voltooid toekomende tijd: zal + deelwoord + hebben / zijn"
   },
   {
-   "q": "Eind december ___ de nieuwe brug klaar zijn.",
-   "o": [
-    "zal",
-    "is",
-    "wordt"
-   ],
-   "a": "zal",
-   "x": "<ul class=\"x-list\"><li>Gewone toekomst (futurum): zal + infinitief (zijn). Geen deelwoord nodig, want klaar is geen werkwoord.</li><li>Vergelijk: Eind december <b>zal</b> de brug <b>gebouwd zijn</b> (voltooid).</li></ul>",
-   "en": "The new bridge will be ready at the end of December.",
-   "rule": "Voltooid toekomende tijd: zal + deelwoord + hebben / zijn"
-  },
-  {
    "q": "Als het examen voorbij is, zal ik ruim een jaar Nederlands ___.",
    "o": [
     "hebben gestudeerd",
@@ -58877,30 +58508,6 @@
    "rule": "Vaste combinaties met ter"
   },
   {
-   "q": "Je bent boos, en dat is ___: hij had het beloofd.",
-   "o": [
-    "terecht",
-    "terloops",
-    "terzijde"
-   ],
-   "a": "terecht",
-   "x": "<ul class=\"x-list\"><li><b>terecht</b> = met reden, juist (rightly, justified). Eén woord, uit ter + recht.</li></ul>",
-   "en": "You're angry, and rightly so: he had promised.",
-   "rule": "Vaste combinaties met ter"
-  },
-  {
-   "q": "Ze vertelde ___ dat ze gaat verhuizen, alsof het niet belangrijk was.",
-   "o": [
-    "terloops",
-    "terecht",
-    "terdege"
-   ],
-   "a": "terloops",
-   "x": "<ul class=\"x-list\"><li><b>terloops</b> = zomaar tussendoor, zonder nadruk (in passing). Eén woord.</li></ul>",
-   "en": "She mentioned in passing that she is moving, as if it was not important.",
-   "rule": "Vaste combinaties met ter"
-  },
-  {
    "q": "Je praat al tien minuten over je vakantie. Kom eens ter ___!",
    "o": [
     "zake",
@@ -59185,30 +58792,6 @@
    "rule": "Daar-woorden: daarom, daardoor, daarvoor, daarna ..."
   },
   {
-   "q": "Hij stelde een moeilijke vraag, maar ik had ___ geen antwoord.",
-   "o": [
-    "daarop",
-    "daarvan",
-    "daarmee"
-   ],
-   "a": "daarop",
-   "x": "<ul class=\"x-list\"><li>een antwoord <b>op</b> iets → <b>daarop</b>.</li><li>Niet <b>daarvan</b>: dat hoort bij een woord met <i>van</i> (houden van, genieten van, afhangen van).</li><li>Niet <b>daarmee</b>: dat hoort bij een woord met <i>met</i> (stoppen met, het eens zijn met).</li></ul>",
-   "en": "He asked a difficult question, but I didn't have an answer to it.",
-   "rule": "Daar-woorden: daarom, daardoor, daarvoor, daarna ..."
-  },
-  {
-   "q": "Ik heb de film gezien, maar ik weet ___ niet veel meer.",
-   "o": [
-    "daarvan",
-    "daarop",
-    "daarmee"
-   ],
-   "a": "daarvan",
-   "x": "<ul class=\"x-list\"><li>iets weten <b>van</b> iets → <b>daarvan</b> (of it, about it).</li><li>Niet <b>daarop</b>: dat hoort bij een woord met <i>op</i> (wachten op, rekenen op, letten op).</li><li>Niet <b>daarmee</b>: dat hoort bij een woord met <i>met</i> (stoppen met, het eens zijn met).</li></ul>",
-   "en": "I've seen the film, but I don't remember much of it.",
-   "rule": "Daar-woorden: daarom, daardoor, daarvoor, daarna ..."
-  },
-  {
    "q": "We hebben de cijfers bekeken. ___ blijkt dat de prijzen stijgen.",
    "o": [
     "Daaruit",
@@ -59393,6 +58976,102 @@
    "x": "<ul class=\"x-list\"><li><b>nadat</b> + bijzin met het werkwoord aan het eind: nadat de vergadering <b>was afgelopen</b>.</li><li>Daarna kan alleen in een nieuwe hoofdzin: De vergadering was afgelopen. Daarna gingen we lunchen.</li></ul>",
    "en": "After the meeting had finished, we went for lunch.",
    "rule": "Daar-woord of voegwoord: daardoor of doordat, daarom of zodat"
+  },
+  {
+   "q": "Om negen uur ging ik naar mijn werk. ___",
+   "o": [
+    "Daarvoor dronk ik koffie.",
+    "Daarvoor ik dronk koffie.",
+    "Voordat dronk ik koffie."
+   ],
+   "a": "Daarvoor dronk ik koffie.",
+   "x": "<ul class=\"x-list\"><li>Test in het Engels: past <i>before that</i>? Dan <b>daarvoor</b>. Past <i>before</i> + een hele zin? Dan <b>voordat</b>.</li><li><b>daarvoor</b> = before that. Het wijst terug naar de vorige zin (om negen uur ging ik naar mijn werk). Het is één woord dat plaats 1 inneemt, dus het werkwoord komt meteen erna: <i>Daarvoor <b>dronk ik</b></i>.</li><li><b>voordat</b> = before + een hele zin. Het plakt twee gebeurtenissen aan elkaar in één zin, en na voordat komt het werkwoord achteraan: <i><b>Voordat</b> ik naar mijn werk <b>ging</b>, dronk ik koffie.</i></li><li>Hier staat de eerste gebeurtenis al in de vorige zin. Na voordat zou nog een hele zin moeten komen, en die is er niet (<span class=\"nee\">Voordat dronk ik koffie</span> mist dat stuk). Dus: <b>daarvoor</b>.</li></ul>",
+   "en": "At nine I went to work. Before that, I drank coffee.",
+   "rule": "Daarvoor (= eerder) op plaats 1: inversie"
+  },
+  {
+   "q": "Om tien uur begint de film. ___",
+   "o": [
+    "Daarvoor eten we nog iets.",
+    "Daarvoor we eten nog iets.",
+    "Voordat eten we nog iets."
+   ],
+   "a": "Daarvoor eten we nog iets.",
+   "x": "<b>Daarvoor</b> (= voor tien uur) staat op plaats 1, dus inversie: <i>Daarvoor <b>eten we</b></i>. 'Daarvoor we eten' is de Engelse volgorde. <b>Voordat</b> kan niet alleen staan: het begint een bijzin met het werkwoord achteraan.",
+   "en": "The film starts at ten. Before that, we'll have something to eat.",
+   "rule": "Daarvoor (= eerder) op plaats 1: inversie"
+  },
+  {
+   "q": "Ik dronk koffie, ___",
+   "o": [
+    "voordat ik naar mijn werk ging.",
+    "voordat ging ik naar mijn werk.",
+    "daarvoor ik naar mijn werk ging."
+   ],
+   "a": "voordat ik naar mijn werk ging.",
+   "x": "De handeling die later komt (naar je werk gaan) staat na <b>voordat</b>. Voordat begint een bijzin: werkwoord achteraan (<i>voordat ik naar mijn werk <b>ging</b></i>), nooit inversie. <b>Daarvoor</b> wijst terug naar iets wat al genoemd is.",
+   "en": "I drank coffee before I went to work.",
+   "rule": "Voordat: bijzin, werkwoord achteraan"
+  },
+  {
+   "q": "We eten nog iets, ___",
+   "o": [
+    "voordat de film begint.",
+    "voordat begint de film.",
+    "daarvoor de film begint."
+   ],
+   "a": "voordat de film begint.",
+   "x": "Het latere moment (de film begint) komt na het voegwoord <b>voordat</b>, met het werkwoord achteraan: <i>voordat de film <b>begint</b></i>. 'Voordat begint de film' is inversie, en die komt na een voegwoord nooit. <b>Daarvoor</b> verwijst alleen terug.",
+   "en": "We'll eat something before the film starts.",
+   "rule": "Voordat: bijzin, werkwoord achteraan"
+  },
+  {
+   "q": "Eerst deed ik boodschappen. ___",
+   "o": [
+    "Daarna ging ik naar huis.",
+    "Daarna ik ging naar huis.",
+    "Nadat ging ik naar huis."
+   ],
+   "a": "Daarna ging ik naar huis.",
+   "x": "<ul class=\"x-list\"><li>Test in het Engels: past <i>after that</i>? Dan <b>daarna</b>. Past <i>after</i> + een hele zin? Dan <b>nadat</b>.</li><li><b>daarna</b> = after that. Het wijst terug naar de vorige zin (ik deed boodschappen). Het is één woord dat plaats 1 inneemt, dus het werkwoord komt meteen erna: <i>Daarna <b>ging ik</b></i>.</li><li><b>nadat</b> = after + een hele zin. Het plakt twee gebeurtenissen aan elkaar in één zin, en na nadat komt het werkwoord achteraan: <i><b>Nadat</b> ik boodschappen <b>had gedaan</b>, ging ik naar huis.</i></li><li>Hier staat de eerste gebeurtenis al in de vorige zin. Na nadat zou nog een hele zin moeten komen, en die is er niet (<span class=\"nee\">Nadat ging ik naar huis</span> mist dat stuk). Dus: <b>daarna</b>.</li></ul>",
+   "en": "First I did the shopping. After that I went home.",
+   "rule": "Daarna op plaats 1: inversie"
+  },
+  {
+   "q": "De vergadering was om drie uur afgelopen. ___",
+   "o": [
+    "Daarna ging iedereen naar huis.",
+    "Daarna iedereen ging naar huis.",
+    "Nadat ging iedereen naar huis."
+   ],
+   "a": "Daarna ging iedereen naar huis.",
+   "x": "<b>Daarna</b> wijst terug naar het einde van de vergadering. Op plaats 1 geeft het inversie: <i>Daarna <b>ging iedereen</b></i>. <b>Nadat</b> kan zo niet: na nadat volgt een bijzin met het werkwoord achteraan.",
+   "en": "The meeting ended at three. After that, everyone went home.",
+   "rule": "Daarna op plaats 1: inversie"
+  },
+  {
+   "q": "Ik ging naar huis, ___",
+   "o": [
+    "nadat ik boodschappen had gedaan.",
+    "nadat ik had boodschappen gedaan.",
+    "daarna ik boodschappen had gedaan."
+   ],
+   "a": "nadat ik boodschappen had gedaan.",
+   "x": "Wat eerst gebeurde, volgt na het voegwoord <b>nadat</b>. In de bijzin staan de werkwoorden samen achteraan: <i>nadat ik boodschappen <b>had gedaan</b></i>. 'Had' mag niet tussen ik en boodschappen. <b>Daarna</b> verwijst terug en past hier niet.",
+   "en": "I went home after I had done the shopping.",
+   "rule": "Nadat: bijzin, werkwoord achteraan"
+  },
+  {
+   "q": "Iedereen ging naar huis, ___",
+   "o": [
+    "nadat de vergadering was afgelopen.",
+    "nadat was de vergadering afgelopen.",
+    "daarna de vergadering was afgelopen."
+   ],
+   "a": "nadat de vergadering was afgelopen.",
+   "x": "Wat eerst gebeurde (de vergadering was klaar) staat na <b>nadat</b>. Het is een bijzin: onderwerp vooraan, werkwoorden achteraan (<i>nadat de vergadering <b>was afgelopen</b></i>). Na een voegwoord komt nooit inversie, en <b>daarna</b> verwijst alleen terug.",
+   "en": "Everyone went home after the meeting had ended.",
+   "rule": "Nadat: bijzin, werkwoord achteraan"
   }
  ],
  "zelf_daar": [
@@ -67740,42 +67419,6 @@
   {
    "t": [
     "Ik",
-    "ben",
-    "er",
-    "verantwoordelijk",
-    "voor"
-   ],
-   "en": "I am responsible for it.",
-   "x": "<ul class=\"x-list\"><li>Verantwoordelijk zijn <b>voor</b> de tekst wordt <b>er ... voor</b>.</li><li><b>er</b> direct na de persoonsvorm, het voorzetsel <b>voor</b> aan het eind.</li></ul>",
-   "rule": "er + voorzetsel gesplitst"
-  },
-  {
-   "t": [
-    "Daarvoor",
-    "ben",
-    "ik",
-    "verantwoordelijk"
-   ],
-   "en": "I am responsible for that.",
-   "x": "<ul class=\"x-list\"><li>Met <b>daar</b> of <b>hier</b> mag je het hele woord vooraan zetten: <b>Daarvoor</b> ben ik verantwoordelijk.</li><li>Dan inversie: <b>ben ik</b>. Met er kan dat niet.</li></ul>",
-   "rule": "daar + voorzetsel vooraan, met inversie"
-  },
-  {
-   "t": [
-    "Hier",
-    "ben",
-    "ik",
-    "niet",
-    "verantwoordelijk",
-    "voor"
-   ],
-   "en": "I'm not responsible for this.",
-   "x": "<ul class=\"x-list\"><li><b>Hier</b> vooraan voor extra nadruk, dan inversie, <b>ben ik</b>.</li><li>Het voorzetsel <b>voor</b> mag los aan het eind blijven.</li></ul>",
-   "rule": "hier vooraan, voorzetsel achteraan"
-  },
-  {
-   "t": [
-    "Ik",
     "schaam",
     "me",
     "er",
@@ -67880,46 +67523,6 @@
   },
   {
    "t": [
-    "Ik",
-    "heb",
-    "er",
-    "niets",
-    "over",
-    "gelezen"
-   ],
-   "en": "I haven't read anything about it.",
-   "x": "<ul class=\"x-list\"><li><b>er</b> direct na de persoonsvorm, <b>over</b> vlak vóór het deelwoord.</li><li>Niets staat tussen er en over in.</li></ul>",
-   "rule": "er ... over gesplitst"
-  },
-  {
-   "t": [
-    "Daar",
-    "heb",
-    "ik",
-    "niets",
-    "over",
-    "gelezen"
-   ],
-   "en": "I haven't read anything about that.",
-   "x": "<ul class=\"x-list\"><li><b>Daar</b> vooraan geeft extra nadruk. Dan inversie: <b>heb ik</b>.</li><li>Het voorzetsel <b>over</b> staat vóór het deelwoord.</li></ul>",
-   "rule": "daar vooraan met inversie"
-  },
-  {
-   "t": [
-    "Ik",
-    "heb",
-    "hem",
-    "er",
-    "niet",
-    "over",
-    "gesproken"
-   ],
-   "en": "I haven't spoken to him about it.",
-   "x": "<ul class=\"x-list\"><li><b>er</b> staat na de persoonsvorm, maar <b>na een persoonlijk voornaamwoord</b> (hem).</li><li>Dus: heb <b>hem er</b> niet over gesproken.</li></ul>",
-   "rule": "er na hem / haar / het"
-  },
-  {
-   "t": [
     "Hij",
     "stemt",
     "er",
@@ -67957,33 +67560,6 @@
      "wijden"
     ]
    ]
-  },
-  {
-   "t": [
-    "Ik",
-    "lijd",
-    "daar",
-    "echter",
-    "niet",
-    "onder"
-   ],
-   "en": "However, I don't suffer from it.",
-   "x": "<ul class=\"x-list\"><li>Lijden onder: <b>daar</b> direct na de persoonsvorm <b>lijd</b>.</li><li>Echter en niet in het midden, het voorzetsel <b>onder</b> helemaal aan het eind (daar ... onder, net als waar ... over).</li></ul>",
-   "rule": "daar ... onder gesplitst"
-  },
-  {
-   "t": [
-    "Op mijn werk",
-    "kom",
-    "ik",
-    "er",
-    "dagelijks",
-    "mee",
-    "in aanraking"
-   ],
-   "en": "At work I come into contact with it every day.",
-   "x": "<ul class=\"x-list\"><li>In aanraking komen met: met wordt <b>mee</b> bij er.</li><li><b>er</b> na <b>kom ik</b> (inversie), <b>mee</b> vlak vóór in aanraking.</li></ul>",
-   "rule": "met wordt mee: er ... mee"
   }
  ],
  "vz_tekst_h4": [
@@ -69394,40 +68970,6 @@
    ],
    "x": "<b>naarmate</b> = hoe ... hoe ...: hoe dichterbij het examen komt, hoe zenuwachtiger ik word.",
    "en": "The closer the exam gets, the more nervous I become."
-  },
-  {
-   "q": "___ ik in Nederland ben, woon ik zelfstandig. (vanaf het moment dat)",
-   "a": [
-    "Sinds",
-    "Sedert"
-   ],
-   "x": "<b>sinds</b> = vanaf het moment dat (since). Bijzin eerst (ben aan het eind), dan <b>woon ik</b>. Ook goed: <b>sedert</b> (formeel).",
-   "en": "Since I have been in the Netherlands, I have lived independently."
-  },
-  {
-   "q": "Ik ga vanavond vroeg naar huis, ___ het heel gezellig is. (behalve als)",
-   "a": [
-    "tenzij"
-   ],
-   "x": "<b>tenzij</b> = behalve als (unless). Een bijzin: <b>is</b> aan het eind.",
-   "en": "I'm going home early tonight, unless it's really fun."
-  },
-  {
-   "q": "___ er voldoende geld is, kunnen we met dit project doorgaan. (de hele tijd dat)",
-   "a": [
-    "Zolang"
-   ],
-   "x": "<b>zolang</b> = gedurende de hele tijd dat (as long as). Bijzin eerst, dan <b>kunnen we</b>.",
-   "en": "As long as there is enough money, we can continue with this project."
-  },
-  {
-   "q": "___ mensen sympathiek zijn, krijgen ze meer complimenten. (elke keer dat)",
-   "a": [
-    "Wanneer",
-    "Als"
-   ],
-   "x": "<b>wanneer</b> (of als) = elke keer dat. Bijzin eerst, dan <b>krijgen ze</b>.",
-   "en": "When people are likeable, they get more compliments."
   }
  ],
  "conj_volgorde_h1": [
@@ -74347,17 +73889,6 @@
    "a": "dat",
    "x": "<b>Vertrouwen op</b> gaat bijna altijd met <b>dat</b>. Vertrouwen op = to trust, to rely on.",
    "en": "I'm confident I'll pass the exam.",
-   "rule": "Er + voorzetsel: om of dat?"
-  },
-  {
-   "q": "Ik heb er een hekel aan ___ mensen te laat komen.",
-   "o": [
-    "als",
-    "om"
-   ],
-   "a": "als",
-   "x": "<b>als</b>: iets wat steeds weer gebeurt (elke keer wanneer mensen te laat komen). <span class=\"nee\">om</span> kan niet, want er staat een eigen onderwerp en werkwoord (mensen ... komen). Dat kan hier ook: ik heb er een hekel aan dat mensen te laat komen.",
-   "en": "I hate it when people are late.",
    "rule": "Er + voorzetsel: om of dat?"
   },
   {
