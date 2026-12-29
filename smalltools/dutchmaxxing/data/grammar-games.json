@@ -59183,6 +59183,54 @@
    "x": "Wat eerst gebeurde (de vergadering was klaar) staat na <b>nadat</b>. Het is een bijzin: onderwerp vooraan, werkwoorden achteraan (<i>nadat de vergadering <b>was afgelopen</b></i>). Na een voegwoord komt nooit inversie, en <b>daarna</b> verwijst alleen terug.",
    "en": "Everyone went home after the meeting had ended.",
    "rule": "Nadat: bijzin, werkwoord achteraan"
+  },
+  {
+   "q": "Op mijn bureau staat een computer. ___ staat een kop koffie.",
+   "o": [
+    "Daarnaast",
+    "Bovendien",
+    "Daarna"
+   ],
+   "a": "Daarnaast",
+   "en": "There's a computer on my desk. Next to it is a cup of coffee.",
+   "rule": "Daar-woorden: daarnaast en bovendien",
+   "x": "<ul class=\"x-list\"><li>De koffie staat echt naast de computer: je kunt ernaar wijzen. Dus <b>daarnaast</b> = next to it (plaats).</li><li><span class=\"nee\">Bovendien</span> voegt een argument toe, geen plek.</li><li><span class=\"nee\">Daarna</span> = after that, dat is tijd.</li></ul>"
+  },
+  {
+   "q": "Dit appartement is te duur. ___ is het veel te klein voor ons gezin.",
+   "o": [
+    "Bovendien",
+    "Daardoor",
+    "Daarvoor"
+   ],
+   "a": "Bovendien",
+   "en": "This apartment is too expensive. Moreover, it's much too small for our family.",
+   "rule": "Daar-woorden: daarnaast en bovendien",
+   "x": "<ul class=\"x-list\"><li>Een tweede argument dat het eerste sterker maakt (te duur, en ook nog te klein): <b>bovendien</b> = moreover. <b>Daarnaast</b> kan hier ook, maar dat staat niet bij de keuzes.</li><li><span class=\"nee\">Daardoor</span> = as a result: de prijs maakt het huis niet klein.</li><li><span class=\"nee\">Daarvoor</span> = for that / before that.</li></ul>"
+  },
+  {
+   "q": "Ze zorgt voor haar twee kinderen. ___ doet ze vrijwilligerswerk in de bibliotheek.",
+   "o": [
+    "Daarnaast",
+    "Daardoor",
+    "Daarom"
+   ],
+   "a": "Daarnaast",
+   "en": "She takes care of her two children. Besides that, she does volunteer work at the library.",
+   "rule": "Daar-woorden: daarnaast en bovendien",
+   "x": "<ul class=\"x-list\"><li>Nog een activiteit erbij, geen plek: <b>daarnaast</b> = besides that, in addition. Het werkwoord <b>doet</b> komt meteen erna.</li><li><span class=\"nee\">Daardoor</span> en <span class=\"nee\">Daarom</span> geven een gevolg of reden, maar de kinderen zijn niet de reden voor het vrijwilligerswerk.</li></ul>"
+  },
+  {
+   "q": "De bakker zit op de hoek. De apotheek zit ___.",
+   "o": [
+    "daarnaast",
+    "bovendien",
+    "ook"
+   ],
+   "a": "daarnaast",
+   "en": "The bakery is on the corner. The pharmacy is next to it.",
+   "rule": "Daar-woorden: daarnaast en bovendien",
+   "x": "<ul class=\"x-list\"><li>Het gaat om een plek: de apotheek zit naast de bakker. Dus <b>daarnaast</b> = next to it.</li><li><span class=\"nee\">bovendien</span> en <span class=\"nee\">ook</span> voegen iets toe, maar zeggen niet waar de apotheek zit.</li></ul>"
   }
  ],
  "zelf_daar": [
