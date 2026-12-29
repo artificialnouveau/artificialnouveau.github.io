@@ -2372,9 +2372,9 @@
       return {
         kind: 'typed', rowInputs: true, key: 'qs:' + v.inf,
         q: '<span class="q-rule">Hoofdzin: het deeltje achteraan (kwam ... aan). Deelwoord en te: in het midden (aangekomen, aan te komen).</span><br><b class="qd-inf">' + esc(v.inf) + '</b>' + (v.en ? ' <span class="q-hint">' + esc(v.en) + '</span>' : '') +
-          '<span class="qd-rows"><span class="qd-row"><span class="qd-t">imperfectum</span><span class="qd-f">hij ___</span></span><span class="qd-row"><span class="qd-t">perfectum</span><span class="qd-f">hij ___</span></span><span class="qd-row"><span class="qd-t">om ... te <i>(geen onderwerp: voor ik, hij en wij gelijk)</i></span><span class="qd-f">om ___</span></span></span>' +
-          '<span class="q-how"><span class="q-hint">typ elke vorm in zijn eigen vak; Enter gaat naar het volgende vak (bv. kwam aan, is aangekomen, aan te komen)</span></span>',
-        feedback: g => rowsFeedback([['imperfectum', [v.imp_s], v.imp_s], ['perfectum', auxes.map(a => a + ' ' + v.pp), auxes[0] + ' ' + v.pp], ['om ... te', [te, 'om ' + te], te]], String(g || '').replace(/(^|,\s*)hij\s+/g, '$1')),
+          '<span class="qd-rows"><span class="qd-row"><span class="qd-t">imperfectum</span><span class="qd-f">hij ___</span></span><span class="qd-row"><span class="qd-t">perfectum</span><span class="qd-f">hij ___</span></span><span class="qd-row"><span class="qd-t">te + heel werkwoord</span><span class="qd-f">Het is goed om ___ . <i>(It is good to ...)</i></span></span></span>' +
+          '<span class="q-how"><span class="q-hint">typ elke vorm in zijn eigen vak; Enter gaat naar het volgende vak (bv. kwam aan, is aangekomen, aan te komen). In het derde vak geen tijd en geen onderwerp: alleen deeltje + te + werkwoord</span></span>',
+        feedback: g => rowsFeedback([['imperfectum', [v.imp_s], v.imp_s], ['perfectum', auxes.map(a => a + ' ' + v.pp), auxes[0] + ' ' + v.pp], ['te + heel werkwoord', [te, 'om ' + te], te]], String(g || '').replace(/(^|,\s*)hij\s+/g, '$1')),
         a: ans, show: v.imp_s + ', ' + auxes[0] + ' ' + v.pp + ', ' + te,
         x: sepWhy(v, part, base, auxes, te),
         rule: 'kwam aan, is aangekomen, om aan te komen',
