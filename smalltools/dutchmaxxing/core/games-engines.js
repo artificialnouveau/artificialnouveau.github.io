@@ -54,6 +54,8 @@
   // the accepted answer that the typed text matches once accents are ignored (to show its spelling)
   const accentOf = (val, list, opts) => { const o = Object.assign({ punct: 'all' }, opts, { diacritics: true }), k = normalizeAnswer(val, o); return [].concat(list).map(String).find(a => normalizeAnswer(a, o) === k) || [].concat(list)[0]; };
   const $ = (s, r) => (r || document).querySelector(s);
+  // dacht...na or dacht … na (the way the rules write a split verb) counts as dacht na
+  const typed = v => String(v).replace(/\s*(?:\.{2,}|\u2026)\s*/g, ' ').trim();
 
   // ======================================================================
   // CHOICE: plain multiple choice, no time limit (registry ids bomb and runner)
@@ -106,7 +108,7 @@
       input.focus({ preventScroll: true });
       form.addEventListener('submit', e => {
         e.preventDefault();
-        const v = input.value.trim();
+        const v = typed(input.value);
         if (!v) return;
         input.disabled = true;
         // a word with a choice (wel eens / weleens): each choice counts
@@ -182,7 +184,7 @@
       if (grade(val, it.a, { punct: 'all', diacritics: true })) return 'accent';
       return 'no';
     }
-    const valueNow = () => S.item().rowInputs ? rowInputs().map(x => x.value.trim()).join(', ') : input.value;
+    const valueNow = () => S.item().rowInputs ? rowInputs().map(x => typed(x.value)).join(', ') : typed(input.value);
     form.addEventListener('submit', e => {
       e.preventDefault();
       if (!live) return;
@@ -493,7 +495,7 @@
       // an empty answer only counts when nothing belongs in the gap
       const canEmpty = it.kind === 'choice' && (it.o || []).includes('-');
       if (!input.value.trim() && !canEmpty) return;
-      submit(input.value.trim() || canEmpty ? input.value : null);
+      submit(input.value.trim() || canEmpty ? typed(input.value) : null);
     });
     wrap.addEventListener('click', e => {
       const b = e.target.closest('[data-act]');
