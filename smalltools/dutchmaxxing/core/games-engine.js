@@ -806,12 +806,12 @@
     }));
     return out;
   }
-  // the cards that pass the level and score filters, weakest first (f.desc: strongest first); not played yet always last,
+  // the cards that pass the level and score filters: not played yet (nieuw) first, then weakest first (f.desc: strongest first),
   // and without a score (or the same score) by niveau: A2, B1, B2
   function focusList(all, f) {
     const dir = f.desc ? -1 : 1;
     return all.filter(e => passesSel(e, f.sel))
-      .sort((a, b) => (a.sc.pct == null) - (b.sc.pct == null) || dir * ((a.sc.pct || 0) - (b.sc.pct || 0)) || a.lv.localeCompare(b.lv) || b.sc.n - a.sc.n);
+      .sort((a, b) => (b.sc.pct == null) - (a.sc.pct == null) || dir * ((a.sc.pct || 0) - (b.sc.pct || 0)) || a.lv.localeCompare(b.lv) || b.sc.n - a.sc.n);
   }
   function hubFocusHtml() {
     const f = focusSel(), on = new Set(f.sel);
