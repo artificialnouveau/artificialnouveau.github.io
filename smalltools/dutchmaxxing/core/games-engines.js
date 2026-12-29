@@ -91,8 +91,8 @@
         btns[i].classList.add('ok');
         const cheer = S.right(it);
         floatText(stage, cheer, 'good', 20, 10);
-        prompt.querySelector('.q').innerHTML = gapHtml(it.q, label(it.a), it.prepBase ? 'filled q-verb' : 'filled');
-        later(S, () => showRight(it, gapHtml(it.q, label(it.a), it.prepBase ? 'filled q-verb' : 'filled'), () => { if (S.advance()) setup(); }), RM ? 150 : 450);
+        prompt.querySelector('.q').innerHTML = gapHtml(it.q, label(it.a), 'filled');
+        later(S, () => showRight(it, gapHtml(it.q, label(it.a), 'filled'), () => { if (S.advance()) setup(); }), RM ? 150 : 450);
       } else miss(label(chosen), btns[i]);
     }
     // the right word is picked; now spell it: the masked word stays as the clue, you type it in full
@@ -116,13 +116,13 @@
         const ok = grade(v, alts, { punct: 'all' }), acc = !ok && grade(v, alts, { punct: 'all', diacritics: true });
         if (ok || acc) {
           floatText(stage, S.right(it), 'good', 20, 10);
-          const filled = gapHtml(it.q, label(it.a), it.prepBase ? 'filled q-verb' : 'filled');
+          const filled = gapHtml(it.q, label(it.a), 'filled');
           prompt.querySelector('.q').innerHTML = filled;
           later(S, () => showRight(it, filled, () => { if (S.advance()) setup(); }, acc ? { html: accentHtml(accentOf(v, alts)) } : ''), RM ? 150 : 450);
         } else {
           Sound.bonk();
           S.wrong(it, v, false, { spell: true });
-          const filled = gapHtml(it.q, label(it.a), it.prepBase ? 'filled q-verb' : 'filled');
+          const filled = gapHtml(it.q, label(it.a), 'filled');
           prompt.querySelector('.q').innerHTML = filled;
           later(S, () => showFeedback(explainHtml(it, filled, v + ' (spelling: ' + want + ')'), () => { if (S.advance()) setup(); }), 400);
         }
@@ -135,10 +135,10 @@
       btns[opts.indexOf(it.a)].classList.add('ok');
       Sound.bonk();
       S.wrong(it, given);
-      prompt.querySelector('.q').innerHTML = gapHtml(it.q, label(it.a), it.prepBase ? 'filled q-verb' : 'filled');
+      prompt.querySelector('.q').innerHTML = gapHtml(it.q, label(it.a), 'filled');
       later(S, () => {
         // last heart too: show the explanation first, game over comes after Verder
-        showFeedback(explainHtml(it, gapHtml(it.q, label(it.a), it.prepBase ? 'filled q-verb' : 'filled'), given), () => { if (S.advance()) setup(); });
+        showFeedback(explainHtml(it, gapHtml(it.q, label(it.a), 'filled'), given), () => { if (S.advance()) setup(); });
       }, 600);
     }
     optsEl.addEventListener('click', e => { const b = e.target.closest('.bm-opt'); if (b) choose(+b.dataset.i); });
@@ -458,7 +458,7 @@
       if (it.kind === 'order') return '<b>' + esc(sentenceOf(it)) + '</b>';
       if (it.kind === 'write') { const alt = altAnswers(it); return (sentenceWithAnswer(it) || '<b>' + esc(it.show) + '</b>') + (alt.length ? '<div class="ty-alt">Ook goed: ' + alt.map(esc).join(' &middot; ') + '</div>' : ''); }
       if (it.kind === 'pair') return '<b>' + esc(it.nl) + '</b> = ' + esc(it.en) + (it.example ? '<div class="mt-ex">' + esc(it.example) + ' ' + sayBtn(it.example, 'Zin') + '</div>' : '');
-      return gapHtml(it.q, label(it.a), it.prepBase ? 'filled q-verb' : 'filled');
+      return gapHtml(it.q, label(it.a), 'filled');
     }
     // for a sentence: same words in the wrong order -> the order explanation; else which words are missing or extra
     function sentenceHint(it, val) {
@@ -486,10 +486,10 @@
         const accList = it.kind === 'pair' ? pairForms(it.nl) : it.kind === 'order' ? [sentenceOf(it)] : it.kind === 'write' ? it.a : [label(it.a)];
         const note = { html: [r === 'accent' ? accentHtml(accentOf(val, accList)) : r.note ? esc(r.note) : '', hints ? 'Met hint.' : ''].filter(Boolean).join(' ') };
         if (!note.html) note.html = '';
-        if (it.kind === 'choice') prompt.querySelector('.q').innerHTML = gapHtml(it.q, label(it.a), it.prepBase ? 'filled q-verb' : 'filled');
+        if (it.kind === 'choice') prompt.querySelector('.q').innerHTML = gapHtml(it.q, label(it.a), 'filled');
         // the answer itself is on the Goed card that follows, so not a second time under the question; only a remark
         if (note.html) hintEl().innerHTML = '<span class="ty-note">' + note.html + '</span>';
-        later(S, () => showRight(it, it.kind === 'choice' ? gapHtml(it.q, label(it.a), it.prepBase ? 'filled q-verb' : 'filled') : answerShown(it), () => { if (S.advance()) setup(); }, note.html ? note : ''), RM ? 150 : 450);
+        later(S, () => showRight(it, it.kind === 'choice' ? gapHtml(it.q, label(it.a), 'filled') : answerShown(it), () => { if (S.advance()) setup(); }, note.html ? note : ''), RM ? 150 : 450);
       } else {
         shake(wrap);
         const given = val == null ? '(weet ik niet)' : val.trim() || '(niets)';

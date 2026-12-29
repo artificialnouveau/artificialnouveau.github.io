@@ -300,9 +300,7 @@
     const w = show.split(/\s+/);
     const parts = gaps < 2 ? [show] : show.includes('...') ? show.split(/\s*\.\.\.\s*/) : show.includes(',') ? show.split(/\s*,\s*/) : [w[0], w.slice(1).join(' ')];
     let i = 0;
-    // a preposition with its verb (prepBase): the answer underlined like the verb, so you see the pair (tegen ... zeggen)
-    const u = it.prepBase ? t => '<u class="q-verb">' + t + '</u>' : t => t;
-    const html = d.innerHTML.replace(/<span class="q-gap">_{3}<\/span>|_{3}/g, () => '<b>' + u(esc(parts[i++] || '')) + '</b>');
+    const html = d.innerHTML.replace(/<span class="q-gap">_{3}<\/span>|_{3}/g, () => '<b>' + esc(parts[i++] || '') + '</b>');
     return html.replace(/\s+/g, ' ').trim();
   }
   function explainHtml(item, correctHtml, given, extra) {
