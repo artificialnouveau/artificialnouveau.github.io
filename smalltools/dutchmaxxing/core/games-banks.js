@@ -1004,6 +1004,7 @@
   function chooseItems(list, prefix, fixedOpts) {
     return list.map((it, i) => ({
       kind: 'choice', key: prefix + ':' + (it.q || i), q: it.q, o: shuffle(fixedOpts || it.o), a: it.a, x: it.x || '', en: it.en || '', rule: it.rule || null,
+      ...(it.gloss ? { gloss: it.gloss } : {}), // a word table written for this question (the general one would mislead)
     }));
   }
   // sentences: each block is a whole sentence (put the sentences of an argument in order)
