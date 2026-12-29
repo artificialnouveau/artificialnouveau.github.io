@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   const { GAMES, QUICK_DRILLS, loadAll, esc, itemsFor, allItems, lemmaOf } = window.SpeelhalBanks;
-  const { Colors, Sound, Misses, Patterns, answerHtml, dayKey, Stats, blob, Pause, Feedback, ruleTable, Speech } = window.SpeelhalKit;
+  const { Sound, Misses, Patterns, answerHtml, dayKey, Stats, blob, Pause, Feedback, ruleTable, Speech } = window.SpeelhalKit;
   const ENGINES = window.SpeelhalEngines;
   const hasHard = g => ENGINES[g.engine].hard && g.topics.some(t => !t.noHard);
   // Zwaar only for sentence topics: a topic of single words or forms has noHard (see NO_HARD in games-banks.js)
@@ -105,6 +105,8 @@
     this.streak++; this.bestStreak = Math.max(this.bestStreak, this.streak); this.correct++;
     if (this.cover) Cover.mark(this.cover, item.key);
     if (item.again) helped = true; // right on the second try in this round: good, but the mistake stays saved
+    // right on a repeat: the other repeats of it still waiting in this round are dropped (once right is enough)
+    if (item.again && item.key) this.items = this.items.filter((it, k) => k <= this.i || !(it.again && it.key === item.key));
     if (isWordItem(item)) WordLvl.mark(item.key, true, helped);
     if (!helped) ItemHist.mark(this, item.key, true);
     this.log.push({ item, ok: true });
@@ -134,7 +136,7 @@
     Sound.bad(); hud();
   };
   // A mistake comes back in the same round: about 3 questions later, and once more near the end (wrong again: once more
-  // 3 later, at most 3 times). Getting it right soon after a mistake is what makes it stick.
+  // 3 later, at most 3 times). Right on a repeat: the waiting repeats go (see right). Getting it right soon after a mistake is what makes it stick.
   const NO_RETRY = new Set(['opdracht']); // an exam task you check yourself: once is enough
   // a label above the question (Nog een keer, Let op het verschil, Vorige keer: ...): its own field, so q stays the question
   // (read aloud, escaped by typ) and hud() draws it

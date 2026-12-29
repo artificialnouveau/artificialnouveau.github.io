@@ -8,7 +8,6 @@
   function el(tag, cls, html) { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
   const RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  const Colors = { on: false }; // word order and grammar colours in answers: off unless switched on
   // ---------- sound ----------
   const Sound = {
     ctx: null, on: store.get('games.sound', true),
@@ -277,53 +276,6 @@
     if (!/<li/i.test(html) && /<br/i.test(html)) html = html.split(/<br\s*\/?>/i).filter(seg => !repeat(textOf(seg))).join('<br>');
     return html;
   }
-  // colours in an answer: persoonsvorm, verbs at the end, the word that sends them there, de / het nouns,
-  // fixed prepositions, the -e of an adjective, and stem + ending of a regular past form ('t kofschip).
-  // Marks come from SpeelhalBanks.sentenceMarks; a clause it is unsure about stays plain.
-  const VM_TOK = /[\p{L}\d'’-]+|[.,;:!?]/gu;
-  const VM_KEYS = [
-    ['vm-pv', 'persoonsvorm'], ['vm-end', 'werkwoorden achteraan'], ['vm-sub', 'voegwoord: werkwoorden naar het eind'],
-    ['n-de', 'de-woord'], ['n-het', 'het-woord'], ['vm-lk', 'vaste combinatie'], ['adj-e', 'bijvoeglijk naamwoord + e'], ['ks', 'stam + uitgang']];
-  function markAnswer(html, item) {
-    const B = global.SpeelhalBanks;
-    if (!Colors.on || !B || !B.sentenceMarks || !html || /^(pair|read|dict|speak|opdracht|vervoeg)$/.test(item.kind || '')) return { html, used: new Set() };
-    const box = document.createElement('div'); box.innerHTML = html;
-    const nodes = [], walk = n => n.childNodes.forEach(c => { if (c.nodeType === 3) nodes.push(c); else if (c.nodeType === 1 && !c.matches('button, .say, .fb-en, .q-hint')) walk(c); });
-    walk(box);
-    const per = nodes.map(nd => nd.nodeValue.match(VM_TOK) || []), toks = per.flat();
-    const words = toks.filter(t => /\p{L}/u.test(t)).length;
-    // a list of forms (investeerde, heb geïnvesteerd, had geïnvesteerd) is not a sentence: no colours
-    if (toks.includes(',') && !/[.!?]$/.test(toks[toks.length - 1] || '') && !/^\p{Lu}/u.test(toks[0] || '')) return { html, used: new Set() };
-    const { roles, marks } = words >= 3 ? B.sentenceMarks(toks) : { roles: toks.map(() => ''), marks: toks.map(() => new Set()) };
-    const used = new Set();
-    let k = 0;
-    nodes.forEach((nd, ni) => {
-      const inGap = !!(nd.parentNode && nd.parentNode.closest && nd.parentNode.closest('.gap')) || words === 1;
-      const parts = per[ni].map(t => {
-        const r = roles[k], m = marks[k]; k++;
-        const cls = [];
-        if (r) cls.push('vm-' + r);
-        if (m.has('sub')) cls.push('vm-sub');
-        if (m.has('n-de')) cls.push('n-de');
-        if (m.has('n-het')) cls.push('n-het');
-        if (m.has('lk-vp') || m.has('lk-er')) cls.push('vm-lk');
-        let inner = esc(t);
-        if (m.has('adj-e') && /e$/.test(t)) { inner = esc(t.slice(0, -1)) + '<span class="adj-e">e</span>'; used.add('adj-e'); }
-        const ks = inGap && B.kofSplit ? B.kofSplit(t) : null;
-        if (ks) { inner = ks.slice(0, -1).map(esc).join('<span class="ks-dot">·</span>') + '<span class="ks-dot">·</span><span class="ks">' + esc(ks[ks.length - 1]) + '</span>'; used.add('ks'); }
-        cls.forEach(c => used.add(c));
-        return cls.length || inner !== esc(t) ? '<span class="' + (cls.join(' ') || 'vm') + '">' + inner + '</span>' : null;
-      });
-      if (!parts.some(Boolean)) return;
-      let q = 0;
-      const out = esc(nd.nodeValue).replace(VM_TOK, m => { const p = parts[q++]; return p == null ? m : '\u0000' + q + '\u0001'; })
-        .replace(/\u0000(\d+)\u0001/g, (_, n) => parts[n - 1]);
-      const span = document.createElement('span'); span.innerHTML = out;
-      nd.replaceWith(...span.childNodes);
-    });
-    return { html: box.innerHTML, used };
-  }
-  const vmLegend = used => used.size ? '<div class="vm-legend">' + VM_KEYS.filter(([c]) => used.has(c)).map(([c, t]) => '<span' + (c === 'adj-e' || c === 'ks' ? '' : ' class="' + c + '"') + '>' + (c === 'adj-e' ? 'mooi<span class="adj-e">e</span>' : c === 'ks' ? 'werk<span class="ks-dot">·</span><span class="ks">te</span>' : t) + '</span>' + (c === 'adj-e' ? ' = ' + t : c === 'ks' ? ' = ' + t : '')).join('') + '</div>' : '';
 
   // what you typed, as you typed it (the right answer stands above it)
   const givenHtml = given => '<div class="fb-given">Jij: <span class="nee">' + esc(given) + '</span></div>';
@@ -353,12 +305,11 @@
   }
   function explainHtml(item, correctHtml, given, extra) {
     const given0 = given ? givenHtml(given) : '';
-    const cv = markAnswer(correctHtml, item); correctHtml = cv.html;
     // the English right under the Dutch answer; for word choices a table of every option with its English
     // a verb form: where it comes from, verheffen → verhief (imperfectum)
     const vf = global.SpeelhalBanks && global.SpeelhalBanks.verbForm && global.SpeelhalBanks.verbForm(Array.isArray(item.a) ? item.a[0] : item.a);
     const form = vf ? '<div class="fb-form">' + esc(vf.inf) + ' &rarr; <b>' + esc(Array.isArray(item.a) ? item.a[0] : item.a) + '</b> (' + vf.kind + ')</div>' : '';
-    return '<div class="fb-answer">' + correctHtml + '</div>' + form + vmLegend(cv.used) + (item.en ? '<div class="fb-en fb-en-top">' + esc(item.en) + '</div>' : '') + sayBtn(sayText(item)) +
+    return '<div class="fb-answer">' + correctHtml + '</div>' + form + (item.en ? '<div class="fb-en fb-en-top">' + esc(item.en) + '</div>' : '') + sayBtn(sayText(item)) +
       given0 + whyChoice(item, given) + (extra || '') +
       (item.x ? '<div class="fb-x">' + dedupeX(item.x, [correctHtml, item.en, item.q]) + '</div>' : '') +
       (item.gloss && item.gloss.length ? '<table class="rule-table fb-gloss"><thead><tr><th>Nederlands</th><th>Engels</th></tr></thead><tbody>' +
@@ -374,5 +325,5 @@
       '<tbody>' + tb.r.map(row => '<tr>' + row.map(c => '<td>' + c + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>';
   }
 
-  global.SpeelhalKit = { sentenceWithAnswer, Colors, accentHtml, orderText, orderListHtml, el, RM, Sound, Misses, Patterns, answerHtml, dayKey, Stats, Speech, sayBtn, gapHtml, filledHtml, label, blob, floatText, shake, loop, later, Pause, Feedback, showFeedback, showRight, explainHtml, ruleTable };
+  global.SpeelhalKit = { sentenceWithAnswer, accentHtml, orderText, orderListHtml, el, RM, Sound, Misses, Patterns, answerHtml, dayKey, Stats, Speech, sayBtn, gapHtml, filledHtml, label, blob, floatText, shake, loop, later, Pause, Feedback, showFeedback, showRight, explainHtml, ruleTable };
 })(window);
