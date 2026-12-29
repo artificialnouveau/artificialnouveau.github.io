@@ -91,6 +91,8 @@
     if (!m || m.length !== 1) return null;
     return s.replace(re, (all, pre) => pre + '___');
   }
+  // the prepositions marked as just as good for this phrase (bang zijn voor / van), from data/grammar-games.json prep_combos
+  function sameOk(phrase, prep) { const c = COMBOS[phrase.replace(new RegExp('\\s' + prep + '$'), '')] || {}; return Object.keys(c).filter(k => c[k].same); }
   function prepItem(phrase, prep, example, en, exampleEn, key, diff) {
     // an example of several lines (with bold): the one line with the preposition, plain, and the English of that line
     if (example && /<|\n/.test(example)) {
@@ -113,7 +115,7 @@
     }
     return {
       // typed, not chosen: you write the preposition yourself (the options stay for the Snelrenner-style rounds and the gloss)
-      kind: 'choice', eng: 'typ', key: 'vz:' + key, q: (und || esc(q)) + hint, o: prepOptions(prep, phrase), a: prep, alsoOk: alsoOk(phrase, prep).filter(x => x !== prep),
+      kind: 'choice', eng: 'typ', key: 'vz:' + key, q: (und || esc(q)) + hint, o: prepOptions(prep, phrase), a: prep, alsoOk: [...new Set([...alsoOk(phrase, prep), ...sameOk(phrase, prep)])].filter(x => x !== prep),
       prepBase: phrase.replace(new RegExp('\\s' + prep + '$'), ''), prepEn: en,
       x: '<b>' + esc(phrase) + '</b> = ' + esc(en) + (example ? '<br>' + esc(example) : '') + (diff || ''), en: inEx ? exampleEn || '' : '',
     };
@@ -2108,7 +2110,7 @@
     return mark(ex.slice(0, at)) + '___' + mark(ex.slice(at + m[2].length));
   }
   function prepRunItem(p, valid) {
-    const other = [...new Set([...(valid || []), ...alsoOk(p.phrase, p.prep)])].filter(x => x !== p.prep);
+    const other = [...new Set([...(valid || []), ...alsoOk(p.phrase, p.prep), ...sameOk(p.phrase, p.prep)])].filter(x => x !== p.prep);
     const pool = [...shuffle(CONFUSE[p.prep] || []), ...shuffle(PREPS)].filter(x => x !== p.prep && !other.includes(x));
     const conf = [...new Set(pool)].slice(0, 2);
     const q = prepSentence(p) || '<b>' + esc(blankWord(p.phrase, p.prep) || p.phrase + ' ___') + '</b>';
@@ -2857,11 +2859,26 @@
   // a word choice (options of one to three words): every option with its English, when at least two are known
   // a verb + preposition: every option as a combination (bang zijn voor, bang zijn op) with its meaning, only real ones get one
   const COMBOS = {};
+  // an option that makes a separable verb with the verb (geven + op = opgeven, to give up): a different verb, not a combination,
+  // so it gets its own row. Only verbs in our lists, and only particles that are always separable (om, over, door ... can be both)
+  const SEP_SAFE = ['op', 'aan', 'af', 'uit', 'in', 'mee', 'toe', 'weg', 'terug', 'bij', 'na', 'los', 'neer', 'vast', 'tegen'];
+  function sepVerb(base, op) {
+    const w = base.replace(/^zich\s+/, '');
+    if (/\s/.test(w) || !/en$/.test(w)) return null;
+    const v = op + w, vb = VERB_BY_INF[v], en = (vb && vb.en) || VERB_EN[v];
+    if (!en) return null;
+    const sep = vb ? new RegExp('^' + op + 'ge').test(vb.pp || '') : SEP_SAFE.includes(op);
+    return sep ? [v + ' (scheidbaar werkwoord)', String(en).split(' / ')[0] + ', een ander werkwoord: ' + op + ' gaat naar het eind'] : null;
+  }
   function prepGloss(it) {
     const c = COMBOS[it.prepBase]; if (!c) return null;
-    // only combinations that are used: the answer, then the other options that are real combinations
-    return it.o.map(op => [it.prepBase + ' ' + op, op === it.a ? it.prepEn : c[op] ? c[op].en + (c[op].same ? ' (mag ook)' : '') : ''])
+    // only combinations that are used: the answer, then the other options that are real combinations, then look-alike separable verbs
+    const rows = it.o.map(op => [it.prepBase + ' ' + op, op === it.a ? it.prepEn : c[op] ? c[op].en + (c[op].same ? ' (mag ook)' : '') : ''])
       .filter(r => r[1]).sort((x, y) => (y[0].endsWith(' ' + it.a)) - (x[0].endsWith(' ' + it.a)));
+    // another preposition that is also right here (bijdragen aan / tot): always in the table, right after the answer
+    (it.alsoOk || []).filter(p => !it.o.includes(p)).forEach((p, k) => rows.splice(1 + k, 0, [it.prepBase + ' ' + p, (c[p] ? c[p].en.replace(/\s*\(.*\)$/, '') : it.prepEn) + ' (mag ook)']));
+    it.o.forEach(op => { if (op !== it.a && !c[op]) { const r = sepVerb(it.prepBase, op); if (r) rows.push(r); } });
+    return rows;
   }
   function addGloss(it) {
     if (it.prepBase) { const g = prepGloss(it); if (g) { it.gloss = g; return; } }
