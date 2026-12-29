@@ -74,7 +74,7 @@
   };
   // how well you know each word (games.wordlvl = { key: n }): +1 for a right answer without a hint, back to 0 after a mistake.
   // 0-1: choose (and spell); 2-3: type it, with a hint if you want; 4+: type it, no hint (zit erin)
-  const WORD_TYPE = 2, WORD_KNOWN = 4, COVER_ROUND = 15; // a word list round: 15 words
+  const WORD_TYPE = 2, WORD_KNOWN = 4, COVER_ROUND = 20, CARD_ROUND = 20, NEW_N = 10; // a card round: 20 questions, 10 new and 10 to repeat
   const WordLvl = {
     all() { return store.get('games.wordlvl', {}); },
     get(k) { return this.all()[k]; },
@@ -690,8 +690,22 @@
       if (have.size >= total) have.clear(); // the whole list done: a new cycle
       Cover.set(ck, { keys: [...have], total, all: all.map(it => it.key) });
       const lv = WordLvl.all(), fresh = shuffle(all.filter(it => !have.has(it.key))).sort((x, y) => FREQ_ORDER(x) - FREQ_ORDER(y)), old = shuffle(all.filter(it => have.has(it.key))).sort((x, y) => (lv[x.key] || 0) - (lv[y.key] || 0)); // then the weakest words
-      out = fresh.concat(old).slice(0, per);
-    } else out = takeTurns(lists, N);
+      const nf = Math.min(fresh.length, Math.max(NEW_N, per - old.length)); // 10 new and 10 to repeat; too few of one: more of the other
+      out = fresh.slice(0, nf).concat(old.slice(0, per - nf));
+    } else if (test) out = takeTurns(lists, N);
+    else {
+      // a card round: 10 questions you never had (spread over the card's parts) and 10 you had, the weakest first
+      // (wrong last time, then most often wrong); a question you get wrong comes back later in the round as well
+      const hist = ItemHist.all(), lv = WordLvl.all(), seen = it => hist[it.key] != null || lv[it.key] != null;
+      const uniqKey = l => { const ks = new Set(); return l.filter(it => !ks.has(it.key) && ks.add(it.key)); };
+      const freshLists = lists.map(l => l.filter(it => !seen(it))).filter(l => l.length);
+      const weak = it => { const h = hist[it.key] || ''; return (h.endsWith('0') ? 10 : 0) + (h.match(/0/g) || []).length; };
+      const old = uniqKey(shuffle(lists.flat().filter(seen))).sort((x, y) => weak(y) - weak(x));
+      const freshN = freshLists.reduce((n, l) => n + l.length, 0);
+      const nf = Math.min(freshN, Math.max(NEW_N, CARD_ROUND - old.length));
+      const fresh = uniqKey(takeTurns(freshLists, nf));
+      out = fresh.concat(old.filter(it => !fresh.some(f => f.key === it.key)).slice(0, CARD_ROUND - fresh.length));
+    }
     if (!hard && !test) out = out.map(promoteWord);
     if (!out.length) { alert('Hier staan nog geen oefeningen in.'); location.hash = '#/'; return; }
     let items = byEngine(out);
@@ -770,9 +784,9 @@
       const lv = WordLvl.all(); let nw = 0, busy = 0, known = 0;
       c.all.forEach(k => { const n = lv[k]; if (n == null) nw++; else if (n >= WORD_KNOWN) known++; else busy++; });
       return '<p class="sk-cover sk-wl"><span class="wl-n">Nieuw <b>' + nw + '</b></span><span class="wl-b">Bezig <b>' + busy + '</b></span><span class="wl-k">Zit erin <b>' + known + '</b></span></p>' +
-        '<p class="sk-cover">Elke ronde heeft ' + COVER_ROUND + ' woorden, eerst de woorden die je nog niet had. Twee keer goed gekozen? Dan typ je het woord voortaan zelf. Zit erin = vier keer goed, zonder hint.</p>' + FREQ_LEGEND;
+        '<p class="sk-cover">Elke ronde heeft ' + COVER_ROUND + ' woorden: ' + NEW_N + ' die je nog niet had en ' + (COVER_ROUND - NEW_N) + ' om te herhalen (de zwakste eerst). Twee keer goed gekozen? Dan typ je het woord voortaan zelf. Zit erin = vier keer goed, zonder hint.</p>' + FREQ_LEGEND;
     }
-    return '<p class="sk-cover">' + (c.total ? 'Gezien: <b>' + Math.min(c.keys.length, c.total) + ' van ' + c.total + '</b> woorden. Elke ronde heeft ' + COVER_ROUND + ' woorden, eerst de woorden die je nog niet had.' : 'Elke ronde heeft ' + COVER_ROUND + ' woorden, eerst de woorden die je nog niet had.') + '</p>';
+    return '<p class="sk-cover">' + (c.total ? 'Gezien: <b>' + Math.min(c.keys.length, c.total) + ' van ' + c.total + '</b> woorden. Elke ronde heeft ' + COVER_ROUND + ' woorden: ' + NEW_N + ' nieuwe en ' + (COVER_ROUND - NEW_N) + ' om te herhalen.' : 'Elke ronde heeft ' + COVER_ROUND + ' woorden: ' + NEW_N + ' nieuwe en ' + (COVER_ROUND - NEW_N) + ' om te herhalen.') + '</p>';
   }
   // "Werk hieraan": every topic with its score, filterable by score band and group, resettable
   // filter: games.focusSel = { sel: [chosen levels and score bands], desc }. Nothing chosen in a row = all of that row;
