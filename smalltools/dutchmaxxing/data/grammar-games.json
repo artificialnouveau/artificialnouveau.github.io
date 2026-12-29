@@ -6333,15 +6333,15 @@
    "rule": "Met wordt mee, tot wordt toe"
   },
   {
-   "q": "Heb je zin in het feest? Ja, ik heb ___ veel zin in.",
+   "q": "Heb je zin in het feest van zaterdag? Ja, ik heb er echt zin ___.",
    "o": [
-    "er",
-    "het",
-    "hem"
+    "in",
+    "op",
+    "aan"
    ],
-   "a": "er",
-   "x": "<b>het feest</b> is een ding, en het is zin hebben <b>in</b>. Het voorzetsel staat al aan het eind (in), dus vooraan komt <b>er</b>: ik heb <b>er</b> veel zin in. <span class=\"nee\">het</span> en <span class=\"nee\">hem</span> kunnen niet samen met een los voorzetsel.",
-   "en": "Are you looking forward to the party? Yes, I'm really looking forward to it.",
+   "a": "in",
+   "x": "<ul class=\"x-list\"><li><b>zin hebben in</b> iets = to feel like / look forward to something. Het feest wordt <b>er ... in</b>.</li><li><span class=\"nee\">op</span> hoort bij wachten op, <span class=\"nee\">aan</span> bij denken aan.</li></ul>",
+   "en": "Are you looking forward to Saturday's party? Yes, I'm really looking forward to it.",
    "rule": "Er vooraan, voorzetsel achteraan"
   },
   {
@@ -6357,64 +6357,64 @@
    "rule": "Er vooraan, voorzetsel achteraan"
   },
   {
-   "q": "Praten jullie vaak over politiek? Ja, we praten ___ vaak over.",
+   "q": "Praten jullie vaak over je broer? Ja, we praten vaak ___.",
    "o": [
-    "er",
-    "het",
-    "ze"
+    "over hem",
+    "erover",
+    "er over hem"
    ],
-   "a": "er",
-   "x": "<b>politiek</b> is een onderwerp (geen persoon), en het werkwoord is praten <b>over</b>. Over staat al achteraan, dus vooraan <b>er</b>: we praten <b>er</b> vaak over. <span class=\"nee\">het</span> en <span class=\"nee\">ze</span> kunnen niet samen met een los voorzetsel.",
-   "en": "Do you often talk about politics? Yes, we often talk about it.",
+   "a": "over hem",
+   "x": "<ul class=\"x-list\"><li>Je broer is een <b>persoon</b>: dan blijft het voorzetsel + hem: <b>over hem</b>.</li><li>Vergelijk: Praten jullie over politiek? Ja, we praten er vaak <b>over</b>. (een ding: erover)</li><li><span class=\"nee\">erover</span> is alleen voor dingen. <span class=\"nee\">er over hem</span> bestaat niet.</li></ul>",
+   "en": "Do you often talk about your brother? Yes, we often talk about him.",
+   "rule": "Persoon of ding: met hem of ermee?"
+  },
+  {
+   "q": "Was de trein laat? Ja, ik heb er een half uur ___ gewacht.",
+   "o": [
+    "op",
+    "naar",
+    "voor"
+   ],
+   "a": "op",
+   "x": "<ul class=\"x-list\"><li><b>wachten op</b> iets = to wait for something. De trein wordt <b>er ... op</b>: ik heb er een half uur <b>op</b> gewacht.</li><li>Engels zegt <i>for</i>, maar Nederlands zegt <b>op</b>, niet <span class=\"nee\">voor</span>.</li></ul>",
+   "en": "Was the train late? Yes, I waited half an hour for it.",
    "rule": "Er vooraan, voorzetsel achteraan"
   },
   {
-   "q": "Heb je lang op de trein gewacht? Ja, ik heb ___ een half uur op gewacht.",
+   "q": "Hoe was de film? Eerlijk gezegd heb ik er niets ___ begrepen.",
    "o": [
-    "er",
-    "het",
-    "hem"
+    "van",
+    "over",
+    "aan"
    ],
-   "a": "er",
-   "x": "<b>de trein</b> is een ding, wachten <b>op</b>. Op staat al vlak vóór het deelwoord, dus vooraan <b>er</b>, direct na het vervoegde werkwoord: ik heb <b>er</b> een half uur op gewacht. <span class=\"nee\">het</span> en <span class=\"nee\">hem</span> kunnen niet samen met een los voorzetsel.",
-   "en": "Did you wait long for the train? Yes, I waited half an hour for it.",
+   "a": "van",
+   "x": "<ul class=\"x-list\"><li><b>niets begrijpen van</b> iets = not to understand anything of something. De film wordt <b>er ... van</b>.</li><li><span class=\"nee\">over</span> en <span class=\"nee\">aan</span> passen niet bij begrijpen.</li></ul>",
+   "en": "How was the film? To be honest, I didn't understand any of it.",
    "rule": "Er vooraan, voorzetsel achteraan"
   },
   {
-   "q": "Weet je iets van die nieuwe regel? Nee, ik weet ___ niets van.",
+   "q": "Wat vind je van het voorstel? Ik moet er nog even ___ nadenken.",
    "o": [
-    "er",
-    "het",
-    "die"
+    "over",
+    "aan",
+    "op"
    ],
-   "a": "er",
-   "x": "<b>die nieuwe regel</b> is een ding, iets weten <b>van</b>. Van staat aan het eind, dus vooraan <b>er</b>: ik weet <b>er</b> niets van. <span class=\"nee\">het</span> en <span class=\"nee\">die</span> kunnen niet samen met een los voorzetsel.",
-   "en": "Do you know anything about that new rule? No, I know nothing about it.",
+   "a": "over",
+   "x": "<ul class=\"x-list\"><li><b>nadenken over</b> iets = to think something over. Het voorstel wordt <b>er ... over</b>.</li><li>Vergelijk: <b>denken aan</b> = to think of (in je hoofd hebben). <b>Nadenken over</b> = er goed over denken voor je kiest.</li></ul>",
+   "en": "What do you think of the proposal? I still need to think about it for a bit.",
    "rule": "Er vooraan, voorzetsel achteraan"
   },
   {
-   "q": "Heb je over het voorstel nagedacht? Ja, ik heb ___ goed over nagedacht.",
+   "q": "Heb je last van de nieuwe buren? Ja, ik heb veel last ___.",
    "o": [
-    "er",
-    "het",
-    "hem"
+    "van hen",
+    "ervan",
+    "van het"
    ],
-   "a": "er",
-   "x": "<b>het voorstel</b> is een ding, nadenken <b>over</b>. Over staat al vóór nagedacht, dus vooraan <b>er</b>: ik heb <b>er</b> goed over nagedacht. <span class=\"nee\">het</span> en <span class=\"nee\">hem</span> kunnen niet samen met een los voorzetsel.",
-   "en": "Have you thought about the proposal? Yes, I've thought about it carefully.",
-   "rule": "Er vooraan, voorzetsel achteraan"
-  },
-  {
-   "q": "Heb je last van het lawaai? Ja, ik heb ___ veel last van.",
-   "o": [
-    "er",
-    "het",
-    "ze"
-   ],
-   "a": "er",
-   "x": "<b>het lawaai</b> is een ding, last hebben <b>van</b>. Van staat achteraan, dus vooraan <b>er</b>: ik heb <b>er</b> veel last van. <span class=\"nee\">het</span> en <span class=\"nee\">ze</span> kunnen niet samen met een los voorzetsel.",
-   "en": "Does the noise bother you? Yes, it bothers me a lot.",
-   "rule": "Er vooraan, voorzetsel achteraan"
+   "a": "van hen",
+   "x": "<ul class=\"x-list\"><li>De buren zijn <b>personen</b>: voorzetsel + hen: <b>van hen</b>.</li><li>Vergelijk: Heb je last van het lawaai? Ja, ik heb er veel last <b>van</b>. (een ding: ervan)</li><li><span class=\"nee\">ervan</span> is voor dingen, <span class=\"nee\">van het</span> kan niet: na een voorzetsel wordt het altijd er.</li></ul>",
+   "en": "Are the new neighbours bothering you? Yes, they bother me a lot.",
+   "rule": "Persoon of ding: met hem of ermee?"
   },
   {
    "q": "Heb je naar het nieuws gekeken? Ja, ik heb ___ gekeken.",
@@ -6453,16 +6453,16 @@
    "rule": "Ding na een voorzetsel: er + voorzetsel"
   },
   {
-   "q": "Ben je bang voor de toets? Nee, ik ben ___ niet bang voor.",
+   "q": "Ben je bang voor de nieuwe directeur? Nee, ik ben niet bang ___.",
    "o": [
-    "er",
-    "het",
-    "hem"
+    "voor hem",
+    "ervoor",
+    "er voor"
    ],
-   "a": "er",
-   "x": "<b>de toets</b> is een ding, bang zijn <b>voor</b>. Voor staat al achteraan, dus vooraan <b>er</b>: ik ben <b>er</b> niet bang voor. <span class=\"nee\">het</span> en <span class=\"nee\">hem</span> kunnen niet samen met een los voorzetsel.",
-   "en": "Are you afraid of the test? No, I'm not afraid of it.",
-   "rule": "Er vooraan, voorzetsel achteraan"
+   "a": "voor hem",
+   "x": "<ul class=\"x-list\"><li>De directeur is een <b>persoon</b>: <b>voor hem</b>.</li><li>Vergelijk: Ben je bang voor de toets? Nee, ik ben er niet bang <b>voor</b>. (een ding: ervoor)</li><li><span class=\"nee\">ervoor</span> en <span class=\"nee\">er voor</span> gebruik je alleen voor dingen.</li></ul>",
+   "en": "Are you afraid of the new director? No, I'm not afraid of him.",
+   "rule": "Persoon of ding: met hem of ermee?"
   },
   {
    "q": "Waar denk je aan? Ik denk ___ mijn vakantie.",
@@ -6489,15 +6489,15 @@
    "rule": "Met een zelfstandig naamwoord: alleen het voorzetsel"
   },
   {
-   "q": "Hoe zit het met je huiswerk? Ik ben ___ klaar mee.",
+   "q": "Hoe gaat het met de verhuizing? We zijn er nu druk ___ bezig.",
    "o": [
-    "er",
-    "het",
-    "ermee"
+    "mee",
+    "met",
+    "aan"
    ],
-   "a": "er",
-   "x": "<b>je huiswerk</b> is een ding, klaar zijn <b>met</b>. Mee staat al achteraan, dus vooraan alleen <b>er</b>: ik ben <b>er</b> klaar mee. <span class=\"nee\">ermee</span> geeft mee twee keer. <span class=\"nee\">het</span> kan niet samen met een los voorzetsel.",
-   "en": "What about your homework? I'm done with it.",
+   "a": "mee",
+   "x": "<ul class=\"x-list\"><li><b>bezig zijn met</b> iets = to be busy with something. Na er wordt <b>met</b> altijd <b>mee</b>: er ... <b>mee</b> bezig.</li><li><span class=\"nee\">met</span> kan niet na er. <span class=\"nee\">aan</span>: je bent bezig <b>met</b> iets, niet aan iets.</li></ul>",
+   "en": "How's the move going? We're busy with it right now.",
    "rule": "Er vooraan, voorzetsel achteraan"
   }
  ],
