@@ -960,7 +960,7 @@
   function nounItems(gram) {
     const known = new Map(gram.de_het_core.map(e => [e.n, { art: e.a }]));
     return gram.de_het_core.map(e => ({
-      kind: 'choice', key: 'dh:' + e.n, q: '___ ' + esc(e.n) + ' <span class="q-hint">' + esc(e.en) + '</span>',
+      kind: 'choice', key: 'dh:' + e.n, q: '___ ' + esc(e.n), en: e.en,
       o: ['de', 'het'], a: e.a, x: '<b>' + e.a + ' ' + esc(e.n) + '</b>. ' + deHetHint(e.n, e.a, known), rule: 'De / het: ' + e.r,
     }));
   }

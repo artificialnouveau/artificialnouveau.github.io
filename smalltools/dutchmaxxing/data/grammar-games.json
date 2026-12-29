@@ -306,8 +306,8 @@
    "q": "Ik ___ gisteren tot acht uur werken.",
    "o": [
     "moest",
-    "moet",
-    "hoefde"
+    "hoefde",
+    "mocht"
    ],
    "a": "moest",
    "x": "<b>gisteren</b> = verleden tijd, en het was een plicht: moeten wordt <b>moest</b>. <span class=\"nee\">moet</span> is presens. <span class=\"nee\">hoefde</span> past alleen bij een beperkend woord (niet, geen, alleen maar, pas), met te.",
@@ -318,7 +318,7 @@
    "o": [
     "hoefde",
     "moest",
-    "hoeft"
+    "mocht"
    ],
    "a": "hoefde",
    "x": "<b>niet ... te</b>: niet nodig, dus hoeven. Verleden tijd (<b>gisteren</b>): <b>hoefde</b>. <span class=\"nee\">moest</span> gaat nooit met te. <span class=\"nee\">hoeft</span> is presens.",
@@ -361,34 +361,23 @@
    "q": "We hadden eerder ___ vertrekken.",
    "o": [
     "moeten",
-    "gemoeten",
-    "te moeten"
+    "hoeven",
+    "mogen"
    ],
    "a": "moeten",
-   "x": "Perfectum met een modaal werkwoord + infinitief: de modaal staat ook in de infinitief (<b>dubbele infinitief</b>): hadden ... <b>moeten</b> vertrekken. <span class=\"nee\">gemoeten</span> kan alleen zonder tweede werkwoord. <span class=\"nee\">te moeten</span> is fout: hier hoort geen te.",
+   "x": "<b>hadden</b> staat al in de zin: dat is de tijd (verleden). Er kan maar één persoonsvorm in een zin, dus geen <span class=\"nee\">moesten</span>. Na hadden komt een tweede werkwoord (vertrekken). Dan staat moeten in de infinitief, niet in het deelwoord: hadden ... <b>moeten</b> vertrekken (dubbele infinitief). We should have left earlier. Gemoeten kan alleen zonder tweede werkwoord: Ik heb het gemoeten (I had to).",
    "en": "We should have left earlier."
   },
   {
    "q": "Ik heb gisteren lang ___ wachten.",
    "o": [
     "moeten",
-    "gemoeten",
-    "moest"
+    "hoeven",
+    "mogen"
    ],
    "a": "moeten",
-   "x": "<b>heb ... wachten</b>: perfectum met een tweede werkwoord (wachten). Dan krijgt moeten geen deelwoord, maar de infinitief: heb ... <b>moeten</b> wachten (dubbele infinitief). <span class=\"nee\">gemoeten</span> is hier fout, en <span class=\"nee\">gemoest</span> bestaat niet.",
+   "x": "Gisteren = verleden, klopt. Maar het verleden zit al in <b>heb</b>: heb + ... = perfectum. Er kan maar één persoonsvorm in een zin, dus geen <span class=\"nee\">moest</span> na heb. Zonder heb is moest goed: Ik moest gisteren lang wachten. Na heb staat een tweede werkwoord (wachten). Dan krijgt moeten geen deelwoord maar de infinitief: heb ... <b>moeten</b> wachten (dubbele infinitief). <span class=\"nee\">gemoeten</span> kan alleen zonder tweede werkwoord: Ik heb het gemoeten (I had to).",
    "en": "I had to wait a long time yesterday."
-  },
-  {
-   "q": "Je ___ eigenlijk meer water moeten drinken.",
-   "o": [
-    "zou",
-    "zal",
-    "wil"
-   ],
-   "a": "zou",
-   "x": "<b>eigenlijk ... moeten drinken</b>: een advies (you should). Advies = <b>zou</b> + moeten: Je zou meer water moeten drinken. <span class=\"nee\">zal</span> is een belofte of voorspelling, <span class=\"nee\">wil</span> is een wens en past niet bij een advies.",
-   "en": "You should actually drink more water."
   },
   {
    "q": "Hij ___ niet zo hard te werken. Hij is rijk.",
@@ -416,8 +405,8 @@
    "q": "Dat ___ je niet te doen, hoor. Ik doe het zelf wel.",
    "o": [
     "hoef",
-    "hoeft",
-    "moet"
+    "moet",
+    "mag"
    ],
    "a": "hoef",
    "x": "<b>niet ... te</b>: niet nodig, dus hoeven. <b>je</b> staat na het werkwoord (inversie: Dat hoef je ...), en dan valt de -t weg: <b>hoef</b> je. <span class=\"nee\">hoeft</span> je is fout. <span class=\"nee\">moet</span> gaat niet met te.",
@@ -438,11 +427,11 @@
    "q": "Ik heb het niet ___ doen. Mijn collega deed het.",
    "o": [
     "hoeven",
-    "hoefde",
-    "gemoeten"
+    "moeten",
+    "mogen"
    ],
    "a": "hoeven",
-   "x": "Perfectum met een tweede werkwoord (<b>doen</b>): hoeven staat dan in de infinitief: heb niet <b>hoeven</b> (te) doen. <span class=\"nee\">gehoefd</span> kan alleen zonder ander werkwoord. <span class=\"nee\">gemoeten</span> is een deelwoord en kan hier ook niet.",
+   "x": "Het verleden zit al in <b>heb</b> (perfectum), dus geen <span class=\"nee\">hoefde</span> na heb: er kan maar één persoonsvorm in een zin. Na heb staat een tweede werkwoord (doen). Dan staat hoeven in de infinitief: heb het niet <b>hoeven</b> (te) doen (dubbele infinitief). Zonder heb: Ik hoefde het niet te doen.",
    "en": "I didn't have to do it."
   },
   {
@@ -493,7 +482,7 @@
    "q": "Dat ___ je niet zeggen! Dat is onbeleefd.",
    "o": [
     "mag",
-    "hoef",
+    "moet",
     "hoeft"
    ],
    "a": "mag",
@@ -508,15 +497,15 @@
     "mag"
    ],
    "a": "hoeft",
-   "x": "<ul class=\"x-list\"><li><b>Kijk eerst naar te.</b> Na het gat staat <i>te beginnen</i>. <span class=\"nee\">moet</span> en <span class=\"nee\">mag</span> gaan nooit met te. Alleen <b>hoeven</b> gaat met te: je <b>hoeft</b> ... <b>te</b> beginnen.</li><li><b>Waarom hoeven?</b> <b>pas</b> is een beperkend woord, net als niet, geen en alleen maar. Daarbij zeg je hoeven, niet moeten.</li><li><b>Wat betekent het?</b> <i>pas om tien uur</i> = niet eerder dan tien uur: vóór tien uur is niet nodig. Engels: <i>You don't have to start until ten.</i></li></ul>",
+   "x": "<ul class=\"x-list\"><li><b>Kijk naar te.</b> Na het gat staat <i>te beginnen</i>. Moet en mag gaan nooit met te. Alleen <b>hoeven</b> gaat met te: je <b>hoeft</b> ... <b>te</b> beginnen.</li><li><b>Hoeven zonder niet?</b> Hoeven staat niet alleen bij niet en geen, maar ook bij <b>pas</b>, <b>maar</b> en <b>alleen</b>. Die woorden beperken: pas om tien uur = niet eerder dan tien uur. You don't have to start until ten.</li><li><b>Moet kan ook, maar dan zonder te:</b> Je moet pas om tien uur beginnen (You have to start at ten, not earlier). Met te in de zin is het alleen hoeft.</li></ul>",
    "en": "You don't have to start until ten."
   },
   {
    "q": "Vorige week ___ we een verslag schrijven voor school.",
    "o": [
     "moesten",
-    "moest",
-    "hoefden"
+    "hoefden",
+    "mochten"
    ],
    "a": "moesten",
    "x": "<b>we</b> = meervoud en <b>vorige week</b> = verleden tijd: <b>moesten</b>. <span class=\"nee\">moest</span> is enkelvoud. <span class=\"nee\">hoefden</span> past alleen bij een beperkend woord (niet, geen, alleen maar, pas), met te.",
@@ -60765,7 +60754,7 @@
   "was": "was",
   "werd": "became, was (passive)",
   "ben": "am",
-  "hoef": "need (to), have to (only with niet / geen)",
+  "hoef": "need (to), have to (only with niet, geen, pas, maar, alleen: you don't have to)",
   "wil": "want(s)",
   "aan": "on, to, at",
   "af": "off, finished",
@@ -60779,7 +60768,7 @@
   "hadden": "had (plural)",
   "hoefde": "needed to (past)",
   "hoefden": "needed to (past, plural)",
-  "hoeft": "needs (to), has to (only with niet / geen)",
+  "hoeft": "needs (to), has to (only with niet, geen, pas, maar, alleen: you don't have to)",
   "langs": "past, along, by (to drop by)",
   "los": "loose",
   "met": "with",

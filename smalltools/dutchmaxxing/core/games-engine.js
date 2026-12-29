@@ -33,7 +33,29 @@
     this.rid = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
     this.histDone = new Set(); // questions already counted in this round's history (only the first answer counts)
   }
-  Session.prototype.item = function () { return this.items[this.i]; };
+  Session.prototype.item = function () { const it = this.items[this.i]; if (it && !it._en) enPrep(it); return it; };
+  // The English of a question stands in one place, the line under it (#qEn, drawn by hud()). A builder that put it inside
+  // the question (q-verb-en, q-hint, <i>) gets it taken out there, so it is not shown twice.
+  const reEsc = t => String(t).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const plainText = h => String(h || '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&#39;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, ' ').trim();
+  function enPrep(it) {
+    it._en = true;
+    if (typeof it.q !== 'string') return;
+    // the sentence English of the verb drills (q-verb-en) becomes the item's en
+    if (!it.en) { const m = /<span class="q-verb-en">([\s\S]*?)<\/span>/.exec(it.q); if (m) { it.en = plainText(m[1]); it.q = it.q.replace(m[0], ''); } }
+    if (!it.en) return;
+    const e = reEsc(esc(it.en));
+    it.q = it.q.replace(new RegExp('\\s*(?:<br>)?\\s*<(span class="(?:q-verb-en|q-hint|fb-en|q-en)"|i)>\\s*\\(?' + e + '\\)?\\s*</(?:span|i)>', 'g'), '');
+  }
+  // no English line when the question is the English itself, or when the English holds the answer (warm, warmer)
+  function enLineOf(it) {
+    if (!it || !it.en || it.kind === 'set' || it.kind === 'opdracht') return '';
+    const en = String(it.en).trim(), q = plainText(it.q).toLowerCase();
+    if (q.includes(en.toLowerCase().slice(0, 30))) return '';
+    const a = String(Array.isArray(it.a) ? it.a[0] : it.a || '').trim();
+    if (a && a.length > 2 && new RegExp('(^|[^\\p{L}])' + reEsc(a) + '([^\\p{L}]|$)', 'iu').test(en)) return '';
+    return en;
+  }
   // Spaced review (games.srs = { 'game|topic|key': { b: box, due: day } }): a question you miss comes back the next day,
   // and every time you then get it right (on or after its day, without a hint) the gap grows: 1, 3, 7, 14, 30, 60 days.
   // After the last gap it is learned and leaves the list. A new mistake starts it over.
@@ -187,7 +209,8 @@
     $('#hudHearts').setAttribute('aria-label', S.maxHearts ? S.hearts + ' van ' + S.maxHearts + ' levens' : 'Toets: geen levens');
     $('#hudHearts').innerHTML = Array.from({ length: S.maxHearts }, (_, i) => i).map(i => '<span class="heart' + (i < S.hearts ? '' : ' lost') + '"></span>').join('');
     const cnt = S.count(); $('#hudProg').textContent = cnt.n + '/' + cnt.real;
-    const it = S.item() || {}, tag = $('#qTag');
+    const it = S.item() || {}, tag = $('#qTag'), enEl = $('#qEn'), en = enLineOf(it);
+    enEl.hidden = !en; enEl.textContent = en;
     tag.hidden = !it.tag; tag.textContent = it.tag || ''; tag.className = 'q-again ' + (it.tagCls || '');
     hudTrack(S);
   }

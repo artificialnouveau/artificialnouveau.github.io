@@ -1113,3 +1113,7 @@ h1, h2, h3, .sh-logo, .hud-title { font-family: 'Syne', sans-serif; font-weight:
 .tk-done { color: #0a7d5a; font-weight: 800; }
 #qTag { display: block; width: fit-content; margin: 0 auto 6px; }
 #qTag[hidden] { display: none; }
+
+/* the English of the question: one small line under it, the same in every game */
+.q-en-line { margin: -8px auto 12px; max-width: 640px; text-align: center; font-size: 14px; font-style: italic; color: #666; }
+.q-en-line[hidden] { display: none; }
