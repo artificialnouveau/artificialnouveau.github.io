@@ -2797,7 +2797,17 @@
     return out;
   }
   function allItems(game, d) { return game.topics.flatMap(t => tagged(t, d)); }
-  function tagged(t, d) { return t.build(d).map(it => { it.topic = t.label; it.topicId = t.id; dropSynonyms(it); if (!it.gloss) addGloss(it); return it; }); }
+  function tagged(t, d) { return t.build(d).map(it => { it.topic = t.label; it.topicId = t.id; dropSynonyms(it); if (!it.gloss) addGloss(it); cleanTags(it); return it; }); }
+  // no tag ever shows as text: in HTML fields an escaped <em>, <strong>, <b>, <i>, <br> from a note becomes real formatting again,
+  // plain-text fields (the English line, the rule name, the word table) lose their tags, and a [[word]] link mark is just the word
+  const WIKI = t => t.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (m, a, b) => b || a);
+  const UNESC = t => t.replace(/&lt;(\/?(?:em|strong|b|i|u|br)\s*\/?)&gt;/gi, '<$1>');
+  const PLAIN = t => t.replace(/<br\s*\/?>/gi, ' ').replace(/&lt;\/?[a-z]+\s*\/?&gt;/gi, '').replace(/<[^>]+>/g, '').replace(/\s{2,}/g, ' ').trim();
+  function cleanTags(it) {
+    ['q', 'x'].forEach(f => { if (typeof it[f] === 'string') it[f] = WIKI(UNESC(it[f])); });
+    ['en', 'fbEn', 'rule', 'tag'].forEach(f => { if (typeof it[f] === 'string') it[f] = PLAIN(WIKI(it[f])); });
+    if (Array.isArray(it.gloss)) it.gloss = it.gloss.map(g => Array.isArray(g) ? g.map(z => typeof z === 'string' ? PLAIN(WIKI(z)) : z) : g);
+  }
   // a multiple-choice option that fits just as well as the answer (trouwens / overigens) is taken out
   function dropSynonyms(it) {
     if (it.kind !== 'choice' || !Array.isArray(it.o) || typeof it.a !== 'string') return;
