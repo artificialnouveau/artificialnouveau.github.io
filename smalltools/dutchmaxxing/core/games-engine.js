@@ -371,14 +371,6 @@
       if (c.total) b.innerHTML = '<b>' + c.had + '</b>/' + c.total + ' gezien';
       else { const tasks = cardTasks(row, data); if (tasks.length) { const h = ItemHist.all(); b.innerHTML = '<b>' + tasks.filter(t => h[t.key]).length + '</b>/' + tasks.length + ' opdrachten gedaan'; } }
     });
-    const tot = $('#hfTotal');
-    if (tot) {
-      const seen = new Set(), all = [];
-      rows.forEach(r => scope(r).forEach(it => { if (!seen.has(it.key)) { seen.add(it.key); all.push(it); } }));
-      const c = trackCounts(all);
-      tot.innerHTML = 'Alle oefeningen samen: <b>' + c.had + '</b> van de <b>' + c.total + '</b> vragen gezien &middot; <span class="tr-good">steeds goed <b>' + c.good + '</b></span> &middot; <span class="tr-bad">steeds fout <b>' + c.bad.length + '</b></span>';
-      tot.title = 'Gezien = minstens één keer gehad. Steeds goed / steeds fout telt over meerdere rondes: de laatste 2 of 3 keer dat je een vraag kreeg elke keer goed of elke keer fout.';
-    }
   }
   // per level: how many of all its questions you have had (filled once the lists are loaded)
   let lvScope = null;
@@ -391,7 +383,8 @@
       // one card that fails to build must not hide the counts of the others
       ALL_ROWS().filter(r => !r.soon).forEach(row => { try { scopeOf(row.parts.map(partOf), data).forEach(it => { if (!seen.has(it.key)) { seen.add(it.key); lvScope[cefrOf(row.title)].push(it); } }); } catch (e) {} });
     }
-    boxes.forEach(b => { try { const c = trackCounts(lvScope[b.dataset.lv] || []); b.innerHTML = '<b>' + c.had + '</b> / ' + c.total + ' vragen gezien'; } catch (e) { b.textContent = ''; } });
+    boxes.forEach(b => { try { const c = trackCounts(lvScope[b.dataset.lv] || []); b.innerHTML = '<b>' + c.had + '</b> / ' + c.total + ' vragen gezien<br><span class="tr-good">steeds goed <b>' + c.good + '</b></span> &middot; <span class="tr-bad">steeds fout <b>' + c.bad.length + '</b></span>';
+      b.title = 'Steeds goed / steeds fout: de laatste 2 of 3 keer dat je een vraag kreeg elke keer goed of elke keer fout.'; } catch (e) { b.textContent = ''; } });
   }
   function skillLevel(parts, hard) {
     const xs = parts.map(r => Stats.get(...r.split('/'), hard)).filter(Boolean);
@@ -1175,7 +1168,7 @@
       return;
     }
     const tab = currentTab();
-    if (tab === 'werk') { panel.innerHTML = '<p class="hf-total" id="hfTotal">vragen tellen ...</p>' + quickDrillsHtml() + hubFocusHtml() + hubCommonHtml(); fillFocusSeen(); return; }
+    if (tab === 'werk') { panel.innerHTML = quickDrillsHtml() + hubFocusHtml() + hubCommonHtml(); fillFocusSeen(); return; }
     if (tab === 'samen') { panel.innerHTML = window.SpeelhalParty.panelHtml(); return; }
     if (tab === 'verhaal') { panel.innerHTML = window.SpeelhalStory.panelHtml(); return; }
     const gr = SKILLS.find(g => g.group === tab);
