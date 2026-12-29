@@ -410,21 +410,22 @@
       } else if (it.kind === 'write') {
         // a gap (___): only the missing part; otherwise the whole sentence
         const gap = /_{3}/.test(String(it.q));
-        q = it.html ? it.q : esc(it.q); hint = it.hint || (gap ? 'Typ wat er op de lege plek hoort.' : 'Typ de hele zin.');
+        q = it.html ? it.q : esc(it.q); hint = it.hint || (gap ? '' : 'Typ de hele zin.');
         input.placeholder = it.placeholder || (gap ? 'Typ wat er op de lege plek hoort...' : 'Typ de zin...');
       } else {
         q = gapHtml(it.q);
-        const long = String(it.a).split(' ').length > 2;
-        hint = long ? 'Typ wat er op de plek van ? hoort (een hele zin).' + (it.en ? ' <i>' + esc(it.en) + '</i>' : '') : 'Typ wat er op de plek van ? hoort.';
-        if ((it.o || []).includes('-')) hint += ' Hoort er niets? Typ dan een streepje (-).';
+        // no 'type what goes in the gap': the gap says that already (the English is in the box)
+        hint = (it.o || []).includes('-') ? 'Hoort er niets? Typ dan een streepje (-).' : '';
         input.placeholder = 'Typ je antwoord...';
       }
-      prompt.innerHTML = '<div class="q">' + q + '</div><div class="q-hint">' + hint + '</div>';
+      prompt.innerHTML = '<div class="q">' + q + '</div>' + (hint ? '<div class="q-hint">' + hint + '</div>' : '');
       input.value = ''; input.disabled = false; input.focus({ preventScroll: true });
       hints = 0; hintBtn.textContent = 'Hint'; hintBtn.disabled = false; hintBtn.hidden = !!it.noHint;
       if (it.promoted) prompt.insertAdjacentHTML('beforeend', '<div class="q-hint ty-lvl">' + (it.noHint ? 'Dit woord ken je goed: typ het zonder hint.' : 'Je hebt dit woord twee keer goed gekozen: typ het nu zelf.') + '</div>');
       live = true;
     }
+    // the line under the question (made when the question had no hint)
+    function hintEl() { let h = prompt.querySelector(':scope > .q-hint:not(.ty-lvl)'); if (!h) { h = document.createElement('div'); h.className = 'q-hint'; prompt.querySelector('.q').after(h); } return h; }
     // 'ok' | 'accent' (right but accents off) | { note } (right, with a remark) | false
     function judge(it, val) {
       const v = val.trim();
@@ -481,8 +482,8 @@
         const note = { html: [r === 'accent' ? accentHtml(accentOf(val, accList)) : r.note ? esc(r.note) : '', hints ? 'Met hint.' : ''].filter(Boolean).join(' ') };
         if (!note.html) note.html = '';
         if (it.kind === 'choice') prompt.querySelector('.q').innerHTML = gapHtml(it.q, label(it.a), 'filled');
-        else prompt.querySelector('.q-hint').innerHTML = answerShown(it) + (note.html ? '<div class="ty-note">' + note.html + '</div>' : '');
-        if (it.kind === 'choice' && note.html) prompt.querySelector('.q-hint').innerHTML = '<span class="ty-note">' + note.html + '</span>';
+        else hintEl().innerHTML = answerShown(it) + (note.html ? '<div class="ty-note">' + note.html + '</div>' : '');
+        if (it.kind === 'choice' && note.html) hintEl().innerHTML = '<span class="ty-note">' + note.html + '</span>';
         later(S, () => showRight(it, it.kind === 'choice' ? gapHtml(it.q, label(it.a), 'filled') : answerShown(it), () => { if (S.advance()) setup(); }, note.html ? note : ''), RM ? 150 : 450);
       } else {
         shake(wrap);
