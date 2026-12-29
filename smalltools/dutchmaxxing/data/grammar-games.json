@@ -6345,15 +6345,15 @@
    "rule": "Er vooraan, voorzetsel achteraan"
   },
   {
-   "q": "Ben je het eens met dit plan? Nee, ik ben het ___ niet mee eens.",
+   "q": "Ben je het eens met je collega? Nee, ik ben het niet ___ eens.",
    "o": [
-    "er",
-    "het",
-    "dat"
+    "met hem",
+    "ermee",
+    "mee"
    ],
-   "a": "er",
-   "x": "Het eens zijn <b>met</b> iets: het ding (dit plan) wordt <b>er</b> ... <b>mee</b>. Het eerste het hoort bij de uitdrukking en blijft staan: Ik ben het <b>er</b> niet mee eens. <span class=\"nee\">het</span> staat er al, <span class=\"nee\">dat</span> kan niet samen met een los voorzetsel.",
-   "en": "Do you agree with this plan? No, I don't agree with it.",
+   "a": "met hem",
+   "x": "<ul class=\"x-list\"><li>Vraag eerst: gaat het over een <b>persoon</b> of een <b>ding</b>? Je collega is een persoon. Bij een persoon blijft het voorzetsel + hem / haar: <b>met hem</b>.</li><li>Vergelijk:<br>Ben je het eens met dit plan? Nee, ik ben het <b>er</b> niet <b>mee</b> eens. (een ding: er ... mee)<br><i>No, I don't agree with it.</i><br>Ben je het eens met je collega? Nee, ik ben het niet <b>met hem</b> eens. (een persoon: met hem)<br><i>No, I don't agree with him.</i></li><li><span class=\"nee\">ermee</span> en <span class=\"nee\">mee</span> gebruik je alleen voor dingen. <i>Het eens zijn</i> krijgt dus niet altijd er.</li></ul>",
+   "en": "Do you agree with your colleague? No, I don't agree with him.",
    "rule": "Er vooraan, voorzetsel achteraan"
   },
   {
