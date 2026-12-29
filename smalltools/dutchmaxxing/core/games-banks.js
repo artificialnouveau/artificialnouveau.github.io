@@ -2047,7 +2047,7 @@
       const q0 = (m ? it.q.slice(0, m.index) : it.q).trim(), phrase = base + ' ' + prep;
       const c = COMBOS[base] || {};
       const en = (xb && (xb[2] || xb[3]) || PREP_EN[phrase] || PREP_EN[phrase.replace(/^zich /, '')] || (c[prep] && c[prep].en) || '').trim();
-      const und = prepSentence({ phrase, prep, example: q0.replace('___', prep) });
+      const und = prepSentence({ phrase, prep, example: q0.replace('___', '§'), gap: true });
       const rows = [[phrase, en]].concat(Object.keys(c).filter(k => k !== prep && c[k].en).map(k => [base + ' ' + k, c[k].en + (c[k].same ? ' (mag ook)' : '')]));
       // what the explanation adds after the combination itself (niet naar, daar + tegen = daartegen)
       const rest = String(it.x || '').replace(/^\s*<b>[^<]*<\/b>(\s*=\s*[^<.]*)?\.?\s*/, '').replace(/Leer de combinatie als één geheel\.\s*/g, '').trim();
@@ -2148,7 +2148,9 @@
   // Je kunt altijd ___ mij <u>rekenen</u>. null when the preposition is not in the sentence exactly once
   const PREP_SKIP = new Set(['zich', 'iets', 'iemand', 'zijn', 'worden', 'hebben', 'een', 'de', 'het', 'er']);
   function prepSentence(p) {
-    const ex = String(p.example || ''), re = new RegExp('(^|[^\\p{L}])(' + p.prep + ')(?![\\p{L}])', 'giu');
+    // p.gap: the example holds § where the preposition goes (the gap is known, even when the preposition is twice in the
+    // sentence or glued to daar / er)
+    const ex = String(p.example || ''), re = p.gap ? /()(§)/gu : new RegExp('(^|[^\\p{L}])(' + p.prep + ')(?![\\p{L}])', 'giu');
     const hits = [...ex.matchAll(re)];
     if (hits.length !== 1) return null;
     // the phrase's own words and every form of them: wijzen -> wijs, wees, gewezen; ingaan -> ga, ging, in; zin -> zin
@@ -2168,11 +2170,18 @@
       if (!/(en|aan|ien|oen)$/.test(w) || w.length < 4) return;
       addVerb(w);
       const pre = PARTICLES.concat(SEP).sort((a, b) => b.length - a.length).find(x => w.startsWith(x) && w.length - x.length > 3);
+      // an inseparable prefix on a known verb: ver + wijzen gives verwees, verwezen
+      const ins = ['ver', 'be', 'ont', 'her', 'er'].find(x => w.startsWith(x) && VERB_BY_INF[w.slice(x.length)]);
+      if (ins) { const v = VERB_BY_INF[w.slice(ins.length)]; [v.imp_s, v.imp_p, String(v.pp || '').replace(/^ge/, '')].forEach(f => f && forms.add(ins + f)); }
+      // a first part that is no particle but stands apart in the sentence: voort + komen, bloot + stellen, bekend + staan
+      if (PAST[w]) PAST[w].split(/[\s,]+/).forEach(f => f && forms.add(f)); // the past forms we know (stelde bloot, blootgesteld)
+      const suf = pre && VERB_BY_INF[w.slice(pre.length)] || ins ? null : [...Array(w.length).keys()].slice(2).map(i => w.slice(i)).find(t => t.length >= 4 && VERB_BY_INF[t]);
+      if (suf) { const head = w.slice(0, w.length - suf.length), v = VERB_BY_INF[suf]; forms.add(head); addVerb(suf); if (v.pp) forms.add(head + v.pp); stems.push(head + 'ge' + suf.replace(/en$/, '')); }
       if (pre) {
         const b = w.slice(pre.length), v = VERB_BY_INF[b];
         forms.add(pre); addVerb(b);
         // the participle in one word: op + gehouden, toe + gegeven, bloot + gesteld
-        if (v && v.pp) forms.add(pre + v.pp); stems.push(pre + 'ge' + b.replace(/en$/, ''));
+        if (v && v.pp) { forms.add(pre + v.pp); forms.add(pre + v.pp.replace(/^ge/, '')); } stems.push(pre + 'ge' + b.replace(/en$/, ''));
       }
     });
     const isVerbWord = w => { const l = w.toLowerCase(); return forms.has(l) || stems.some(st => st.length >= 3 && (l.startsWith(st) || l.replace(/^ge/, '').startsWith(st))); };
