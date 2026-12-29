@@ -91,9 +91,17 @@
     return s.replace(re, (all, pre) => pre + '___');
   }
   function prepItem(phrase, prep, example, en, exampleEn, key, diff) {
+    // an example of several lines (with bold): the one line with the preposition, plain, and the English of that line
+    if (example && /<|\n/.test(example)) {
+      const exLines = String(example).replace(/<br\s*\/?>/gi, '\n').replace(/<[^>]+>/g, '').split('\n').map(x => x.trim()).filter(Boolean);
+      const l = exLines.find(x => prepSentence({ phrase, prep, example: x }) || blankWord(x, prep)) || exLines[0] || '';
+      if (exLines.length > 1) exampleEn = enShown(l, example, exampleEn);
+      example = l; exampleEn = String(exampleEn || '').replace(/<[^>]+>/g, '');
+    }
     // the sentence with the verb (or word) underlined, when the preposition is in it once; else the old way
     const und = example ? prepSentence({ phrase, prep, example }) : null;
     let q = und ? null : example ? blankWord(example, prep) : null;
+    const inEx = !!(und || q); // the example sentence is on screen (else only the phrase, with its English as the hint)
     let hint = '';
     if (und) hint = ' <span class="q-hint">' + esc(en) + '</span>';
     else if (q) {
@@ -105,7 +113,7 @@
     return {
       // typed, not chosen: you write the preposition yourself (the options stay for the Snelrenner-style rounds and the gloss)
       kind: 'choice', eng: 'typ', key: 'vz:' + key, q: (und || esc(q)) + hint, o: prepOptions(prep, phrase), a: prep, alsoOk: alsoOk(phrase, prep).filter(x => x !== prep),
-      x: '<b>' + esc(phrase) + '</b> = ' + esc(en) + (example ? '<br>' + esc(example) : '') + (diff || ''), en: exampleEn || '',
+      x: '<b>' + esc(phrase) + '</b> = ' + esc(en) + (example ? '<br>' + esc(example) : '') + (diff || ''), en: inEx ? exampleEn || '' : '',
     };
   }
 
@@ -1700,7 +1708,7 @@
         .filter(o => !sameSlot(o)).map(o => ({ o, s: closeness(p, o, kind, mates) })).sort((x, y) => y.s - x.s);
       const bar = scored.length > 1 ? scored[1].s - 2 : -Infinity; // only options about as close as the second best
       const others = shuffle(scored.filter(x => x.s >= bar).slice(0, 4).map(x => x.o));
-      const firstSentence = ex => { const parts = String(ex || '').split(/<br\s*\/?>|\n|\s+\/\s+|(?<=[.!?])\s+(?=[A-Z])/); return parts.find(x => gapped(x, w)) || parts[0]; }; // one sentence, so a second one cannot give the word away
+      const firstSentence = ex => { const parts = String(ex || '').replace(/<(?!br\b)[^>]+>/gi, '').split(/<br\s*\/?>|\n|\s+\/\s+|(?<=[.!?])\s+(?=[A-Z])/); return parts.find(x => gapped(x, w)) || parts[0]; }; // one sentence, so a second one cannot give the word away
       // A word is a calm choice in normal play (grad: no timer) and typed in Zwaar (it.typed: in its example sentence, or from the English)
       // the explanation in parts: what it means, then the note one point per line (forms, related words), then how you use it
       const x = '<ul class="x-list x-word"><li>' + freqWord(p) + ' = ' + esc(p.en) + freqTag(p) + '</li>' + (p.use ? '' : noteBullets(p.note).map(t => '<li>' + esc(t) + '</li>').join('')) + '</ul>' + useHtml(p);
@@ -1711,7 +1719,7 @@
       const typed = g ? {
         kind: 'write', html: true, eng: 'typ', key: p.key, pair: p, rule: p.rule, order: KIND_ORDER.indexOf(kind),
         q: g.q.replace('___', '<span class="q-gap">___</span>') + ' <span class="q-br">(' + esc(p.enShort || p.en) + ')</span>',
-        a: [g.surface], show: g.surface, x: x + ((vsSets || []).some(st => st.words.some(z => (z.m || [z.w]).some(m => m.toLowerCase() === p.nl.toLowerCase()))) ? vsHtml([p], vsSets) : ''), en: p.exampleEn || '',
+        a: [g.surface], show: g.surface, x: x + ((vsSets || []).some(st => st.words.some(z => (z.m || [z.w]).some(m => m.toLowerCase() === p.nl.toLowerCase()))) ? vsHtml([p], vsSets) : ''), en: enShown(g.q, p.example, p.exampleEn),
         hint: 'Welk Nederlands woord hoort op de lege plek? De betekenis staat tussen haakjes.', placeholder: 'Typ wat er op de lege plek hoort...',
       } : Object.assign({}, p, { eng: 'typ', pair: p, x: x + exLine, order: KIND_ORDER.indexOf(kind) });
       // the wrong options: look-alikes first (the hardest), else other words of the same kind from the same list
@@ -1737,7 +1745,7 @@
         a = p.nl; o = [a, ...wrong];
         ctx = hiddenIn(p, verbs);
         q = '<span class="q-en">' + esc(p.enShort || p.en) + '</span> in het Nederlands: ___' +
-          (ctx ? '<div class="q-ctx"><span class="q-ctx-h">In een zin:</span> ' + ctx + '</div>' : p.exampleEn ? '<div class="q-ctx"><span class="q-ctx-h">In een zin:</span> <i>' + esc(p.exampleEn) + '</i></div>' : '');
+          (ctx ? '<div class="q-ctx"><span class="q-ctx-h">In een zin:</span> ' + ctx + '</div>' : p.exampleEn ? '<div class="q-ctx"><span class="q-ctx-h">In een zin:</span> <i>' + esc(flat(p.exampleEn)) + '</i></div>' : '');
       }
       // every option with its English (the table under the answer), from the words these options came from
       const enOf = t => { const l = t.toLowerCase(), m = [p, ...pool].find(z => z.nl.toLowerCase() === l || bareWord(z.nl).toLowerCase() === l); return m ? m.enShort || m.en : ''; };
@@ -1751,19 +1759,28 @@
       return {
         kind: 'choice', grad: true, typed, spell, noPromote: p.receptief, key: p.key, q, o: shuffle(o), a, pair: p, rule: p.rule, order: KIND_ORDER.indexOf(kind),
         // the sentence is in the question (with the word hidden): the answer card fills it in and gives the English, no second copy
-        x: (inSentence || ctx ? x : x + exLine) + vs, en: inSentence || ctx ? enShown(inSentence ? g.q : ctx, p.example, p.exampleEn) : '', gloss,
+        x: (inSentence || ctx ? x : x + exLine) + vs, en: inSentence || ctx ? enShown(inSentence ? g.q : ctx, p.example, p.exampleEn, inSentence ? '' : p.nl) : '', gloss,
       };
     });
   }
   // the English of only the sentence on screen: the example has two sentences and the question shows one
-  function enShown(shownHtml, nl, en) {
+  // phrase: the word or phrase hidden in the sentence (its sentence is on screen too, as gaps)
+  function enShown(shownHtml, nl, en, phrase) {
     en = String(en || ''); const split = t => String(t || '').split(/\n+|<br\s*\/?>|(?<=[.!?])\s+(?=[\p{Lu}"'(])/u).map(x => x.trim()).filter(Boolean);
-    const N = split(nl), E = split(en);
+    // line by line when the lines match (one English line may hold two sentences), else sentence by sentence
+    const lines = t => String(t || '').split(/\n+|<br\s*\/?>/).map(x => x.trim()).filter(Boolean);
+    nl = String(nl || '').replace(/<(?!br\b)[^>]+>/gi, ''); // bold and italic tags are no words
+    let N = lines(nl), E = lines(en);
+    if (phrase && N.length < 2) return en.replace(/<[^>]+>/g, ''); // a phrase hidden in a one-line example: the whole line is on screen
+    if (N.length < 2 || N.length !== E.length) { N = split(nl); E = split(en); }
     if (N.length < 2 || N.length !== E.length) return en;
     const shown = String(shownHtml || '').replace(/<[^>]+>/g, ' ').toLowerCase(), ws = t => t.toLowerCase().match(/\p{L}+/gu) || [];
-    const score = N.map(t => { const w = ws(t); return w.filter(x => shown.includes(x)).length / (w.length || 1); });
-    const keep = E.filter((x, i) => score[i] >= 0.5);
-    return keep.length ? keep.join(' ') : en;
+    const sw = new Set(ws(shown)); // whole words, not parts (te is not in nemen)
+    const score = N.map(t => { const w = ws(t); return w.filter(x => sw.has(x)).length / (w.length || 1); });
+    const pw = ws(String(phrase || '').replace(/\([^)]*\)/g, ' ')).filter(x => x.length > 2 && !/^(zich|het|een|der)$/.test(x));
+    const hasPhrase = t => { const w = new Set(ws(t)); return pw.length > 0 && pw.filter(x => w.has(x)).length / pw.length >= 0.5; };
+    const keep = E.filter((x, i) => score[i] > 0.5 || hasPhrase(N[i]));
+    return keep.length ? keep.join(' ').replace(/<[^>]+>/g, '') : en;
   }
   const words = build => d => { optBank(d); return wordQuestions(build(d), d.gram.phrase_use, d.verbs, d.gram.woord_verschil); };
   // the memory hook: Letterlijk (the literal picture) or Onthoud het zo (word parts, a false friend, a link to English)
