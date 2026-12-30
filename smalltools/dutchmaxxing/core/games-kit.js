@@ -298,7 +298,10 @@
     d.querySelectorAll('.q-br, .q-how, .q-hint, .q-rule, .q-verb-en, .q-en, .qd-t, button').forEach(e => e.remove());
     const show = String(it.show || (Array.isArray(it.a) ? it.a[0] : it.a) || '').split(/\s+\/\s+/)[0], gaps = (d.innerHTML.match(/_{3}/g) || []).length;
     const w = show.split(/\s+/);
-    const parts = gaps < 2 ? [show] : show.includes('...') ? show.split(/\s*\.\.\.\s*/) : show.includes(',') ? show.split(/\s*,\s*/) : [w[0], w.slice(1).join(' ')];
+    // one piece per gap: 'vermeed, heeft ... vermeden' in Gisteren ___ hij ... Hij ___ ... ___. is vermeed / heeft / vermeden
+    const both = show.split(/\s*(?:,|\.\.\.)\s*/).filter(Boolean);
+    // one word for two gaps (Op de horizontale ___ ..., op de verticale ___): the same word in both
+    const parts = gaps < 2 ? [show] : both.length === gaps ? both : both.length === 1 && !/\s/.test(show) ? Array(gaps).fill(show) : show.includes('...') ? show.split(/\s*\.\.\.\s*/) : show.includes(',') ? show.split(/\s*,\s*/) : [w[0], w.slice(1).join(' ')];
     let i = 0;
     const html = d.innerHTML.replace(/<span class="q-gap">_{3}<\/span>|_{3}/g, () => '<b class="fb-ans">' + esc(parts[i++] || '') + '</b>');
     return html.replace(/\s+/g, ' ').trim();
