@@ -2796,7 +2796,7 @@
           { id: 'verbinders', label: 'Welk signaalwoord past? (betekenis)', use: 'Betekenis', build: d => chooseItems(d.gram.verbinders, 'vb') },
           { id: 'in-de-zin', label: 'Woordvolgorde na het signaalwoord', use: 'Woordvolgorde', build: d => chooseItems(d.gram.verbinder_zin, 'vbz') },
           { id: 'b2', label: 'B2-signaalwoorden: niettemin, immers, vandaar dat', use: 'Betekenis', build: d => chooseItems(L(d.gram.signaal_extra), 'sgx') },
-          { id: 'structuur', label: 'Structuurwoorden: welk verband? tijd, opsomming, reden, tegenstelling ...', use: 'Betekenis', build: d => chooseItems(L(d.gram.structuurwoorden), 'stw') },
+          { id: 'structuur', label: 'Structuurwoorden: welk woord past? tijd, opsomming, reden, tegenstelling ...', use: 'Betekenis', build: d => chooseItems(L(d.gram.structuurwoorden), 'stw') },
         ], { zelf: d => zelfItems(d.gram.zelf_signaal.concat(d.gram.combineren), 'zsg') }),
         { id: 'brief', label: 'Formele brief', build: d => chooseItems(d.gram.brief_zinnen, 'brf') },
         { id: 'formeel', label: 'Formeler schrijven', build: d => chooseItems(L(d.gram.formeel), 'frm') },
