@@ -129,6 +129,8 @@ h1, h2, h3, .sh-logo, .hud-title { font-family: 'Syne', sans-serif; font-weight:
   border-bottom: 4px solid var(--mondrian-blue); background: #eef3fb; border-radius: 6px 6px 0 0;
 }
 .gap.filled { background: #dcf3e5; border-bottom-color: var(--mondrian-green); animation: pop .35s var(--spring); }
+/* the answer inside the full sentence of a feedback card (Ik ben me rot geschrokken van dat lawaai) */
+.fb-ans { background: #dcf3e5; border-bottom: 3px solid var(--mondrian-green); border-radius: 4px 4px 0 0; padding: 0 4px; font-weight: 800; }
 
 .how { font-size: 13px; color: #333; margin-top: 12px; text-align: center; }
 .field { position: relative; }

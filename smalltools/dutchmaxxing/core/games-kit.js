@@ -290,7 +290,7 @@
     const line = (w, x) => '<b>' + esc(w) + '</b>' + (x.nl.toLowerCase() !== w.toLowerCase() ? ' (' + esc(x.nl) + ')' : '') + ' = ' + esc(x.en);
     return '<div class="fb-why"><span class="fb-why-h">Het verschil:</span> ' + line(given.trim(), g) + (r ? '<br>' + line(right, r) : '') + '</div>';
   }
-  // the question sentence with the answer in its gaps (bold), without the hints: Ze <b>vermeed</b> elk contact met hem.
+  // the question sentence with the answer in its gaps (bold and green, so it stands out in the bold answer line), without the hints: Ze <b>vermeed</b> elk contact met hem.
   // '' when the question has no gap. Several gaps take the parts of the answer (legt ... uit; werkte, heeft gewerkt)
   function sentenceWithAnswer(it) {
     if (typeof it.q !== 'string' || !/_{3}/.test(it.q)) return '';
@@ -300,7 +300,7 @@
     const w = show.split(/\s+/);
     const parts = gaps < 2 ? [show] : show.includes('...') ? show.split(/\s*\.\.\.\s*/) : show.includes(',') ? show.split(/\s*,\s*/) : [w[0], w.slice(1).join(' ')];
     let i = 0;
-    const html = d.innerHTML.replace(/<span class="q-gap">_{3}<\/span>|_{3}/g, () => '<b>' + esc(parts[i++] || '') + '</b>');
+    const html = d.innerHTML.replace(/<span class="q-gap">_{3}<\/span>|_{3}/g, () => '<b class="fb-ans">' + esc(parts[i++] || '') + '</b>');
     return html.replace(/\s+/g, ' ').trim();
   }
   function explainHtml(item, correctHtml, given, extra) {
