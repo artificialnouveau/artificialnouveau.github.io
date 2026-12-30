@@ -398,7 +398,60 @@
     if (p === 'mixed') return 'Gemengd: ' + (/(de|te)$/.test(v.imp_s) ? 'imperfectum regelmatig (-de / -te), deelwoord op -en' : /(d|t)$/.test(v.pp) && !/(cht)$/.test(v.imp_s) ? 'imperfectum sterk (de klinker verandert), deelwoord regelmatig op -d / -t' : 'half regelmatig, half sterk') + '; leer de rij uit je hoofd';
     if (p === 'modal') return 'Modaal werkwoord: onregelmatig, leer de rij uit je hoofd';
     const vc = vowelChange(v);
-    return 'Onregelmatig (sterk)' + (vc ? ': de klinker verandert (' + vc + '), geen -de / -te' : '') + '. Geen vast patroon: leer de rij uit je hoofd';
+    return 'Onregelmatig (sterk)' + (vc ? ': de klinker verandert (' + vc + '), geen -de / -te' : '') + (vc ? '' : '. Geen vast patroon: leer de rij uit je hoofd');
+  }
+  // Zo maak je het: the steps from the infinitive to the past forms. Regular: the stem, 't kofschip, ge- + stam + t / d.
+  // Strong: which vowel changes into which (strijken: ij wordt ee), why gestreken has one e, and verbs that go the same way.
+  const LONG2 = { aa: 'a', ee: 'e', oo: 'o', uu: 'u' };
+  const markVowel = (w, vw) => { const i = w.indexOf(vw); return i < 0 ? esc(w) : esc(w.slice(0, i)) + '<b>' + esc(vw) + '</b>' + esc(w.slice(i + vw.length)); };
+  function verbHowHtml(v0) {
+    if (!v0 || !v0.inf || !v0.imp_s || !v0.pp || v0.pp === '-') return '';
+    const base = baseVerb(v0), v = base ? base.b : v0, pre = base ? base.pre : '';
+    const imp = String(v.imp_s).split(' ')[0], impP = String(v.imp_p || '').split(' ')[0], pp = v.pp;
+    // a verb's three vowels: strijken, streek, gestreken = ij, ee, e. ge- and a fixed prefix without ge- (verheffen, verheven) are left out
+    const geOf = w => /^ge/.test(w.pp) && (!/^ge/.test(w.inf) || /^gege/.test(w.pp));
+    const vowels = w => {
+      const ge = geOf(w), fx = !ge && (w.inf.match(/^(be|ver|ont|her|er|ge)/) || [])[0] || '';
+      const core = f => { f = String(f || '').split(' ')[0]; if (fx && f.startsWith(fx)) f = f.slice(fx.length); return ge ? f.replace(/^ge/, '') : f; };
+      const vw = f => (core(f).match(/ij|[aeiouy]+/) || [''])[0];
+      return [vw(w.inf), vw(w.imp_s), vw(w.pp), vw(w.imp_p)];
+    };
+    const geOk = geOf(v);
+    const head = base ? '<li><b>' + esc(v0.inf) + '</b> = ' + esc(pre) + '- + <b>' + esc(v.inf) + '</b>: maak de vormen van ' + esc(v.inf) + ' en zet ' + esc(pre) + '- ervoor (' + esc(v0.imp_s) + ', ' + esc(v0.pp) + ').</li>' : '';
+    const wrap = (title, lis) => '<div class="x-how"><b>Zo maak je het' + (title ? ': ' + title : '') + '</b><ul class="x-list">' + head + lis.join('') + '</ul></div>';
+    // regular (zwak)
+    if (/(de|te)$/.test(imp) && /[dt]$/.test(pp)) {
+      const st = imp.replace(/(de|te)$/, ''), raw = v.inf.replace(/en$/, ''), last = /ch$/.test(st) ? 'ch' : st.slice(-1), te = /te$/.test(imp);
+      const why = /([bcdfgklmnprstvz])\1$/.test(raw) && raw.slice(0, -1) === st ? ' (één ' + esc(st.slice(-1)) + ' aan het eind)'
+        : /[vz]$/.test(raw) && /[fs]$/.test(st) ? ' (' + raw.slice(-1) + ' wordt ' + st.slice(-1) + ' aan het eind)'
+        : (st.match(/(aa|ee|oo|uu)[^aeiou]+$/) || [])[1] && !raw.includes(st.match(/(aa|ee|oo|uu)[^aeiou]+$/)[1]) ? ' (de klinker blijft lang, dus dubbel: ' + st.match(/(aa|ee|oo|uu)/)[1] + ')' : '';
+      const vz = !te && /[vz]$/.test(raw) && /[fs]$/.test(st);
+      return wrap('regelmatig', [
+        '<li>Stam: ' + esc(v.inf) + ' zonder -en = <b>' + esc(st) + '</b>' + why + '.</li>',
+        '<li>Laatste letter <b>' + esc(last) + '</b>: ' + (te ? "in 't kofschip (t, k, f, s, ch, p), dus <b>-te</b> / -ten" : vz ? "de infinitief heeft een " + raw.slice(-1) + ", dus toch <b>-de</b> / -den" : "niet in 't kofschip, dus <b>-de</b> / -den") + ': ' + esc(imp) + (impP ? ' / ' + esc(impP) : '') + '.</li>',
+        '<li>Deelwoord: ' + (geOk ? 'ge- + ' : 'geen ge- (begint met ' + esc(v.inf.match(/^(be|ge|her|ont|ver|er)/) ? v.inf.match(/^(be|ge|her|ont|ver|er)/)[1] : '') + '-) ') + esc(st) + ' + <b>' + (te ? 't' : 'd') + '</b> = ' + esc(pp) + '.</li>',
+      ]);
+    }
+    // strong: the vowel changes, no -de / -te, participle on -en
+    if (!/(de|te)$/.test(imp) && /en$/.test(pp) && !/cht$/.test(imp)) {
+      const [a, b, c, bP] = vowels(v);
+      if (!a || !b) return '';
+      const sameAB = a === b, cLong = LONG2[b] === c ? b : c;
+      const lis = [
+        '<li>Imperfectum: ' + (sameAB ? 'de klinker blijft <b>' + esc(a) + '</b>' : '<b>' + esc(a) + '</b> wordt <b>' + esc(b) + '</b>') + ', zonder -de / -te: ' + markVowel(v.inf, a) + ' &rarr; ' + markVowel(imp, b) + (impP ? ' (meervoud ' + markVowel(impP, bP) + ')' : '') + '.</li>',
+        '<li>Deelwoord: ' + (geOk ? 'ge- + ' : '') + 'de klinker <b>' + esc(cLong) + '</b> + -en: ' + markVowel(pp, c) + '.</li>',
+      ];
+      // spelling: streek but streken, gestreken (a long vowel at the end of a syllable is written with one letter)
+      const one = LONG2[b] && (bP === LONG2[b] || c === LONG2[b]);
+      if (one) lis.push('<li>Waarom één ' + LONG2[b] + ' in ' + esc(c === LONG2[b] ? pp : impP) + '? Een lange klinker aan het eind van een lettergreep schrijf je met één letter: ' + esc(imp) + ', maar ' + esc((c === LONG2[b] ? pp : impP).replace(new RegExp('(' + LONG2[b] + ')(?=[^aeiou]en$)'), '$1-')) + '.</li>');
+      // other verbs with the same change (no prefix verbs, B1 first)
+      const key = a + '|' + b + '|' + c;
+      const same = Object.values(VERB_BY_INF).filter(w => w.inf !== v.inf && w.pp && !baseVerb(w) && !/ /.test(w.imp_s) && !/(de|te)$/.test(w.imp_s) && /en$/.test(w.pp) && vowels(w).slice(0, 3).join('|') === key)
+        .sort((x, y) => (x.level === 'B1' ? 0 : 1) - (y.level === 'B1' ? 0 : 1)).slice(0, 3);
+      if (same.length) lis.push('<li>Zo gaan ook: ' + same.map(w => '<b>' + esc(w.inf) + '</b> (' + esc(w.imp_s) + ', ' + esc(w.pp) + ')').join(', ') + '.</li>');
+      return wrap('sterk, ' + esc(a) + ' &rarr; ' + esc(b) + ' &rarr; ' + esc(cLong), lis);
+    }
+    return '';
   }
   // the verb as a small labelled table (infinitief, imperfectum, perfectum), the asked form marked with why it is
   // that one, and whether the verb is regular. ask: 'imp' | 'pp' | 'pq'; why: the reason for this question
@@ -409,7 +462,7 @@
       row('imp', 'Imperfectum', esc(v.imp_s) + ' (ev) / ' + esc(v.imp_p) + ' (mv)') +
       row('pp', 'Perfectum', esc(v.aux) + ' ' + esc(v.pp)) +
       (ask === 'pq' ? row('pq', 'Plusquamperfectum', esc(pq) + ' ' + esc(v.pp)) : '') + '</table>' +
-      '<span class="x-kind">' + verbKindText(v) + '</span>';
+      '<span class="x-kind">' + verbKindText(v) + '</span>' + verbHowHtml(v);
   }
   function imperfectItems(verbs, strongOnly) {
     return verbs.filter(v => v.imp_s && v.imp_s !== '-' && (!strongOnly || v.pattern !== 'regular')).map(v => {
@@ -1294,7 +1347,7 @@
           '<span class="q-how"><br><span class="q-hint">verleden tijd: typ het imperfectum en het perfectum met heeft of is (bv. koos, heeft gekozen)</span></span>',
         a: ans.concat(auxes.map(a => splitForm(s) + ', ' + a + ' ' + pp)), show: zinOf(inf) ? splitForm(s) + ', ' + auxes[0] + ' ... ' + pp : s + ', ' + auxes[0] + ' ' + pp,
         x: '<b>' + esc(inf) + '</b>' + (en ? ' = ' + esc(en) : '') + '<br>' + esc(s) + ' / ' + esc(p) + ' &middot; ' + esc(aux) + ' ' + esc(pp) +
-          '<br><span class="x-kind">' + (/(de|te)$/.test(s) && /en$/.test(pp) ? 'Gemengd: imperfectum regelmatig, deelwoord op -en' : /(de|te)$/.test(s) ? 'Regelmatig (zwak): -te / -de' : 'Onregelmatig (sterk): leer de rij uit je hoofd') + '</span>' +
+          ((h => h || '<br><span class="x-kind">' + (/(de|te)$/.test(s) && /en$/.test(pp) ? 'Gemengd: imperfectum regelmatig, deelwoord op -en' : /(de|te)$/.test(s) ? 'Regelmatig (zwak): -te / -de' : 'Onregelmatig: leer de rij uit je hoofd') + '</span>')(verbHowHtml({ inf: wordHead(inf), imp_s: s, imp_p: p, pp, aux }))) +
           (ex ? '<br><i>' + esc(ex) + '</i>' : ''),
         rule: 'Onregelmatig: leer de rij',
         diagnose: g => {
