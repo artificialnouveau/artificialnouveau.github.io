@@ -165,11 +165,11 @@ h1, h2, h3, .sh-logo, .hud-title { font-family: 'Syne', sans-serif; font-weight:
 .bm-opt:hover { background: #fff6c2; transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--ink); }
 .bm-opt:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--ink); }
 .bm-opt .kbd { font-family: 'Space Grotesk', sans-serif; }
-.bm-spell { display: grid; gap: 10px; }
+.bm-spell { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; min-width: 0; } /* never wider than the card on a phone */
 .bm-spell-q { font: 600 18px/1.4 'Space Grotesk', system-ui, sans-serif; }
 .bm-spell-q b { letter-spacing: .12em; font-size: 22px; }
 .bm-spell-row { display: flex; gap: 10px; }
-.bm-spell-row input { flex: 1; min-width: 0; font: 600 20px 'Space Grotesk', system-ui, sans-serif; padding: 12px 14px; border: var(--line); border-radius: 12px; }
+.bm-spell-row input { flex: 1; width: 0; min-width: 0; font: 600 20px 'Space Grotesk', system-ui, sans-serif; padding: 12px 14px; border: var(--line); border-radius: 12px; }
 .bm-opt.ok { background: var(--mondrian-green); color: #fff; animation: burst .4s var(--spring); }
 .bm-opt.bad { background: var(--mondrian-red); color: #fff; }
 
@@ -888,9 +888,9 @@ h1, h2, h3, .sh-logo, .hud-title { font-family: 'Syne', sans-serif; font-weight:
 .adj-out { margin-top: 6px; font-size: 15px; }
 
 /* long options (word orders): one per row, left aligned, easy to read */
-.bm-opts.rows, .bm-opts.rows.n3 { grid-template-columns: 1fr; gap: 8px; }
-.bm-opts.rows .bm-opt { text-align: left; justify-content: flex-start; font: 600 19px 'Space Grotesk', system-ui, sans-serif; letter-spacing: 0; padding: 12px 14px; grid-column: auto; }
-@media (max-width: 640px) { .bm-opts.rows, .bm-opts.rows.n3 { grid-template-columns: 1fr; } .bm-opts.rows.n3 .bm-opt:last-child { grid-column: auto; } }
+.bm-opts.rows, .bm-opts.rows.n3 { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.bm-opts.rows .bm-opt { min-width: 0; white-space: normal; overflow-wrap: anywhere; text-align: left; justify-content: flex-start; font: 600 19px 'Space Grotesk', system-ui, sans-serif; letter-spacing: 0; padding: 12px 14px; grid-column: auto; }
+@media (max-width: 640px) { .bm-opts.rows, .bm-opts.rows.n3 { grid-template-columns: minmax(0, 1fr); } .bm-opts.rows.n3 .bm-opt:last-child { grid-column: auto; } }
 /* rule sheet: a short basic rule above the tables */
 .rule-first { border: 2px solid var(--ink); border-radius: var(--r, 8px); background: #fffbe6; padding: 10px 14px; margin: 6px 0 14px; }
 .rule-first p { margin: 6px 0; }

@@ -217,6 +217,7 @@
     if (!en) { if (old) old.remove(); return; }
     if (old && old.textContent === en && old === box.lastElementChild) return;
     if (old) old.remove();
+    if (box.textContent.replace(/\s+/g, ' ').includes(en.replace(/\s+/g, ' ').trim())) return; // the question shows this English already (Zinnenbouwer, verb rows)
     const p = document.createElement('p'); p.className = 'q-en-in';
     const m = markSpan(en, ($('#qEn').dataset || {}).mark || '');
     if (m) { p.append(en.slice(0, m[0])); const u = document.createElement('u'); u.className = 'q-en-mark'; u.textContent = en.slice(m[0], m[1]); p.append(u, en.slice(m[1])); }

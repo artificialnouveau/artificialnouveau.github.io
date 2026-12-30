@@ -132,7 +132,7 @@
       live = false;
       const it = S.item(), btns = optsEl.querySelectorAll('.bm-opt');
       btn.classList.add('bad');
-      btns[opts.indexOf(it.a)].classList.add('ok');
+      (btns[opts.indexOf(it.a)] || { classList: { add() {} } }).classList.add('ok');
       Sound.bonk();
       S.wrong(it, given);
       prompt.querySelector('.q').innerHTML = gapHtml(it.q, label(it.a), 'filled');
@@ -683,7 +683,7 @@
       if (!live || i >= opts.length) return;
       live = false;
       const it = S.item(), btns = wrap.querySelectorAll('.rd-opt');
-      btns[opts.indexOf(it.a)].classList.add('ok');
+      (btns[opts.indexOf(it.a)] || { classList: { add() {} } }).classList.add('ok');
       // after an answer: the translation of the text (once per text) and of this question
       const art = $('.rd-text', wrap);
       if (it.text_en && art && !$('.rd-en', art)) art.insertAdjacentHTML('beforeend', '<details class="en-det rd-en"><summary>Vertaling van de tekst (English)</summary>' + it.text_en.split(/\n\s*\n/).map((p, k) => '<p><span class="rd-n">' + (k + 1) + '</span>' + esc(p) + '</p>').join('') + '</details>');
@@ -769,12 +769,13 @@
       const n = wordCount(t), core = it.words.filter(w => !w.extra), hit = core.filter(w => used(w, t)), bonus = it.words.filter(w => w.extra && used(w, t)), ls = linkersIn(t);
       ta.readOnly = true;
       $('.op-btns', wrap).remove(); $('.op-help', wrap).remove();
+      { const m = $('.op-meter', wrap); if (m) m.remove(); } // the review below gives the same counts
       wrap.insertAdjacentHTML('beforeend', '<div class="op-review">' +
         '<div class="op-stats"><span class="' + (n >= it.min ? 'ok' : 'no') + '">' + n + ' woorden (doel ' + it.min + ')</span>' +
         '<span class="' + (hit.length >= 3 ? 'ok' : 'no') + '">' + hit.length + ' van ' + core.length + ' woorden gebruikt</span>' +
         (it.words.length > core.length ? '<span class="' + (bonus.length ? 'ok' : '') + '">' + bonus.length + ' bonuswoord' + (bonus.length === 1 ? '' : 'en') + '</span>' : '') +
         '<span class="' + (ls.length >= 3 ? 'ok' : 'no') + '">' + ls.length + ' signaalwoorden</span></div>' +
-        '<p class="op-h">Heb je alles gedaan? Vink af:</p><ul class="op-check">' + it.points.map((p, i) => '<li><label><input type="checkbox" data-c="' + i + '"> ' + esc(p) + '</label></li>').join('') + '</ul>' +
+        '<p class="op-h">Heb je alles gedaan? Vink af:</p><ul class="op-check">' + it.points.map((p, i) => '<li><label><input type="checkbox" data-c="' + i + '"> ' + esc(p) + ((it.points_en || [])[i] ? '<span class="op-en">' + esc(it.points_en[i]) + '</span>' : '') + '</label></li>').join('') + '</ul>' +
         '<details class="op-model" open><summary>Voorbeeldantwoord ' + sayBtn(it.model, 'Luister') + '</summary><div class="op-model-t">' + esc(it.model).replace(/\n/g, '<br>') + '</div>' + enDetails(it.model_en) + '</details>' +
         (it.x ? '<div class="fb-x">' + it.x + '</div>' : '') +
         '<p class="op-h">Vergelijk je tekst met het voorbeeld. Hoe ging het?</p>' +
