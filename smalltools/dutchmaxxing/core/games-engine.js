@@ -289,7 +289,7 @@
     { group: 'Woordenschat', rows: [
       { title: 'Uitdrukkingen en vaste zinnen', sub: 'Uitdrukkingen en kant-en-klare zinnen voor elke dag en voor je mening: Ik ben het ermee eens, iets onder de knie krijgen, Mijn band is lek', parts: ['woordkoppel/uitdrukkingen', 'zinnen/alledaags', 'zinnen/boek', 'zinnen/gesprek', 'zinnen/uitdrukkingen', 'zinnen/tijd', 'zinnen/formeel'] },
       { title: 'Woorden die op elkaar lijken', sub: 'Eén werkwoord met andere voorvoegsels (aankijken, opkijken, nakijken), woorden met bijna dezelfde betekenis (kennen of weten, liggen of leggen, al of nog), en per werkwoordfamilie (gaan, stellen, vallen, plegen, raken ...). Je leert welk woord bij welke situatie past', parts: ['woordfamilies/werkwoorden', 'woordfamilies/verwar', 'woordfamilies/voorvoegsels', 'combinaties/families'] },
-      { title: 'Woorden per situatie', sub: 'Kleding (kraag, knoop), uiterlijk (snor, baard), keuken (vaatwasser, afzuigkap), veiligheid, grafieken: om een foto of situatie te beschrijven', parts: ['situaties/kleding', 'situaties/uiterlijk', 'situaties/keuken', 'situaties/huis', 'situaties/lichaam-gezondheid', 'situaties/verkeer', 'situaties/werk-kantoor', 'situaties/veiligheid', 'situaties/school-opleiding', 'situaties/winkel-geld', 'situaties/gemeente-overheid', 'situaties/natuur-weer-milieu', 'situaties/vrije-tijd-sport', 'situaties/media-technologie', 'situaties/gevoel-karakter', 'situaties/praten-overleggen', 'situaties/dagelijks-leven'] },
+      { title: 'Woorden per situatie', byPart: true, sub: 'Kleding (kraag, knoop), uiterlijk (snor, baard), keuken (vaatwasser, afzuigkap), veiligheid, grafieken: om een foto of situatie te beschrijven', parts: ['situaties/kleding', 'situaties/uiterlijk', 'situaties/keuken', 'situaties/huis', 'situaties/lichaam-gezondheid', 'situaties/verkeer', 'situaties/werk-kantoor', 'situaties/veiligheid', 'situaties/school-opleiding', 'situaties/winkel-geld', 'situaties/gemeente-overheid', 'situaties/natuur-weer-milieu', 'situaties/vrije-tijd-sport', 'situaties/media-technologie', 'situaties/gevoel-karakter', 'situaties/praten-overleggen', 'situaties/dagelijks-leven'] },
       { title: 'Cijfers, grafieken en tabellen', sub: 'Optellen, aftrekken, vermenigvuldigen, delen; stijgen, dalen, verdubbelen, de piek, ruim de helft, uit de tabel blijkt dat ...', parts: ['combinaties/rekenen', 'combinaties/grafiek', 'situaties/grafieken-cijfers', 'vervoegen/h4-grafiek'] },
       { title: 'Het hangt ervan af, ik ben het eens', sub: 'It depends en agree: het hangt ervan af, dat ligt eraan, afhankelijk van; het eens zijn met, het eens worden over, akkoord gaan met, instemmen met, afspreken, overeenkomen. Kiezen, zelf typen en zinnen bouwen', parts: ['zinnen/afhangen-eens', 'zinnenbouwer/afhangen-eens'] },
       { title: 'Vaste uitdrukkingen met het en er', sub: 'Het redden, het opgeven, het menen, het druk hebben, het koud hebben, het op prijs stellen; er goed uitzien, erachter komen, er niets aan kunnen doen. Kiezen, zelf typen en zinnen bouwen', parts: ['zinnen/het-er-uitdr', 'zinnenbouwer/het-er-uitdr'] },
@@ -586,12 +586,13 @@
       if (items.length) { total += items.length; topics.push({ lab: shortLab(t, g.id), gid: g.id, ref: g.id + '/' + t.id, chapter: (/^(h\d)/.exec(t.id) || [])[1], items }); }
     });
     const delen = [];
-    if (total > DEEL_FROM) {
+    // byPart: every subtopic its own deel (Woorden per situatie: choose kleding, keuken ...), a big one still split
+    if (total > DEEL_FROM || (row.byPart && topics.length > 1)) {
       let pack = null;
       const flush = () => { if (pack) { delen.push({ lab: cutLabs(pack.labs), grp: '', ref: pack.ref, items: pack.items }); pack = null; } };
       topics.forEach(tp => {
         if (tp.items.length <= DEEL_MAX) {
-          if (pack && pack.items.length + tp.items.length > DEEL_MAX) flush();
+          if (pack && (row.byPart || pack.items.length + tp.items.length > DEEL_MAX)) flush();
           pack = pack || { labs: [], items: [], ref: tp.ref }; pack.labs.push(tp.lab); pack.items = pack.items.concat(tp.items);
           return;
         }
@@ -854,13 +855,12 @@
   }
   // one topic line (its group and card are the headings above it)
   function focusItemHtml(e) {
-    const sub = e.sc.n && e.sc.n < 5 ? e.sc.n + ' van 5 antwoorden, dan zie je je %' : ''; // a score needs 5 answers
     return '<li><label class="hf-sel"><input type="checkbox" data-sel="' + esc(e.ref) + '" aria-label="Selecteer ' + esc(e.row) + '"></label>' +
       (e.sc.pct == null ? '<span class="sk-pct none">nieuw</span>' : '<span class="sk-pct pg-' + e.sc.cls + '" title="' + e.sc.n + ' antwoorden">' + e.sc.pct + '%</span>') +
       zwaarBadge(skillLevel(e.r.parts, true)) +
       // tap the name for what the exercise is (as on the other tabs)
       '<span class="hf-seen" data-seen="' + esc(slugOf(e.r.title)) + '" title="Vragen van deze oefening die je minstens één keer hebt gehad, van alle vragen van deze oefening"></span>' +
-      '<span class="hf-lab"><button type="button" class="hf-name" aria-expanded="false" title="Wat is deze oefening?">' + esc(e.row) + '</button> ' + cefrBadge(e.row) + (sub ? '<span class="hc-game">' + sub + '</span>' : '') + '</span>' +
+      '<span class="hf-lab"><button type="button" class="hf-name" aria-expanded="false" title="Wat is deze oefening?">' + esc(e.row) + '</button> ' + cefrBadge(e.row) + '</span>' +
       '<a class="btn btn-small" href="' + cardHref(e.r) + '">Speel</a><a class="btn btn-small btn-ghost" href="#/regels/' + e.r.parts[0] + '">Regel</a>' +
       '<div class="hf-desc" hidden>' + whatHtml(e.r) + '<p>' + esc(e.r.sub || '') + '</p><div class="sk-delen" data-delen="' + esc(slugOf(e.r.title)) + '"></div></div></li>';
   }
@@ -1229,22 +1229,26 @@
   }
   // Woord van vandaag: one word with several meanings, a new one every day (same word all day, in order through the list)
   let WVD = null;
-  function fillWordOfDay() {
+  // back = 1: yesterday's word (a button switches between vandaag and gisteren)
+  function fillWordOfDay(back) {
+    back = back ? 1 : 0;
     const box = $('#wvd'); if (!box) return;
     (WVD ? Promise.resolve(WVD) : fetchJSON('data/woord-van-de-dag.json').then(l => (WVD = l))).then(list => {
       if (!list || !list.length || !document.body.contains(box)) return;
       const now = new Date(), day = Math.floor((Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5);
-      const w = list[((day - 20816) % list.length + list.length) % list.length]; // 20816 = 29 Dec 2026, the first word
+      const w = list[((day - back - 20816) % list.length + list.length) % list.length]; // 20816 = 29 Dec 2026, the first word
       const rows = (h, r) => '<table class="rule-table wvd-t"><thead><tr>' + h.map(x => '<th>' + x + '</th>').join('') + '</tr></thead><tbody>' +
         r.map(c => '<tr><td>' + esc(c[0]) + '</td><td>' + c[1] + '</td><td>' + esc(c[2]) + '</td></tr>').join('') + '</tbody></table>';
       const open = store.get('games.wvdOpen', true);
-      box.innerHTML = '<details' + (open ? ' open' : '') + '><summary><span class="sk-caret" aria-hidden="true"></span><span class="wvd-lab">Woord van vandaag</span> <b>' + esc(w.w) + '</b> <span class="wvd-en">' + esc(w.en) + '</span>' +
+      box.innerHTML = '<details' + (open ? ' open' : '') + '><summary><span class="sk-caret" aria-hidden="true"></span><span class="wvd-lab">' + (back ? 'Woord van gisteren' : 'Woord van vandaag') + '</span> <b>' + esc(w.w) + '</b> <span class="wvd-en">' + esc(w.en) + '</span>' +
         (w.kind ? ' <span class="wvd-kind">' + esc(w.kind) + '</span>' : '') + '</summary>' +
         '<p class="wvd-intro">' + esc(w.intro || '') + '</p>' +
         (w.forms && w.forms.length ? rows(['Vorm', 'Nederlands', 'Engels'], w.forms) : '') +
         (w.meanings && w.meanings.length ? '<h4>Betekenissen</h4>' + rows(['Betekenis', 'Voorbeeld', 'Engels'], w.meanings) : '') +
-        (w.tip ? '<p class="rule-trick"><span class="trick-lab">Tip</span> ' + esc(w.tip) + '</p>' : '') + '</details>';
+        (w.tip ? '<p class="rule-trick"><span class="trick-lab">Tip</span> ' + esc(w.tip) + '</p>' : '') +
+        '<p class="wvd-nav"><button type="button" class="btn btn-small btn-ghost" data-wvd="' + (back ? 0 : 1) + '">' + (back ? 'Terug naar het woord van vandaag' : 'Het woord van gisteren') + '</button></p></details>';
       box.querySelector('details').addEventListener('toggle', e => store.set('games.wvdOpen', e.target.open));
+      box.querySelector('[data-wvd]').addEventListener('click', e => { store.set('games.wvdOpen', true); fillWordOfDay(e.currentTarget.dataset.wvd === '1'); });
     }).catch(() => {});
   }
   function renderPanel() {
