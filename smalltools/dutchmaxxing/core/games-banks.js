@@ -2100,6 +2100,16 @@
       });
     });
   }
+  // a typed verb form with the verb in plain brackets, "(lezen)": the hint as in Werkwoordbaas, the verb with its meaning
+  // (lezen · to read), so you know which verb it is without looking it up
+  function verbHint(items) {
+    return items.map(it => {
+      // (lezen), (zich gedragen), (uitzetten, presens)
+      const m = typeof it.q === 'string' && !it.html && /^(.*\S)\s*\(((?:zich )?([a-zë]+n))(, [^()]+)?\)\s*$/.exec(it.q);
+      const en = m && (VERB_EN[m[3]] || GLOSS[m[3]] || PREP_EN[m[2]]); if (!en) return it;
+      return Object.assign(it, { q: esc(m[1]) + ' <span class="q-hint">(' + esc(m[2]) + ' &middot; ' + esc(en) + esc(m[4] || '') + ')</span>', html: true });
+    });
+  }
   function writeItems(list, prefix) {
     return L(list).map(it => ({ kind: 'write', key: prefix + ':' + it.q, q: it.q, a: it.a, show: it.show || it.a[0], x: it.x || '', en: it.en || '', rule: it.rule || null, hint: it.hint || '' }));
   }
@@ -2299,7 +2309,8 @@
   const aEn = w => (/^[aeiou]/i.test(w) && !/^(eu|uni|use)/i.test(w) ? 'an ' : 'a ') + w;
   const enLine = t => '<span class="q-verb-en">' + esc(t) + '</span>';
   // the English, unless it holds the answer itself (warm → warmer, laat → late look the same in English): then the cue in brackets is enough
-  const enLineNot = (t, ans) => new RegExp('(^|[^\\p{L}])' + String(ans).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '([^\\p{L}]|$)', 'iu').test(t) ? '' : enLine(t);
+  // the English keeps its place, but a word that is the answer itself (the late registration: late) becomes ___
+  const enLineNot = (t, ans) => enLine(String(t).replace(new RegExp('(^|[^\\p{L}])' + String(ans).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?=[^\\p{L}]|$)', 'giu'), '$1___'));
 
   // nouns with an adjective that fits them (grammar-games.json drill_nouns), so every phrase makes sense
   const drillNouns = gram => (gram.drill_nouns || []).map(n => ({ art: n.art, w: n.w, en: n.en, cmp: n.cmp, mass: n.mass, a: [n.adj.b, n.adj.e, n.adj.c, n.adj.s, n.adj.en, n.adj.cen, n.adj.sen] }));
@@ -2824,7 +2835,7 @@
         { id: 'tijden', label: 'Actief naar passief: alle tijden, met of zonder door', build: d => writeItems(L(d.gram.passief_omzetten), 'pot').map(pasSteps) },
         { id: 'modaal', label: 'Actief naar passief: met moet / kan / mag', build: d => writeItems(L(d.gram.passief_omzetten_modaal), 'pom').map(pasSteps) },
         { id: 'er', label: 'Actief naar passief: met er (Er is een fiets gestolen)', build: d => writeItems(L(d.gram.passief_omzetten_er), 'poe').map(pasSteps) },
-        { id: 'h2-modaal', label: 'Passief met een modaal (mag geleend worden)', build: d => writeItems(L(d.gram.passief_modaal_h2), 'pm2') },
+        { id: 'h2-modaal', label: 'Passief met een modaal (mag geleend worden)', build: d => verbHint(writeItems(L(d.gram.passief_modaal_h2), 'pm2')) },
         { id: 'actief', label: 'Passief naar actief: maak de zin actief', build: d => writeItems(L(d.gram.passief_naar_actief), 'pna') },
       ] },
     { id: 'combinaties', group: 'Woorden', engine: 'choice', round: 15, title: 'Woordcombinaties', sub: 'Fixed verb + noun pairs (een besluit nemen) and word formation (be- / ver- / ont-, -ing, -heid)',
@@ -2935,9 +2946,9 @@
         { id: 'reageer-h3', label: 'Reageer met het woord', build: d => writeItems(L(d.gram.reageer_h3), 'rg3') },
         { id: 'het-er', label: 'Het of er, dat of daar: Ik probeer het, Ik wacht erop, Daar wacht ik op', build: d => focusVerb(writeItems(L(d.gram.het_er_dat_daar), 'hed')) },
         { id: 'h1-voorzetsels', label: 'Het voorzetsel in een zin', build: d => vzTekstItems(L(d.gram.vz_tekst_h1), 'vzt1') },
-        { id: 'h1-vorm', label: 'Verleden tijd of deelwoord?', build: d => writeItems(L(d.gram.vorm_h1), 'vm1') },
+        { id: 'h1-vorm', label: 'Verleden tijd of deelwoord?', build: d => verbHint(writeItems(L(d.gram.vorm_h1), 'vm1')) },
         { id: 'h2-voorzetsels', label: 'Het voorzetsel in een zin', build: d => vzTekstItems(L(d.gram.vz_tekst_h2), 'vzt2') },
-        { id: 'h2-vorm', label: 'Onregelmatige werkwoorden, verleden tijd of deelwoord?', build: d => writeItems(L(d.gram.vorm_h2), 'vm2') },
+        { id: 'h2-vorm', label: 'Onregelmatige werkwoorden, verleden tijd of deelwoord?', build: d => verbHint(writeItems(L(d.gram.vorm_h2), 'vm2')) },
         { id: 'h1-formeel', label: 'Formele conjuncties (aangezien, mits, indien, ofschoon, opdat, naarmate)', build: d => writeItems(L(d.gram.conj_formeel), 'cjf') },
         { id: 'h2-zinnen', label: 'Vul in en vervoeg', build: d => vervoegItems(d.gram.zin_vervoegen_h2, 'vv2') },
         { id: 'h3-zinnen', label: 'Vul in en vervoeg', build: d => vervoegItems(d.gram.zin_vervoegen_h3, 'vv3') },
@@ -2945,8 +2956,8 @@
         { id: 'h4-imperfectum', label: 'Kon, moest, wist, vond', build: d => vervoegItems(d.gram.imperfectum_h4, 'ip4') },
         { id: 'h4-grafiek', label: 'Een grafiek beschrijven, stijgen en dalen vervoegen', build: d => vervoegItems(d.gram.grafiek_vervoegen_h4, 'gv4') },
         { id: 'h4-voorzetsels', label: 'Het voorzetsel in een tekst', build: d => vzTekstItems(L(d.gram.vz_tekst_h4), 'vzt4') },
-        { id: 'vorm', label: 'Imperfectum of participium? Vul de goede vorm in (las of gelezen)', build: d => writeItems(L(d.gram.vorm_kiezen), 'vmk').concat(writeItems(L(d.gram.vorm_h4), 'vm4'), writeItems(L(d.gram.vorm_h1), 'vm1'), writeItems(L(d.gram.vorm_h2), 'vm2')) },
-        { id: 'h4-vorm', label: 'Verleden tijd of deelwoord?', build: d => writeItems(L(d.gram.vorm_h4), 'vm4') },
+        { id: 'vorm', label: 'Imperfectum of participium? Vul de goede vorm in (las of gelezen)', build: d => verbHint(writeItems(L(d.gram.vorm_kiezen), 'vmk').concat(writeItems(L(d.gram.vorm_h4), 'vm4'), writeItems(L(d.gram.vorm_h1), 'vm1'), writeItems(L(d.gram.vorm_h2), 'vm2'))) },
+        { id: 'h4-vorm', label: 'Verleden tijd of deelwoord?', build: d => verbHint(writeItems(L(d.gram.vorm_h4), 'vm4')) },
       ] },
     { id: 'examenopdracht', group: 'Examen', engine: 'opdracht', title: 'Examenopdracht', sub: 'A B2 writing or speaking task, typed: target words light up as you use them, word count, linking words, sentence starters and a model answer',
       topics: [

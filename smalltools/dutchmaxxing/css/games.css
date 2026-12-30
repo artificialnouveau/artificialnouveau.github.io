@@ -705,6 +705,8 @@ h1, h2, h3, .sh-logo, .hud-title { font-family: 'Syne', sans-serif; font-weight:
 .op-title { margin-bottom: 6px; }
 .op-q { font-size: 15px; line-height: 1.5; margin: 0 0 8px; white-space: pre-line; }
 .op-points { margin: 0 0 4px 20px; font-size: 14px; display: grid; gap: 2px; }
+.op-en { display: block; font: italic 400 14px/1.45 'Space Grotesk', sans-serif; color: #666; margin-top: 2px; white-space: pre-line; }
+.op-title .op-en { font-size: 14px; }
 .op-wrap { background: var(--paper); border: var(--line); border-radius: var(--r); box-shadow: var(--pop); padding: 14px; display: grid; gap: 10px; }
 .op-words { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 13px; }
 .op-h { font-size: 13px; font-weight: 700; margin: 0; }

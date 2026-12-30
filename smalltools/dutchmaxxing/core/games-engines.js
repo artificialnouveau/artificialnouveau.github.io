@@ -723,9 +723,10 @@
       const it = S.item();
       live = true;
       const tag = it.type === 'spreken' ? 'Spreken: typ wat je zou zeggen' : 'Schrijven';
-      prompt.innerHTML = '<div class="op-tag op-' + esc(it.type) + '">' + tag + '</div><div class="q op-title">' + esc(it.title) + '</div>' +
-        '<p class="op-q">' + esc(it.q) + '</p><ul class="op-points">' + it.points.map(p => '<li>' + esc(p) + '</li>').join('') + '</ul>' +
-        (it.q_en ? enDetails(it.q_en + ((it.points_en || []).length ? '\n' + it.points_en.map(p => '- ' + p).join('\n') : ''), 'De opdracht in het Engels') : '');
+      // the English stays in view under each Dutch part (title, task, every point), like every other question
+      const enLine = t => t ? '<span class="op-en">' + esc(t) + '</span>' : '';
+      prompt.innerHTML = '<div class="op-tag op-' + esc(it.type) + '">' + tag + '</div><div class="q op-title">' + esc(it.title) + enLine(it.title_en) + '</div>' +
+        '<p class="op-q">' + esc(it.q) + enLine(it.q_en) + '</p><ul class="op-points">' + it.points.map((p, i) => '<li>' + esc(p) + enLine((it.points_en || [])[i]) + '</li>').join('') + '</ul>';
       const prev = saved()[it.key];
       wrap.innerHTML =
         '<div class="op-words"><span class="op-h">Gebruik er minstens 3:</span>' + it.words.map((w, i) => w.extra ? '' : '<span class="op-w" data-w="' + i + '"' + (w.en ? ' title="' + esc(w.en) + '"' : '') + '>' + esc(w.w) + (w.en ? ' <small>' + esc(String(w.en).split(' / ')[0]) + '</small>' : '') + '</span>').join('') + '</div>' +
