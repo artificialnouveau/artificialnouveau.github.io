@@ -14,7 +14,7 @@
 //   #/retell[/<story>]     retell a story panel by panel
 //   #/speak[/<tab>]        speaking prompts, error log, upgrade log, sessions
 //   #/rules/<topic>        connectors or a grammar section
-//   #/browse/<set>         phrasebook lists (chunks, col, syn, cy, near)
+//   #/browse/<set>         phrasebook lists (words, chunks, col, syn, cy, near)
 (function () {
   'use strict';
 
@@ -52,20 +52,29 @@
   function zhi(zh, py) { return `<span class="zhi"><span class="zh">${esc(zh)}</span><span class="py">${esc(py || '')}</span></span>`; }
 
   // ---------- data ----------
-  const FILES = ['chunks', 'collocations', 'synonyms', 'themes', 'connectors', 'grammar', 'stories', 'circumlocution', 'prompts', 'chengyu', 'nearsyn', 'register', 'pragmatics', 'debates', 'paraphrase'];
+  const FILES = ['chunks', 'collocations', 'synonyms', 'themes', 'connectors', 'grammar', 'stories', 'circumlocution', 'prompts', 'chengyu', 'nearsyn', 'register', 'pragmatics', 'debates', 'paraphrase', 'vocab'];
   const D = {};
   async function load() {
     await Promise.all(FILES.map(async f => {
-      try { const r = await fetch('data/' + f + '.json?v=20270101d'); D[f] = r.ok ? await r.json() : {}; }
+      try { const r = await fetch('data/' + f + '.json?v=20270101e'); D[f] = r.ok ? await r.json() : {}; }
       catch (e) { D[f] = {}; }
     }));
     // Missing or broken files become empty lists, so every page still renders.
-    const lists = { chunks: ['items'], collocations: ['items'], synonyms: ['items'], themes: ['themes'], connectors: ['items', 'turns'], grammar: ['sections'], stories: ['items'], circumlocution: ['items', 'frames'], prompts: ['items'], chengyu: ['items'], nearsyn: ['sets'], register: ['items'], pragmatics: ['situations', 'xiehouyu'], debates: ['debates', 'rebuttals'], paraphrase: ['texts', 'threeways'] };
+    const lists = { chunks: ['items'], collocations: ['items'], synonyms: ['items'], themes: ['themes'], connectors: ['items', 'turns'], grammar: ['sections'], stories: ['items'], circumlocution: ['items', 'frames'], prompts: ['items'], chengyu: ['items'], nearsyn: ['sets'], register: ['items'], pragmatics: ['situations', 'xiehouyu'], debates: ['debates', 'rebuttals'], paraphrase: ['texts', 'threeways'], vocab: ['items'] };
     for (const f in lists) for (const k of lists[f]) D[f][k] = D[f][k] || [];
   }
 
   const CAT_EN = { opinion: 'Giving your opinion', honest: 'Being frank', structure: 'Structuring what you say', agree: 'Agreeing and disagreeing', hedge: 'Hedging', react: 'Reacting', 'gain-time': 'Buying time', social: 'Social glue', plans: 'Plans and wishes', emphasis: 'Emphasis and contrast' };
   const TONE_EN = { pos: 'Positive', neg: 'Critical', neutral: 'Neutral' };
+  // Topic sets for words: the HSK word list (vocab.json) plus the theme words, mapped onto the same topics.
+  const TOPICS = {
+    work: ['工作', 'Work and careers'], money: ['经济', 'Money and business'], tech: ['科技', 'Tech and science'],
+    art: ['文化', 'Art, culture and media'], society: ['社会', 'Society, politics and law'], nature: ['自然', 'Nature and environment'],
+    health: ['健康', 'Health, body and sport'], people: ['人际', 'People and relationships'], feelings: ['情感', 'Feelings and character'],
+    daily: ['生活', 'Daily life, home and food'], travel: ['出行', 'Travel and places'], study: ['学习', 'Study and language'],
+    actions: ['动作', 'Everyday actions'], describe: ['描述', 'Describing things'], little: ['虚词', 'Little words: adverbs, measure words, time'],
+  };
+  const THEME_TOPIC = { work: 'work', tech: 'tech', art: 'art', nl: 'daily', family: 'people', society: 'society', health: 'health', feelings: 'feelings' };
   const THEME_EN = { work: 'Work', tech: 'Tech and AI', art: 'Art', nl: 'Life in the Netherlands', family: 'Family', society: 'News and society', health: 'Health', feelings: 'Feelings', daily: 'Daily life', social: 'Social', study: 'Study' };
 
   // ---------- games: build typed items ----------
@@ -111,10 +120,13 @@
         answers: s.alts.map(a => ({ zh: a.zh, py: a.py })), alts: s.alts, note: s.note,
       })),
     },
-    'theme': {
-      title: 'Theme words', zh: '话题词', arg: 1,
-      desc: 'Topic words, each in a sentence with a gap. Pick a theme first.',
-      items: arg => D.themes.themes.filter(t => !arg || t.id === arg).flatMap(t => t.words.map(w => themeItem(t, w))),
+    'words': {
+      title: 'Words', zh: '词汇', arg: 1,
+      desc: 'Every HSK word, each in a sentence with a gap, one topic at a time.',
+      items: arg => [
+        ...D.themes.themes.filter(t => !arg || THEME_TOPIC[t.id] === arg).flatMap(t => t.words.map(w => themeItem(t, w))),
+        ...D.vocab.items.filter(w => !arg || w.topic === arg).map(vocabItem),
+      ],
     },
     'conn-gap': {
       title: 'Connector gaps', zh: '连接词', arg: 1,
@@ -183,7 +195,7 @@
       title: 'Level check', zh: '水平测试',
       desc: 'One sentence per level, HSK 1 to 9. Go all the way to the end and see where you are.',
       items: () => {
-        const pools = ['theme', 'chunk-ctx', 'col-obj', 'cy-gap', 'near', 'conn-gap', 'gram-ba', 'gram-result', 'gram-direction'].flatMap(g => GAMES[g].items());
+        const pools = ['words', 'chunk-ctx', 'col-obj', 'cy-gap', 'near', 'conn-gap', 'gram-ba', 'gram-result', 'gram-direction'].flatMap(g => GAMES[g].items());
         return ALL_LEVELS.map(lv => pools.filter(i => i.hsk === lv && i.en)).filter(l => l.length).map(pick);
       },
     },
@@ -218,9 +230,17 @@
       full: { zh: fullZh, py: fullPy, en: c.exen }, show: { zh: c.v + c.o, py: c.vpy + ' ' + c.opy },
     };
   }
+  function vocabItem(w) {
+    return {
+      id: 'voc:' + w.zh, game: 'words', kind: 'type', cue: w.en, cueLabel: 'Word', hsk: w.hsk, tag: (TOPICS[w.topic] || [, w.topic])[1],
+      zh: w.ex, py: w.expy, en: w.exen,
+      answers: [{ zh: w.zh, py: w.py }], show: { zh: w.zh, py: w.py }, also: w.also,
+      full: { zh: w.ex, py: w.expy, en: w.exen },
+    };
+  }
   function themeItem(t, w) {
     return {
-      id: 'theme:' + t.id + ':' + w.zh, game: 'theme', kind: 'type', cue: w.en, cueLabel: 'Word', hsk: w.hsk, tag: t.en,
+      id: 'theme:' + t.id + ':' + w.zh, game: 'words', kind: 'type', cue: w.en, cueLabel: 'Word', hsk: w.hsk, tag: t.en,
       zh: w.ex, py: w.expy, en: w.exen,
       answers: [{ zh: w.zh, py: w.py }], show: { zh: w.zh, py: w.py },
       full: w.ex ? { zh: w.ex, py: w.expy, en: w.exen } : undefined,
@@ -320,7 +340,7 @@
     const back = $('.sh-back');
     if (back) { const home = !r; back.href = home ? '/smalltools/' : '#/'; back.innerHTML = home ? '&larr;<span> Tools</span>' : '&larr;<span> Home</span>'; back.setAttribute('aria-label', home ? 'Back to small tools' : 'Back to the CHINESEMAXXING home page'); }
     if (r === 'play' && Object.hasOwn(GAMES, a)) return play(a, b);
-    if (r === 'themes') return themePicker(a || 'burst');
+    if (r === 'themes') return themePicker();
     if (r === 'burst') return burst(a);
     if (r === 'around') return around();
     if (r === 'turn') return turn(a, 'turn');
@@ -426,8 +446,11 @@
     const link = (href, zh, title, desc, k, extra = '') => k ? linkCard(href, zh, title, desc, cnt(k) + extra) : '';
     const themeWords = D.themes.themes.flatMap(t => t.words);
     const mods = [
-      ['词汇', 'Words', 'Find the word, in a sentence. Topic words, whole phrases, verb + object pairs, sharper words, idioms.', [
-        card('theme', '#/themes/words', at(themeWords)),
+      ['词汇', 'Words by topic', 'Every word on the official list for this level, in short topic sets. Each round is 12 sentences; misses come back in review.',
+        Object.keys(TOPICS).map(tp => { const k = n('words', tp); return k ? `<a class="game" href="#/play/words/${tp}">${pctBadge('words:' + tp)}<b><span class="zh">${TOPICS[tp][0]}</span> ${esc(TOPICS[tp][1])}</b>${cnt(k)}</a>` : ''; }).concat([
+        link('#/browse/words', '词表', 'Word list', 'Every word at this level by topic, with its sentence.', n('words')),
+      ])],
+      ['短语', 'Phrases and word choice', 'Whole phrases, verb + object pairs, sharper words, near-synonyms, idioms, and what to do when a word will not come.', [
         card('chunk-ctx', '', n('chunk-ctx')),
         card('col-obj', '', n('col-obj')),
         card('col-verb', '', n('col-verb')),
@@ -489,7 +512,7 @@
     const n = queue.length;
     let pos = 0, total = 0, done = 0;
     const missed = [], results = [];
-    const argName = !arg ? '' : game === 'theme' ? (D.themes.themes.find(t => t.id === arg) || {}).en
+    const argName = !arg ? '' : game === 'words' ? (TOPICS[arg] || [, arg])[1]
       : game === 'conn-gap' ? (D.connectors.items.find(c => c.id === arg) || {}).zh
       : game === 'near' ? (D.nearsyn.sets.find(x => x.id === arg) || { words: [] }).words.map(w => w.zh).join(' / ') : arg;
     const title = G.title + (argName ? ': ' + argName : '');
@@ -558,6 +581,12 @@
       if (state === 'ask') {
         if (!val) return hint();
         const ok = item.answers.some(a => PY.matches(val, a));
+        // A word that also fits is not wrong: say so and ask for the word this item practises.
+        const also = !ok && (item.also || []).find(a => PY.matches(val, a));
+        if (also) {
+          $('#hint').innerHTML = `<b>${esc(also.zh)}</b> fits too. This one practises a different word with the same meaning: starts with <b>${esc(PY.initials(item.answers[0].py))}</b>`;
+          input.value = ''; return;
+        }
         grade(ok, val);
       } else if (state === 'retype') {
         if (!val) return;
@@ -670,12 +699,12 @@
   }
 
   // ---------- theme picker ----------
-  function themePicker(mode) {
+  function themePicker() {
     const best = S.get('burstBest', {});
     app().innerHTML = `
-      <div class="hud"><a class="btn btn-small btn-ghost" href="#/">Back</a><div class="hud-title">${mode === 'burst' ? 'Word burst: pick a topic' : 'Theme words: pick a topic'}</div></div>
-      <p class="muted">${mode === 'burst' ? 'You get 60 seconds. Type a word in pinyin, press Enter, type the next. Anything you know counts. At the end you see what you did not reach for.' : 'Each word sits in a sentence with a gap. Type the word.'}</p>
-      <div class="games" style="margin-top:14px">${D.themes.themes.map(t => [t, t.words.filter(inLevel).length]).filter(([t, k]) => mode === 'burst' || k).map(([t, k]) => `<a class="game" href="#/${mode === 'burst' ? 'burst/' : 'play/theme/'}${esc(t.id)}">${mode === 'burst' && best[t.id] ? `<span class="pct mid">best ${best[t.id]}</span>` : mode === 'words' ? pctBadge('theme:' + t.id) : ''}<b>${zhi(t.zh, t.py)}</b><span>${esc(t.en)}, ${mode === 'burst' ? t.words.length + ' words' : k + ' words at HSK ' + curLevel()}</span></a>`).join('')}</div>`;
+      <div class="hud"><a class="btn btn-small btn-ghost" href="#/">Back</a><div class="hud-title">Word burst: pick a topic</div></div>
+      <p class="muted">You get 60 seconds. Type a word in pinyin, press Enter, type the next. Anything you know counts. At the end you see what you did not reach for.</p>
+      <div class="games" style="margin-top:14px">${D.themes.themes.map(t => `<a class="game" href="#/burst/${esc(t.id)}">${best[t.id] ? `<span class="pct mid">best ${best[t.id]}</span>` : ''}<b>${zhi(t.zh, t.py)}</b><span>${esc(t.en)}, ${t.words.length} words</span></a>`).join('')}</div>`;
   }
 
   // ---------- word burst ----------
@@ -729,7 +758,7 @@
         <div class="fb-title">${score} words${isBest ? ', a new best' : ''}</div>
         <p class="fb-note">Words you did not reach for. Tap to choose which go into your review (8 are picked), then say each aloud.</p>
         <div class="burst-got" id="missed">${miss.map(w => `<button type="button" class="chip miss ${preSel.has(w.zh) ? 'sel' : ''}" data-zh="${esc(w.zh)}" aria-pressed="${preSel.has(w.zh)}">${esc(w.zh)}<span class="py always">${esc(w.py)}</span><span class="py always">${esc(w.en)}</span></button>`).join('')}</div>
-        <div class="btn-row"><button class="btn btn-go" id="addBtn" type="button">Add to review</button><a class="btn" href="#/burst/${t.id}">Again</a><a class="btn" href="#/play/theme/${t.id}">Drill these words</a></div></div>`;
+        <div class="btn-row"><button class="btn btn-go" id="addBtn" type="button">Add to review</button><a class="btn" href="#/burst/${t.id}">Again</a><a class="btn" href="#/play/words/${THEME_TOPIC[t.id]}">Drill this topic</a></div></div>`;
       $('#missed').addEventListener('click', e => { const b = e.target.closest('[data-zh]'); if (!b) return; b.classList.toggle('sel'); b.setAttribute('aria-pressed', b.classList.contains('sel')); });
       $('#addBtn').addEventListener('click', () => {
         const srs = S.get('srs', {});
@@ -1206,9 +1235,12 @@
 
   // ---------- browse ----------
   function browse(set) {
-    const tabs = [['chunks', 'Chunks'], ['col', 'Verb + object'], ['syn', 'Synonyms'], ['cy', 'Idioms'], ['near', 'Near-synonyms']];
+    const tabs = [['words', 'Words'], ['chunks', 'Chunks'], ['col', 'Verb + object'], ['syn', 'Synonyms'], ['cy', 'Idioms'], ['near', 'Near-synonyms']];
     let body = '';
-    if (set === 'col') {
+    if (set === 'words') {
+      const by = {}, vt = new Map(D.vocab.items.map(w => ['voc:' + w.zh, w.topic])); GAMES.words.items().filter(inLevel).forEach(it => { const tp = vt.get(it.id) || THEME_TOPIC[it.id.split(':')[1]]; (by[tp] = by[tp] || []).push(it); });
+      body = Object.keys(TOPICS).filter(k => by[k]).map(k => `<h2>${esc(TOPICS[k][1])}</h2><ul class="ex-list">${by[k].map(it => `<li>${zhi(it.show.zh, it.show.py)} <b>${esc(it.cue)}</b><span class="en">${zhp(it.zh.replace(/[{}]/g, ''), it.py.replace(/[{}]/g, ''))}${enx(it.en)}</span></li>`).join('')}</ul>`).join('');
+    } else if (set === 'col') {
       const by = {}; D.collocations.items.filter(inLevel).forEach(c => (by[c.theme] = by[c.theme] || []).push(c));
       body = Object.keys(by).map(k => `<h2>${esc(THEME_EN[k] || k)}</h2><ul class="ex-list">${by[k].map(c => `<li>${zhi(c.v + c.o, c.vpy + ' ' + c.opy)} <b>${esc(c.en)}</b> ${hskTag(c.hsk)}<span class="en">${zhp(c.ex.replace(/[{}\[\]]/g, ''), c.expy.replace(/[{}\[\]]/g, ''))}${enx(c.exen)}</span></li>`).join('')}</ul>`).join('');
     } else if (set === 'cy') {

@@ -287,6 +287,24 @@ const checks = {
       (o.ways || []).forEach((x, j) => { need(f, w + '.' + j, x, ['zh', 'py', 'en']); pair(f, w + '.' + j, x.zh, x.py); });
     });
   },
+  'vocab.json'(f, d) {
+    const TOPICS = ['work', 'money', 'tech', 'art', 'society', 'nature', 'health', 'people', 'feelings', 'daily', 'travel', 'study', 'actions', 'describe', 'little'];
+    (d.items || []).forEach((o, i) => {
+      const w = '#' + i + ' ' + o.zh;
+      need(f, w, o, ['zh', 'py', 'en', 'hsk', 'topic', 'ex', 'expy', 'exen']);
+      if (!TOPICS.includes(o.topic)) err(f, w, 'bad topic ' + o.topic);
+      pair(f, w, o.zh, o.py); exGap(f, w, o); enMark(f, w, o.exen);
+      const n = hanCount(strip(o.ex || ''));
+      if (n < 6 || n > 34) err(f, w, 'sentence length ' + n + ' (aim 8 to 28): ' + o.ex);
+      if (/;/.test(o.exen || '')) err(f, w, 'semicolon in English');
+      if ((o.ex || '').replace(/\{[^}]*\}/g, '').includes(o.zh)) err(f, w, 'the answer word also appears outside the gap: ' + o.ex);
+      if (o.also !== undefined) {
+        if (!Array.isArray(o.also) || !o.also.length) err(f, w, 'also must be a non-empty array of {zh, py}');
+        else o.also.forEach((x, j) => { need(f, w + ' also' + j, x, ['zh', 'py']); pair(f, w + ' also' + j, x.zh, x.py); if (toneless(x.py) === toneless(o.py)) err(f, w, 'also has the same pinyin as the answer: ' + x.zh); });
+      }
+    });
+    dupes(f, d.items || [], o => o.zh);
+  },
   'prompts.json'(f, d, all) {
     const known = new Set();
     (all['chunks.json']?.items || []).forEach(c => known.add(c.zh));
@@ -302,13 +320,17 @@ const checks = {
   },
 };
 
-const want = process.argv.slice(2).map(a => path.basename(a));
+// --part <file>: check a writer's vocab part file against the vocab schema and existing sentences.
+const partIdx = process.argv.indexOf('--part');
+const partPath = partIdx > 0 ? process.argv[partIdx + 1] : null;
+const want = partPath ? ['vocab.json'] : process.argv.slice(2).map(a => path.basename(a));
 const all = {};
 for (const name of Object.keys(checks)) {
   const p = path.join(dataDir, name);
   if (!fs.existsSync(p)) continue;
   try { all[name] = JSON.parse(fs.readFileSync(p, 'utf8')); } catch (e) { err(name, '', 'JSON parse: ' + e.message); }
 }
+if (partPath) { try { all['vocab.json'] = JSON.parse(fs.readFileSync(partPath, 'utf8')); } catch (e) { err('part', '', 'JSON parse: ' + e.message); } }
 for (const name of Object.keys(checks)) {
   if (want.length && !want.includes(name)) continue;
   if (!all[name]) { if (want.includes(name)) err(name, '', 'missing file'); continue; }
@@ -318,7 +340,7 @@ for (const name of Object.keys(checks)) {
   console.log(`checked ${name} (${n})`);
 }
 // Cross-file duplicates: the same sentence used twice anywhere.
-if (!want.length) {
+if (!want.length || partPath) {
   const seen = new Map();
   const add = (src, zh) => { if (!zh) return; const k = strip(zh).replace(/[，。？！、：\s]/g, ''); if (k.length < 6) return; if (seen.has(k)) err('duplicates', src, 'same sentence as ' + seen.get(k) + ': ' + strip(zh)); else seen.set(k, src); };
   (all['chunks.json']?.items || []).forEach(o => add('chunks ' + o.zh, o.ex));
@@ -337,6 +359,7 @@ if (!want.length) {
   (all['pragmatics.json']?.xiehouyu || []).forEach((o, i) => add('xiehouyu ' + i, o.ex));
   (all['debates.json']?.debates || []).forEach((t, i) => t.steps.forEach(s => add('debate' + i, s.zh)));
   (all['debates.json']?.rebuttals || []).forEach((o, i) => add('rebuttal' + i, o.model));
+  (all['vocab.json']?.items || []).forEach(o => add('vocab ' + o.zh, o.ex));
 }
 console.log(errors ? `${errors} problem(s)` : 'all good');
 process.exit(errors ? 1 : 0);
