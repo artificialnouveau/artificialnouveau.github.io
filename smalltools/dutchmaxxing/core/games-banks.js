@@ -1370,6 +1370,7 @@
   // the same rows inside Woorden typen: one typed answer, imperfectum and perfectum (koos, heeft gekozen)
   function verbRowWriteItems(rows) {
     return onregOpNiveauItems(0, rows, 'verleden tijd').map(it => Object.assign(it, {
+      q: it.q.replace(/<span class="q-how">.*?<\/span><\/span>/, ''), // the hint under the box says it already
       kind: 'write', html: true, hint: 'Verleden tijd: typ het imperfectum en het perfectum met heeft of is, bijvoorbeeld: koos, heeft gekozen.',
       placeholder: 'bv. koos, heeft gekozen', rule: 'Verleden tijd: imperfectum en perfectum',
     }));
