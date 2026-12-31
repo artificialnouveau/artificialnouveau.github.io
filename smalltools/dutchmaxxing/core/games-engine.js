@@ -672,7 +672,7 @@
       return gr.list.length > 3 ? '<details class="sk-delen-g"><summary>' + head + '</summary><ol class="sk-delen-l">' + lis + '</ol></details>' : '<p class="sk-delen-gh">' + head + '</p><ol class="sk-delen-l">' + lis + '</ol>';
     }).join('') + tasks;
   }
-  async function startCard(slug, hard, testKind, deel) {
+  async function startCard(slug, hard, testKind, deel, fouten) {
     const test = testKind ? testOf(testKind, slug) : null;
     const row = test ? { title: test.title, parts: [...new Set(test.rows.flatMap(r => r.parts))] } : ALL_ROWS().find(r => slugOf(r.title) === slug && !r.soon);
     if (!row) { location.hash = '#/'; return; }
@@ -695,8 +695,14 @@
     const dl = !test && deel ? cardDelen(row, data)[deel - 1] : null;
     if (deel && !dl) { location.hash = '#/'; return; }
     if (dl) lists = lists.map(l => l.filter(it => dl.keys.has(it.key))).filter(l => l.length);
+    // fouten: only the questions you have saved as mistakes, from every part of the card
+    if (fouten) {
+      const miss = {}; const has = it => (miss[it.gameId] || (miss[it.gameId] = new Set(Misses.list(it.gameId)))).has(it.key);
+      lists = lists.map(l => l.filter(it => it.engine !== 'opdracht' && has(it))).filter(l => l.length);
+      if (!lists.length) { alert('Er staan geen fouten meer klaar voor ' + row.title + '.'); location.hash = '#/'; return; }
+    }
     // a word list card: COVER_ROUND words per round, half you have not had yet (most frequent first), half to repeat
-    const cover = !test && row.cover;
+    const cover = !test && !fouten && row.cover;
     let out;
     if (cover) {
       const all = lists.flat(), total = all.length, per = Math.min(COVER_ROUND, total);
@@ -707,7 +713,8 @@
       const lv = WordLvl.all(), fresh = shuffle(all.filter(it => !have.has(it.key))).sort((x, y) => FREQ_ORDER(x) - FREQ_ORDER(y)), old = shuffle(all.filter(it => have.has(it.key))).sort((x, y) => (lv[x.key] || 0) - (lv[y.key] || 0)); // then the weakest words
       const nf = Math.min(fresh.length, Math.max(NEW_N, per - old.length)); // 10 new and 10 to repeat; too few of one: more of the other
       out = fresh.slice(0, nf).concat(old.slice(0, per - nf));
-    } else if (test) out = takeTurns(lists, TEST_N[testKind]);
+    } else if (fouten) { const seen = new Set(); out = takeTurns(lists, 30).filter(it => !seen.has(it.key) && seen.add(it.key)); }
+    else if (test) out = takeTurns(lists, TEST_N[testKind]);
     else {
       // a card round: 10 questions you never had (spread over the card's parts) and 10 you had, the weakest first
       // (wrong last time, then most often wrong); a question you get wrong comes back later in the round as well
@@ -729,8 +736,8 @@
         .concat(items.filter(it => it.engine === 'opdracht'), extra.filter(it => it.engine === 'opdracht'));
     }
     if (hard) items = items.map(it => it.typed || it.pair ? Object.assign({}, it.typed || it.pair, { topic: it.topic, topicId: it.topicId, gameId: it.gameId, engine: it.engine }) : it);
-    if (!hard && !test && !cover) items = items.concat(zelfTail(items, row.parts.map(partOf), data));
-    const S = new Session({ id: 'kaart', title: (test ? (testKind === 'groep' ? 'Toets: alles uit ' : 'Toets: ') : '') + row.title + (dl ? ' · deel ' + deel : ''), engine: null, topics: [], slug, testKind, deel: dl ? deel : null } /* each item names its engine */, items, 'kaart');
+    if (!hard && !test && !cover && !fouten) items = items.concat(zelfTail(items, row.parts.map(partOf), data));
+    const S = new Session({ id: 'kaart', title: (test ? (testKind === 'groep' ? 'Toets: alles uit ' : 'Toets: ') : fouten ? 'Je fouten: ' : '') + row.title + (dl ? ' · deel ' + deel : ''), engine: null, topics: [], slug, testKind, deel: dl ? deel : null } /* each item names its engine */, items, 'kaart');
     S.mixed = true; S.hard = hard;
     if (!test) S.scope = dl ? dl.items : scopeOf(row.parts.map(partOf), data);
     if (test || cover) { S.maxHearts = 0; S.hearts = Infinity; } // a test (and a word list round) always runs to the end
@@ -1344,12 +1351,32 @@
   function hubCommonHtml() {
     const rows = GAMES.flatMap(g => Patterns.top(g.id, 2, 5).map(([lab, p]) => ({ g, lab, p })))
       .sort((a, b) => (b.p.n - a.p.n) || (b.p.last - a.p.last)).slice(0, 6);
-    if (!rows.length) return '';
+    const anyMiss = Object.values(Misses.all()).some(l => l && l.length);
+    if (!rows.length && !anyMiss) return '';
+    setTimeout(fillMistakeCards, 40);
     return '<section class="hub-common"><div class="hc-top"><h2 class="hub-h">Je veelgemaakte fouten</h2><p class="hc-expl">Het getal is hoe vaak je bij die regel een fout maakte, in alle rondes samen. Oefen gaat meteen naar die regel.</p><button type="button" class="btn btn-small btn-ghost" data-clear="">Wis alles</button></div>' +
-      '<p class="hc-note">Elk goed antwoord op een vraag die je eerder fout had, telt een fout af. Op 0 verdwijnt hij.</p><ul>' + rows.map(r =>
+      (rows.length ? '<p class="hc-note">Elk goed antwoord op een vraag die je eerder fout had, telt een fout af. Op 0 verdwijnt hij.</p><ul>' + rows.map(r =>
       '<li><span class="c-n" title="Zo vaak fout bij deze regel">' + r.p.n + 'x fout</span><span class="hc-lab"><b>' + esc(r.lab) + '</b><span class="hc-game">' + esc(r.g.title) + ' &middot; ' + ruleLink(r.g.id, r.p.topic) + '</span></span>' +
       (Misses.list(r.g.id).length ? '<a class="btn btn-small" href="#/spel/' + r.g.id + '/fouten">Oefen</a>' : '') + '</li>'
-    ).join('') + '</ul></section>';
+    ).join('') + '</ul>' : '') +
+      '<div id="hcCards" class="hc-cards"></div></section>';
+  }
+
+  // where your saved mistakes are: every card (per tab) with questions you got wrong and have not yet got right again
+  async function fillMistakeCards() {
+    const box = $('#hcCards'); if (!box) return;
+    let data; try { data = await loadAll(); } catch (e) { return; }
+    if (!document.body.contains(box)) return;
+    const miss = {}; const missOf = id => miss[id] || (miss[id] = new Set(Misses.list(id)));
+    const groups = SKILLS.map(gr => ({ group: gr.group, rows: gr.rows.filter(r => !r.soon).map(r => {
+      const keys = new Set();
+      r.parts.forEach(ref => { const { g, t } = partOf(ref); if (!t || !missOf(g.id).size) return; let l = []; try { l = itemsFor(g, data, t.id); } catch (e) {} l.forEach(it => { if (it.kind !== 'opdracht' && missOf(g.id).has(it.key)) keys.add(it.key); }); });
+      return { r, n: keys.size };
+    }).filter(x => x.n) })).filter(g => g.rows.length);
+    if (!groups.length) { box.innerHTML = ''; return; }
+    box.innerHTML = '<h3 class="hc-h">Waar je fouten staan</h3><p class="hc-note">Elke oefening met vragen die je fout had en nog niet goed hebt gedaan. Oefen speelt alleen die vragen.</p>' +
+      groups.map(g => '<h4 class="hc-g">' + esc(g.group) + '</h4><ul>' + g.rows.map(({ r, n }) =>
+        '<li><span class="c-n">' + n + ' ' + (n === 1 ? 'fout' : 'fouten') + '</span><span class="hc-lab"><b>' + esc(r.title) + '</b></span><a class="btn btn-small" href="#/kaart/' + slugOf(r.title) + '/fouten">Oefen</a></li>').join('') + '</ul>').join('');
   }
 
   // a memory tip shared by several topics shows in the first card that has it, not again in the next ones
@@ -1490,6 +1517,9 @@
     if (tk) { startTask(tk[1], decodeURIComponent(tk[2])); return; }
     const k = /^#\/kaart\/([\w-]+)(?:\/deel\/(\d+))?(?:\/(zwaar))?$/.exec(location.hash);
     if (k) { startCard(k[1], !!k[3], null, k[2] ? +k[2] : null); return; }
+    // #/kaart/<slug>/fouten: only the saved mistakes of this card
+    const kf = /^#\/kaart\/([\w-]+)\/fouten$/.exec(location.hash);
+    if (kf) { startCard(kf[1], false, null, null, true); return; }
     const tt = /^#\/toets\/(kaart|groep)\/([\w-]+)$/.exec(location.hash);
     if (tt) { startCard(tt[2], false, tt[1]); return; }
     if (location.hash === '#/voortgang') { location.replace('#/'); return; } // the progress page is gone
