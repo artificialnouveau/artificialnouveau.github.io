@@ -409,7 +409,7 @@
       ALL_ROWS().filter(r => !r.soon).forEach(row => { try { scopeOf(row.parts.map(partOf), data).forEach(it => { if (!seen.has(it.key)) { seen.add(it.key); lvScope[cefrOf(row.title)].push(it); } }); } catch (e) {} });
     }
     boxes.forEach(b => { try { const c = trackCounts(lvScope[b.dataset.lv] || []); b.innerHTML = '<b>' + c.had + '</b> / ' + c.total + ' vragen gezien<br><span class="tr-good">steeds goed <b>' + c.good + '</b></span> &middot; <span class="tr-bad">steeds fout <b>' + c.bad.length + '</b></span>';
-      b.title = 'Steeds goed / steeds fout: de laatste 2 of 3 keer dat je een vraag kreeg elke keer goed of elke keer fout.'; } catch (e) { b.textContent = ''; } });
+      b.title = 'Steeds goed / steeds fout: de laatste 2 keer dat je een vraag kreeg allebei goed of allebei fout.'; } catch (e) { b.textContent = ''; } });
   }
   function skillLevel(parts, hard) {
     const xs = parts.map(r => Stats.get(...r.split('/'), hard)).filter(Boolean);
@@ -892,7 +892,9 @@
     items.forEach(it => {
       const h = hist[it.key];
       if (h != null || lv[it.key] != null) had++;
-      if (h && h.length >= 2) { if (!h.includes('1')) bad.push(it); else if (!h.includes('0')) { good++; goodSet.add(it.key); } }
+      // the last 2 rounds it came up in: both right = steeds goed, both wrong = steeds fout (an older mistake no longer counts)
+      const l2 = h ? h.slice(-2) : '';
+      if (l2 === '00') bad.push(it); else if (l2 === '11') { good++; goodSet.add(it.key); }
     });
     return { total: items.length, had, good, bad, goodSet };
   }
@@ -912,8 +914,8 @@
     const tip = (cls, txt, n, t) => '<span class="' + cls + '" title="' + t + '" tabindex="0">' + txt + ' <b>' + n + '</b></span>';
     box.innerHTML = tip('ht-total', 'vragen', c.total, 'Zoveel verschillende vragen heeft dit spel of deze kaart in totaal.').replace(/vragen <b>(\d+)<\/b>/, '<b>$1</b> vragen') +
       tip('', 'nieuw', c.total - c.had, 'Vragen die je nog nooit hebt gehad.') +
-      tip('tr-good', 'steeds goed', c.good, 'Telt over meerdere rondes: vragen die je minstens 2 keer hebt gehad en de laatste 2 of 3 keer elke keer meteen goed had. Na één ronde vaak nog 0.') +
-      tip('tr-bad', 'steeds fout', c.bad.length, 'Telt over meerdere rondes: vragen die je minstens 2 keer hebt gehad en de laatste 2 of 3 keer elke keer fout had. Die komen vaker terug.') +
+      tip('tr-good', 'steeds goed', c.good, 'Telt over meerdere rondes: vragen die je minstens 2 keer hebt gehad en de laatste 2 keer meteen goed had (zonder hint). Na één ronde vaak nog 0.') +
+      tip('tr-bad', 'steeds fout', c.bad.length, 'Telt over meerdere rondes: vragen die je minstens 2 keer hebt gehad en de laatste 2 keer fout had. Die komen vaker terug.') +
       '<span class="ht-help" aria-hidden="true">tik voor uitleg</span>';
     box.onclick = () => box.classList.toggle('open');
   }
@@ -1129,12 +1131,12 @@
     const learned = S.scope.filter(it => b.goodSet.has(it.key) && !a.goodSet.has(it.key));
     const box = (n, lab, t, cls) => '<div class="' + (cls || '') + '" title="' + t + '"><b>' + n + '</b><span>' + lab + '</span></div>';
     return '<h3>Je voortgang in dit spel</h3><p class="sk-cover">Van alle ' + b.total + ' vragen, na deze ronde. Het kleine getal is wat deze ronde veranderde. ' +
-      '<b>Steeds goed</b> en <b>steeds fout</b> tellen over meerdere rondes: een vraag telt pas mee als je hem minstens 2 keer hebt gehad (in 2 rondes), en dan je laatste 2 of 3 keer elke keer goed of elke keer fout. Na je eerste ronde staan ze dus vaak nog op 0.</p>' +
+      '<b>Steeds goed</b> en <b>steeds fout</b> tellen over meerdere rondes: een vraag telt pas mee als je hem minstens 2 keer hebt gehad (in 2 rondes), en dan je laatste 2 keer allebei goed of allebei fout. Na je eerste ronde staan ze dus vaak nog op 0.</p>' +
       '<div class="end-stats end-prog">' +
       box((b.had - a.had), 'nieuwe vragen gehad', 'Vragen die je deze ronde voor het eerst kreeg.') +
       box((b.total - b.had), 'nog nieuw', 'Vragen die je nog nooit hebt gehad.') +
-      box(b.good + d(b.good - a.good), 'steeds goed <small>laatste 2 à 3 keer</small>', 'De laatste 2 of 3 keer dat je deze vraag kreeg elke keer meteen goed.', 'tr-good') +
-      box(b.bad.length + d(b.bad.length - a.bad.length), 'steeds fout <small>laatste 2 à 3 keer</small>', 'De laatste 2 of 3 keer dat je deze vraag kreeg elke keer fout. Die komen vaker terug.', 'tr-bad') + '</div>' +
+      box(b.good + d(b.good - a.good), 'steeds goed <small>laatste 2 keer</small>', 'De laatste 2 keer dat je deze vraag kreeg allebei meteen goed.', 'tr-good') +
+      box(b.bad.length + d(b.bad.length - a.bad.length), 'steeds fout <small>laatste 2 keer</small>', 'De laatste 2 keer dat je deze vraag kreeg allebei fout. Die komen vaker terug.', 'tr-bad') + '</div>' +
       (learned.length ? '<details class="tr-list" open><summary>Nu steeds goed (' + learned.length + ')</summary><ul>' + learned.slice(0, 30).map(it => '<li>' + trackLabel(it) + '</li>').join('') + '</ul></details>' : '');
   }
   function endGame() {
