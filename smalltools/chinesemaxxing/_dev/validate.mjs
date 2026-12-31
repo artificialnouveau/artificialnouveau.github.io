@@ -73,6 +73,12 @@ function exGap(file, where, o) {
   if (gz.length !== 1 || gz[0] !== o.zh) err(file, where, 'ex needs the word as one {gap}: ' + o.ex);
   if (gp.length !== 1 || toneless(gp[0]) !== toneless(o.py)) err(file, where, 'expy gap mismatch: ' + o.expy);
 }
+// The English of a gap sentence marks what the gap stands for: {..} (or [..] for a collocation object).
+function enMark(file, where, en) {
+  const t = String(en || '');
+  if (!/\{[^{}]+\}|\[[^\[\]]+\]/.test(t)) err(file, where, 'English needs {..} around the words the gap stands for: ' + t);
+  if ((t.match(/\{/g) || []).length !== (t.match(/\}/g) || []).length || (t.match(/\[/g) || []).length !== (t.match(/\]/g) || []).length) err(file, where, 'unbalanced braces in English: ' + t);
+}
 function need(file, where, o, keys) { for (const k of keys) if (o[k] === undefined || o[k] === '') err(file, where, 'missing ' + k); }
 function dupes(file, list, key) {
   const seen = new Set();
@@ -91,6 +97,7 @@ const checks = {
       const gz = gaps(o.ex).join(''), gp = gaps(o.expy).join('');
       if (gz !== o.zh.replace(/……/g, '')) err(f, w, `ex gaps "${gz}" != zh`);
       if (toneless(gp) !== toneless(o.py)) err(f, w, `expy gaps "${gp}" != py`);
+      enMark(f, w, o.exen);
     });
     dupes(f, d.items, o => o.zh);
   },
@@ -98,7 +105,7 @@ const checks = {
     d.items.forEach((o, i) => {
       const w = '#' + i + ' ' + o.zh;
       need(f, w, o, ['zh', 'py', 'en', 'alts', 'ex', 'expy', 'exen']);
-      pair(f, w, o.zh, o.py); exGap(f, w, o);
+      pair(f, w, o.zh, o.py); exGap(f, w, o); enMark(f, w, o.exen);
       (o.alts || []).forEach((a, j) => { need(f, w + ' alt' + j, a, ['zh', 'py', 'en']); pair(f, w + ' alt' + j, a.zh, a.py); });
       if (!o.alts || o.alts.length < 2) err(f, w, 'needs 2+ alts');
     });
@@ -114,6 +121,7 @@ const checks = {
       if (vz.length !== 1 || vz[0] !== o.v) err(f, w, 'ex needs {verb} once: ' + o.ex);
       if (oz.length !== 1 || oz[0] !== o.o) err(f, w, 'ex needs [object] once: ' + o.ex);
       if (vp.length !== 1 || toneless(vp[0]) !== toneless(o.vpy)) err(f, w, 'expy {verb} mismatch: ' + o.expy);
+      enMark(f, w, o.exen);
       if (op.length !== 1 || toneless(op[0]) !== toneless(o.opy)) err(f, w, 'expy [object] mismatch: ' + o.expy);
     });
     dupes(f, d.items, o => o.v + o.o);
@@ -122,7 +130,7 @@ const checks = {
     d.themes.forEach((t, i) => {
       need(f, 'theme' + i, t, ['id', 'zh', 'py', 'en', 'words']);
       pair(f, 'theme ' + t.id, t.zh, t.py);
-      t.words.forEach((o, j) => { const w = t.id + '#' + j + ' ' + o.zh; need(f, w, o, ['zh', 'py', 'en', 'ex', 'expy', 'exen']); pair(f, w, o.zh, o.py); exGap(f, w, o); });
+      t.words.forEach((o, j) => { const w = t.id + '#' + j + ' ' + o.zh; need(f, w, o, ['zh', 'py', 'en', 'ex', 'expy', 'exen']); pair(f, w, o.zh, o.py); exGap(f, w, o); enMark(f, w, o.exen); });
       dupes(f + ' ' + t.id, t.words, o => o.zh);
       if (t.words.length < 25) err(f, t.id, 'fewer than 25 words');
     });
@@ -135,6 +143,7 @@ const checks = {
       c.items.forEach((o, j) => {
         need(f, w + '#' + j, o, ['zh', 'py', 'en']); pair(f, w + '#' + j, o.zh, o.py);
         if (!gaps(o.zh).length) err(f, w + '#' + j, 'no gap');
+        enMark(f, w + '#' + j, o.en);
       });
     });
     dupes(f, d.items, o => o.id);
@@ -160,6 +169,7 @@ const checks = {
         pair(f, w, o.zh, o.py);
         const gz = gaps(o.zh);
         if (!gz.length) err(f, w, 'no gap: ' + o.zh);
+        enMark(f, w, o.en);
         if (o.choices && (gz.length !== 1 || !o.choices.includes(gz[0] === '' ? '∅' : gz[0]))) err(f, w, 'choice gap not in choices: ' + o.zh);
       });
       dupes(f + ' ' + s.id, s.items, o => o.zh);
@@ -195,7 +205,7 @@ const checks = {
       need(f, w, o, ['zh', 'py', 'en', 'hsk', 'kind', 'tone', 'use', 'ex', 'expy', 'exen', 'plain', 'plainpy', 'plainex', 'plainexpy']);
       if (!['chengyu', 'guanyongyu'].includes(o.kind)) err(f, w, 'kind must be chengyu or guanyongyu');
       if (!['pos', 'neg', 'neutral'].includes(o.tone)) err(f, w, 'tone must be pos, neg or neutral');
-      pair(f, w, o.zh, o.py); exGap(f, w, o);
+      pair(f, w, o.zh, o.py); exGap(f, w, o); enMark(f, w, o.exen);
       pair(f, w + ' plain', o.plain, o.plainpy);
       exGap(f, w + ' plainex', { zh: o.plain, py: o.plainpy, ex: o.plainex, expy: o.plainexpy });
     });
@@ -209,7 +219,7 @@ const checks = {
       (s.words || []).forEach((x, j) => { need(f, w + ' word' + j, x, ['zh', 'py', 'en', 'hsk']); pair(f, w + ' word' + j, x.zh, x.py); });
       const zhs = (s.words || []).map(x => x.zh);
       (s.items || []).forEach((o, j) => {
-        need(f, w + '#' + j, o, ['zh', 'py', 'en', 'note']); pair(f, w + '#' + j, o.zh, o.py);
+        need(f, w + '#' + j, o, ['zh', 'py', 'en', 'note']); pair(f, w + '#' + j, o.zh, o.py); enMark(f, w + '#' + j, o.en);
         const g = gaps(o.zh);
         if (g.length !== 1 || !zhs.includes(g[0])) err(f, w + '#' + j, 'needs one gap holding one of the set words: ' + o.zh);
       });
@@ -222,6 +232,7 @@ const checks = {
       const w = '#' + i;
       need(f, w, o, ['casual', 'casualpy', 'formal', 'formalpy', 'en', 'note', 'hsk', 'setting']);
       pair(f, w + ' casual', o.casual, o.casualpy); pair(f, w + ' formal', o.formal, o.formalpy);
+      enMark(f, w, o.en);
       if (!gaps(o.casual).length || !gaps(o.formal).length) err(f, w, 'both versions need {gaps} on the words that change');
     });
     dupes(f, d.items, o => o.formal);
@@ -239,6 +250,7 @@ const checks = {
       pair(f, w, o.first, o.firstpy); pair(f, w, o.second, o.secondpy);
       exGap(f, w, { zh: o.second, py: o.secondpy, ex: o.ex, expy: o.expy });
       if (!o.ex.includes(o.first)) err(f, w, 'ex must contain the first half');
+      enMark(f, w, o.exen);
     });
   },
   'debates.json'(f, d) {
