@@ -296,7 +296,7 @@
     if (typeof it.q !== 'string' || !/_{3}/.test(it.q)) return '';
     const d = document.createElement('div'); d.innerHTML = it.html || /<[a-z][^>]*>/i.test(it.q) ? it.q : esc(it.q);
     d.querySelectorAll('.q-br, .q-how, .q-hint, .q-rule, .q-verb-en, .q-en, .qd-t, button').forEach(e => e.remove());
-    const show = String(it.show || (Array.isArray(it.a) ? it.a[0] : it.a) || '').split(/\s+\/\s+/)[0], gaps = (d.innerHTML.match(/_{3}/g) || []).length;
+    const show = String(it.fill || it.show || (Array.isArray(it.a) ? it.a[0] : it.a) || '').split(/\s+\/\s+/)[0], gaps = (d.innerHTML.match(/_{3}/g) || []).length;
     const w = show.split(/\s+/);
     // one piece per gap: 'vermeed, heeft ... vermeden' in Gisteren ___ hij ... Hij ___ ... ___. is vermeed / heeft / vermeden
     const both = show.split(/\s*(?:,|\.\.\.)\s*/).filter(Boolean);

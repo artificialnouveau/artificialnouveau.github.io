@@ -415,7 +415,7 @@
       } else {
         q = gapHtml(it.q);
         // no 'type what goes in the gap': the gap says that already (the English is in the box)
-        hint = (it.o || []).includes('-') ? 'Hoort er niets? Typ dan een streepje (-).' : '';
+        hint = it.hint || ((it.o || []).includes('-') ? 'Hoort er niets? Typ dan een streepje (-).' : '');
         input.placeholder = 'Typ je antwoord...';
       }
       prompt.innerHTML = '<div class="q">' + q + '</div>' + (hint ? '<div class="q-hint">' + hint + '</div>' : '');
@@ -453,8 +453,12 @@
       const b = it.prepBase ? it.prepBase + ' ' : '';
       return { note: 'Goed: ' + b + also + ' mag ook. In deze zin staat ' + b + it.a + '.' };
     }
+    // a sentence with hidden words (q-hide, data-w): each word back in, marked like an answer
+    const fillHidden = q => String(q).replace(/<span class="q-hide" data-w="([^"]*)"[^>]*><\/span>/g, '<b class="fb-ans">$1</b>');
     function answerShown(it) {
       if (it.kind === 'order') return '<b>' + esc(sentenceOf(it)) + '</b>';
+      if (/class="q-hide"/.test(String(it.q))) return fillHidden(it.q) + (it.kind === 'write' ? '<div class="ty-both"><b>' + esc(it.show) + '</b></div>' : '');
+      if (it.kind === 'write' && it.fill && sentenceWithAnswer(it)) return sentenceWithAnswer(it) + '<div class="ty-both"><b>' + esc(it.show) + '</b></div>';
       if (it.kind === 'write') { const alt = altAnswers(it); return (sentenceWithAnswer(it) || '<b>' + esc(it.show) + '</b>') + (alt.length ? '<div class="ty-alt">Ook goed: ' + alt.map(esc).join(' &middot; ') + '</div>' : ''); }
       if (it.kind === 'pair') return '<b>' + esc(it.nl) + '</b> = ' + esc(it.en) + (it.example ? '<div class="mt-ex">' + esc(it.example) + ' ' + sayBtn(it.example, 'Zin') + '</div>' : '');
       return gapHtml(it.q, label(it.a), 'filled');

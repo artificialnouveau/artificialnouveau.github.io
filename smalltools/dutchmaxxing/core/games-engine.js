@@ -17,7 +17,7 @@
   function Session(game, items, mode) {
     this.game = game; this.items = items; this.mode = mode;
     this.i = 0; this.streak = 0; this.bestStreak = 0;
-    this.maxHearts = 0; this.hearts = Infinity; // no lives: every round runs to the end this.correct = 0; this.log = [];
+    this.maxHearts = 0; this.hearts = Infinity; this.correct = 0; this.log = []; // no lives: every round runs to the end
     this.rid = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
     this.histDone = new Set(); // questions already counted in this round's history (only the first answer counts)
   }
@@ -97,7 +97,11 @@
   // a word you picked right twice comes as a typed question from now on (same question, you type the answer)
   function promoteWord(it) {
     if (!it.grad || !it.pair || it.noPromote || (WordLvl.get(it.key) || 0) < WORD_TYPE) return it;
-    return Object.assign({}, it, { eng: 'typ', promoted: true, noHint: WordLvl.get(it.key) >= WORD_KNOWN });
+    const p = { eng: 'typ', promoted: true, noHint: WordLvl.get(it.key) >= WORD_KNOWN };
+    // the sentence needs another form than the dictionary one: type both (gebruiken, gebruik), the sentence filled in after
+    if (it.both) { const B = window.SpeelhalBanks; Object.assign(p, { kind: 'write', html: true, a: B.bothAnswers(it.both[0], [it.both[1]]), show: it.both.join(', '), hint: B.BOTH_HINT, placeholder: 'basisvorm, vorm in de zin', spell: null }); }
+    else if (it.typeHint) p.hint = it.typeHint;
+    return Object.assign({}, it, p);
   }
   // returns the cheer to float over the game: Goed! or a streak
   // helped: right with a hint (Zwaar), so a saved mistake stays saved until you get it without help

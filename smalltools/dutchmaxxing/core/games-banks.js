@@ -1290,6 +1290,12 @@
   const TYPE_ALSO = { houd: ['hou'], hou: ['houd'], daaraan: ['eraan'], hetzelfde: ['dezelfde'], intussen: ['ondertussen', 'inmiddels'], ondertussen: ['intussen', 'inmiddels'],
     wanneer: ['als'], doordat: ['omdat'], blijkbaar: ['kennelijk'], kennelijk: ['blijkbaar'], desalniettemin: ['niettemin', 'desondanks', 'toch'], niettemin: ['desalniettemin', 'desondanks'],
     desondanks: ['desalniettemin', 'niettemin'], trouwens: ['overigens'], overigens: ['trouwens'] };
+  // both forms typed, the dictionary form first: bestaan, bestaat (the comma may also be a slash or a space)
+  const BOTH_HINT = 'Typ de basisvorm en de vorm in de zin, met een komma (bv. bestaan, bestaat).';
+  // the same words apart from small ones (iemand een gunst doen / een gunst doen, middel om ... te bereiken / een middel om te bereiken)
+  const SMALL_W = new Set(['een', 'de', 'het', 'iemand', 'iets', 'zich', 'je', 'mijn', 'zijn', 'haar', 'hun', 'ons', 'onze', 'er', 'ergens', '...']);
+  const sameWords = (x, y) => { const ws = t => new Set(String(t).toLowerCase().split(/\s+/).filter(w => w && !SMALL_W.has(w))); const A = ws(x), B = ws(y); return A.size === B.size && [...A].every(w => B.has(w)); };
+  const bothAnswers = (base, forms) => forms.map(f => base + ', ' + f); // the comma counts as a space too
   // meaning: the bracket gives the English, never the word (Top 2000: you find the word and its form yourself)
   function wordTypeItems(vocab, verbs, filter, prefix, meaning) {
     const seen = new Set(), keyOf = seenKey(vocab);
@@ -1311,17 +1317,20 @@
         // the hint never gives the answer away: a bracket with the form itself (floot, gefloten) is left out
         const hide = t => String(t).replace(/\s*\(([^()]*)\)/g, (m, inner) => reWord(got).test(inner) ? '' : m).trim();
         const br = hide(same || meaning ? enShort : c.br);
+        // Top 2000: base, form. A verb with its preposition counts as the verb (wennen aan: wennen, beginnen met: beginnen, begint)
+        const hw = wordHead(v.nl).split(/\s+/), base = hw.length > 1 && hw.slice(1).every(w => PREPS.includes(w)) ? hw[0] : hw.join(' ');
+        const both = meaning && !same && !hw.some(w => w.toLowerCase() === got.toLowerCase()); // afhankelijk in afhankelijk zijn van: one form
         const vf = (v.tags || []).includes('werkwoord') && verbMap(verbs).get(wordHead(v.nl));
         return {
           kind: 'write', html: true, key: prefix + ':' + keyOf(v), src: v.nl,
           q: esc(ex.slice(0, at)) + '<span class="q-gap">___</span>' + esc(ex.slice(at + got.length)) + ' <span class="q-br">(' + esc(br) + ')</span>',
-          a: [got, ...also], show: got,
+          fill: both ? got : undefined, a: both ? bothAnswers(base, [got, ...also]) : [got, ...also], show: both ? base + ', ' + (/^\p{Lu}/u.test(base) ? got : got.charAt(0).toLowerCase() + got.slice(1)) : got,
           x: '<b>' + esc(v.nl) + '</b> = ' + esc(v.en || '') + (vf ? '<br>' + esc(vf.inf) + ': ' + esc(vf.s) + ' / ' + esc(vf.p) + ' &middot; ' + esc(vf.aux) + ' ' + esc(vf.pp) : '') +
             (v.note ? '<br><span class="x-note">' + esc(v.note.length > 220 ? v.note.slice(0, 217) + '...' : v.note) + '</span>' : ''),
           en: v.example_en || '', rule: same || c.multi ? 'Woord: ' + v.nl : 'Vorm in de zin: ' + wordHead(v.nl),
-          hint: meaning && !same ? 'Welk Nederlands woord hoort op de lege plek, in de vorm die de zin nodig heeft? De betekenis staat tussen haakjes.' : same ? 'Welk Nederlands woord hoort op de lege plek? De betekenis staat tussen haakjes.' : c.multi ? 'Welk woord van de uitdrukking hoort op de lege plek? De uitdrukking staat tussen haakjes.'
+          hint: both ? BOTH_HINT : meaning && !same ? 'Welk Nederlands woord hoort op de lege plek? De betekenis staat tussen haakjes.' : same ? 'Welk Nederlands woord hoort op de lege plek? De betekenis staat tussen haakjes.' : c.multi ? 'Welk woord van de uitdrukking hoort op de lege plek? De uitdrukking staat tussen haakjes.'
             : c.after ? 'Typ de vorm van het werkwoord; het losse deel (' + c.after + ') staat al in de zin.' : 'Typ de vorm die de zin nodig heeft (het woord staat tussen haakjes).',
-          placeholder: 'Typ je antwoord...',
+          placeholder: both ? 'basisvorm, vorm in de zin' : 'Typ je antwoord...',
         };
       }
       return null;
@@ -1932,7 +1941,16 @@
       let vs;
       if (gloss && exs.every(Boolean)) { exs.forEach((e, k) => gloss[k].push(e)); vs = vr && vr.note ? '<div class="x-use x-vs"><div class="vs-row vs-note">' + esc(vr.note) + '</div></div>' : ''; }
       else vs = vsHtml(shown, vsSets);
+      // typed later (after two right picks): the word as in the dictionary AND the form the sentence needs, with a comma
+      // (je gezonde verstand gebruiken, gebruik je gezonde verstand). The three-tense verbs: only the infinitive
+      const hidW = String(ctx && ctx !== 'tenses' ? q : '').match(/data-w="[^"]*"/g) || [];
+      const form = hidW.map(m => m.slice(8, -1).replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"')).join(' ');
+      const base = bareWord(a);
+      const form1 = /^\p{Lu}/u.test(base) ? form : form.charAt(0).toLowerCase() + form.slice(1); // Gebruik at the start of the sentence: gebruik
+      const compound = !/\s/.test(form1) && form1.length > base.length + 3 && form1.toLowerCase().startsWith(base.toLowerCase()); // kolen in kolencentrales: no second form
+      const both = form && !compound && !sameWords(form1, base) ? [base, form1] : null;
       return {
+        both, typeHint: ctx === 'tenses' ? 'Typ het werkwoord in de basisvorm (de infinitief).' : '',
         kind: 'choice', grad: true, typed, spell, noPromote: p.receptief, key: p.key, q, o: shuffle(o), a, pair: p, rule: p.rule, order: KIND_ORDER.indexOf(kind),
         // the sentence is in the question (with the word hidden): the answer card fills it in and gives the English, no second copy
         x: (inSentence || ctx ? x : x + exLine) + vs, en: ctx === 'tenses' ? '' : inSentence || ctx ? enShown(inSentence ? g.q : ctx, p.example, p.exampleEn, inSentence ? '' : p.nl) : '', gloss,
@@ -3199,5 +3217,5 @@
     return null;
   }
   function glossOf(w) { const l = lemmaOf(w); return l ? { nl: l, en: GLOSS[glossKey(l)] || GLOSS[l] } : null; }
-  global.SpeelhalBanks = { lemmaOf, glossOf, verbForm, subCommaAt, GAMES, QUICK_DRILLS: QUICK_DRILLS.concat(QUICK_RULES), loadAll, esc, itemsFor, allItems, ONREG_OP_NIVEAU, OP_NIVEAU, PREPS, chaptersOf, isPrepTag };
+  global.SpeelhalBanks = { BOTH_HINT, bothAnswers, lemmaOf, glossOf, verbForm, subCommaAt, GAMES, QUICK_DRILLS: QUICK_DRILLS.concat(QUICK_RULES), loadAll, esc, itemsFor, allItems, ONREG_OP_NIVEAU, OP_NIVEAU, PREPS, chaptersOf, isPrepTag };
 })(window);
