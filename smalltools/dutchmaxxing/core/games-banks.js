@@ -34,7 +34,8 @@
       // a few vocabulary examples and notes hold <br>, bold and italic tags (for the word list page):
       // here they become plain text, one sentence per line, one sentence per line (css white-space: pre-line shows them)
       const plain = t => String(t).replace(/<br\s*\/?>/gi, '\n').replace(/<[^>]+>/g, '').replace(/[ \t]*\n[ \t]*/g, '\n').trim();
-      const TXT = ['example', 'example_en', 'note', 'diff', 'en'];
+      // diff stays HTML: it is a list (Het verschil: beginnen aan / beginnen met) shown under the answer
+      const TXT = ['example', 'example_en', 'note', 'en'];
       vocab = vocab.map(v => TXT.some(k => /<[a-z/]/i.test(v[k] || '')) ? Object.assign({}, v, Object.fromEntries(TXT.filter(k => v[k]).map(k => [k, plain(v[k])]))) : v);
       // English for the verb hints: verbs.json first, then the vocabulary list
       vocab.forEach(v => { const m = /^(?:zich )?([a-zë]+en|[a-z]+n)$/.exec(v.nl || ''); if (m && v.en && !VERB_EN[m[1]]) VERB_EN[m[1]] = v.en.split(' / ')[0]; });
