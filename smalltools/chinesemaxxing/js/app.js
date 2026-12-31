@@ -53,7 +53,7 @@
   const D = {};
   async function load() {
     await Promise.all(FILES.map(async f => {
-      try { const r = await fetch('data/' + f + '.json?v=20261231c'); D[f] = r.ok ? await r.json() : {}; }
+      try { const r = await fetch('data/' + f + '.json?v=20270101b'); D[f] = r.ok ? await r.json() : {}; }
       catch (e) { D[f] = {}; }
     }));
     // Missing or broken files become empty lists, so every page still renders.
@@ -300,6 +300,9 @@
     const parts = location.hash.replace(/^#\/?/, '').split('/').map(decodeURIComponent);
     const [r, a, b] = parts;
     window.scrollTo(0, 0);
+    // the header link: inside a game back to the CHINESEMAXXING home, on the home page back to the tools
+    const back = $('.sh-back');
+    if (back) { const home = !r; back.href = home ? '/smalltools/' : '#/'; back.innerHTML = home ? '&larr;<span> Tools</span>' : '&larr;<span> Home</span>'; back.setAttribute('aria-label', home ? 'Back to small tools' : 'Back to the CHINESEMAXXING home page'); }
     if (r === 'play' && GAMES[a]) return play(a, b);
     if (r === 'themes') return themePicker(a || 'burst');
     if (r === 'burst') return burst(a);
@@ -593,16 +596,20 @@
       const tail = ok || item.kind === 'choice'
         ? `<div class="btn-row"><button class="btn btn-go" id="nextBtn" type="button">Next <span class="kbd">Enter</span></button></div>`
         : `<p class="fb-note"><b>Type it once to lock it in</b>, then press Enter. It comes back at the end of the round.</p><div class="btn-row"><button class="btn btn-small" id="skipBtn" type="button">Skip</button></div>`;
-      $('#fb').innerHTML = `<div class="fb ${cls}" role="status"><div class="fb-title zh">${head}</div>${answerBlock()}${mine}${tail}</div>`;
+      // the answer pops up over the question; typing it once to lock it in happens in the popup itself
+      const re = state === 'retype' ? `<form class="answer-row fb-re" autocomplete="off"><input id="reAns" type="text" lang="zh-Latn" autocapitalize="off" spellcheck="false" placeholder="type the answer above" aria-label="Type the answer once"><button class="btn btn-go" type="submit">Check</button></form>` : '';
+      $('#fb').innerHTML = `<div class="fb ${cls}" role="status"><div class="fb-title zh">${head}</div>${answerBlock()}${mine}${re}${tail}</div>`;
+      if (re) { const own = input; own && (own.disabled = true); input = $('#reAns'); $('.fb-re').addEventListener('submit', e => { e.preventDefault(); submit(); }); }
       const nb = $('#nextBtn'); if (nb) nb.focus();
       const sb = $('#skipBtn'); if (sb) sb.addEventListener('click', advance);
       if (nb) nb.addEventListener('click', advance);
-      if (input) { if (state === 'retype') { input.value = ''; input.placeholder = 'type the answer above'; input.focus(); } else input.blur(); }
+      if (input) { if (state === 'retype') { input.value = ''; input.focus(); } else input.blur(); }
       $('#hintBtn') && ($('#hintBtn').disabled = true);
     }
     function feedbackRetyped() {
       const f = $('#fb .fb');
       f.classList.remove('x'); f.classList.add('half');
+      const rf = f.querySelector('.fb-re'); if (rf) rf.remove();
       f.querySelector('.btn-row').innerHTML = `<button class="btn btn-go" id="nextBtn" type="button">Next <span class="kbd">Enter</span></button>`;
       $('#nextBtn').addEventListener('click', advance);
       $('#nextBtn').focus();
@@ -1202,6 +1209,51 @@
     window.addEventListener('hashchange', route);
     route();
   });
+  // ---------- answers as a popup, and Listen buttons ----------
+  // Every answer panel (#fb) shows over the page. Close puts it back under the question (for the speaking games,
+  // where the recorder sits under the panel). Each Chinese sentence in it, and a question without gaps, gets Listen.
+  let zhVoice = null;
+  function pickVoice() { const vs = window.speechSynthesis ? speechSynthesis.getVoices() : []; zhVoice = vs.find(v => /^zh[-_]CN/i.test(v.lang)) || vs.find(v => /^zh/i.test(v.lang)) || null; }
+  if (window.speechSynthesis) { pickVoice(); speechSynthesis.addEventListener('voiceschanged', pickVoice); }
+  function say(text, btn) {
+    if (!window.speechSynthesis || !text) return;
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'zh-CN'; if (zhVoice) u.voice = zhVoice; u.rate = 0.9;
+    if (btn) { btn.classList.add('on'); u.onend = u.onerror = () => btn.classList.remove('on'); }
+    speechSynthesis.speak(u);
+  }
+  const zhText = el => { const z = el.querySelector('.zh') || el; return z.textContent.replace(/∅/g, '').replace(/\s+/g, '').trim(); };
+  function addListen(root) {
+    if (!window.speechSynthesis) return;
+    root.querySelectorAll('.fb-ans, .fb-full, .ex-list li, .q-main, .q-src').forEach(el => {
+      if (el.querySelector(':scope > .say, :scope > .zhp > .say') || el.closest('.say')) return;
+      if (el.matches('.q-main, .q-src') && el.querySelector('.gap:not(.filled)')) return; // a gap: listening would give the answer
+      if (!/[\u4e00-\u9fff]/.test(zhText(el))) return;
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'btn btn-small say'; b.textContent = 'Listen'; b.setAttribute('aria-label', 'Listen to the sentence');
+      b.addEventListener('click', e => { e.stopPropagation(); say(zhText(el), b); });
+      el.appendChild(b);
+    });
+  }
+  function popFb(fb) {
+    if (!fb.innerHTML.trim()) { fb.classList.remove('pop', 'inline'); return; }
+    if (!fb.classList.contains('inline')) fb.classList.add('pop');
+    const card = fb.querySelector(':scope > .fb');
+    if (card && !card.querySelector('.fb-close')) {
+      const c = document.createElement('button'); c.type = 'button'; c.className = 'btn btn-small btn-ghost fb-close'; c.textContent = 'Close'; c.setAttribute('aria-label', 'Close the answer and show it under the question');
+      c.addEventListener('click', () => { fb.classList.remove('pop'); fb.classList.add('inline'); });
+      card.prepend(c);
+    }
+    addListen(fb);
+  }
+  function watchApp() {
+    const fb = document.getElementById('fb');
+    if (fb && !fb.dataset.watch) { fb.dataset.watch = '1'; new MutationObserver(() => popFb(fb)).observe(fb, { childList: true, subtree: true }); popFb(fb); }
+    const q = document.getElementById('qcard'); if (q) addListen(q);
+  }
+  // the script runs in <head>: watch #app once the page is there
+  document.addEventListener('DOMContentLoaded', () => { new MutationObserver(watchApp).observe(document.getElementById('app'), { childList: true }); watchApp(); });
+
   // Exposed for tests.
   window.CM = { GAMES, D, buildRound, S };
 })();
