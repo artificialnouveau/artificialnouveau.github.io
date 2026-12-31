@@ -387,7 +387,7 @@
   // Werk hieraan: per exercise how many of its questions you have had, and in total
   const rowScope = new Map();
   async function fillFocusSeen() {
-    let data; try { data = await loadAll(); } catch (e) { return; }
+    let data; try { data = await loadAll(); await warmTopics(data); } catch (e) { return; }
     const scope = row => { const k = slugOf(row.title); if (!rowScope.has(k)) { let l = []; try { l = scopeOf(row.parts.map(partOf), data); } catch (e) {} rowScope.set(k, l); } return rowScope.get(k); };
     const rows = ALL_ROWS().filter(r => !r.soon);
     document.querySelectorAll('.hf-seen').forEach(b => {
@@ -402,7 +402,8 @@
   async function fillCefrSeen() {
     const boxes = [...document.querySelectorAll('.hc-q')]; if (!boxes.length) return;
     if (!lvScope) {
-      let data; try { data = await loadAll(); } catch (e) { return; }
+      let data; try { data = await loadAll(); await warmTopics(data); } catch (e) { return; }
+      if (lvScope) return fillCefrSeen();
       lvScope = { A2: [], B1: [], B2: [] };
       const seen = new Set();
       // one card that fails to build must not hide the counts of the others
@@ -906,9 +907,28 @@
     return { total: items.length, had, good, bad, goodSet };
   }
   // the questions a game or card covers (each once, no writing tasks)
+  // every topic is built once for the counters (seen, steeds goed, your mistakes), not once per card that shows it
+  const topicScope = new Map();
+  function topicItems(g, t, data) {
+    const k = g.id + '/' + t.id;
+    if (!topicScope.has(k)) { let l = []; try { l = itemsFor(g, data, t.id); } catch (e) {} topicScope.set(k, l); }
+    return topicScope.get(k);
+  }
+  // build all topics in small steps, so the page stays usable on a phone while the counters fill in
+  let warmP = null;
+  function warmTopics(data) {
+    if (!warmP) warmP = (async () => {
+      for (const g of GAMES) for (const t of g.topics) {
+        if (topicScope.has(g.id + '/' + t.id)) continue;
+        topicItems(g, t, data);
+        await new Promise(r => setTimeout(r, 0));
+      }
+    })();
+    return warmP;
+  }
   function scopeOf(refs, data) {
     const seen = new Set(), items = [];
-    refs.forEach(({ g, t }) => { if (!g || !t) return; itemsFor(g, data, t.id).forEach(it => { if (it.kind === 'opdracht' || seen.has(it.key)) return; seen.add(it.key); items.push(it); }); });
+    refs.forEach(({ g, t }) => { if (!g || !t) return; topicItems(g, t, data).forEach(it => { if (it.kind === 'opdracht' || seen.has(it.key)) return; seen.add(it.key); items.push(it); }); });
     return items;
   }
   // top right of the game: new, always right, always wrong, out of all the questions of this game or card
@@ -945,7 +965,7 @@
       '<p class="sk-cover tr-note">Steeds fout of steeds goed: in je laatste rondes met die vraag (maximaal 3, minstens 2) elke keer fout of elke keer goed. Alleen je eerste antwoord in een ronde telt, en goed met een hint telt niet mee.</p>';
   }
   document.addEventListener('click', e => {
-    if (e.target.closest && e.target.closest('[data-srsclear]')) { if (confirm('Alle ' + Object.keys(Review.all()).length + ' vragen uit de herhaling halen? Nieuwe fouten komen er vanaf nu weer in.')) { Review.clear(); renderHub(); } return; }
+    if (e.target.closest && e.target.closest('[data-srsclear]')) { if (confirm('Alle ' + Object.keys(Review.all()).length + ' vragen uit de herhaling halen? Nieuwe fouten komen er vanaf nu weer in.')) { Review.clear(); renderHub(true); } return; }
     const b = e.target.closest && e.target.closest('.hf-name'); if (!b) return;
     const d = b.closest('li').querySelector('.hf-desc'); if (!d) return;
     d.hidden = !d.hidden; b.setAttribute('aria-expanded', String(!d.hidden));
@@ -969,9 +989,19 @@
     const c = e.target.closest('[data-ff], [data-ffsort], [data-ffclear], [data-reset]');
     if (!c || $('#hub').hidden) return;
     const f = focusSel();
-    if (c.dataset.ff != null) { const id = c.dataset.ff; f.sel = f.sel.includes(id) ? f.sel.filter(x => x !== id) : [...f.sel, id]; store.set('games.focusSel', f); renderHub(); return; }
-    if (c.dataset.ffclear) { f.sel = []; store.set('games.focusSel', f); renderHub(); return; }
-    if (c.dataset.ffsort) { f.desc = !f.desc; store.set('games.focusSel', f); renderHub(); return; }
+    // a filter redraws only the panel and keeps your place on the page (it used to jump to the top)
+    const keep = () => {
+      // only the Werk hieraan list is drawn again; the button you tapped stays where it was on the screen
+      const old = $('.hub-focus'), sel = c.dataset.ff != null ? '[data-ff="' + c.dataset.ff + '"]' : c.dataset.ffsort ? '[data-ffsort]' : '[data-ff]';
+      const top = c.getBoundingClientRect().top;
+      if (!old) { renderPanel(); return; }
+      const tmp = document.createElement('div'); tmp.innerHTML = hubFocusHtml();
+      old.replaceWith(tmp.firstElementChild); fillFocusSeen();
+      const now = $(sel); if (now) window.scrollBy(0, now.getBoundingClientRect().top - top);
+    };
+    if (c.dataset.ff != null) { const id = c.dataset.ff; f.sel = f.sel.includes(id) ? f.sel.filter(x => x !== id) : [...f.sel, id]; store.set('games.focusSel', f); keep(); return; }
+    if (c.dataset.ffclear) { f.sel = []; store.set('games.focusSel', f); keep(); return; }
+    if (c.dataset.ffsort) { f.desc = !f.desc; store.set('games.focusSel', f); keep(); return; }
     // Alles selecteren covers every topic that passes the filters, also the ones folded away under Toon alle
     const selAll = $('[data-selall]') && $('[data-selall]').checked;
     const refs = c.dataset.reset === 'all' ? focusEntries().map(x => x.ref)
@@ -984,15 +1014,18 @@
   // Hub: the level summary, a search box, tabs (Werk hieraan + the SKILLS groups) and one panel.
   // games.hubTab remembers the tab; typing in the search box shows matching cards from every group.
   const TABS = [{ id: 'werk', label: 'Werk hieraan' }, ...SKILLS.map(gr => ({ id: gr.group, label: gr.group })), { id: 'verhaal', label: 'Verhaal' }, { id: 'samen', label: 'Samen spelen' }];
-  function renderHub() {
+  // keep: redraw in place (after a reset, or when old mistakes were cleaned up), without jumping to the top
+  function renderHub(keep) {
+    const y = window.scrollY;
     stopCurrent();
     $('#hubGroups').innerHTML = reviewHtml() + cefrSummaryHtml() +
       '<div id="hubPanel"></div>';
     renderPanel();
     show('hub');
+    if (keep) window.scrollTo(0, y);
     // the counts that need every question built come after the hub has been drawn, so it shows at once
     const nav = navSeq;
-    setTimeout(() => { if (nav !== navSeq || $('#hub').hidden) return; fillCefrSeen(); pruneMisses().then(changed => { if (changed && !$('#hub').hidden) renderHub(); }); }, 50);
+    setTimeout(() => { if (nav !== navSeq || $('#hub').hidden) return; fillCefrSeen(); pruneMisses().then(changed => { if (changed && !$('#hub').hidden) renderHub(true); }); }, 50);
   }
 
   // saved mistakes whose question no longer exists (removed or reworded) are dropped,
@@ -1001,14 +1034,15 @@
   async function pruneMisses() {
     if (prunedOnce) return false;
     let data;
-    try { data = await loadAll(); } catch (e) { return false; }
+    try { data = await loadAll(); await warmTopics(data); } catch (e) { return false; }
+    if (prunedOnce) return false;
     prunedOnce = true;
     const all = Misses.all(); let changed = false;
     // once: the mistakes saved before the spaced review existed go into it, due today
     const seed = !store.get('games.srsSeeded'), srs = seed ? Review.all() : null;
     GAMES.forEach(g => {
       if (!all[g.id] || !all[g.id].length) return;
-      const items = allItems(g, data), keys = new Set(items.map(it => it.key));
+      const items = g.topics.flatMap(t => topicItems(g, t, data)), keys = new Set(items.map(it => it.key));
       if (seed) all[g.id].forEach(k => { const it = items.find(x => x.key === k), id = it && Review.id(g.id, it); if (id && !srs[id]) { srs[id] = { b: 0, due: today() }; changed = true; } });
       const kept = all[g.id].filter(k => keys.has(k));
       if (kept.length !== all[g.id].length) { all[g.id] = kept; changed = true; }
@@ -1248,7 +1282,7 @@
       const w = list[((day - back - 20816) % list.length + list.length) % list.length]; // 20816 = 29 Dec 2026, the first word
       const rows = (h, r) => '<table class="rule-table wvd-t"><thead><tr>' + h.map(x => '<th>' + x + '</th>').join('') + '</tr></thead><tbody>' +
         r.map(c => '<tr><td>' + esc(c[0]) + '</td><td>' + c[1] + '</td><td>' + esc(c[2]) + '</td></tr>').join('') + '</tbody></table>';
-      const open = store.get('games.wvdOpen', true);
+      const open = store.get('games.wvdOpen', !window.matchMedia('(max-width: 640px)').matches); // on a phone it starts folded, so the page is not one long word
       box.innerHTML = '<details' + (open ? ' open' : '') + '><summary><span class="sk-caret" aria-hidden="true"></span><span class="wvd-lab">' + (back ? 'Woord van gisteren' : 'Woord van vandaag') + '</span> <b>' + esc(w.w) + '</b> <span class="wvd-en">' + esc(w.en) + '</span>' +
         (w.kind ? ' <span class="wvd-kind">' + esc(w.kind) + '</span>' : '') + '</summary>' +
         '<p class="wvd-intro">' + esc(w.intro || '') + '</p>' +
@@ -1343,7 +1377,7 @@
     const st = store.get('games.stats', {});
     refs.forEach(r => { const k = r.replace('/', '|'); delete st[k]; delete st[k + '|zwaar']; });
     store.set('games.stats', st);
-    renderHub();
+    renderHub(true);
   }
 
 
@@ -1365,12 +1399,12 @@
   // where your saved mistakes are: every card (per tab) with questions you got wrong and have not yet got right again
   async function fillMistakeCards() {
     const box = $('#hcCards'); if (!box) return;
-    let data; try { data = await loadAll(); } catch (e) { return; }
+    let data; try { data = await loadAll(); await warmTopics(data); } catch (e) { return; }
     if (!document.body.contains(box)) return;
     const miss = {}; const missOf = id => miss[id] || (miss[id] = new Set(Misses.list(id)));
     const groups = SKILLS.map(gr => ({ group: gr.group, rows: gr.rows.filter(r => !r.soon).map(r => {
       const keys = new Set();
-      r.parts.forEach(ref => { const { g, t } = partOf(ref); if (!t || !missOf(g.id).size) return; let l = []; try { l = itemsFor(g, data, t.id); } catch (e) {} l.forEach(it => { if (it.kind !== 'opdracht' && missOf(g.id).has(it.key)) keys.add(it.key); }); });
+      r.parts.forEach(ref => { const { g, t } = partOf(ref); if (!t || !missOf(g.id).size) return; topicItems(g, t, data).forEach(it => { if (it.kind !== 'opdracht' && missOf(g.id).has(it.key)) keys.add(it.key); }); });
       return { r, n: keys.size };
     }).filter(x => x.n) })).filter(g => g.rows.length);
     if (!groups.length) { box.innerHTML = ''; return; }

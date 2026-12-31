@@ -1075,3 +1075,15 @@ h1, h2, h3, .sh-logo, .hud-title { font-family: 'Syne', sans-serif; font-weight:
 .x-vs-tip { margin: 2px 0 4px; }
 .hc-h { margin: 16px 0 4px; font-size: 16px; }
 .hc-g { margin: 12px 0 4px; font-size: 14px; text-transform: uppercase; letter-spacing: .04em; color: #555; }
+/* phones: a Werk hieraan line is two rows: the name on top, then score, seen and the buttons */
+@media (max-width: 640px) {
+  .hf-box { padding: 8px 10px; }
+  .hf-weak { padding: 0 4px; }
+  .hf-weak li { gap: 6px 8px; padding: 10px 0; }
+  .hf-weak li > .hf-sel { order: -2; }
+  .hf-weak li > .hf-lab { order: -1; flex: 1 1 calc(100% - 40px); }
+  .hf-weak li > .hf-sel + .sk-pct { margin-left: 28px; }
+  .hf-weak li > .hf-seen { margin-right: auto; min-width: 0; }
+  .hf-weak li > .btn { padding: 6px 12px; }
+  .hf-desc { order: 99; margin-left: 28px; }
+}
