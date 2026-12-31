@@ -56,6 +56,14 @@ function pair(file, where, zh, py, { gapsMustMatch = true } = {}) {
     else gz.forEach((g, i) => { if (hanCount(g) !== sylCount(gp[i])) err(file, where, `gap ${i} "${g}" vs "${gp[i]}"`); });
   }
 }
+// ex/expy contain the word as exactly one {gap}; gap equals zh / py.
+function exGap(file, where, o) {
+  if (!o.ex) return;
+  pair(file, where + ' ex', o.ex, o.expy);
+  const gz = gaps(o.ex), gp = gaps(o.expy);
+  if (gz.length !== 1 || gz[0] !== o.zh) err(file, where, 'ex needs the word as one {gap}: ' + o.ex);
+  if (gp.length !== 1 || toneless(gp[0]) !== toneless(o.py)) err(file, where, 'expy gap mismatch: ' + o.expy);
+}
 function need(file, where, o, keys) { for (const k of keys) if (o[k] === undefined || o[k] === '') err(file, where, 'missing ' + k); }
 function dupes(file, list, key) {
   const seen = new Set();
@@ -80,8 +88,8 @@ const checks = {
   'synonyms.json'(f, d) {
     d.items.forEach((o, i) => {
       const w = '#' + i + ' ' + o.zh;
-      need(f, w, o, ['zh', 'py', 'en', 'alts']);
-      pair(f, w, o.zh, o.py);
+      need(f, w, o, ['zh', 'py', 'en', 'alts', 'ex', 'expy', 'exen']);
+      pair(f, w, o.zh, o.py); exGap(f, w, o);
       (o.alts || []).forEach((a, j) => { need(f, w + ' alt' + j, a, ['zh', 'py', 'en']); pair(f, w + ' alt' + j, a.zh, a.py); });
       if (!o.alts || o.alts.length < 2) err(f, w, 'needs 2+ alts');
     });
@@ -105,7 +113,7 @@ const checks = {
     d.themes.forEach((t, i) => {
       need(f, 'theme' + i, t, ['id', 'zh', 'py', 'en', 'words']);
       pair(f, 'theme ' + t.id, t.zh, t.py);
-      t.words.forEach((o, j) => { need(f, t.id + '#' + j, o, ['zh', 'py', 'en']); pair(f, t.id + '#' + j + ' ' + o.zh, o.zh, o.py); });
+      t.words.forEach((o, j) => { const w = t.id + '#' + j + ' ' + o.zh; need(f, w, o, ['zh', 'py', 'en', 'ex', 'expy', 'exen']); pair(f, w, o.zh, o.py); exGap(f, w, o); });
       dupes(f + ' ' + t.id, t.words, o => o.zh);
       if (t.words.length < 25) err(f, t.id, 'fewer than 25 words');
     });
@@ -129,6 +137,8 @@ const checks = {
         need(f, w + '.' + j, s, ['role', 'connector', 'zh', 'py', 'en', 'key']);
         pair(f, w + '.' + j, s.zh, s.py);
         (s.key || []).forEach(k => { if (!s.zh.includes(k)) err(f, w + '.' + j, 'key not in zh: ' + k); });
+        if (!Array.isArray(s.keypy) || s.keypy.length !== (s.key || []).length) err(f, w + '.' + j, 'keypy must be parallel to key');
+        else s.key.forEach((k, n) => { if (!toneless(s.py).includes(toneless(s.keypy[n]))) err(f, w + '.' + j, 'keypy not in py: ' + s.keypy[n]); });
       });
     });
   },
@@ -196,6 +206,20 @@ for (const name of Object.keys(checks)) {
   try { checks[name](name, all[name], all); } catch (e) { err(name, '', 'schema: ' + e.message); }
   const n = all[name].items?.length ?? all[name].themes?.length ?? all[name].sections?.length;
   console.log(`checked ${name} (${n})`);
+}
+// Cross-file duplicates: the same sentence used twice anywhere.
+if (!want.length) {
+  const seen = new Map();
+  const add = (src, zh) => { if (!zh) return; const k = strip(zh).replace(/[，。？！、：\s]/g, ''); if (k.length < 6) return; if (seen.has(k)) err('duplicates', src, 'same sentence as ' + seen.get(k) + ': ' + strip(zh)); else seen.set(k, src); };
+  (all['chunks.json']?.items || []).forEach(o => add('chunks ' + o.zh, o.ex));
+  (all['collocations.json']?.items || []).forEach(o => add('collocations ' + o.v + o.o, o.ex));
+  (all['synonyms.json']?.items || []).forEach(o => add('synonyms ' + o.zh, o.ex));
+  (all['themes.json']?.themes || []).forEach(t => t.words.forEach(o => add('themes ' + t.id + ' ' + o.zh, o.ex)));
+  (all['connectors.json']?.items || []).forEach(c => c.items.forEach(o => add('connectors ' + c.id, o.zh)));
+  (all['connectors.json']?.turns || []).forEach((t, i) => t.steps.forEach(s => add('turn' + i, s.zh)));
+  (all['grammar.json']?.sections || []).forEach(s => s.items.forEach(o => add('grammar ' + s.id, o.zh)));
+  (all['stories.json']?.items || []).forEach(st => st.panels.forEach(p => add('story ' + st.id, p.zh)));
+  (all['circumlocution.json']?.items || []).forEach(o => add('circumlocution ' + o.zh, o.model));
 }
 console.log(errors ? `${errors} problem(s)` : 'all good');
 process.exit(errors ? 1 : 0);

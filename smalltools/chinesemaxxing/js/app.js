@@ -48,20 +48,12 @@
   const D = {};
   async function load() {
     await Promise.all(FILES.map(async f => {
-      try { const r = await fetch('data/' + f + '.json?v=20261231'); D[f] = r.ok ? await r.json() : {}; }
+      try { const r = await fetch('data/' + f + '.json?v=20261231b'); D[f] = r.ok ? await r.json() : {}; }
       catch (e) { D[f] = {}; }
     }));
-    D.chunks.items = D.chunks.items || [];
-    D.collocations.items = D.collocations.items || [];
-    D.synonyms.items = D.synonyms.items || [];
-    D.themes.themes = D.themes.themes || [];
-    D.connectors.items = D.connectors.items || [];
-    D.connectors.turns = D.connectors.turns || [];
-    D.grammar.sections = D.grammar.sections || [];
-    D.stories.items = D.stories.items || [];
-    D.circumlocution.items = D.circumlocution.items || [];
-    D.circumlocution.frames = D.circumlocution.frames || [];
-    D.prompts.items = D.prompts.items || [];
+    // Missing or broken files become empty lists, so every page still renders.
+    const lists = { chunks: ['items'], collocations: ['items'], synonyms: ['items'], themes: ['themes'], connectors: ['items', 'turns'], grammar: ['sections'], stories: ['items'], circumlocution: ['items', 'frames'], prompts: ['items'] };
+    for (const f in lists) for (const k of lists[f]) D[f][k] = D[f][k] || [];
   }
 
   const CAT_EN = { opinion: 'Giving your opinion', honest: 'Being frank', structure: 'Structuring what you say', agree: 'Agreeing and disagreeing', hedge: 'Hedging', react: 'Reacting', 'gain-time': 'Buying time', social: 'Social glue', plans: 'Plans and wishes', emphasis: 'Emphasis and contrast' };
@@ -79,59 +71,52 @@
   }
   const GAMES = {
     'chunk-ctx': {
-      title: 'Chunk in a sentence', zh: '词块', group: 'chunks',
-      desc: 'Type the missing chunk. You see the English sentence too.',
+      title: 'Chunk in a sentence', zh: '词块',
+      desc: 'A sentence with a chunk missing. Type the chunk, the English helps.',
       items: () => D.chunks.items.map(c => ({
         id: 'chunk:' + c.zh, game: 'chunk-ctx', kind: 'type', zh: c.ex, py: c.expy, en: c.exen,
         cue: c.en, hsk: c.hsk, tag: CAT_EN[c.cat], answers: [{ zh: c.zh.replace(/……/g, ''), py: c.py.replace(/\.\.\./g, ' ') }],
         full: { zh: c.ex, py: c.expy, en: c.exen }, show: { zh: c.zh, py: c.py },
       })),
     },
-    'chunk-en': {
-      title: 'Chunk from English', zh: '词块', group: 'chunks',
-      desc: 'Only the English. Pure recall, the closest thing to speaking.',
-      items: () => D.chunks.items.map(c => ({
-        id: 'chunk-en:' + c.zh, game: 'chunk-en', kind: 'type', cue: c.en, hsk: c.hsk, tag: CAT_EN[c.cat],
-        answers: [{ zh: c.zh.replace(/……/g, ''), py: c.py.replace(/\.\.\./g, ' ') }],
-        full: { zh: c.ex, py: c.expy, en: c.exen }, show: { zh: c.zh, py: c.py },
-      })),
-    },
     'col-obj': {
-      title: 'Finish the pair', zh: '搭配', group: 'chunks',
+      title: 'Finish the pair', zh: '搭配',
       desc: 'You get the verb, type the object that goes with it: 养成 ___ 习惯.',
       items: () => D.collocations.items.map(c => colItem(c, 'obj')),
     },
     'col-verb': {
-      title: 'Which verb?', zh: '搭配', group: 'chunks',
+      title: 'Which verb?', zh: '搭配',
       desc: 'You get the object, type the verb: ___ 问题 → 解决.',
       items: () => D.collocations.items.map(c => colItem(c, 'verb')),
     },
     'syn': {
-      title: 'Say it another way', zh: '换个说法', group: 'find',
-      desc: 'You overuse 很好 and 很难. Type a sharper B2 alternative.',
+      title: 'Say it another way', zh: '换个说法',
+      desc: 'A sentence with an overused word like 很好 or 很难. Type a sharper B2 word for it.',
       items: () => D.synonyms.items.map(s => ({
-        id: 'syn:' + s.zh, game: 'syn', kind: 'type', cue: 'Another way to say', cueZh: { zh: s.zh, py: s.py }, en: s.en, hsk: s.hsk,
+        id: 'syn:' + s.zh, game: 'syn', kind: 'type', hsk: s.hsk,
+        instr: 'Swap the highlighted ' + s.zh + ' (' + s.en + ') for a sharper word',
+        zh: s.ex ? s.ex.replace(/\{([^}]*)\}/g, '⟦$1⟧') : '⟦' + s.zh + '⟧', py: s.expy ? s.expy.replace(/\{([^}]*)\}/g, '⟦$1⟧') : '⟦' + s.py + '⟧', en: s.exen || s.en,
         answers: s.alts.map(a => ({ zh: a.zh, py: a.py })), alts: s.alts, note: s.note,
       })),
     },
     'theme': {
-      title: 'Theme words', zh: '话题词', group: 'find', arg: true,
-      desc: 'English to Chinese for one topic. Pick a theme first.',
+      title: 'Theme words', zh: '话题词',
+      desc: 'Topic words, each in a sentence with a gap. Pick a theme first.',
       items: arg => D.themes.themes.filter(t => !arg || t.id === arg).flatMap(t => t.words.map(w => themeItem(t, w))),
     },
     'conn-gap': {
-      title: 'Connector gaps', zh: '连接词', group: 'turns', arg: true,
+      title: 'Connector gaps', zh: '连接词',
       desc: '不但…而且, 即使…也, 既然…就, 否则 and 16 more, in sentences.',
       items: arg => D.connectors.items.filter(c => !arg || c.id === arg).flatMap(c => c.items.map(o =>
         gapItem('conn:' + o.zh, 'conn-gap', o, { tag: c.zh, note: c.use, hsk: o.hsk || c.hsk }))),
     },
     'errors': {
-      title: 'My errors', zh: '我的常见错误', group: 'speak',
+      title: 'My errors', zh: '我的常见错误',
       desc: 'The mistakes your tutor caught. Say them right until they stick.',
       items: () => S.get('errors', []).map(errItem),
     },
     'review': {
-      title: 'Daily review', zh: '今天复习', group: 'none',
+      title: 'Daily review', zh: '今天复习',
       desc: 'Everything that is due today, errors first.',
       items: () => dueItems(25),
     },
@@ -139,7 +124,7 @@
   ['ba', 'result', 'direction', 'le'].forEach(sec => {
     const meta = { ba: ['把 sentences', '把字句', 'Put the object first: 把钥匙忘在家里了.'], result: ['Result complements', '结果补语', '听懂, 做完, 找到, 来不及: did it work out?'], direction: ['Direction complements', '趋向补语', '想起来, 说出来, 坚持下去, literal and figurative.'], le: ['了, 过 or 着', '了过着', 'Pick the particle, or nothing at all.'] }[sec];
     GAMES['gram-' + sec] = {
-      title: meta[0], zh: meta[1], group: 'grammar', desc: meta[2], rules: 'gram-' + sec,
+      title: meta[0], zh: meta[1], desc: meta[2], rules: sec,
       items: () => {
         const s = D.grammar.sections.find(x => x.id === sec);
         return s ? s.items.map(o => gapItem('gram:' + sec + ':' + o.zh, 'gram-' + sec, o, o.choices ? { kind: 'choice', choices: o.choices } : {})) : [];
@@ -162,8 +147,10 @@
   }
   function themeItem(t, w) {
     return {
-      id: 'theme:' + t.id + ':' + w.zh, game: 'theme', kind: 'type', cue: w.en, hsk: w.hsk, tag: t.en,
+      id: 'theme:' + t.id + ':' + w.zh, game: 'theme', kind: 'type', cue: w.en, cueLabel: 'Word', hsk: w.hsk, tag: t.en,
+      zh: w.ex, py: w.expy, en: w.exen,
       answers: [{ zh: w.zh, py: w.py }], show: { zh: w.zh, py: w.py },
+      full: w.ex ? { zh: w.ex, py: w.expy, en: w.exen } : undefined,
     };
   }
   function errItem(e) {
@@ -297,7 +284,7 @@
 
       <section class="group">
         <div class="group-h"><span class="zh">词块</span><h2 style="margin:0">Chunks</h2><p>Whole phrases and verb + object pairs, so you stop building sentences word by word.</p></div>
-        <div class="games">${gameCard('chunk-ctx')}${gameCard('chunk-en')}${gameCard('col-obj')}${gameCard('col-verb')}
+        <div class="games">${gameCard('chunk-ctx')}${gameCard('col-obj')}${gameCard('col-verb')}
           ${linkCard('#/browse/chunks', '词库', 'Phrasebook', 'Browse every chunk, pair and synonym by category.')}</div>
       </section>
 
@@ -381,12 +368,11 @@
       h += `<div>${tags}</div>`;
       if (it.wrong) {
         h += `<div class="q-cue">${esc(it.cue)}</div><p class="q-note">You said: <span class="zh" style="color:var(--red);text-decoration:line-through">${esc(it.wrong)}</span></p>`;
-      } else if (it.cueZh) {
-        h += `<div class="q-cue">${esc(it.cue)}:</div><div class="q-main">${zhp(it.cueZh.zh, it.cueZh.py)}</div><p class="q-en">${esc(it.en)}</p>`;
       } else if (it.zh) {
+        if (it.instr) h += `<p class="q-note" style="margin:0 0 8px">${esc(it.instr)}:</p>`;
         h += `<div class="q-main">${zhp(it.zh, it.py)}</div>`;
         if (it.en) h += `<p class="q-en">${esc(it.en)}</p>`;
-        if (it.cue) h += `<p class="q-note">Chunk: <b>${esc(it.cue)}</b></p>`;
+        if (it.cue) h += `<p class="q-note">${esc(it.cueLabel || 'Chunk')}: <b>${esc(it.cue)}</b></p>`;
       } else {
         h += `<div class="q-cue">${esc(it.cue)}</div>`;
       }
@@ -398,7 +384,7 @@
         ? `<div class="choices">${it.choices.map((c, i) => `<button type="button" class="btn" data-c="${esc(c)}"><span class="kbd">${i + 1}</span> ${c === '∅' ? '<span>(nothing)</span>' : zhi(c, { '了': 'le', '过': 'guo', '着': 'zhe' }[c] || '')}</button>`).join('')}</div>`
         : `<form class="answer-row" autocomplete="off"><input id="ans" type="text" lang="zh-Latn" autocapitalize="off" spellcheck="false" placeholder="type pinyin, e.g. dui wo lai shuo" aria-label="Your answer in pinyin"><button class="btn btn-go" type="submit">Check</button><button class="btn" type="button" id="hintBtn">Hint</button></form><div class="hintbox" id="hint"></div>`;
       app().innerHTML = `
-        <div class="hud"><a class="btn btn-small btn-ghost" href="#/">Stop</a><div class="hud-title">${esc(title)}</div>${G.rules ? `<a class="btn btn-small btn-ghost" href="#/rules/gram/${G.rules.slice(5)}" target="_blank">Rule</a>` : ''}<div class="hud-prog">${Math.min(pos + 1, queue.length)} / ${queue.length}</div></div>
+        <div class="hud"><a class="btn btn-small btn-ghost" href="#/">Stop</a><div class="hud-title">${esc(title)}</div>${G.rules ? `<a class="btn btn-small btn-ghost" href="#/rules/gram/${G.rules}" target="_blank">Rule</a>` : ''}<div class="hud-prog">${Math.min(pos + 1, queue.length)} / ${queue.length}</div></div>
         <div class="bar"><i style="width:${(done / n) * 100}%"></i></div>
         <div class="qcard" id="qcard">${prompt()}${answerUi}
           <p class="how">${it.kind === 'choice' ? 'Press 1 to 4.' : 'Enter checks. Enter on an empty box gives a hint (first letters, then the characters). Tone marks and numbers are optional.'}</p>
@@ -420,7 +406,7 @@
       const box = $('#hint');
       if (hints === 1) box.innerHTML = `Starts with: <b>${esc(PY.initials(a.py))}</b>`;
       else if (hints === 2) box.innerHTML = `Characters: <span class="zh">${esc(a.zh)}</span> <span class="muted small">(${esc(PY.initials(a.py))})</span>`;
-      else { firstTry = false; grade(false, ''); }
+      else grade(false, '');
     }
     function submit() {
       const val = input.value.trim();
@@ -454,7 +440,7 @@
     function answerBlock() {
       const it = item, a = it.answers[0];
       let h = `<div class="fb-ans">${zhp(it.show ? it.show.zh : a.zh, it.show ? it.show.py : a.py, { always: true })}</div>`;
-      if (it.alts) h = `<div class="fb-ans">${it.alts.map(x => `${zhi(x.zh, x.py)}<span class="small muted"> ${esc(x.en)}</span>`).join('<br>')}</div>`;
+      if (it.alts) h = `<div class="fb-ans">${it.alts.map(x => `${zhi(x.zh, x.py)}<span class="small muted"> ${esc(x.en)}</span>`).join('<br>')}</div><div class="fb-full">${zhp(it.zh, it.py)}</div><p class="fb-en">${esc(it.en)}</p>`;
       if (it.full && (it.full.zh !== (it.show && it.show.zh))) h += `<div class="fb-full">${zhp(it.full.zh, it.full.py, { fill: true })}</div><p class="fb-en">${esc(it.full.en || '')}</p>`;
       if (it.kind === 'choice') h = `<div class="fb-full">${zhp(it.zh, it.py, { fill: true, always: true })}</div><p class="fb-en">${esc(it.en)}</p>`;
       if (it.note) h += `<p class="fb-note">${esc(it.note)}</p>`;
@@ -493,7 +479,7 @@
 
     function end() {
       const pct = Math.round((total / n) * 100);
-      if (game !== 'review') saveScore(game + (arg ? '' : ''), pct);
+      if (game !== 'review') saveScore(arg ? game + ':' + arg : game, pct);
       const uniq = []; const seen = new Set();
       missed.forEach(m => { if (!seen.has(m.id)) { seen.add(m.id); uniq.push(m); } });
       app().innerHTML = `
@@ -515,8 +501,8 @@
     const best = S.get('burstBest', {});
     app().innerHTML = `
       <div class="hud"><a class="btn btn-small btn-ghost" href="#/">Back</a><div class="hud-title">${mode === 'burst' ? 'Word burst: pick a topic' : 'Theme words: pick a topic'}</div></div>
-      <p class="muted">${mode === 'burst' ? 'You get 60 seconds. Type a word in pinyin, press Enter, type the next. Anything you know counts. At the end you see what you did not reach for.' : 'English to Chinese, one topic at a time.'}</p>
-      <div class="games" style="margin-top:14px">${D.themes.themes.map(t => `<a class="game" href="#/${mode === 'burst' ? 'burst/' + t.id : 'play/theme/' + t.id}">${mode === 'burst' && best[t.id] ? `<span class="pct mid">best ${best[t.id]}</span>` : mode === 'words' ? pctBadge('theme') : ''}<b>${zhi(t.zh, t.py)}</b><span>${esc(t.en)}, ${t.words.length} words</span></a>`).join('')}</div>`;
+      <p class="muted">${mode === 'burst' ? 'You get 60 seconds. Type a word in pinyin, press Enter, type the next. Anything you know counts. At the end you see what you did not reach for.' : 'Each word sits in a sentence with a gap. Type the word.'}</p>
+      <div class="games" style="margin-top:14px">${D.themes.themes.map(t => `<a class="game" href="#/${mode === 'burst' ? 'burst/' + t.id : 'play/theme/' + t.id}">${mode === 'burst' && best[t.id] ? `<span class="pct mid">best ${best[t.id]}</span>` : mode === 'words' ? pctBadge('theme:' + t.id) : ''}<b>${zhi(t.zh, t.py)}</b><span>${esc(t.en)}, ${t.words.length} words</span></a>`).join('')}</div>`;
   }
 
   // ---------- word burst ----------
@@ -608,18 +594,10 @@
   }
 
   // ---------- self rating, shared ----------
-  function selfRate(el, key, onDone) {
+  function selfRate(el, onDone) {
     el.innerHTML = `<p class="small muted">How did it go?</p><div class="selfrate"><button class="btn btn-go btn-small" data-r="2">Said it fluently</button><button class="btn btn-gold btn-small" data-r="1">Got there, slowly</button><button class="btn btn-small" data-r="0">Got stuck</button></div>`;
-    el.querySelectorAll('[data-r]').forEach(b => b.addEventListener('click', () => {
-      const st = S.get('rate', {}); const r = st[key] || [0, 0, 0]; r[Number(b.dataset.r)]++; st[key] = r; S.set('rate', st);
-      onDone(Number(b.dataset.r));
-    }));
+    el.querySelectorAll('[data-r]').forEach(b => b.addEventListener('click', onDone));
   }
-  const keyIn = (input, zh) => {
-    // Does free input contain a key word (zh, pinyin derived from model)? zh-only keys are checked as hanzi
-    // or as toneless pinyin found in the model's pinyin.
-    return PY.hasHan(input) ? PY.han(input).includes(PY.han(zh)) : null;
-  };
 
   // ---------- talk around it ----------
   function around() {
@@ -630,7 +608,8 @@
     const framesHtml = `<details class="card" style="margin-top:14px"><summary><b>Fallback phrases</b> (open if you need them)</summary><ul class="ex-list">${C.frames.map(f => `<li>${zhp(f.zh, f.py)}<span class="en">${esc(f.en)}</span></li>`).join('')}</ul></details>`;
     function show() {
       if (i >= list.length) {
-        app().innerHTML = `<div class="qcard"><div class="end-big">好！</div><p>Six words you could not find, and six times you kept talking anyway. That is the skill.</p><div class="btn-row"><a class="btn btn-go" href="#/around" onclick="location.reload()">Six more</a><a class="btn" href="#/">Home</a></div></div>`;
+        app().innerHTML = `<div class="qcard"><div class="end-big">好！</div><p>Six words you could not find, and six times you kept talking anyway. That is the skill.</p><div class="btn-row"><button class="btn btn-go" id="more" type="button">Six more</button><a class="btn" href="#/">Home</a></div></div>`;
+        $('#more').addEventListener('click', around);
         return;
       }
       const it = list[i];
@@ -655,7 +634,7 @@
         const usedWord = v.trim() && PY.contains(v, it);
         const lines = v.trim() ? `<p class="check-line ${usedFrame ? 'ok' : 'no'}">${usedFrame ? 'You used a fallback phrase.' : 'No fallback phrase spotted. Try starting with 就是那个… or 一种用来…的东西.'}</p>${usedWord ? '<p class="check-line no">You used the word itself. The point is to get by without it.</p>' : ''}` : '';
         $('#fb').innerHTML = `<div class="fb half"><div class="fb-title">One way to say it</div><div class="fb-full">${zhp(it.model, it.modelpy, { always: true })}</div><p class="fb-en">${esc(it.modelen)}</p><p class="fb-note">The word: ${zhi(it.zh, it.py)} ${esc(it.en)}</p>${lines}<div id="rate"></div></div>`;
-        selfRate($('#rate'), 'around', () => { i++; show(); });
+        selfRate($('#rate'), () => { i++; show(); });
       });
     }
     show();
@@ -683,32 +662,16 @@
         const v = app().querySelector(`[data-step="${i}"]`).value;
         let line = '';
         if (v.trim()) {
-          // Key words are checked in hanzi, or in pinyin via the model's pinyin of the whole step.
-          const ok = s.key.every(k => PY.hasHan(v) ? PY.han(v).includes(PY.han(k)) : keyPyIn(v, k, s));
+          const ok = s.key.every((k, j) => PY.contains(v, { zh: k, py: (s.keypy || [])[j] }));
           line = `<p class="check-line ${ok ? 'ok' : 'no'}">${ok ? 'Connector used.' : 'Connector ' + esc(s.key.join(' … ')) + ' not spotted.'}</p>`;
         }
         app().querySelector(`[data-model="${i}"]`).innerHTML = `<div class="fb-full" style="margin-top:8px">${zhp(s.zh, s.py, { always: true })}</div><p class="fb-en">${esc(s.en)}</p>${line}`;
       });
       $('#fb').innerHTML = `<div class="fb half"><div class="fb-title">Now say the whole answer in one go</div><p class="fb-note">Read the model once, cover it, and record all three moves without stopping. Pauses are fine, restarts are not.</p><div id="rate"></div><div class="btn-row"><a class="btn" href="#/turn/${(n + 1) % T.length}">Next question</a></div></div>`;
-      selfRate($('#rate'), 'turn', () => { location.hash = '#/turn/' + ((n + 1) % T.length); });
+      selfRate($('#rate'), () => { location.hash = '#/turn/' + ((n + 1) % T.length); });
       $('#chk').disabled = true;
     });
   }
-  // Pinyin for a key word, read from the model pinyin by aligning hanzi to syllables.
-  function keyPyIn(input, key, s) {
-    const py = keyPinyin(s.zh, s.py, key);
-    return py ? PY.toneless(input).includes(PY.toneless(py)) : false;
-  }
-  function keyPinyin(zh, py, key) {
-    const hz = [...zh].filter(c => /[\u3400-\u9fff]/.test(c));
-    const syl = (String(py).replace(/\b[A-Z]{2,}\b/g, ' ').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z' ]/g, ' ')
-      .match(/(zh|ch|sh|[bpmfdtnlgkhjqxrzcsyw])?[aeiouv]+(ng|n|r(?![aeiouv]))?/g)) || [];
-    if (syl.length !== hz.length) return null;
-    const k = [...key].filter(c => /[\u3400-\u9fff]/.test(c)).join('');
-    const at = hz.join('').indexOf(k);
-    return at < 0 ? null : syl.slice(at, at + k.length).join('');
-  }
-
   // ---------- retell ----------
   function retellList() {
     const done = S.get('storiesDone', {});
@@ -741,7 +704,7 @@
         const line = v ? `<p class="check-line ${hit ? 'ok' : 'no'}">${hit ? 'You used the same structure.' : 'The model uses <span class="zh">' + esc(p.key) + '</span>. Different can still be right; check your structure.'}</p>` : '';
         const zhHl = esc(p.zh).replace(esc(p.key), `<span class="hl">${esc(p.key)}</span>`);
         $('#fb').innerHTML = `<div class="fb half"><div class="fb-title">How a fluent speaker tells it</div><div class="fb-full"><span class="zhp"><span class="zh">${zhHl}</span><span class="py always">${esc(p.py)}</span></span></div>${line}<div id="rate"></div></div>`;
-        selfRate($('#rate'), 'retell', () => { i++; panel(); });
+        selfRate($('#rate'), () => { i++; panel(); });
         $('#chk').disabled = true;
       });
     }
@@ -772,6 +735,7 @@
     if (tab === 'sessions') return sessionsPane($('#pane'));
     promptPane($('#pane'));
   }
+  let promptTimer = null;
   function promptPane(el) {
     const theme = S.get('promptTheme', 'all');
     const pool = D.prompts.items.filter(p => (theme === 'all' || p.theme === theme) && inLevel(p));
@@ -779,7 +743,8 @@
     if (!pool.length) { el.innerHTML = '<div class="qcard empty">No prompts for this filter.</div>'; return; }
     const p = pick(pool);
     const chunkPy = c => { const x = D.chunks.items.find(k => k.zh === c) || D.connectors.items.find(k => k.zh === c); return x ? x.py : ''; };
-    let secs = S.get('promptSecs', 60), timer = null;
+    clearInterval(promptTimer);
+    const secs = S.get('promptSecs', 60);
     el.innerHTML = `
       <div class="tabs">${['all', ...themes].map(t => `<button type="button" class="tab ${t === theme ? 'on' : ''}" data-th="${t}">${t === 'all' ? 'All topics' : esc(THEME_EN[t] || t)}</button>`).join('')}</div>
       <div class="qcard prompt-card">
@@ -799,16 +764,16 @@
     el.querySelectorAll('[data-secs]').forEach(b => b.addEventListener('click', () => { S.set('promptSecs', Number(b.dataset.secs)); promptPane(el); }));
     $('#nextP').addEventListener('click', () => promptPane(el));
     $('#go').addEventListener('click', () => {
-      clearInterval(timer);
+      clearInterval(promptTimer);
       let left = secs; $('#timer').textContent = left; $('#timer').classList.remove('low');
       $('#go').textContent = 'Restart';
-      timer = setInterval(() => {
+      promptTimer = setInterval(() => {
         left--; $('#timer').textContent = Math.max(left, 0);
         if (left <= 10) $('#timer').classList.add('low');
-        if (left <= 0) { clearInterval(timer); $('#timer').textContent = '停'; S.set('promptsDone', S.get('promptsDone', 0) + 1); }
+        if (left <= 0) { clearInterval(promptTimer); $('#timer').textContent = '停'; }
       }, 1000);
     });
-    cleanup = () => clearInterval(timer);
+    cleanup = () => clearInterval(promptTimer);
   }
   function errorsPane(el) {
     const list = S.get('errors', []);
@@ -911,12 +876,12 @@
     let body = '';
     if (set === 'col') {
       const by = {}; D.collocations.items.filter(inLevel).forEach(c => (by[c.theme] = by[c.theme] || []).push(c));
-      body = Object.keys(by).map(k => `<h2>${esc(THEME_EN[k] || k)}</h2><ul class="ex-list">${by[k].map(c => `<li>${zhi(c.v + c.o, c.vpy + ' ' + c.opy)} <b>${esc(c.en)}</b> ${hskTag(c.hsk)}<span class="en">${esc(c.ex.replace(/[{}\[\]]/g, ''))} ${esc(c.exen)}</span></li>`).join('')}</ul>`).join('');
+      body = Object.keys(by).map(k => `<h2>${esc(THEME_EN[k] || k)}</h2><ul class="ex-list">${by[k].map(c => `<li>${zhi(c.v + c.o, c.vpy + ' ' + c.opy)} <b>${esc(c.en)}</b> ${hskTag(c.hsk)}<span class="en">${zhp(c.ex.replace(/[{}\[\]]/g, ''), c.expy.replace(/[{}\[\]]/g, ''))}${esc(c.exen)}</span></li>`).join('')}</ul>`).join('');
     } else if (set === 'syn') {
-      body = `<ul class="ex-list">${D.synonyms.items.filter(inLevel).map(s => `<li>${zhi(s.zh, s.py)} <b>${esc(s.en)}</b> → ${s.alts.map(a => `${zhi(a.zh, a.py)}<span class="small muted">${esc(a.en)}</span>`).join(' ')}${s.note ? `<span class="en">${esc(s.note)}</span>` : ''}</li>`).join('')}</ul>`;
+      body = `<ul class="ex-list">${D.synonyms.items.filter(inLevel).map(s => `<li>${zhi(s.zh, s.py)} <b>${esc(s.en)}</b> → ${s.alts.map(a => `${zhi(a.zh, a.py)}<span class="small muted">${esc(a.en)}</span>`).join(' ')}${s.ex ? `<span class="en">${zhp(s.ex.replace(/[{}]/g, ''), s.expy.replace(/[{}]/g, ''))}${esc(s.exen)}</span>` : ''}${s.note ? `<span class="en">${esc(s.note)}</span>` : ''}</li>`).join('')}</ul>`;
     } else {
       const by = {}; D.chunks.items.filter(inLevel).forEach(c => (by[c.cat] = by[c.cat] || []).push(c));
-      body = Object.keys(CAT_EN).filter(k => by[k]).map(k => `<h2>${esc(CAT_EN[k])}</h2><ul class="ex-list">${by[k].map(c => `<li>${zhi(c.zh, c.py)} <b>${esc(c.en)}</b> ${hskTag(c.hsk)}<span class="en"><span class="zh">${esc(c.ex.replace(/[{}]/g, ''))}</span> ${esc(c.exen)}</span></li>`).join('')}</ul>`).join('');
+      body = Object.keys(CAT_EN).filter(k => by[k]).map(k => `<h2>${esc(CAT_EN[k])}</h2><ul class="ex-list">${by[k].map(c => `<li>${zhi(c.zh, c.py)} <b>${esc(c.en)}</b> ${hskTag(c.hsk)}<span class="en">${zhp(c.ex.replace(/[{}]/g, ''), c.expy.replace(/[{}]/g, ''))}${esc(c.exen)}</span></li>`).join('')}</ul>`).join('');
     }
     app().innerHTML = `
       <div class="hud"><a class="btn btn-small btn-ghost" href="#/">Back</a><div class="hud-title">Phrasebook</div></div>
@@ -940,5 +905,5 @@
     route();
   });
   // Exposed for tests.
-  window.CM = { GAMES, D, keyPinyin, buildRound, S };
+  window.CM = { GAMES, D, buildRound, S };
 })();
