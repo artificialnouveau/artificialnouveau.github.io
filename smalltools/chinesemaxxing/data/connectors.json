@@ -1,5 +1,5 @@
 {
-  "_about": "Connectors for longer B2 turns: 20 connectors with 4 gap sentences each (gaps are the connector words), plus 12 three-step turns (reason, concession, conclusion). hsk is the HSK 2.0 level (6 = HSK 6 or beyond).",
+  "_about": "Connectors for longer turns: 32 connectors with 4 gap sentences each (gaps are the connector words), from everyday B1 links to formal C1 to C2 ones, plus 12 three-step turns (reason, concession, conclusion). hsk is the HSK 3.0 level (1 to 9).",
   "items": [
     {"id":"budan","zh":"不但……而且","py":"búdàn ... érqiě","en":"not only ... but also","hsk":3,
      "use":"Adds a second, stronger point to a first one. 而且 is often followed by 也 or 还. 不仅 means the same and sounds a little more formal.",
@@ -82,32 +82,32 @@
       {"zh":"{无论}天气怎么样，荷兰人{都}照样骑车。","py":"{Wúlùn} tiānqì zěnmeyàng, Hélánrén {dōu} zhàoyàng qí chē.","en":"Whatever the weather, the Dutch still cycle.","hsk":4},
       {"zh":"{无论}结果好不好，我们{都}学到了很多。","py":"{Wúlùn} jiéguǒ hǎo bu hǎo, wǒmen {dōu} xué dào le hěn duō.","en":"Whether the result is good or not, we've learned a lot.","hsk":4}
      ]},
-    {"id":"yuqi","zh":"与其……不如","py":"yǔqí ... bùrú","en":"rather than ... (it's better to)","hsk":6,
+    {"id":"yuqi","zh":"与其……不如","py":"yǔqí ... bùrú","en":"rather than ... (it's better to)","hsk":7,
      "use":"Weighs two options and recommends the second. Compare 宁可……也不, which stresses accepting a cost to avoid something.",
      "pattern":"与其 + worse option，不如 + better option",
      "items":[
-      {"zh":"{与其}在家担心，{不如}直接去问医生。","py":"{Yǔqí} zài jiā dānxīn, {bùrú} zhíjiē qù wèn yīshēng.","en":"Rather than worrying at home, just go and ask the doctor.","hsk":6},
-      {"zh":"{与其}背单词表，{不如}把整个句子记下来。","py":"{Yǔqí} bèi dāncí biǎo, {bùrú} bǎ zhěnggè jùzi jì xiàlai.","en":"Rather than memorising word lists, it's better to learn whole sentences.","hsk":6},
-      {"zh":"{与其}开车堵在路上，{不如}骑车去。","py":"{Yǔqí} kāi chē dǔ zài lù shang, {bùrú} qí chē qù.","en":"Rather than sitting in traffic in the car, you might as well cycle.","hsk":6},
-      {"zh":"{与其}抱怨工作，{不如}想想怎么改变现状。","py":"{Yǔqí} bàoyuàn gōngzuò, {bùrú} xiǎngxiang zěnme gǎibiàn xiànzhuàng.","en":"Instead of complaining about work, think about how to change things.","hsk":6}
+      {"zh":"{与其}在家担心，{不如}直接去问医生。","py":"{Yǔqí} zài jiā dānxīn, {bùrú} zhíjiē qù wèn yīshēng.","en":"Rather than worrying at home, just go and ask the doctor.","hsk":7},
+      {"zh":"{与其}背单词表，{不如}把整个句子记下来。","py":"{Yǔqí} bèi dāncí biǎo, {bùrú} bǎ zhěnggè jùzi jì xiàlai.","en":"Rather than memorising word lists, it's better to learn whole sentences.","hsk":7},
+      {"zh":"{与其}开车堵在路上，{不如}骑车去。","py":"{Yǔqí} kāi chē dǔ zài lù shang, {bùrú} qí chē qù.","en":"Rather than sitting in traffic in the car, you might as well cycle.","hsk":7},
+      {"zh":"{与其}抱怨工作，{不如}想想怎么改变现状。","py":"{Yǔqí} bàoyuàn gōngzuò, {bùrú} xiǎngxiang zěnme gǎibiàn xiànzhuàng.","en":"Instead of complaining about work, think about how to change things.","hsk":7}
      ]},
-    {"id":"ningke","zh":"宁可……也不","py":"nìngkě ... yě bù","en":"would rather ... than","hsk":6,
+    {"id":"ningke","zh":"宁可……也不","py":"nìngkě ... yě bù","en":"would rather ... than","hsk":7,
      "use":"Chooses to accept a cost in order to avoid something worse. 宁愿 is a common spoken variant. Compare 与其……不如, which just recommends the better option.",
      "pattern":"subject + 宁可 + accepted cost，也不 + rejected option",
      "items":[
-      {"zh":"我{宁可}多花点钱，{也不}想住得离市中心那么远。","py":"Wǒ {nìngkě} duō huā diǎn qián, {yě bù} xiǎng zhù de lí shì zhōngxīn nàme yuǎn.","en":"I'd rather spend a bit more than live that far from the centre.","hsk":6},
-      {"zh":"他{宁可}淋雨，{也不}愿意坐公交车。","py":"Tā {nìngkě} lín yǔ, {yě bú} yuànyì zuò gōngjiāochē.","en":"He'd rather get rained on than take the bus.","hsk":6},
-      {"zh":"我{宁可}自己做饭，{也不}吃那种外卖。","py":"Wǒ {nìngkě} zìjǐ zuò fàn, {yě bù} chī nà zhǒng wàimài.","en":"I'd rather cook myself than eat that kind of takeaway.","hsk":6},
-      {"zh":"她{宁可}少赚一点，{也不}做自己不喜欢的工作。","py":"Tā {nìngkě} shǎo zhuàn yìdiǎn, {yě bú} zuò zìjǐ bù xǐhuan de gōngzuò.","en":"She'd rather earn a bit less than do a job she doesn't like.","hsk":6}
+      {"zh":"我{宁可}多花点钱，{也不}想住得离市中心那么远。","py":"Wǒ {nìngkě} duō huā diǎn qián, {yě bù} xiǎng zhù de lí shì zhōngxīn nàme yuǎn.","en":"I'd rather spend a bit more than live that far from the centre.","hsk":7},
+      {"zh":"他{宁可}淋雨，{也不}愿意坐公交车。","py":"Tā {nìngkě} lín yǔ, {yě bú} yuànyì zuò gōngjiāochē.","en":"He'd rather get rained on than take the bus.","hsk":7},
+      {"zh":"我{宁可}自己做饭，{也不}吃那种外卖。","py":"Wǒ {nìngkě} zìjǐ zuò fàn, {yě bù} chī nà zhǒng wàimài.","en":"I'd rather cook myself than eat that kind of takeaway.","hsk":7},
+      {"zh":"她{宁可}少赚一点，{也不}做自己不喜欢的工作。","py":"Tā {nìngkě} shǎo zhuàn yìdiǎn, {yě bú} zuò zìjǐ bù xǐhuan de gōngzuò.","en":"She'd rather earn a bit less than do a job she doesn't like.","hsk":7}
      ]},
-    {"id":"zhisuoyi","zh":"之所以……是因为","py":"zhīsuǒyǐ ... shì yīnwèi","en":"the reason ... is that","hsk":5,
+    {"id":"zhisuoyi","zh":"之所以……是因为","py":"zhīsuǒyǐ ... shì yīnwèi","en":"the reason ... is that","hsk":6,
      "use":"Puts the result first and the reason second, for emphasis when you explain yourself. Sounds more deliberate than 因为……所以.",
      "pattern":"subject + 之所以 + result，是因为 + reason",
      "items":[
-      {"zh":"我{之所以}学中文，{是因为}我想跟奶奶聊天。","py":"Wǒ {zhīsuǒyǐ} xué Zhōngwén, {shì yīnwèi} wǒ xiǎng gēn nǎinai liáotiān.","en":"The reason I'm learning Chinese is that I want to chat with my grandma.","hsk":5},
+      {"zh":"我{之所以}学中文，{是因为}我想跟奶奶聊天。","py":"Wǒ {zhīsuǒyǐ} xué Zhōngwén, {shì yīnwèi} wǒ xiǎng gēn nǎinai liáotiān.","en":"The reason I'm learning Chinese is that I want to chat with my grandma.","hsk":6},
       {"zh":"他{之所以}搬到乌得勒支，{是因为}那里离公司近。","py":"Tā {zhīsuǒyǐ} bān dào Wūdélèzhī, {shì yīnwèi} nàli lí gōngsī jìn.","en":"The reason he moved to Utrecht is that it's close to his office.","hsk":6},
-      {"zh":"这个项目{之所以}成功，{是因为}团队沟通得好。","py":"Zhège xiàngmù {zhīsuǒyǐ} chénggōng, {shì yīnwèi} tuánduì gōutōng de hǎo.","en":"The reason the project worked is that the team communicated well.","hsk":5},
-      {"zh":"我{之所以}不用社交媒体，{是因为}它太浪费时间了。","py":"Wǒ {zhīsuǒyǐ} bú yòng shèjiāo méitǐ, {shì yīnwèi} tā tài làngfèi shíjiān le.","en":"The reason I don't use social media is that it wastes too much time.","hsk":5}
+      {"zh":"这个项目{之所以}成功，{是因为}团队沟通得好。","py":"Zhège xiàngmù {zhīsuǒyǐ} chénggōng, {shì yīnwèi} tuánduì gōutōng de hǎo.","en":"The reason the project worked is that the team communicated well.","hsk":6},
+      {"zh":"我{之所以}不用社交媒体，{是因为}它太浪费时间了。","py":"Wǒ {zhīsuǒyǐ} bú yòng shèjiāo méitǐ, {shì yīnwèi} tā tài làngfèi shíjiān le.","en":"The reason I don't use social media is that it wastes too much time.","hsk":6}
      ]},
     {"id":"chule","zh":"除了……以外，还","py":"chúle ... yǐwài, hái","en":"besides ... also","hsk":3,
      "use":"With 还 or 也 it adds (in addition to). With 都 it excludes (everyone except). 以外 can be dropped in speech.",
@@ -127,14 +127,14 @@
       {"zh":"天气{一}好，公园里{就}全是人。","py":"Tiānqì {yì} hǎo, gōngyuán li {jiù} quán shì rén.","en":"The moment the weather's nice, the park is packed.","hsk":3},
       {"zh":"我{一}看到这幅画，{就}想起了小时候。","py":"Wǒ {yí} kàn dào zhè fú huà, {jiù} xiǎngqǐ le xiǎo shíhou.","en":"As soon as I saw this painting, it reminded me of my childhood.","hsk":5}
      ]},
-    {"id":"yaobushi","zh":"要不是……就","py":"yàobúshì ... jiù","en":"if it weren't for ... (would have)","hsk":6,
+    {"id":"yaobushi","zh":"要不是……就","py":"yàobúshì ... jiù","en":"if it weren't for ... (would have)","hsk":7,
      "use":"A counterfactual about the past: without X, Y would have happened. The second half usually ends in 了, often with 早就.",
      "pattern":"要不是 + what actually happened，subject + (早)就 + what would have happened + 了",
      "items":[
-      {"zh":"{要不是}你提醒我，我{就}忘了。","py":"{Yàobúshì} nǐ tíxǐng wǒ, wǒ {jiù} wàng le.","en":"If you hadn't reminded me, I'd have forgotten.","hsk":6},
-      {"zh":"{要不是}火车晚点，我们早{就}到了。","py":"{Yàobúshì} huǒchē wǎndiǎn, wǒmen zǎo {jiù} dào le.","en":"If the train hadn't been late, we'd have been there ages ago.","hsk":6},
-      {"zh":"{要不是}下雨，我们{就}去公园野餐了。","py":"{Yàobúshì} xià yǔ, wǒmen {jiù} qù gōngyuán yěcān le.","en":"If it hadn't rained, we'd have gone for a picnic in the park.","hsk":6},
-      {"zh":"{要不是}有朋友帮忙，我{就}找不到房子了。","py":"{Yàobúshì} yǒu péngyou bāngmáng, wǒ {jiù} zhǎo bu dào fángzi le.","en":"If my friends hadn't helped, I'd never have found a place to live.","hsk":6}
+      {"zh":"{要不是}你提醒我，我{就}忘了。","py":"{Yàobúshì} nǐ tíxǐng wǒ, wǒ {jiù} wàng le.","en":"If you hadn't reminded me, I'd have forgotten.","hsk":7},
+      {"zh":"{要不是}火车晚点，我们早{就}到了。","py":"{Yàobúshì} huǒchē wǎndiǎn, wǒmen zǎo {jiù} dào le.","en":"If the train hadn't been late, we'd have been there ages ago.","hsk":7},
+      {"zh":"{要不是}下雨，我们{就}去公园野餐了。","py":"{Yàobúshì} xià yǔ, wǒmen {jiù} qù gōngyuán yěcān le.","en":"If it hadn't rained, we'd have gone for a picnic in the park.","hsk":7},
+      {"zh":"{要不是}有朋友帮忙，我{就}找不到房子了。","py":"{Yàobúshì} yǒu péngyou bāngmáng, wǒ {jiù} zhǎo bu dào fángzi le.","en":"If my friends hadn't helped, I'd never have found a place to live.","hsk":7}
      ]},
     {"id":"faner","zh":"反而","py":"fǎn'ér","en":"instead, on the contrary","hsk":4,
      "use":"The result is the opposite of what you would expect. Often follows 不但不 or 不但没. Compare 而是 (不是A而是B), which simply corrects a statement.",
@@ -154,14 +154,14 @@
       {"zh":"在荷兰，很多老人{甚至}到了八十岁还在骑车。","py":"Zài Hélán, hěn duō lǎorén {shènzhì} dào le bāshí suì hái zài qí chē.","en":"In the Netherlands lots of old people still cycle, even at eighty.","hsk":4},
       {"zh":"我紧张得{甚至}忘了自己的名字。","py":"Wǒ jǐnzhāng de {shènzhì} wàng le zìjǐ de míngzi.","en":"I was so nervous I even forgot my own name.","hsk":4}
      ]},
-    {"id":"hekuang","zh":"何况","py":"hékuàng","en":"let alone, besides","hsk":5,
+    {"id":"hekuang","zh":"何况","py":"hékuàng","en":"let alone, besides","hsk":6,
      "use":"Adds a stronger argument: if A is true, B is even more so. Often 更何况, and often ends in 呢. Compare 甚至, which adds an extreme example without arguing.",
      "pattern":"A (even this is hard / true)，何况 + B (呢)",
      "items":[
-      {"zh":"我连中文都说不好，{何况}写汉字呢？","py":"Wǒ lián Zhōngwén dōu shuō bu hǎo, {hékuàng} xiě Hànzì ne?","en":"I can't even speak Chinese well, let alone write characters.","hsk":5},
-      {"zh":"这么近，走路就行了，{何况}今天天气这么好。","py":"Zhème jìn, zǒulù jiù xíng le, {hékuàng} jīntiān tiānqì zhème hǎo.","en":"It's this close, we can just walk. Besides, the weather's lovely today.","hsk":5},
-      {"zh":"大人都觉得难，{何况}是小孩子呢？","py":"Dàrén dōu juéde nán, {hékuàng} shì xiǎo háizi ne?","en":"Even adults find it hard, so imagine a small child.","hsk":5},
-      {"zh":"我不想换工作，{何况}现在的同事都很好。","py":"Wǒ bù xiǎng huàn gōngzuò, {hékuàng} xiànzài de tóngshì dōu hěn hǎo.","en":"I don't want to change jobs, and besides, my colleagues now are great.","hsk":5}
+      {"zh":"我连中文都说不好，{何况}写汉字呢？","py":"Wǒ lián Zhōngwén dōu shuō bu hǎo, {hékuàng} xiě Hànzì ne?","en":"I can't even speak Chinese well, let alone write characters.","hsk":6},
+      {"zh":"这么近，走路就行了，{何况}今天天气这么好。","py":"Zhème jìn, zǒulù jiù xíng le, {hékuàng} jīntiān tiānqì zhème hǎo.","en":"It's this close, we can just walk. Besides, the weather's lovely today.","hsk":6},
+      {"zh":"大人都觉得难，{何况}是小孩子呢？","py":"Dàrén dōu juéde nán, {hékuàng} shì xiǎo háizi ne?","en":"Even adults find it hard, so imagine a small child.","hsk":6},
+      {"zh":"我不想换工作，{何况}现在的同事都很好。","py":"Wǒ bù xiǎng huàn gōngzuò, {hékuàng} xiànzài de tóngshì dōu hěn hǎo.","en":"I don't want to change jobs, and besides, my colleagues now are great.","hsk":6}
      ]},
     {"id":"yushi","zh":"于是","py":"yúshì","en":"so, and then (as a result)","hsk":4,
      "use":"Narrates what happened next as a consequence, so it is for past events and stories, not for advice. 所以 is more general and works for any cause and effect.",
@@ -172,14 +172,122 @@
       {"zh":"我听不懂医生的话，{于是}请他说慢一点。","py":"Wǒ tīng bu dǒng yīshēng de huà, {yúshì} qǐng tā shuō màn yìdiǎn.","en":"I couldn't follow what the doctor said, so I asked them to speak more slowly.","hsk":4},
       {"zh":"他在网上看到附近新开了一家越南餐厅，{于是}周末就去尝了尝。","py":"Tā zài wǎng shang kàn dào fùjìn xīn kāi le yì jiā Yuènán cāntīng, {yúshì} zhōumò jiù qù cháng le cháng.","en":"He saw online that a new Vietnamese restaurant had opened nearby, so he went to try it at the weekend.","hsk":4}
      ]},
-    {"id":"kejian","zh":"可见","py":"kějiàn","en":"this shows that","hsk":5,
+    {"id":"kejian","zh":"可见","py":"kějiàn","en":"this shows that","hsk":6,
      "use":"Draws a conclusion from evidence you have just mentioned. 看来 is softer and more of an impression.",
      "pattern":"evidence，可见 + conclusion",
      "items":[
-      {"zh":"他每天都练习，{可见}他是真的想学好。","py":"Tā měitiān dōu liànxí, {kějiàn} tā shì zhēn de xiǎng xué hǎo.","en":"He practises every day, which shows he really wants to learn it properly.","hsk":5},
-      {"zh":"展览第一天就有几千人来，{可见}大家对这个话题很感兴趣。","py":"Zhǎnlǎn dì yī tiān jiù yǒu jǐ qiān rén lái, {kějiàn} dàjiā duì zhège huàtí hěn gǎn xìngqù.","en":"Thousands of people came on the first day of the exhibition, so clearly people care about this topic.","hsk":5},
+      {"zh":"他每天都练习，{可见}他是真的想学好。","py":"Tā měitiān dōu liànxí, {kějiàn} tā shì zhēn de xiǎng xué hǎo.","en":"He practises every day, which shows he really wants to learn it properly.","hsk":6},
+      {"zh":"展览第一天就有几千人来，{可见}大家对这个话题很感兴趣。","py":"Zhǎnlǎn dì yī tiān jiù yǒu jǐ qiān rén lái, {kějiàn} dàjiā duì zhège huàtí hěn gǎn xìngqù.","en":"Thousands of people came on the first day of the exhibition, so clearly people care about this topic.","hsk":6},
       {"zh":"连他都迟到了，{可见}路上堵得多厉害。","py":"Lián tā dōu chídào le, {kějiàn} lù shang dǔ de duō lìhai.","en":"Even he was late, which tells you how bad the traffic is.","hsk":6},
-      {"zh":"很多年轻人工作好几年都买不起房，{可见}房价实在太高了。","py":"Hěn duō niánqīngrén gōngzuò hǎo jǐ nián dōu mǎi bu qǐ fáng, {kějiàn} fángjià shízài tài gāo le.","en":"Lots of young people still can't afford a home after years of working, which shows prices really are too high.","hsk":5}
+      {"zh":"很多年轻人工作好几年都买不起房，{可见}房价实在太高了。","py":"Hěn duō niánqīngrén gōngzuò hǎo jǐ nián dōu mǎi bu qǐ fáng, {kějiàn} fángjià shízài tài gāo le.","en":"Lots of young people still can't afford a home after years of working, which shows prices really are too high.","hsk":6}
+     ]},
+    {"id":"guran","zh":"固然……但","py":"gùrán ... dàn","en":"admittedly ... but","hsk":7,
+     "use":"Grants a point fully, then turns to the one that matters more. Educated speech and writing, ideal in debates. In casual talk people say 是……，但是 or 虽然……但是. Unlike 虽然, which only notes a fact, 固然 really affirms the first point (yes, that is true) before you push back.",
+     "pattern":"A 固然 + point you accept，但(是) + more important point",
+     "items":[
+      {"zh":"远程工作{固然}自由，{但}一个人在家待久了也容易孤独。","py":"Yuǎnchéng gōngzuò {gùrán} zìyóu, {dàn} yí gè rén zài jiā dāi jiǔ le yě róngyì gūdú.","en":"Remote work gives you freedom, granted, but spending a long time at home alone can get lonely.","hsk":7},
+      {"zh":"价格{固然}重要，{但}我更在乎房东靠不靠谱。","py":"Jiàgé {gùrán} zhòngyào, {dàn} wǒ gèng zàihu fángdōng kào bu kàopǔ.","en":"Price matters, of course, but I care more about whether the landlord is reliable.","hsk":7},
+      {"zh":"AI画图{固然}快，{但}它并不知道自己为什么要画。","py":"AI huà tú {gùrán} kuài, {dàn} tā bìng bù zhīdào zìjǐ wèishénme yào huà.","en":"AI may be quick at making pictures, but it has no idea why it is making them.","hsk":7},
+      {"zh":"这个方案{固然}省钱，{但}长远来看风险太大了。","py":"Zhège fāng'àn {gùrán} shěng qián, {dàn} chángyuǎn lái kàn fēngxiǎn tài dà le.","en":"This plan does save money, but in the long run the risk is too big.","hsk":7}
+     ]},
+    {"id":"yuqishuo","zh":"与其说……不如说","py":"yǔqí shuō ... bùrú shuō","en":"it's not so much A as B","hsk":8,
+     "use":"Reframes something: the second label describes it better than the first. Educated speech and commentary, a favourite of thoughtful speakers. Do not confuse it with 与其……不如, which weighs two actions and recommends one. 与其说……不如说 weighs two descriptions of the same thing.",
+     "pattern":"与其说 + (是) A，不如说 + (是) B (B is the more accurate description)",
+     "items":[
+      {"zh":"他{与其说}是在批评我，{不如说}是在批评他自己。","py":"Tā {yǔqí shuō} shì zài pīpíng wǒ, {bùrú shuō} shì zài pīpíng tā zìjǐ.","en":"He wasn't so much criticising me as criticising himself.","hsk":8},
+      {"zh":"这{与其说}是技术问题，{不如说}是管理问题。","py":"Zhè {yǔqí shuō} shì jìshù wèntí, {bùrú shuō} shì guǎnlǐ wèntí.","en":"This is less a technical problem than a management problem.","hsk":8},
+      {"zh":"荷兰人{与其说}是不礼貌，{不如说}是太直接了。","py":"Hélánrén {yǔqí shuō} shì bù lǐmào, {bùrú shuō} shì tài zhíjiē le.","en":"The Dutch aren't so much rude as just very direct.","hsk":8},
+      {"zh":"她的作品{与其说}是画，{不如说}是一种表演。","py":"Tā de zuòpǐn {yǔqí shuō} shì huà, {bùrú shuō} shì yì zhǒng biǎoyǎn.","en":"Her work is less painting than a kind of performance.","hsk":8}
+     ]},
+    {"id":"shangqie","zh":"尚且……何况","py":"shàngqiě ... hékuàng","en":"even A ..., let alone B","hsk":8,
+     "use":"Argues from the harder case to the easier one: if even A is like this, B certainly is. Formal, more at home in writing and speeches. In conversation 连……都……，更别说 does the same job. 何况 on its own can also simply add a further reason, without the 尚且 set-up.",
+     "pattern":"A 尚且 + situation，何况 + B (呢)？",
+     "items":[
+      {"zh":"专业的翻译{尚且}会出错，{何况}机器呢？","py":"Zhuānyè de fānyì {shàngqiě} huì chū cuò, {hékuàng} jīqì ne?","en":"Even professional translators make mistakes, let alone machines.","hsk":8},
+      {"zh":"本地人{尚且}找不到房子，{何况}刚来的外国人。","py":"Běndìrén {shàngqiě} zhǎo bu dào fángzi, {hékuàng} gāng lái de wàiguórén.","en":"Even locals can't find a place to live, never mind foreigners who have just arrived.","hsk":8},
+      {"zh":"成年人{尚且}很难控制刷手机的时间，{何况}孩子呢？","py":"Chéngniánrén {shàngqiě} hěn nán kòngzhì shuā shǒujī de shíjiān, {hékuàng} háizi ne?","en":"Even adults find it hard to limit their time scrolling, let alone children.","hsk":8},
+      {"zh":"他干了十年{尚且}不敢说自己懂行，{何况}我这个新手。","py":"Tā gàn le shí nián {shàngqiě} bù gǎn shuō zìjǐ dǒngháng, {hékuàng} wǒ zhège xīnshǒu.","en":"He's been at it ten years and still won't claim to know the trade, let alone a beginner like me.","hsk":9}
+     ]},
+    {"id":"yizhiyu","zh":"以至于","py":"yǐzhìyú","en":"so much so that","hsk":7,
+     "use":"Introduces a result that follows because something went very far. Fine in educated speech. 以致 looks similar but is more formal and almost always leads to a bad outcome, while 以至于 can be neutral or even positive.",
+     "pattern":"cause or degree (often 太/那么……)，以至于 + result",
+     "items":[
+      {"zh":"他太专心了，{以至于}没听见有人敲门。","py":"Tā tài zhuānxīn le, {yǐzhìyú} méi tīngjiàn yǒu rén qiāo mén.","en":"He was so focused that he didn't hear someone knock at the door.","hsk":7},
+      {"zh":"那部电影太感人了，{以至于}散场后大家都不说话。","py":"Nà bù diànyǐng tài gǎnrén le, {yǐzhìyú} sànchǎng hòu dàjiā dōu bù shuōhuà.","en":"The film was so moving that nobody spoke when it was over.","hsk":7},
+      {"zh":"阿姆斯特丹的房租涨得太快，{以至于}很多年轻人只好搬到别的城市。","py":"Āmǔsītèdān de fángzū zhǎng de tài kuài, {yǐzhìyú} hěn duō niánqīngrén zhǐhǎo bān dào bié de chéngshì.","en":"Rents in Amsterdam rose so fast that many young people had to move to other cities.","hsk":7},
+      {"zh":"这个工具更新得太快，{以至于}说明书总是跟不上。","py":"Zhège gōngjù gēngxīn de tài kuài, {yǐzhìyú} shuōmíngshū zǒngshì gēn bu shàng.","en":"This tool gets updated so often that the manual can never keep up.","hsk":7}
+     ]},
+    {"id":"buzhiyu","zh":"不至于","py":"búzhìyú","en":"it won't go that far, it's not that bad","hsk":7,
+     "use":"Says something will not reach an extreme. Very common in speech, often as 不至于吧 to calm someone down. The positive 至于 mostly appears in rhetorical questions (至于吗? is that really necessary?). Unlike 不一定 (not necessarily), 不至于 says the outcome is too extreme to be likely.",
+     "pattern":"(还) 不至于 + extreme outcome (吧)",
+     "items":[
+      {"zh":"迟到五分钟而已，老板{不至于}生气吧。","py":"Chídào wǔ fēnzhōng éryǐ, lǎobǎn {búzhìyú} shēngqì ba.","en":"It's only five minutes late, surely the boss won't be angry.","hsk":7},
+      {"zh":"下点小雨而已，{不至于}连车都不骑了吧？","py":"Xià diǎn xiǎo yǔ éryǐ, {búzhìyú} lián chē dōu bù qí le ba?","en":"It's only a bit of drizzle, surely that's no reason to stop cycling?","hsk":7},
+      {"zh":"这个错误虽然麻烦，但还{不至于}让整个项目失败。","py":"Zhège cuòwù suīrán máfan, dàn hái {búzhìyú} ràng zhěnggè xiàngmù shībài.","en":"The mistake is annoying, but it's not going to sink the whole project.","hsk":7},
+      {"zh":"他只是说话直，{不至于}故意伤害你。","py":"Tā zhǐshì shuōhuà zhí, {búzhìyú} gùyì shānghài nǐ.","en":"He just speaks bluntly, he wouldn't go so far as to hurt you on purpose.","hsk":7}
+     ]},
+    {"id":"tangruo","zh":"倘若……就","py":"tǎngruò ... jiù","en":"if, supposing","hsk":8,
+     "use":"A formal 如果. Belongs in speeches, essays and careful argument. In casual talk it sounds bookish, so use 如果 or 要是 there. The second clause often has 就 or the more written 便.",
+     "pattern":"倘若 + condition，(subject) 就 + result",
+     "items":[
+      {"zh":"{倘若}大家都不投票，民主{就}只剩下一个空壳。","py":"{Tǎngruò} dàjiā dōu bù tóupiào, mínzhǔ {jiù} zhǐ shèngxià yí gè kōngké.","en":"If nobody votes, democracy is just an empty shell.","hsk":8},
+      {"zh":"{倘若}政府不控制房价，年轻人{就}更难留在城里了。","py":"{Tǎngruò} zhèngfǔ bú kòngzhì fángjià, niánqīngrén {jiù} gèng nán liú zài chéng li le.","en":"If the government doesn't rein in house prices, young people will find it even harder to stay in the city.","hsk":8},
+      {"zh":"{倘若}AI能替我们做决定，我们{就}更应该问清楚它的标准是什么。","py":"{Tǎngruò} AI néng tì wǒmen zuò juédìng, wǒmen {jiù} gèng yīnggāi wèn qīngchu tā de biāozhǔn shì shénme.","en":"If AI can make decisions for us, all the more reason to ask exactly what its criteria are.","hsk":8},
+      {"zh":"{倘若}当初没有那笔资助，这个展览{就}根本办不起来。","py":"{Tǎngruò} dāngchū méiyǒu nà bǐ zīzhù, zhège zhǎnlǎn {jiù} gēnběn bàn bu qǐlái.","en":"Had it not been for that grant back then, this exhibition could never have happened.","hsk":8}
+     ]},
+    {"id":"jiner","zh":"进而","py":"jìn'ér","en":"and then, going a step further","hsk":7,
+     "use":"Links a first step to a further one that builds on it. Formal and educated speech, common in presentations. 从而 is close but marks a result (thereby), while 进而 marks a next step or an escalation.",
+     "pattern":"A，进而 + further step B",
+     "items":[
+      {"zh":"先了解用户的习惯，{进而}设计出更好用的产品。","py":"Xiān liǎojiě yònghù de xíguàn, {jìn'ér} shèjì chū gèng hǎoyòng de chǎnpǐn.","en":"First understand users' habits, and from there design a product that works better.","hsk":7},
+      {"zh":"假新闻先让人怀疑媒体，{进而}怀疑一切。","py":"Jiǎ xīnwén xiān ràng rén huáiyí méitǐ, {jìn'ér} huáiyí yíqiè.","en":"Fake news first makes people doubt the media, and then doubt everything.","hsk":7},
+      {"zh":"她先是能听懂会议内容，{进而}开始用中文发言。","py":"Tā xiānshì néng tīngdǒng huìyì nèiróng, {jìn'ér} kāishǐ yòng Zhōngwén fāyán.","en":"First she learned to follow the meetings, then she moved on to speaking up in Chinese.","hsk":7},
+      {"zh":"房租上涨会赶走小店，{进而}改变整个街区的气质。","py":"Fángzū shàngzhǎng huì gǎnzǒu xiǎo diàn, {jìn'ér} gǎibiàn zhěnggè jiēqū de qìzhì.","en":"Rising rents drive out small shops, which in turn changes the character of the whole neighbourhood.","hsk":8}
+     ]},
+    {"id":"kuangqie","zh":"况且","py":"kuàngqiě","en":"besides, and anyway","hsk":7,
+     "use":"Adds one more reason to back up what you just said, at the start of a clause. Natural in speech. 何况 often comes with 呢 and argues 'all the more so', and it fits the 尚且……何况 frame. 况且 just piles on an extra reason and cannot be used in that frame.",
+     "pattern":"reason 1，况且 + reason 2",
+     "items":[
+      {"zh":"今天太晚了，{况且}外面还在下雨，明天再去吧。","py":"Jīntiān tài wǎn le, {kuàngqiě} wàimiàn hái zài xià yǔ, míngtiān zài qù ba.","en":"It's too late today, and besides it's still raining, let's go tomorrow.","hsk":7},
+      {"zh":"这个工作离家太远，{况且}工资也不高。","py":"Zhège gōngzuò lí jiā tài yuǎn, {kuàngqiě} gōngzī yě bù gāo.","en":"That job is too far from home, and anyway the pay isn't great.","hsk":7},
+      {"zh":"你不用跟他道歉，{况且}这件事本来就不是你的错。","py":"Nǐ bú yòng gēn tā dàoqiàn, {kuàngqiě} zhè jiàn shì běnlái jiù bú shì nǐ de cuò.","en":"You don't need to apologise to him, and besides it wasn't your fault in the first place.","hsk":7},
+      {"zh":"现在开始学还不晚，{况且}你的发音已经很好了。","py":"Xiànzài kāishǐ xué hái bù wǎn, {kuàngqiě} nǐ de fāyīn yǐjīng hěn hǎo le.","en":"It's not too late to start now, and anyway your pronunciation is already good.","hsk":7}
+     ]},
+    {"id":"weibi","zh":"未必","py":"wèibì","en":"not necessarily","hsk":7,
+     "use":"Pushes back gently on an assumption: that is not necessarily so. A little more formal and more pointed than 不一定. 不一定 is neutral and everyday and works as a one-word answer, while 未必 sounds like a considered judgement and usually sits inside a sentence.",
+     "pattern":"subject + 未必 + verb or adjective",
+     "items":[
+      {"zh":"贵的{未必}就是好的。","py":"Guì de {wèibì} jiù shì hǎo de.","en":"Expensive doesn't necessarily mean good.","hsk":7},
+      {"zh":"他说话不客气，但{未必}有恶意。","py":"Tā shuōhuà bú kèqi, dàn {wèibì} yǒu èyì.","en":"He's blunt, but that doesn't mean he means any harm.","hsk":7},
+      {"zh":"读名校的人{未必}比别人更努力，也许只是起点更高。","py":"Dú míngxiào de rén {wèibì} bǐ biérén gèng nǔlì, yěxǔ zhǐshì qǐdiǎn gèng gāo.","en":"People at top universities don't necessarily work harder than others, maybe they just started further ahead.","hsk":8},
+      {"zh":"你以为大家都同意，其实{未必}。","py":"Nǐ yǐwéi dàjiā dōu tóngyì, qíshí {wèibì}.","en":"You assume everyone agrees, but that's not necessarily the case.","hsk":7}
+     ]},
+    {"id":"jianyu","zh":"鉴于","py":"jiànyú","en":"in view of, given","hsk":8,
+     "use":"Introduces the facts a decision rests on. Formal: work emails, meetings, reports. In casual speech say 因为 or 考虑到. 由于 simply states a cause, while 鉴于 means 'taking this into account', so the second half is usually a decision or recommendation.",
+     "pattern":"鉴于 + situation，(subject) + decision",
+     "items":[
+      {"zh":"{鉴于}天气情况，今天的户外活动改在室内进行。","py":"{Jiànyú} tiānqì qíngkuàng, jīntiān de hùwài huódòng gǎi zài shìnèi jìnxíng.","en":"In view of the weather, today's outdoor activities will be held indoors.","hsk":8},
+      {"zh":"{鉴于}大家意见不一，我们下周再讨论一次。","py":"{Jiànyú} dàjiā yìjiàn bù yī, wǒmen xià zhōu zài tǎolùn yí cì.","en":"Since opinions are divided, we'll discuss it again next week.","hsk":8},
+      {"zh":"{鉴于}他过去的表现，我觉得可以再给他一次机会。","py":"{Jiànyú} tā guòqù de biǎoxiàn, wǒ juéde kěyǐ zài gěi tā yí cì jīhuì.","en":"Given his track record, I think we can give him another chance.","hsk":8},
+      {"zh":"{鉴于}数据还不完整，现在下结论为时过早。","py":"{Jiànyú} shùjù hái bù wánzhěng, xiànzài xià jiélùn wéi shí guò zǎo.","en":"Given that the data is still incomplete, it's too early to draw conclusions.","hsk":9}
+     ]},
+    {"id":"yidan","zh":"一旦……就","py":"yídàn ... jiù","en":"once (something happens), then","hsk":6,
+     "use":"Marks a turning point that, once reached, brings a serious or lasting result. Common in speech and writing. Different from 一……就 (as soon as), which links two events in quick succession. 一旦 is about a possible future moment, often a risk.",
+     "pattern":"一旦 + condition，(subject) 就 + result",
+     "items":[
+      {"zh":"习惯{一旦}养成，{就}很难改了。","py":"Xíguàn {yídàn} yǎngchéng, {jiù} hěn nán gǎi le.","en":"Once a habit has formed, it's hard to change.","hsk":6},
+      {"zh":"数据{一旦}泄露，{就}再也收不回来了。","py":"Shùjù {yídàn} xièlòu, {jiù} zài yě shōu bu huílái le.","en":"Once data has leaked, you can never get it back.","hsk":6},
+      {"zh":"{一旦}签了合同，你{就}不能随便退租了。","py":"{Yídàn} qiān le hétong, nǐ {jiù} bù néng suíbiàn tuì zū le.","en":"Once you've signed the contract, you can't just end the lease whenever you like.","hsk":6},
+      {"zh":"信任{一旦}失去，{就}需要很长时间才能重建。","py":"Xìnrèn {yídàn} shīqù, {jiù} xūyào hěn cháng shíjiān cái néng chóngjiàn.","en":"Once trust is lost, it takes a long time to rebuild.","hsk":7}
+     ]},
+    {"id":"bingfei","zh":"并非……而是","py":"bìngfēi ... ér shì","en":"it's not (as you might think) A, but B","hsk":7,
+     "use":"Corrects a likely assumption: not A, but B. Formal and educated speech, stronger than everyday 不是……而是. 并 adds the sense 'contrary to what you might expect'.",
+     "pattern":"并非 + A，而是 + B",
+     "items":[
+      {"zh":"我离开那家公司{并非}因为钱，{而是}因为不认同它的方向。","py":"Wǒ líkāi nà jiā gōngsī {bìngfēi} yīnwèi qián, {ér shì} yīnwèi bú rèntóng tā de fāngxiàng.","en":"I didn't leave that company for the money, but because I didn't agree with its direction.","hsk":7},
+      {"zh":"他{并非}不想帮忙，{而是}真的抽不出时间。","py":"Tā {bìngfēi} bù xiǎng bāngmáng, {ér shì} zhēn de chōu bu chū shíjiān.","en":"It's not that he doesn't want to help, he genuinely can't find the time.","hsk":7},
+      {"zh":"艺术的价值{并非}在于价格，{而是}在于它让人看到了什么。","py":"Yìshù de jiàzhí {bìngfēi} zàiyú jiàgé, {ér shì} zàiyú tā ràng rén kàndào le shénme.","en":"The value of art lies not in its price but in what it lets people see.","hsk":8},
+      {"zh":"问题{并非}出在技术上，{而是}出在沟通上。","py":"Wèntí {bìngfēi} chū zài jìshù shang, {ér shì} chū zài gōutōng shang.","en":"The problem isn't the technology, it's the communication.","hsk":7}
      ]}
   ],
   "turns": [

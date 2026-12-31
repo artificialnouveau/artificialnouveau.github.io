@@ -199,3 +199,10 @@ audio { height: 36px; }
   h1 { font-size: 23px; }
   .hub-intro { flex-direction: column; align-items: flex-start; }
 }
+.q-src { font-size: 20px; padding: 8px 12px; margin-bottom: 10px; background: #fffdf6; border: 2px dashed var(--ink); border-radius: 10px; }
+.read-text { font-size: 20px; line-height: 1.7; }
+.read-text .zhp .py { font-size: .7em; }
+.hub-tabs { margin-top: 22px; }
+.hub-tabs .tab { font-size: 15px; padding: 9px 16px; }
+.err-list .plain { color: var(--muted); font-family: var(--zh); }
+.pre .zh, .pre .py { white-space: pre-line; }

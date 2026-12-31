@@ -1,0 +1,957 @@
+{
+  "_about": "Read, retell, compress: twenty short original texts (news report, opinion column, museum text, science explainer, policy notice, essay) to read, retell in your own words and then compress into one sentence, each with a model one-sentence summary. Three ways: a sentence plus three natural alternative ways to say the same thing (active or 被, 把 or plain, chengyu or plain, formal or spoken). hsk is the HSK 3.0 level (1 to 9).",
+  "texts": [
+    {
+      "id": "ai-museum",
+      "title_zh": "当人工智能走进美术馆",
+      "title_py": "Dāng réngōng zhìnéng zǒujìn měishùguǎn",
+      "title_en": "When artificial intelligence enters the museum",
+      "hsk": 8,
+      "zh": "本展厅展出的二十件作品，均由艺术家与人工智能系统共同完成。创作过程中，艺术家先向系统输入大量手稿和笔记，再从系统生成的数千幅图像中挑选、修改，最终定稿。展览试图提出一个问题：当机器参与创作时，作者究竟是谁？策展人并不打算给出答案，而是希望观众在作品前停下脚步，思考人与工具之间日益模糊的界线。",
+      "py": "Běn zhǎntīng zhǎnchū de èrshí jiàn zuòpǐn, jūn yóu yìshùjiā yǔ réngōng zhìnéng xìtǒng gòngtóng wánchéng. Chuàngzuò guòchéng zhōng, yìshùjiā xiān xiàng xìtǒng shūrù dàliàng shǒugǎo hé bǐjì, zài cóng xìtǒng shēngchéng de shù qiān fú túxiàng zhōng tiāoxuǎn, xiūgǎi, zuìzhōng dìnggǎo. Zhǎnlǎn shìtú tíchū yí gè wèntí: dāng jīqì cānyù chuàngzuò shí, zuòzhě jiūjìng shì shuí? Cèzhǎnrén bìng bù dǎsuàn gěichū dá'àn, érshì xīwàng guānzhòng zài zuòpǐn qián tíngxià jiǎobù, sīkǎo rén yǔ gōngjù zhījiān rìyì móhú de jièxiàn.",
+      "en": "The twenty works in this gallery were all made jointly by artists and an artificial intelligence system. During the process, the artists first fed the system large numbers of sketches and notes, then selected and reworked images from the thousands it generated before settling on the final version. The exhibition tries to raise one question: when a machine takes part in making art, who exactly is the author? The curators do not intend to give an answer. Instead they hope visitors will pause in front of the works and think about the increasingly blurred line between people and their tools.",
+      "summary": "这个展览展出人和AI合作的作品，让观众思考机器参与创作时谁才是作者。",
+      "summarypy": "Zhège zhǎnlǎn zhǎnchū rén hé AI hézuò de zuòpǐn, ràng guānzhòng sīkǎo jīqì cānyù chuàngzuò shí shuí cái shì zuòzhě.",
+      "summaryen": "This exhibition shows works made by people together with AI and asks visitors to consider who the author is when a machine helps create."
+    },
+    {
+      "id": "dutch-housing",
+      "title_zh": "荷兰住房短缺持续加剧",
+      "title_py": "Hélán zhùfáng duǎnquē chíxù jiājù",
+      "title_en": "The Dutch housing shortage keeps getting worse",
+      "hsk": 7,
+      "zh": "据荷兰统计局最新数据，全国住房缺口已超过四十万套。在阿姆斯特丹、乌得勒支等大城市，年轻人平均要等十年以上才能租到社会住房。不少刚毕业的学生只好继续和父母同住，或者在郊区合租狭小的房间。政府计划在二〇三〇年前新建九十万套住房，但建筑成本上涨和审批程序缓慢，使这一目标面临巨大压力。",
+      "py": "Jù Hélán Tǒngjìjú zuìxīn shùjù, quánguó zhùfáng quēkǒu yǐ chāoguò sìshíwàn tào. Zài Āmǔsītèdān, Wūdélèzhī děng dàchéngshì, niánqīngrén píngjūn yào děng shínián yǐshàng cái néng zū dào shèhuì zhùfáng. Bùshǎo gāng bìyè de xuésheng zhǐhǎo jìxù hé fùmǔ tóng zhù, huòzhě zài jiāoqū hézū xiáxiǎo de fángjiān. Zhèngfǔ jìhuà zài èr líng sān líng nián qián xīnjiàn jiǔshí wàn tào zhùfáng, dàn jiànzhù chéngběn shàngzhǎng hé shěnpī chéngxù huǎnmàn, shǐ zhè yí mùbiāo miànlín jùdà yālì.",
+      "en": "According to the latest figures from Statistics Netherlands, the national housing shortfall has passed four hundred thousand homes. In big cities such as Amsterdam and Utrecht, young people wait more than ten years on average for social housing. Many recent graduates have no choice but to keep living with their parents or to share cramped rooms in the suburbs. The government plans to build nine hundred thousand new homes before 2030, but rising construction costs and slow approval procedures are putting that target under heavy pressure.",
+      "summary": "荷兰住房缺口超过四十万套，政府的建房目标因成本和审批问题而难以实现。",
+      "summarypy": "Hélán zhùfáng quēkǒu chāoguò sìshíwàn tào, zhèngfǔ de jiànfáng mùbiāo yīn chéngběn hé shěnpī wèntí ér nányǐ shíxiàn.",
+      "summaryen": "The Dutch housing shortfall exceeds four hundred thousand homes, and costs and approvals make the government's building target hard to reach."
+    },
+    {
+      "id": "cycling-city",
+      "title_zh": "自行车如何塑造一座城市",
+      "title_py": "Zìxíngchē rúhé sùzào yízuò chéngshì",
+      "title_en": "How the bicycle shapes a city",
+      "hsk": 6,
+      "zh": "在荷兰，自行车不仅是交通工具，更是城市规划的出发点。上世纪七十年代，交通事故频发，大批市民走上街头，要求把道路还给行人和骑车的人。此后，各地政府修建了大量独立的自行车道，并限制汽车进入市中心。如今，阿姆斯特丹的自行车数量已超过居民人数。这个例子说明，城市的面貌并非天生如此，而是公共选择的结果。",
+      "py": "Zài Hélán, zìxíngchē bùjǐn shì jiāotōng gōngjù, gèng shì chéngshì guīhuà de chūfādiǎn. Shàng shìjì qīshí niándài, jiāotōng shìgù pínfā, dàpī shìmín zǒushàng jiētóu, yāoqiú bǎ dàolù huángěi xíngrén hé qíchē de rén. Cǐhòu, gèdì zhèngfǔ xiūjiàn le dàliàng dúlì de zìxíngchē dào, bìng xiànzhì qìchē jìnrù shìzhōngxīn. Rújīn, Āmǔsītèdān de zìxíngchē shùliàng yǐ chāoguò jūmín rénshù. Zhège lìzi shuōmíng, chéngshì de miànmào bìngfēi tiānshēng rúcǐ, érshì gōnggòng xuǎnzé de jiéguǒ.",
+      "en": "In the Netherlands the bicycle is not just a means of transport but the starting point of urban planning. In the 1970s, after a wave of traffic accidents, crowds of residents took to the streets demanding that the roads be given back to pedestrians and cyclists. Since then local governments have built large numbers of separate cycle paths and limited car access to city centres. Today Amsterdam has more bicycles than inhabitants. The example shows that the face of a city is not simply given by nature but is the result of public choices.",
+      "summary": "荷兰城市以自行车为中心，并非天生如此，而是七十年代以来市民抗议和政府规划的结果。",
+      "summarypy": "Hélán chéngshì yǐ zìxíngchē wèi zhōngxīn, bìngfēi tiānshēng rúcǐ, érshì qīshí niándài yǐlái shìmín kàngyì hé zhèngfǔ guīhuà de jiéguǒ.",
+      "summaryen": "Dutch cities are not naturally built around the bicycle: that is the result of protests and planning since the 1970s."
+    },
+    {
+      "id": "climate-water",
+      "title_zh": "海平面上升与荷兰的应对",
+      "title_py": "Hǎipíngmiàn shàngshēng yǔ Hélán de yìngduì",
+      "title_en": "Rising sea levels and the Dutch response",
+      "hsk": 7,
+      "zh": "荷兰约有四分之一的国土低于海平面，因此防洪一直是国家的头等大事。随着全球气候变暖，海平面上升的速度正在加快。过去，荷兰人的思路是把堤坝越修越高。近年来，工程师们开始尝试另一种办法：给河流留出空间，让洪水在可控的区域内自然漫溢。这种与水共存的理念，正在被越来越多的沿海国家借鉴。",
+      "py": "Hélán yuē yǒu sìfēn zhīyī de guótǔ dīyú hǎipíngmiàn, yīncǐ fánghóng yìzhí shì guójiā de tóuděng dàshì. Suízhe quánqiú qìhòu biànnuǎn, hǎipíngmiàn shàngshēng de sùdù zhèngzài jiākuài. Guòqù, Hélánrén de sīlù shì bǎ dībà yuè xiū yuè gāo. Jìnniánlái, gōngchéngshīmen kāishǐ chángshì lìng yìzhǒng bànfǎ: gěi héliú liúchū kōngjiān, ràng hóngshuǐ zài kěkòng de qūyù nèi zìrán mànyì. Zhèzhǒng yǔ shuǐ gòngcún de lǐniàn, zhèngzài bèi yuèláiyuè duō de yánhǎi guójiā jièjiàn.",
+      "en": "About a quarter of the Netherlands lies below sea level, so flood protection has always been a top national priority. As the climate warms, sea levels are rising faster. In the past the Dutch approach was to build the dikes higher and higher. In recent years engineers have started trying something else: leaving room for rivers so that floodwater can spread naturally within controlled areas. This idea of living with water is being adopted by more and more coastal countries.",
+      "summary": "面对海平面上升，荷兰从加高堤坝转向给河流留空间，这一理念正被他国借鉴。",
+      "summarypy": "Miànduì hǎipíngmiàn shàngshēng, Hélán cóng jiāgāo dībà zhuǎnxiàng gěi héliú liú kōngjiān, zhè yì lǐniàn zhèng bèi tāguó jièjiàn.",
+      "summaryen": "Facing rising seas, the Netherlands has shifted from raising dikes to giving rivers room, an approach other countries are adopting."
+    },
+    {
+      "id": "remote-work",
+      "title_zh": "远程办公不是万能的",
+      "title_py": "Yuǎnchéng bàngōng bú shì wànnéng de",
+      "title_en": "Remote work is not a cure-all",
+      "hsk": 7,
+      "zh": "疫情过后，许多公司保留了远程办公的制度，员工也普遍欢迎这种灵活的安排。然而，在我看来，远程办公的代价常常被低估。年轻员工失去了在走廊里向前辈请教的机会，团队之间的信任也更难建立。我并不是主张大家回到每天通勤的日子，而是认为，企业应当认真思考：哪些工作必须面对面完成，哪些可以放心地交给屏幕。",
+      "py": "Yìqíng guòhòu, xǔduō gōngsī bǎoliú le yuǎnchéng bàngōng de zhìdù, yuángōng yě pǔbiàn huānyíng zhèzhǒng línghuó de ānpái. Rán'ér, zài wǒ kànlái, yuǎnchéng bàngōng de dàijià chángcháng bèi dīgū. Niánqīng yuángōng shīqù le zài zǒuláng lǐ xiàng qiánbèi qǐngjiào de jīhuì, tuánduì zhījiān de xìnrèn yě gèng nán jiànlì. Wǒ bìng bú shì zhǔzhāng dàjiā huídào měitiān tōngqín de rìzi, érshì rènwéi, qǐyè yīngdāng rènzhēn sīkǎo: nǎxiē gōngzuò bìxū miànduìmiàn wánchéng, nǎxiē kěyǐ fàngxīn de jiāogěi píngmù.",
+      "en": "After the pandemic many companies kept remote working, and staff have generally welcomed the flexibility. In my view, however, the costs of remote work are often underestimated. Young employees lose the chance to ask senior colleagues for advice in the corridor, and trust between teams is harder to build. I am not arguing that everyone should go back to commuting every day. Rather, companies should think seriously about which work has to be done face to face and which can safely be left to a screen.",
+      "summary": "作者认为远程办公的代价被低估了，企业应想清楚哪些工作必须面对面完成。",
+      "summarypy": "Zuòzhě rènwéi yuǎnchéng bàngōng de dàijià bèi dīgū le, qǐyè yīng xiǎng qīngchu nǎxiē gōngzuò bìxū miànduìmiàn wánchéng.",
+      "summaryen": "The author argues that the costs of remote work are underestimated and companies should decide which work must be done in person."
+    },
+    {
+      "id": "adult-learners",
+      "title_zh": "成年人学外语的优势",
+      "title_py": "Chéngniánrén xué wàiyǔ de yōushì",
+      "title_en": "The advantages adults have in learning languages",
+      "hsk": 6,
+      "zh": "人们常说，学外语越早越好，成年人很难学好一门新的语言。这种说法只对了一半。儿童的发音的确更容易接近母语者，但成年人拥有更强的理解力、更丰富的经验和更明确的目标。他们能够有意识地分析语法，也懂得利用各种学习方法。真正阻碍成年人进步的，往往不是年龄，而是害怕犯错的心理。",
+      "py": "Rénmen cháng shuō, xué wàiyǔ yuè zǎo yuè hǎo, chéngniánrén hěn nán xuéhǎo yìmén xīn de yǔyán. Zhèzhǒng shuōfǎ zhǐ duì le yíbàn. Értóng de fāyīn díquè gèng róngyì jiējìn mǔyǔzhě, dàn chéngniánrén yōngyǒu gèng qiáng de lǐjiělì, gèng fēngfù de jīngyàn hé gèng míngquè de mùbiāo. Tāmen nénggòu yǒu yìshí de fēnxī yǔfǎ, yě dǒngde lìyòng gèzhǒng xuéxí fāngfǎ. Zhēnzhèng zǔ'ài chéngniánrén jìnbù de, wǎngwǎng bú shì niánlíng, érshì hàipà fàncuò de xīnlǐ.",
+      "en": "People often say that the earlier you learn a foreign language the better, and that adults find it hard to master a new one. That is only half true. Children do find it easier to sound like native speakers, but adults have stronger comprehension, richer experience and clearer goals. They can analyse grammar consciously and know how to use all kinds of learning methods. What really holds adults back is usually not age but the fear of making mistakes.",
+      "summary": "成年人学外语有理解力和目标上的优势，真正的障碍往往是怕犯错的心理。",
+      "summarypy": "Chéngniánrén xué wàiyǔ yǒu lǐjiělì hé mùbiāo shàng de yōushì, zhēnzhèng de zhàng'ài wǎngwǎng shì pà fàncuò de xīnlǐ.",
+      "summaryen": "Adults have advantages in comprehension and goals when learning languages, and the real obstacle is usually fear of mistakes."
+    },
+    {
+      "id": "home-care-notice",
+      "title_zh": "关于扩大居家养老服务的通知",
+      "title_py": "Guānyú kuòdà jūjiā yǎnglǎo fúwù de tōngzhī",
+      "title_en": "Notice on expanding home care for older residents",
+      "hsk": 7,
+      "zh": "为帮助老年人在熟悉的环境中安度晚年，本市自下月起扩大居家养老服务范围。凡年满七十五岁、独自居住的市民，均可申请每周两次的上门护理和送餐服务，费用由市政府全额承担。申请人需携带身份证件及医生证明，前往所在社区的服务中心办理，家属也可代为申请。如有疑问，请拨打市政服务热线咨询。",
+      "py": "Wèi bāngzhù lǎoniánrén zài shúxī de huánjìng zhōng āndùwǎnnián, běnshì zì xià yuè qǐ kuòdà jūjiā yǎnglǎo fúwù fànwéi. Fán niánmǎn qīshíwǔ suì, dúzì jūzhù de shìmín, jūn kě shēnqǐng měizhōu liǎngcì de shàngmén hùlǐ hé sòng cān fúwù, fèiyòng yóu shìzhèngfǔ quán'é chéngdān. Shēnqǐngrén xū xiédài shēnfèn zhèngjiàn jí yīshēng zhèngmíng, qiánwǎng suǒzài shèqū de fúwù zhōngxīn bànlǐ, jiāshǔ yě kě dàiwéi shēnqǐng. Rú yǒu yíwèn, qǐng bōdǎ shìzhèng fúwù rèxiàn zīxún.",
+      "en": "To help older people spend their later years in familiar surroundings, the city will expand its home care service from next month. All residents aged seventy-five or over who live alone may apply for home nursing visits and meal delivery twice a week, with the full cost covered by the city. Applicants should bring proof of identity and a doctor's statement to their local community service centre. Family members may also apply on their behalf. For questions, please call the municipal service line.",
+      "summary": "本市下月起为七十五岁以上独居老人提供每周两次上门护理和送餐服务。",
+      "summarypy": "Běnshì xià yuè qǐ wèi qīshíwǔ suì yǐshàng dújū lǎorén tígōng měizhōu liǎngcì shàngmén hùlǐ hé sòng cān fúwù.",
+      "summaryen": "From next month the city offers home nursing and meal delivery twice a week to residents over seventy-five who live alone."
+    },
+    {
+      "id": "why-sleep",
+      "title_zh": "我们为什么需要睡眠",
+      "title_py": "Wǒmen wèishénme xūyào shuìmián",
+      "title_en": "Why we need sleep",
+      "hsk": 6,
+      "zh": "科学家发现，睡眠并不只是让身体休息。在深度睡眠阶段，大脑会清除白天积累的代谢废物，同时把短期记忆整理成长期记忆。长期睡眠不足的人，不仅注意力下降、情绪容易波动，患心血管疾病和抑郁症的风险也会明显增加。专家建议，成年人每晚应保证七到九个小时的睡眠，并尽量在固定的时间上床。",
+      "py": "Kēxuéjiā fāxiàn, shuìmián bìng bù zhǐshì ràng shēntǐ xiūxi. Zài shēndù shuìmián jiēduàn, dànǎo huì qīngchú báitiān jīlěi de dàixiè fèiwù, tóngshí bǎ duǎnqī jìyì zhěnglǐ chéng chángqī jìyì. Chángqī shuìmián bùzú de rén, bùjǐn zhùyìlì xiàjiàng, qíngxù róngyì bōdòng, huàn xīnxuèguǎn jíbìng hé yìyùzhèng de fēngxiǎn yě huì míngxiǎn zēngjiā. Zhuānjiā jiànyì, chéngniánrén měiwǎn yīng bǎozhèng qī dào jiǔgè xiǎoshí de shuìmián, bìng jǐnliàng zài gùdìng de shíjiān shàngchuáng.",
+      "en": "Scientists have found that sleep is not just a way for the body to rest. During deep sleep the brain clears away metabolic waste built up during the day and turns short-term memories into long-term ones. People who are chronically short of sleep not only lose concentration and become moody, they also face a clearly higher risk of heart disease and depression. Experts advise adults to get seven to nine hours of sleep a night and to go to bed at a fixed time as far as possible.",
+      "summary": "睡眠能清理大脑、巩固记忆，长期缺觉会增加患病风险，成年人每晚需七到九小时。",
+      "summarypy": "Shuìmián néng qīnglǐ dànǎo, gǒnggù jìyì, chángqī quē jiào huì zēngjiā huànbìng fēngxiǎn, chéngniánrén měiwǎn xū qī dào jiǔ xiǎoshí.",
+      "summaryen": "Sleep clears the brain and consolidates memory, lack of sleep raises disease risk, and adults need seven to nine hours a night."
+    },
+    {
+      "id": "ai-jobs",
+      "title_zh": "人工智能将如何影响就业",
+      "title_py": "Réngōng zhìnéng jiāng rúhé yǐngxiǎng jiùyè",
+      "title_en": "How artificial intelligence will affect jobs",
+      "hsk": 7,
+      "zh": "一份最新研究报告指出，未来十年内，约有三成的办公室工作将受到生成式人工智能的影响。报告认为，受冲击最大的并非体力劳动者，而是从事翻译、客服和基础编程的白领。不过，研究人员同时强调，技术取代的往往是具体任务，而不是整个职业。能否及时学习新技能，将决定劳动者是被淘汰，还是借助工具提高效率。",
+      "py": "Yífèn zuìxīn yánjiū bàogào zhǐchū, wèilái shínián nèi, yuē yǒu sānchéng de bàngōngshì gōngzuò jiāng shòudào shēngchéngshì réngōng zhìnéng de yǐngxiǎng. Bàogào rènwéi, shòu chōngjī zuìdà de bìngfēi tǐlì láodòngzhě, érshì cóngshì fānyì, kèfú hé jīchǔ biānchéng de báilǐng. Búguò, yánjiū rényuán tóngshí qiángdiào, jìshù qǔdài de wǎngwǎng shì jùtǐ rènwù, ér bú shì zhěnggè zhíyè. Néngfǒu jíshí xuéxí xīn jìnéng, jiāng juédìng láodòngzhě shì bèi táotài, háishi jièzhù gōngjù tígāo xiàolǜ.",
+      "en": "A new research report says that within the next ten years about thirty percent of office jobs will be affected by generative artificial intelligence. According to the report, the hardest hit will not be manual workers but white-collar staff in translation, customer service and basic programming. The researchers stress, however, that technology usually replaces specific tasks rather than whole professions. Whether workers learn new skills in time will decide if they are pushed out or use the tools to become more productive.",
+      "summary": "报告称AI将影响三成办公室工作，白领受冲击最大，关键在于能否及时学新技能。",
+      "summarypy": "Bàogào chēng AI jiāng yǐngxiǎng sānchéng bàngōngshì gōngzuò, báilǐng shòu chōngjī zuìdà, guānjiàn zàiyú néngfǒu jíshí xué xīn jìnéng.",
+      "summaryen": "A report says AI will affect thirty percent of office jobs, white-collar staff most of all, and learning new skills in time is key."
+    },
+    {
+      "id": "dutch-directness",
+      "title_zh": "荷兰式的直率",
+      "title_py": "Hélán shì de zhíshuài",
+      "title_en": "Dutch-style directness",
+      "hsk": 6,
+      "zh": "刚到荷兰的外国人，常常被当地人的直率吓一跳。同事会当面说你的方案不行，邻居会直接提醒你垃圾放错了地方。起初我也觉得这很不礼貌，后来才慢慢明白，在荷兰人看来，绕弯子反而是浪费对方的时间，甚至是不信任的表现。说到底，直率和礼貌并不矛盾，只是不同文化对尊重的理解不一样罢了。",
+      "py": "Gāng dào Hélán de wàiguórén, chángcháng bèi dāngdìrén de zhíshuài xiàyítiào. Tóngshì huì dāngmiàn shuō nǐ de fāng'àn bù xíng, línjū huì zhíjiē tíxǐng nǐ lājī fàngcuò le dìfang. Qǐchū wǒ yě juéde zhè hěn bù lǐmào, hòulái cái mànmàn míngbai, zài Hélánrén kànlái, ràowānzi fǎn'ér shì làngfèi duìfāng de shíjiān, shènzhì shì bú xìnrèn de biǎoxiàn. Shuōdàodǐ, zhíshuài hé lǐmào bìng bù máodùn, zhǐshì bùtóng wénhuà duì zūnzhòng de lǐjiě bù yíyàng bàle.",
+      "en": "Foreigners who have just arrived in the Netherlands are often startled by how direct the locals are. A colleague will tell you to your face that your plan does not work, and a neighbour will simply point out that you put your rubbish in the wrong place. At first I also found this rude. Only later did I slowly understand that to the Dutch, beating around the bush wastes the other person's time and can even be a sign of distrust. In the end, directness and politeness do not contradict each other. Different cultures just understand respect differently.",
+      "summary": "荷兰人的直率并非不礼貌，而是另一种对尊重的理解，绕弯子在他们看来是浪费时间。",
+      "summarypy": "Hélánrén de zhíshuài bìngfēi bù lǐmào, érshì lìng yìzhǒng duì zūnzhòng de lǐjiě, ràowānzi zài tāmen kànlái shì làngfèi shíjiān.",
+      "summaryen": "Dutch directness is not rudeness but another understanding of respect, and to them beating around the bush wastes time."
+    },
+    {
+      "id": "restitution",
+      "title_zh": "殖民时期文物该不该归还",
+      "title_py": "Zhímín shíqī wénwù gāi bù gāi guīhuán",
+      "title_en": "Should colonial-era objects be returned",
+      "hsk": 8,
+      "zh": "近年来，欧洲多家博物馆开始重新审视馆藏中来自殖民时期的文物。荷兰政府已同意将数百件文物归还给印度尼西亚和斯里兰卡。支持者认为，这是正视历史、修复关系的必要一步。反对者则担心，一旦开了先例，博物馆的收藏将面临大规模流失。争论的核心其实在于：文化遗产究竟属于收藏它的人，还是创造它的民族。",
+      "py": "Jìnniánlái, Ōuzhōu duōjiā bówùguǎn kāishǐ chóngxīn shěnshì guǎncáng zhōng láizì zhímín shíqī de wénwù. Hélán zhèngfǔ yǐ tóngyì jiāng shùbǎi jiàn wénwù guīhuángěi Yìndùníxīyà hé Sīlǐlánkǎ. Zhīchízhě rènwéi, zhè shì zhèngshì lìshǐ, xiūfù guānxi de bìyào yíbù. Fǎnduìzhě zé dānxīn, yídàn kāi le xiānlì, bówùguǎn de shōucáng jiāng miànlín dàguīmó liúshī. Zhēnglùn de héxīn qíshí zàiyú: wénhuà yíchǎn jiūjìng shǔyú shōucáng tā de rén, háishi chuàngzào tā de mínzú.",
+      "en": "In recent years many European museums have begun to re-examine objects in their collections that date from the colonial period. The Dutch government has agreed to return several hundred objects to Indonesia and Sri Lanka. Supporters see this as a necessary step towards facing history and repairing relations. Opponents worry that once a precedent is set, museums will lose their collections on a large scale. The heart of the debate is really this: does cultural heritage belong to those who hold it, or to the people who created it?",
+      "summary": "荷兰归还殖民时期文物引发争论，核心是文化遗产应属于收藏者还是创造者。",
+      "summarypy": "Hélán guīhuán zhímín shíqī wénwù yǐnfā zhēnglùn, héxīn shì wénhuà yíchǎn yīng shǔyú shōucángzhě háishi chuàngzàozhě.",
+      "summaryen": "The Dutch return of colonial-era objects has sparked debate over whether heritage belongs to its holders or its creators."
+    },
+    {
+      "id": "phones-school",
+      "title_zh": "学校该不该禁止手机",
+      "title_py": "Xuéxiào gāi bù gāi jìnzhǐ shǒujī",
+      "title_en": "Should schools ban phones",
+      "hsk": 6,
+      "zh": "越来越多的荷兰学校规定，学生上课期间必须把手机交给老师保管。家长们对此看法不一。有人认为这能帮助孩子集中注意力，减少网络欺凌。也有人担心，完全禁止只会让孩子失去学习自我管理的机会。依我看，与其一味禁止，不如教会孩子如何合理使用科技，毕竟他们将来要生活在一个离不开屏幕的世界里。",
+      "py": "Yuèláiyuè duō de Hélán xuéxiào guīdìng, xuésheng shàngkè qījiān bìxū bǎ shǒujī jiāogěi lǎoshī bǎoguǎn. Jiāzhǎngmen duìcǐ kànfǎ bù yī. Yǒurén rènwéi zhè néng bāngzhù háizi jízhōng zhùyìlì, jiǎnshǎo wǎngluò qīlíng. Yě yǒurén dānxīn, wánquán jìnzhǐ zhǐ huì ràng háizi shīqù xuéxí zìwǒ guǎnlǐ de jīhuì. Yī wǒ kàn, yǔqí yíwèi jìnzhǐ, bùrú jiàohuì háizi rúhé hélǐ shǐyòng kējì, bìjìng tāmen jiānglái yào shēnghuó zài yí gè líbùkāi píngmù de shìjiè lǐ.",
+      "en": "More and more Dutch schools require pupils to hand their phones to the teacher during lessons. Parents are divided. Some think it helps children concentrate and reduces online bullying. Others worry that a total ban only takes away children's chance to learn self-control. In my view, rather than simply banning phones, we should teach children how to use technology sensibly. After all, they will grow up in a world that cannot do without screens.",
+      "summary": "对学校禁止手机，家长意见不一，作者认为教孩子合理使用比一味禁止更好。",
+      "summarypy": "Duì xuéxiào jìnzhǐ shǒujī, jiāzhǎng yìjiàn bù yī, zuòzhě rènwéi jiào háizi hélǐ shǐyòng bǐ yíwèi jìnzhǐ gènghǎo.",
+      "summaryen": "Parents disagree about phone bans in schools, and the author thinks teaching sensible use is better than banning."
+    },
+    {
+      "id": "arts-cuts",
+      "title_zh": "文化预算削减引发抗议",
+      "title_py": "Wénhuà yùsuàn xuējiǎn yǐnfā kàngyì",
+      "title_en": "Cuts to the culture budget spark protests",
+      "hsk": 7,
+      "zh": "政府宣布削减文化预算后，全国各地的艺术家、剧团和小型展览空间纷纷发起抗议。他们指出，许多机构本来就靠微薄的补贴维持运营，一旦资金减少，首先受影响的将是年轻艺术家和实验性项目。政府方面则表示，在财政紧张的情况下，各部门都必须共同分担压力。这场争论再次引发人们思考：艺术到底是公共产品，还是个人爱好。",
+      "py": "Zhèngfǔ xuānbù xuējiǎn wénhuà yùsuàn hòu, quánguó gèdì de yìshùjiā, jùtuán hé xiǎoxíng zhǎnlǎn kōngjiān fēnfēn fāqǐ kàngyì. Tāmen zhǐchū, xǔduō jīgòu běnlái jiù kào wēibó de bǔtiē wéichí yùnyíng, yídàn zījīn jiǎnshǎo, shǒuxiān shòu yǐngxiǎng de jiāng shì niánqīng yìshùjiā hé shíyànxìng xiàngmù. Zhèngfǔ fāngmiàn zé biǎoshì, zài cáizhèng jǐnzhāng de qíngkuàng xià, gè bùmén dōu bìxū gòngtóng fēndān yālì. Zhèchǎng zhēnglùn zàicì yǐnfā rénmen sīkǎo: yìshù dàodǐ shì gōnggòng chǎnpǐn, háishi gèrén àihào.",
+      "en": "After the government announced cuts to the culture budget, artists, theatre companies and small exhibition spaces across the country launched protests. They point out that many institutions already survive on meagre subsidies, and that if funding falls, young artists and experimental projects will be hit first. The government says that with public finances under strain, every ministry must share the burden. The dispute has once again made people ask whether art is a public good or a private hobby.",
+      "summary": "文化预算削减引发艺术界抗议，也让人重新思考艺术是公共产品还是个人爱好。",
+      "summarypy": "Wénhuà yùsuàn xuējiǎn yǐnfā yìshùjiè kàngyì, yě ràng rén chóngxīn sīkǎo yìshù shì gōnggòng chǎnpǐn háishi gèrén àihào.",
+      "summaryen": "Culture budget cuts have sparked protests and renewed the question of whether art is a public good or a private hobby."
+    },
+    {
+      "id": "three-languages",
+      "title_zh": "在三种语言之间长大",
+      "title_py": "Zài sānzhǒng yǔyán zhījiān zhǎngdà",
+      "title_en": "Growing up between three languages",
+      "hsk": 6,
+      "zh": "我的女儿在荷兰出生，在家跟我说中文，跟她爸爸说英语，在学校说荷兰语。小时候她常常把三种语言混在一起，说出一些谁也听不懂的句子，亲戚们担心她会哪种都说不好。事实证明，这种担心是多余的。如今她能在不同语言之间自由切换，还经常帮我翻译学校的通知。对她来说，多种语言不是负担，而是看世界的几扇窗户。",
+      "py": "Wǒ de nǚ'ér zài Hélán chūshēng, zàijiā gēn wǒ shuō Zhōngwén, gēn tā bàba shuō Yīngyǔ, zài xuéxiào shuō Hélányǔ. Xiǎoshíhou tā chángcháng bǎ sānzhǒng yǔyán hùn zài yìqǐ, shuōchū yìxiē shuí yě tīngbùdǒng de jùzi, qīnqimen dānxīn tā huì nǎ zhǒng dōu shuō bù hǎo. Shìshí zhèngmíng, zhèzhǒng dānxīn shì duōyú de. Rújīn tā néng zài bùtóng yǔyán zhījiān zìyóu qièhuàn, hái jīngcháng bāng wǒ fānyì xuéxiào de tōngzhī. Duì tā láishuō, duōzhǒng yǔyán bú shì fùdān, érshì kàn shìjiè de jǐshàn chuānghu.",
+      "en": "My daughter was born in the Netherlands. At home she speaks Chinese with me and English with her father, and at school she speaks Dutch. When she was little she often mixed the three languages into sentences nobody could follow, and relatives worried she would end up speaking none of them well. That worry turned out to be unfounded. Now she switches freely between languages and often translates school letters for me. For her, several languages are not a burden but several windows on the world.",
+      "summary": "作者的女儿从小在三种语言中长大，亲戚的担心没有成真，多种语言反而成了她看世界的窗户。",
+      "summarypy": "Zuòzhě de nǚ'ér cóngxiǎo zài sānzhǒng yǔyán zhōng zhǎngdà, qīnqi de dānxīn méiyǒu chéngzhēn, duōzhǒng yǔyán fǎn'ér chéngle tā kàn shìjiè de chuānghu.",
+      "summaryen": "The author's daughter grew up with three languages, the relatives' fears did not come true, and the languages became her windows on the world."
+    },
+    {
+      "id": "urban-heat",
+      "title_zh": "城市热岛效应",
+      "title_py": "Chéngshì rèdǎo xiàoyìng",
+      "title_en": "The urban heat island effect",
+      "hsk": 7,
+      "zh": "夏天，大城市的气温往往比周边农村高出好几度，这就是所谓的城市热岛效应。原因主要有三个：大面积的柏油路和建筑会吸收并储存热量，空调和汽车不断排放废热，而绿地和水面又相对较少。为了给城市降温，鹿特丹等城市开始推广屋顶绿化，把停车场改造成小公园。这些措施成本不高，却能明显改善居民的生活质量。",
+      "py": "Xiàtiān, dàchéngshì de qìwēn wǎngwǎng bǐ zhōubiān nóngcūn gāochū hǎo jǐdù, zhè jiùshì suǒwèi de chéngshì rèdǎo xiàoyìng. Yuányīn zhǔyào yǒu sāngè: dàmiànjī de bǎiyóulù hé jiànzhù huì xīshōu bìng chǔcún rèliàng, kōngtiáo hé qìchē búduàn páifàng fèi rè, ér lǜdì hé shuǐmiàn yòu xiāngduì jiào shǎo. Wèile gěi chéngshì jiàngwēn, Lùtèdān děng chéngshì kāishǐ tuīguǎng wūdǐng lǜhuà, bǎ tíngchēchǎng gǎizào chéng xiǎo gōngyuán. Zhèxiē cuòshī chéngběn bù gāo, què néng míngxiǎn gǎishàn jūmín de shēnghuó zhìliàng.",
+      "en": "In summer big cities are often several degrees warmer than the surrounding countryside. This is the so-called urban heat island effect. There are three main causes: large areas of asphalt and buildings absorb and store heat, air conditioners and cars keep releasing waste heat, and there is relatively little green space and water. To cool down, cities such as Rotterdam have started promoting green roofs and turning car parks into small parks. These measures are cheap but noticeably improve residents' quality of life.",
+      "summary": "城市因柏油路多、废热多和绿地少而比农村热，屋顶绿化等低成本措施能有效降温。",
+      "summarypy": "Chéngshì yīn bǎiyóulù duō, fèi rè duō hé lǜdì shǎo ér bǐ nóngcūn rè, wūdǐng lǜhuà děng dīchéngběn cuòshī néng yǒuxiào jiàngwēn.",
+      "summaryen": "Cities are hotter than the countryside because of asphalt, waste heat and little greenery, and cheap measures like green roofs help."
+    },
+    {
+      "id": "burnout",
+      "title_zh": "职业倦怠不只是累",
+      "title_py": "Zhíyè juàndài bù zhǐshì lèi",
+      "title_en": "Burnout is more than tiredness",
+      "hsk": 7,
+      "zh": "职业倦怠并不是简单的疲劳。世界卫生组织将其描述为长期工作压力未能得到有效管理而导致的综合征，主要表现为精力耗尽、对工作产生抵触情绪以及工作效率下降。在荷兰，每五名员工中就有一人出现过类似症状。专家提醒，倦怠的根源往往在于工作环境，而不只是个人的抗压能力，因此单靠休假很难真正解决问题。",
+      "py": "Zhíyè juàndài bìng bú shì jiǎndān de píláo. Shìjiè Wèishēng Zǔzhī jiāng qí miáoshù wèi chángqī gōngzuò yālì wèinéng dédào yǒuxiào guǎnlǐ ér dǎozhì de zōnghézhēng, zhǔyào biǎoxiàn wèi jīnglì hàojìn, duì gōngzuò chǎnshēng dǐchù qíngxù yǐjí gōngzuò xiàolǜ xiàjiàng. Zài Hélán, měi wǔ míng yuángōng zhōng jiù yǒu yì rén chūxiàn guo lèisì zhèngzhuàng. Zhuānjiā tíxǐng, juàndài de gēnyuán wǎngwǎng zàiyú gōngzuò huánjìng, ér bù zhǐshì gèrén de kàngyā nénglì, yīncǐ dānkào xiūjià hěn nán zhēnzhèng jiějué wèntí.",
+      "en": "Burnout is not simply fatigue. The World Health Organization describes it as a syndrome resulting from chronic workplace stress that has not been successfully managed. Its main signs are exhaustion, resistance towards one's work and reduced effectiveness. In the Netherlands one in five employees has had similar symptoms. Experts warn that the roots of burnout usually lie in the work environment, not only in a person's resilience, so taking time off alone rarely solves the problem.",
+      "summary": "职业倦怠是长期工作压力造成的综合征，根源多在工作环境，光休假解决不了。",
+      "summarypy": "Zhíyè juàndài shì chángqī gōngzuò yālì zàochéng de zōnghézhēng, gēnyuán duō zài gōngzuò huánjìng, guāng xiūjià jiějué bù liǎo.",
+      "summaryen": "Burnout is a syndrome caused by chronic work stress, rooted mostly in the work environment, and time off alone will not fix it."
+    },
+    {
+      "id": "machine-translation",
+      "title_zh": "有了机器翻译，还要学外语吗",
+      "title_py": "Yǒu le jīqì fānyì, háiyào xué wàiyǔ ma",
+      "title_en": "With machine translation, do we still need to learn languages",
+      "hsk": 8,
+      "zh": "机器翻译的准确率越来越高，有人因此断言，学外语将变得毫无必要。这种看法未免过于乐观。语言不仅是传递信息的工具，更承载着一个民族的思维方式和情感习惯。翻译软件可以告诉你一个词的意思，却无法替你在饭桌上开一个恰到好处的玩笑，也无法让你真正走进另一种文化。从这个角度看，学习语言的价值不降反升。",
+      "py": "Jīqì fānyì de zhǔnquèlǜ yuèláiyuè gāo, yǒurén yīncǐ duànyán, xué wàiyǔ jiāng biànde háowú bìyào. Zhèzhǒng kànfǎ wèimiǎn guòyú lèguān. Yǔyán bùjǐn shì chuándì xìnxī de gōngjù, gèng chéngzài zhe yí gè mínzú de sīwéi fāngshì hé qínggǎn xíguàn. Fānyì ruǎnjiàn kěyǐ gàosu nǐ yí gè cí de yìsi, què wúfǎ tì nǐ zài fànzhuō shàng kāi yí gè qiàdàohǎochù de wánxiào, yě wúfǎ ràng nǐ zhēnzhèng zǒujìn lìng yìzhǒng wénhuà. Cóng zhège jiǎodù kàn, xuéxí yǔyán de jiàzhí bú jiàng fǎn shēng.",
+      "en": "Machine translation keeps getting more accurate, and some people therefore claim that learning foreign languages will become completely unnecessary. That view is rather too optimistic. Language is not only a tool for passing on information. It also carries a people's way of thinking and its emotional habits. Translation software can tell you what a word means, but it cannot make a well-timed joke for you at the dinner table, nor can it truly take you inside another culture. Seen this way, the value of learning a language is rising, not falling.",
+      "summary": "机器翻译无法代替人理解文化和情感，所以学外语的价值反而更高了。",
+      "summarypy": "Jīqì fānyì wúfǎ dàitì rén lǐjiě wénhuà hé qínggǎn, suǒyǐ xué wàiyǔ de jiàzhí fǎn'ér gèng gāo le.",
+      "summaryen": "Machine translation cannot replace a person's grasp of culture and emotion, so learning languages is worth even more."
+    },
+    {
+      "id": "food-waste",
+      "title_zh": "减少食物浪费从家里开始",
+      "title_py": "Jiǎnshǎo shíwù làngfèi cóng jiālǐ kāishǐ",
+      "title_en": "Cutting food waste starts at home",
+      "hsk": 6,
+      "zh": "据统计，荷兰家庭平均每人每年扔掉三十多公斤食物。为了改变这一现象，一些超市推出了临期食品折扣，还有年轻人开发了手机应用，让餐厅把当天卖不完的饭菜低价出售。环保组织表示，减少浪费最有效的办法其实很简单：按需购物，学会利用剩菜，并弄清楚最佳食用日期和食用截止日期有什么不同。",
+      "py": "Jù tǒngjì, Hélán jiātíng píngjūn měirén měinián rēngdiào sānshí duō gōngjīn shíwù. Wèile gǎibiàn zhè yí xiànxiàng, yìxiē chāoshì tuīchū le línqī shípǐn zhékòu, háiyǒu niánqīngrén kāifā le shǒujī yìngyòng, ràng cāntīng bǎ dàngtiān mài bù wán de fàncài dījià chūshòu. Huánbǎo zǔzhī biǎoshì, jiǎnshǎo làngfèi zuì yǒuxiào de bànfǎ qíshí hěn jiǎndān: àn xū gòuwù, xuéhuì lìyòng shèngcài, bìng nòng qīngchu zuìjiā shíyòng rìqī hé shíyòng jiézhǐ rìqī yǒu shénme bùtóng.",
+      "en": "According to statistics, Dutch households throw away more than thirty kilos of food per person a year. To change this, some supermarkets offer discounts on food close to its date, and young people have built phone apps that let restaurants sell leftover dishes cheaply at the end of the day. Environmental groups say the most effective ways to waste less are actually simple: buy only what you need, learn to use leftovers, and understand the difference between a best-before date and a use-by date.",
+      "summary": "荷兰家庭人均每年扔掉三十多公斤食物，按需购物、利用剩菜是最简单有效的办法。",
+      "summarypy": "Hélán jiātíng rénjūn měinián rēngdiào sānshí duō gōngjīn shíwù, àn xū gòuwù, lìyòng shèngcài shì zuì jiǎndān yǒuxiào de bànfǎ.",
+      "summaryen": "Dutch households throw away over thirty kilos of food per person a year, and buying only what you need and using leftovers help most."
+    },
+    {
+      "id": "constraints",
+      "title_zh": "限制与创造力",
+      "title_py": "Xiànzhì yǔ chuàngzàolì",
+      "title_en": "Constraints and creativity",
+      "hsk": 8,
+      "zh": "许多艺术家都有这样的体会：条件越受限制，灵感反而越多。只给一种颜色、一张纸或者十分钟的时间，人往往会想出平时想不到的办法。心理学研究也证实，适度的约束能迫使大脑跳出惯性思维。不过，这并不意味着限制越多越好，过度的束缚只会让人焦虑。关键在于找到一个恰当的平衡点，让限制成为跳板，而不是牢笼。",
+      "py": "Xǔduō yìshùjiā dōu yǒu zhèyàng de tǐhuì: tiáojiàn yuè shòu xiànzhì, línggǎn fǎn'ér yuè duō. Zhǐ gěi yìzhǒng yánsè, yìzhāng zhǐ huòzhě shífēnzhōng de shíjiān, rén wǎngwǎng huì xiǎng chū píngshí xiǎngbúdào de bànfǎ. Xīnlǐxué yánjiū yě zhèngshí, shìdù de yuēshù néng pòshǐ dànǎo tiàochū guànxìng sīwéi. Búguò, zhè bìng bú yìwèizhe xiànzhì yuè duō yuè hǎo, guòdù de shùfù zhǐ huì ràng rén jiāolǜ. Guānjiàn zàiyú zhǎodào yí gè qiàdàng de pínghéngdiǎn, ràng xiànzhì chéngwéi tiàobǎn, ér bú shì láolóng.",
+      "en": "Many artists know the feeling: the tighter the constraints, the more ideas they have. Given only one colour, one sheet of paper or ten minutes, people often come up with solutions they would never normally think of. Psychological research confirms that moderate constraints force the brain out of habitual thinking. That does not mean more limits are always better, though. Too many restrictions just make people anxious. The key is to find the right balance, so that limits become a springboard rather than a cage.",
+      "summary": "适度的限制能激发创造力，但限制过多会让人焦虑，关键是找到平衡。",
+      "summarypy": "Shìdù de xiànzhì néng jīfā chuàngzàolì, dàn xiànzhì guò duō huì ràng rén jiāolǜ, guānjiàn shì zhǎodào pínghéng.",
+      "summaryen": "Moderate constraints spark creativity, too many cause anxiety, and the key is finding the balance."
+    },
+    {
+      "id": "public-trust",
+      "title_zh": "信任是一种公共资源",
+      "title_py": "Xìnrèn shì yìzhǒng gōnggòng zīyuán",
+      "title_en": "Trust is a public resource",
+      "hsk": 9,
+      "zh": "社会学家常把信任比作一种看不见的基础设施。在信任程度较高的社会里，人们愿意遵守规则、配合政策，交易成本也随之降低。荷兰和北欧国家在这方面一向名列前茅。然而，近年来的育儿补贴丑闻表明，这种信任一旦被辜负，修复起来要困难得多。由此可见，政府赢得民心靠的不是口号，而是长期、透明且经得起检验的行动。",
+      "py": "Shèhuìxuéjiā cháng bǎ xìnrèn bǐzuò yìzhǒng kànbújiàn de jīchǔ shèshī. Zài xìnrèn chéngdù jiào gāo de shèhuì lǐ, rénmen yuànyì zūnshǒu guīzé, pèihé zhèngcè, jiāoyì chéngběn yě suízhī jiàngdī. Hélán hé Běi'ōu guójiā zài zhè fāngmiàn yíxiàng mínglièqiánmáo. Rán'ér, jìnniánlái de yù'ér bǔtiē chǒuwén biǎomíng, zhèzhǒng xìnrèn yídàn bèi gūfù, xiūfù qǐlai yào kùnnan de duō. Yóucǐ kějiàn, zhèngfǔ yíngdé mínxīn kào de bú shì kǒuhào, érshì chángqī, tòumíng qiě jīng de qǐ jiǎnyàn de xíngdòng.",
+      "en": "Sociologists often compare trust to an invisible infrastructure. In societies with high levels of trust, people are willing to follow rules and cooperate with policies, and transaction costs fall accordingly. The Netherlands and the Nordic countries have long ranked near the top in this respect. Yet the childcare benefits scandal of recent years shows that once this trust is betrayed, it is far harder to repair. Clearly, a government wins people's hearts not with slogans but with long-term, transparent action that can stand up to scrutiny.",
+      "summary": "信任像看不见的基础设施，一旦被辜负就很难修复，政府要靠长期透明的行动赢得民心。",
+      "summarypy": "Xìnrèn xiàng kànbújiàn de jīchǔ shèshī, yídàn bèi gūfù jiù hěn nán xiūfù, zhèngfǔ yào kào chángqī tòumíng de xíngdòng yíngdé mínxīn.",
+      "summaryen": "Trust is like invisible infrastructure that is hard to repair once betrayed, and governments win it through long-term, transparent action."
+    }
+  ],
+  "threeways": [
+    {
+      "zh": "这个问题很难解决。",
+      "py": "Zhège wèntí hěn nán jiějué.",
+      "en": "This problem is hard to solve.",
+      "ways": [
+        {
+          "zh": "这个问题不好解决。",
+          "py": "Zhège wèntí bù hǎo jiějué.",
+          "en": "This problem is not easy to solve."
+        },
+        {
+          "zh": "要解决这个问题可不容易。",
+          "py": "Yào jiějué zhège wèntí kě bù róngyì.",
+          "en": "Solving this problem is no easy matter."
+        },
+        {
+          "zh": "这个问题相当棘手。",
+          "py": "Zhège wèntí xiāngdāng jíshǒu.",
+          "en": "This problem is quite thorny."
+        }
+      ],
+      "hsk": 6
+    },
+    {
+      "zh": "他把我的电脑弄坏了。",
+      "py": "Tā bǎ wǒ de diànnǎo nònghuài le.",
+      "en": "He broke my computer.",
+      "ways": [
+        {
+          "zh": "我的电脑被他弄坏了。",
+          "py": "Wǒ de diànnǎo bèi tā nònghuài le.",
+          "en": "My computer was broken by him."
+        },
+        {
+          "zh": "他弄坏了我的电脑。",
+          "py": "Tā nònghuài le wǒ de diànnǎo.",
+          "en": "He broke my computer (plain word order)."
+        },
+        {
+          "zh": "我的电脑让他给弄坏了。",
+          "py": "Wǒ de diànnǎo ràng tā gěi nònghuài le.",
+          "en": "My computer got broken by him (colloquial)."
+        }
+      ],
+      "hsk": 5
+    },
+    {
+      "zh": "我完全不明白他在说什么。",
+      "py": "Wǒ wánquán bù míngbai tā zài shuō shénme.",
+      "en": "I have no idea what he is talking about.",
+      "ways": [
+        {
+          "zh": "他说的话我一点也听不懂。",
+          "py": "Tā shuō de huà wǒ yìdiǎn yě tīngbùdǒng.",
+          "en": "I cannot understand a word he says."
+        },
+        {
+          "zh": "我根本不知道他想表达什么。",
+          "py": "Wǒ gēnběn bù zhīdào tā xiǎng biǎodá shénme.",
+          "en": "I have no clue what he is trying to say."
+        },
+        {
+          "zh": "他说的话我听得一头雾水。",
+          "py": "Tā shuō de huà wǒ tīng de yìtóuwùshuǐ.",
+          "en": "What he says leaves me completely baffled."
+        }
+      ],
+      "hsk": 6
+    },
+    {
+      "zh": "这家公司发展得很快。",
+      "py": "Zhèjiā gōngsī fāzhǎn de hěn kuài.",
+      "en": "This company is growing fast.",
+      "ways": [
+        {
+          "zh": "这家公司的发展速度非常快。",
+          "py": "Zhèjiā gōngsī de fāzhǎn sùdù fēicháng kuài.",
+          "en": "This company's rate of growth is very high."
+        },
+        {
+          "zh": "这家公司发展势头很猛。",
+          "py": "Zhèjiā gōngsī fāzhǎn shìtóu hěn měng.",
+          "en": "This company has real momentum (colloquial)."
+        },
+        {
+          "zh": "这家公司正处于高速发展阶段。",
+          "py": "Zhèjiā gōngsī zhèng chǔyú gāosù fāzhǎn jiēduàn.",
+          "en": "This company is in a phase of rapid growth (formal)."
+        }
+      ],
+      "hsk": 6
+    },
+    {
+      "zh": "你的建议对我帮助很大。",
+      "py": "Nǐ de jiànyì duì wǒ bāngzhù hěn dà.",
+      "en": "Your advice helped me a lot.",
+      "ways": [
+        {
+          "zh": "你的建议帮了我大忙。",
+          "py": "Nǐ de jiànyì bāng le wǒ dàmáng.",
+          "en": "Your advice was a huge help."
+        },
+        {
+          "zh": "多亏了你的建议，我才少走了很多弯路。",
+          "py": "Duōkuī le nǐ de jiànyì, wǒ cái shǎo zǒu le hěn duō wānlù.",
+          "en": "Thanks to your advice I avoided a lot of detours."
+        },
+        {
+          "zh": "你的建议让我受益匪浅。",
+          "py": "Nǐ de jiànyì ràng wǒ shòuyìfěiqiǎn.",
+          "en": "I benefited greatly from your advice (formal)."
+        }
+      ],
+      "hsk": 7
+    },
+    {
+      "zh": "今天来不及了，我们明天再说吧。",
+      "py": "Jīntiān láibùjí le, wǒmen míngtiān zàishuō ba.",
+      "en": "There is no time today, let us deal with it tomorrow.",
+      "ways": [
+        {
+          "zh": "今天是没办法了，等明天再说。",
+          "py": "Jīntiān shì méi bànfǎ le, děng míngtiān zàishuō.",
+          "en": "Nothing more can be done today, it will have to wait until tomorrow."
+        },
+        {
+          "zh": "这件事只好推到明天了。",
+          "py": "Zhèjiàn shì zhǐhǎo tuī dào míngtiān le.",
+          "en": "This will have to be pushed to tomorrow."
+        },
+        {
+          "zh": "时间不够了，不如留到明天再处理。",
+          "py": "Shíjiān bú gòu le, bùrú liú dào míngtiān zài chǔlǐ.",
+          "en": "We are out of time, better to leave it until tomorrow."
+        }
+      ],
+      "hsk": 5
+    },
+    {
+      "zh": "他做事情总是拖到最后一刻。",
+      "py": "Tā zuò shìqing zǒngshì tuō dào zuìhòu yíkè.",
+      "en": "He always leaves things to the last minute.",
+      "ways": [
+        {
+          "zh": "他每次都要等到截止日期前才动手。",
+          "py": "Tā měicì dōu yào děngdào jiézhǐ rìqī qián cái dòngshǒu.",
+          "en": "He never starts until right before the deadline."
+        },
+        {
+          "zh": "他是个典型的拖延症患者。",
+          "py": "Tā shì gè diǎnxíng de tuōyánzhèng huànzhě.",
+          "en": "He is a classic procrastinator."
+        },
+        {
+          "zh": "不到最后关头，他是不会开始的。",
+          "py": "Bú dào zuìhòu guāntóu, tā shì bú huì kāishǐ de.",
+          "en": "He will not start until the very last moment."
+        }
+      ],
+      "hsk": 6
+    },
+    {
+      "zh": "这部电影一点意思也没有。",
+      "py": "Zhèbù diànyǐng yìdiǎn yìsi yě méiyǒu.",
+      "en": "This film is not interesting at all.",
+      "ways": [
+        {
+          "zh": "这部电影无聊透了。",
+          "py": "Zhèbù diànyǐng wúliáo tòu le.",
+          "en": "This film is utterly boring."
+        },
+        {
+          "zh": "这部电影看得我直打哈欠。",
+          "py": "Zhèbù diànyǐng kàn de wǒ zhí dǎhāqiàn.",
+          "en": "This film had me yawning the whole time."
+        },
+        {
+          "zh": "这部电影实在乏味。",
+          "py": "Zhèbù diànyǐng shízài fáwèi.",
+          "en": "This film is truly dull (more formal)."
+        }
+      ],
+      "hsk": 6
+    },
+    {
+      "zh": "我同意你的看法。",
+      "py": "Wǒ tóngyì nǐ de kànfǎ.",
+      "en": "I agree with you.",
+      "ways": [
+        {
+          "zh": "我跟你想的一样。",
+          "py": "Wǒ gēn nǐ xiǎng de yíyàng.",
+          "en": "I think the same as you."
+        },
+        {
+          "zh": "你说到我心里去了。",
+          "py": "Nǐ shuō dào wǒ xīnlǐ qù le.",
+          "en": "You have said exactly what I feel."
+        },
+        {
+          "zh": "在这一点上，我们的看法一致。",
+          "py": "Zài zhè yìdiǎn shàng, wǒmen de kànfǎ yízhì.",
+          "en": "On this point our views are the same."
+        }
+      ],
+      "hsk": 5
+    },
+    {
+      "zh": "房价太高，年轻人买不起房子。",
+      "py": "Fángjià tài gāo, niánqīngrén mǎi bù qǐ fángzi.",
+      "en": "Housing is so expensive that young people cannot afford a home.",
+      "ways": [
+        {
+          "zh": "对年轻人来说，房价高得离谱，根本买不起。",
+          "py": "Duì niánqīngrén láishuō, fángjià gāo de lípǔ, gēnběn mǎi bù qǐ.",
+          "en": "For young people prices are absurdly high and simply out of reach."
+        },
+        {
+          "zh": "高昂的房价让年轻人望而却步。",
+          "py": "Gāo'áng de fángjià ràng niánqīngrén wàng'érquèbù.",
+          "en": "Sky-high prices put young people off before they even start."
+        },
+        {
+          "zh": "由于房价过高，年轻人很难负担得起住房。",
+          "py": "Yóuyú fángjià guò gāo, niánqīngrén hěn nán fùdān de qǐ zhùfáng.",
+          "en": "Because prices are excessive, young people can hardly afford housing (formal)."
+        }
+      ],
+      "hsk": 7
+    },
+    {
+      "zh": "他突然想起来自己忘了带钥匙。",
+      "py": "Tā tūrán xiǎng qǐlai zìjǐ wàng le dài yàoshi.",
+      "en": "He suddenly remembered he had forgotten his keys.",
+      "ways": [
+        {
+          "zh": "他忽然意识到钥匙落在家里了。",
+          "py": "Tā hūrán yìshí dào yàoshi luò zài jiālǐ le.",
+          "en": "He suddenly realised he had left his keys at home."
+        },
+        {
+          "zh": "他这才发现钥匙没带。",
+          "py": "Tā zhè cái fāxiàn yàoshi méi dài.",
+          "en": "Only then did he notice he did not have his keys."
+        },
+        {
+          "zh": "他一拍脑袋：糟了，钥匙忘带了！",
+          "py": "Tā yì pāi nǎodai: zāo le, yàoshi wàngdài le!",
+          "en": "He slapped his forehead: oh no, I forgot my keys!"
+        }
+      ],
+      "hsk": 6
+    },
+    {
+      "zh": "因为下大雨，比赛取消了。",
+      "py": "Yīnwèi xià dàyǔ, bǐsài qǔxiāo le.",
+      "en": "The match was cancelled because of heavy rain.",
+      "ways": [
+        {
+          "zh": "比赛因大雨而取消。",
+          "py": "Bǐsài yīn dàyǔ ér qǔxiāo.",
+          "en": "The match was cancelled due to heavy rain (written)."
+        },
+        {
+          "zh": "雨下得太大，比赛只好取消。",
+          "py": "Yǔ xià de tài dà, bǐsài zhǐhǎo qǔxiāo.",
+          "en": "It rained so hard that the match had to be cancelled."
+        },
+        {
+          "zh": "由于暴雨，比赛被迫取消。",
+          "py": "Yóuyú bàoyǔ, bǐsài bèipò qǔxiāo.",
+          "en": "Owing to the downpour, the match had to be called off."
+        }
+      ],
+      "hsk": 6
+    },
+    {
+      "zh": "这件事你别告诉任何人。",
+      "py": "Zhèjiàn shì nǐ bié gàosu rènhérén.",
+      "en": "Do not tell anyone about this.",
+      "ways": [
+        {
+          "zh": "这件事千万别说出去。",
+          "py": "Zhèjiàn shì qiānwàn bié shuō chūqu.",
+          "en": "Whatever you do, do not let this get out."
+        },
+        {
+          "zh": "这件事只有你知我知。",
+          "py": "Zhèjiàn shì zhǐyǒu nǐ zhī wǒ zhī.",
+          "en": "This stays between you and me."
+        },
+        {
+          "zh": "请对这件事保密。",
+          "py": "Qǐng duì zhèjiàn shì bǎomì.",
+          "en": "Please keep this confidential."
+        }
+      ],
+      "hsk": 5
+    },
+    {
+      "zh": "她的中文说得跟中国人一样好。",
+      "py": "Tā de Zhōngwén shuō de gēn Zhōngguórén yíyàng hǎo.",
+      "en": "She speaks Chinese as well as a native.",
+      "ways": [
+        {
+          "zh": "她的中文地道得很，完全不像外语。",
+          "py": "Tā de Zhōngwén dìdao de hěn, wánquán bú xiàng wàiyǔ.",
+          "en": "Her Chinese is so idiomatic it does not sound like a foreign language at all."
+        },
+        {
+          "zh": "听她说中文，你根本听不出她是外国人。",
+          "py": "Tīng tā shuō Zhōngwén, nǐ gēnběn tīngbùchū tā shì wàiguórén.",
+          "en": "Listening to her Chinese you would never guess she is a foreigner."
+        },
+        {
+          "zh": "她说起中文来跟母语者没什么两样。",
+          "py": "Tā shuōqǐ Zhōngwén lái gēn mǔyǔzhě méishénme liǎngyàng.",
+          "en": "When she speaks Chinese she is no different from a native speaker."
+        }
+      ],
+      "hsk": 6
+    },
+    {
+      "zh": "我们应该多听听年轻人的意见。",
+      "py": "Wǒmen yīnggāi duō tīngtīng niánqīngrén de yìjiàn.",
+      "en": "We should listen more to young people's opinions.",
+      "ways": [
+        {
+          "zh": "年轻人的意见值得我们重视。",
+          "py": "Niánqīngrén de yìjiàn zhíde wǒmen zhòngshì.",
+          "en": "Young people's opinions deserve our attention."
+        },
+        {
+          "zh": "不妨多听听年轻人怎么说。",
+          "py": "Bùfáng duō tīngtīng niánqīngrén zěnme shuō.",
+          "en": "It would not hurt to hear more of what young people say."
+        },
+        {
+          "zh": "年轻人的声音不应该被忽视。",
+          "py": "Niánqīngrén de shēngyīn bù yīnggāi bèi hūshì.",
+          "en": "Young people's voices should not be ignored."
+        }
+      ],
+      "hsk": 6
+    },
+    {
+      "zh": "他工作很努力，可是一直没有升职。",
+      "py": "Tā gōngzuò hěn nǔlì, kěshì yìzhí méiyǒu shēngzhí.",
+      "en": "He works hard but has never been promoted.",
+      "ways": [
+        {
+          "zh": "尽管他工作十分努力，却始终没有得到提拔。",
+          "py": "Jǐnguǎn tā gōngzuò shífēn nǔlì, què shǐzhōng méiyǒu dédào tíbá.",
+          "en": "Although he works extremely hard, he has never been promoted (formal)."
+        },
+        {
+          "zh": "他再怎么努力，也没能升上去。",
+          "py": "Tā zài zěnme nǔlì, yě méi néng shēng shàngqu.",
+          "en": "However hard he tried, he could not move up."
+        },
+        {
+          "zh": "他兢兢业业这么多年，职位却一直原地踏步。",
+          "py": "Tā jīngjīngyèyè zhème duōnián, zhíwèi què yìzhí yuándìtàbù.",
+          "en": "He has worked conscientiously for years, yet his position has stood still."
+        }
+      ],
+      "hsk": 7
+    },
+    {
+      "zh": "这个计划花钱太多了。",
+      "py": "Zhège jìhuà huāqián tài duō le.",
+      "en": "This plan costs too much.",
+      "ways": [
+        {
+          "zh": "这个计划的成本太高。",
+          "py": "Zhège jìhuà de chéngběn tài gāo.",
+          "en": "The cost of this plan is too high."
+        },
+        {
+          "zh": "这个计划太烧钱了。",
+          "py": "Zhège jìhuà tài shāoqián le.",
+          "en": "This plan burns through money (colloquial)."
+        },
+        {
+          "zh": "实施这个计划所需的费用过于高昂。",
+          "py": "Shíshī zhège jìhuà suǒ xū de fèiyòng guòyú gāo'áng.",
+          "en": "The expense required to carry out this plan is excessive (formal)."
+        }
+      ],
+      "hsk": 7
+    },
+    {
+      "zh": "我差点错过了最后一班火车。",
+      "py": "Wǒ chàdiǎn cuòguò le zuìhòu yìbān huǒchē.",
+      "en": "I almost missed the last train.",
+      "ways": [
+        {
+          "zh": "我险些没赶上末班车。",
+          "py": "Wǒ xiǎnxiē méi gǎnshàng mòbānchē.",
+          "en": "I very nearly failed to catch the last train."
+        },
+        {
+          "zh": "我好不容易才赶上最后一班火车。",
+          "py": "Wǒ hǎobùróngyì cái gǎnshàng zuìhòu yìbān huǒchē.",
+          "en": "I only just managed to catch the last train."
+        },
+        {
+          "zh": "要是再晚一分钟，我就赶不上末班车了。",
+          "py": "Yàoshì zài wǎn yìfēnzhōng, wǒ jiù gǎn bú shàng mòbānchē le.",
+          "en": "One more minute and I would have missed the last train."
+        }
+      ],
+      "hsk": 6
+    },
+    {
+      "zh": "这个展览吸引了很多观众。",
+      "py": "Zhège zhǎnlǎn xīyǐn le hěn duō guānzhòng.",
+      "en": "This exhibition drew a lot of visitors.",
+      "ways": [
+        {
+          "zh": "很多观众被这个展览吸引了。",
+          "py": "Hěnduō guānzhòng bèi zhège zhǎnlǎn xīyǐn le.",
+          "en": "Many visitors were drawn in by this exhibition."
+        },
+        {
+          "zh": "来看这个展览的人特别多。",
+          "py": "Láikàn zhège zhǎnlǎn de rén tèbié duō.",
+          "en": "A great many people came to see this exhibition."
+        },
+        {
+          "zh": "前来参观这个展览的人络绎不绝。",
+          "py": "Qiánlái cānguān zhège zhǎnlǎn de rén luòyìbùjué.",
+          "en": "Visitors to this exhibition kept streaming in."
+        }
+      ],
+      "hsk": 7
+    },
+    {
+      "zh": "你说得有道理，但我还是不同意。",
+      "py": "Nǐ shuō de yǒu dàolǐ, dàn wǒ háishi bù tóngyì.",
+      "en": "You have a point, but I still disagree.",
+      "ways": [
+        {
+          "zh": "话是这么说，可我还是有不同的看法。",
+          "py": "Huà shì zhème shuō, kě wǒ háishi yǒu bùtóng de kànfǎ.",
+          "en": "That is true enough, but I still see it differently."
+        },
+        {
+          "zh": "你的观点不无道理，不过我无法完全认同。",
+          "py": "Nǐ de guāndiǎn bù wú dàolǐ, búguò wǒ wúfǎ wánquán rèntóng.",
+          "en": "Your view is not without merit, but I cannot fully agree (formal)."
+        },
+        {
+          "zh": "我明白你的意思，只是我没法接受。",
+          "py": "Wǒ míngbai nǐ de yìsi, zhǐshì wǒ méifǎ jiēshòu.",
+          "en": "I see what you mean, I just cannot accept it."
+        }
+      ],
+      "hsk": 7
+    },
+    {
+      "zh": "现在的孩子比我们小时候忙多了。",
+      "py": "Xiànzài de háizi bǐ wǒmen xiǎoshíhou máng duō le.",
+      "en": "Kids today are much busier than we were as children.",
+      "ways": [
+        {
+          "zh": "跟我们小时候比，现在的孩子忙得多。",
+          "py": "Gēn wǒmen xiǎoshíhou bǐ, xiànzài de háizi máng de duō.",
+          "en": "Compared with our childhood, kids today are much busier."
+        },
+        {
+          "zh": "我们小时候可没有现在的孩子这么忙。",
+          "py": "Wǒmen xiǎoshíhou kě méiyǒu xiànzài de háizi zhème máng.",
+          "en": "We were nowhere near as busy as kids are now."
+        },
+        {
+          "zh": "如今的孩子远比我们当年忙碌。",
+          "py": "Rújīn de háizi yuǎn bǐ wǒmen dāngnián mánglù.",
+          "en": "Children today are far busier than we were back then (formal)."
+        }
+      ],
+      "hsk": 6
+    },
+    {
+      "zh": "他一句话也没说就走了。",
+      "py": "Tā yíjù huà yě méi shuō jiù zǒu le.",
+      "en": "He left without saying a word.",
+      "ways": [
+        {
+          "zh": "他什么都没说，转身就走了。",
+          "py": "Tā shénme dōu méi shuō, zhuǎnshēn jiù zǒu le.",
+          "en": "He said nothing, turned round and left."
+        },
+        {
+          "zh": "他一声不吭地离开了。",
+          "py": "Tā yìshēngbùkēng de líkāi le.",
+          "en": "He left without a word."
+        },
+        {
+          "zh": "他招呼也不打就走了。",
+          "py": "Tā zhāohu yě bù dǎ jiù zǒu le.",
+          "en": "He left without even saying goodbye."
+        }
+      ],
+      "hsk": 7
+    },
+    {
+      "zh": "这个政策对小企业影响很大。",
+      "py": "Zhège zhèngcè duì xiǎoqǐyè yǐngxiǎng hěn dà.",
+      "en": "This policy has a big impact on small businesses.",
+      "ways": [
+        {
+          "zh": "小企业受这个政策的影响很大。",
+          "py": "Xiǎoqǐyè shòu zhège zhèngcè de yǐngxiǎng hěn dà.",
+          "en": "Small businesses are strongly affected by this policy."
+        },
+        {
+          "zh": "这项政策给小企业带来了很大冲击。",
+          "py": "Zhèxiàng zhèngcè gěi xiǎoqǐyè dàilái le hěn dà chōngjī.",
+          "en": "This policy has hit small businesses hard."
+        },
+        {
+          "zh": "这个政策在很大程度上影响了小企业。",
+          "py": "Zhège zhèngcè zài hěn dà chéngdù shàng yǐngxiǎng le xiǎoqǐyè.",
+          "en": "This policy has affected small businesses to a large extent."
+        }
+      ],
+      "hsk": 7
+    },
+    {
+      "zh": "我已经习惯了荷兰的天气。",
+      "py": "Wǒ yǐjīng xíguàn le Hélán de tiānqì.",
+      "en": "I have got used to the Dutch weather.",
+      "ways": [
+        {
+          "zh": "荷兰的天气我已经适应了。",
+          "py": "Hélán de tiānqì wǒ yǐjīng shìyìng le.",
+          "en": "I have adapted to the Dutch weather."
+        },
+        {
+          "zh": "我对荷兰的天气早就见怪不怪了。",
+          "py": "Wǒ duì Hélán de tiānqì zǎojiù jiànguàibúguài le.",
+          "en": "Nothing about the Dutch weather surprises me any more."
+        },
+        {
+          "zh": "现在荷兰的天气再怎么变，我都无所谓了。",
+          "py": "Xiànzài Hélán de tiānqì zài zěnme biàn, wǒ dōu wúsuǒwèi le.",
+          "en": "However the Dutch weather changes now, it does not bother me."
+        }
+      ],
+      "hsk": 6
+    },
+    {
+      "zh": "不管多难，我都要坚持下去。",
+      "py": "Bùguǎn duō nán, wǒ dōu yào jiānchí xiàqu.",
+      "en": "No matter how hard it is, I will keep going.",
+      "ways": [
+        {
+          "zh": "再难我也不会放弃。",
+          "py": "Zài nán wǒ yě bú huì fàngqì.",
+          "en": "However hard it gets, I will not give up."
+        },
+        {
+          "zh": "无论遇到什么困难，我都会坚持到底。",
+          "py": "Wúlùn yùdào shénme kùnnan, wǒ dōu huì jiānchí dàodǐ.",
+          "en": "Whatever difficulties come up, I will see it through."
+        },
+        {
+          "zh": "就算困难重重，我也要咬牙坚持。",
+          "py": "Jiùsuàn kùnnan chóngchóng, wǒ yě yào yǎoyá jiānchí.",
+          "en": "Even with obstacles everywhere, I will grit my teeth and carry on."
+        }
+      ],
+      "hsk": 6
+    },
+    {
+      "zh": "他说的话让我很感动。",
+      "py": "Tā shuō de huà ràng wǒ hěn gǎndòng.",
+      "en": "What he said moved me deeply.",
+      "ways": [
+        {
+          "zh": "他的话深深打动了我。",
+          "py": "Tā de huà shēnshēn dǎdòng le wǒ.",
+          "en": "His words touched me deeply."
+        },
+        {
+          "zh": "听了他的话，我心里暖暖的。",
+          "py": "Tīng le tā de huà, wǒ xīnlǐ nuǎnnuǎn de.",
+          "en": "Hearing what he said warmed my heart."
+        },
+        {
+          "zh": "他的一番话令我十分感动。",
+          "py": "Tā de yì fān huà lìng wǒ shífēn gǎndòng.",
+          "en": "His remarks moved me greatly (formal)."
+        }
+      ],
+      "hsk": 6
+    },
+    {
+      "zh": "这个方法既省时间又省钱。",
+      "py": "Zhège fāngfǎ jì shěng shíjiān yòu shěngqián.",
+      "en": "This method saves both time and money.",
+      "ways": [
+        {
+          "zh": "这个方法不但省时，而且省钱。",
+          "py": "Zhège fāngfǎ búdàn shěng shí, érqiě shěngqián.",
+          "en": "This method not only saves time but also money."
+        },
+        {
+          "zh": "用这个方法，时间和钱都能省下来。",
+          "py": "Yòng zhège fāngfǎ, shíjiān hé qián dōu néng shěng xiàlai.",
+          "en": "With this method you save both time and money."
+        },
+        {
+          "zh": "这个方法真是一举两得。",
+          "py": "Zhège fāngfǎ zhēn shì yìjǔliǎngdé.",
+          "en": "This method kills two birds with one stone."
+        }
+      ],
+      "hsk": 6
+    },
+    {
+      "zh": "我们必须马上采取行动，否则就来不及了。",
+      "py": "Wǒmen bìxū mǎshàng cǎiqǔ xíngdòng, fǒuzé jiù láibùjí le.",
+      "en": "We must act now, otherwise it will be too late.",
+      "ways": [
+        {
+          "zh": "再不行动就晚了。",
+          "py": "Zài bù xíngdòng jiù wǎn le.",
+          "en": "If we do not act now, it will be too late."
+        },
+        {
+          "zh": "要是现在不采取行动，以后就来不及了。",
+          "py": "Yàoshì xiànzài bù cǎiqǔ xíngdòng, yǐhòu jiù láibùjí le.",
+          "en": "If we do not take action now, later will be too late."
+        },
+        {
+          "zh": "事情已经刻不容缓，我们必须立即行动。",
+          "py": "Shìqing yǐjīng kèbùrónghuǎn, wǒmen bìxū lìjí xíngdòng.",
+          "en": "The matter brooks no delay, we must act immediately."
+        }
+      ],
+      "hsk": 7
+    },
+    {
+      "zh": "很多人认为AI会取代艺术家。",
+      "py": "Hěnduō rén rènwéi AI huì qǔdài yìshùjiā.",
+      "en": "Many people think AI will replace artists.",
+      "ways": [
+        {
+          "zh": "不少人觉得艺术家迟早会被AI取代。",
+          "py": "Bùshǎo rén juéde yìshùjiā chízǎo huì bèi AI qǔdài.",
+          "en": "Quite a few people feel artists will sooner or later be replaced by AI."
+        },
+        {
+          "zh": "AI将取代艺术家，这是很多人的看法。",
+          "py": "AI jiāng qǔdài yìshùjiā, zhè shì hěn duō rén de kànfǎ.",
+          "en": "That AI will replace artists is a view many people hold."
+        },
+        {
+          "zh": "认为AI会抢走艺术家饭碗的人不在少数。",
+          "py": "Rènwéi AI huì qiǎngzǒu yìshùjiā fànwǎn de rén bú zài shǎoshù.",
+          "en": "There is no shortage of people who think AI will take artists' jobs."
+        }
+      ],
+      "hsk": 7
+    },
+    {
+      "zh": "这次失败让他学到了很多。",
+      "py": "Zhècì shībài ràng tā xuédào le hěn duō.",
+      "en": "He learned a lot from this failure.",
+      "ways": [
+        {
+          "zh": "他从这次失败中吸取了不少教训。",
+          "py": "Tā cóng zhècì shībài zhōng xīqǔ le bùshǎo jiàoxùn.",
+          "en": "He drew quite a few lessons from this failure."
+        },
+        {
+          "zh": "这次失败对他来说是一次宝贵的经历。",
+          "py": "Zhècì shībài duì tā láishuō shì yícì bǎoguì de jīnglì.",
+          "en": "This failure was a valuable experience for him."
+        },
+        {
+          "zh": "吃一堑，长一智，这次失败让他成熟了不少。",
+          "py": "Chī yí qiàn, zhǎng yí zhì, zhècì shībài ràng tā chéngshú le bùshǎo.",
+          "en": "A fall into the pit, a gain in your wit: this failure made him much more mature."
+        }
+      ],
+      "hsk": 7
+    }
+  ]
+}

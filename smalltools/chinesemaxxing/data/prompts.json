@@ -1,5 +1,5 @@
 {
-  "_about": "Speaking prompts for 1 to 2 minutes of timed speech, six per theme, with suggested chunks and connectors from chunks.json and connectors.json. hsk is the level of language the prompt asks for (HSK 2.0, 3 to 6).",
+  "_about": "Speaking prompts for 1 to 2 minutes of timed speech, with suggested chunks, connectors and chengyu from chunks.json, connectors.json and chengyu.json. The first 48 cover everyday to upper-intermediate topics, then 30 advanced prompts (abstract, hypothetical, evaluative, persuasive), then 12 writing tasks (mode write) with a model text in formal written Chinese and a target length in characters (chars). hsk is the HSK 3.0 level (1 to 9) the prompt asks for.",
   "items": [
     {
       "theme": "work",
@@ -120,7 +120,7 @@
     },
     {
       "theme": "tech",
-      "hsk": 5,
+      "hsk": 6,
       "zh": "社交媒体对年轻人是好处多还是坏处多？说说你的看法。",
       "py": "Shèjiāo méitǐ duì niánqīngrén shì hǎochù duō háishi huàichù duō? Shuōshuo nǐ de kànfǎ.",
       "en": "Does social media do young people more good or more harm? Give your view.",
@@ -146,7 +146,7 @@
     },
     {
       "theme": "tech",
-      "hsk": 6,
+      "hsk": 7,
       "zh": "科技公司收集我们的数据，你觉得应该怎么管？",
       "py": "Kējì gōngsī shōují wǒmen de shùjù, nǐ juéde yīnggāi zěnme guǎn?",
       "en": "Tech companies collect our data. How do you think that should be regulated?",
@@ -185,7 +185,7 @@
     },
     {
       "theme": "art",
-      "hsk": 6,
+      "hsk": 7,
       "zh": "用AI做出来的东西算不算艺术？说说你的理由。",
       "py": "Yòng AI zuò chūlai de dōngxi suàn bú suàn yìshù? Shuōshuo nǐ de lǐyóu.",
       "en": "Does something made with AI count as art? Give your reasons.",
@@ -211,7 +211,7 @@
     },
     {
       "theme": "art",
-      "hsk": 5,
+      "hsk": 6,
       "zh": "政府应不应该花钱支持艺术家？为什么？",
       "py": "Zhèngfǔ yīng bù yīnggāi huā qián zhīchí yìshùjiā? Wèishénme?",
       "en": "Should the government spend money supporting artists? Why or why not?",
@@ -353,7 +353,7 @@
     },
     {
       "theme": "family",
-      "hsk": 5,
+      "hsk": 6,
       "zh": "有人觉得孩子长大以后应该照顾父母，你怎么看？",
       "py": "Yǒu rén juéde háizi zhǎngdà yǐhòu yīnggāi zhàogù fùmǔ, nǐ zěnme kàn?",
       "en": "Some people think children should look after their parents once they grow up. What do you think?",
@@ -418,7 +418,7 @@
     },
     {
       "theme": "society",
-      "hsk": 5,
+      "hsk": 6,
       "zh": "你怎么看垃圾分类和环保？个人的努力有用吗？",
       "py": "Nǐ zěnme kàn lājī fēnlèi hé huánbǎo? Gèrén de nǔlì yǒu yòng ma?",
       "en": "What do you think about sorting rubbish and protecting the environment? Do individual efforts make a difference?",
@@ -457,7 +457,7 @@
     },
     {
       "theme": "society",
-      "hsk": 6,
+      "hsk": 7,
       "zh": "你觉得移民对一个国家有什么影响？",
       "py": "Nǐ juéde yímín duì yí gè guójiā yǒu shénme yǐngxiǎng?",
       "en": "What impact do you think immigration has on a country?",
@@ -623,6 +623,612 @@
         "有机会的话",
         "与其……不如"
       ]
+    },
+    {
+      "theme": "work",
+      "hsk": 7,
+      "zh": "有人主张每周只工作四天。请你选择支持或反对，说服一位持相反意见的同事。",
+      "py": "Yǒurén zhǔzhāng měizhōu zhǐ gōngzuò sìtiān. Qǐng nǐ xuǎnzé zhīchí huò fǎnduì, shuōfú yíwèi chí xiāngfǎn yìjiàn de tóngshì.",
+      "en": "Some people argue for a four-day working week. Pick a side and persuade a colleague who holds the opposite view.",
+      "chunks": [
+        "我倾向于",
+        "固然……但",
+        "事半功倍",
+        "归根结底"
+      ]
+    },
+    {
+      "theme": "work",
+      "hsk": 8,
+      "zh": "你的公司打算用AI系统筛选求职者的简历。作为顾问，请分析这样做的利与弊，并提出你的建议。",
+      "py": "Nǐ de gōngsī dǎsuàn yòng AI xìtǒng shāixuǎn qiúzhízhě de jiǎnlì. Zuòwéi gùwèn, qǐng fēnxī zhèyàng zuò de lì yǔ bì, bìng tíchū nǐ de jiànyì.",
+      "en": "Your company plans to use an AI system to screen job applicants' CVs. As an adviser, weigh the pros and cons and make a recommendation.",
+      "chunks": [
+        "从……的角度来看",
+        "一方面……另一方面",
+        "以偏概全",
+        "鉴于"
+      ]
+    },
+    {
+      "theme": "work",
+      "hsk": 8,
+      "zh": "设想一下二〇五〇年的职场：哪些职业会消失，哪些会出现？人们还需要办公室吗？",
+      "py": "Shèxiǎng yíxià èr líng wǔ líng nián de zhíchǎng: nǎxiē zhíyè huì xiāoshī, nǎxiē huì chūxiàn? Rénmen hái xūyào bàngōngshì ma?",
+      "en": "Imagine the workplace in 2050: which jobs will disappear and which will appear? Will people still need offices?",
+      "chunks": [
+        "说不定",
+        "恐怕",
+        "翻天覆地",
+        "未必"
+      ]
+    },
+    {
+      "theme": "work",
+      "hsk": 9,
+      "zh": "有人认为，做自己热爱的工作是一种特权，大多数人只能为了生活而工作。你怎么评价这种观点？",
+      "py": "Yǒurén rènwéi, zuò zìjǐ rè'ài de gōngzuò shì yìzhǒng tèquán, dàduōshù rén zhǐnéng wèile shēnghuó ér gōngzuò. Nǐ zěnme píngjià zhèzhǒng guāndiǎn?",
+      "en": "Some say doing work you love is a privilege, and most people can only work to make a living. How do you assess this view?",
+      "chunks": [
+        "并非……而是",
+        "在某种程度上",
+        "之所以……是因为",
+        "可见"
+      ]
+    },
+    {
+      "theme": "tech",
+      "hsk": 8,
+      "zh": "请你向一位从来没用过电脑的老人解释什么是人工智能，以及它是怎么学习的。",
+      "py": "Qǐng nǐ xiàng yíwèi cónglái méi yòng guo diànnǎo de lǎorén jiěshì shénme shì réngōng zhìnéng, yǐjí tā shì zěnme xuéxí de.",
+      "en": "Explain to an older person who has never used a computer what artificial intelligence is and how it learns.",
+      "chunks": [
+        "换句话说",
+        "举个例子",
+        "也就是说",
+        "举一反三"
+      ]
+    },
+    {
+      "theme": "tech",
+      "hsk": 8,
+      "zh": "如果法律允许人们用AI复制已故亲人的声音和性格，你会这么做吗？这里面有哪些伦理问题？",
+      "py": "Rúguǒ fǎlǜ yǔnxǔ rénmen yòng AI fùzhì yǐgù qīnrén de shēngyīn hé xìnggé, nǐ huì zhème zuò ma? Zhè lǐmiàn yǒu nǎxiē lúnlǐ wèntí?",
+      "en": "If the law allowed people to use AI to recreate the voice and personality of a deceased relative, would you do it? What ethical problems does this raise?",
+      "chunks": [
+        "说句心里话",
+        "即使……也",
+        "倘若……就",
+        "话说回来"
+      ]
+    },
+    {
+      "theme": "tech",
+      "hsk": 9,
+      "zh": "有人说，算法正在悄悄地决定我们看什么、想什么、买什么。你同意吗？个人还能保持独立思考吗？",
+      "py": "Yǒurén shuō, suànfǎ zhèngzài qiāoqiāo de juédìng wǒmen kàn shénme, xiǎng shénme, mǎi shénme. Nǐ tóngyì ma? Gèrén hái néng bǎochí dúlì sīkǎo ma?",
+      "en": "Some say algorithms are quietly deciding what we watch, think and buy. Do you agree? Can individuals still think independently?",
+      "chunks": [
+        "在某种程度上",
+        "未必",
+        "潜移默化",
+        "归根结底"
+      ]
+    },
+    {
+      "theme": "tech",
+      "hsk": 7,
+      "zh": "评价一项你认为被高估了的新技术，说明它为什么没有达到人们的期望。",
+      "py": "Píngjià yíxiàng nǐ rènwéi bèi gāogū le de xīn jìshù, shuōmíng tā wèishénme méiyǒu dádào rénmen de qīwàng.",
+      "en": "Assess a new technology you think is overrated and explain why it has not lived up to expectations.",
+      "chunks": [
+        "说白了",
+        "固然……但",
+        "根本",
+        "可见"
+      ]
+    },
+    {
+      "theme": "art",
+      "hsk": 8,
+      "zh": "请你为自己的一件作品做两分钟的介绍，说明创作背景、方法和你希望引发的思考。",
+      "py": "Qǐng nǐ wèi zìjǐ de yíjiàn zuòpǐn zuò liǎngfēnzhōng de jièshào, shuōmíng chuàngzuò bèijǐng, fāngfǎ hé nǐ xīwàng yǐnfā de sīkǎo.",
+      "en": "Give a two-minute introduction to one of your works: its background, your method and the reflection you hope it will prompt.",
+      "chunks": [
+        "之所以……是因为",
+        "也就是说",
+        "尤其是",
+        "更重要的是"
+      ]
+    },
+    {
+      "theme": "art",
+      "hsk": 9,
+      "zh": "艺术应不应该有政治立场？请结合具体的作品或艺术家，阐述你的观点。",
+      "py": "Yìshù yīng bù yīnggāi yǒu zhèngzhì lìchǎng? Qǐng jiéhé jùtǐ de zuòpǐn huò yìshùjiā, chǎnshù nǐ de guāndiǎn.",
+      "en": "Should art take a political stance? Set out your view with reference to specific works or artists.",
+      "chunks": [
+        "依我看",
+        "举个例子",
+        "并非……而是",
+        "归根结底"
+      ]
+    },
+    {
+      "theme": "art",
+      "hsk": 7,
+      "zh": "博物馆是否应该把殖民时期获得的文物归还给原来的国家？请权衡各方的理由。",
+      "py": "Bówùguǎn shìfǒu yīnggāi bǎ zhímín shíqī huòdé de wénwù guīhuángěi yuánlái de guójiā? Qǐng quánhéng gèfāng de lǐyóu.",
+      "en": "Should museums return objects acquired in the colonial era to their countries of origin? Weigh the arguments on each side.",
+      "chunks": [
+        "一方面……另一方面",
+        "从……的角度来看",
+        "尽管……还是",
+        "总的来说"
+      ]
+    },
+    {
+      "theme": "art",
+      "hsk": 8,
+      "zh": "如果所有的画都能被完美地复制，原作还有什么价值？",
+      "py": "Rúguǒ suǒyǒu de huà dōu néng bèi wánměi de fùzhì, yuánzuò háiyǒu shénme jiàzhí?",
+      "en": "If every painting could be copied perfectly, what value would the original still have?",
+      "chunks": [
+        "我的看法是",
+        "即使……也",
+        "独一无二",
+        "何况"
+      ]
+    },
+    {
+      "theme": "nl",
+      "hsk": 7,
+      "zh": "假如你是阿姆斯特丹的市长，你会采取哪些措施来解决住房短缺的问题？请说明先后顺序。",
+      "py": "Jiǎrú nǐ shì Āmǔsītèdān de shìzhǎng, nǐ huì cǎiqǔ nǎxiē cuòshī lái jiějué zhùfáng duǎnquē de wèntí? Qǐng shuōmíng xiānhòu shùnxù.",
+      "en": "If you were mayor of Amsterdam, what measures would you take to tackle the housing shortage? Explain your order of priorities.",
+      "chunks": [
+        "首先",
+        "其次",
+        "当务之急",
+        "鉴于"
+      ]
+    },
+    {
+      "theme": "nl",
+      "hsk": 8,
+      "zh": "荷兰的育儿补贴丑闻让很多人对政府失去了信任。一个政府应该怎样重新赢得民众的信任？",
+      "py": "Hélán de yù'ér bǔtiē chǒuwén ràng hěn duō rén duì zhèngfǔ shīqù le xìnrèn. Yí gè zhèngfǔ yīnggāi zěnyàng chóngxīn yíngdé mínzhòng de xìnrèn?",
+      "en": "The Dutch childcare benefits scandal cost the government many people's trust. How should a government win back public trust?",
+      "chunks": [
+        "一旦……就",
+        "关键在于",
+        "只有……才",
+        "来之不易"
+      ]
+    },
+    {
+      "theme": "nl",
+      "hsk": 8,
+      "zh": "向一位中国朋友解释荷兰的圩田和堤坝系统，以及它如何影响了荷兰人的合作文化。",
+      "py": "Xiàng yíwèi Zhōngguó péngyou jiěshì Hélán de wéitián hé dībà xìtǒng, yǐjí tā rúhé yǐngxiǎng le Hélánrén de hézuò wénhuà.",
+      "en": "Explain the Dutch polder and dike system to a Chinese friend, and how it has shaped the Dutch culture of cooperation.",
+      "chunks": [
+        "换句话说",
+        "之所以……是因为",
+        "进而",
+        "于是"
+      ]
+    },
+    {
+      "theme": "nl",
+      "hsk": 9,
+      "zh": "有人说，荷兰的宽容其实是一种务实，而不是真正的开放。你怎么看？请举例说明。",
+      "py": "Yǒurén shuō, Hélán de kuānróng qíshí shì yìzhǒng wùshí, ér bú shì zhēnzhèng de kāifàng. Nǐ zěnme kàn? Qǐng jǔlì shuōmíng.",
+      "en": "Some say Dutch tolerance is really pragmatism rather than genuine openness. What do you think? Give examples.",
+      "chunks": [
+        "与其说……不如说",
+        "在某种程度上",
+        "实事求是",
+        "举个例子"
+      ]
+    },
+    {
+      "theme": "family",
+      "hsk": 7,
+      "zh": "父母年纪大了，是送他们去养老院，还是接到自己家里照顾？请分析这个两难的选择。",
+      "py": "Fùmǔ niánjì dà le, shì sòng tāmen qù yǎnglǎoyuàn, háishi jiēdào zìjǐ jiālǐ zhàogù? Qǐng fēnxī zhège liǎngnán de xuǎnzé.",
+      "en": "When parents grow old, should they go into a care home or be cared for in your own home? Analyse this dilemma.",
+      "chunks": [
+        "一方面……另一方面",
+        "左右为难",
+        "说句心里话",
+        "不管怎么样"
+      ]
+    },
+    {
+      "theme": "family",
+      "hsk": 8,
+      "zh": "现在很多年轻人选择不结婚或者不生孩子。你认为这背后有哪些社会原因？",
+      "py": "Xiànzài hěn duō niánqīngrén xuǎnzé bù jiéhūn huòzhě bù shēng háizi. Nǐ rènwéi zhè bèihòu yǒu nǎxiē shèhuì yuányīn?",
+      "en": "Many young people now choose not to marry or not to have children. What social reasons do you think lie behind this?",
+      "chunks": [
+        "之所以……是因为",
+        "以至于",
+        "据我所知",
+        "归根结底"
+      ]
+    },
+    {
+      "theme": "family",
+      "hsk": 8,
+      "zh": "在多语言家庭里，孩子应该先学哪种语言？请给一对新手父母提供有根据的建议。",
+      "py": "Zài duō yǔyán jiātíng lǐ, háizi yīnggāi xiān xué nǎ zhǒng yǔyán? Qǐng gěi yíduì xīnshǒu fùmǔ tígōng yǒu gēnjù de jiànyì.",
+      "en": "In a multilingual family, which language should a child learn first? Give a pair of new parents well-founded advice.",
+      "chunks": [
+        "我倾向于",
+        "只要……就",
+        "未必",
+        "最关键的是"
+      ]
+    },
+    {
+      "theme": "society",
+      "hsk": 8,
+      "zh": "请评价一项你所在国家最近推出的政策：它想解决什么问题？效果怎么样？有没有更好的办法？",
+      "py": "Qǐng píngjià yíxiàng nǐ suǒzài guójiā zuìjìn tuīchū de zhèngcè: tā xiǎng jiějué shénme wèntí? Xiàoguǒ zěnmeyàng? Yǒu méiyǒu gènghǎo de bànfǎ?",
+      "en": "Assess a policy recently introduced in the country where you live: what problem does it aim to solve, how well does it work, and is there a better way?",
+      "chunks": [
+        "在我看来",
+        "固然……但",
+        "与其……不如",
+        "总的来说"
+      ]
+    },
+    {
+      "theme": "society",
+      "hsk": 9,
+      "zh": "言论自由应该有边界吗？如果有，这条边界应该由谁来划定？",
+      "py": "Yánlùn zìyóu yīnggāi yǒu biānjiè ma? Rúguǒ yǒu, zhè tiáo biānjiè yīnggāi yóu shuí lái huàdìng?",
+      "en": "Should freedom of speech have limits? If so, who should draw the line?",
+      "chunks": [
+        "并非……而是",
+        "即使……也",
+        "断章取义",
+        "归根结底"
+      ]
+    },
+    {
+      "theme": "society",
+      "hsk": 7,
+      "zh": "想象一下二〇五〇年的城市：人们怎么出行，住在哪里，和邻居的关系会变成什么样？",
+      "py": "Xiǎngxiàng yíxià èr líng wǔ líng nián de chéngshì: rénmen zěnme chūxíng, zhù zài nǎlǐ, hé línjū de guānxi huì biànchéng shénmeyàng?",
+      "en": "Imagine the city of 2050: how will people get around, where will they live, and what will their relationships with neighbours be like?",
+      "chunks": [
+        "说不定",
+        "越来越",
+        "甚至",
+        "恐怕"
+      ]
+    },
+    {
+      "theme": "society",
+      "hsk": 8,
+      "zh": "有人认为富人应该缴纳更高的税，以缩小贫富差距。请你为这个观点辩护，或者反驳它。",
+      "py": "Yǒurén rènwéi fùrén yīnggāi jiǎonà gèng gāo de shuì, yǐ suōxiǎo pínfù chājù. Qǐng nǐ wèi zhège guāndiǎn biànhù, huòzhě fǎnbó tā.",
+      "en": "Some believe the rich should pay higher taxes to narrow the gap between rich and poor. Defend this view or argue against it.",
+      "chunks": [
+        "我比较赞成",
+        "之所以……是因为",
+        "否则",
+        "况且"
+      ]
+    },
+    {
+      "theme": "health",
+      "hsk": 7,
+      "zh": "请你向一个完全不懂医学的人解释，为什么滥用抗生素会带来危险。",
+      "py": "Qǐng nǐ xiàng yí gè wánquán bù dǒng yīxué de rén jiěshì, wèishénme lànyòng kàngshēngsù huì dàilái wēixiǎn.",
+      "en": "Explain to someone with no medical knowledge why the overuse of antibiotics is dangerous.",
+      "chunks": [
+        "举个例子",
+        "也就是说",
+        "否则",
+        "一旦……就"
+      ]
+    },
+    {
+      "theme": "health",
+      "hsk": 8,
+      "zh": "政府应不应该对含糖饮料征税来减少肥胖？请权衡个人自由和公共健康。",
+      "py": "Zhèngfǔ yīng bù yīnggāi duì hántáng yǐnliào zhēngshuì lái jiǎnshǎo féipàng? Qǐng quánhéng gèrén zìyóu hé gōnggòng jiànkāng.",
+      "en": "Should governments tax sugary drinks to reduce obesity? Weigh personal freedom against public health.",
+      "chunks": [
+        "一方面……另一方面",
+        "话是这么说",
+        "无可厚非",
+        "关键在于"
+      ]
+    },
+    {
+      "theme": "health",
+      "hsk": 9,
+      "zh": "如果科技能让人活到一百五十岁，这对个人和社会意味着什么？你自己愿意吗？",
+      "py": "Rúguǒ kējì néng ràng rén huó dào yìbǎi wǔshí suì, zhè duì gèrén hé shèhuì yìwèizhe shénme? Nǐ zìjǐ yuànyì ma?",
+      "en": "If technology could let people live to one hundred and fifty, what would that mean for individuals and society? Would you want it?",
+      "chunks": [
+        "倘若……就",
+        "即使……也",
+        "不可思议",
+        "要我说的话"
+      ]
+    },
+    {
+      "theme": "feelings",
+      "hsk": 7,
+      "zh": "讲一次你改变了一个重要看法的经历。是什么让你改变的？现在回头看，你怎么评价当时的自己？",
+      "py": "Jiǎng yícì nǐ gǎibiàn le yí gè zhòngyào kànfǎ de jīnglì. Shì shénme ràng nǐ gǎibiàn de? Xiànzài huítóu kàn, nǐ zěnme píngjià dāngshí de zìjǐ?",
+      "en": "Describe a time you changed an important opinion. What changed your mind? Looking back, how do you judge your earlier self?",
+      "chunks": [
+        "我得承认",
+        "没想到",
+        "恍然大悟",
+        "反而"
+      ]
+    },
+    {
+      "theme": "feelings",
+      "hsk": 8,
+      "zh": "有人说，说外语的时候我们会变成另一个人。你说中文、英语或荷兰语的时候，性格会有变化吗？为什么？",
+      "py": "Yǒurén shuō, shuō wàiyǔ de shíhou wǒmen huì biànchéng lìng yí gè rén. Nǐ shuō Zhōngwén, Yīngyǔ huò Hélányǔ de shíhou, xìnggé huì yǒu biànhuà ma? Wèishénme?",
+      "en": "Some say we become a different person in a foreign language. Does your personality change when you speak Chinese, English or Dutch? Why?",
+      "chunks": [
+        "我的感觉是",
+        "在某种程度上",
+        "与其说……不如说",
+        "之所以……是因为"
+      ]
+    },
+    {
+      "theme": "feelings",
+      "hsk": 9,
+      "zh": "幸福能不能被测量？如果政府用幸福指数代替经济增长来衡量成功，会发生什么？",
+      "py": "Xìngfú néng bù néng bèi cèliáng? Rúguǒ zhèngfǔ yòng xìngfú zhǐshù dàitì jīngjì zēngzhǎng lái héngliáng chénggōng, huì fāshēng shénme?",
+      "en": "Can happiness be measured? What would happen if governments measured success by a happiness index instead of economic growth?",
+      "chunks": [
+        "恐怕",
+        "未必",
+        "换句话说",
+        "归根结底"
+      ]
+    },
+    {
+      "theme": "feelings",
+      "hsk": 8,
+      "zh": "你有一位朋友因为害怕失败，一直不敢辞职创业。你会怎么劝他？",
+      "py": "Nǐ yǒu yíwèi péngyou yīnwèi hàipà shībài, yìzhí bù gǎn cízhí chuàngyè. Nǐ huì zěnme quàn tā?",
+      "en": "A friend of yours has long been too afraid of failure to quit their job and start a business. How would you persuade them?",
+      "chunks": [
+        "千万别",
+        "即使……也",
+        "与其……不如",
+        "未雨绸缪"
+      ]
+    },
+    {
+      "theme": "nl",
+      "hsk": 7,
+      "mode": "write",
+      "zh": "给房东写一封正式邮件：家里的暖气坏了一个星期，你打了好几次电话都没人处理。请说明情况，提出具体要求。",
+      "py": "Gěi fángdōng xiě yìfēng zhèngshì yóujiàn: jiālǐ de nuǎnqì huài le yí gè xīngqī, nǐ dǎ le hǎo jǐcì diànhuà dōu méi rén chǔlǐ. Qǐng shuōmíng qíngkuàng, tíchū jùtǐ yāoqiú.",
+      "en": "Write a formal email to your landlord: the heating has been broken for a week and several phone calls have got no response. Describe the situation and make specific requests.",
+      "chunks": [
+        "否则",
+        "鉴于",
+        "理所当然",
+        "当务之急"
+      ],
+      "model": "尊敬的房东先生：\n您好！我是花园街十二号三楼的租户。自本月三日起，公寓的暖气一直无法正常运行，至今已有一周。其间我曾三次致电您的办公室，但均未得到答复。近日气温已降至零度左右，室内十分寒冷，严重影响了我的日常生活和工作。根据租赁合同，房屋设施的维修应由房东负责。因此，恳请您在本周五之前安排维修人员上门检修。如逾期仍未处理，我将不得不向租房委员会反映此事。感谢您的理解，期待您尽快回复。\n此致\n敬礼！\n三楼租户王蕾",
+      "modelpy": "Zūnjìng de fángdōng xiānsheng:\nNín hǎo! Wǒ shì Huāyuán Jiē shí'èrhào sān lóu de zūhù. Zì běnyuè sānrì qǐ, gōngyù de nuǎnqì yìzhí wúfǎ zhèngcháng yùnxíng, zhìjīn yǐyǒu yìzhōu. Qíjiān wǒ céng sāncì zhìdiàn nín de bàngōngshì, dàn jūn wèi dédào dáfù. Jìnrì qìwēn yǐ jiàng zhì língdù zuǒyòu, shìnèi shífēn hánlěng, yánzhòng yǐngxiǎng le wǒ de rìcháng shēnghuó hé gōngzuò. Gēnjù zūlìn hétóng, fángwū shèshī de wéixiū yīng yóu fángdōng fùzé. Yīncǐ, kěnqǐng nín zài běn zhōuwǔ zhīqián ānpái wéixiū rényuán shàngmén jiǎnxiū. Rú yúqī réng wèi chǔlǐ, wǒ jiāng bùdébú xiàng zūfáng wěiyuánhuì fǎnyìng cǐshì. Gǎnxiè nín de lǐjiě, qīdài nín jǐnkuài huífù.\nCǐzhì\nJìnglǐ!\nSān lóu zūhù Wáng Lěi",
+      "modelen": "Dear landlord,\nI am the tenant on the third floor of 12 Garden Street. Since the third of this month the heating in the flat has not worked properly, and it has now been a week. In that time I have called your office three times without receiving any reply. Temperatures have recently dropped to around zero, the flat is very cold, and this is seriously affecting my daily life and work. Under the tenancy agreement, the landlord is responsible for repairing the property's facilities. I therefore ask you to send a repair engineer before this Friday. If the matter has still not been dealt with by then, I will have no choice but to take it to the rent tribunal. Thank you for your understanding. I look forward to your prompt reply.\nYours sincerely,\nWang Lei, third-floor tenant",
+      "chars": 180
+    },
+    {
+      "theme": "tech",
+      "hsk": 7,
+      "mode": "write",
+      "zh": "给一家网购平台写一封投诉信：你买的笔记本电脑送到时屏幕已经碎了，客服却一直推卸责任。",
+      "py": "Gěi yìjiā wǎnggòu píngtái xiě yìfēng tóusùxìn: nǐ mǎi de bǐjìběn diànnǎo sòngdào shí píngmù yǐjīng suì le, kèfú què yìzhí tuīxiè zérèn.",
+      "en": "Write a letter of complaint to an online shop: the laptop you bought arrived with a cracked screen, and customer service keeps shifting the blame.",
+      "chunks": [
+        "据我所知",
+        "倘若……就",
+        "否则",
+        "理所当然"
+      ],
+      "model": "尊敬的客户服务部：\n本人于十一月五日在贵平台购买了一台笔记本电脑，签收快递时发现屏幕已经破裂。当天我便拍照取证，并联系了在线客服，对方却称损坏属于物流问题，要求我自行与快递公司协商。此后我多次沟通，均被推诿，至今已近两周。我认为，商品在送达前出现的损坏理应由销售方负责，这一点在贵平台的退换货条款中也写得十分清楚。现特此正式投诉，要求贵方在五个工作日内为我更换新机或全额退款。如未能妥善解决，我将向消费者协会申诉。盼复。\n此致\n敬礼！\n顾客陈静",
+      "modelpy": "Zūnjìng de kèhù fúwùbù:\nBěnrén yú shíyīyuè wǔrì zài guì píngtái gòumǎi le yìtái bǐjìběn diànnǎo, qiānshōu kuàidì shí fāxiàn píngmù yǐjīng pòliè. Dàngtiān wǒ biàn pāizhào qǔzhèng, bìng liánxì le zàixiàn kèfú, duìfāng què chēng sǔnhuài shǔyú wùliú wèntí, yāoqiú wǒ zìxíng yǔ kuàidì gōngsī xiéshāng. Cǐhòu wǒ duōcì gōutōng, jūn bèi tuīwěi, zhìjīn yǐ jìn liǎngzhōu. Wǒ rènwéi, shāngpǐn zài sòngdá qián chūxiàn de sǔnhuài lǐyīng yóu xiāoshòufāng fùzé, zhè yìdiǎn zài guì píngtái de tuìhuànhuò tiáokuǎn zhōng yě xiě de shífēn qīngchu. Xiàn tècǐ zhèngshì tóusù, yāoqiú guìfāng zài wǔgè gōngzuòrì nèi wèi wǒ gēnghuàn xīnjī huò quán'é tuìkuǎn. Rú wèinéng tuǒshàn jiějué, wǒ jiāng xiàng xiāofèizhě xiéhuì shēnsù. Pànfù.\nCǐzhì\nJìnglǐ!\nGùkè Chén Jìng",
+      "modelen": "Dear Customer Service,\nOn 5 November I bought a laptop on your platform, and when I signed for the delivery I found that the screen was cracked. I took photos as evidence that same day and contacted your online customer service, who claimed the damage was a shipping matter and told me to sort it out with the courier myself. Since then I have been in touch several times and have been passed from one person to another each time. It has now been almost two weeks. In my view, damage that occurs before delivery is clearly the seller's responsibility, and your own returns policy states this very plainly. I am therefore filing a formal complaint and ask that within five working days you either replace the laptop or give me a full refund. If this is not resolved properly, I will take the matter to the consumer association. I look forward to your reply.\nYours faithfully,\nChen Jing, customer",
+      "chars": 190
+    },
+    {
+      "theme": "art",
+      "hsk": 8,
+      "mode": "write",
+      "zh": "为一个艺术基金的申请写一段项目介绍：说明项目内容、意义和预期成果。",
+      "py": "Wèi yí gè yìshù jījīn de shēnqǐng xiě yíduàn xiàngmù jièshào: shuōmíng xiàngmù nèiróng, yìyì hé yùqī chéngguǒ.",
+      "en": "Write the project description for an arts fund application: explain what the project is, why it matters and the expected outcomes.",
+      "chunks": [
+        "之所以……是因为",
+        "进而",
+        "更重要的是",
+        "与时俱进"
+      ],
+      "model": "本项目名为《潮汐档案》，计划用十二个月的时间，记录鹿特丹港口工人的声音与记忆。随着港口日益自动化，许多传统岗位正在消失，相关的口述历史也面临失传。我将与当地社区合作，采访三十位不同年龄的工人，并利用人工智能技术，把采访录音转化为一件可互动的声音装置。观众在展厅中移动时，会听到随位置变化的讲述，从而亲身感受劳动与技术之间的张力。项目成果包括一场为期六周的展览、一个公开的在线声音档案，以及两场面向公众的讨论会。",
+      "modelpy": "Běn xiàngmù míngwèi \"Cháoxī Dàng'àn\", jìhuà yòng shí'èrgè yuè de shíjiān, jìlù Lùtèdān gǎngkǒu gōngrén de shēngyīn yǔ jìyì. Suízhe gǎngkǒu rìyì zìdònghuà, xǔduō chuántǒng gǎngwèi zhèngzài xiāoshī, xiāngguān de kǒushù lìshǐ yě miànlín shīchuán. Wǒ jiāng yǔ dāngdì shèqū hézuò, cǎifǎng sānshíwèi bùtóng niánlíng de gōngrén, bìng lìyòng réngōng zhìnéng jìshù, bǎ cǎifǎng lùyīn zhuǎnhuà wèi yíjiàn kě hùdòng de shēngyīn zhuāngzhì. Guānzhòng zài zhǎntīng zhōng yídòng shí, huì tīngdào suí wèizhì biànhuà de jiǎngshù, cóng'ér qīnshēn gǎnshòu láodòng yǔ jìshù zhījiān de zhānglì. Xiàngmù chéngguǒ bāokuò yìcháng wéiqī liùzhōu de zhǎnlǎn, yí gè gōngkāi de zàixiàn shēngyīn dàng'àn, yǐjí liǎngchǎng miànxiàng gōngzhòng de tǎolùnhuì.",
+      "modelen": "This project, titled Tidal Archive, will spend twelve months recording the voices and memories of workers in the port of Rotterdam. As the port becomes increasingly automated, many traditional jobs are disappearing and the oral history that goes with them is at risk of being lost. I will work with the local community to interview thirty workers of different ages and use artificial intelligence to turn the recordings into an interactive sound installation. As visitors move through the space they will hear stories that change with their position, experiencing at first hand the tension between labour and technology. Outcomes include a six-week exhibition, a public online sound archive and two public discussion events.",
+      "chars": 190
+    },
+    {
+      "theme": "art",
+      "hsk": 8,
+      "mode": "write",
+      "zh": "写一段你的艺术家自述：你关心什么问题？用什么媒介？想让观众有什么体验？",
+      "py": "Xiě yíduàn nǐ de yìshùjiā zìshù: nǐ guānxīn shénme wèntí? Yòng shénme méijiè? Xiǎng ràng guānzhòng yǒu shénme tǐyàn?",
+      "en": "Write your artist statement: what questions concern you, what media do you use, and what experience do you want to give viewers?",
+      "chunks": [
+        "对我来说",
+        "之所以……是因为",
+        "潜移默化",
+        "并非……而是"
+      ],
+      "model": "我的创作关注技术如何改变我们观看他人与自我的方式。我常常使用机器学习、监控影像和公开数据作为材料，把隐藏在日常设备背后的判断逻辑转化为可以被看见、被触摸的装置与表演。在我看来，算法并不是中立的工具，而是带着价值取向的观看者。我希望观众在作品面前不只是被动地接受信息，而是意识到自己同时也是被观看、被分类的对象，并由此重新思考身体、身份与权力之间的关系。",
+      "modelpy": "Wǒ de chuàngzuò guānzhù jìshù rúhé gǎibiàn wǒmen guānkàn tārén yǔ zìwǒ de fāngshì. Wǒ chángcháng shǐyòng jīqì xuéxí, jiānkòng yǐngxiàng hé gōngkāi shùjù zuòwéi cáiliào, bǎ yǐncáng zài rìcháng shèbèi bèihòu de pànduàn luójí zhuǎnhuà wèi kěyǐ bèi kànjiàn, bèi chùmō de zhuāngzhì yǔ biǎoyǎn. Zài wǒ kànlái, suànfǎ bìng bú shì zhōnglì de gōngjù, érshì dàizhe jiàzhí qǔxiàng de guānkànzhě. Wǒ xīwàng guānzhòng zài zuòpǐn miànqián bù zhǐshì bèidòng de jiēshòu xìnxī, érshì yìshí dào zìjǐ tóngshí yě shì bèi guānkàn, bèi fēnlèi de duìxiàng, bìng yóucǐ chóngxīn sīkǎo shēntǐ, shēnfèn yǔ quánlì zhījiān de guānxi.",
+      "modelen": "My work looks at how technology changes the way we see others and ourselves. I often use machine learning, surveillance footage and public data as materials, turning the decision logic hidden inside everyday devices into installations and performances that can be seen and touched. In my view, algorithms are not neutral tools but viewers with values of their own. I want audiences not just to take in information passively in front of the work, but to realise that they too are being watched and classified, and so to rethink the relationship between body, identity and power.",
+      "chars": 160
+    },
+    {
+      "theme": "work",
+      "hsk": 7,
+      "mode": "write",
+      "zh": "为一份求职信写一段正文：说明你为什么适合这个职位。",
+      "py": "Wèi yífèn qiúzhíxìn xiě yíduàn zhèngwén: shuōmíng nǐ wèishénme shìhé zhège zhíwèi.",
+      "en": "Write the main paragraph of a cover letter explaining why you are a good fit for the position.",
+      "chunks": [
+        "不但……而且",
+        "举个例子",
+        "尤其是",
+        "独当一面"
+      ],
+      "model": "我在人工智能与创意产业的交叉领域工作了八年，既有扎实的技术背景，也有丰富的跨学科合作经验。在上一份工作中，我带领一个五人团队开发了面向博物馆的互动导览系统，上线一年内用户数增长到原来的三倍。贵公司致力于让技术服务于文化与教育，这与我一贯的职业追求高度契合。我相信，凭借我在产品设计、数据分析和项目管理方面的能力，我能够为贵团队带来新的视角与价值。",
+      "modelpy": "Wǒ zài réngōng zhìnéng yǔ chuàngyì chǎnyè de jiāochā lǐngyù gōngzuò le bānián, jìyǒu zhāshí de jìshù bèijǐng, yě yǒu fēngfù de kuàxuékē hézuò jīngyàn. Zài shàng yífèn gōngzuò zhōng, wǒ dàilǐng yí gè wǔ rén tuánduì kāifā le miànxiàng bówùguǎn de hùdòng dǎolǎn xìtǒng, shàngxiàn yìnián nèi yònghùshù zēngzhǎng dào yuánlái de sānbèi. Guì gōngsī zhìlìyú ràng jìshù fúwù yú wénhuà yǔ jiàoyù, zhè yǔ wǒ yíguàn de zhíyè zhuīqiú gāodù qìhé. Wǒ xiāngxìn, píngjiè wǒ zài chǎnpǐn shèjì, shùjù fēnxī hé xiàngmù guǎnlǐ fāngmiàn de nénglì, wǒ nénggòu wèi guì tuánduì dàilái xīn de shìjiǎo yǔ jiàzhí.",
+      "modelen": "I have worked for eight years at the intersection of artificial intelligence and the creative industries, and bring both a solid technical background and extensive experience of interdisciplinary collaboration. In my last role I led a team of five that built an interactive guide system for museums, whose user numbers tripled within a year of launch. Your company is committed to making technology serve culture and education, which closely matches what I have always aimed for in my career. I am confident that my skills in product design, data analysis and project management would bring fresh perspectives and value to your team.",
+      "chars": 160
+    },
+    {
+      "theme": "society",
+      "hsk": 8,
+      "mode": "write",
+      "zh": "写一段议论文：城市应不应该禁止私家车进入市中心？",
+      "py": "Xiě yíduàn yìlùnwén: chéngshì yīng bù yīnggāi jìnzhǐ sījiāchē jìnrù shìzhōngxīn?",
+      "en": "Write an opinion essay paragraph: should cities ban private cars from the city centre?",
+      "chunks": [
+        "在我看来",
+        "固然……但",
+        "与其……不如",
+        "可见"
+      ],
+      "model": "在我看来，城市应当逐步限制私家车进入市中心。首先，汽车是城市空气污染和噪音的主要来源之一，减少车流能够直接改善居民的健康。其次，市中心的空间十分有限，把停车位改造成绿地、自行车道和步行街，可以让街道重新成为人们交流的场所。诚然，禁车会给老人、残障人士和部分商家带来不便，但这些问题完全可以通过完善公共交通和设置特殊通行许可来解决。阿姆斯特丹和哥本哈根的经验表明，少一些汽车，城市反而更有活力。",
+      "modelpy": "Zài wǒ kànlái, chéngshì yīngdāng zhúbù xiànzhì sījiāchē jìnrù shìzhōngxīn. Shǒuxiān, qìchē shì chéngshì kōngqì wūrǎn hé zàoyīn de zhǔyào láiyuán zhīyī, jiǎnshǎo chēliú nénggòu zhíjiē gǎishàn jūmín de jiànkāng. Qícì, shìzhōngxīn de kōngjiān shífēn yǒuxiàn, bǎ tíngchēwèi gǎizào chéng lǜdì, zìxíngchē dào hé bùxíngjiē, kěyǐ ràng jiēdào chóngxīn chéngwéi rénmen jiāoliú de chǎngsuǒ. Chéngrán, jìn chē huì gěi lǎorén, cánzhàng rénshì hé bùfen shāngjiā dàilái búbiàn, dàn zhèxiē wèntí wánquán kěyǐ tōngguò wánshàn gōnggòng jiāotōng hé shèzhì tèshū tōngxíng xǔkě lái jiějué. Āmǔsītèdān hé Gēběnhāgēn de jīngyàn biǎomíng, shǎo yìxiē qìchē, chéngshì fǎn'ér gèng yǒu huólì.",
+      "modelen": "In my view, cities should gradually restrict private cars from entering the centre. First, cars are one of the main sources of urban air pollution and noise, and reducing traffic directly improves residents' health. Second, space in the city centre is very limited, and turning parking spaces into green areas, cycle paths and pedestrian streets lets streets become places where people meet again. Admittedly, a ban would inconvenience older people, disabled people and some businesses, but these problems can be solved by improving public transport and issuing special access permits. The experience of Amsterdam and Copenhagen shows that with fewer cars, a city becomes livelier, not less so.",
+      "chars": 180
+    },
+    {
+      "theme": "art",
+      "hsk": 7,
+      "mode": "write",
+      "zh": "写一封正式的邀请函，邀请嘉宾参加一个展览的开幕式。",
+      "py": "Xiě yìfēng zhèngshì de yāoqǐnghán, yāoqǐng jiābīn cānjiā yí gè zhǎnlǎn de kāimùshì.",
+      "en": "Write a formal invitation asking a guest to attend an exhibition opening.",
+      "chunks": [
+        "不但……而且",
+        "尤其是",
+        "耳目一新",
+        "别出心裁"
+      ],
+      "model": "尊敬的林晓女士：\n您好！我们诚挚地邀请您出席展览《看不见的手》的开幕式。本次展览汇集了来自六个国家的十二位艺术家，以装置、影像和表演等形式，探讨人工智能时代的劳动与创造。开幕式将于十二月十日星期五下午五点在阿姆斯特丹新艺术中心举行，届时策展人和部分参展艺术家将到场致辞，并备有简单的酒会。如蒙光临，请于十二月三日前回复确认。期待与您相见。\n此致\n敬礼！\n新艺术中心策展团队",
+      "modelpy": "Zūnjìng de Lín Xiǎo nǚshì:\nNín hǎo! Wǒmen chéngzhì de yāoqǐng nín chūxí zhǎnlǎn \"Kànbújiàn de Shǒu\" de kāimùshì. Běncì zhǎnlǎn huìjí le láizì liùgè guójiā de shí'èrwèi yìshùjiā, yǐ zhuāngzhì, yǐngxiàng hé biǎoyǎn děng xíngshì, tàntǎo réngōng zhìnéng shídài de láodòng yǔ chuàngzào. Kāimùshì jiāng yú shí'èryuè shírì xīngqīwǔ xiàwǔ wǔdiǎn zài Āmǔsītèdān Xīn Yìshù Zhōngxīn jǔxíng, jièshí cèzhǎnrén hé bùfen cānzhǎn yìshùjiā jiāng dàochǎng zhìcí, bìng bèiyǒu jiǎndān de jiǔhuì. Rú méng guānglín, qǐng yú shí'èryuè sān rì qián huífù quèrèn. Qīdài yǔ nín xiāngjiàn.\nCǐzhì\nJìnglǐ!\nXīn Yìshù Zhōngxīn cèzhǎn tuánduì",
+      "modelen": "Dear Ms Lin Xiao,\nWe cordially invite you to the opening of the exhibition The Invisible Hand. The exhibition brings together twelve artists from six countries who explore labour and creativity in the age of artificial intelligence through installation, video and performance. The opening will take place on Friday 10 December at five in the afternoon at the New Art Centre in Amsterdam. The curators and several of the participating artists will speak, and drinks will be served. If you are able to attend, kindly confirm by 3 December. We look forward to welcoming you.\nYours sincerely,\nThe curatorial team, New Art Centre",
+      "chars": 160
+    },
+    {
+      "theme": "work",
+      "hsk": 8,
+      "mode": "write",
+      "zh": "给客户写一封道歉信：你们的项目要推迟两周交付。说明原因，提出补救方案。",
+      "py": "Gěi kèhù xiě yìfēng dàoqiànxìn: nǐmen de xiàngmù yào tuīchí liǎngzhōu jiāofù. Shuōmíng yuányīn, tíchū bǔjiù fāng'àn.",
+      "en": "Write a letter of apology to a client: your project will be delivered two weeks late. Explain why and propose remedies.",
+      "chunks": [
+        "之所以……是因为",
+        "鉴于",
+        "当务之急",
+        "争取"
+      ],
+      "model": "尊敬的周明先生：\n首先，对于数据平台项目无法按原定日期交付，我们深表歉意。在最后阶段的测试中，我们发现系统在处理大规模数据时存在稳定性问题。之所以决定推迟交付，是因为我们不希望把存在隐患的产品交到贵公司手中。目前，团队已找到问题根源，预计两周内即可完成修复和全面测试。为弥补由此造成的不便，我们将免费延长三个月的技术支持服务，并每周向您汇报进展。再次感谢您的耐心与信任。\n此致\n敬礼！\n项目负责人王蕾",
+      "modelpy": "Zūnjìng de Zhōu Míng xiānsheng:\nShǒuxiān, duìyú shùjù píngtái xiàngmù wúfǎ àn yuándìng rìqī jiāofù, wǒmen shēnbiǎoqiànyì. Zài zuìhòu jiēduàn de cèshì zhōng, wǒmen fāxiàn xìtǒng zài chǔlǐ dàguīmó shùjù shí cúnzài wěndìngxìng wèntí. Zhīsuǒyǐ juédìng tuīchí jiāofù, shì yīnwèi wǒmen bù xīwàng bǎ cúnzài yǐnhuàn de chǎnpǐn jiāodào guì gōngsī shǒuzhōng. Mùqián, tuánduì yǐ zhǎodào wèntí gēnyuán, yùjì liǎngzhōu nèi jíkě wánchéng xiūfù hé quánmiàn cèshì. Wèi míbǔ yóucǐ zàochéng de búbiàn, wǒmen jiāng miǎnfèi yáncháng sāngè yuè de jìshù zhīchí fúwù, bìng měizhōu xiàng nín huìbào jìnzhǎn. Zàicì gǎnxiè nín de nàixīn yǔ xìnrèn.\nCǐzhì\nJìnglǐ!\nXiàngmù fùzérén Wáng Lěi",
+      "modelen": "Dear Mr Zhou Ming,\nFirst of all, we sincerely apologise that the data platform project cannot be delivered on the original date. During final testing we found that the system has stability problems when processing large volumes of data. We decided to postpone delivery because we did not want to hand your company a product with hidden flaws. The team has now found the root of the problem and expects to finish the fix and full testing within two weeks. To make up for the inconvenience, we will extend technical support by three months free of charge and report our progress to you every week. Thank you again for your patience and trust.\nYours sincerely,\nWang Lei, project lead",
+      "chars": 180
+    },
+    {
+      "theme": "work",
+      "hsk": 7,
+      "mode": "write",
+      "zh": "写一份简短的会议纪要：总结会议讨论的问题、做出的决定和下一步的分工。",
+      "py": "Xiě yífèn jiǎnduǎn de huìyì jìyào: zǒngjié huìyì tǎolùn de wèntí, zuòchū de juédìng hé xià yíbù de fēngōng.",
+      "en": "Write brief meeting minutes: summarise the issues discussed, the decisions made and who does what next.",
+      "chunks": [
+        "首先",
+        "其次",
+        "集思广益",
+        "各司其职"
+      ],
+      "model": "本次会议于周三上午在线上召开，团队全体成员出席，主要讨论新网站上线前的准备工作。首先，大家对用户测试中反映的问题进行了梳理，一致认为注册流程过于复杂，需要简化。其次，会议决定将上线日期由月底推迟至下月十日，以确保有足够时间修改。分工如下：设计组负责在下周五前提交新的注册页面，技术组同步完成修改和测试，市场组调整宣传计划。下次会议定于下周三同一时间举行。",
+      "modelpy": "Běncì huìyì yú zhōusān shàngwǔ zài xiànshàng zhàokāi, tuánduì quántǐ chéngyuán chūxí, zhǔyào tǎolùn xīn wǎngzhàn shàngxiàn qián de zhǔnbèi gōngzuò. Shǒuxiān, dàjiā duì yònghù cèshì zhōng fǎnyìng de wèntí jìnxíng le shūlǐ, yízhì rènwéi zhùcè liúchéng guòyú fùzá, xūyào jiǎnhuà. Qícì, huìyì juédìng jiāng shàngxiàn rìqī yóu yuèdǐ tuīchí zhì xià yuè shírì, yǐ quèbǎo yǒu zúgòu shíjiān xiūgǎi. Fēngōng rúxià: shèjìzǔ fùzé zài xià zhōuwǔ qián tíjiāo xīn de zhùcè yèmiàn, jìshùzǔ tóngbù wánchéng xiūgǎi hé cèshì, shìchǎngzǔ tiáozhěng xuānchuán jìhuà. Xiàcì huìyì dìngyú xià zhōusān tóngyī shíjiān jǔxíng.",
+      "modelen": "The meeting was held online on Wednesday morning with the whole team present, mainly to discuss preparations for launching the new website. First, the team went through the problems reported in user testing and agreed that the sign-up process is too complicated and needs simplifying. Second, the meeting decided to move the launch date from the end of the month to the tenth of next month to allow enough time for changes. Tasks: the design team will submit a new sign-up page by next Friday, the tech team will make the changes and test them in parallel, and the marketing team will adjust the promotion plan. The next meeting is set for the same time next Wednesday.",
+      "chars": 160
+    },
+    {
+      "theme": "nl",
+      "hsk": 8,
+      "mode": "write",
+      "zh": "给当地报纸写一封读者来信，谈谈火车站附近自行车停车难的问题，并提出建议。",
+      "py": "Gěi dāngdì bàozhǐ xiě yìfēng dúzhě láixìn, tántán huǒchēzhàn fùjìn zìxíngchē tíngchē nán de wèntí, bìng tíchū jiànyì.",
+      "en": "Write a letter to the local newspaper about how hard it is to park bicycles near the station, and make suggestions.",
+      "chunks": [
+        "说实话",
+        "不但……而且",
+        "与其……不如",
+        "关键在于"
+      ],
+      "model": "尊敬的编辑：\n您好！作为一名每天骑车去火车站的通勤者，我想谈谈车站附近自行车停放的问题。目前，车站周边的停车位远远不能满足需求，早上八点以后几乎找不到空位。许多人只好把车停在人行道上，不但妨碍行人，而且常常被市政部门清走。我认为，与其一味加强处罚，不如尽快扩建地下停车场，并通过手机应用实时显示空位信息。同时，市政府也可以清理长期无人使用的废弃车辆，腾出更多空间。希望有关部门能够重视这一问题。\n此致\n敬礼！\n读者陈静",
+      "modelpy": "Zūnjìng de biānjí:\nNín hǎo! Zuòwéi yìmíng měitiān qíchē qù huǒchēzhàn de tōngqínzhě, wǒ xiǎng tántán chēzhàn fùjìn zìxíngchē tíngfàng de wèntí. Mùqián, chēzhàn zhōubiān de tíngchēwèi yuǎnyuǎn bù néng mǎnzú xūqiú, zǎoshang bādiǎn yǐhòu jīhū zhǎo bú dào kòngwèi. Xǔduō rén zhǐhǎo bǎ chē tíng zài rénxíngdào shàng, búdàn fáng'ài xíngrén, érqiě chángcháng bèi shìzhèng bùmén qīngzǒu. Wǒ rènwéi, yǔqí yíwèi jiāqiáng chǔfá, bùrú jǐnkuài kuòjiàn dìxià tíngchēchǎng, bìng tōngguò shǒujī yìngyòng shíshí xiǎnshì kòngwèi xìnxī. Tóngshí, shìzhèngfǔ yě kěyǐ qīnglǐ chángqī wúrén shǐyòng de fèiqì chēliàng, téngchū gèng duō kōngjiān. Xīwàng yǒuguān bùmén nénggòu zhòngshì zhè yí wèntí.\nCǐzhì\nJìnglǐ!\nDúzhě Chén Jìng",
+      "modelen": "Dear Editor,\nAs a commuter who cycles to the station every day, I would like to raise the problem of bicycle parking near the station. At present the spaces around the station fall far short of demand, and after eight in the morning it is almost impossible to find one free. Many people have no choice but to leave their bikes on the pavement, which not only gets in pedestrians' way but often leads to the bikes being removed by the council. Rather than simply stepping up fines, I believe the city should expand the underground bike park as soon as possible and show free spaces in real time through a phone app. The council could also clear away abandoned bikes that have gone unused for a long time to free up more space. I hope the authorities will take this problem seriously.\nYours faithfully,\nChen Jing, reader",
+      "chars": 180
+    },
+    {
+      "theme": "art",
+      "hsk": 9,
+      "mode": "write",
+      "zh": "为一件作品写一段展览墙上的说明文字，让普通观众能看懂。",
+      "py": "Wèi yíjiàn zuòpǐn xiě yíduàn zhǎnlǎn qiángshàng de shuōmíng wénzì, ràng pǔtōng guānzhòng néng kàndǒng.",
+      "en": "Write the wall text for an artwork in an exhibition, so that general visitors can understand it.",
+      "chunks": [
+        "也就是说",
+        "与其说……不如说",
+        "引人入胜",
+        "从……的角度来看"
+      ],
+      "model": "这件装置由三百部旧手机组成，每一部都在循环播放其原主人留下的语音留言。艺术家花了两年时间，从二手市场和回收站收集这些设备，并在征得同意后恢复了其中的数据。走近装置，低语般的声音此起彼伏，有问候，有争吵，也有未说出口的告别。作品借此追问：在数字时代，我们的记忆究竟储存在哪里？当设备被丢弃时，那些私密的片段又将何去何从？",
+      "modelpy": "Zhèjiàn zhuāngzhì yóu sānbǎi bù jiù shǒujī zǔchéng, měi yíbù dōu zài xúnhuán bōfàng qí yuán zhǔrén liúxià de yǔyīn liúyán. Yìshùjiā huā le liǎngnián shíjiān, cóng èrshǒu shìchǎng hé huíshōuzhàn shōují zhèxiē shèbèi, bìng zài zhēngdé tóngyì hòu huīfù le qízhōng de shùjù. Zǒujìn zhuāngzhì, dīyǔ bān de shēngyīn cǐqǐbǐfú, yǒu wènhòu, yǒu zhēngchǎo, yě yǒu wèi shuō chūkǒu de gàobié. Zuòpǐn jiècǐ zhuīwèn: zài shùzì shídài, wǒmen de jìyì jiūjìng chǔcún zài nǎlǐ? Dāng shèbèi bèi diūqì shí, nàxiē sīmì de piànduàn yòu jiāng héqùhécóng?",
+      "modelen": "This installation is made of three hundred old mobile phones, each playing on a loop the voicemails left by its former owner. The artist spent two years collecting the devices from second-hand markets and recycling centres and, with consent, recovered the data on them. As you approach, whispering voices rise and fall: greetings, quarrels and farewells never spoken aloud. The work asks: in the digital age, where are our memories really stored? And when a device is thrown away, what becomes of those private fragments?",
+      "chars": 150
+    },
+    {
+      "theme": "work",
+      "hsk": 7,
+      "mode": "write",
+      "zh": "写一段职业社交平台上的个人简介：介绍你的专业背景、主要成就和目前关注的方向。",
+      "py": "Xiě yíduàn zhíyè shèjiāo píngtái shàng de gèrén jiǎnjiè: jièshào nǐ de zhuānyè bèijǐng, zhǔyào chéngjiù hé mùqián guānzhù de fāngxiàng.",
+      "en": "Write a professional bio for a networking platform: your background, main achievements and current focus.",
+      "chunks": [
+        "不但……而且",
+        "尤其是",
+        "与时俱进",
+        "就我个人而言"
+      ],
+      "model": "计算艺术家、人工智能工程师和媒体研究者，现居阿姆斯特丹。拥有计算机科学背景，长期从事机器学习在健康和文化领域的应用研究。作品曾在欧洲和亚洲多地展出，并获得多项国际艺术与科技奖项。目前主要关注算法偏见、数字身份和人机协作，同时为多家文化机构提供技术咨询。欢迎就跨学科项目、讲座和合作机会与我联系。",
+      "modelpy": "Jìsuàn yìshùjiā, réngōng zhìnéng gōngchéngshī hé méitǐ yánjiūzhě, xiànjū Āmǔsītèdān. Yōngyǒu jìsuànjī kēxué bèijǐng, chángqī cóngshì jīqì xuéxí zài jiànkāng hé wénhuà lǐngyù de yìngyòng yánjiū. Zuòpǐn céng zài Ōuzhōu hé Yàzhōu duō dì zhǎnchū, bìng huòdé duōxiàng guójì yìshù yǔ kējì jiǎngxiàng. Mùqián zhǔyào guānzhù suànfǎ piānjiàn, shùzì shēnfèn hé rénjī xiézuò, tóngshí wèi duōjiā wénhuà jīgòu tígōng jìshù zīxún. Huānyíng jiù kuàxuékē xiàngmù, jiǎngzuò hé hézuò jīhuì yǔ wǒ liánxì.",
+      "modelen": "Computational artist, AI engineer and media researcher based in Amsterdam. Has a background in computer science and has long researched applications of machine learning in health and culture. Work has been exhibited across Europe and Asia and has received several international art and technology awards. Current focus: algorithmic bias, digital identity and human-machine collaboration, alongside technical consulting for cultural institutions. Feel free to get in touch about interdisciplinary projects, talks and collaboration.",
+      "chars": 150
     }
   ]
 }
