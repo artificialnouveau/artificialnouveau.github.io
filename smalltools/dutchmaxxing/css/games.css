@@ -1100,3 +1100,7 @@ h1, h2, h3, .sh-logo, .hud-title { font-family: 'Syne', sans-serif; font-weight:
 .hc-gd > summary b { font: 800 16px 'Syne', sans-serif; }
 .hc-gn { margin-left: auto; font-size: 13px; color: #555; }
 .hc-gd ul { margin: 0; padding: 4px 12px; }
+/* the answer table with an example per option (replaces Het verschil) */
+.fb-gloss td.fb-gl-ex { font-size: 13px; line-height: 1.4; }
+.fb-gloss td.fb-gl-ex i { color: #666; }
+@media (max-width: 640px) { .fb-gloss td.fb-gl-ex { font-size: 12px; } }

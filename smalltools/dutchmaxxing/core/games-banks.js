@@ -1470,10 +1470,20 @@
   const EN_STOP = new Set('something someone somebody about with that this from have into your their them they what when there make take'.split(' '));
   const meaningWords = en => new Set(String(en || '').toLowerCase().split(/[^a-z]+/).filter(w => w.length > 3 && !EN_STOP.has(w)));
   // the vocabulary note as bullet points: one per sentence or per ';' part, without the chapter label (Op Niveau H1, H4.)
-  const noteSource = n => { let t = String(n || '').replace(/^\s*Op Niveau\s*H\d+(?:\s+en\s+H?\d+)?\s*(?:\([^()]*?(?:,?\s*r\.\s*\d+)?(?:\)|\.)\s*)?\.?\s*/i, '');
+  const noteSource = n => { let t = String(n || '').replace(/^\s*Op Niveau\s*H\d+(?:\s*(?:en|&)\s*H?\d+)?\s*(?:\([^()]*?(?:,?\s*r\.\s*\d+)?(?:\)|\.)\s*)?\.?\s*/i, '');
     if ((t.match(/\)/g) || []).length > (t.match(/\(/g) || []).length) t = t.replace(/\)\s*$/, ''); // the tag's bracket closed at the end
     return t.trim(); };
-  const noteBullets = n => noteSource(n).split(/(?<=\.)\s+(?=[A-Z(])|;\s+/).map(t => t.trim().replace(/\.$/, '')).filter(Boolean);
+  // no word-type labels (Adverb, Bijwoord, Conjunction): the meaning and the use say more. A label with more after it keeps the rest
+  // (Bijwoord, formeel: Formeel. Bijvoeglijk: decisive: decisive). Onderschikkend says the word order: werkwoord naar het einde
+  const POS = '(?:adverb(?: of time)?|noun|verb|adjective|conjunction|preposition|pronoun|bijwoord(?:elijk)?|bijvoeglijk(?: naamwoord)?|voegwoord|zelfstandig naamwoord)';
+  const POS_ONLY = new RegExp('^' + POS + '(?:\\s*(?:en|/|,)\\s*' + POS + ')*(?:\\s*\\((?:onderschikkend|nevenschikkend)\\))?$', 'i');
+  const POS_LEAD = new RegExp('^' + POS + '(?:\\s*(?:en|/)\\s*' + POS + ')*\\s*[,:]\\s*(?=\\S)', 'i');
+  const noteBullets = n => {
+    const out = noteSource(n).split(/(?<=\.)\s+(?=[A-Z(])|;\s+/).map(t => t.trim().replace(/\.$/, '')).filter(Boolean);
+    const sub = out.some(t => /^conjunction \(onderschikkend\)$/i.test(t)) && !out.some(t => /einde|end\b/i.test(t));
+    const res = out.filter(t => !POS_ONLY.test(t)).map(t => { const r = t.replace(POS_LEAD, ''); return r === t ? t : r.charAt(0).toUpperCase() + r.slice(1); });
+    return sub ? ['Werkwoord naar het einde', ...res] : res;
+  };
   // the example sentence with the word (every part of it: nam ... waar) hidden, as a clue when the word is asked from the English
   // an example of several lines: the question shows only the line with the hidden word (the other lines would give it away)
   function hiddenIn(p, verbs) {
@@ -1686,20 +1696,25 @@
   const plainText = t => String(t || '').replace(/<br\s*\/?>/g, '\n').replace(/<[^>]+>/g, '').replace(/&(\w+);/g, (m, n) => ENT[n] || m).trim();
   const splitEx = t => plainText(t).split(/\n|\s+\/\s+/).map(x => x.trim()).filter(Boolean);
   function vsHtml(words, vsSets) {
+    const v = vsRows(words, vsSets);
+    if (!v) return '';
+    return '<div class="x-use x-vs"><span class="x-use-h">Het verschil:</span>' + v.rows.map(r => '<div class="vs-row"><b>' + esc(r.w) + '</b> ' + esc(r.pat || '') +
+      r.ex.map(e => '<br>' + esc(e[0]) + (e[1] ? ' <i>(' + esc(e[1]) + ')</i>' : '')).join('') + '</div>').join('') + (v.note ? '<div class="vs-row vs-note">' + esc(v.note) + '</div>' : '') + '</div>';
+  }
+  // the rows of Het verschil: { rows: [{ w, m, pat, ex: [[nl, en]] }], note } or null (fewer than two words)
+  function vsRows(words, vsSets) {
     const low = t => String(t || '').toLowerCase();
     const hits = (x, nl) => (x.m || [x.w]).some(m => low(m) === low(nl));
     const sets = vsSets || [], p = words[0];
     // the answer is in a hand-written set: that set. Else each word on screen, with its hand-written line when it has one
     const set = sets.find(st => st.words.some(x => hits(x, p.nl)));
     const handRow = w => { for (const st of sets) { const x = st.words.find(y => hits(y, w.nl)); if (x) return x; } return null; };
-    const rows = set ? set.words.map(x => ({ w: x.w, pat: x.pat, ex: x.ex || [] })) : words.map(w => {
-      const h = handRow(w); if (h) return { w: h.w, pat: h.pat, ex: h.ex || [] };
+    const rows = set ? set.words.map(x => ({ w: x.w, m: x.m, pat: x.pat, ex: x.ex || [] })) : words.map(w => {
+      const h = handRow(w); if (h) return { w: h.w, m: h.m, pat: h.pat, ex: h.ex || [] };
       const nl = splitEx(w.example), en = splitEx(w.exampleEn);
       return nl.length ? { w: w.nl, pat: '= ' + (w.enShort || w.en), ex: [[nl[0], nl.length === en.length ? en[0] : '']] } : null;
     }).filter(Boolean);
-    if (rows.length < 2) return '';
-    return '<div class="x-use x-vs"><span class="x-use-h">Het verschil:</span>' + rows.map(r => '<div class="vs-row"><b>' + esc(r.w) + '</b> ' + esc(r.pat || '') +
-      r.ex.map(e => '<br>' + esc(e[0]) + (e[1] ? ' <i>(' + esc(e[1]) + ')</i>' : '')).join('') + '</div>').join('') + (set && set.note ? '<div class="vs-row vs-note">' + esc(set.note) + '</div>' : '') + '</div>';
+    return rows.length < 2 ? null : { rows, note: set && set.note || '' };
   }
   // How close another entry is as a wrong option: look-alike first, then the same shape and size, so the options
   // look like real competitors (anders kom je niet vooruit vs daar kom je ver mee, not vs op zich). Only entries from the list.
@@ -1877,9 +1892,9 @@
         const vf = kind === 'verb' || /^zich \S+en$/.test(p.nl) ? withPast : t => t; // zich haasten counts as a verb here
         a = vf(p.nl); o = [a, ...wrong.map(vf)];
         ctx = hiddenIn(p, verbs);
-        // a verb: the English asks for the Dutch, the sentence under it (the form in the sentence is not the infinitive);
-        // other words: the Dutch sentence with the word hidden is the question, the English sentence underlines the word
-        q = ctx && kind !== 'verb' ? ctx : '<span class="q-en">' + esc(p.enShort || p.en) + '</span> in het Nederlands: ___' +
+        // the Dutch sentence with the word hidden is the question (also for a verb: you pick the verb, the answer card shows
+        // the form in the sentence), the English sentence underlines the word. No sentence: the English asks for the Dutch
+        q = ctx ? ctx : '<span class="q-en">' + esc(p.enShort || p.en) + '</span> in het Nederlands: ___' +
           (ctx ? '<div class="q-ctx"><span class="q-ctx-h">In een zin:</span> ' + ctx + '</div>' : p.exampleEn ? '<div class="q-ctx"><span class="q-ctx-h">In een zin:</span> <i>' + esc(flat(p.exampleEn)) + '</i></div>' : '');
       }
       // every option with its English (the table under the answer), from the words these options came from
@@ -1890,12 +1905,24 @@
       const target = inSentence ? a : bareWord(a), spell = !p.receptief && /\p{L}{4}/u.test(target) && target.split(/\s+/).length <= 4 ? target : null;
       // the look-alikes on screen (the wrong options that are words from this list), or the hand-written set this word is in
       const shown = [p, ...wrong.map(t => pool.find(z => z.nl.toLowerCase() === t.toLowerCase() || bareWord(z.nl).toLowerCase() === t.toLowerCase())).filter(Boolean)];
-      const vs = vsHtml(shown, vsSets);
+      // the answer table gets an example per option (from Het verschil, else the word's own first example), so Het verschil
+      // would only say it again: then the table is all, and a hand-written note of the set stays under it
+      const vr = vsRows(shown, vsSets);
+      const exOf = t => {
+        const l = bareWord(t.replace(/\s*\([^)]*\)$/, '')).toLowerCase(), r = vr && vr.rows.find(r => (r.m || [r.w]).some(m => bareWord(m).toLowerCase() === l) || bareWord(r.w).toLowerCase() === l);
+        if (r && r.ex[0]) return r.ex[0];
+        const m = [p, ...pool].find(z => z.nl.toLowerCase() === l || bareWord(z.nl).toLowerCase() === l), nl = m ? splitEx(m.example) : [], en = m ? splitEx(m.exampleEn) : [];
+        return nl.length ? [nl[0], nl.length === en.length ? en[0] : ''] : null;
+      };
+      const exs = gloss ? o.map(exOf) : [];
+      let vs;
+      if (gloss && exs.every(Boolean)) { exs.forEach((e, k) => gloss[k].push(e)); vs = vr && vr.note ? '<div class="x-use x-vs"><div class="vs-row vs-note">' + esc(vr.note) + '</div></div>' : ''; }
+      else vs = vsHtml(shown, vsSets);
       return {
         kind: 'choice', grad: true, typed, spell, noPromote: p.receptief, key: p.key, q, o: shuffle(o), a, pair: p, rule: p.rule, order: KIND_ORDER.indexOf(kind),
         // the sentence is in the question (with the word hidden): the answer card fills it in and gives the English, no second copy
         x: (inSentence || ctx ? x : x + exLine) + vs, en: inSentence || ctx ? enShown(inSentence ? g.q : ctx, p.example, p.exampleEn, inSentence ? '' : p.nl) : '', gloss,
-        enMark: inSentence || ctx && kind !== 'verb' ? p.enShort || p.en : '', // underlined in the English sentence: the word you look for
+        enMark: inSentence || ctx ? p.enShort || p.en : '', // underlined in the English sentence: the word you look for
       };
     });
   }

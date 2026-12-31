@@ -317,10 +317,10 @@
     return '<div class="fb-answer">' + correctHtml + '</div>' + form + (item.fbEn || item.en ? '<div class="fb-en fb-en-top">' + esc(item.fbEn || item.en) + '</div>' : '') + sayBtn(sayText(item)) +
       given0 + whyChoice(item, given) + (extra || '') +
       (item.x ? '<div class="fb-x">' + dedupeX(item.x, [correctHtml, item.fbEn || item.en, item.q]) + '</div>' : '') +
-      (item.gloss && item.gloss.length ? '<table class="rule-table fb-gloss"><thead><tr><th>Nederlands</th><th>Engels</th></tr></thead><tbody>' +
-        item.gloss.map(([nl, en]) => { const key = item.prepBase ? nl.split(' ').pop() : nl; // bang zijn voor: the option is voor
+      (item.gloss && item.gloss.length ? '<table class="rule-table fb-gloss"><thead><tr><th>Nederlands</th><th>Engels</th>' + (item.gloss.every(g => g[2]) ? '<th>Voorbeeld</th>' : '') + '</tr></thead><tbody>' +
+        item.gloss.map(([nl, en, ex]) => { const key = item.prepBase ? nl.split(' ').pop() : nl; // bang zijn voor: the option is voor
           const mine = given && typeof given === 'string' && key.toLowerCase() === given.trim().toLowerCase() && key !== label(item.a);
-          return '<tr' + (key === label(item.a) ? ' class="on"' : mine ? ' class="mine"' : '') + '><td><b>' + esc(nl) + '</b>' + (mine ? ' <span class="fb-mine">jouw keuze</span>' : '') + '</td><td>' + esc(en) + '</td></tr>'; }).join('') + '</tbody></table>' : '');
+          return '<tr' + (key === label(item.a) ? ' class="on"' : mine ? ' class="mine"' : '') + '><td><b>' + esc(nl) + '</b>' + (mine ? ' <span class="fb-mine">jouw keuze</span>' : '') + '</td><td>' + esc(en) + '</td>' + (item.gloss.every(g => g[2]) ? '<td class="fb-gl-ex">' + esc(ex[0]) + (ex[1] ? '<br><i>' + esc(ex[1]) + '</i>' : '') + '</td>' : '') + '</tr>'; }).join('') + '</tbody></table>' : '');
   }
 
 
