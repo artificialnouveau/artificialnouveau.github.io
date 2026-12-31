@@ -355,13 +355,17 @@
       { title: 'H6 Duurzaam: Woorden', cover: true, sub: 'De woordenschat van Op Niveau H6: de woorden en uitdrukkingen, eerst kiezen en dan typen in de zin (ook de verleden tijd van de werkwoorden)', parts: ['opniveau/h6-woorden', 'opniveau/h6-uitdrukkingen', 'woordtypen/h6'] },
       { title: 'H6 Duurzaam: Werkwoord + voorzetsel', sub: 'De werkwoorden met een vast voorzetsel uit Op Niveau H6: typ het voorzetsel', parts: ['opniveau/h6-voorzetsels'] },
       { title: 'H6 Duurzaam: Grammatica', sub: 'Er bij scheidbare werkwoorden (Ik ga daar niet op in), chattaal, en een schrijf- en spreekopdracht', parts: ['zinnenbouwer/er-scheidbaar', 'zinnen/chattaal', 'examenopdracht/h5-h6'] },
+      // every word of the book by how common it is (the book marks it bold, italic or normal): what percentage you know
+      { title: 'Top 2000', sub: 'De woorden uit Op Niveau die bij de 2000 meest gebruikte woorden horen (vet in het boek). Deze moet je zelf kunnen gebruiken: je typt elk woord in de zin of vanuit het Engels', parts: ['opniveau/freq-vet'] },
+      { title: '2000 tot 5000', sub: 'De woorden uit Op Niveau van 2000 tot 5000 (cursief in het boek). Herkennen en gebruiken: je kiest het woord en daarna spel je het', parts: ['opniveau/freq-cursief'] },
+      { title: 'Boven 5000', sub: 'De zeldzamere woorden uit Op Niveau (normaal in het boek). Alleen herkennen: je kiest het goede woord, zonder typen', parts: ['opniveau/freq-normaal'] },
     ] },
   ];
   const partOf = ref => { const [gid, tid] = ref.split('/'); const g = GAMES.find(x => x.id === gid); return { g, t: g && g.topics.find(x => x.id === tid) }; };
   // one score for several topics: all their recent answers together
   // CEFR level of each card, so you can see what to do first on the way to B2
   const CEFR = {
-    'H1 Positief: Grammatica': 'B2', 'Herhaling H1 Positief': 'B2', 'H2 Sociaal: Grammatica': 'B2', 'H3 Progressief: Grammatica': 'B2', 'H4 Internationaal: Grammatica': 'B2', 'Party & taal: herhaling H3 en H4': 'B2', 'H5 Creatief: Grammatica': 'B2', 'H6 Duurzaam: Grammatica': 'B2', 'Herhaling H5 en H6': 'B2', 'H6 Duurzaam: Woorden': 'B2', 'H6 Duurzaam: Werkwoord + voorzetsel': 'B2',
+    'H1 Positief: Grammatica': 'B2', 'Herhaling H1 Positief': 'B2', 'H2 Sociaal: Grammatica': 'B2', 'H3 Progressief: Grammatica': 'B2', 'H4 Internationaal: Grammatica': 'B2', 'Party & taal: herhaling H3 en H4': 'B2', 'H5 Creatief: Grammatica': 'B2', 'H6 Duurzaam: Grammatica': 'B2', 'Top 2000': 'B1', '2000 tot 5000': 'B2', 'Boven 5000': 'B2', 'Herhaling H5 en H6': 'B2', 'H6 Duurzaam: Woorden': 'B2', 'H6 Duurzaam: Werkwoord + voorzetsel': 'B2',
     'Woorden die op elkaar lijken': 'B1', 'Woorden per situatie': 'B1', 'Cijfers, grafieken en tabellen': 'B1', 
     'Woordcombinaties': 'B2', 'Uitdrukkingen en vaste zinnen': 'B1', 'Schrijven B2': 'B2',
     'De / het': 'A2', 'Meervoud': 'A2', 'Verkleinwoorden': 'A2', 'H1 Positief: Woorden': 'B2', 'Scheidbare werkwoorden': 'B1', 'Is of was, zijn of waren?': 'A2', 'Imperfectum of participium?': 'B1', 'H1 Positief: Werkwoord + voorzetsel': 'B2', 'H2 Sociaal: Werkwoord + voorzetsel': 'B2', 'H3 Progressief: Werkwoord + voorzetsel': 'B2', 'H4 Internationaal: Werkwoord + voorzetsel': 'B2', 'H5 Creatief: Werkwoord + voorzetsel': 'B2', 'H2 Sociaal: Woorden': 'B2', 'H3 Progressief: Woorden': 'B2', 'H4 Internationaal: Woorden': 'B2', 'H5 Creatief: Woorden': 'B2', 'Gebiedende wijs': 'A2', 'Voorzetsels van tijd en plaats': 'A2', 'Vraagwoorden en voornaamwoorden': 'A2', 'Waar staat niet?': 'A2', 'Werkwoordvormen maken': 'B1', 'Welke tijd gebruik je?': 'B1',

@@ -1290,7 +1290,8 @@
   const TYPE_ALSO = { houd: ['hou'], hou: ['houd'], daaraan: ['eraan'], hetzelfde: ['dezelfde'], intussen: ['ondertussen', 'inmiddels'], ondertussen: ['intussen', 'inmiddels'],
     wanneer: ['als'], doordat: ['omdat'], blijkbaar: ['kennelijk'], kennelijk: ['blijkbaar'], desalniettemin: ['niettemin', 'desondanks', 'toch'], niettemin: ['desalniettemin', 'desondanks'],
     desondanks: ['desalniettemin', 'niettemin'], trouwens: ['overigens'], overigens: ['trouwens'] };
-  function wordTypeItems(vocab, verbs, filter, prefix) {
+  // meaning: the bracket gives the English, never the word (Top 2000: you find the word and its form yourself)
+  function wordTypeItems(vocab, verbs, filter, prefix, meaning) {
     const seen = new Set(), keyOf = seenKey(vocab);
     return vocab.filter(filter).map(v => {
       if (v.tags.includes('receptief')) return null; // receptief words are only recognised, never typed
@@ -1309,16 +1310,16 @@
         const same = !c.multi && got.toLowerCase() === wordHead(v.nl).toLowerCase();
         // the hint never gives the answer away: a bracket with the form itself (floot, gefloten) is left out
         const hide = t => String(t).replace(/\s*\(([^()]*)\)/g, (m, inner) => reWord(got).test(inner) ? '' : m).trim();
-        const br = hide(same ? enShort : c.br);
+        const br = hide(same || meaning ? enShort : c.br);
         const vf = (v.tags || []).includes('werkwoord') && verbMap(verbs).get(wordHead(v.nl));
         return {
-          kind: 'write', html: true, key: prefix + ':' + keyOf(v),
+          kind: 'write', html: true, key: prefix + ':' + keyOf(v), src: v.nl,
           q: esc(ex.slice(0, at)) + '<span class="q-gap">___</span>' + esc(ex.slice(at + got.length)) + ' <span class="q-br">(' + esc(br) + ')</span>',
           a: [got, ...also], show: got,
           x: '<b>' + esc(v.nl) + '</b> = ' + esc(v.en || '') + (vf ? '<br>' + esc(vf.inf) + ': ' + esc(vf.s) + ' / ' + esc(vf.p) + ' &middot; ' + esc(vf.aux) + ' ' + esc(vf.pp) : '') +
             (v.note ? '<br><span class="x-note">' + esc(v.note.length > 220 ? v.note.slice(0, 217) + '...' : v.note) + '</span>' : ''),
           en: v.example_en || '', rule: same || c.multi ? 'Woord: ' + v.nl : 'Vorm in de zin: ' + wordHead(v.nl),
-          hint: same ? 'Welk Nederlands woord hoort op de lege plek? De betekenis staat tussen haakjes.' : c.multi ? 'Welk woord van de uitdrukking hoort op de lege plek? De uitdrukking staat tussen haakjes.'
+          hint: meaning && !same ? 'Welk Nederlands woord hoort op de lege plek, in de vorm die de zin nodig heeft? De betekenis staat tussen haakjes.' : same ? 'Welk Nederlands woord hoort op de lege plek? De betekenis staat tussen haakjes.' : c.multi ? 'Welk woord van de uitdrukking hoort op de lege plek? De uitdrukking staat tussen haakjes.'
             : c.after ? 'Typ de vorm van het werkwoord; het losse deel (' + c.after + ') staat al in de zin.' : 'Typ de vorm die de zin nodig heeft (het woord staat tussen haakjes).',
           placeholder: 'Typ je antwoord...',
         };
@@ -3016,7 +3017,18 @@
             return it;
           }).filter(Boolean) },
         ];
-      }) },
+      }).concat([
+        // every Op Niveau word by how common it is (bold, italic or normal in the book): top 2000 you type (use it),
+        // 2000 tot 5000 you pick and then spell (recognise and use), boven 5000 you only pick (recognise)
+        // top 2000: typed in its example sentence with only the English as a clue (also the form: bestaat for bestaan uit);
+        // a word whose sentence does not work that way is typed from the English
+        { id: 'freq-vet', label: 'Top 2000: typ het woord', build: d => {
+          const inS = wordTypeItems(d.vocab, d.verbs, v => v.freq === 'vet', 'f2k', true), done = new Set(inS.map(it => it.src));
+          return inS.concat(words(d => pairItems(d.vocab, v => v.freq === 'vet' && !done.has(v.nl)))(d).map(it => it.kind === 'choice' && it.typed ? Object.assign({}, it.typed) : it));
+        } },
+        { id: 'freq-cursief', label: '2000 tot 5000: kies het woord en spel het', build: words(d => pairItems(d.vocab, v => v.freq === 'cursief')) },
+        { id: 'freq-normaal', label: 'Boven 5000: herken het woord', build: d => words(d => pairItems(d.vocab, v => v.freq === 'normaal'))(d).map(it => it.kind === 'choice' ? Object.assign({}, it, { spell: null, typed: undefined, noPromote: true }) : it) },
+      ]) },
     { id: 'situaties', group: 'Woorden', engine: 'choice', title: 'Woorden per situatie', sub: 'Concrete words for describing a picture or a situation: clothing, appearance, the kitchen, safety, graphs and more',
       topics: THEMES.map(([id, label]) => ({ id, label, build: words(d => bankPairs(L(d.gram['thema_' + id]), 'th-' + id).concat(pairItems(d.vocab, v => vocThemeOf(v) === id))) })) },
     { id: 'woordtypen', group: 'Woorden', engine: 'typ', title: 'Woorden typen', sub: 'Every word of an Op Niveau chapter in its example sentence (type the word, or the form the sentence needs: bewegen, bewoog), and every verb as a row (koos, heeft gekozen)',
