@@ -1317,7 +1317,7 @@
           en: v.example_en || '', rule: same || c.multi ? 'Woord: ' + v.nl : 'Vorm in de zin: ' + wordHead(v.nl),
           hint: same ? 'Welk Nederlands woord hoort op de lege plek? De betekenis staat tussen haakjes.' : c.multi ? 'Welk woord van de uitdrukking hoort op de lege plek? De uitdrukking staat tussen haakjes.'
             : c.after ? 'Typ de vorm van het werkwoord; het losse deel (' + c.after + ') staat al in de zin.' : 'Typ de vorm die de zin nodig heeft (het woord staat tussen haakjes).',
-          placeholder: 'Typ wat er op de lege plek hoort...',
+          placeholder: 'Typ je antwoord...',
         };
       }
       return null;
@@ -1367,7 +1367,7 @@
   function verbRowWriteItems(rows) {
     return onregOpNiveauItems(0, rows, 'verleden tijd').map(it => Object.assign(it, {
       kind: 'write', html: true, hint: 'Verleden tijd: typ het imperfectum en het perfectum met heeft of is, bijvoorbeeld: koos, heeft gekozen.',
-      placeholder: 'imperfectum, heeft/is + deelwoord', rule: 'Verleden tijd: imperfectum en perfectum',
+      placeholder: 'bv. koos, heeft gekozen', rule: 'Verleden tijd: imperfectum en perfectum',
     }));
   }
   // One topic made of several parts, mixed in one round, so you learn when to use which. Every item keeps its
@@ -1850,7 +1850,7 @@
         kind: 'write', html: true, eng: 'typ', key: p.key, pair: p, rule: p.rule, order: KIND_ORDER.indexOf(kind),
         q: g.q.replace('___', '<span class="q-gap">___</span>') + ' <span class="q-br">(' + esc(p.enShort || p.en) + ')</span>',
         a: [g.surface], show: g.surface, x: x + ((vsSets || []).some(st => st.words.some(z => (z.m || [z.w]).some(m => m.toLowerCase() === p.nl.toLowerCase()))) ? vsHtml([p], vsSets) : ''), en: enShown(g.q, p.example, p.exampleEn),
-        hint: 'Welk Nederlands woord hoort op de lege plek? De betekenis staat tussen haakjes.', placeholder: 'Typ wat er op de lege plek hoort...',
+        hint: 'Welk Nederlands woord hoort op de lege plek? De betekenis staat tussen haakjes.', placeholder: 'Typ je antwoord...',
       } : Object.assign({}, p, { eng: 'typ', pair: p, x: x + exLine, order: KIND_ORDER.indexOf(kind) });
       if (cog.get(p) === 'near') return typed; // almost the same as the English: type it, spelling is the test
       // the wrong options: look-alikes first (the hardest), else other words of the same kind from the same list
@@ -1932,7 +1932,7 @@
       kind: 'write', html: true, key: prefix + ':' + it.q + '|' + it.br,
       q: esc(it.q).replace('___', '<span class="q-gap">___</span>') + ' <span class="q-br">(' + esc(it.br) + ')</span>',
       a: it.a, show: it.show || it.a[0], x: it.x || '', en: it.en || '', rule: it.rule || null,
-      hint: 'Typ wat er op de lege plek hoort, in de goede vorm en volgorde. Vast? Druk op Hint.', placeholder: 'Typ wat er op de lege plek hoort...',
+      hint: 'Typ wat er op de lege plek hoort, in de goede vorm en volgorde. Vast? Druk op Hint.', placeholder: 'Typ je antwoord...',
     }));
   }
   // Examenopdracht: a free B2 writing or speaking task, typed, with live help (engine opdracht)

@@ -411,7 +411,7 @@
         // a gap (___): only the missing part; otherwise the whole sentence
         const gap = /_{3}/.test(String(it.q));
         q = it.html ? it.q : esc(it.q); hint = it.hint || (gap ? '' : 'Typ de hele zin.');
-        input.placeholder = it.placeholder || (gap ? 'Typ wat er op de lege plek hoort...' : 'Typ de zin...');
+        input.placeholder = it.placeholder || (gap ? 'Typ je antwoord...' : 'Typ de zin...');
       } else {
         q = gapHtml(it.q);
         // no 'type what goes in the gap': the gap says that already (the English is in the box)

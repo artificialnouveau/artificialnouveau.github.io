@@ -1087,3 +1087,7 @@ h1, h2, h3, .sh-logo, .hud-title { font-family: 'Syne', sans-serif; font-weight:
   .hf-weak li > .btn { padding: 6px 12px; }
   .hf-desc { order: 99; margin-left: 28px; }
 }
+/* phones: a long exercise name in the bar takes at most two lines, so the question stays in view */
+@media (max-width: 640px) {
+  .hud-title .hud-name { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+}

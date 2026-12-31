@@ -273,7 +273,9 @@
   }
   // the game name small on top, the topic under it in full (it wraps, never cut off)
   function stageTitle(game, sub, hard) {
-    $('#stageTitle').innerHTML = '<small>' + esc(game) + (hard ? ' (zwaar)' : '') + '</small>' + esc(sub || game);
+    // the name sits in its own span, so a phone can cut a long one to two lines (the whole name is in the tooltip)
+    $('#stageTitle').innerHTML = '<small>' + esc(game) + (hard ? ' (zwaar)' : '') + '</small><span class="hud-name">' + esc(sub || game) + '</span>';
+    $('#stageTitle').title = sub || game;
   }
 
   // ---------- screens ----------
