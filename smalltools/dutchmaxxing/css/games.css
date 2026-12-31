@@ -1091,3 +1091,12 @@ h1, h2, h3, .sh-logo, .hud-title { font-family: 'Syne', sans-serif; font-weight:
 @media (max-width: 640px) {
   .hud-title .hud-name { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 }
+/* Je veelgemaakte fouten: one fold-out per section */
+.hc-gd { border: 2px solid var(--ink); border-radius: 12px; background: #fff; margin: 8px 0; overflow: hidden; }
+.hc-gd > summary { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 9px 12px; cursor: pointer; list-style: none; background: #f6f1e4; }
+.hc-gd > summary::-webkit-details-marker { display: none; }
+.hc-gd[open] > summary { border-bottom: 2px solid var(--ink); }
+.hc-gd[open] > summary .sk-caret { transform: rotate(90deg); }
+.hc-gd > summary b { font: 800 16px 'Syne', sans-serif; }
+.hc-gn { margin-left: auto; font-size: 13px; color: #555; }
+.hc-gd ul { margin: 0; padding: 4px 12px; }

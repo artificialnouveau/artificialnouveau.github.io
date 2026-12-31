@@ -1384,18 +1384,11 @@
 
 
   // overview across all games (hub)
+  // Je veelgemaakte fouten: only the exercises that hold saved mistakes, each with its own Oefen (filled by fillMistakeCards)
   function hubCommonHtml() {
-    const rows = GAMES.flatMap(g => Patterns.top(g.id, 2, 5).map(([lab, p]) => ({ g, lab, p })))
-      .sort((a, b) => (b.p.n - a.p.n) || (b.p.last - a.p.last)).slice(0, 6);
-    const anyMiss = Object.values(Misses.all()).some(l => l && l.length);
-    if (!rows.length && !anyMiss) return '';
+    if (!Object.values(Misses.all()).some(l => l && l.length)) return '';
     setTimeout(fillMistakeCards, 40);
-    return '<section class="hub-common"><div class="hc-top"><h2 class="hub-h">Je veelgemaakte fouten</h2><p class="hc-expl">Het getal is hoe vaak je bij die regel een fout maakte, in alle rondes samen. Oefen gaat meteen naar die regel.</p><button type="button" class="btn btn-small btn-ghost" data-clear="">Wis alles</button></div>' +
-      (rows.length ? '<p class="hc-note">Elk goed antwoord op een vraag die je eerder fout had, telt een fout af. Op 0 verdwijnt hij.</p><ul>' + rows.map(r =>
-      '<li><span class="c-n" title="Zo vaak fout bij deze regel">' + r.p.n + 'x fout</span><span class="hc-lab"><b>' + esc(r.lab) + '</b><span class="hc-game">' + esc(r.g.title) + ' &middot; ' + ruleLink(r.g.id, r.p.topic) + '</span></span>' +
-      (Misses.list(r.g.id).length ? '<a class="btn btn-small" href="#/spel/' + r.g.id + '/fouten">Oefen</a>' : '') + '</li>'
-    ).join('') + '</ul>' : '') +
-      '<div id="hcCards" class="hc-cards"></div></section>';
+    return '<section class="hub-common"><h2 class="hub-h">Je veelgemaakte fouten</h2><div id="hcCards" class="hc-cards"></div></section>';
   }
 
   // where your saved mistakes are: every card (per tab) with questions you got wrong and have not yet got right again
@@ -1409,10 +1402,12 @@
       r.parts.forEach(ref => { const { g, t } = partOf(ref); if (!t || !missOf(g.id).size) return; topicItems(g, t, data).forEach(it => { if (it.kind !== 'opdracht' && missOf(g.id).has(it.key)) keys.add(it.key); }); });
       return { r, n: keys.size };
     }).filter(x => x.n) })).filter(g => g.rows.length);
-    if (!groups.length) { box.innerHTML = ''; return; }
-    box.innerHTML = '<h3 class="hc-h">Waar je fouten staan</h3><p class="hc-note">Elke oefening met vragen die je fout had en nog niet goed hebt gedaan. Oefen speelt alleen die vragen.</p>' +
-      groups.map(g => '<h4 class="hc-g">' + esc(g.group) + '</h4><ul>' + g.rows.map(({ r, n }) =>
-        '<li><span class="c-n">' + n + ' ' + (n === 1 ? 'fout' : 'fouten') + '</span><span class="hc-lab"><b>' + esc(r.title) + '</b></span><a class="btn btn-small" href="#/kaart/' + slugOf(r.title) + '/fouten">Oefen</a></li>').join('') + '</ul>').join('');
+    if (!groups.length) { const sec = box.closest('section'); if (sec) sec.remove(); return; } // no mistakes left: no empty heading
+    box.innerHTML = '<p class="hc-note">Elke oefening met vragen die je fout had en nog niet goed hebt gedaan. Oefen speelt alleen die vragen.</p>' +
+      // one fold-out per section (Werkwoorden, Op Niveau ...), with its number of mistakes on the closed line
+      groups.map(g => { const tot = g.rows.reduce((x, y) => x + y.n, 0);
+        return '<details class="hc-gd"><summary><span class="sk-caret" aria-hidden="true"></span><b>' + esc(g.group) + '</b><span class="hc-gn">' + tot + ' ' + (tot === 1 ? 'fout' : 'fouten') + ' in ' + g.rows.length + ' ' + (g.rows.length === 1 ? 'oefening' : 'oefeningen') + '</span></summary><ul>' + g.rows.map(({ r, n }) =>
+        '<li><span class="c-n">' + n + ' ' + (n === 1 ? 'fout' : 'fouten') + '</span><span class="hc-lab"><b>' + esc(r.title) + '</b></span><a class="btn btn-small" href="#/kaart/' + slugOf(r.title) + '/fouten">Oefen</a></li>').join('') + '</ul></details>'; }).join('');
   }
 
   // a memory tip shared by several topics shows in the first card that has it, not again in the next ones
