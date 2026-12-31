@@ -3024,7 +3024,7 @@
         // top 2000: typed in its example sentence with only the English as a clue (also the form: bestaat for bestaan uit);
         // a word whose sentence does not work that way is typed from the English
         { id: 'freq-vet', label: 'Top 2000: typ het woord', build: d => {
-          const inS = wordTypeItems(d.vocab, d.verbs, v => v.freq === 'vet', 'f2k', true), done = new Set(inS.map(it => it.src));
+          const inS = wordTypeItems(d.vocab, d.verbs, v => v.freq === 'vet', 'f2k', true).map(it => Object.assign(it, { eng: 'typ' })), done = new Set(inS.map(it => it.src));
           return inS.concat(words(d => pairItems(d.vocab, v => v.freq === 'vet' && !done.has(v.nl)))(d).map(it => it.kind === 'choice' && it.typed ? Object.assign({}, it.typed) : it));
         } },
         { id: 'freq-cursief', label: '2000 tot 5000: kies het woord en spel het', build: words(d => pairItems(d.vocab, v => v.freq === 'cursief')) },

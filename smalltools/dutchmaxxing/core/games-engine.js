@@ -17,7 +17,7 @@
   function Session(game, items, mode) {
     this.game = game; this.items = items; this.mode = mode;
     this.i = 0; this.streak = 0; this.bestStreak = 0;
-    this.maxHearts = 3; this.hearts = this.maxHearts; this.correct = 0; this.log = [];
+    this.maxHearts = 0; this.hearts = Infinity; // no lives: every round runs to the end this.correct = 0; this.log = [];
     this.rid = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
     this.histDone = new Set(); // questions already counted in this round's history (only the first answer counts)
   }
@@ -200,7 +200,8 @@
     const c = $('#hudCombo');
     c.textContent = S.streak >= 3 ? S.streak + ' op rij' : '';
     c.className = 'hud-combo' + (S.streak >= 3 ? ' on' : '');
-    $('#hudHearts').setAttribute('aria-label', S.maxHearts ? S.hearts + ' van ' + S.maxHearts + ' levens' : 'Toets: geen levens');
+    $('#hudHearts').hidden = !S.maxHearts;
+    $('#hudHearts').setAttribute('aria-label', S.maxHearts ? S.hearts + ' van ' + S.maxHearts + ' levens' : '');
     $('#hudHearts').innerHTML = Array.from({ length: S.maxHearts }, (_, i) => i).map(i => '<span class="heart' + (i < S.hearts ? '' : ' lost') + '"></span>').join('');
     const cnt = S.count(); $('#hudProg').textContent = cnt.n + '/' + cnt.real;
     const it = S.item() || {}, tag = $('#qTag'), enEl = $('#qEn'), en = enLineOf(it);
