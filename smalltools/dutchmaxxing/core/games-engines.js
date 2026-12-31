@@ -79,7 +79,7 @@
       const show = o => it.spell || (auto && auto.maskOpts) ? maskWord(label(o)) : label(o);
       optsEl.innerHTML = opts.map((o, i) => '<button type="button" class="bm-opt" data-i="' + i + '"><span class="kbd">' + (i + 1) + '</span>' + esc(show(o)) + '</button>').join('');
       live = true;
-      if (howEl) howEl.textContent = 'Kies het goede antwoord: tik, klik of druk 1 tot ' + opts.length + '. Er is geen tijdslimiet.';
+      if (howEl) howEl.textContent = 'Kies het goede antwoord: tik, klik of druk 1 tot ' + opts.length + '.';
     }
     function choose(i) {
       if (!live || i >= opts.length) return;
@@ -418,6 +418,8 @@
         hint = it.hint || ((it.o || []).includes('-') ? 'Hoort er niets? Typ dan een streepje (-).' : '');
         input.placeholder = 'Typ je antwoord...';
       }
+      // the same general hint (De betekenis staat tussen haakjes ...) only the first two times in a round
+      if (hint) { S.hintSeen = S.hintSeen || {}; if ((S.hintSeen[hint] = (S.hintSeen[hint] || 0) + 1) > 2) hint = ''; }
       prompt.innerHTML = '<div class="q">' + q + '</div>' + (hint ? '<div class="q-hint">' + hint + '</div>' : '');
       input.value = ''; input.disabled = false; input.focus({ preventScroll: true });
       hints = 0; hintBtn.textContent = 'Hint'; hintBtn.disabled = false; hintBtn.hidden = !!it.noHint;
@@ -816,12 +818,12 @@
   // Every engine with what the rest of the Speelhal needs to know about it:
   // how (the help line under the game), round (questions per round), hard (offers the Zwaar mode, which plays with typ)
   global.SpeelhalEngines = {
-    choice: { mount: choice, round: 12, hard: true, how: 'Kies het goede antwoord. Tik, klik of druk 1 tot 5. Er is geen tijdslimiet.' },
+    choice: { mount: choice, round: 12, hard: true, how: 'Kies het goede antwoord. Tik, klik of druk 1 tot 5.' },
     boss: { mount: boss, round: 15, hard: false, how: 'Typ het antwoord en druk Enter. Een fout? Dan zie je meteen de goede vorm en waarom.' },
     build: { mount: build, round: 8, hard: true, how: 'Klik de blokjes in de goede volgorde (of druk 1 tot 9). Backspace = terug.' },
     contrast: { mount: contrast, round: 6, hard: true, how: 'Eerst de betekenissen: kies bij elke betekenis het woord. Dan de zinnen: kies voor elke zin het goede woord (tik, of druk 1 tot 3 voor de eerste lege zin) en druk op Check. Daarna zie je de zinnen naast elkaar met het verschil in een tabel.' },
     typ: { mount: typ, round: 10, hard: false, how: 'Zwaar: geen keuzes en geen blokjes. Typ het Nederlands en druk Enter. Hoofdletters en leestekens tellen niet, spelling wel. Vast? Hint geeft je eerst de keuzes of de woorden, daarna de helft van elk woord.' },
     opdracht: { mount: opdracht, round: 2, hard: false, how: 'Typ je tekst. De woorden lichten op als je ze gebruikt; Hulp geeft je een zinsbegin. Daarna vergelijk je met het voorbeeld en zeg je zelf hoe het ging (Nog oefenen kost geen hartje).' },
-    lezen: { mount: lezen, round: 8, hard: false, how: 'Lees de tekst en kies het goede antwoord. Er is geen tijdslimiet: lees rustig.' },
+    lezen: { mount: lezen, round: 8, hard: false, how: 'Lees de tekst en kies het goede antwoord.' },
   };
 })(window);

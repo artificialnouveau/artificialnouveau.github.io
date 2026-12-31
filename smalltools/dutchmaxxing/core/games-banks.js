@@ -1325,8 +1325,9 @@
           kind: 'write', html: true, key: prefix + ':' + keyOf(v), src: v.nl,
           q: esc(ex.slice(0, at)) + '<span class="q-gap">___</span>' + esc(ex.slice(at + got.length)) + ' <span class="q-br">(' + esc(br) + ')</span>',
           fill: both ? got : undefined, a: both ? bothAnswers(base, [got, ...also]) : [got, ...also], show: both ? base + ', ' + (/^\p{Lu}/u.test(base) ? got : got.charAt(0).toLowerCase() + got.slice(1)) : got,
-          x: '<b>' + esc(v.nl) + '</b> = ' + esc(v.en || '') + (vf ? '<br>' + esc(vf.inf) + ': ' + esc(vf.s) + ' / ' + esc(vf.p) + ' &middot; ' + esc(vf.aux) + ' ' + esc(vf.pp) : '') +
-            (v.note ? '<br><span class="x-note">' + esc(v.note.length > 220 ? v.note.slice(0, 217) + '...' : v.note) + '</span>' : ''),
+          // the note as short points, like the word questions: no chapter tag or word type, the verb forms once
+          x: '<ul class="x-list x-word"><li><b>' + esc(v.nl) + '</b> = ' + esc(v.en || '') + '</li>' + (vf ? '<li>' + esc(vf.inf) + ': ' + esc(vf.s) + ' / ' + esc(vf.p) + ' &middot; ' + esc(vf.aux) + ' ' + esc(vf.pp) + '</li>' : '') +
+            noteBullets(v.note).filter(t => !(vf && (t.includes(vf.pp) || /^(Regelmatig|Onregelmatig|Vormen)\b/i.test(t)))).slice(0, 4).map(t => '<li>' + esc(t) + '</li>').join('') + '</ul>',
           en: v.example_en || '', rule: same || c.multi ? 'Woord: ' + v.nl : 'Vorm in de zin: ' + wordHead(v.nl),
           hint: both ? BOTH_HINT : meaning && !same ? 'Welk Nederlands woord hoort op de lege plek? De betekenis staat tussen haakjes.' : same ? 'Welk Nederlands woord hoort op de lege plek? De betekenis staat tussen haakjes.' : c.multi ? 'Welk woord van de uitdrukking hoort op de lege plek? De uitdrukking staat tussen haakjes.'
             : c.after ? 'Typ de vorm van het werkwoord; het losse deel (' + c.after + ') staat al in de zin.' : 'Typ de vorm die de zin nodig heeft (het woord staat tussen haakjes).',

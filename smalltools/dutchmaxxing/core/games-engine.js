@@ -208,6 +208,7 @@
     $('#hudHearts').setAttribute('aria-label', S.maxHearts ? S.hearts + ' van ' + S.maxHearts + ' levens' : '');
     $('#hudHearts').innerHTML = Array.from({ length: S.maxHearts }, (_, i) => i).map(i => '<span class="heart' + (i < S.hearts ? '' : ' lost') + '"></span>').join('');
     const cnt = S.count(); $('#hudProg').textContent = cnt.n + '/' + cnt.real;
+    const howLine = $('#stageHow'); if (howLine) howLine.hidden = cnt.n > 1; // the instruction once, on the first question
     const it = S.item() || {}, tag = $('#qTag'), enEl = $('#qEn'), en = enLineOf(it);
     enEl.textContent = en; enEl.dataset.mark = it.enMark || ''; enEl.hidden = true; placeEn();
     tag.hidden = !it.tag; tag.textContent = it.tag || ''; tag.className = 'q-again ' + (it.tagCls || '');
@@ -771,13 +772,13 @@
   }
   // what you do in a card, per kind of game (shown first when you tap the card's name)
   const WHAT = {
-    choice: 'Kies het goede antwoord uit een paar mogelijkheden. Geen tijdslimiet. Moest je letters invullen? Dan typ je het woord daarna helemaal.',
+    choice: 'Kies het goede antwoord uit een paar mogelijkheden. Moest je letters invullen? Dan typ je het woord daarna helemaal.',
     boss: 'Typ het antwoord zelf, bijvoorbeeld een werkwoordsvorm. Fout? Dan zie je meteen de goede vorm en waarom.',
     build: 'Zet de woordblokjes in de goede volgorde, zodat je een goede zin krijgt.',
     contrast: 'Woorden die op elkaar lijken: eerst kies je bij elke betekenis het woord, dan per zin het goede woord.',
     typ: 'Typ het Nederlands zelf. Vast? Met Hint krijg je eerst de keuzes, daarna de helft van elk woord.',
     opdracht: 'Een opdracht zoals op het examen: je typt een tekst, ziet welke woorden je al gebruikt en vergelijkt daarna met een voorbeeldantwoord.',
-    lezen: 'Lees een korte tekst en beantwoord meerkeuzevragen, zoals op het examen. Geen tijdslimiet.',
+    lezen: 'Lees een korte tekst en beantwoord meerkeuzevragen, zoals op het examen.',
   };
   function whatHtml(row) {
     const kinds = [...new Set((row.parts || []).map(p => (GAMES.find(g => g.id === String(p).split('/')[0]) || {}).engine).filter(e => WHAT[e]))];
@@ -946,16 +947,8 @@
   function hudTrack(S) {
     const box = $('#hudTrack'); if (!box) return;
     if (!S.scope || !S.scope.length) { box.hidden = true; return; }
-    const c = trackCounts(S.scope);
-    if (!S.trackStart) S.trackStart = c; // where you stood when the round began, for the end screen
-    box.hidden = false;
-    const tip = (cls, txt, n, t) => '<span class="' + cls + '" title="' + t + '" tabindex="0">' + txt + ' <b>' + n + '</b></span>';
-    box.innerHTML = tip('ht-total', 'vragen', c.total, 'Zoveel verschillende vragen heeft dit spel of deze kaart in totaal.').replace(/vragen <b>(\d+)<\/b>/, '<b>$1</b> vragen') +
-      tip('', 'nieuw', c.total - c.had, 'Vragen die je nog nooit hebt gehad.') +
-      tip('tr-good', 'steeds goed', c.good, 'Telt over meerdere rondes: vragen die je minstens 2 keer hebt gehad en de laatste 2 keer meteen goed had (zonder hint). Na één ronde vaak nog 0.') +
-      tip('tr-bad', 'steeds fout', c.bad.length, 'Telt over meerdere rondes: vragen die je minstens 2 keer hebt gehad en de laatste 2 keer fout had. Die komen vaker terug.') +
-      '<span class="ht-help" aria-hidden="true">tik voor uitleg</span>';
-    box.onclick = () => box.classList.toggle('open');
+    if (!S.trackStart) S.trackStart = trackCounts(S.scope); // where you stood when the round began, for the end screen
+    box.hidden = true; // the counts are on the end screen, the game bar only shows the progress
   }
   async function fillTrack(box) {
     const row = ALL_ROWS().find(r => slugOf(r.title) === box.dataset.track);
