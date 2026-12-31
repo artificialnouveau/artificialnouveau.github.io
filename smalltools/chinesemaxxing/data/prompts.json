@@ -1,0 +1,628 @@
+{
+  "_about": "Speaking prompts for 1 to 2 minutes of timed speech, six per theme, with suggested chunks and connectors from chunks.json and connectors.json. hsk is the level of language the prompt asks for (HSK 2.0, 3 to 6).",
+  "items": [
+    {
+      "theme": "work",
+      "hsk": 4,
+      "zh": "说说你现在的工作：你每天做什么？你最喜欢和最不喜欢的部分是什么？",
+      "py": "Shuōshuo nǐ xiànzài de gōngzuò: nǐ měi tiān zuò shénme? Nǐ zuì xǐhuan hé zuì bù xǐhuan de bùfen shì shénme?",
+      "en": "Talk about your current job: what do you do every day? What do you like most and least about it?",
+      "chunks": [
+        "对我来说",
+        "说实话",
+        "不但……而且",
+        "尤其是"
+      ]
+    },
+    {
+      "theme": "work",
+      "hsk": 4,
+      "zh": "讲一次你在工作中犯错的经历。发生了什么？你是怎么解决的？",
+      "py": "Jiǎng yí cì nǐ zài gōngzuò zhōng fàncuò de jīnglì. Fāshēng le shénme? Nǐ shì zěnme jiějué de?",
+      "en": "Tell the story of a time you made a mistake at work. What happened, and how did you sort it out?",
+      "chunks": [
+        "不瞒你说",
+        "没想到",
+        "既然……就",
+        "话说回来"
+      ]
+    },
+    {
+      "theme": "work",
+      "hsk": 4,
+      "zh": "你觉得在家工作好还是在办公室工作好？为什么？",
+      "py": "Nǐ juéde zài jiā gōngzuò hǎo háishi zài bàngōngshì gōngzuò hǎo? Wèishénme?",
+      "en": "Is it better to work from home or at the office? Why?",
+      "chunks": [
+        "在我看来",
+        "一方面……另一方面",
+        "虽然……但是",
+        "总的来说"
+      ]
+    },
+    {
+      "theme": "work",
+      "hsk": 5,
+      "zh": "如果你可以换一个完全不同的职业，你会选什么？为什么？",
+      "py": "Rúguǒ nǐ kěyǐ huàn yí gè wánquán bù tóng de zhíyè, nǐ huì xuǎn shénme? Wèishénme?",
+      "en": "If you could switch to a completely different career, what would you choose and why?",
+      "chunks": [
+        "要我说的话",
+        "说不定",
+        "与其……不如",
+        "之所以……是因为"
+      ]
+    },
+    {
+      "theme": "work",
+      "hsk": 6,
+      "zh": "有人说工作只是为了赚钱，你同意吗？说说你的理由。",
+      "py": "Yǒu rén shuō gōngzuò zhǐ shì wèile zhuànqián, nǐ tóngyì ma? Shuōshuo nǐ de lǐyóu.",
+      "en": "Some people say work is only about earning money. Do you agree? Give your reasons.",
+      "chunks": [
+        "话是这么说",
+        "在某种程度上",
+        "即使……也",
+        "归根结底"
+      ]
+    },
+    {
+      "theme": "work",
+      "hsk": 5,
+      "zh": "给一个刚开始工作的年轻人一些建议。你希望自己当时知道什么？",
+      "py": "Gěi yí gè gāng kāishǐ gōngzuò de niánqīngrén yìxiē jiànyì. Nǐ xīwàng zìjǐ dāngshí zhīdào shénme?",
+      "en": "Give some advice to a young person who is just starting work. What do you wish you had known back then?",
+      "chunks": [
+        "千万别",
+        "最关键的是",
+        "否则",
+        "我得承认"
+      ]
+    },
+    {
+      "theme": "tech",
+      "hsk": 4,
+      "zh": "你每天用哪些科技产品？哪一个对你最重要？",
+      "py": "Nǐ měi tiān yòng nǎxiē kējì chǎnpǐn? Nǎ yí gè duì nǐ zuì zhòngyào?",
+      "en": "Which tech products do you use every day? Which one matters most to you?",
+      "chunks": [
+        "对我来说",
+        "首先",
+        "其次",
+        "尤其是"
+      ]
+    },
+    {
+      "theme": "tech",
+      "hsk": 4,
+      "zh": "你用AI工具做什么？它帮了你什么忙，又有什么问题？",
+      "py": "Nǐ yòng AI gōngjù zuò shénme? Tā bāng le nǐ shénme máng, yòu yǒu shénme wèntí?",
+      "en": "What do you use AI tools for? How have they helped you, and what problems do they have?",
+      "chunks": [
+        "举个例子",
+        "不但……而且",
+        "话说回来",
+        "说实话"
+      ]
+    },
+    {
+      "theme": "tech",
+      "hsk": 5,
+      "zh": "你觉得十年以后，AI会怎样改变我们的工作？",
+      "py": "Nǐ juéde shí nián yǐhòu, AI huì zěnyàng gǎibiàn wǒmen de gōngzuò?",
+      "en": "How do you think AI will change the way we work ten years from now?",
+      "chunks": [
+        "说不定",
+        "恐怕",
+        "越来越",
+        "在我看来"
+      ]
+    },
+    {
+      "theme": "tech",
+      "hsk": 5,
+      "zh": "社交媒体对年轻人是好处多还是坏处多？说说你的看法。",
+      "py": "Shèjiāo méitǐ duì niánqīngrén shì hǎochù duō háishi huàichù duō? Shuōshuo nǐ de kànfǎ.",
+      "en": "Does social media do young people more good or more harm? Give your view.",
+      "chunks": [
+        "一方面……另一方面",
+        "虽然……但是",
+        "我的看法是",
+        "总的来说"
+      ]
+    },
+    {
+      "theme": "tech",
+      "hsk": 4,
+      "zh": "如果有一天没有网络，你的生活会变成什么样？",
+      "py": "Rúguǒ yǒu yì tiān méiyǒu wǎngluò, nǐ de shēnghuó huì biànchéng shénme yàng?",
+      "en": "If one day there were no internet, what would your life be like?",
+      "chunks": [
+        "简直",
+        "根本",
+        "即使……也",
+        "不管怎么样"
+      ]
+    },
+    {
+      "theme": "tech",
+      "hsk": 6,
+      "zh": "科技公司收集我们的数据，你觉得应该怎么管？",
+      "py": "Kējì gōngsī shōují wǒmen de shùjù, nǐ juéde yīnggāi zěnme guǎn?",
+      "en": "Tech companies collect our data. How do you think that should be regulated?",
+      "chunks": [
+        "关键在于",
+        "据我所知",
+        "与其……不如",
+        "归根结底"
+      ]
+    },
+    {
+      "theme": "art",
+      "hsk": 4,
+      "zh": "介绍一个你最近做的作品或项目。你的想法是从哪里来的？",
+      "py": "Jièshào yí gè nǐ zuìjìn zuò de zuòpǐn huò xiàngmù. Nǐ de xiǎngfǎ shì cóng nǎli lái de?",
+      "en": "Introduce a work or project you made recently. Where did the idea come from?",
+      "chunks": [
+        "其实",
+        "我的意思是",
+        "之所以……是因为",
+        "首先"
+      ]
+    },
+    {
+      "theme": "art",
+      "hsk": 5,
+      "zh": "描述你最喜欢的一个展览。它为什么让你印象深刻？",
+      "py": "Miáoshù nǐ zuì xǐhuan de yí gè zhǎnlǎn. Tā wèishénme ràng nǐ yìnxiàng shēnkè?",
+      "en": "Describe your favourite exhibition. Why did it make such an impression on you?",
+      "chunks": [
+        "说真的",
+        "没想到",
+        "尤其是",
+        "不但……而且"
+      ]
+    },
+    {
+      "theme": "art",
+      "hsk": 6,
+      "zh": "用AI做出来的东西算不算艺术？说说你的理由。",
+      "py": "Yòng AI zuò chūlai de dōngxi suàn bú suàn yìshù? Shuōshuo nǐ de lǐyóu.",
+      "en": "Does something made with AI count as art? Give your reasons.",
+      "chunks": [
+        "在某种程度上",
+        "话是这么说",
+        "即使……也",
+        "依我看"
+      ]
+    },
+    {
+      "theme": "art",
+      "hsk": 4,
+      "zh": "你小时候喜欢画画或者做手工吗？讲讲你和艺术的故事。",
+      "py": "Nǐ xiǎoshíhou xǐhuan huà huà huòzhě zuò shǒugōng ma? Jiǎngjiang nǐ hé yìshù de gùshi.",
+      "en": "Did you like drawing or making things as a child? Tell the story of you and art.",
+      "chunks": [
+        "说实话",
+        "本来想",
+        "没想到",
+        "越来越"
+      ]
+    },
+    {
+      "theme": "art",
+      "hsk": 5,
+      "zh": "政府应不应该花钱支持艺术家？为什么？",
+      "py": "Zhèngfǔ yīng bù yīnggāi huā qián zhīchí yìshùjiā? Wèishénme?",
+      "en": "Should the government spend money supporting artists? Why or why not?",
+      "chunks": [
+        "我比较赞成",
+        "一方面……另一方面",
+        "否则",
+        "更重要的是"
+      ]
+    },
+    {
+      "theme": "art",
+      "hsk": 5,
+      "zh": "给一个想当艺术家的年轻人一些建议。",
+      "py": "Gěi yí gè xiǎng dāng yìshùjiā de niánqīngrén yìxiē jiànyì.",
+      "en": "Give some advice to a young person who wants to become an artist.",
+      "chunks": [
+        "千万别",
+        "最关键的是",
+        "既然……就",
+        "无论如何"
+      ]
+    },
+    {
+      "theme": "nl",
+      "hsk": 3,
+      "zh": "描述一下你在荷兰的一天：从早上到晚上你做什么？",
+      "py": "Miáoshù yíxià nǐ zài Hélán de yì tiān: cóng zǎoshang dào wǎnshang nǐ zuò shénme?",
+      "en": "Describe one of your days in the Netherlands: what do you do from morning to night?",
+      "chunks": [
+        "首先",
+        "一般来说",
+        "其实",
+        "最后"
+      ]
+    },
+    {
+      "theme": "nl",
+      "hsk": 5,
+      "zh": "荷兰人说话很直接，你觉得这是好事还是坏事？",
+      "py": "Hélánrén shuōhuà hěn zhíjiē, nǐ juéde zhè shì hǎoshì háishi huàishì?",
+      "en": "Dutch people are very direct. Do you think that is a good thing or a bad thing?",
+      "chunks": [
+        "说白了",
+        "一方面……另一方面",
+        "虽然……但是",
+        "那倒是"
+      ]
+    },
+    {
+      "theme": "nl",
+      "hsk": 4,
+      "zh": "跟你的家乡比，在荷兰生活有什么不一样？",
+      "py": "Gēn nǐ de jiāxiāng bǐ, zài Hélán shēnghuó yǒu shénme bù yíyàng?",
+      "en": "Compared with where you grew up, what is different about living in the Netherlands?",
+      "chunks": [
+        "对我来说",
+        "尤其是",
+        "不但……而且",
+        "越来越"
+      ]
+    },
+    {
+      "theme": "nl",
+      "hsk": 5,
+      "zh": "讲一次你在荷兰跟政府部门或者房东打交道的经历。",
+      "py": "Jiǎng yí cì nǐ zài Hélán gēn zhèngfǔ bùmén huòzhě fángdōng dǎ jiāodao de jīnglì.",
+      "en": "Tell the story of a time you had to deal with a government office or a landlord in the Netherlands.",
+      "chunks": [
+        "不瞒你说",
+        "没想到",
+        "简直",
+        "既然……就"
+      ]
+    },
+    {
+      "theme": "nl",
+      "hsk": 4,
+      "zh": "如果一个中国朋友要搬到荷兰，你会给他什么建议？",
+      "py": "Rúguǒ yí gè Zhōngguó péngyou yào bān dào Hélán, nǐ huì gěi tā shénme jiànyì?",
+      "en": "If a Chinese friend were moving to the Netherlands, what advice would you give them?",
+      "chunks": [
+        "千万别",
+        "否则",
+        "最关键的是",
+        "举个例子"
+      ]
+    },
+    {
+      "theme": "nl",
+      "hsk": 6,
+      "zh": "荷兰的住房问题越来越严重，你觉得原因是什么？应该怎么解决？",
+      "py": "Hélán de zhùfáng wèntí yuèláiyuè yánzhòng, nǐ juéde yuányīn shì shénme? Yīnggāi zěnme jiějué?",
+      "en": "The housing shortage in the Netherlands keeps getting worse. What do you think causes it, and how should it be solved?",
+      "chunks": [
+        "之所以……是因为",
+        "归根结底",
+        "与其……不如",
+        "据我所知"
+      ]
+    },
+    {
+      "theme": "family",
+      "hsk": 3,
+      "zh": "介绍一下你的家人。你跟谁最亲？为什么？",
+      "py": "Jièshào yíxià nǐ de jiārén. Nǐ gēn shéi zuì qīn? Wèishénme?",
+      "en": "Introduce your family. Who are you closest to, and why?",
+      "chunks": [
+        "对我来说",
+        "其实",
+        "尤其是"
+      ]
+    },
+    {
+      "theme": "family",
+      "hsk": 4,
+      "zh": "讲一个你们家过节的故事，比如过年或者生日。",
+      "py": "Jiǎng yí gè nǐmen jiā guòjié de gùshi, bǐrú guònián huòzhě shēngrì.",
+      "en": "Tell a story about a family celebration, such as New Year or a birthday.",
+      "chunks": [
+        "没想到",
+        "说真的",
+        "天哪",
+        "不但……而且"
+      ]
+    },
+    {
+      "theme": "family",
+      "hsk": 5,
+      "zh": "你和父母的想法有什么不一样？你们怎么处理这些不同？",
+      "py": "Nǐ hé fùmǔ de xiǎngfǎ yǒu shénme bù yíyàng? Nǐmen zěnme chǔlǐ zhèxiē bù tóng?",
+      "en": "How do your views differ from your parents'? How do you deal with those differences?",
+      "chunks": [
+        "说句心里话",
+        "虽然……但是",
+        "话说回来",
+        "在某种程度上"
+      ]
+    },
+    {
+      "theme": "family",
+      "hsk": 5,
+      "zh": "有人觉得孩子长大以后应该照顾父母，你怎么看？",
+      "py": "Yǒu rén juéde háizi zhǎngdà yǐhòu yīnggāi zhàogù fùmǔ, nǐ zěnme kàn?",
+      "en": "Some people think children should look after their parents once they grow up. What do you think?",
+      "chunks": [
+        "依我看",
+        "即使……也",
+        "不一定",
+        "归根结底"
+      ]
+    },
+    {
+      "theme": "family",
+      "hsk": 4,
+      "zh": "你觉得住得离家人很远有什么好处和坏处？",
+      "py": "Nǐ juéde zhù de lí jiārén hěn yuǎn yǒu shénme hǎochù hé huàichù?",
+      "en": "What are the good and bad sides of living far away from your family?",
+      "chunks": [
+        "一方面……另一方面",
+        "至少",
+        "说实话",
+        "总的来说"
+      ]
+    },
+    {
+      "theme": "family",
+      "hsk": 6,
+      "zh": "如果你以后有孩子，你会用什么方式教育他们？你会教他们中文吗？",
+      "py": "Rúguǒ nǐ yǐhòu yǒu háizi, nǐ huì yòng shénme fāngshì jiàoyù tāmen? Nǐ huì jiāo tāmen Zhōngwén ma?",
+      "en": "If you had children one day, how would you raise them? Would you teach them Chinese?",
+      "chunks": [
+        "要我说的话",
+        "说不定",
+        "与其……不如",
+        "无论如何"
+      ]
+    },
+    {
+      "theme": "society",
+      "hsk": 5,
+      "zh": "最近有什么新闻让你印象深刻？说说发生了什么，你怎么看。",
+      "py": "Zuìjìn yǒu shénme xīnwén ràng nǐ yìnxiàng shēnkè? Shuōshuo fāshēng le shénme, nǐ zěnme kàn.",
+      "en": "What news has struck you recently? Say what happened and what you think about it.",
+      "chunks": [
+        "据我所知",
+        "没想到",
+        "在我看来",
+        "也就是说"
+      ]
+    },
+    {
+      "theme": "society",
+      "hsk": 4,
+      "zh": "你觉得大城市和小城市，哪个更适合生活？",
+      "py": "Nǐ juéde dà chéngshì hé xiǎo chéngshì, nǎge gèng shìhé shēnghuó?",
+      "en": "Which is better to live in, a big city or a small town?",
+      "chunks": [
+        "对我来说",
+        "一方面……另一方面",
+        "虽然……但是",
+        "总的来说"
+      ]
+    },
+    {
+      "theme": "society",
+      "hsk": 5,
+      "zh": "你怎么看垃圾分类和环保？个人的努力有用吗？",
+      "py": "Nǐ zěnme kàn lājī fēnlèi hé huánbǎo? Gèrén de nǔlì yǒu yòng ma?",
+      "en": "What do you think about sorting rubbish and protecting the environment? Do individual efforts make a difference?",
+      "chunks": [
+        "即使……也",
+        "话是这么说",
+        "至少",
+        "关键在于"
+      ]
+    },
+    {
+      "theme": "society",
+      "hsk": 6,
+      "zh": "如果你可以改变社会上的一件事，你会改变什么？为什么？",
+      "py": "Rúguǒ nǐ kěyǐ gǎibiàn shèhuì shang de yí jiàn shì, nǐ huì gǎibiàn shénme? Wèishénme?",
+      "en": "If you could change one thing about society, what would it be and why?",
+      "chunks": [
+        "之所以……是因为",
+        "更重要的是",
+        "要我说的话",
+        "否则"
+      ]
+    },
+    {
+      "theme": "society",
+      "hsk": 5,
+      "zh": "讲讲你的家乡和荷兰在工作和生活平衡方面有什么不同。",
+      "py": "Jiǎngjiang nǐ de jiāxiāng hé Hélán zài gōngzuò hé shēnghuó pínghéng fāngmiàn yǒu shénme bù tóng.",
+      "en": "Talk about how work-life balance differs between where you grew up and the Netherlands.",
+      "chunks": [
+        "一般来说",
+        "尤其是",
+        "不但……而且",
+        "换句话说"
+      ]
+    },
+    {
+      "theme": "society",
+      "hsk": 6,
+      "zh": "你觉得移民对一个国家有什么影响？",
+      "py": "Nǐ juéde yímín duì yí gè guójiā yǒu shénme yǐngxiǎng?",
+      "en": "What impact do you think immigration has on a country?",
+      "chunks": [
+        "在某种程度上",
+        "一方面……另一方面",
+        "不一定",
+        "归根结底"
+      ]
+    },
+    {
+      "theme": "health",
+      "hsk": 4,
+      "zh": "你平时怎么保持健康？吃饭、运动、睡觉方面有什么习惯？",
+      "py": "Nǐ píngshí zěnme bǎochí jiànkāng? Chīfàn, yùndòng, shuìjiào fāngmiàn yǒu shénme xíguàn?",
+      "en": "How do you usually stay healthy? What habits do you have around food, exercise and sleep?",
+      "chunks": [
+        "一般来说",
+        "尽量",
+        "其实",
+        "至少"
+      ]
+    },
+    {
+      "theme": "health",
+      "hsk": 4,
+      "zh": "讲一次你生病或者去看医生的经历。",
+      "py": "Jiǎng yí cì nǐ shēngbìng huòzhě qù kàn yīshēng de jīnglì.",
+      "en": "Tell the story of a time you were ill or went to see a doctor.",
+      "chunks": [
+        "不瞒你说",
+        "没想到",
+        "简直",
+        "天哪"
+      ]
+    },
+    {
+      "theme": "health",
+      "hsk": 5,
+      "zh": "荷兰的医疗系统和你家乡的有什么不同？你更喜欢哪个？",
+      "py": "Hélán de yīliáo xìtǒng hé nǐ jiāxiāng de yǒu shénme bù tóng? Nǐ gèng xǐhuan nǎge?",
+      "en": "How is Dutch healthcare different from healthcare where you grew up? Which do you prefer?",
+      "chunks": [
+        "据我所知",
+        "虽然……但是",
+        "说白了",
+        "总的来说"
+      ]
+    },
+    {
+      "theme": "health",
+      "hsk": 4,
+      "zh": "很多人工作压力大、睡不好，你有什么建议？",
+      "py": "Hěn duō rén gōngzuò yālì dà, shuì bù hǎo, nǐ yǒu shénme jiànyì?",
+      "en": "Lots of people are stressed at work and sleep badly. What advice would you give them?",
+      "chunks": [
+        "千万别",
+        "最关键的是",
+        "否则",
+        "慢慢来"
+      ]
+    },
+    {
+      "theme": "health",
+      "hsk": 6,
+      "zh": "你觉得公司应该为员工的心理健康负责吗？",
+      "py": "Nǐ juéde gōngsī yīnggāi wèi yuángōng de xīnlǐ jiànkāng fùzé ma?",
+      "en": "Do you think companies should be responsible for their employees' mental health?",
+      "chunks": [
+        "在某种程度上",
+        "我倾向于",
+        "即使……也",
+        "关键在于"
+      ]
+    },
+    {
+      "theme": "health",
+      "hsk": 4,
+      "zh": "如果你突然多了一个月的假期，你会怎么照顾自己？",
+      "py": "Rúguǒ nǐ tūrán duō le yí gè yuè de jiàqī, nǐ huì zěnme zhàogù zìjǐ?",
+      "en": "If you suddenly got an extra month of holiday, how would you take care of yourself?",
+      "chunks": [
+        "我打算",
+        "说不定",
+        "首先",
+        "有机会的话"
+      ]
+    },
+    {
+      "theme": "feelings",
+      "hsk": 3,
+      "zh": "说说最近一件让你很开心的事。",
+      "py": "Shuōshuo zuìjìn yí jiàn ràng nǐ hěn kāixīn de shì.",
+      "en": "Talk about something recent that made you really happy.",
+      "chunks": [
+        "说真的",
+        "没想到",
+        "尤其是",
+        "不但……而且"
+      ]
+    },
+    {
+      "theme": "feelings",
+      "hsk": 5,
+      "zh": "讲一次你觉得特别尴尬的经历。你当时是怎么做的？",
+      "py": "Jiǎng yí cì nǐ juéde tèbié gāngà de jīnglì. Nǐ dāngshí shì zěnme zuò de?",
+      "en": "Tell the story of a time you felt really embarrassed. What did you do?",
+      "chunks": [
+        "不怕你笑话",
+        "天哪",
+        "简直",
+        "既然……就"
+      ]
+    },
+    {
+      "theme": "feelings",
+      "hsk": 4,
+      "zh": "你紧张或者生气的时候，一般怎么让自己冷静下来？",
+      "py": "Nǐ jǐnzhāng huòzhě shēngqì de shíhou, yìbān zěnme ràng zìjǐ lěngjìng xiàlai?",
+      "en": "When you are nervous or angry, how do you usually calm yourself down?",
+      "chunks": [
+        "一般来说",
+        "其实",
+        "尽量",
+        "否则"
+      ]
+    },
+    {
+      "theme": "feelings",
+      "hsk": 4,
+      "zh": "说中文的时候，你有什么感觉？跟说英语或者荷兰语比有什么不同？",
+      "py": "Shuō Zhōngwén de shíhou, nǐ yǒu shénme gǎnjué? Gēn shuō Yīngyǔ huòzhě Hélányǔ bǐ yǒu shénme bù tóng?",
+      "en": "How do you feel when you speak Chinese? How is it different from speaking English or Dutch?",
+      "chunks": [
+        "说实话",
+        "我的感觉是",
+        "越来越",
+        "虽然……但是"
+      ]
+    },
+    {
+      "theme": "feelings",
+      "hsk": 6,
+      "zh": "有人说表达情绪是软弱的表现，你同意吗？",
+      "py": "Yǒu rén shuō biǎodá qíngxù shì ruǎnruò de biǎoxiàn, nǐ tóngyì ma?",
+      "en": "Some people say showing your emotions is a sign of weakness. Do you agree?",
+      "chunks": [
+        "我不这么认为",
+        "即使……也",
+        "换句话说",
+        "更重要的是"
+      ]
+    },
+    {
+      "theme": "feelings",
+      "hsk": 5,
+      "zh": "想象一下十年后的你。你希望自己过着什么样的生活？会有什么感受？",
+      "py": "Xiǎngxiàng yíxià shí nián hòu de nǐ. Nǐ xīwàng zìjǐ guò zhe shénme yàng de shēnghuó? Huì yǒu shénme gǎnshòu?",
+      "en": "Picture yourself ten years from now. What kind of life do you hope to be living, and how do you think you will feel?",
+      "chunks": [
+        "说不定",
+        "要我说的话",
+        "无论如何",
+        "与其……不如"
+      ]
+    }
+  ]
+}
