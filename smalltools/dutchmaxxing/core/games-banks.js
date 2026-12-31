@@ -30,7 +30,9 @@
       fetchJSON('data/grammar-games.json'),
       fetchJSON('data/game-rules.json'),
       fetchJSON('data/phrases.json'),
-    ]).then(([[verbs, preps], vocab, gram, rules, phrases]) => {
+      fetchJSON('data/verb-tenses.json').catch(() => ({})),
+    ]).then(([[verbs, preps], vocab, gram, rules, phrases, tenses]) => {
+      Object.entries(tenses || {}).forEach(([k, v]) => { TENSES[k.toLowerCase()] = v; });
       // a few vocabulary examples and notes hold <br>, bold and italic tags (for the word list page):
       // here they become plain text, one sentence per line, one sentence per line (css white-space: pre-line shows them)
       const plain = t => String(t).replace(/<br\s*\/?>/gi, '\n').replace(/<[^>]+>/g, '').replace(/[ \t]*\n[ \t]*/g, '\n').trim();
@@ -156,6 +158,7 @@
   // sentence: Ik ___ een kop koffie. / Gisteren ___ ik om acht uur op het station ___. / Ik ___ een kop koffie ___.
   // s = a fixed subject (de prijs stijgt), {zich} = the reflexive pronoun. Verbs without one keep the short form.
   const VERB_ZIN = {};
+  const TENSES = {}; // a verb in three versions of one sentence: nu, verleden tijd, voltooide tijd (data/verb-tenses.json, [[verb]] = the gap)
   const SAY = { 'zij (she)': 'mijn zus', 'ze (they)': 'mijn ouders' };
   const REFL = { ik: 'me', jij: 'je', u: 'zich', wij: 'ons', jullie: 'je' };
   const PQ_START = ['Toen ik belde', 'Voordat de les begon', 'Toen we aankwamen', 'Toen de film begon'];
@@ -1817,6 +1820,7 @@
     };
     return ens.some(e => close(nl, e) >= 0.85) ? 'near' : null;
   }
+  const TENSE_H = ['Nu (present)', 'Verleden tijd (past)', 'Voltooide tijd (perfect)'];
   function wordQuestions(pairs, use, verbs, vsSets) {
     const cog = new Map(pairs.map(p => [p, cognate(p)]));
     return pairs.filter(p => cog.get(p) !== 'same').map(p => {
@@ -1896,6 +1900,14 @@
         // the form in the sentence), the English sentence underlines the word. No sentence: the English asks for the Dutch
         q = ctx ? ctx : '<span class="q-en">' + esc(p.enShort || p.en) + '</span> in het Nederlands: ___' +
           (ctx ? '<div class="q-ctx"><span class="q-ctx-h">In een zin:</span> ' + ctx + '</div>' : p.exampleEn ? '<div class="q-ctx"><span class="q-ctx-h">In een zin:</span> <i>' + esc(flat(p.exampleEn)) + '</i></div>' : '');
+        // a verb with its three sentences: the same sentence nu, in de verleden tijd and in de voltooide tijd, each form a gap,
+        // so you see bewaar, bewaarde and bewaard in use (the answer card fills in all three)
+        const tn = vf === withPast && TENSES[p.nl.toLowerCase()];
+        if (tn) {
+          q = '<div class="q-tenses">' + tn.map(([nl, en], k) => '<div class="q-t"><span class="q-t-h">' + TENSE_H[k] + '</span><span class="q-t-nl">' +
+            esc(nl).replace(/\]\] \[\[/g, ' ').replace(/\[\[(.+?)\]\]/g, (m, w) => hideSpan(w)) + '</span><i>' + esc(en) + '</i></div>').join('') + '</div>';
+          ctx = 'tenses';
+        }
       }
       // every option with its English (the table under the answer), from the words these options came from
       const enOf = t => { const l = t.replace(/\s*\([^)]*\)$/, '').toLowerCase(), m = [p, ...pool].find(z => z.nl.toLowerCase() === l || bareWord(z.nl).toLowerCase() === l); return m ? m.enShort || m.en : ''; };
@@ -1921,8 +1933,8 @@
       return {
         kind: 'choice', grad: true, typed, spell, noPromote: p.receptief, key: p.key, q, o: shuffle(o), a, pair: p, rule: p.rule, order: KIND_ORDER.indexOf(kind),
         // the sentence is in the question (with the word hidden): the answer card fills it in and gives the English, no second copy
-        x: (inSentence || ctx ? x : x + exLine) + vs, en: inSentence || ctx ? enShown(inSentence ? g.q : ctx, p.example, p.exampleEn, inSentence ? '' : p.nl) : '', gloss,
-        enMark: inSentence || ctx ? p.enShort || p.en : '', // underlined in the English sentence: the word you look for
+        x: (inSentence || ctx ? x : x + exLine) + vs, en: ctx === 'tenses' ? '' : inSentence || ctx ? enShown(inSentence ? g.q : ctx, p.example, p.exampleEn, inSentence ? '' : p.nl) : '', gloss,
+        enMark: ctx !== 'tenses' && (inSentence || ctx) ? p.enShort || p.en : '', // underlined in the English sentence: the word you look for
       };
     });
   }

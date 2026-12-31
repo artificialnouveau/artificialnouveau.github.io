@@ -1104,3 +1104,9 @@ h1, h2, h3, .sh-logo, .hud-title { font-family: 'Syne', sans-serif; font-weight:
 .fb-gloss td.fb-gl-ex { font-size: 13px; line-height: 1.4; }
 .fb-gloss td.fb-gl-ex i { color: #666; }
 @media (max-width: 640px) { .fb-gloss td.fb-gl-ex { font-size: 12px; } }
+/* a verb question: one sentence in three tenses, each with its English under it */
+.q-tenses { display: grid; gap: 10px; text-align: left; }
+.q-t { display: grid; gap: 2px; font: 500 18px/1.45 'Space Grotesk', system-ui, sans-serif; }
+.q-t-h { font: 700 11px "Space Mono", monospace; text-transform: uppercase; letter-spacing: .04em; color: #666; }
+.q-t i { font-size: 14px; color: #555; }
+@media (max-width: 640px) { .q-t { font-size: 16px; } .q-t i { font-size: 13px; } }
