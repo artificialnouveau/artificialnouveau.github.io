@@ -1388,7 +1388,7 @@
   function hubCommonHtml() {
     if (!Object.values(Misses.all()).some(l => l && l.length)) return '';
     setTimeout(fillMistakeCards, 40);
-    return '<section class="hub-common"><h2 class="hub-h">Je veelgemaakte fouten</h2><div id="hcCards" class="hc-cards"></div></section>';
+    return '<section class="hub-common"><div class="hc-top"><h2 class="hub-h">Je veelgemaakte fouten</h2><button type="button" class="btn btn-small btn-ghost" data-clear="" title="Alle bewaarde fouten van alle oefeningen wissen">Wis alles</button></div><div id="hcCards" class="hc-cards"></div></section>';
   }
 
   // where your saved mistakes are: every card (per tab) with questions you got wrong and have not yet got right again
