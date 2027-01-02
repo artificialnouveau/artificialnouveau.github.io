@@ -472,6 +472,26 @@
   // the same kind of game together, so the screen does not change after every question; a typed item inside a
   // choice game (eng) counts as its own kind. Exam tasks are left out here (a card adds one as the finale).
   const byEngine = out => { const k = it => it.eng || it.engine; return [...new Set(out.map(k))].filter(e => e !== 'opdracht').flatMap(e => out.filter(it => k(it) === e)); };
+  // the finale's words: the words you just practised in this round, so the task uses them (the task's own list if there are none)
+  const SKIP_FORM = new Set(['heeft', 'hebben', 'heb', 'hebt', 'had', 'hadden', 'is', 'ben', 'bent', 'zijn', 'was', 'waren', 'de', 'het', 'een', 'zich', 'er']);
+  function roundWords(task, items) {
+    const txt = t => String(t || '').replace(/<[^>]+>/g, '').replace(/&middot;/g, '·').replace(/&[a-z]+;/g, ' ').trim();
+    const seen = new Set(), words = [];
+    items.forEach(it => {
+      if (words.length >= 6 || it.kind === 'opdracht') return;
+      let w = it.src || (it.pair && it.pair.nl) || (/^onon:/.test(it.key || '') ? it.key.slice(5) : '');
+      if (!w) { const m = /\(([^()·]+?) · /.exec(txt(it.q)); if (m) w = m[1]; }
+      w = txt(w).replace(/^(de|het|een)\s+/i, '').trim();
+      if (!w || w.length < 3 || /\.\.\.|…/.test(w) || seen.has(w.toLowerCase())) return;
+      seen.add(w.toLowerCase());
+      const forms = new Set([w.toLowerCase()]);
+      [].concat(it.a || []).concat(it.show || []).forEach(a => String(a).toLowerCase().split(/[,/]|\s*\.\.\.\s*|\s+/).forEach(f => { f = f.trim(); if (f.length >= 3 && !SKIP_FORM.has(f)) forms.add(f); }));
+      w.toLowerCase().split(/\s+/).forEach(f => { if (f.length >= 4 && !SKIP_FORM.has(f)) forms.add(f); });
+      const re = '(^|[^\\p{L}])(' + [...forms].map(f => f.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')(?![\\p{L}])';
+      words.push({ w, en: (it.pair && it.pair.en) || '', re });
+    });
+    return words.length >= 3 ? Object.assign({}, task, { words, fromRound: true }) : task;
+  }
   // Herhaling van vandaag (#/herhaal): the questions whose day has come, oldest first, at most SRS_ROUND
   async function startReview() {
     stopCurrent();
@@ -738,7 +758,7 @@
     let items = byEngine(out);
     // an exam task (Examenopdracht) is the finale: one, at the end
     const finale = out.find(it => it.engine === 'opdracht');
-    if (finale) items.push(finale);
+    if (finale) items.push(roundWords(finale, items));
     // a test of a card with few questions (Schrijven B2: only exam tasks): top up from everything in the card, more exam
     // tasks included (at the end), until there are TEST_MIN questions or nothing is left
     if (test && items.length < TEST_MIN) {

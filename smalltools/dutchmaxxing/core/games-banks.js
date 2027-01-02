@@ -443,17 +443,18 @@
       const sameAB = a === b, cLong = LONG2[b] === c ? b : c;
       const lis = [
         '<li>Imperfectum: ' + (sameAB ? 'de klinker blijft <b>' + esc(a) + '</b>' : '<b>' + esc(a) + '</b> wordt <b>' + esc(b) + '</b>') + ', zonder -de / -te: ' + markVowel(v.inf, a) + ' &rarr; ' + markVowel(imp, b) + (impP ? ' (meervoud ' + markVowel(impP, bP) + ')' : '') + '.</li>',
-        '<li>Deelwoord: ' + (geOk ? 'ge- + ' : '') + 'de klinker <b>' + esc(cLong) + '</b> + -en: ' + markVowel(pp, c) + '.</li>',
+        '<li>Deelwoord: ' + (geOk ? 'ge- + ' : '') + 'de klinker <b>' + esc(c) + '</b>' + (cLong !== c ? ' (je hoort ' + esc(cLong) + ', maar je schrijft één ' + esc(c) + ')' : '') + ' + -en: ' + markVowel(pp, c) + '.</li>',
       ];
       // spelling: streek but streken, gestreken (a long vowel at the end of a syllable is written with one letter)
       const one = LONG2[b] && (bP === LONG2[b] || c === LONG2[b]);
-      if (one) lis.push('<li>Waarom één ' + LONG2[b] + ' in ' + esc(c === LONG2[b] ? pp : impP) + '? Een lange klinker aan het eind van een lettergreep schrijf je met één letter: ' + esc(imp) + ', maar ' + esc((c === LONG2[b] ? pp : impP).replace(new RegExp('(' + LONG2[b] + ')(?=[^aeiou]en$)'), '$1-')) + '.</li>');
+      if (one) { const w1 = c === LONG2[b] ? pp : impP, L = LONG2[b];
+        lis.push('<li>Waarom één ' + L + ' in ' + esc(w1) + '? Je zegt nog steeds ' + b + ', maar de klinker staat nu aan het eind van een lettergreep (' + esc(w1.replace(new RegExp('(' + L + ')(?=[^aeiou]en$)'), '$1-')) + '), en dan schrijf je één ' + L + '. In ' + esc(imp) + ' komt er een medeklinker achter, dus ' + b + '. Net als ' + ({ e: 'been, benen', a: 'jaar, jaren', o: 'boom, bomen', u: 'muur, muren' }[L] || '') + '.</li>'); }
       // other verbs with the same change (no prefix verbs, B1 first)
       const key = a + '|' + b + '|' + c;
       const same = Object.values(VERB_BY_INF).filter(w => w.inf !== v.inf && w.pp && !baseVerb(w) && !/ /.test(w.imp_s) && !/(de|te)$/.test(w.imp_s) && /en$/.test(w.pp) && vowels(w).slice(0, 3).join('|') === key)
         .sort((x, y) => (x.level === 'B1' ? 0 : 1) - (y.level === 'B1' ? 0 : 1)).slice(0, 3);
       if (same.length) lis.push('<li>Zo gaan ook: ' + same.map(w => '<b>' + esc(w.inf) + '</b> (' + esc(w.imp_s) + ', ' + esc(w.pp) + ')').join(', ') + '.</li>');
-      return wrap('sterk, ' + esc(a) + ' &rarr; ' + esc(b) + ' &rarr; ' + esc(cLong), lis);
+      return wrap('sterk, ' + esc(a) + ' &rarr; ' + esc(b) + ' &rarr; ' + esc(c), lis);
     }
     return '';
   }
@@ -1234,6 +1235,34 @@
     if (/e$/.test(w)) out.push(w + 'n', w + 's', w + 'r');
     return out;
   }
+  // last resort: one word of the entry in another form in its example (bestaat for bestaan uit, critici for criticus,
+  // overweeg for overwegen, Geef for geven om). The whole expression if it stands there as is (Al met al). Returns the gapped sentence.
+  const LOOSE_STOP = new Set(['de', 'het', 'een', 'zich', 'iets', 'iemand', 'er', 'te', 'niet', 'geen', 'je', 'we', 'wij', 'ik', 'al', 'en', 'of', 'dat', 'ergens'].concat(PREPS));
+  // geven: geef, geeft (the vowel doubled, v becomes f), also for a verb stemGuess reads as ge- + stem
+  const longStem = w => { if (!/[^aeiou][aeou][^aeiou]en$/.test(w)) return []; const b = w.slice(0, -2).replace(/([aeou])([^aeiou])$/, '$1$1$2').replace(/v$/, 'f').replace(/z$/, 's'); return [b, b + 't']; };
+  function looseGap(p, verbs) {
+    const exs = String(p.example || '').replace(/<(?!br\b)[^>]+>/gi, '').split(/<br\s*\/?>|\n|(?<=[.!?])\s+(?=[A-Z])/).map(t => t.trim()).filter(Boolean);
+    const ens = String(p.exampleEn || '').replace(/<(?!br\b)[^>]+>/gi, '').split(/<br\s*\/?>|\n|(?<=[.!?])\s+(?=[A-Z])/).map(t => t.trim()).filter(Boolean);
+    const heads = String(p.nl || '').replace(/\s*\([^)]*\)/g, '').replace(/\.{3}|…/g, '').split(/\s*\/\s*/).map(h => h.trim()).filter(Boolean);
+    const cut = (ex, at, len) => esc(ex.slice(0, at)) + '___' + esc(ex.slice(at + len));
+    for (let i = 0; i < exs.length; i++) {
+      const ex = exs[i], en = exs.length === ens.length ? ens[i] : (p.exampleEn || '');
+      for (const h of heads) { // the expression as is
+        if (!/\s/.test(h)) continue;
+        const m = new RegExp('(^|[^\\p{L}])(' + reEsc(h) + ')(?![\\p{L}])', 'iu').exec(ex);
+        if (m) return { q: cut(ex, m.index + m[1].length, m[2].length), surface: m[2], base: h, en };
+      }
+      const toks = [...ex.matchAll(/\p{L}+(?:'\p{L}+)?/gu)];
+      const words = [...new Set(heads.flatMap(h => h.split(/\s+/)).filter(w => w.length >= 3 && !LOOSE_STOP.has(w.toLowerCase())))].sort((a, b) => b.length - a.length);
+      for (const w of words) {
+        const lw = w.toLowerCase(), forms = new Set([lw, ...eForms(lw), ...(/en$/.test(lw) ? verbForms(lw, verbs) : []), ...PARTICLES.filter(pt => /n$/.test(lw) && lw.startsWith(pt) && lw.length - pt.length >= 4).flatMap(pt => verbForms(lw.slice(pt.length), verbs)), ...longStem(lw)].map(f => String(f || '').toLowerCase()).filter(Boolean));
+        const pre = t => { let k = 0; while (k < t.length && k < lw.length && t[k] === lw[k]) k++; return k; };
+        const hit = toks.filter(t => { const lt = t[0].toLowerCase(); return forms.has(lt) || (lw.length >= 6 && pre(lt) >= Math.max(5, lw.length - 3)); });
+        if (hit.length === 1) return { q: cut(ex, hit[0].index, hit[0][0].length), surface: hit[0][0], base: w, en };
+      }
+    }
+    return null;
+  }
   // forms of a verb: verbs.json first, then the regular forms ('t kofschip)
   function verbForms(inf, verbs) {
     const out = [], f = verbMap(verbs).get(inf);
@@ -1835,6 +1864,19 @@
   const TENSE_H = ['Nu (present)', 'Verleden tijd (past)', 'Voltooide tijd (perfect)'];
   function wordQuestions(pairs, use, verbs, vsSets) {
     const cog = new Map(pairs.map(p => [p, cognate(p)]));
+    // the word in another form in its sentence (creatieve for creatief, bestaat ... uit): typed like Woorden typen, base and form
+    const typedInSentence = (p, kind) => { if (!p.example) return null; let it;
+      try { it = wordTypeItems([{ nl: p.nl, en: p.en, example: p.example, example_en: p.exampleEn, tags: p.tags || [], note: p.note }], verbs || [], () => true, 'wq', true)[0]; } catch (e) { it = null; }
+      if (it) return Object.assign(it, { eng: 'typ', key: p.key, pair: p, rule: p.rule, order: KIND_ORDER.indexOf(kind) });
+      const lg = looseGap(p, verbs); if (!lg) return null;
+      const same = lg.surface.toLowerCase() === lg.base.toLowerCase(), form = /^\p{Lu}/u.test(lg.base) ? lg.surface : lg.surface.charAt(0).toLowerCase() + lg.surface.slice(1);
+      return { kind: 'write', html: true, eng: 'typ', key: p.key, pair: p, rule: p.rule, order: KIND_ORDER.indexOf(kind), src: p.nl,
+        q: lg.q.replace('___', '<span class="q-gap">___</span>') + ' <span class="q-br">(' + esc(String(p.enShort || p.en).split(' / ').slice(0, 2).join(' / ')) + ')</span>',
+        fill: same ? undefined : lg.surface, a: same ? [lg.surface] : bothAnswers(lg.base, [form]), show: same ? lg.surface : lg.base + ', ' + form,
+        en: lg.en, hint: same ? 'Welk Nederlands woord hoort op de lege plek? De betekenis staat tussen haakjes.' : BOTH_HINT,
+        placeholder: same ? 'Typ je antwoord...' : 'basisvorm, vorm in de zin',
+        x: '<ul class="x-list x-word"><li><b>' + esc(p.nl) + '</b> = ' + esc(p.en || '') + '</li>' + noteBullets(p.note).slice(0, 4).map(t => '<li>' + esc(t) + '</li>').join('') + '</ul>' };
+    };
     return pairs.filter(p => cog.get(p) !== 'same').map(p => {
       const u = use && use[p.nl];
       if (u) { p.use = typeof u === 'string' ? u : u.use; p.lit = u.lit; }
@@ -1882,7 +1924,7 @@
         q: g.q.replace('___', '<span class="q-gap">___</span>') + ' <span class="q-br">(' + esc(p.enShort || p.en) + ')</span>',
         a: [g.surface], show: g.surface, x: x + ((vsSets || []).some(st => st.words.some(z => (z.m || [z.w]).some(m => m.toLowerCase() === p.nl.toLowerCase()))) ? vsHtml([p], vsSets) : ''), en: enShown(g.q, p.example, p.exampleEn),
         hint: 'Welk Nederlands woord hoort op de lege plek? De betekenis staat tussen haakjes.', placeholder: 'Typ je antwoord...',
-      } : Object.assign({}, p, { eng: 'typ', pair: p, x: x + exLine, order: KIND_ORDER.indexOf(kind) });
+      } : typedInSentence(p, kind) || Object.assign({}, p, { eng: 'typ', pair: p, x: x + exLine, order: KIND_ORDER.indexOf(kind) });
       if (cog.get(p) === 'near') return typed; // almost the same as the English: type it, spelling is the test
       // the wrong options: look-alikes first (the hardest), else other words of the same kind from the same list
       let pool = others;
@@ -2075,15 +2117,9 @@
     }
     return -1;
   }
+  // the task's own words only (no random bonus words): a card's finale gets the words of the round instead (roundWords)
   function opdrachtItems(list, prefix, d) {
-    const pool = (d && d.vocab || []).filter(v => v.nl && v.example && wordHead(v.nl).length >= 4 && !/\.\.\.|\//.test(v.nl) && (v.level === 'B1' || v.level === 'B2' || chaptersOf(v).length));
-    return L(list).map(it => {
-      const extra = shuffle(pool).filter(v => !it.words.some(w => w.w === v.nl)).slice(0, 3).map(v => ({
-        w: v.nl, extra: true, en: v.en || '',
-        re: '(^|[^\\p{L}])(' + formsOf(v, d.verbs).map(f => f.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')(?![\\p{L}])',
-      }));
-      return Object.assign({ kind: 'opdracht', key: prefix + ':' + it.title, rule: it.type === 'spreken' ? 'Spreken (getypt)' : 'Schrijven' }, it, { words: it.words.concat(extra) });
-    });
+    return L(list).map(it => Object.assign({ kind: 'opdracht', key: prefix + ':' + it.title, rule: it.type === 'spreken' ? 'Spreken (getypt)' : 'Schrijven' }, it, { min: Math.min(it.min || 40, 40) }));
   }
   // Meervoud typen: de vriendin -> vriendinnen. Hand-written bank (every rule) plus the plurals given in vocabulary notes.
   // '-' = geen meervoud. Apostrophes count here (auto's, not autos).

@@ -735,7 +735,7 @@
         '<p class="op-q">' + esc(it.q) + enLine(it.q_en) + '</p><ul class="op-points">' + it.points.map((p, i) => '<li>' + esc(p) + enLine((it.points_en || [])[i]) + '</li>').join('') + '</ul>';
       const prev = saved()[it.key];
       wrap.innerHTML =
-        '<div class="op-words"><span class="op-h">Gebruik er minstens 3:</span>' + it.words.map((w, i) => w.extra ? '' : '<span class="op-w" data-w="' + i + '"' + (w.en ? ' title="' + esc(w.en) + '"' : '') + '>' + esc(w.w) + (w.en ? ' <small>' + esc(String(w.en).split(' / ')[0]) + '</small>' : '') + '</span>').join('') + '</div>' +
+        '<div class="op-words"><span class="op-h">' + (it.fromRound ? 'Woorden uit deze ronde, gebruik er een paar:' : 'Gebruik er een paar:') + '</span>' + it.words.map((w, i) => w.extra ? '' : '<span class="op-w" data-w="' + i + '"' + (w.en ? ' title="' + esc(w.en) + '"' : '') + '>' + esc(w.w) + (w.en ? ' <small>' + esc(String(w.en).split(' / ')[0]) + '</small>' : '') + '</span>').join('') + '</div>' +
         (it.words.some(w => w.extra) ? '<div class="op-words"><span class="op-h">Bonuswoorden:</span>' + it.words.map((w, i) => w.extra ? '<span class="op-w op-w-x" data-w="' + i + '" title="' + esc(w.en) + '">' + esc(w.w) + ' <small>' + esc(String(w.en).split(' / ')[0]) + '</small></span>' : '').join('') + '</div>' : '') +
         '<textarea class="op-text" rows="9" spellcheck="false" autocapitalize="sentences" placeholder="' + (it.type === 'spreken' ? 'Typ wat je zou zeggen, in hele zinnen...' : 'Typ je tekst...') + '"></textarea>' +
         '<div class="op-meter"><span class="op-count">0 / ' + it.min + ' woorden</span><span class="op-link">0 signaalwoorden</span></div>' +
@@ -778,7 +778,7 @@
       { const m = $('.op-meter', wrap); if (m) m.remove(); } // the review below gives the same counts
       wrap.insertAdjacentHTML('beforeend', '<div class="op-review">' +
         '<div class="op-stats"><span class="' + (n >= it.min ? 'ok' : 'no') + '">' + n + ' woorden (doel ' + it.min + ')</span>' +
-        '<span class="' + (hit.length >= 3 ? 'ok' : 'no') + '">' + hit.length + ' van ' + core.length + ' woorden gebruikt</span>' +
+        '<span class="' + (hit.length >= 2 ? 'ok' : '') + '">' + hit.length + ' van ' + core.length + ' woorden gebruikt</span>' +
         (it.words.length > core.length ? '<span class="' + (bonus.length ? 'ok' : '') + '">' + bonus.length + ' bonuswoord' + (bonus.length === 1 ? '' : 'en') + '</span>' : '') +
         '<span class="' + (ls.length >= 3 ? 'ok' : 'no') + '">' + ls.length + ' signaalwoorden</span></div>' +
         '<p class="op-h">Heb je alles gedaan? Vink af:</p><ul class="op-check">' + it.points.map((p, i) => '<li><label><input type="checkbox" data-c="' + i + '"> ' + esc(p) + ((it.points_en || [])[i] ? '<span class="op-en">' + esc(it.points_en[i]) + '</span>' : '') + '</label></li>').join('') + '</ul>' +
