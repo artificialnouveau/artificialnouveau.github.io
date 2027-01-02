@@ -16,11 +16,16 @@ for (const f of fs.readdirSync(dir).filter(f => /^in-\d+\.json$/.test(f)).sort()
     const o = got.get(w.zh);
     if (!o) { if (!(out.skipped || []).some(s => s.zh === w.zh)) missing.push(w.zh); continue; }
     o.hsk = w.hsk;
+    // One pinyin style for set phrases, as in chengyu.json: 'bàntú érfèi', not 'bàntú-érfèi'.
+    if (/[a-zü\u00c0-\u024f]-[a-zü\u00c0-\u024f]/i.test(o.py)) {
+      o.py = o.py.replace(/-/g, ' ');
+      o.expy = o.expy.replace(/\{([^}]*)\}/g, (m, g) => '{' + g.replace(/-/g, ' ') + '}');
+    }
     items.push(Object.fromEntries([...KEYS, 'also'].filter(k => o[k] !== undefined).map(k => [k, o[k]])));
   }
 }
 const doc = {
-  _about: 'Every word of the official HSK 3.0 lists for levels 4 to 6 that is not already a theme word, each in one gap sentence. hsk is the official level. topic groups words into short sets. exen marks the English of the gap with {..}.',
+  _about: 'Every word of the official HSK 3.0 lists for levels 4 to 9 that is not already a theme word, idiom or chunk, each in one gap sentence. hsk is the official level (7 to 9 share one official band; the split is an estimate by word frequency). topic groups words into short sets. exen marks the English of the gap with {..}.',
   items,
 };
 fs.writeFileSync(path.join(here, '..', 'data', 'vocab.json'), JSON.stringify(doc, null, 1) + '\n');

@@ -56,7 +56,7 @@
   const D = {};
   async function load() {
     await Promise.all(FILES.map(async f => {
-      try { const r = await fetch('data/' + f + '.json?v=20270101e'); D[f] = r.ok ? await r.json() : {}; }
+      try { const r = await fetch('data/' + f + '.json?v=20270102a'); D[f] = r.ok ? await r.json() : {}; }
       catch (e) { D[f] = {}; }
     }));
     // Missing or broken files become empty lists, so every page still renders.
@@ -446,7 +446,7 @@
     const link = (href, zh, title, desc, k, extra = '') => k ? linkCard(href, zh, title, desc, cnt(k) + extra) : '';
     const themeWords = D.themes.themes.flatMap(t => t.words);
     const mods = [
-      ['词汇', 'Words by topic', 'Every word on the official list for this level, in short topic sets. Each round is 12 sentences; misses come back in review.',
+      ['词汇', 'Words by topic', (lv >= 7 ? 'Every word on the official HSK 7 to 9 list (one shared list, split into 7, 8 and 9 by how common each word is), ' : 'Every word on the official list for this level, ') + 'in short topic sets. Each round is 12 sentences; misses come back in review.',
         Object.keys(TOPICS).map(tp => { const k = n('words', tp); return k ? `<a class="game" href="#/play/words/${tp}">${pctBadge('words:' + tp)}<b><span class="zh">${TOPICS[tp][0]}</span> ${esc(TOPICS[tp][1])}</b>${cnt(k)}</a>` : ''; }).concat([
         link('#/browse/words', '词表', 'Word list', 'Every word at this level by topic, with its sentence.', n('words')),
       ])],

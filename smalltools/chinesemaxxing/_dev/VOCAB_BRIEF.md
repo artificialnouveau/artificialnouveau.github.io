@@ -2,7 +2,7 @@
 
 The learner (an adult computational artist living in the Netherlands, speaking-focused, aiming for C2) gets a
 Chinese sentence with one gap, its pinyin, the English with the gap's meaning underlined, and a short gloss.
-She types the missing word in pinyin. The goal is to cover every official HSK 3.0 word of levels 4 to 6.
+She types the missing word in pinyin. The goal is to cover every official HSK 3.0 word of levels 4 to 9.
 
 Read CONVENTIONS.md (pinyin orthography, sandhi, punctuation) and ENGLISH_MARKS.md (how to mark English) first.
 
@@ -52,3 +52,17 @@ If a common synonym fits the gap just as naturally and you cannot rule it out wi
 strange, keep the sentence and list the synonym: "also": [{ "zh": "到底", "py": "dàodǐ" }]. The app then tells
 the learner that word fits too and asks for the target word, without counting a miss. Use it sparingly; first
 try to choose a context only the target word fits. Never list a word with the same toneless pinyin as the answer.
+
+## HSK 7 to 9 (batches in-24 and later)
+HSK 3.0 lists levels 7 to 9 as one band. The hsk value you get (7, 8 or 9) is an estimate from word frequency; copy it.
+- Many of these words are formal, written or specialised (news, law, economics, science, literature). Use each in
+  the register it really lives in: a news sentence, an official notice, a work email, an essay line or, for
+  colloquial words (搞笑, 没准, 说真的), casual speech. Do not force a formal word into chat.
+- The rest of the sentence may use words up to HSK 6 freely. Keep at most one other word above HSK 6.
+- Four-character set phrases: use them as a native would, with a context that makes the meaning clear.
+- Some inputs carry "note": "plain form of X儿 (erhua)". Write the item for the plain form (zh as given, no 儿 in
+  zh, py or the gap); the sentence should sound right with the plain form.
+- Fragments that only live inside a longer word: skip with a reason. Words that are really two listed words
+  (受过, 如果说) are fine: test the whole thing.
+- Near-duplicates across the band are common (for example two spellings or a word plus its shortened form): if a
+  rival would fit the gap, use "also" or a sentence that excludes it.
